@@ -550,111 +550,136 @@ show_training_order_from_samples(ETH_train)
 # ### Apply DoG and show timesteps
 
 # %% [code] {"execution":{"iopub.status.busy":"2025-12-14T15:13:12.311960Z","iopub.execute_input":"2025-12-14T15:13:12.312488Z","iopub.status.idle":"2025-12-14T15:13:12.331839Z","shell.execute_reply.started":"2025-12-14T15:13:12.312469Z","shell.execute_reply":"2025-12-14T15:13:12.331117Z"},"jupyter":{"outputs_hidden":false}}
-# # ================== Display ETH-80 original + DoG + 30 timesteps (spikes) ==================
-# import matplotlib.pyplot as plt
-# import numpy as np
-# import torch
-# from PIL import Image
-# from torchvision import transforms
-# from SpykeTorch import functional as sf
+# ================== Display ETH-80 original + exact Conv1 input ==================
+import matplotlib.pyplot as plt
+import numpy as np
+import torch
+from PIL import Image
+from torchvision import transforms
+from SpykeTorch import functional as sf
 
-# dog_filter = filter
+dog_filter = filter
 
-# def show_eth_samples_after_dog_and_timesteps(imagefolder, n_per_class=1,
-#                                              max_dog_ch=8, cmap="gray"):
-#     """
-#     imagefolder: the inner ImageFolder (i.e., ETH_train.dataset)
-#     n_per_class: how many examples per class to show
-#     max_dog_ch : cap how many DoG channels to plot
-#     Requires globals: dog_filter (SpykeTorch Filter), s1 (S1Transform with timesteps=30)
-#     """
-#     class_to_idx = imagefolder.class_to_idx
-#     idx_to_class = {v: k for k, v in class_to_idx.items()}
-#     samples = imagefolder.samples
+def show_eth_samples_after_dog_and_timesteps(
+    imagefolder,
+    n_per_class=1,
+    max_dog_ch=None,
+    cmap="gray",
+):
+    """
+    Shows the same visual pipeline used by S1Transform, plus the exact tensor
+    passed to conv1 in visionmoduleETHSELECTED.forward().
 
-#     shown = {lbl: 0 for lbl in class_to_idx.values()}
-#     selected = []
-#     for path, label in samples:
-#         if shown[label] < n_per_class:
-#             selected.append((path, label))
-#             shown[label] += 1
-#         if all(v >= n_per_class for v in shown.values()):
-#             break
+    Exact conv1 input is:
+        grayscale -> ToTensor()*255 -> DoG filter -> local normalization
+        -> Intensity2Latency(...).sign().byte() -> sf.pad(..., (2,2,2,2), 0)
 
-#     to_tensor = transforms.ToTensor()
+    The model sees separate channels over time. It does not see channels summed.
+    """
+    class_to_idx = imagefolder.class_to_idx
+    idx_to_class = {v: k for k, v in class_to_idx.items()}
+    samples = imagefolder.samples
 
-#     for path, label in selected:
-#         cname = idx_to_class[label]
+    shown = {lbl: 0 for lbl in class_to_idx.values()}
+    selected = []
+    for path, label in samples:
+        if shown[label] < n_per_class:
+            selected.append((path, label))
+            shown[label] += 1
+        if all(v >= n_per_class for v in shown.values()):
+            break
 
-#         # ---- load originals ----
-#         with Image.open(path) as pil:
-#             rgb  = pil.convert("RGB")    # raw display
-#             gray = pil.convert("L")      # what pipeline expects
+    to_tensor = transforms.ToTensor()
 
-#         # ---- tensorize + DoG + normalization (as in S1) ----
-#         t   = to_tensor(gray) * 255         # (1,H,W)
-#         t4  = t.unsqueeze(0)                 # (1,1,H,W)
-#         with torch.no_grad():
-#             dog    = dog_filter(t4)                         # (1,C,H,W)
-#             dog_n  = sf.local_normalization(dog, 8)         # (1,C,H,W)
-#             dog_np = dog_n.squeeze(0).cpu().numpy()         # (C,H,W)
+    for path, label in selected:
+        cname = idx_to_class[label]
 
-#             spikes      = s1.temporal_transform(dog_n).sign().byte()  # (T,C,H,W)
-#             spikes_sum  = spikes.sum(dim=1).float().cpu().numpy()      # (T,H,W)
+        with Image.open(path) as pil:
+            rgb = pil.convert("RGB")
+            gray = pil.convert("L")
 
-#         # ============================ PLOTS =================================
+        t = to_tensor(gray) * 255       # (1,H,W), same as S1Transform
+        t4 = t.unsqueeze(0)             # (1,1,H,W), expected by SpykeTorch Filter
 
-#         # 0) Originals: RGB and the grayscale fed to DoG
-#         fig0, ax0 = plt.subplots(1, 2, figsize=(6.5, 3.5))
-#         ax0[0].imshow(np.array(rgb))
-#         ax0[0].set_title(f"[{cname}] Original (RGB)")
-#         ax0[0].axis("off")
-#         ax0[1].imshow(np.array(gray), cmap=cmap)
-#         ax0[1].set_title("Grayscale (input to DoG)")
-#         ax0[1].axis("off")
-#         fig0.tight_layout()
-#         plt.show()
-#         plt.close(fig0)
+        with torch.no_grad():
+            dog = dog_filter(t4)                                # (1,C,H,W)
+            dog_n = sf.local_normalization(dog, 8)              # (1,C,H,W)
+            spikes = s1.temporal_transform(dog_n).sign().byte() # (T,C,H,W)
 
-#         # 1) DoG channels (up to max_dog_ch)
-#         C = min(dog_np.shape[0], max_dog_ch)
-#         side = int(np.ceil(np.sqrt(C)))
-#         fig1, axes1 = plt.subplots(side, side, figsize=(3*side, 3*side))
-#         axes1 = np.atleast_2d(axes1)
-#         for k in range(side*side):
-#             ax = axes1.flat[k]
-#             ax.axis("off")
-#             if k < C:
-#                 ax.imshow(dog_np[k], cmap=cmap, interpolation="nearest")
-#                 ax.set_title(f"DoG ch {k}", fontsize=9)
-#         fig1.suptitle(f"[{cname}] DoG normalized channels", fontsize=12)
-#         fig1.tight_layout(rect=[0,0,1,0.95])
-#         plt.show()
-#         plt.close(fig1)
+            # This is the exact first tensor created inside forward() before conv1.
+            conv1_input = sf.pad(spikes.float(), (2, 2, 2, 2), 0) # (T,C,H+4,W+4)
 
-#         # 2) All 30 timesteps as a grid (spike maps summed over channels)
-#         T = spikes_sum.shape[0]
-#         side_t = int(np.ceil(np.sqrt(T)))
-#         fig2, axes2 = plt.subplots(side_t, side_t, figsize=(2.4*side_t, 2.4*side_t))
-#         axes2 = np.atleast_2d(axes2)
-#         vmin, vmax = 0, max(1, int(spikes_sum.max()))
-#         for t_idx in range(side_t*side_t):
-#             ax = axes2.flat[t_idx]
-#             ax.axis("off")
-#             if t_idx < T:
-#                 ax.imshow(spikes_sum[t_idx], cmap=cmap, interpolation="nearest",
-#                           vmin=vmin, vmax=vmax)
-#                 ax.set_title(f"t={t_idx}", fontsize=8)
-#         fig2.suptitle(f"[{cname}] Spike maps over 30 timesteps (sum over channels)", fontsize=12)
-#         fig2.tight_layout(rect=[0,0,1,0.95])
-#         plt.show()
-#         plt.close(fig2)
+            dog_np = dog_n.squeeze(0).cpu().numpy()
+            conv1_np = conv1_input.cpu().numpy()
 
-# # ---- Run it ----
-# # Expects ETH_train.dataset, dog_filter, s1 to exist
-# show_eth_samples_after_dog_and_timesteps(ETH_train.dataset, n_per_class=1, max_dog_ch=8)
-# # Expects ETH_train.dataset, dog_filter, s1 to exist
-# show_eth_samples_after_dog_and_timesteps(ETH_test.dataset, n_per_class=1, max_dog_ch=8)
+        print(
+            f"[{cname}] {path}\n"
+            f"  DoG normalized shape: {tuple(dog_n.shape)}\n"
+            f"  S1 spike shape before model padding: {tuple(spikes.shape)}\n"
+            f"  Exact conv1 input shape after padding: {tuple(conv1_input.shape)}"
+        )
+
+        # 0) Originals: RGB and grayscale fed to DoG.
+        fig0, ax0 = plt.subplots(1, 2, figsize=(6.5, 3.5))
+        ax0[0].imshow(np.array(rgb))
+        ax0[0].set_title(f"[{cname}] Original RGB")
+        ax0[0].axis("off")
+        ax0[1].imshow(np.array(gray), cmap=cmap)
+        ax0[1].set_title("Grayscale input to DoG")
+        ax0[1].axis("off")
+        fig0.tight_layout()
+        plt.show()
+        plt.close(fig0)
+
+        # 1) Normalized DoG channels before latency coding.
+        C_total = dog_np.shape[0]
+        C = C_total if max_dog_ch is None else min(C_total, max_dog_ch)
+        fig1, axes1 = plt.subplots(1, C, figsize=(3.2 * C, 3.2), squeeze=False)
+        for ch in range(C):
+            ax = axes1[0, ch]
+            ax.imshow(dog_np[ch], cmap=cmap, interpolation="nearest")
+            ax.set_title(f"DoG ch {ch}")
+            ax.axis("off")
+        fig1.suptitle(f"[{cname}] Normalized DoG before latency coding", fontsize=12)
+        fig1.tight_layout(rect=[0, 0, 1, 0.9])
+        plt.show()
+        plt.close(fig1)
+
+        # 2) Exact conv1 input: padded spike maps for each channel and timestep.
+        T, C_model, _, _ = conv1_np.shape
+        C_plot = C_model if max_dog_ch is None else min(C_model, max_dog_ch)
+        for ch in range(C_plot):
+            side_t = int(np.ceil(np.sqrt(T)))
+            fig2, axes2 = plt.subplots(
+                side_t,
+                side_t,
+                figsize=(2.2 * side_t, 2.2 * side_t),
+                squeeze=False,
+            )
+            for t_idx in range(side_t * side_t):
+                ax = axes2.flat[t_idx]
+                ax.axis("off")
+                if t_idx < T:
+                    ax.imshow(
+                        conv1_np[t_idx, ch],
+                        cmap=cmap,
+                        interpolation="nearest",
+                        vmin=0,
+                        vmax=1,
+                    )
+                    ax.set_title(f"t={t_idx}", fontsize=8)
+            fig2.suptitle(
+                f"[{cname}] Exact conv1 input: padded spikes, channel {ch}",
+                fontsize=12,
+            )
+            fig2.tight_layout(rect=[0, 0, 1, 0.95])
+            plt.show()
+            plt.close(fig2)
+
+# ---- Run it ----
+# Expects ETH_train.dataset, ETH_test.dataset, dog_filter, and s1 to exist.
+show_eth_samples_after_dog_and_timesteps(ETH_train.dataset, n_per_class=1)
+show_eth_samples_after_dog_and_timesteps(ETH_test.dataset, n_per_class=1)
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Training
