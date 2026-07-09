@@ -1537,6 +1537,88 @@ for ax in axes:
 plt.tight_layout()
 plt.show()
 
+# ----------------------------------------------------------
+# 6) Noise-level performance plots for noisy test filenames
+#    Expected filename pattern: car1-066-027-0.68.jpg
+# ----------------------------------------------------------
+import os
+import re
+
+def get_noise_levels_from_dataset(dataset_like):
+    """
+    Parse decimal noise levels from ImageFolder sample filenames.
+    Example: car1-066-027-0.68.jpg -> 0.68
+
+    Returns an array with one level per sample. Samples without a decimal
+    suffix get np.nan, so clean test sets are handled gracefully.
+    """
+    imagefolder = unwrap_imagefolder(dataset_like)
+    levels = []
+    for path, _ in imagefolder.samples:
+        stem = os.path.splitext(os.path.basename(path))[0]
+        match = re.search(r"-(\d+\.\d+)$", stem)
+        levels.append(float(match.group(1)) if match else np.nan)
+    return np.array(levels, dtype=float)
+
+def plot_accuracy_by_noise_level(y_true, y_pred, noise_levels, class_names, title):
+    y_true = np.asarray(y_true)
+    y_pred = np.asarray(y_pred)
+    noise_levels = np.asarray(noise_levels, dtype=float)
+
+    valid = ~np.isnan(noise_levels)
+    if not valid.any():
+        print(f"{title}: no decimal noise levels found in filenames; skipping noise plot.")
+        return
+
+    levels = np.array(sorted(np.unique(noise_levels[valid])))
+    overall_acc = []
+    counts = []
+    class_acc = {c: [] for c in range(len(class_names))}
+
+    print(f"\n{title} - accuracy by noise level")
+    for level in levels:
+        mask = valid & np.isclose(noise_levels, level)
+        acc = accuracy_score(y_true[mask], y_pred[mask])
+        overall_acc.append(acc)
+        counts.append(int(mask.sum()))
+        print(f"  noise={level:.2f} | n={mask.sum():4d} | acc={acc:.3f}")
+
+        for c in range(len(class_names)):
+            cmask = mask & (y_true == c)
+            class_acc[c].append(accuracy_score(y_true[cmask], y_pred[cmask]) if cmask.any() else np.nan)
+
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+
+    axes[0].plot(levels, overall_acc, marker="o", linewidth=2)
+    axes[0].set_title(title)
+    axes[0].set_xlabel("Noise level")
+    axes[0].set_ylabel("Accuracy")
+    axes[0].set_ylim(0, 1.02)
+    axes[0].grid(alpha=0.3)
+    for x, y, n in zip(levels, overall_acc, counts):
+        axes[0].annotate(f"n={n}", (x, y), textcoords="offset points", xytext=(0, 8),
+                         ha="center", fontsize=8)
+
+    for c, cname in enumerate(class_names):
+        axes[1].plot(levels, class_acc[c], marker="o", linewidth=2, label=cname)
+    axes[1].set_title(f"{title} by class")
+    axes[1].set_xlabel("Noise level")
+    axes[1].set_ylabel("Class accuracy")
+    axes[1].set_ylim(0, 1.02)
+    axes[1].grid(alpha=0.3)
+    axes[1].legend()
+
+    plt.tight_layout()
+    plt.show()
+
+noise_levels = get_noise_levels_from_dataset(test_dataset)
+plot_accuracy_by_noise_level(pooled_yte, y_pred_pooled, noise_levels, classes,
+                             "Linear SVM on POOLED Conv3")
+plot_accuracy_by_noise_level(unpooled_yte, y_pred_unpooled, noise_levels, classes,
+                             "Linear SVM on UNPOOLED Conv3")
+plot_accuracy_by_noise_level(conv3g_yte, y_pred_conv3g, noise_levels, classes,
+                             "Linear SVM on Conv3-GLOBAL")
+
 # %% [code] {"execution":{"iopub.status.busy":"2025-12-13T13:54:28.961334Z","iopub.execute_input":"2025-12-13T13:54:28.961677Z","iopub.status.idle":"2025-12-13T13:54:38.540928Z","shell.execute_reply.started":"2025-12-13T13:54:28.961658Z","shell.execute_reply":"2025-12-13T13:54:38.540122Z"},"jupyter":{"outputs_hidden":false}}
 # ===================== Classification =====================
 
@@ -1572,11 +1654,9 @@ def get_performance(X, y, predictions):
 print("SVM train performance:", get_performance(train_X, train_y, predict_train))
 print("SVM test  performance:", get_performance(test_X, test_y,  predict_test))
 
-# ----------------- Confusion matrix (4 classes) -----------------
-# Make sure this order matches ETH_train.dataset.classes
-class_names = ["car", "cow", "cup", "pear"]
-# class_names = ["cow", "dog", "horse"]
-# class_names = ["car", "cow]
+# ----------------- Confusion matrix -----------------
+# Keep display order aligned with ImageFolder label indices.
+class_names = unwrap_imagefolder(ETH_train_used).classes
 
 cm = confusion_matrix(test_y, predict_test)
 print("\nConfusion matrix:")
@@ -1654,11 +1734,9 @@ from sklearn.metrics import confusion_matrix
 import numpy as np
 
 # ----------------------------------
-# class names (3-class or 4-class)
+# class names from ImageFolder label order
 # ----------------------------------
-# class_names = ["car", "cow"]  
-# class_names = ["cow", "dog", "horse"]
-class_names = ["car", "cow", "cup", "pear"]   # change if needed
+class_names = unwrap_imagefolder(ETH_train_used).classes
 num_classes = len(class_names)
 
 # ----------------------------------
@@ -1698,6 +1776,15 @@ print(header)
 for i in range(num_classes):
     row_str = "   ".join([f"{cm[i, j]:10d}" for j in range(num_classes)])
     print(f"True {class_names[i]:6}  {row_str}")
+
+# ----------------- Noise-level curves for old SVM + Logistic Regression -----------------
+# These use the same feature representation as train_X/test_X:
+# Conv3 potentials -> global max over H,W -> flatten time and channels.
+noise_levels_old = get_noise_levels_from_dataset(ETH_test)
+plot_accuracy_by_noise_level(test_y, predict_test, noise_levels_old, class_names,
+                             "Old Linear SVM: time-flattened Conv3 global-max features")
+plot_accuracy_by_noise_level(test_y, predict_test_lr, noise_levels_old, class_names,
+                             "Logistic Regression: time-flattened Conv3 global-max features")
 
 # %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2025-12-13T13:55:00.130843Z","iopub.execute_input":"2025-12-13T13:55:00.131171Z","iopub.status.idle":"2025-12-13T13:55:00.576332Z","shell.execute_reply.started":"2025-12-13T13:55:00.131152Z","shell.execute_reply":"2025-12-13T13:55:00.575711Z"}}
 import matplotlib.pyplot as plt
