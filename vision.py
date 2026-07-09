@@ -284,6 +284,7 @@ def build_eth_datasets(mode: str, use_noisy_test: bool = False):
 
 # ---- build datasets + loaders ----
 ETH_train, ETH_test, class_names = build_eth_datasets(DATASET_MODE, use_noisy_test=USE_NOISY_TEST)
+class_names = ETH_train.dataset.classes
 
 # If memory permits, one-batch loaders. Otherwise set batch_size=256.
 ETH_loader     = DataLoader(ETH_train, batch_size=len(ETH_train), shuffle=False)
