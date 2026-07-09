@@ -1585,7 +1585,12 @@ def plot_accuracy_by_noise_level(y_true, y_pred, noise_levels, class_names, titl
 
         for c in range(len(class_names)):
             cmask = mask & (y_true == c)
-            class_acc[c].append(accuracy_score(y_true[cmask], y_pred[cmask]) if cmask.any() else np.nan)
+            c_acc = accuracy_score(y_true[cmask], y_pred[cmask]) if cmask.any() else np.nan
+            class_acc[c].append(c_acc)
+            if cmask.any():
+                print(f"    {class_names[c]:>10s}: n={cmask.sum():4d} | acc={c_acc:.3f}")
+            else:
+                print(f"    {class_names[c]:>10s}: n=   0 | acc=nan")
 
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
