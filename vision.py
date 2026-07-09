@@ -696,10 +696,12 @@ import os
 import glob
 import torch
 
+RESET_TRAINING = False
+
 print("=== RESETTING TRAINING STATE ===")
 
 # ---- remove saved checkpoints ----
-for f in ["saved_l1.net", "saved_l2.net", "saved_l3.net"]:
+for f in (["saved_l1.net", "saved_l2.net", "saved_l3.net"] if RESET_TRAINING else []):
     if os.path.exists(f):
         os.remove(f)
         print("Removed:", f)
@@ -707,7 +709,7 @@ for f in ["saved_l1.net", "saved_l2.net", "saved_l3.net"]:
         print("Not found (ok):", f)
 
 # ---- remove convergence log CSVs ----
-if os.path.isdir("convergence"):
+if RESET_TRAINING and os.path.isdir("convergence"):
     csvs = glob.glob("convergence/*.csv")
     if not csvs:
         print("No CSV logs in 'convergence' (ok).")
@@ -759,7 +761,8 @@ def _convergence_C(layer: torch.nn.Module) -> float:
 
 # ---------------- training with CSV logging ----------------
 def train_layer(model, loader, layer_idx: int, total_epochs: int, save_path: str,
-                save_every: int = 10, stop_C: float = 0.01, log_dir: str = "convergence"):
+                save_every: int = 10, stop_C: float = 0.01, log_dir: str = "convergence",
+                start_epoch: int = 0):
     """
     STDP train a given layer; after each epoch:
       - compute C_l
@@ -795,12 +798,13 @@ def train_layer(model, loader, layer_idx: int, total_epochs: int, save_path: str
             mean_ep = sum(epoch_times) / len(epoch_times)
             eta_secs = (total_epochs - epoch) * mean_ep
 
+            absolute_epoch = start_epoch + epoch
             C = _convergence_C(_layer_module(model, layer_idx))
-            giter = epoch * iters_per_epoch
+            giter = absolute_epoch * iters_per_epoch
             print(f"Epoch {epoch:3d} | it≈{giter:6d} | C_{layer_idx}={C:.6f} | "
                   f"Epoch: {_fmt_td(ep_dur)} | Elapsed: {_fmt_td(elapsed)} | ETA: {_fmt_td(eta_secs)}")
 
-            wr.writerow([giter, epoch, f"{C:.8f}"])
+            wr.writerow([giter, absolute_epoch, f"{C:.8f}"])
             f.flush()
 
             if (epoch % save_every == 0) or (epoch == total_epochs):
@@ -816,33 +820,118 @@ def train_layer(model, loader, layer_idx: int, total_epochs: int, save_path: str
           "| Total:", _fmt_td(time.time() - start_ts))
     print(f"Final checkpoint → {save_path} | Log → {log_file}")
 
-# ---------------- run training (creates CSVs) ----------------
-print("Training the first layer")
-if os.path.isfile("/kaggle/input/multi-choice/CCCP_vision/saved_l1.net"):
-    visionmodule.load_state_dict(torch.load("/kaggle/input/multi-choice/CCCP_vision/saved_l1.net"))
-    print("Loaded existing checkpoint: saved_l1.net (skipping training).")
-else:
-    train_layer(visionmodule, ETH_loader, layer_idx=1,
-                total_epochs=100, save_path="saved_l1.net",
-                save_every=10, stop_C=0.001, log_dir="convergence")
+# ---------------- resume-aware training (creates/appends CSVs) ----------------
+TRAIN_PLAN = {
+    1: {"epochs": 100, "save_path": "saved_l1.net", "stop_C": 0.001},
+    2: {"epochs": 200, "save_path": "saved_l2.net", "stop_C": 0.001},
+    3: {"epochs": 300, "save_path": "saved_l3.net", "stop_C": 0.001},
+}
 
-print("\nTraining the second layer")
-if os.path.isfile("/kaggle/input/multi-choice/CCCP_vision/saved_l2.net"):
-    visionmodule.load_state_dict(torch.load("/kaggle/input/multi-choice/CCCP_vision/saved_l2.net"))
-    print("Loaded existing checkpoint: saved_l2.net (skipping training).")
-else:
-    train_layer(visionmodule, ETH_loader, layer_idx=2,
-                total_epochs=200, save_path="saved_l2.net",
-                save_every=10, stop_C=0.001, log_dir="convergence")
+def _torch_load_state(path):
+    try:
+        return torch.load(path, map_location="cuda" if torch.cuda.is_available() else "cpu", weights_only=True)
+    except TypeError:
+        return torch.load(path, map_location="cuda" if torch.cuda.is_available() else "cpu")
 
-print("\nTraining the third layer")
-if os.path.isfile("/kaggle/input/multi-choice/CCCP_vision/saved_l3.net"):
-    visionmodule.load_state_dict(torch.load("/kaggle/input/multi-choice/CCCP_vision/saved_l3.net"))
-    print("Loaded existing checkpoint: saved_l3.net (skipping training).")
-else:
-    train_layer(visionmodule, ETH_loader, layer_idx=3,
-                total_epochs=300, save_path="saved_l3.net",
-                save_every=10, stop_C=0.001, log_dir="convergence")
+def load_best_available_checkpoint(model, train_plan):
+    """
+    Load the newest local checkpoint available. This is safest when a run was
+    interrupted while retraining an earlier layer and older deeper checkpoints
+    still exist from a previous run.
+    """
+    candidates = []
+    for layer_idx, cfg in train_plan.items():
+        path = cfg["save_path"]
+        if os.path.isfile(path):
+            candidates.append((os.path.getmtime(path), layer_idx, path))
+
+    if candidates:
+        _, layer_idx, path = max(candidates)
+        model.load_state_dict(_torch_load_state(path))
+        if use_cuda:
+            model.cuda()
+        print(f"Loaded newest local checkpoint: {path}")
+        return layer_idx, path
+
+    print("No local checkpoint found; starting from current initialized model.")
+    return 0, None
+
+def layer_convergence_report(model, train_plan):
+    print("\nCurrent convergence:")
+    report = {}
+    for layer_idx in sorted(train_plan.keys()):
+        C = _convergence_C(_layer_module(model, layer_idx))
+        stop_C = train_plan[layer_idx]["stop_C"]
+        converged = C < stop_C
+        report[layer_idx] = {"C": C, "converged": converged}
+        status = "converged" if converged else "not converged"
+        print(f"  Layer {layer_idx}: C_{layer_idx}={C:.6f} | stop_C={stop_C} | {status}")
+    return report
+
+def last_logged_epoch(layer_idx, log_dir="convergence"):
+    log_file = os.path.join(log_dir, f"conv{layer_idx}_convergence.csv")
+    if not os.path.isfile(log_file):
+        return 0
+
+    last_epoch = 0
+    with open(log_file, "r") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            try:
+                last_epoch = max(last_epoch, int(float(row.get("epoch", 0))))
+            except (TypeError, ValueError):
+                pass
+    return last_epoch
+
+def resume_train_layers(model, loader, train_plan, save_every=10, log_dir="convergence"):
+    load_best_available_checkpoint(model, train_plan)
+    report = layer_convergence_report(model, train_plan)
+
+    for layer_idx in sorted(train_plan.keys()):
+        cfg = train_plan[layer_idx]
+        C = report[layer_idx]["C"]
+        stop_C = cfg["stop_C"]
+        save_path = cfg["save_path"]
+        completed_epochs = last_logged_epoch(layer_idx, log_dir=log_dir)
+        remaining_epochs = max(0, cfg["epochs"] - completed_epochs)
+
+        print(f"\n=== Resume check: Layer {layer_idx} ===")
+        print(f"Target epochs={cfg['epochs']} | logged epochs={completed_epochs} | remaining={remaining_epochs}")
+        if C < stop_C and os.path.isfile(save_path):
+            print(f"Skipping layer {layer_idx}; checkpoint exists and C_{layer_idx}={C:.6f} < {stop_C}.")
+            continue
+
+        if C < stop_C and not os.path.isfile(save_path):
+            print(f"Layer {layer_idx} is already converged but {save_path} is missing; saving current state.")
+            torch.save(model.state_dict(), save_path)
+            continue
+
+        if remaining_epochs <= 0:
+            print(f"Layer {layer_idx} is not converged, but the planned epoch budget is exhausted.")
+            print("Increase TRAIN_PLAN[layer]['epochs'] if you want to keep training this layer.")
+            continue
+
+        print(f"Continuing layer {layer_idx}; C_{layer_idx}={C:.6f} >= {stop_C}.")
+        train_layer(
+            model,
+            loader,
+            layer_idx=layer_idx,
+            total_epochs=remaining_epochs,
+            save_path=save_path,
+            save_every=save_every,
+            stop_C=stop_C,
+            log_dir=log_dir,
+            start_epoch=completed_epochs,
+        )
+
+        # Save and reload after each layer so the next layer starts from the latest state.
+        torch.save(model.state_dict(), save_path)
+        model.load_state_dict(_torch_load_state(save_path))
+        if use_cuda:
+            model.cuda()
+        report = layer_convergence_report(model, train_plan)
+
+resume_train_layers(visionmodule, ETH_loader, TRAIN_PLAN, save_every=10, log_dir="convergence")
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Convergance Plot
