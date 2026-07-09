@@ -1624,6 +1624,275 @@ plot_accuracy_by_noise_level(unpooled_yte, y_pred_unpooled, noise_levels, classe
 plot_accuracy_by_noise_level(conv3g_yte, y_pred_conv3g, noise_levels, classes,
                              "Linear SVM on Conv3-GLOBAL")
 
+# ----------------------------------------------------------
+# 7) Clean-to-noisy Conv3 feature drift plots
+#    Pairs clean images with noisy variants:
+#      clean: car1-066-027.png
+#      noisy: car1-066-027-0.68.jpg
+# ----------------------------------------------------------
+from torchvision.datasets import ImageFolder
+from sklearn.manifold import TSNE
+
+def _dataset_root(dataset_like):
+    return unwrap_imagefolder(dataset_like).root
+
+def _paired_test_roots(dataset_like):
+    """
+    Infer clean/noisy sibling test folders from the active test dataset.
+    Works when root is either .../test or .../test_noisy.
+    """
+    root = _dataset_root(dataset_like)
+    parent = os.path.dirname(root)
+    name = os.path.basename(root)
+    if name == "test_noisy":
+        clean_root = os.path.join(parent, "test")
+        noisy_root = root
+    elif name == "test":
+        clean_root = root
+        noisy_root = os.path.join(parent, "test_noisy")
+    else:
+        raise ValueError(f"Expected test root to end with 'test' or 'test_noisy', got: {root}")
+    if not os.path.isdir(clean_root):
+        raise FileNotFoundError(f"Clean test folder not found: {clean_root}")
+    if not os.path.isdir(noisy_root):
+        raise FileNotFoundError(f"Noisy test folder not found: {noisy_root}")
+    return clean_root, noisy_root
+
+def _clean_key_from_path(path):
+    return os.path.splitext(os.path.basename(path))[0]
+
+def _noisy_key_and_level_from_path(path):
+    stem = os.path.splitext(os.path.basename(path))[0]
+    match = re.search(r"-(\d+\.\d+)$", stem)
+    if match is None:
+        return None, np.nan
+    return stem[:match.start()], float(match.group(1))
+
+def _sample_metadata(dataset_like, noisy=False):
+    imagefolder = unwrap_imagefolder(dataset_like)
+    rows = []
+    for i, (path, label) in enumerate(imagefolder.samples):
+        if noisy:
+            key, level = _noisy_key_and_level_from_path(path)
+        else:
+            key, level = _clean_key_from_path(path), np.nan
+        rows.append({
+            "index": i,
+            "path": path,
+            "key": key,
+            "label": label,
+            "noise": level,
+            "class_name": imagefolder.classes[label],
+        })
+    return rows
+
+def build_clean_noisy_pair_datasets(reference_test_dataset):
+    clean_root, noisy_root = _paired_test_roots(reference_test_dataset)
+    clean_ds = sp_utils.CacheDataset(ImageFolder(root=clean_root, transform=s1))
+    noisy_ds = sp_utils.CacheDataset(ImageFolder(root=noisy_root, transform=s1))
+
+    clean_if = unwrap_imagefolder(clean_ds)
+    noisy_if = unwrap_imagefolder(noisy_ds)
+    if clean_if.classes != noisy_if.classes:
+        raise ValueError(f"Class order mismatch: clean={clean_if.classes}, noisy={noisy_if.classes}")
+    return clean_ds, noisy_ds
+
+def paired_conv3_global_feature_drift(model, reference_test_dataset, max_pairs_per_class=None):
+    clean_ds, noisy_ds = build_clean_noisy_pair_datasets(reference_test_dataset)
+    clean_meta_all = _sample_metadata(clean_ds, noisy=False)
+    noisy_meta_all = _sample_metadata(noisy_ds, noisy=True)
+
+    clean_by_key = {m["key"]: m for m in clean_meta_all}
+    noisy_meta = [m for m in noisy_meta_all if m["key"] in clean_by_key]
+
+    if max_pairs_per_class is not None:
+        kept_clean_counts = {}
+        allowed_keys = set()
+        for m in clean_meta_all:
+            c = m["label"]
+            kept_clean_counts.setdefault(c, 0)
+            if kept_clean_counts[c] < max_pairs_per_class:
+                allowed_keys.add(m["key"])
+                kept_clean_counts[c] += 1
+        noisy_meta = [m for m in noisy_meta if m["key"] in allowed_keys]
+
+    clean_keys = sorted({m["key"] for m in noisy_meta})
+    clean_meta = [clean_by_key[k] for k in clean_keys]
+
+    clean_indices = [m["index"] for m in clean_meta]
+    noisy_indices = [m["index"] for m in noisy_meta]
+
+    clean_subset = torch.utils.data.Subset(clean_ds, clean_indices)
+    noisy_subset = torch.utils.data.Subset(noisy_ds, noisy_indices)
+
+    print(f"\nExtracting clean/noisy paired Conv3-GLOBAL features")
+    print(f"  clean roots: {_dataset_root(clean_ds)}")
+    print(f"  noisy roots: {_dataset_root(noisy_ds)}")
+    print(f"  clean images paired: {len(clean_subset)}")
+    print(f"  noisy variants paired: {len(noisy_subset)}")
+
+    X_clean, y_clean = extract_features_conv3_global(clean_subset, model)
+    X_noisy, y_noisy = extract_features_conv3_global(noisy_subset, model)
+
+    clean_lookup = {m["key"]: i for i, m in enumerate(clean_meta)}
+    noisy_to_clean = np.array([clean_lookup[m["key"]] for m in noisy_meta])
+    noise_levels_pair = np.array([m["noise"] for m in noisy_meta], dtype=float)
+
+    return {
+        "X_clean": l2_normalize_safe(X_clean),
+        "y_clean": y_clean,
+        "clean_meta": clean_meta,
+        "X_noisy": l2_normalize_safe(X_noisy),
+        "y_noisy": y_noisy,
+        "noisy_meta": noisy_meta,
+        "noisy_to_clean": noisy_to_clean,
+        "noise_levels": noise_levels_pair,
+        "class_names": unwrap_imagefolder(clean_ds).classes,
+    }
+
+def _project_features_for_drift(X_clean, X_noisy, method="pca", random_state=0):
+    X = np.vstack([X_clean, X_noisy])
+    if method == "pca":
+        reducer = PCA(n_components=2, random_state=random_state)
+        emb = reducer.fit_transform(X)
+    elif method == "tsne":
+        start = PCA(n_components=min(50, X.shape[1], X.shape[0] - 1), random_state=random_state).fit_transform(X)
+        perplexity = min(30, max(5, (X.shape[0] - 1) // 3))
+        reducer = TSNE(n_components=2, perplexity=perplexity, init="pca",
+                       learning_rate="auto", random_state=random_state)
+        emb = reducer.fit_transform(start)
+    elif method == "umap":
+        try:
+            import umap
+        except ImportError:
+            print("UMAP is not installed; skipping UMAP plot. Install with: pip install umap-learn")
+            return None, None
+        reducer = umap.UMAP(n_components=2, random_state=random_state)
+        emb = reducer.fit_transform(X)
+    else:
+        raise ValueError("method must be 'pca', 'tsne', or 'umap'")
+
+    n_clean = len(X_clean)
+    return emb[:n_clean], emb[n_clean:]
+
+def plot_clean_to_noisy_feature_drift(pair_data, method="pca", max_arrows=250, random_state=0):
+    clean_emb, noisy_emb = _project_features_for_drift(
+        pair_data["X_clean"], pair_data["X_noisy"], method=method, random_state=random_state
+    )
+    if clean_emb is None:
+        return
+
+    y_clean = pair_data["y_clean"]
+    y_noisy = pair_data["y_noisy"]
+    noisy_to_clean = pair_data["noisy_to_clean"]
+    noise_levels_pair = pair_data["noise_levels"]
+    class_names = pair_data["class_names"]
+
+    colors = plt.cm.tab10(np.linspace(0, 1, len(class_names)))
+    fig, ax = plt.subplots(figsize=(9, 7))
+
+    # Clean class clusters.
+    for c, cname in enumerate(class_names):
+        mask = y_clean == c
+        ax.scatter(clean_emb[mask, 0], clean_emb[mask, 1],
+                   s=55, color=colors[c], marker="o", edgecolors="black",
+                   linewidths=0.5, label=f"clean {cname}")
+        if mask.any():
+            center = clean_emb[mask].mean(axis=0)
+            ax.text(center[0], center[1], cname, fontsize=11, weight="bold",
+                    ha="center", va="center",
+                    bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="0.5", alpha=0.75))
+
+    # Noisy variants, colored by true class and faded by noise level.
+    for c in range(len(class_names)):
+        mask = y_noisy == c
+        ax.scatter(noisy_emb[mask, 0], noisy_emb[mask, 1],
+                   s=22, color=colors[c], marker="x", alpha=0.55)
+
+    rng = np.random.default_rng(random_state)
+    arrow_indices = np.arange(len(noisy_emb))
+    if len(arrow_indices) > max_arrows:
+        arrow_indices = rng.choice(arrow_indices, size=max_arrows, replace=False)
+
+    levels = sorted(np.unique(noise_levels_pair[~np.isnan(noise_levels_pair)]))
+    max_level = max(levels) if levels else 1.0
+    min_level = min(levels) if levels else 0.0
+    denom = max(max_level - min_level, 1e-8)
+
+    for i in arrow_indices:
+        src = clean_emb[noisy_to_clean[i]]
+        dst = noisy_emb[i]
+        level_alpha = 0.15 + 0.45 * ((noise_levels_pair[i] - min_level) / denom)
+        ax.annotate(
+            "",
+            xy=dst,
+            xytext=src,
+            arrowprops=dict(arrowstyle="->", color=colors[y_noisy[i]], alpha=level_alpha, lw=0.8),
+        )
+
+    ax.set_title(f"Conv3-GLOBAL clean-to-noisy feature drift ({method.upper()})")
+    ax.set_xlabel(f"{method.upper()} 1")
+    ax.set_ylabel(f"{method.upper()} 2")
+    ax.grid(alpha=0.25)
+    ax.legend(loc="best", fontsize=8)
+    plt.tight_layout()
+    plt.show()
+
+def plot_noise_centroid_drift(pair_data, method="pca", random_state=0):
+    clean_emb, noisy_emb = _project_features_for_drift(
+        pair_data["X_clean"], pair_data["X_noisy"], method=method, random_state=random_state
+    )
+    if clean_emb is None:
+        return
+
+    y_clean = pair_data["y_clean"]
+    y_noisy = pair_data["y_noisy"]
+    noise_levels_pair = pair_data["noise_levels"]
+    class_names = pair_data["class_names"]
+    levels = np.array(sorted(np.unique(noise_levels_pair[~np.isnan(noise_levels_pair)])))
+    colors = plt.cm.tab10(np.linspace(0, 1, len(class_names)))
+
+    fig, ax = plt.subplots(figsize=(9, 7))
+    for c, cname in enumerate(class_names):
+        clean_center = clean_emb[y_clean == c].mean(axis=0)
+        ax.scatter(clean_center[0], clean_center[1], s=120, color=colors[c],
+                   edgecolors="black", marker="o", label=f"{cname} clean")
+        last = clean_center
+        for level in levels:
+            mask = (y_noisy == c) & np.isclose(noise_levels_pair, level)
+            if not mask.any():
+                continue
+            center = noisy_emb[mask].mean(axis=0)
+            ax.plot([last[0], center[0]], [last[1], center[1]], color=colors[c], linewidth=2, alpha=0.8)
+            ax.scatter(center[0], center[1], s=70, color=colors[c], marker="x")
+            ax.text(center[0], center[1], f"{level:.2f}", fontsize=8)
+            last = center
+
+    ax.set_title(f"Class centroid drift across noise levels ({method.upper()})")
+    ax.set_xlabel(f"{method.upper()} 1")
+    ax.set_ylabel(f"{method.upper()} 2")
+    ax.grid(alpha=0.25)
+    ax.legend(loc="best", fontsize=8)
+    plt.tight_layout()
+    plt.show()
+
+pair_data = paired_conv3_global_feature_drift(
+    visionmodule,
+    test_dataset,
+    max_pairs_per_class=None,   # set to e.g. 12 if the arrow plot is too crowded
+)
+
+plot_clean_to_noisy_feature_drift(pair_data, method="pca", max_arrows=300)
+plot_noise_centroid_drift(pair_data, method="pca")
+
+# t-SNE is slower but often clearer for cluster drift.
+plot_clean_to_noisy_feature_drift(pair_data, method="tsne", max_arrows=300)
+plot_noise_centroid_drift(pair_data, method="tsne")
+
+# Optional: uncomment if umap-learn is installed.
+# plot_clean_to_noisy_feature_drift(pair_data, method="umap", max_arrows=300)
+# plot_noise_centroid_drift(pair_data, method="umap")
+
 # %% [code] {"execution":{"iopub.status.busy":"2025-12-13T13:54:28.961334Z","iopub.execute_input":"2025-12-13T13:54:28.961677Z","iopub.status.idle":"2025-12-13T13:54:38.540928Z","shell.execute_reply.started":"2025-12-13T13:54:28.961658Z","shell.execute_reply":"2025-12-13T13:54:38.540122Z"},"jupyter":{"outputs_hidden":false}}
 # ===================== Classification =====================
 
