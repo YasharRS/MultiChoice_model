@@ -1166,7 +1166,7 @@ def summarize_spikes_and_potentials(spk_4d, pot_4d):
 
 # ---------- 3) Main visualization per class ----------
 with torch.no_grad():
-    for lbl, idx in idx_per_class.items():
+    for lbl, idx in {}.items():  # old compact grid disabled; see dashboard below
         cname = class_names[lbl]
         img_path, _ = ETH_train.dataset.samples[idx]
 
@@ -1266,6 +1266,194 @@ with torch.no_grad():
         plt.suptitle(f"Intermediate responses for class '{cname}' (S1 → L1 → L2 → L3)", fontsize=14)
         plt.tight_layout()
         plt.show()
+
+# %% [markdown] {"jupyter":{"outputs_hidden":false}}
+# ### Intermediate Response Dashboard
+
+# %% [code] {"jupyter":{"outputs_hidden":false}}
+# This replaces the old compact 3x4 grid with a more readable diagnostic.
+# It shows spatial activity, spike timing, dominant channels, and layer statistics.
+
+def pick_one_sample_per_class(imagefolder):
+    idx_per_class = {}
+    for i, (_, lbl) in enumerate(imagefolder.samples):
+        if lbl not in idx_per_class:
+            idx_per_class[lbl] = i
+        if len(idx_per_class) == len(imagefolder.classes):
+            break
+    return idx_per_class
+
+def layer_stats(name, spk, pot=None):
+    spk_f = spk.float()
+    total_positions = spk_f.numel()
+    total_spikes = float(spk_f.sum().item())
+    stats = {
+        "name": name,
+        "shape": tuple(spk.shape),
+        "spikes": total_spikes,
+        "spike_rate": total_spikes / max(1, total_positions),
+        "active_channels": int((spk_f.sum(dim=(0, 2, 3)) > 0).sum().item()),
+    }
+    if pot is not None:
+        pot_f = pot.float()
+        stats["pot_max"] = float(pot_f.max().item())
+        stats["pot_mean"] = float(pot_f.mean().item())
+    else:
+        stats["pot_max"] = np.nan
+        stats["pot_mean"] = np.nan
+    return stats
+
+def activity_map(spk):
+    return spk.float().sum(dim=(0, 1)).detach().cpu().numpy()
+
+def spike_timeline(spk):
+    return spk.float().sum(dim=(1, 2, 3)).detach().cpu().numpy()
+
+def channel_spike_counts(spk):
+    return spk.float().sum(dim=(0, 2, 3)).detach().cpu().numpy()
+
+def top_channel_maps(spk, top_k=4):
+    counts = channel_spike_counts(spk)
+    top_k = min(top_k, len(counts))
+    top_idx = np.argsort(counts)[-top_k:][::-1]
+    maps = [spk.float()[:, ch].sum(dim=0).detach().cpu().numpy() for ch in top_idx]
+    return top_idx, counts[top_idx], maps
+
+def forward_intermediate_responses(model, x):
+    """
+    x is one transformed S1 sample from ETH_train[idx], shape (T,C,H,W).
+    L1 uses model.forward so the same input padding is applied.
+    L2/L3 then follow the same pooling/padding path explicitly.
+    """
+    spk1, pot1 = model(x, 1)
+
+    pooled2 = sf.pad(sf.pooling(spk1, 7, 6), (1, 1, 1, 1))
+    pot2_raw = model.conv2(pooled2)
+    spk2, pot2 = sf.fire(pot2_raw, model.conv2_t, True)
+
+    pooled3 = sf.pad(sf.pooling(spk2, 2, 2), (2, 2, 2, 2))
+    pot3_raw = model.conv3(pooled3)
+    spk3, pot3 = sf.fire(pot3_raw, model.conv3_t, True)
+
+    return {
+        "S1": {"spk": x, "pot": None},
+        "L1": {"spk": spk1, "pot": pot1},
+        "L2": {"spk": spk2, "pot": pot2},
+        "L3": {"spk": spk3, "pot": pot3},
+    }
+
+def plot_intermediate_dashboard(dataset, model, idx_per_class=None, top_k_channels=4):
+    imagefolder = unwrap_imagefolder(dataset)
+    class_names = imagefolder.classes
+    if idx_per_class is None:
+        idx_per_class = pick_one_sample_per_class(imagefolder)
+
+    print("Picked indices per class:", idx_per_class)
+    model.eval()
+
+    with torch.no_grad():
+        for lbl, idx in idx_per_class.items():
+            cname = class_names[lbl]
+            img_path, _ = imagefolder.samples[idx]
+            orig = Image.open(img_path).convert("RGB")
+
+            x, _ = dataset[idx]
+            x = x.cuda() if torch.cuda.is_available() else x
+            responses = forward_intermediate_responses(model, x)
+
+            layer_names = ["S1", "L1", "L2", "L3"]
+            stats = [layer_stats(name, responses[name]["spk"], responses[name]["pot"]) for name in layer_names]
+
+            fig = plt.figure(figsize=(18, 14))
+            gs = fig.add_gridspec(5, 6, height_ratios=[1.1, 1.0, 1.0, 1.0, 1.25])
+
+            ax_orig = fig.add_subplot(gs[0, 0])
+            ax_orig.imshow(orig)
+            ax_orig.set_title(f"{cname}\nOriginal")
+            ax_orig.axis("off")
+
+            for j, name in enumerate(layer_names):
+                ax = fig.add_subplot(gs[0, j + 1])
+                im = ax.imshow(activity_map(responses[name]["spk"]), cmap="magma")
+                ax.set_title(f"{name} spatial activity\nsum over T,C")
+                ax.axis("off")
+                fig.colorbar(im, ax=ax, fraction=0.045, pad=0.03)
+
+            ax_time = fig.add_subplot(gs[1, :3])
+            for name in layer_names:
+                ax_time.plot(spike_timeline(responses[name]["spk"]), marker="o", linewidth=1.5, label=name)
+            ax_time.set_title("Spike timing by layer")
+            ax_time.set_xlabel("Timestep")
+            ax_time.set_ylabel("Total spikes")
+            ax_time.grid(alpha=0.3)
+            ax_time.legend()
+
+            ax_ch = fig.add_subplot(gs[1, 3:])
+            width = 0.2
+            offsets = np.linspace(-0.3, 0.3, len(layer_names))
+            for offset, name in zip(offsets, layer_names):
+                counts = channel_spike_counts(responses[name]["spk"])
+                top = np.sort(counts)[-min(top_k_channels, len(counts)):][::-1]
+                xs = np.arange(len(top)) + offset
+                ax_ch.bar(xs, top, width=width, label=name)
+            ax_ch.set_title(f"Top {top_k_channels} channel spike counts")
+            ax_ch.set_xlabel("Rank among channels")
+            ax_ch.set_ylabel("Spikes")
+            ax_ch.set_xticks(np.arange(top_k_channels))
+            ax_ch.set_xticklabels([f"#{i+1}" for i in range(top_k_channels)])
+            ax_ch.grid(axis="y", alpha=0.3)
+            ax_ch.legend()
+
+            for row_idx, name in enumerate(["L1", "L2", "L3"], start=2):
+                top_idx, top_counts, maps = top_channel_maps(responses[name]["spk"], top_k=top_k_channels)
+                label_ax = fig.add_subplot(gs[row_idx, 0])
+                label_ax.axis("off")
+                label_ax.text(
+                    0.02, 0.5,
+                    f"{name}\nmost active\nchannels",
+                    fontsize=11,
+                    fontweight="bold",
+                    va="center",
+                )
+                for k, (ch, count, m) in enumerate(zip(top_idx, top_counts, maps), start=1):
+                    ax = fig.add_subplot(gs[row_idx, k])
+                    im = ax.imshow(m, cmap="viridis")
+                    ax.set_title(f"ch {ch}\nspikes={count:.0f}", fontsize=9)
+                    ax.axis("off")
+                    fig.colorbar(im, ax=ax, fraction=0.045, pad=0.03)
+
+            ax_table = fig.add_subplot(gs[2:5, 5])
+            ax_table.axis("off")
+            table_rows = []
+            for s in stats:
+                table_rows.append([
+                    s["name"],
+                    str(s["shape"]),
+                    f"{s['spikes']:.0f}",
+                    f"{100*s['spike_rate']:.2f}%",
+                    f"{s['active_channels']}",
+                    "n/a" if np.isnan(s["pot_max"]) else f"{s['pot_max']:.2f}",
+                ])
+            table = ax_table.table(
+                cellText=table_rows,
+                colLabels=["Layer", "shape", "spikes", "rate", "active C", "max pot"],
+                loc="center",
+                cellLoc="center",
+            )
+            table.auto_set_font_size(False)
+            table.set_fontsize(7)
+            table.scale(1.15, 1.4)
+            ax_table.set_title("Layer summary", fontsize=11, fontweight="bold")
+
+            fig.suptitle(
+                f"Intermediate response dashboard for class '{cname}'",
+                fontsize=15,
+                fontweight="bold",
+            )
+            plt.tight_layout()
+            plt.show()
+
+plot_intermediate_dashboard(ETH_train, visionmodule, top_k_channels=4)
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # TODO: add reset to train again
