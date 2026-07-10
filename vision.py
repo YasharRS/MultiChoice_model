@@ -226,6 +226,128 @@ filter = utils.Filter(kernels, padding = 6, thresholds = 50)
 s1 = S1Transform(filter)
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
+# ### Model Schema and Important Parameters
+
+# %% [code] {"jupyter":{"outputs_hidden":false}}
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch
+
+def plot_model_schema():
+    """
+    Visual summary of the preprocessing, STDP convolutional stack, and
+    downstream feature/classifier path used in this experiment.
+    """
+    stages = [
+        ("Input image", "RGB/gray ETH image"),
+        ("S1 / DoG", "gray -> DoG\n2 channels\npadding=6\nthreshold=50"),
+        ("Latency spikes", "Intensity2Latency\nT=30\nbinary spikes"),
+        ("Model input", "zero pad\n(2,2,2,2)"),
+        ("Conv1 + STDP", "2 -> 4\nk=5\nthr=10\nWTA k=5,r=3"),
+        ("Pool1", "7x7\nstride=6\npad=1"),
+        ("Conv2 + STDP", "4 -> 400\nk=16\nthr=60\nWTA k=8,r=1"),
+        ("Pool2", "2x2\nstride=2\npad=2"),
+        ("Conv3 + STDP", "400 -> 400\nk=5\nthr=2\nWTA k=8,r=1"),
+        ("Features", "Conv3 potentials\ntime reduce\nspatial global max\n400-D"),
+        ("Classifier", "Linear SVM\nLogReg"),
+    ]
+
+    fig, ax = plt.subplots(figsize=(22, 4.8))
+    ax.set_xlim(0, len(stages))
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+
+    colors = [
+        "#f3f4f6", "#dbeafe", "#e0f2fe", "#fef3c7", "#dcfce7",
+        "#f3f4f6", "#dcfce7", "#f3f4f6", "#dcfce7", "#fae8ff", "#fee2e2",
+    ]
+
+    for i, ((title, detail), color) in enumerate(zip(stages, colors)):
+        x, y, w, h = i + 0.08, 0.25, 0.84, 0.5
+        box = FancyBboxPatch(
+            (x, y), w, h,
+            boxstyle="round,pad=0.03,rounding_size=0.03",
+            linewidth=1.2,
+            edgecolor="#374151",
+            facecolor=color,
+        )
+        ax.add_patch(box)
+        ax.text(x + w / 2, y + h * 0.68, title, ha="center", va="center",
+                fontsize=10, fontweight="bold")
+        ax.text(x + w / 2, y + h * 0.38, detail, ha="center", va="center",
+                fontsize=8)
+        if i < len(stages) - 1:
+            ax.annotate(
+                "",
+                xy=(i + 1.03, 0.5),
+                xytext=(i + 0.93, 0.5),
+                arrowprops=dict(arrowstyle="->", lw=1.5, color="#374151"),
+            )
+
+    ax.set_title("Vision Module Pipeline: DoG Spikes -> STDP Conv Stack -> Classical Classifier",
+                 fontsize=14, fontweight="bold", pad=16)
+    plt.tight_layout()
+    plt.show()
+
+def plot_model_parameter_summary():
+    """
+    Compact table of the important fixed hyperparameters currently used by
+    visionmoduleETHSELECTED and S1Transform.
+    """
+    rows = [
+        ["Preprocess", "grayscale", "convert non-L images to L"],
+        ["Preprocess", "pixel scale", "ToTensor() * 255"],
+        ["DoG", "kernels", "DoGKernel(7,1,2), DoGKernel(7,2,1)"],
+        ["DoG", "padding / threshold", "padding=6, thresholds=50"],
+        ["S1 latency", "timesteps", "30"],
+        ["S1 output", "shape idea", "(T, 2, H, W) binary spikes"],
+        ["Model input", "padding", "sf.pad(input, (2,2,2,2), 0)"],
+        ["Conv1", "channels / kernel / threshold", "2 -> 4, kernel=5, threshold=10"],
+        ["Conv1 STDP", "a+ / a-", "0.000004 / -0.000003"],
+        ["Conv1 WTA", "k / r", "5 / 3"],
+        ["Pool1", "kernel / stride / pad", "7 / 6 / 1"],
+        ["Conv2", "channels / kernel / threshold", "4 -> 400, kernel=16, threshold=60"],
+        ["Conv2 STDP", "a+ / a-", "0.00004 / -0.00003"],
+        ["Conv2 WTA", "k / r", "8 / 1"],
+        ["Pool2", "kernel / stride / pad", "2 / 2 / 2"],
+        ["Conv3", "channels / kernel / threshold", "400 -> 400, kernel=5, threshold=2"],
+        ["Conv3 STDP", "a+ / a-", "0.0004 / -0.0003"],
+        ["Conv3 WTA", "k / r", "8 / 1"],
+        ["Learning rate cap", "max a+", "0.15"],
+        ["Official features", "classifier input", "Conv3 global max, 400-D"],
+    ]
+
+    fig, ax = plt.subplots(figsize=(13, 8))
+    ax.axis("off")
+    table = ax.table(
+        cellText=rows,
+        colLabels=["Part", "Parameter", "Value"],
+        loc="center",
+        cellLoc="left",
+        colLoc="left",
+        colWidths=[0.18, 0.28, 0.54],
+    )
+    table.auto_set_font_size(False)
+    table.set_fontsize(9)
+    table.scale(1, 1.45)
+
+    for (row, col), cell in table.get_celld().items():
+        cell.set_edgecolor("#d1d5db")
+        if row == 0:
+            cell.set_facecolor("#111827")
+            cell.set_text_props(color="white", weight="bold")
+        elif row % 2 == 0:
+            cell.set_facecolor("#f9fafb")
+        else:
+            cell.set_facecolor("white")
+
+    ax.set_title("Important Model and Preprocessing Parameters", fontsize=14, fontweight="bold", pad=18)
+    plt.tight_layout()
+    plt.show()
+
+plot_model_schema()
+plot_model_parameter_summary()
+
+# %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Dataset
 
 # %% [code] {"jupyter":{"outputs_hidden":false}}
