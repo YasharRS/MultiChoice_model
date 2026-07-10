@@ -1,6 +1,7 @@
+# %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # # Vision Module
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-08T14:56:52.247210Z","iopub.execute_input":"2026-07-08T14:56:52.247625Z","iopub.status.idle":"2026-07-08T14:58:10.108888Z","shell.execute_reply.started":"2026-07-08T14:56:52.247598Z","shell.execute_reply":"2026-07-08T14:58:10.108257Z"},"jupyter":{"outputs_hidden":true}}
+# %% [code]
 ###################################################################################
 # Reimplementation of the Digit Recognition Experiment Performed in:              #
 # https://www.sciencedirect.com/science/article/pii/S0893608017302903             #
@@ -40,7 +41,7 @@ use_cuda = True
 # TODO: 
 # show the best parameters for each class or add a function to handle this.
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-08T14:58:32.157806Z","iopub.execute_input":"2026-07-08T14:58:32.158700Z","iopub.status.idle":"2026-07-08T14:58:32.177156Z","shell.execute_reply.started":"2026-07-08T14:58:32.158669Z","shell.execute_reply":"2026-07-08T14:58:32.176274Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 class visionmoduleETHSELECTED(nn.Module):
     def __init__(self):
         super(visionmoduleETHSELECTED, self).__init__()
@@ -176,7 +177,7 @@ class visionmoduleETHSELECTED(nn.Module):
         if layer_idx == 3:
             self.stdp3(self.ctx["input_spikes"], self.ctx["potentials"], self.ctx["output_spikes"], self.ctx["winners"])
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-08T14:58:39.650553Z","iopub.execute_input":"2026-07-08T14:58:39.650800Z","iopub.status.idle":"2026-07-08T14:58:39.671410Z","shell.execute_reply.started":"2026-07-08T14:58:39.650783Z","shell.execute_reply":"2026-07-08T14:58:39.670476Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 def train_unsupervise(network, data, layer_idx):
     network.train()
     for i in range(len(data)):
@@ -227,7 +228,7 @@ s1 = S1Transform(filter)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Dataset
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-08T15:04:19.819420Z","iopub.execute_input":"2026-07-08T15:04:19.820262Z","iopub.status.idle":"2026-07-08T15:04:21.171418Z","shell.execute_reply.started":"2026-07-08T15:04:19.820233Z","shell.execute_reply":"2026-07-08T15:04:21.170657Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 # ================== Select dataset ==================
 from torchvision.datasets import ImageFolder
 from SpykeTorch import utils as sp_utils
@@ -264,7 +265,7 @@ def build_eth_datasets(mode: str, use_noisy_test: bool = False):
 
     elif mode == "4class":
         # ETH-80 4-class split
-        train_dir = "/kaggle/input/datasets/yasharrs/eth-animal/4-class/4-class/train"
+        train_dir = "/kaggle/input/datasets/yasharrs/eth-animal/4-class_trainnoisy/4-class_train+noisy"
         if use_noisy_test:
             # noisy test set
             test_dir = "/kaggle/input/datasets/yasharrs/eth-animal/4-class/4-class/test_noisy"
@@ -272,7 +273,7 @@ def build_eth_datasets(mode: str, use_noisy_test: bool = False):
             # (put the clean 3-class test path here if you have it)
             test_dir = "/kaggle/input/datasets/yasharrs/eth-animal/4-class/4-class/test"
             
-        class_names = ["cow", "car", "cup", "pear"]
+        class_names = ["car", "cow", "cup", "pear"]
 
     else:
         raise ValueError("Unknown DATASET_MODE. Use '2class', '3class', or '4class'.")
@@ -297,7 +298,7 @@ print("class_names (for confusion matrix etc.):", class_names)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # Now, Show me what you got ...
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-08T15:04:28.557688Z","iopub.execute_input":"2026-07-08T15:04:28.558437Z","iopub.status.idle":"2026-07-08T15:04:30.832592Z","shell.execute_reply.started":"2026-07-08T15:04:28.558412Z","shell.execute_reply":"2026-07-08T15:04:30.831358Z"},"jupyter":{"outputs_hidden":true}}
+# %% [code]
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
@@ -404,7 +405,7 @@ show_samples_with_filenames(
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Select the percentage and Count train/test samples
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-08T15:08:35.771987Z","iopub.execute_input":"2026-07-08T15:08:35.772780Z","iopub.status.idle":"2026-07-08T15:08:35.784823Z","shell.execute_reply.started":"2026-07-08T15:08:35.772753Z","shell.execute_reply":"2026-07-08T15:08:35.783855Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 # ===============================================
 # BALANCED SUBSET (IN-PLACE) + SAMPLE COUNTS
 # ===============================================
@@ -483,7 +484,7 @@ def get_labels(dataset):
 # APPLY SUBSET OR FULL TRAIN SET
 # =================================================
 
-PERCENT = 100
+PERCENT = 25
 
 if PERCENT < 100:
     make_balanced_inplace(ETH_train, percent=PERCENT)  # modifies ETH_train in-place
@@ -519,7 +520,7 @@ for idx, count in test_counts.items():
     print(f"{idx_to_class_test[idx]}: {count}")
 print("Total test size:", len(ETH_test))
 
-# %% [code] {"execution":{"iopub.status.busy":"2025-12-14T15:13:12.288522Z","iopub.execute_input":"2025-12-14T15:13:12.288770Z","iopub.status.idle":"2025-12-14T15:13:12.311287Z","shell.execute_reply.started":"2025-12-14T15:13:12.288753Z","shell.execute_reply":"2025-12-14T15:13:12.310515Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 # ===============================================
 # SHOW TRAINING IMAGE ORDER (LABELS IN ORDER)
 # ===============================================
@@ -550,8 +551,7 @@ show_training_order_from_samples(ETH_train)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Apply DoG and show timesteps
 
-# %% [code] {"execution":{"iopub.status.busy":"2025-12-14T15:13:12.311960Z","iopub.execute_input":"2025-12-14T15:13:12.312488Z","iopub.status.idle":"2025-12-14T15:13:12.331839Z","shell.execute_reply.started":"2025-12-14T15:13:12.312469Z","shell.execute_reply":"2025-12-14T15:13:12.331117Z"},"jupyter":{"outputs_hidden":false}}
-# ================== Display ETH-80 original + exact Conv1 input ==================
+# %% [code]
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
@@ -682,62 +682,61 @@ def show_eth_samples_after_dog_and_timesteps(
 show_eth_samples_after_dog_and_timesteps(ETH_train.dataset, n_per_class=1)
 show_eth_samples_after_dog_and_timesteps(ETH_test.dataset, n_per_class=1)
 
+
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Training
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Reset training
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2025-12-14T15:13:12.332568Z","iopub.execute_input":"2025-12-14T15:13:12.332807Z","iopub.status.idle":"2025-12-14T15:13:12.639204Z","shell.execute_reply.started":"2025-12-14T15:13:12.332791Z","shell.execute_reply":"2025-12-14T15:13:12.638469Z"}}
-# ============================================================
-# 🔥 RESET TRAINING: delete checkpoints + logs + reinit model
-# ============================================================
-import os
-import glob
-import torch
+# %% [code] {"jupyter":{"outputs_hidden":false}}
+# # ============================================================
+# # 🔥 RESET TRAINING: delete checkpoints + logs + reinit model
+# # ============================================================
+# import os
+# import glob
+# import torch
 
-RESET_TRAINING = False
+# print("=== RESETTING TRAINING STATE ===")
 
-print("=== RESETTING TRAINING STATE ===")
+# # ---- remove saved checkpoints ----
+# for f in ["saved_l1.net", "saved_l2.net", "saved_l3.net"]:
+#     if os.path.exists(f):
+#         os.remove(f)
+#         print("Removed:", f)
+#     else:
+#         print("Not found (ok):", f)
 
-# ---- remove saved checkpoints ----
-for f in (["saved_l1.net", "saved_l2.net", "saved_l3.net"] if RESET_TRAINING else []):
-    if os.path.exists(f):
-        os.remove(f)
-        print("Removed:", f)
-    else:
-        print("Not found (ok):", f)
+# # ---- remove convergence log CSVs ----
+# if os.path.isdir("convergence"):
+#     csvs = glob.glob("convergence/*.csv")
+#     if not csvs:
+#         print("No CSV logs in 'convergence' (ok).")
+#     for c in csvs:
+#         os.remove(c)
+#         print("Removed log:", c)
+# else:
+#     print("No 'convergence' folder found (ok).")
 
-# ---- remove convergence log CSVs ----
-if RESET_TRAINING and os.path.isdir("convergence"):
-    csvs = glob.glob("convergence/*.csv")
-    if not csvs:
-        print("No CSV logs in 'convergence' (ok).")
-    for c in csvs:
-        os.remove(c)
-        print("Removed log:", c)
-else:
-    print("No 'convergence' folder found (ok).")
+# # ---- reinitialize the model ----
+# try:
+#     visionmodule = visionmoduleETHSELECTED()
+#     if torch.cuda.is_available():
+#         visionmodule.cuda()
+#     print("Model reinitialized: visionmoduleETHSELECTED()")
+# except NameError as e:
+#     print("⚠️ visionmoduleETHSELECTED is not defined.")
+#     print("Make sure the class definition cell has been run above.")
+#     raise e
 
-# ---- reinitialize the model ----
-try:
-    visionmodule = visionmoduleETHSELECTED()
-    if torch.cuda.is_available():
-        visionmodule.cuda()
-    print("Model reinitialized: visionmoduleETHSELECTED()")
-except NameError as e:
-    print("⚠️ visionmoduleETHSELECTED is not defined.")
-    print("Make sure the class definition cell has been run above.")
-    raise e
+# print("=== RESET COMPLETE ===")
 
-print("=== RESET COMPLETE ===")
-
-# %% [code] {"execution":{"iopub.status.busy":"2025-12-14T15:13:12.640790Z","iopub.execute_input":"2025-12-14T15:13:12.640993Z","iopub.status.idle":"2025-12-14T15:13:12.733090Z","shell.execute_reply.started":"2025-12-14T15:13:12.640978Z","shell.execute_reply":"2025-12-14T15:13:12.732553Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 visionmodule = visionmoduleETHSELECTED()
 if use_cuda:
     visionmodule.cuda()
 
-# %% [code] {"execution":{"iopub.status.busy":"2025-12-14T15:13:12.733950Z","iopub.execute_input":"2025-12-14T15:13:12.734179Z","iopub.status.idle":"2025-12-14T15:13:14.060900Z","shell.execute_reply.started":"2025-12-14T15:13:12.734160Z","shell.execute_reply":"2025-12-14T15:13:14.060229Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code]
 # === Convergence logging + plotting ===
 import os, time, datetime, csv
 import numpy as np
@@ -761,8 +760,7 @@ def _convergence_C(layer: torch.nn.Module) -> float:
 
 # ---------------- training with CSV logging ----------------
 def train_layer(model, loader, layer_idx: int, total_epochs: int, save_path: str,
-                save_every: int = 10, stop_C: float = 0.01, log_dir: str = "convergence",
-                start_epoch: int = 0):
+                save_every: int = 10, stop_C: float = 0.01, log_dir: str = "convergence"):
     """
     STDP train a given layer; after each epoch:
       - compute C_l
@@ -798,13 +796,12 @@ def train_layer(model, loader, layer_idx: int, total_epochs: int, save_path: str
             mean_ep = sum(epoch_times) / len(epoch_times)
             eta_secs = (total_epochs - epoch) * mean_ep
 
-            absolute_epoch = start_epoch + epoch
             C = _convergence_C(_layer_module(model, layer_idx))
-            giter = absolute_epoch * iters_per_epoch
+            giter = epoch * iters_per_epoch
             print(f"Epoch {epoch:3d} | it≈{giter:6d} | C_{layer_idx}={C:.6f} | "
                   f"Epoch: {_fmt_td(ep_dur)} | Elapsed: {_fmt_td(elapsed)} | ETA: {_fmt_td(eta_secs)}")
 
-            wr.writerow([giter, absolute_epoch, f"{C:.8f}"])
+            wr.writerow([giter, epoch, f"{C:.8f}"])
             f.flush()
 
             if (epoch % save_every == 0) or (epoch == total_epochs):
@@ -820,123 +817,38 @@ def train_layer(model, loader, layer_idx: int, total_epochs: int, save_path: str
           "| Total:", _fmt_td(time.time() - start_ts))
     print(f"Final checkpoint → {save_path} | Log → {log_file}")
 
-# ---------------- resume-aware training (creates/appends CSVs) ----------------
-TRAIN_PLAN = {
-    1: {"epochs": 100, "save_path": "saved_l1.net", "stop_C": 0.001},
-    2: {"epochs": 200, "save_path": "saved_l2.net", "stop_C": 0.001},
-    3: {"epochs": 300, "save_path": "saved_l3.net", "stop_C": 0.001},
-}
+# ---------------- run training (creates CSVs) ----------------
+print("Training the first layer")
+if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l1.net-"):
+    visionmodule.load_state_dict(torch.load("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l1.net"))
+    print("Loaded existing checkpoint: saved_l1.net (skipping training).")
+else:
+    train_layer(visionmodule, ETH_loader, layer_idx=1,
+                total_epochs=100, save_path="saved_l1.net",
+                save_every=10, stop_C=0.001, log_dir="convergence")
 
-def _torch_load_state(path):
-    try:
-        return torch.load(path, map_location="cuda" if torch.cuda.is_available() else "cpu", weights_only=True)
-    except TypeError:
-        return torch.load(path, map_location="cuda" if torch.cuda.is_available() else "cpu")
+print("\nTraining the second layer")
+if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l2.net-"):
+    visionmodule.load_state_dict(torch.load("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l2.net"))
+    print("Loaded existing checkpoint: saved_l2.net (skipping training).")
+else:
+    train_layer(visionmodule, ETH_loader, layer_idx=2,
+                total_epochs=500, save_path="saved_l2.net",
+                save_every=10, stop_C=0.001, log_dir="convergence")
 
-def load_best_available_checkpoint(model, train_plan):
-    """
-    Load the newest local checkpoint available. This is safest when a run was
-    interrupted while retraining an earlier layer and older deeper checkpoints
-    still exist from a previous run.
-    """
-    candidates = []
-    for layer_idx, cfg in train_plan.items():
-        path = cfg["save_path"]
-        if os.path.isfile(path):
-            candidates.append((os.path.getmtime(path), layer_idx, path))
-
-    if candidates:
-        _, layer_idx, path = max(candidates)
-        model.load_state_dict(_torch_load_state(path))
-        if use_cuda:
-            model.cuda()
-        print(f"Loaded newest local checkpoint: {path}")
-        return layer_idx, path
-
-    print("No local checkpoint found; starting from current initialized model.")
-    return 0, None
-
-def layer_convergence_report(model, train_plan):
-    print("\nCurrent convergence:")
-    report = {}
-    for layer_idx in sorted(train_plan.keys()):
-        C = _convergence_C(_layer_module(model, layer_idx))
-        stop_C = train_plan[layer_idx]["stop_C"]
-        converged = C < stop_C
-        report[layer_idx] = {"C": C, "converged": converged}
-        status = "converged" if converged else "not converged"
-        print(f"  Layer {layer_idx}: C_{layer_idx}={C:.6f} | stop_C={stop_C} | {status}")
-    return report
-
-def last_logged_epoch(layer_idx, log_dir="convergence"):
-    log_file = os.path.join(log_dir, f"conv{layer_idx}_convergence.csv")
-    if not os.path.isfile(log_file):
-        return 0
-
-    last_epoch = 0
-    with open(log_file, "r") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            try:
-                last_epoch = max(last_epoch, int(float(row.get("epoch", 0))))
-            except (TypeError, ValueError):
-                pass
-    return last_epoch
-
-def resume_train_layers(model, loader, train_plan, save_every=10, log_dir="convergence"):
-    load_best_available_checkpoint(model, train_plan)
-    report = layer_convergence_report(model, train_plan)
-
-    for layer_idx in sorted(train_plan.keys()):
-        cfg = train_plan[layer_idx]
-        C = report[layer_idx]["C"]
-        stop_C = cfg["stop_C"]
-        save_path = cfg["save_path"]
-        completed_epochs = last_logged_epoch(layer_idx, log_dir=log_dir)
-        remaining_epochs = max(0, cfg["epochs"] - completed_epochs)
-
-        print(f"\n=== Resume check: Layer {layer_idx} ===")
-        print(f"Target epochs={cfg['epochs']} | logged epochs={completed_epochs} | remaining={remaining_epochs}")
-        if C < stop_C and os.path.isfile(save_path):
-            print(f"Skipping layer {layer_idx}; checkpoint exists and C_{layer_idx}={C:.6f} < {stop_C}.")
-            continue
-
-        if C < stop_C and not os.path.isfile(save_path):
-            print(f"Layer {layer_idx} is already converged but {save_path} is missing; saving current state.")
-            torch.save(model.state_dict(), save_path)
-            continue
-
-        if remaining_epochs <= 0:
-            print(f"Layer {layer_idx} is not converged, but the planned epoch budget is exhausted.")
-            print("Increase TRAIN_PLAN[layer]['epochs'] if you want to keep training this layer.")
-            continue
-
-        print(f"Continuing layer {layer_idx}; C_{layer_idx}={C:.6f} >= {stop_C}.")
-        train_layer(
-            model,
-            loader,
-            layer_idx=layer_idx,
-            total_epochs=remaining_epochs,
-            save_path=save_path,
-            save_every=save_every,
-            stop_C=stop_C,
-            log_dir=log_dir,
-            start_epoch=completed_epochs,
-        )
-
-        # Save and reload after each layer so the next layer starts from the latest state.
-        torch.save(model.state_dict(), save_path)
-        model.load_state_dict(_torch_load_state(save_path))
-        if use_cuda:
-            model.cuda()
-        report = layer_convergence_report(model, train_plan)
-
-resume_train_layers(visionmodule, ETH_loader, TRAIN_PLAN, save_every=10, log_dir="convergence")
+print("\nTraining the third layer")
+if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l3.net-"):
+    visionmodule.load_state_dict(torch.load("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l3.net"))
+    print("Loaded existing checkpoint: saved_l3.net (skipping training).")
+else:
+    train_layer(visionmodule, ETH_loader, layer_idx=3,
+                total_epochs=1000, save_path="saved_l3.net",
+                save_every=10, stop_C=0.001, log_dir="convergence")
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Convergance Plot
 
-# %% [code] {"execution":{"iopub.status.busy":"2025-12-14T15:13:14.061660Z","iopub.execute_input":"2025-12-14T15:13:14.061906Z","iopub.status.idle":"2025-12-14T15:13:14.699636Z","shell.execute_reply.started":"2025-12-14T15:13:14.061889Z","shell.execute_reply":"2025-12-14T15:13:14.699034Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 # ---------------- plotting utilities ----------------
 def _load_conv_csv(path):
     xs, ys = [], []
@@ -1039,199 +951,199 @@ plot_all_conv_weight_hists(visionmodule, bins=40)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Visualize the kernels
 
-# %% [code] {"execution":{"iopub.status.busy":"2025-12-14T15:13:14.704074Z","iopub.execute_input":"2025-12-14T15:13:14.704422Z","iopub.status.idle":"2025-12-14T15:13:14.707884Z","shell.execute_reply.started":"2025-12-14T15:13:14.704406Z","shell.execute_reply":"2025-12-14T15:13:14.707174Z"},"jupyter":{"outputs_hidden":false}}
-# # ====== KERNEL VISUALIZATION ======
-# import math, numpy as np, matplotlib.pyplot as plt
-# import torch
+# %% [code] {"jupyter":{"outputs_hidden":false}}
+# ====== KERNEL VISUALIZATION ======
+import math, numpy as np, matplotlib.pyplot as plt
+import torch
 
-# def _to_cpu_np(t: torch.Tensor):
-#     with torch.no_grad():
-#         return t.detach().float().cpu().numpy()
+def _to_cpu_np(t: torch.Tensor):
+    with torch.no_grad():
+        return t.detach().float().cpu().numpy()
 
-# def show_conv_kernels(conv, title="", in_channel_agg="mean", max_out=256, per_row=16):
-#     """
-#     conv.weight: (out_c, in_c, kh, kw)
-#     in_channel_agg: 'mean' | 'first'
-#     """
-#     W = _to_cpu_np(conv.weight)  # (O, I, H, W)
-#     O, I, H, Wk = W.shape
-#     Oshow = min(O, max_out)
-#     imgs = []
-#     for o in range(Oshow):
-#         if I == 1 or in_channel_agg == "mean":
-#             img = W[o].mean(axis=0)       # (H, W)
-#         elif in_channel_agg == "first":
-#             img = W[o, 0]                 # first in-channel
-#         else:
-#             img = W[o].mean(axis=0)
-#         imgs.append(img)
+def show_conv_kernels(conv, title="", in_channel_agg="mean", max_out=256, per_row=16):
+    """
+    conv.weight: (out_c, in_c, kh, kw)
+    in_channel_agg: 'mean' | 'first'
+    """
+    W = _to_cpu_np(conv.weight)  # (O, I, H, W)
+    O, I, H, Wk = W.shape
+    Oshow = min(O, max_out)
+    imgs = []
+    for o in range(Oshow):
+        if I == 1 or in_channel_agg == "mean":
+            img = W[o].mean(axis=0)       # (H, W)
+        elif in_channel_agg == "first":
+            img = W[o, 0]                 # first in-channel
+        else:
+            img = W[o].mean(axis=0)
+        imgs.append(img)
 
-#     cols = per_row
-#     rows = math.ceil(Oshow / cols)
-#     fig, axes = plt.subplots(rows, cols, figsize=(cols*1.6, rows*1.6))
-#     axes = np.atleast_2d(axes)
-#     vmin = min(img.min() for img in imgs)
-#     vmax = max(img.max() for img in imgs)
-#     for idx in range(rows*cols):
-#         ax = axes.flat[idx]
-#         ax.axis("off")
-#         if idx < Oshow:
-#             ax.imshow(imgs[idx], cmap="gray", vmin=vmin, vmax=vmax)
-#     fig.suptitle(title, fontsize=14)
-#     plt.tight_layout()
-#     plt.show()
+    cols = per_row
+    rows = math.ceil(Oshow / cols)
+    fig, axes = plt.subplots(rows, cols, figsize=(cols*1.6, rows*1.6))
+    axes = np.atleast_2d(axes)
+    vmin = min(img.min() for img in imgs)
+    vmax = max(img.max() for img in imgs)
+    for idx in range(rows*cols):
+        ax = axes.flat[idx]
+        ax.axis("off")
+        if idx < Oshow:
+            ax.imshow(imgs[idx], cmap="gray", vmin=vmin, vmax=vmax)
+    fig.suptitle(title, fontsize=14)
+    plt.tight_layout()
+    plt.show()
 
-# # --- call for your model ---
-# show_conv_kernels(visionmodule.conv1, title="Conv1 kernels (aggregated over in-ch)")
-# show_conv_kernels(visionmodule.conv2, title="Conv2 kernels (aggregated over in-ch)")
-# show_conv_kernels(visionmodule.conv3, title="Conv3 kernels (aggregated over in-ch)")
+# --- call for your model ---
+show_conv_kernels(visionmodule.conv1, title="Conv1 kernels (aggregated over in-ch)")
+show_conv_kernels(visionmodule.conv2, title="Conv2 kernels (aggregated over in-ch)")
+show_conv_kernels(visionmodule.conv3, title="Conv3 kernels (aggregated over in-ch)")
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Spikes and potentials
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2025-12-14T15:13:14.708745Z","iopub.execute_input":"2025-12-14T15:13:14.708965Z","iopub.status.idle":"2025-12-14T15:13:14.729218Z","shell.execute_reply.started":"2025-12-14T15:13:14.708944Z","shell.execute_reply":"2025-12-14T15:13:14.728565Z"}}
-# # ====== INTERMEDIATE RESPONSES (one sample per class, L1–L3) ======
-# import matplotlib.pyplot as plt
-# import numpy as np
-# import torch
-# from PIL import Image
+# %% [code] {"jupyter":{"outputs_hidden":false}}
+# ====== INTERMEDIATE RESPONSES (one sample per class, L1–L3) ======
+import matplotlib.pyplot as plt
+import numpy as np
+import torch
+from PIL import Image
 
-# visionmodule.eval()
+visionmodule.eval()
 
-# # ---------- 1) Pick one index per class ----------
-# idx_per_class = {}
-# for i, (_, lbl) in enumerate(ETH_train.dataset.samples):
-#     if lbl not in idx_per_class:
-#         idx_per_class[lbl] = i
-#     if len(idx_per_class) == len(ETH_train.dataset.classes):
-#         break
+# ---------- 1) Pick one index per class ----------
+idx_per_class = {}
+for i, (_, lbl) in enumerate(ETH_train.dataset.samples):
+    if lbl not in idx_per_class:
+        idx_per_class[lbl] = i
+    if len(idx_per_class) == len(ETH_train.dataset.classes):
+        break
 
-# print("Picked indices (per class):", idx_per_class)
-# class_names = ETH_train.dataset.classes
-
-
-# # ---------- 2) Helper to summarize spikes & potentials ----------
-# def summarize_spikes_and_potentials(spk_4d, pot_4d):
-#     """
-#     spk_4d, pot_4d: (T, C, H, W)
-
-#     Returns:
-#       spk_sum   : (H,W) spike density over time & channels
-#       spk_tlast : (H,W) spikes at last timestep, summed over channels
-#       pot_max   : (H,W) max membrane potential over time & channels
-#     """
-#     spk = spk_4d.float()  # (T,C,H,W)
-#     pot = pot_4d.float()
-
-#     spk_sum   = spk.sum(dim=0).sum(dim=0)                  # (H,W)
-#     spk_tlast = spk[-1].sum(dim=0)                         # (H,W)
-#     pot_max   = pot.max(dim=0).values.max(dim=0).values    # (H,W)
-
-#     return spk_sum.cpu().numpy(), spk_tlast.cpu().numpy(), pot_max.cpu().numpy()
+print("Picked indices (per class):", idx_per_class)
+class_names = ETH_train.dataset.classes
 
 
-# # ---------- 3) Main visualization per class ----------
-# with torch.no_grad():
-#     for lbl, idx in idx_per_class.items():
-#         cname = class_names[lbl]
-#         img_path, _ = ETH_train.dataset.samples[idx]
+# ---------- 2) Helper to summarize spikes & potentials ----------
+def summarize_spikes_and_potentials(spk_4d, pot_4d):
+    """
+    spk_4d, pot_4d: (T, C, H, W)
 
-#         # --- original RGB image (from disk) ---
-#         orig = Image.open(img_path).convert("RGB")
+    Returns:
+      spk_sum   : (H,W) spike density over time & channels
+      spk_tlast : (H,W) spikes at last timestep, summed over channels
+      pot_max   : (H,W) max membrane potential over time & channels
+    """
+    spk = spk_4d.float()  # (T,C,H,W)
+    pot = pot_4d.float()
 
-#         # --- cached S1 output (T,C,H,W) spikes ---
-#         x, _ = ETH_train[idx]          # (T,C,H,W) uint8 {0,1}
-#         x = x.cuda() if torch.cuda.is_available() else x
+    spk_sum   = spk.sum(dim=0).sum(dim=0)                  # (H,W)
+    spk_tlast = spk[-1].sum(dim=0)                         # (H,W)
+    pot_max   = pot.max(dim=0).values.max(dim=0).values    # (H,W)
 
-#         # ---- S1 summaries ----
-#         x_spk = x.float()
-#         s1_sum   = x_spk.sum(dim=0).sum(dim=0).cpu().numpy()   # (H,W)
-#         s1_tlast = x_spk[-1].sum(dim=0).cpu().numpy()          # (H,W)
+    return spk_sum.cpu().numpy(), spk_tlast.cpu().numpy(), pot_max.cpu().numpy()
 
-#         # ---- L1 forward ----
-#         spk1, pot1 = visionmodule(x, 1)   # (T,C1,H1,W1)
-#         l1_sum, l1_tlast, l1_potmax = summarize_spikes_and_potentials(spk1, pot1)
 
-#         # ---- L2 forward (manual pooling + conv2) ----
-#         pooled2 = sf.pad(sf.pooling(spk1, 7, 6), (1, 1, 1, 1))     # (T,C1,H',W')
-#         pot2_raw = visionmodule.conv2(pooled2)
-#         spk2, pot2 = sf.fire(pot2_raw, visionmodule.conv2_t, True) # (T,C2,H2,W2)
-#         l2_sum, l2_tlast, l2_potmax = summarize_spikes_and_potentials(spk2, pot2)
+# ---------- 3) Main visualization per class ----------
+with torch.no_grad():
+    for lbl, idx in idx_per_class.items():
+        cname = class_names[lbl]
+        img_path, _ = ETH_train.dataset.samples[idx]
 
-#         # ---- L3 forward (pool L2, then conv3 as in forward) ----
-#         pooled3 = sf.pad(sf.pooling(spk2, 2, 2), (2, 2, 2, 2))     # (T,C2,H'',W'')
-#         pot3_raw = visionmodule.conv3(pooled3)
-#         spk3, pot3 = sf.fire(pot3_raw, visionmodule.conv3_t, True) # (T,C3,H3,W3)
-#         l3_sum, l3_tlast, l3_potmax = summarize_spikes_and_potentials(spk3, pot3)
+        # --- original RGB image (from disk) ---
+        orig = Image.open(img_path).convert("RGB")
 
-#         # ---------- 4) Plotting (3×4 grid) ----------
-#         fig, axes = plt.subplots(3, 4, figsize=(14, 9))
+        # --- cached S1 output (T,C,H,W) spikes ---
+        x, _ = ETH_train[idx]          # (T,C,H,W) uint8 {0,1}
+        x = x.cuda() if torch.cuda.is_available() else x
 
-#         # Row 0: Original + early activity
-#         axes[0, 0].imshow(orig)
-#         axes[0, 0].set_title(f"Class: {cname}\nOriginal")
-#         axes[0, 0].axis("off")
+        # ---- S1 summaries ----
+        x_spk = x.float()
+        s1_sum   = x_spk.sum(dim=0).sum(dim=0).cpu().numpy()   # (H,W)
+        s1_tlast = x_spk[-1].sum(dim=0).cpu().numpy()          # (H,W)
 
-#         im01 = axes[0, 1].imshow(s1_sum, cmap="gray")
-#         axes[0, 1].set_title("S1 spikes\n(sum T & ch)")
-#         axes[0, 1].axis("off")
-#         fig.colorbar(im01, ax=axes[0, 1], fraction=0.046, pad=0.04)
+        # ---- L1 forward ----
+        spk1, pot1 = visionmodule(x, 1)   # (T,C1,H1,W1)
+        l1_sum, l1_tlast, l1_potmax = summarize_spikes_and_potentials(spk1, pot1)
 
-#         im02 = axes[0, 2].imshow(s1_tlast, cmap="gray")
-#         axes[0, 2].set_title("S1 spikes\n(last timestep)")
-#         axes[0, 2].axis("off")
-#         fig.colorbar(im02, ax=axes[0, 2], fraction=0.046, pad=0.04)
+        # ---- L2 forward (manual pooling + conv2) ----
+        pooled2 = sf.pad(sf.pooling(spk1, 7, 6), (1, 1, 1, 1))     # (T,C1,H',W')
+        pot2_raw = visionmodule.conv2(pooled2)
+        spk2, pot2 = sf.fire(pot2_raw, visionmodule.conv2_t, True) # (T,C2,H2,W2)
+        l2_sum, l2_tlast, l2_potmax = summarize_spikes_and_potentials(spk2, pot2)
 
-#         im03 = axes[0, 3].imshow(l1_potmax, cmap="gray")
-#         axes[0, 3].set_title("L1 potentials\n(max T & ch)")
-#         axes[0, 3].axis("off")
-#         fig.colorbar(im03, ax=axes[0, 3], fraction=0.046, pad=0.04)
+        # ---- L3 forward (pool L2, then conv3 as in forward) ----
+        pooled3 = sf.pad(sf.pooling(spk2, 2, 2), (2, 2, 2, 2))     # (T,C2,H'',W'')
+        pot3_raw = visionmodule.conv3(pooled3)
+        spk3, pot3 = sf.fire(pot3_raw, visionmodule.conv3_t, True) # (T,C3,H3,W3)
+        l3_sum, l3_tlast, l3_potmax = summarize_spikes_and_potentials(spk3, pot3)
 
-#         # Row 1: L1 & L2 spike maps
-#         im10 = axes[1, 0].imshow(l1_sum, cmap="gray")
-#         axes[1, 0].set_title("L1 spikes\n(sum T & ch)")
-#         axes[1, 0].axis("off")
-#         fig.colorbar(im10, ax=axes[1, 0], fraction=0.046, pad=0.04)
+        # ---------- 4) Plotting (3×4 grid) ----------
+        fig, axes = plt.subplots(3, 4, figsize=(14, 9))
 
-#         im11 = axes[1, 1].imshow(l1_tlast, cmap="gray")
-#         axes[1, 1].set_title("L1 spikes\n(last timestep)")
-#         axes[1, 1].axis("off")
-#         fig.colorbar(im11, ax=axes[1, 1], fraction=0.046, pad=0.04)
+        # Row 0: Original + early activity
+        axes[0, 0].imshow(orig)
+        axes[0, 0].set_title(f"Class: {cname}\nOriginal")
+        axes[0, 0].axis("off")
 
-#         im12 = axes[1, 2].imshow(l2_sum, cmap="gray")
-#         axes[1, 2].set_title("L2 spikes\n(sum T & ch)")
-#         axes[1, 2].axis("off")
-#         fig.colorbar(im12, ax=axes[1, 2], fraction=0.046, pad=0.04)
+        im01 = axes[0, 1].imshow(s1_sum, cmap="gray")
+        axes[0, 1].set_title("S1 spikes\n(sum T & ch)")
+        axes[0, 1].axis("off")
+        fig.colorbar(im01, ax=axes[0, 1], fraction=0.046, pad=0.04)
 
-#         im13 = axes[1, 3].imshow(l2_tlast, cmap="gray")
-#         axes[1, 3].set_title("L2 spikes\n(last timestep)")
-#         axes[1, 3].axis("off")
-#         fig.colorbar(im13, ax=axes[1, 3], fraction=0.046, pad=0.04)
+        im02 = axes[0, 2].imshow(s1_tlast, cmap="gray")
+        axes[0, 2].set_title("S1 spikes\n(last timestep)")
+        axes[0, 2].axis("off")
+        fig.colorbar(im02, ax=axes[0, 2], fraction=0.046, pad=0.04)
 
-#         # Row 2: deeper potentials + L3 activity
-#         im20 = axes[2, 0].imshow(l2_potmax, cmap="gray")
-#         axes[2, 0].set_title("L2 potentials\n(max T & ch)")
-#         axes[2, 0].axis("off")
-#         fig.colorbar(im20, ax=axes[2, 0], fraction=0.046, pad=0.04)
+        im03 = axes[0, 3].imshow(l1_potmax, cmap="gray")
+        axes[0, 3].set_title("L1 potentials\n(max T & ch)")
+        axes[0, 3].axis("off")
+        fig.colorbar(im03, ax=axes[0, 3], fraction=0.046, pad=0.04)
 
-#         im21 = axes[2, 1].imshow(l3_sum, cmap="gray")
-#         axes[2, 1].set_title("L3 spikes\n(sum T & ch)")
-#         axes[2, 1].axis("off")
-#         fig.colorbar(im21, ax=axes[2, 1], fraction=0.046, pad=0.04)
+        # Row 1: L1 & L2 spike maps
+        im10 = axes[1, 0].imshow(l1_sum, cmap="gray")
+        axes[1, 0].set_title("L1 spikes\n(sum T & ch)")
+        axes[1, 0].axis("off")
+        fig.colorbar(im10, ax=axes[1, 0], fraction=0.046, pad=0.04)
 
-#         im22 = axes[2, 2].imshow(l3_tlast, cmap="gray")
-#         axes[2, 2].set_title("L3 spikes\n(last timestep)")
-#         axes[2, 2].axis("off")
-#         fig.colorbar(im22, ax=axes[2, 2], fraction=0.046, pad=0.04)
+        im11 = axes[1, 1].imshow(l1_tlast, cmap="gray")
+        axes[1, 1].set_title("L1 spikes\n(last timestep)")
+        axes[1, 1].axis("off")
+        fig.colorbar(im11, ax=axes[1, 1], fraction=0.046, pad=0.04)
 
-#         im23 = axes[2, 3].imshow(l3_potmax, cmap="gray")
-#         axes[2, 3].set_title("L3 potentials\n(max T & ch)")
-#         axes[2, 3].axis("off")
-#         fig.colorbar(im23, ax=axes[2, 3], fraction=0.046, pad=0.04)
+        im12 = axes[1, 2].imshow(l2_sum, cmap="gray")
+        axes[1, 2].set_title("L2 spikes\n(sum T & ch)")
+        axes[1, 2].axis("off")
+        fig.colorbar(im12, ax=axes[1, 2], fraction=0.046, pad=0.04)
 
-#         plt.suptitle(f"Intermediate responses for class '{cname}' (S1 → L1 → L2 → L3)", fontsize=14)
-#         plt.tight_layout()
-#         plt.show()
+        im13 = axes[1, 3].imshow(l2_tlast, cmap="gray")
+        axes[1, 3].set_title("L2 spikes\n(last timestep)")
+        axes[1, 3].axis("off")
+        fig.colorbar(im13, ax=axes[1, 3], fraction=0.046, pad=0.04)
+
+        # Row 2: deeper potentials + L3 activity
+        im20 = axes[2, 0].imshow(l2_potmax, cmap="gray")
+        axes[2, 0].set_title("L2 potentials\n(max T & ch)")
+        axes[2, 0].axis("off")
+        fig.colorbar(im20, ax=axes[2, 0], fraction=0.046, pad=0.04)
+
+        im21 = axes[2, 1].imshow(l3_sum, cmap="gray")
+        axes[2, 1].set_title("L3 spikes\n(sum T & ch)")
+        axes[2, 1].axis("off")
+        fig.colorbar(im21, ax=axes[2, 1], fraction=0.046, pad=0.04)
+
+        im22 = axes[2, 2].imshow(l3_tlast, cmap="gray")
+        axes[2, 2].set_title("L3 spikes\n(last timestep)")
+        axes[2, 2].axis("off")
+        fig.colorbar(im22, ax=axes[2, 2], fraction=0.046, pad=0.04)
+
+        im23 = axes[2, 3].imshow(l3_potmax, cmap="gray")
+        axes[2, 3].set_title("L3 potentials\n(max T & ch)")
+        axes[2, 3].axis("off")
+        fig.colorbar(im23, ax=axes[2, 3], fraction=0.046, pad=0.04)
+
+        plt.suptitle(f"Intermediate responses for class '{cname}' (S1 → L1 → L2 → L3)", fontsize=14)
+        plt.tight_layout()
+        plt.show()
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # TODO: add reset to train again
@@ -1242,7 +1154,7 @@ plot_all_conv_weight_hists(visionmodule, bins=40)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Feature Space
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2025-12-13T13:53:31.587231Z","iopub.execute_input":"2025-12-13T13:53:31.587999Z","iopub.status.idle":"2025-12-13T13:53:49.980578Z","shell.execute_reply.started":"2025-12-13T13:53:31.587974Z","shell.execute_reply":"2025-12-13T13:53:49.979774Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 import numpy as np
 import matplotlib.pyplot as plt
 import torch
@@ -1482,7 +1394,7 @@ plt.show()
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### SVM
 
-# %% [code] {"execution":{"iopub.status.busy":"2025-12-13T13:54:04.186907Z","iopub.execute_input":"2025-12-13T13:54:04.187306Z","iopub.status.idle":"2025-12-13T13:54:28.960074Z","shell.execute_reply.started":"2025-12-13T13:54:04.187283Z","shell.execute_reply":"2025-12-13T13:54:28.959268Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 from sklearn.svm import LinearSVC
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, accuracy_score
@@ -1627,6 +1539,8 @@ for ax in axes:
 plt.tight_layout()
 plt.show()
 
+# %% [code]
+
 # ----------------------------------------------------------
 # 6) Noise-level performance plots for noisy test filenames
 #    Expected filename pattern: car1-066-027-0.68.jpg
@@ -1682,6 +1596,7 @@ def plot_accuracy_by_noise_level(y_true, y_pred, noise_levels, class_names, titl
             else:
                 print(f"    {class_names[c]:>10s}: n=   0 | acc=nan")
 
+    
     fig, axes = plt.subplots(1, 2, figsize=(14, 5))
 
     axes[0].plot(levels, overall_acc, marker="o", linewidth=2)
@@ -1714,6 +1629,8 @@ plot_accuracy_by_noise_level(unpooled_yte, y_pred_unpooled, noise_levels, classe
 plot_accuracy_by_noise_level(conv3g_yte, y_pred_conv3g, noise_levels, classes,
                              "Linear SVM on Conv3-GLOBAL")
 
+
+# %% [code]
 # ----------------------------------------------------------
 # 7) Clean-to-noisy Conv3 feature drift plots
 #    Pairs clean images with noisy variants:
@@ -1983,7 +1900,8 @@ plot_noise_centroid_drift(pair_data, method="tsne")
 # plot_clean_to_noisy_feature_drift(pair_data, method="umap", max_arrows=300)
 # plot_noise_centroid_drift(pair_data, method="umap")
 
-# %% [code] {"execution":{"iopub.status.busy":"2025-12-13T13:54:28.961334Z","iopub.execute_input":"2025-12-13T13:54:28.961677Z","iopub.status.idle":"2025-12-13T13:54:38.540928Z","shell.execute_reply.started":"2025-12-13T13:54:28.961658Z","shell.execute_reply":"2025-12-13T13:54:38.540122Z"},"jupyter":{"outputs_hidden":false}}
+
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 # ===================== Classification =====================
 
 # Get train data
@@ -2018,7 +1936,8 @@ def get_performance(X, y, predictions):
 print("SVM train performance:", get_performance(train_X, train_y, predict_train))
 print("SVM test  performance:", get_performance(test_X, test_y,  predict_test))
 
-# ----------------- Confusion matrix -----------------
+# ----------------- Confusion matrix (4 classes) -----------------
+# Make sure this order matches ETH_train.dataset.classes
 # Keep display order aligned with ImageFolder label indices.
 class_names = unwrap_imagefolder(ETH_train_used).classes
 
@@ -2031,7 +1950,7 @@ for i, row in enumerate(cm):
     row_str = "   ".join([f"{val:10d}" for val in row])
     print(f"True {class_names[i]:6}  {row_str}")
 
-# %% [code] {"execution":{"iopub.status.busy":"2025-12-13T13:54:42.708143Z","iopub.execute_input":"2025-12-13T13:54:42.708686Z","iopub.status.idle":"2025-12-13T13:54:43.204828Z","shell.execute_reply.started":"2025-12-13T13:54:42.708663Z","shell.execute_reply":"2025-12-13T13:54:43.204027Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
@@ -2092,7 +2011,7 @@ plt.show()
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### LogReg
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2025-12-13T13:54:50.672775Z","iopub.execute_input":"2025-12-13T13:54:50.673538Z","iopub.status.idle":"2025-12-13T13:54:56.257844Z","shell.execute_reply.started":"2025-12-13T13:54:50.673513Z","shell.execute_reply":"2025-12-13T13:54:56.253519Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
 import numpy as np
@@ -2146,11 +2065,13 @@ for i in range(num_classes):
 # Conv3 potentials -> global max over H,W -> flatten time and channels.
 noise_levels_old = get_noise_levels_from_dataset(ETH_test)
 plot_accuracy_by_noise_level(test_y, predict_test, noise_levels_old, class_names,
-                             "Old Linear SVM: time-flattened Conv3 global-max features")
+                                 "Old Linear SVM: time-flattened Conv3 global-max features")
 plot_accuracy_by_noise_level(test_y, predict_test_lr, noise_levels_old, class_names,
-                             "Logistic Regression: time-flattened Conv3 global-max features")
+                                 "Logistic Regression: time-flattened Conv3 global-max features")
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2025-12-13T13:55:00.130843Z","iopub.execute_input":"2025-12-13T13:55:00.131171Z","iopub.status.idle":"2025-12-13T13:55:00.576332Z","shell.execute_reply.started":"2025-12-13T13:55:00.131152Z","shell.execute_reply":"2025-12-13T13:55:00.575711Z"}}
+
+
+# %% [code] {"jupyter":{"outputs_hidden":false}}
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 
