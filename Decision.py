@@ -2423,6 +2423,19 @@ np.save("spike_counts_all.npy", spike_counts_all)
 np.save("rt_ms.npy", rt_ms)
 np.save("confidence.npy", confidence)
 np.save("evidence_sums_all.npy", evidence_sums_all)
+np.save("decision_spike_times_by_class.npy", np.array(spike_times, dtype=object), allow_pickle=True)
+np.save("decision_run_metadata.npy", np.array([{
+    "num_classes": int(NUM_CLASSES),
+    "n_images": int(N_images),
+    "t_levels": int(T_levels),
+    "dt_ms": float(dt_sim / ms),
+    "stim_on_ms": float(stim_on / ms),
+    "stim_off_ms": float(stim_off / ms),
+    "trial_runtime_ms": float(trial_runtime / ms),
+    "win_thr_spikes": int(win_thr_spikes),
+    "margin_thr": int(margin_thr),
+    "rt_bin_ms": float(rt_bin_ms),
+}], dtype=object), allow_pickle=True)
 
 try:
     import pandas as pd
@@ -2442,6 +2455,559 @@ try:
     print("Saved model_trial_metrics.csv")
 except Exception as e:
     print("Could not save model_trial_metrics.csv:", e)
+
+# %% [markdown] {"jupyter":{"outputs_hidden":false}}
+# # Decision Dynamics Diagnostics
+# 
+# These plots show the whole decision pipeline:
+# Conv3 evidence -> selective Wang pools -> competition through inhibition/NMDA -> choice, RT, and confidence.
+
+# %% [code] {"jupyter":{"outputs_hidden":false}}
+import os
+import shutil
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+
+def _load_if_needed(var_name, path, allow_pickle=False):
+    if var_name in globals():
+        return globals()[var_name]
+    return np.load(path, allow_pickle=allow_pickle)
+
+def _load_metadata_if_needed():
+    if "decision_metadata" in globals():
+        return decision_metadata
+    if os.path.exists("decision_run_metadata.npy"):
+        return np.load("decision_run_metadata.npy", allow_pickle=True).item()
+    return {
+        "stim_on_ms": 50.0,
+        "stim_off_ms": 2000.0,
+        "trial_runtime_ms": 3000.0,
+        "win_thr_spikes": 15,
+        "margin_thr": 5,
+        "rt_bin_ms": 5.0,
+    }
+
+decision_metadata = _load_metadata_if_needed()
+
+stim_arr_diag = _load_if_needed("stim_arr", "stim_all_CALIBRATED.npy").astype(np.float32)
+y_diag = _load_if_needed("y", "y_test_labels.npy").astype(int)
+decisions_diag = _load_if_needed("decisions", "decisions_all.npy").astype(int)
+spike_counts_diag = _load_if_needed("spike_counts_all", "spike_counts_all.npy").astype(int)
+rt_ms_diag = _load_if_needed("rt_ms", "rt_ms.npy").astype(np.float32)
+confidence_diag = _load_if_needed("confidence", "confidence.npy").astype(np.float32)
+evidence_sums_diag = _load_if_needed("evidence_sums_all", "evidence_sums_all.npy").astype(np.float32)
+class_names_diag = _load_if_needed("class_names", "class_names.npy", allow_pickle=True)
+if not isinstance(class_names_diag, list):
+    class_names_diag = class_names_diag.tolist()
+
+if "spike_times" in globals():
+    spike_times_diag = [np.asarray(s, dtype=np.float64) for s in spike_times]
+elif os.path.exists("decision_spike_times_by_class.npy"):
+    spike_times_diag = [
+        np.asarray(s, dtype=np.float64)
+        for s in np.load("decision_spike_times_by_class.npy", allow_pickle=True)
+    ]
+else:
+    spike_times_diag = None
+    print("[WARN] No spike-time file found. Summary plots work, but trial dynamics/videos need a fresh Wang run.")
+
+NUM_CLASSES_DIAG, N_IMAGES_DIAG, T_LEVELS_DIAG = stim_arr_diag.shape
+stim_on_ms_diag = float(decision_metadata["stim_on_ms"])
+stim_off_ms_diag = float(decision_metadata["stim_off_ms"])
+trial_runtime_ms_diag = float(decision_metadata["trial_runtime_ms"])
+win_thr_spikes_diag = int(decision_metadata.get("win_thr_spikes", 15))
+margin_thr_diag = int(decision_metadata.get("margin_thr", 5))
+
+def plot_decision_model_schema(class_names=class_names_diag):
+    """
+    Schematic of the full model path and the Wang recurrent decision circuit.
+    This is a conceptual diagram, not a literal neuron-by-neuron graph.
+    """
+    C = len(class_names)
+    fig, ax = plt.subplots(figsize=(13, 7))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+
+    def box(x, y, w, h, text, fc="#f7fbff", ec="#2b6cb0", size=10):
+        patch = FancyBboxPatch(
+            (x, y), w, h,
+            boxstyle="round,pad=0.02,rounding_size=0.02",
+            linewidth=1.6,
+            edgecolor=ec,
+            facecolor=fc,
+        )
+        ax.add_patch(patch)
+        ax.text(x + w/2, y + h/2, text, ha="center", va="center", fontsize=size)
+        return patch
+
+    def arrow(x1, y1, x2, y2, color="#2d3748", lw=1.8, style="-|>"):
+        ax.add_patch(FancyArrowPatch(
+            (x1, y1), (x2, y2),
+            arrowstyle=style,
+            mutation_scale=14,
+            linewidth=lw,
+            color=color,
+            connectionstyle="arc3,rad=0.0",
+        ))
+
+    box(0.03, 0.72, 0.16, 0.12, "Stimulus image\n(spike-coded input)", fc="#fffaf0", ec="#b7791f")
+    box(0.25, 0.72, 0.18, 0.12, "Vision model\nConv1 -> Conv2 -> Conv3", fc="#ebf8ff")
+    box(0.49, 0.72, 0.18, 0.12, "Selective Conv3\nneurons per class", fc="#e6fffa", ec="#2c7a7b")
+    box(0.73, 0.72, 0.20, 0.12, "Calibrated evidence\nPoisson rates (Hz)", fc="#f0fff4", ec="#2f855a")
+    arrow(0.19, 0.78, 0.25, 0.78)
+    arrow(0.43, 0.78, 0.49, 0.78)
+    arrow(0.67, 0.78, 0.73, 0.78)
+
+    # Wang pools
+    x0, x1 = 0.14, 0.62
+    y_top, y_bottom = 0.46, 0.22
+    pool_w, pool_h = 0.16, 0.10
+    xs = np.linspace(x0, x1, C)
+    pool_centers = []
+    for k, x in enumerate(xs):
+        label = f"D{k+1}\n{class_names[k]}"
+        box(x, y_top, pool_w, pool_h, label, fc="#edf2f7", ec="#4a5568")
+        pool_centers.append((x + pool_w/2, y_top + pool_h/2))
+        arrow(0.83, 0.72, x + pool_w/2, y_top + pool_h, color="#2f855a", lw=1.4)
+
+    box(0.32, y_bottom, 0.24, 0.11, "DN\nnon-selective excitatory pool", fc="#f7fafc", ec="#718096")
+    box(0.74, 0.33, 0.16, 0.14, "I\nshared inhibitory pool", fc="#fff5f5", ec="#c53030")
+
+    # Excitatory recurrence and inhibition
+    for cx, cy in pool_centers:
+        arrow(cx - 0.03, cy + 0.055, cx + 0.03, cy + 0.055, color="#805ad5", lw=1.6, style="<|-|>")
+        arrow(cx, cy - 0.05, 0.44, y_bottom + 0.11, color="#4a5568", lw=1.0)
+        arrow(cx + 0.04, cy, 0.74, 0.40, color="#c53030", lw=1.1)
+        arrow(0.74, 0.37, cx + 0.04, cy - 0.04, color="#c53030", lw=1.1)
+
+    box(0.34, 0.04, 0.30, 0.11, "Readout\nchoice = winning spike count\nRT = threshold crossing\nconfidence = count margin", fc="#faf5ff", ec="#6b46c1")
+    for cx, cy in pool_centers:
+        arrow(cx, y_top, 0.49, 0.15, color="#6b46c1", lw=1.0)
+
+    ax.text(
+        0.5, 0.94,
+        "Multiclass Wang 2002 decision circuit connected to Conv3 evidence",
+        ha="center", va="center", fontsize=15, fontweight="bold"
+    )
+    ax.text(
+        0.5, 0.89,
+        "Only D1/D2 is generalized to D1..DC; the recurrent competition remains Wang-style.",
+        ha="center", va="center", fontsize=10, color="#4a5568"
+    )
+    plt.tight_layout()
+    plt.show()
+
+def plot_decision_summary():
+    correct = decisions_diag == y_diag
+    C = NUM_CLASSES_DIAG
+
+    per_class_acc = []
+    per_class_n = []
+    for k in range(C):
+        mask = y_diag == k
+        per_class_n.append(int(mask.sum()))
+        per_class_acc.append(float(correct[mask].mean()) if np.any(mask) else np.nan)
+
+    count_margin = []
+    for i in range(len(y_diag)):
+        s = np.sort(spike_counts_diag[i])
+        count_margin.append(float(s[-1] - s[-2]) if C >= 2 else float(s[-1]))
+    count_margin = np.asarray(count_margin)
+
+    evidence_margin = []
+    for i in range(len(y_diag)):
+        s = np.sort(evidence_sums_diag[i])
+        evidence_margin.append(float(s[-1] - s[-2]) if C >= 2 else float(s[-1]))
+    evidence_margin = np.asarray(evidence_margin)
+
+    fig, axes = plt.subplots(2, 3, figsize=(17, 9))
+
+    ax = axes[0, 0]
+    ax.bar(np.arange(C), per_class_acc, color="C0")
+    ax.set_xticks(np.arange(C))
+    ax.set_xticklabels(class_names_diag, rotation=35, ha="right")
+    ax.set_ylim(0, 1)
+    ax.set_ylabel("Accuracy")
+    ax.set_title("Accuracy by true class")
+    for k, n in enumerate(per_class_n):
+        ax.text(k, per_class_acc[k] if np.isfinite(per_class_acc[k]) else 0, f"n={n}", ha="center", va="bottom", fontsize=8)
+
+    ax = axes[0, 1]
+    finite_rt = rt_ms_diag[np.isfinite(rt_ms_diag)]
+    if finite_rt.size:
+        ax.hist(finite_rt, bins=30, color="C1", alpha=0.85)
+        ax.axvline(np.nanmedian(rt_ms_diag), color="k", linestyle="--", label="median")
+        ax.legend()
+    ax.set_xlabel("RT from stimulus onset (ms)")
+    ax.set_ylabel("Trials")
+    ax.set_title("Reaction time distribution")
+
+    ax = axes[0, 2]
+    ax.hist(confidence_diag, bins=30, color="C2", alpha=0.85)
+    ax.set_xlabel("Confidence")
+    ax.set_ylabel("Trials")
+    ax.set_title("Confidence distribution")
+
+    ax = axes[1, 0]
+    colors = np.where(correct, "C2", "C3")
+    ax.scatter(evidence_margin, count_margin, c=colors, alpha=0.75, edgecolor="none")
+    ax.axhline(margin_thr_diag, color="k", linestyle="--", linewidth=1, label="RT margin threshold")
+    ax.set_xlabel("Input evidence winner-runner margin")
+    ax.set_ylabel("Spike-count winner-runner margin")
+    ax.set_title("Input margin vs recurrent decision margin")
+    ax.legend()
+
+    ax = axes[1, 1]
+    ax.scatter(confidence_diag, count_margin, c=colors, alpha=0.75, edgecolor="none")
+    ax.set_xlabel("Confidence")
+    ax.set_ylabel("Spike-count margin")
+    ax.set_title("Confidence is driven by decision margin")
+
+    ax = axes[1, 2]
+    if finite_rt.size:
+        ax.scatter(rt_ms_diag, confidence_diag, c=colors, alpha=0.75, edgecolor="none")
+    ax.set_xlabel("RT (ms)")
+    ax.set_ylabel("Confidence")
+    ax.set_title("RT-confidence relationship")
+
+    fig.suptitle(
+        f"Decision summary | forced accuracy={np.mean(correct):.3f}, decided rate={np.mean(np.isfinite(rt_ms_diag)):.3f}",
+        fontsize=15
+    )
+    plt.tight_layout(rect=[0, 0, 1, 0.95])
+    plt.show()
+
+def _trial_window_seconds(trial_idx):
+    trial_start = trial_idx * (trial_runtime_ms_diag / 1000.0)
+    stim_start = trial_start + stim_on_ms_diag / 1000.0
+    stim_end = trial_start + stim_off_ms_diag / 1000.0
+    return trial_start, stim_start, stim_end
+
+def _trial_spikes_relative_ms(trial_idx):
+    if spike_times_diag is None:
+        raise RuntimeError("Spike times are unavailable. Re-run the Wang decision cell to recreate them.")
+    _, stim_start, stim_end = _trial_window_seconds(trial_idx)
+    rel = []
+    for k in range(NUM_CLASSES_DIAG):
+        tt = spike_times_diag[k]
+        mask = (tt >= stim_start) & (tt < stim_end)
+        rel.append((tt[mask] - stim_start) * 1000.0)
+    return rel
+
+def plot_trial_decision_dynamics(trial_idx, bin_ms=25.0, raster_max_spikes_per_class=2000):
+    """
+    Detailed view of one trial:
+    - Conv3-derived evidence entering each selective pool
+    - Raster of selective-pool spikes
+    - Cumulative spike counts, RT threshold, final decision
+    - Final evidence and spike-count bars
+    """
+    if not (0 <= trial_idx < N_IMAGES_DIAG):
+        raise ValueError(f"trial_idx must be in [0, {N_IMAGES_DIAG - 1}]")
+    rel_spikes = _trial_spikes_relative_ms(trial_idx)
+    stim_window_ms = stim_off_ms_diag - stim_on_ms_diag
+    t_level = np.linspace(0, stim_window_ms, T_LEVELS_DIAG, endpoint=False)
+
+    fig = plt.figure(figsize=(16, 11))
+    gs = fig.add_gridspec(3, 2, height_ratios=[1.0, 1.0, 1.1])
+    ax_ev = fig.add_subplot(gs[0, 0])
+    ax_raster = fig.add_subplot(gs[1, 0], sharex=ax_ev)
+    ax_cum = fig.add_subplot(gs[2, 0], sharex=ax_ev)
+    ax_counts = fig.add_subplot(gs[0, 1])
+    ax_evsums = fig.add_subplot(gs[1, 1])
+    ax_text = fig.add_subplot(gs[2, 1])
+
+    for k in range(NUM_CLASSES_DIAG):
+        ax_ev.plot(t_level, stim_arr_diag[k, trial_idx], label=class_names_diag[k], linewidth=2)
+    ax_ev.set_ylabel("Input rate (Hz)")
+    ax_ev.set_title("Conv3-derived evidence into Wang pools")
+    ax_ev.legend(loc="upper right", fontsize=8)
+
+    for k, spk in enumerate(rel_spikes):
+        if len(spk) > raster_max_spikes_per_class:
+            spk = spk[:raster_max_spikes_per_class]
+        ax_raster.scatter(spk, np.full_like(spk, k), s=3, alpha=0.5)
+    ax_raster.set_yticks(np.arange(NUM_CLASSES_DIAG))
+    ax_raster.set_yticklabels(class_names_diag)
+    ax_raster.set_ylabel("Pool")
+    ax_raster.set_title("Selective-pool spike raster during stimulus")
+
+    t_bins = np.arange(0, stim_window_ms + bin_ms, bin_ms)
+    for k, spk in enumerate(rel_spikes):
+        cum = np.searchsorted(np.sort(spk), t_bins, side="right")
+        ax_cum.plot(t_bins, cum, label=class_names_diag[k], linewidth=2)
+    ax_cum.axhline(win_thr_spikes_diag, color="k", linestyle="--", linewidth=1, label="RT spike threshold")
+    if np.isfinite(rt_ms_diag[trial_idx]):
+        ax_cum.axvline(rt_ms_diag[trial_idx], color="C3", linestyle="--", linewidth=2, label=f"RT={rt_ms_diag[trial_idx]:.0f} ms")
+    ax_cum.set_xlabel("Time from stimulus onset (ms)")
+    ax_cum.set_ylabel("Cumulative spikes")
+    ax_cum.set_title("Competition over time")
+    ax_cum.legend(loc="upper left", fontsize=8)
+
+    xs = np.arange(NUM_CLASSES_DIAG)
+    pred = int(decisions_diag[trial_idx])
+    true = int(y_diag[trial_idx])
+    colors = ["C0"] * NUM_CLASSES_DIAG
+    colors[pred] = "C3"
+    ax_counts.bar(xs, spike_counts_diag[trial_idx], color=colors)
+    ax_counts.set_xticks(xs)
+    ax_counts.set_xticklabels(class_names_diag, rotation=35, ha="right")
+    ax_counts.set_ylabel("Spikes")
+    ax_counts.set_title("Final spike counts (red = chosen)")
+
+    ev_colors = ["C0"] * NUM_CLASSES_DIAG
+    ev_colors[int(np.argmax(evidence_sums_diag[trial_idx]))] = "C2"
+    ax_evsums.bar(xs, evidence_sums_diag[trial_idx], color=ev_colors)
+    ax_evsums.set_xticks(xs)
+    ax_evsums.set_xticklabels(class_names_diag, rotation=35, ha="right")
+    ax_evsums.set_ylabel("Evidence sum")
+    ax_evsums.set_title("Input evidence sums (green = max evidence)")
+
+    ax_text.axis("off")
+    is_correct = pred == true
+    rt_text = "no RT crossing" if not np.isfinite(rt_ms_diag[trial_idx]) else f"{rt_ms_diag[trial_idx]:.1f} ms"
+    info = (
+        f"Trial {trial_idx}\n\n"
+        f"True class: {true} - {class_names_diag[true]}\n"
+        f"Model choice: {pred} - {class_names_diag[pred]}\n"
+        f"Correct: {is_correct}\n"
+        f"RT: {rt_text}\n"
+        f"Confidence: {confidence_diag[trial_idx]:.3f}\n\n"
+        f"Decision rule:\n"
+        f"winner = largest selective-pool spike count\n"
+        f"RT = first time winner has >= {win_thr_spikes_diag} spikes\n"
+        f"and leads runner-up by >= {margin_thr_diag} spikes"
+    )
+    ax_text.text(0.02, 0.98, info, ha="left", va="top", fontsize=12, family="monospace")
+
+    title_color = "green" if is_correct else "red"
+    fig.suptitle(
+        f"Trial {trial_idx} decision dynamics: true={class_names_diag[true]}, pred={class_names_diag[pred]}",
+        fontsize=15,
+        color=title_color,
+    )
+    plt.tight_layout(rect=[0, 0, 1, 0.95])
+    plt.show()
+
+def select_interesting_trials(max_trials=3):
+    correct = decisions_diag == y_diag
+    choices = []
+
+    if np.any(correct):
+        idx = np.where(correct)[0][np.nanargmax(confidence_diag[correct])]
+        choices.append(int(idx))
+
+    if np.any(~correct):
+        idx = np.where(~correct)[0][np.nanargmax(confidence_diag[~correct])]
+        choices.append(int(idx))
+
+    finite_rt = np.where(np.isfinite(rt_ms_diag))[0]
+    if finite_rt.size:
+        idx = finite_rt[np.nanargmax(rt_ms_diag[finite_rt])]
+        choices.append(int(idx))
+
+    # Fill with early trials if the dataset has no errors or no RT crossings.
+    for idx in range(N_IMAGES_DIAG):
+        if len(choices) >= max_trials:
+            break
+        if idx not in choices:
+            choices.append(int(idx))
+    return choices[:max_trials]
+
+plot_decision_model_schema()
+plot_decision_summary()
+
+interesting_trials = select_interesting_trials(max_trials=3)
+print("Representative trials for detailed dynamics:", interesting_trials)
+if spike_times_diag is not None:
+    for trial_idx in interesting_trials:
+        plot_trial_decision_dynamics(trial_idx)
+
+# %% [markdown] {"jupyter":{"outputs_hidden":false}}
+# # Decision Dynamics Videos
+# 
+# The GIF/MP4 files are saved under `decision_dynamics_videos/`.
+# On Kaggle, GIF is usually the safest format. MP4 is also attempted if `ffmpeg` is installed.
+
+# %% [code] {"jupyter":{"outputs_hidden":false}}
+import os
+import shutil
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation, PillowWriter, FFMpegWriter
+
+def make_decision_trial_video(
+    trial_idx,
+    out_dir="decision_dynamics_videos",
+    file_format="gif",
+    fps=12,
+    bin_ms=25.0,
+    dpi=120,
+):
+    """
+    Animate one trial's evidence and recurrent competition.
+
+    file_format:
+      - "gif": safest on Kaggle, uses Pillow
+      - "mp4": uses ffmpeg if installed
+    """
+    if spike_times_diag is None:
+        raise RuntimeError("Spike times are unavailable. Re-run the Wang decision cell first.")
+    if not (0 <= trial_idx < N_IMAGES_DIAG):
+        raise ValueError(f"trial_idx must be in [0, {N_IMAGES_DIAG - 1}]")
+
+    os.makedirs(out_dir, exist_ok=True)
+    stim_window_ms = stim_off_ms_diag - stim_on_ms_diag
+    rel_spikes = _trial_spikes_relative_ms(trial_idx)
+    t_level = np.linspace(0, stim_window_ms, T_LEVELS_DIAG, endpoint=False)
+    frame_times = np.arange(0, stim_window_ms + bin_ms, bin_ms)
+    if frame_times[-1] < stim_window_ms:
+        frame_times = np.append(frame_times, stim_window_ms)
+
+    cum_counts = np.zeros((NUM_CLASSES_DIAG, len(frame_times)), dtype=int)
+    for k, spk in enumerate(rel_spikes):
+        spk_sorted = np.sort(spk)
+        cum_counts[k] = np.searchsorted(spk_sorted, frame_times, side="right")
+
+    pred = int(decisions_diag[trial_idx])
+    true = int(y_diag[trial_idx])
+    is_correct = pred == true
+
+    fig = plt.figure(figsize=(12, 8))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.1])
+    ax_ev = fig.add_subplot(gs[0, 0])
+    ax_cum = fig.add_subplot(gs[1, 0], sharex=ax_ev)
+    ax_bar = fig.add_subplot(gs[:, 1])
+
+    ev_lines = []
+    cum_lines = []
+    for k in range(NUM_CLASSES_DIAG):
+        (line_ev,) = ax_ev.plot([], [], linewidth=2, label=class_names_diag[k])
+        (line_cum,) = ax_cum.plot([], [], linewidth=2, label=class_names_diag[k])
+        ev_lines.append(line_ev)
+        cum_lines.append(line_cum)
+
+    vline_ev = ax_ev.axvline(0, color="k", linestyle="--", linewidth=1)
+    vline_cum = ax_cum.axvline(0, color="k", linestyle="--", linewidth=1)
+    ax_cum.axhline(win_thr_spikes_diag, color="k", linestyle=":", linewidth=1.2)
+    if np.isfinite(rt_ms_diag[trial_idx]):
+        ax_cum.axvline(rt_ms_diag[trial_idx], color="C3", linestyle="--", linewidth=1.5)
+
+    ax_ev.set_xlim(0, stim_window_ms)
+    ax_ev.set_ylim(0, max(1.0, float(stim_arr_diag[:, trial_idx, :].max()) * 1.15))
+    ax_ev.set_ylabel("Input rate (Hz)")
+    ax_ev.set_title("Conv3 evidence entering selective pools")
+    ax_ev.legend(loc="upper right", fontsize=8)
+
+    ax_cum.set_xlim(0, stim_window_ms)
+    ax_cum.set_ylim(0, max(win_thr_spikes_diag + 5, int(cum_counts.max()) + 5))
+    ax_cum.set_xlabel("Time from stimulus onset (ms)")
+    ax_cum.set_ylabel("Cumulative spikes")
+    ax_cum.set_title("Wang pool competition")
+
+    xs = np.arange(NUM_CLASSES_DIAG)
+    bars = ax_bar.bar(xs, np.zeros(NUM_CLASSES_DIAG), color=["C0"] * NUM_CLASSES_DIAG)
+    bars[pred].set_color("C3")
+    ax_bar.set_xticks(xs)
+    ax_bar.set_xticklabels(class_names_diag, rotation=35, ha="right")
+    ax_bar.set_ylim(0, max(win_thr_spikes_diag + 5, int(cum_counts.max()) + 5))
+    ax_bar.set_ylabel("Cumulative spikes")
+    ax_bar.set_title("Current winner")
+    text_box = ax_bar.text(
+        0.02, 0.98, "",
+        transform=ax_bar.transAxes,
+        ha="left",
+        va="top",
+        fontsize=11,
+        family="monospace",
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.85),
+    )
+
+    fig.suptitle(
+        f"Trial {trial_idx}: true={class_names_diag[true]}, final pred={class_names_diag[pred]} ({'correct' if is_correct else 'wrong'})",
+        fontsize=14,
+        color="green" if is_correct else "red",
+    )
+
+    def init():
+        for line in ev_lines + cum_lines:
+            line.set_data([], [])
+        for bar in bars:
+            bar.set_height(0)
+        text_box.set_text("")
+        return ev_lines + cum_lines + list(bars) + [vline_ev, vline_cum, text_box]
+
+    def update(frame_idx):
+        t_now = frame_times[frame_idx]
+        ev_mask = t_level <= t_now
+        if not np.any(ev_mask):
+            ev_mask[0] = True
+
+        for k in range(NUM_CLASSES_DIAG):
+            ev_lines[k].set_data(t_level[ev_mask], stim_arr_diag[k, trial_idx, ev_mask])
+            cum_lines[k].set_data(frame_times[:frame_idx + 1], cum_counts[k, :frame_idx + 1])
+            bars[k].set_height(cum_counts[k, frame_idx])
+
+        current_counts = cum_counts[:, frame_idx]
+        current_winner = int(np.argmax(current_counts))
+        for k, bar in enumerate(bars):
+            if k == current_winner:
+                bar.set_color("C3")
+            else:
+                bar.set_color("C0")
+
+        vline_ev.set_xdata([t_now, t_now])
+        vline_cum.set_xdata([t_now, t_now])
+        rt_status = "not crossed"
+        if np.isfinite(rt_ms_diag[trial_idx]) and t_now >= rt_ms_diag[trial_idx]:
+            rt_status = f"crossed at {rt_ms_diag[trial_idx]:.0f} ms"
+        text_box.set_text(
+            f"t = {t_now:6.1f} ms\n"
+            f"winner now: {class_names_diag[current_winner]}\n"
+            f"final pred: {class_names_diag[pred]}\n"
+            f"RT: {rt_status}\n"
+            f"confidence: {confidence_diag[trial_idx]:.3f}"
+        )
+        return ev_lines + cum_lines + list(bars) + [vline_ev, vline_cum, text_box]
+
+    anim = FuncAnimation(
+        fig,
+        update,
+        init_func=init,
+        frames=len(frame_times),
+        interval=1000 / fps,
+        blit=False,
+    )
+
+    suffix = file_format.lower().strip(".")
+    if suffix == "mp4":
+        if shutil.which("ffmpeg") is None:
+            print("ffmpeg is not available; saving GIF instead.")
+            suffix = "gif"
+        else:
+            writer = FFMpegWriter(fps=fps, bitrate=1800)
+    if suffix == "gif":
+        writer = PillowWriter(fps=fps)
+
+    out_path = os.path.join(out_dir, f"trial_{trial_idx:04d}_decision_dynamics.{suffix}")
+    anim.save(out_path, writer=writer, dpi=dpi)
+    plt.close(fig)
+    print("Saved:", out_path)
+    return out_path
+
+video_trials = interesting_trials if "interesting_trials" in globals() else select_interesting_trials(max_trials=3)
+video_paths = []
+if spike_times_diag is not None:
+    for trial_idx in video_trials:
+        video_paths.append(make_decision_trial_video(trial_idx, file_format="gif", fps=10, bin_ms=30.0))
+
+    # Optional MP4 for the first representative trial if ffmpeg exists.
+    if shutil.which("ffmpeg") is not None and len(video_trials):
+        video_paths.append(make_decision_trial_video(video_trials[0], file_format="mp4", fps=12, bin_ms=25.0))
+
+print("Video files:", video_paths)
 
 # %% [code] {"jupyter":{"outputs_hidden":false}}
 import numpy as np
