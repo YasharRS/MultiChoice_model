@@ -1,3 +1,5 @@
+
+# %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # # Decision Module
 
 # %% [code] {"jupyter":{"outputs_hidden":false}}
@@ -531,10 +533,7 @@ plot_selected_neuron_correlation(
     restrict_to_class=False
 )
 
-# %% [markdown] {"jupyter":{"outputs_hidden":false}}
-# TODO: I'm not sure that i'm plotting or not. make sure
-
-# %% [code] {"jupyter":{"source_hidden":true}}
+# %% [code]
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -1189,697 +1188,11 @@ np.save("decision_input_metadata.npy", np.array([{
 
 print("✅ Saved: stim_all_CALIBRATED.npy, y_test_labels.npy, test_image_paths.npy, class_names.npy")
 
-# %% [code] {"jupyter":{"source_hidden":true}}
-# import numpy as np
-# import matplotlib.pyplot as plt
-# import os
-
-# # ----------------------------
-# # Configure paths
-# # ----------------------------
-# BASE = "/kaggle/working/"
-# STIM_FILES = {
-#     "unpooled":  os.path.join(BASE, "stim_all_unpooled.npy"),
-#     "pooled":    os.path.join(BASE, "stim_all_pooled.npy"),
-#     "maxpooled": os.path.join(BASE, "stim_all_maxpooled.npy"),
-# }
-# CLASS_NAMES_PATH = os.path.join(BASE, "class_names.npy")
-# Y_PATH = os.path.join(BASE, "y_test_labels.npy")
-# NAMES_PATH = os.path.join(BASE, "test_image_paths.npy")
-
-# # ----------------------------
-# # Trial timing (must match decision script)
-# # ----------------------------
-# stim_on_ms = 300.0
-# stim_off_ms = 800.0
-# trial_runtime_ms = 1500.0
-# dt_ms = 0.5
-
-# def _build_trial_traces(stim_arr, trial_idx):
-#     """
-#     Reconstruct per-time-step Poisson rates (Hz) for ONE trial,
-#     exactly matching your TimedArray-building logic.
-#     stim_arr: (K, N_images, T_levels)
-#     returns: traces (K, steps_per_trial)
-#     """
-#     K, N, T_levels = stim_arr.shape
-#     if not (0 <= trial_idx < N):
-#         raise ValueError(f"trial_idx must be in [0, {N-1}]")
-
-#     steps_per_trial = int(np.round(trial_runtime_ms / dt_ms))
-#     traces = np.zeros((K, steps_per_trial), dtype=float)
-
-#     stim_on_s  = stim_on_ms / 1000.0
-#     stim_off_s = stim_off_ms / 1000.0
-#     dt_s = dt_ms / 1000.0
-#     level_duration_s = (stim_off_s - stim_on_s) / float(T_levels)
-
-#     for j in range(steps_per_trial):
-#         t_in_trial = j * dt_s
-#         if (t_in_trial >= stim_on_s) and (t_in_trial < stim_off_s):
-#             level = int((t_in_trial - stim_on_s) / level_duration_s)
-#             level = max(0, min(T_levels - 1, level))
-#             traces[:, j] = stim_arr[:, trial_idx, level]  # Hz
-#         else:
-#             traces[:, j] = 0.0
-
-#     return traces
-
-# def _safe_load_names(path, N):
-#     try:
-#         arr = np.load(path, allow_pickle=True)
-#         if len(arr) == N:
-#             return arr
-#     except Exception:
-#         pass
-#     return None
-
-# def dataset_diagnostics(stim_arr, class_names, topk=10):
-#     """
-#     Global diagnostics: how sparse is each class evidence across the whole dataset?
-#     stim_arr: (K,N,T_levels)
-#     """
-#     K, N, T_levels = stim_arr.shape
-#     total_points = N * T_levels
-
-#     nonzero = (stim_arr > 0).sum(axis=(1, 2))
-#     meanv   = stim_arr.mean(axis=(1, 2))
-#     maxv    = stim_arr.max(axis=(1, 2))
-
-#     order = np.argsort(-nonzero)
-
-#     print("\n" + "="*80)
-#     print("GLOBAL DATASET DIAGNOSTICS (over stim_arr levels, not time-steps)")
-#     print(f"Shape: K={K}, N={N}, T_levels={T_levels}, total_points=N*T_levels={total_points}")
-#     print("-"*80)
-#     for k in range(K):
-#         pct = 100.0 * nonzero[k] / total_points
-#         print(f"{k:>2} {class_names[k]:<10} nonzero={int(nonzero[k]):>6} ({pct:>6.2f}%) "
-#               f"mean={meanv[k]:>8.4f}  max={maxv[k]:>8.3f}")
-#     print("-"*80)
-#     print("Most nonzero classes:", [(int(i), class_names[int(i)], int(nonzero[int(i)])) for i in order[:topk]])
-#     print("="*80 + "\n")
-
-# def show_trial_input(
-#     trial_idx: int,
-#     representation: str = "maxpooled",
-#     print_top_points: int = 10,
-#     show_global_diagnostics: bool = False,
-#     plot_full: bool = True,
-#     plot_stim_zoom: bool = True,
-#     plot_bar_sums: bool = True
-# ):
-#     """
-#     Show the *actual stimulus input rates* (Hz) per class for a given trial,
-#     matching your TimedArray-building logic.
-
-#     Adds:
-#       - stimulus-window stats (sum/mean/max/nonzero/%nonzero)
-#       - "dominance ratio" winner_sum / runnerup_sum
-#       - multiple winner rules (sum/mean/max)
-#       - optional global dataset diagnostics for the chosen representation
-#       - plots: full trace, zoomed stim window, bar of stim sums
-#     """
-#     if representation not in STIM_FILES:
-#         raise ValueError(f"representation must be one of {list(STIM_FILES.keys())}")
-
-#     stim_arr = np.load(STIM_FILES[representation])  # (K, N, T_levels)
-#     class_names = np.load(CLASS_NAMES_PATH, allow_pickle=True).tolist()
-#     y = np.load(Y_PATH)
-
-#     K, N, T_levels = stim_arr.shape
-#     if not (0 <= trial_idx < N):
-#         raise ValueError(f"trial_idx must be in [0, {N-1}]")
-
-#     names = _safe_load_names(NAMES_PATH, N)
-#     img_path = str(names[trial_idx]) if names is not None else None
-
-#     if show_global_diagnostics:
-#         dataset_diagnostics(stim_arr, class_names)
-
-#     traces = _build_trial_traces(stim_arr, trial_idx)  # (K, steps_per_trial)
-#     steps_per_trial = traces.shape[1]
-#     t_ms = np.arange(steps_per_trial) * dt_ms
-
-#     # stimulus window mask (time-steps)
-#     stim_mask = (t_ms >= stim_on_ms) & (t_ms < stim_off_ms)
-
-#     # stats within window
-#     win = traces[:, stim_mask]  # (K, steps_in_window)
-#     steps_win = win.shape[1]
-
-#     win_sum = win.sum(axis=1)
-#     win_mean = win.mean(axis=1)
-#     win_max = win.max(axis=1)
-#     win_nonzero = (win > 0).sum(axis=1)
-#     win_nonzero_pct = 100.0 * win_nonzero / max(1, steps_win)
-
-#     # who "wins" by different rules
-#     best_sum = int(np.argmax(win_sum))
-#     best_mean = int(np.argmax(win_mean))
-#     best_max = int(np.argmax(win_max))
-
-#     # dominance ratio by sum
-#     sorted_sums = np.sort(win_sum)[::-1]
-#     dom_ratio = float(sorted_sums[0] / (sorted_sums[1] + 1e-9)) if K >= 2 else np.inf
-
-#     true_lbl = int(y[trial_idx])
-#     title = f"Trial {trial_idx} | true={class_names[true_lbl]} ({true_lbl})"
-#     if img_path is not None:
-#         title += f"\n{img_path}"
-
-#     print("\n" + "=" * 90)
-#     print(title)
-#     print(f"representation={representation} | stim_arr: (K,N,T_levels)=({K},{N},{T_levels})")
-#     print(f"steps_per_trial={steps_per_trial} (dt={dt_ms}ms) | stim window = [{stim_on_ms},{stim_off_ms}) ms "
-#           f"= {steps_win} steps")
-#     print("-" * 90)
-
-#     # per-class summary table
-#     print("Per-class stimulus evidence (within STIM WINDOW):")
-#     print(f"{'k':>2} {'class':<12} {'sum':>10} {'mean':>10} {'max':>10} {'nz':>8} {'nz%':>8}")
-#     for k in range(K):
-#         print(f"{k:>2} {class_names[k]:<12} {win_sum[k]:>10.3f} {win_mean[k]:>10.4f} "
-#               f"{win_max[k]:>10.3f} {int(win_nonzero[k]):>8} {win_nonzero_pct[k]:>7.2f}")
-
-#     print("-" * 90)
-#     print(f"Winner-by-sum : {best_sum} ({class_names[best_sum]})")
-#     print(f"Winner-by-mean: {best_mean} ({class_names[best_mean]})")
-#     print(f"Winner-by-max : {best_max} ({class_names[best_max]})")
-#     print(f"Dominance ratio (sum winner / sum runner-up): {dom_ratio:.3f}")
-#     print("=" * 90)
-
-#     # also show raw level values for this trial (helpful if you suspect mapping bug)
-#     level_sums = stim_arr[:, trial_idx, :].sum(axis=1)
-#     print("\nRaw stim_arr[:, trial, level] sums (LEVEL DOMAIN, not time-steps):")
-#     for k in range(K):
-#         print(f"  {k:>2} {class_names[k]:<12} level_sum={level_sums[k]:>10.3f}")
-#     print("-" * 90)
-
-#     # show nonzero timepoints samples per class (time_ms -> rate)
-#     if print_top_points > 0:
-#         print("Example non-zero timepoints per class (time_ms -> rate_Hz):")
-#         for k in range(K):
-#             idxs = np.where(traces[k] > 0)[0]
-#             if len(idxs) == 0:
-#                 print(f"  {k:>2} {class_names[k]:<12}: (none)")
-#                 continue
-
-#             # compress into plateaus: take the first index of each new value
-#             vals = traces[k, idxs]
-#             keep = np.ones_like(idxs, dtype=bool)
-#             keep[1:] = vals[1:] != vals[:-1]
-#             plateau_idxs = idxs[keep]
-
-#             sample = plateau_idxs[:min(len(plateau_idxs), print_top_points)]
-#             pairs = [(float(t_ms[ii]), float(traces[k, ii])) for ii in sample]
-#             print(f"  {k:>2} {class_names[k]:<12}: {pairs}")
-#         print("-" * 90)
-
-#     # ----------------------------
-#     # Plots
-#     # ----------------------------
-#     if plot_full:
-#         plt.figure(figsize=(13, 4.5))
-#         for k in range(K):
-#             plt.plot(t_ms, traces[k], label=f"{k}:{class_names[k]}")
-#         plt.axvline(stim_on_ms, linestyle="--")
-#         plt.axvline(stim_off_ms, linestyle="--")
-#         plt.xlabel("time within trial (ms)")
-#         plt.ylabel("stimulus Poisson rate (Hz)")
-#         plt.title(title + "\n(full trial)")
-#         plt.legend()
-#         plt.tight_layout()
-#         plt.show()
-
-#     if plot_stim_zoom:
-#         plt.figure(figsize=(13, 4.5))
-#         for k in range(K):
-#             plt.plot(t_ms[stim_mask], win[k], label=f"{k}:{class_names[k]}")
-#         plt.xlabel("time within stim window (ms)")
-#         plt.ylabel("stimulus Poisson rate (Hz)")
-#         plt.title(title + "\n(stimulus window zoom)")
-#         plt.legend()
-#         plt.tight_layout()
-#         plt.show()
-
-#     if plot_bar_sums:
-#         plt.figure(figsize=(8, 4))
-#         xs = np.arange(K)
-#         plt.bar(xs, win_sum)
-#         plt.xticks(xs, class_names, rotation=30, ha="right")
-#         plt.ylabel("Sum of stimulus rate (Hz) over stim window")
-#         plt.title(f"Trial {trial_idx} evidence by class (sum over stim window)")
-#         plt.tight_layout()
-#         plt.show()
-
-
-# # ----------------------------
-# # Example usage
-# # ----------------------------
-# show_trial_input(0, "maxpooled", show_global_diagnostics=True)
-# show_trial_input(0, "pooled", show_global_diagnostics=True)
-# show_trial_input(0, "unpooled", show_global_diagnostics=True)
-
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Decision Making
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # below one is the classic
-
-# %% [code] {"jupyter":{"source_hidden":true}}
-# """
-# Brian2/Brian2CUDA-compatible Wang (2002) multi-class decision circuit
-# driven by Conv3 evidence (maxpooled/pooled/unpooled).
-
-# FIXED:
-# - Proper per-trial reset at t=0 and every trial boundary (when='start')
-# - Tiny noise at reset to avoid deterministic same-winner attractor
-# - Decision decoding uses SpikeMonitor counts in stimulus window (no rate smoothing bleed)
-# - Connectivity is actually sparse (p_ee < 1)
-
-# No Python callbacks, no network_operation. Standalone-safe.
-# """
-
-# from brian2 import *
-# import numpy as np
-
-
-# # ================================================================
-# # Notebook-safe re-run (cpp_standalone limitation)
-# # ================================================================
-# device.reinit()
-# device.activate()
-
-# # ================================================================
-# # Device selection (CPU by default, optional CUDA)
-# # ================================================================
-# USE_CUDA = False
-
-# if USE_CUDA:
-#     try:
-#         import brian2cuda  # registers cuda_standalone
-#         build_dir = 'wang_cuda_run_all'
-#         set_device('cuda_standalone', directory=build_dir, build_on_run=True)
-#         print("Using CUDA device:", get_device())
-#     except Exception as e:
-#         print("CUDA device setup failed, falling back to CPU C++ standalone.")
-#         print("Reason:", e)
-#         build_dir = 'wang_cpp_run_all'
-#         set_device('cpp_standalone', directory=build_dir, build_on_run=True)
-#         print("Using C++ standalone on CPU")
-# else:
-#     build_dir = 'wang_cpp_run_all'
-#     set_device('cpp_standalone', directory=build_dir, build_on_run=True)
-#     print("Using C++ standalone on CPU")
-
-# start_scope()
-
-# # ------------------------------------------------
-# # Global integration time step
-# # ------------------------------------------------
-# defaultclock.dt = 0.5 * ms
-# dt_sim = defaultclock.dt
-
-
-# # ================================================================
-# # Global model parameters
-# # ================================================================
-# # Populations
-# f_E   = 0.15
-# N_tot = 3000
-# f_inh = 0.2
-# NE    = int(N_tot * (1.0 - f_inh))
-# NI    = int(N_tot * f_inh)
-# N_D   = int(f_E * NE)
-
-# # Synaptic & cellular parameters
-# w_p = 1.65
-# w_m = 1.0 - f_E * (w_p - 1.0) / (1.0 - f_E)
-
-# gEE_AMPA = 0.05 * nS
-# gEE_NMDA = 0.165 * nS
-# gEI_AMPA = 0.04 * nS
-# gEI_NMDA = 0.13 * nS
-# gIE_GABA = 1.3 * nS
-# gII_GABA = 1.0 * nS
-# d_rec    = 0.5 * ms
-
-# # IMPORTANT: make it actually sparse
-# p_ee = 0.2  # try 0.1~0.3 (1.0 = dense)
-
-# # External weights
-# gextE = 2.1 * nS
-# gextI = 1.63 * nS
-
-# # Neuron parameters
-# CmE    = 0.5 * nF
-# CmI    = 0.2 * nF
-# gLeakE = 25.0 * nS
-# gLeakI = 20.0 * nS
-# Vl     = -70.0 * mV
-# Vt     = -50.0 * mV
-# Vr     = -55.0 * mV
-# tau_refE = 2.0 * ms
-# tau_refI = 1.0 * ms
-
-# # Reversals & time constants
-# VrevE = 0 * mV
-# VrevI = -70 * mV
-# tau_AMPA = 2.0 * ms
-# tau_GABA = 5.0 * ms
-# tau_NMDA = 100.0 * ms
-
-# # Baseline external rates (tuning knobs!)
-# # If evidence is weak, these can drown it out.
-# nu_ext_sel  = 200 * Hz   # was ~2400 Hz
-# nu_ext_nsel = 100 * Hz
-
-
-# # ================================================================
-# # Integration circuit
-# # ================================================================
-# def make_integration_circuit(num_classes=3):
-#     assert num_classes in (2, 3, 4)
-
-#     eqsE = '''
-#     dV/dt = (
-#         - g_ampa * (V - VrevE)
-#         - g_nmda * (V - VrevE) / (1.0 + exp(-V/mV * 0.062) / 3.57)
-#         - g_gaba * (V - VrevI)
-#         - gLeakE * (V - Vl)
-#     ) / CmE : volt (unless refractory)
-
-#     dg_ampa/dt = -g_ampa / tau_AMPA : siemens
-#     dg_nmda/dt = -g_nmda / tau_NMDA : siemens
-#     dg_gaba/dt = -g_gaba / tau_GABA : siemens
-#     '''
-
-#     eqsI = '''
-#     dV/dt = (
-#         - g_ampa * (V - VrevE)
-#         - g_nmda * (V - VrevE) / (1.0 + exp(-V/mV * 0.062) / 3.57)
-#         - g_gaba * (V - VrevI)
-#         - gLeakI * (V - Vl)
-#     ) / CmI : volt (unless refractory)
-
-#     dg_ampa/dt = -g_ampa / tau_AMPA : siemens
-#     dg_nmda/dt = -g_nmda / tau_NMDA : siemens
-#     dg_gaba/dt = -g_gaba / tau_GABA : siemens
-#     '''
-
-#     decisionE = NeuronGroup(
-#         NE, model=eqsE,
-#         threshold='V > Vt', reset='V = Vr',
-#         refractory=tau_refE, method='euler'
-#     )
-#     decisionI = NeuronGroup(
-#         NI, model=eqsI,
-#         threshold='V > Vt', reset='V = Vr',
-#         refractory=tau_refI, method='euler'
-#     )
-
-#     # Subpopulations D1..Dk, DN
-#     N_D_list = [N_D] * num_classes
-#     DE_list = []
-#     start_idx = 0
-#     for _ in range(num_classes):
-#         end_idx = start_idx + N_D
-#         DE_list.append(decisionE[start_idx:end_idx])
-#         start_idx = end_idx
-#     decisionEN = decisionE[start_idx:]  # non-selective
-
-#     # Block weights
-#     wA_within = w_p * gEE_AMPA
-#     wA_cross  = w_m * gEE_AMPA
-#     wA_dn     = gEE_AMPA
-
-#     wN_within = w_p * gEE_NMDA
-#     wN_cross  = w_m * gEE_NMDA
-#     wN_dn     = gEE_NMDA
-
-#     ampa_blocks = []
-#     nmda_blocks = []
-
-#     def make_block(src, tgt, wA, wN):
-#         synA = Synapses(src, tgt, model='w:siemens', on_pre='g_ampa_post += w', delay=d_rec)
-#         synN = Synapses(src, tgt, model='w:siemens', on_pre='g_nmda_post += w', delay=d_rec)
-#         synA.connect(p=p_ee)
-#         synN.connect(p=p_ee)
-#         synA.w = wA
-#         synN.w = wN
-#         ampa_blocks.append(synA)
-#         nmda_blocks.append(synN)
-
-#     # Di -> Di
-#     for k in range(num_classes):
-#         make_block(DE_list[k], DE_list[k], wA_within, wN_within)
-
-#     # Di -> Dj (k != j)
-#     for i in range(num_classes):
-#         for j in range(num_classes):
-#             if i == j:
-#                 continue
-#             make_block(DE_list[i], DE_list[j], wA_cross, wN_cross)
-
-#     # DN self
-#     make_block(decisionEN, decisionEN, wA_dn, wN_dn)
-
-#     # DN <-> Di
-#     for k in range(num_classes):
-#         make_block(decisionEN, DE_list[k], wA_cross, wN_cross)  # DN -> Di weaker
-#         make_block(DE_list[k], decisionEN, wA_dn,   wN_dn)      # Di -> DN baseline
-
-#     # E -> I AMPA + NMDA
-#     C_EI_A = Synapses(decisionE, decisionI, model='w:siemens', on_pre='g_ampa_post += w', delay=d_rec)
-#     C_EI_N = Synapses(decisionE, decisionI, model='w:siemens', on_pre='g_nmda_post += w', delay=d_rec)
-#     C_EI_A.connect(p=p_ee)
-#     C_EI_N.connect(p=p_ee)
-#     C_EI_A.w = gEI_AMPA
-#     C_EI_N.w = gEI_NMDA
-
-#     # I -> E, I -> I GABA
-#     C_IE = Synapses(decisionI, decisionE, model='w:siemens', on_pre='g_gaba_post += w', delay=d_rec)
-#     C_II = Synapses(decisionI, decisionI, model='w:siemens', on_pre='g_gaba_post += w', delay=d_rec)
-#     C_IE.connect(p=p_ee)
-#     C_II.connect(p=p_ee)
-#     C_IE.w = gIE_GABA
-#     C_II.w = gII_GABA
-
-#     # Baseline external
-#     ext_sel_groups = []
-#     ext_sel_conns  = []
-#     for k in range(num_classes):
-#         pg = PoissonGroup(len(DE_list[k]), rates=nu_ext_sel)
-#         syn = Synapses(pg, DE_list[k], model='w:siemens', on_pre='g_ampa_post += w')
-#         syn.connect(j='i')
-#         syn.w = gextE
-#         ext_sel_groups.append(pg)
-#         ext_sel_conns.append(syn)
-
-#     extEN = PoissonGroup(len(decisionEN), rates=nu_ext_nsel)
-#     extI  = PoissonGroup(NI,             rates=nu_ext_nsel)
-
-#     synEN = Synapses(extEN, decisionEN, model='w:siemens', on_pre='g_ampa_post += w')
-#     synEN.connect(j='i')
-#     synEN.w = gextE
-
-#     synI = Synapses(extI, decisionI, model='w:siemens', on_pre='g_ampa_post += w')
-#     synI.connect(j='i')
-#     synI.w = gextI
-
-#     groups = {'DE': decisionE, 'DI': decisionI, 'DX_sel': ext_sel_groups, 'DXN': extEN, 'DXI': extI}
-#     subgroups = {'DE_list': DE_list, 'DEN': decisionEN}
-#     conns = {
-#         'ampa_blocks': ampa_blocks,
-#         'nmda_blocks': nmda_blocks,
-#         'C_EI_A': C_EI_A,
-#         'C_EI_N': C_EI_N,
-#         'C_IE': C_IE,
-#         'C_II': C_II,
-#         'ext_sel_conns': ext_sel_conns,
-#         'synEN': synEN,
-#         'synI': synI
-#     }
-#     return groups, conns, subgroups
-
-
-# # ================================================================
-# # Main
-# # ================================================================
-# if __name__ == '__main__':
-#     # Trial timing
-#     stim_on  = 300.0 * ms
-#     stim_off = 800.0 * ms
-#     trial_runtime = 1500.0 * ms
-
-#     REPRESENTATION = 'maxpooled'
-
-#     stim_files = {
-#         'unpooled':  '/kaggle/input/multi-choice/CCCP_decision/stim_all_unpooled.npy',
-#         'pooled':    '/kaggle/input/multi-choice/CCCP_decision/stim_all_pooled.npy',
-#         'maxpooled': '/kaggle/input/multi-choice/CCCP_decision/stim_all_maxpooled.npy',
-#     }
-#     if REPRESENTATION not in stim_files:
-#         raise ValueError("REPRESENTATION must be 'unpooled', 'pooled', or 'maxpooled'")
-
-#     stim_arr = np.load(stim_files[REPRESENTATION])  # (K, N_images, T_levels)
-#     class_names = np.load("/kaggle/input/multi-choice/CCCP_decision/class_names.npy", allow_pickle=True).tolist()
-#     names = np.load("/kaggle/input/multi-choice/CCCP_decision/test_image_paths.npy", allow_pickle=True)
-#     y = np.load("/kaggle/input/multi-choice/CCCP_decision/y_test_labels.npy")
-
-#     NUM_CLASSES, N_images, T_levels = stim_arr.shape
-#     print(f"Loaded evidence: {REPRESENTATION}, NUM_CLASSES={NUM_CLASSES}, N_images={N_images}, T_levels={T_levels}")
-
-#     # Build TimedArray traces
-#     dt_s = float(dt_sim / second)
-#     stim_on_s  = float(stim_on / second)
-#     stim_off_s = float(stim_off / second)
-
-#     steps_per_trial = int(np.round(trial_runtime / dt_sim))
-#     n_steps_total   = steps_per_trial * N_images
-#     print("dt =", dt_sim, "steps_per_trial =", steps_per_trial, "n_steps_total =", n_steps_total)
-
-#     stimTA_names = []
-#     for k in range(NUM_CLASSES):
-#         trace = np.zeros(n_steps_total, dtype=float)
-#         for img_idx in range(N_images):
-#             for j in range(steps_per_trial):
-#                 global_step = img_idx * steps_per_trial + j
-#                 t_in_trial = j * dt_s
-
-#                 if (t_in_trial >= stim_on_s) and (t_in_trial < stim_off_s):
-#                     level_duration_s = (stim_off_s - stim_on_s) / float(T_levels)
-#                     level = int((t_in_trial - stim_on_s) / level_duration_s)
-#                     level = max(0, min(T_levels - 1, level))
-#                     trace[global_step] = stim_arr[k, img_idx, level]  # Hz
-#                 else:
-#                     trace[global_step] = 0.0
-
-#         varname = f"stimTA_{k}"
-#         globals()[varname] = TimedArray(trace * Hz, dt=dt_sim)
-#         stimTA_names.append(varname)
-
-#     # Build decision circuit
-#     G, C, S = make_integration_circuit(num_classes=NUM_CLASSES)
-#     decisionE = G['DE']
-#     decisionI = G['DI']
-#     DE_list   = S['DE_list']
-
-#     print("NE =", len(decisionE), "NI =", len(decisionI))
-
-#     # ============================================================
-#     # CRITICAL FIX: per-trial reset at t=0 and every boundary
-#     # plus tiny noise to prevent deterministic same winner
-#     # ============================================================
-#     decisionE.run_regularly('''
-#     g_ampa = 0*nS
-#     g_nmda = 0*nS
-#     g_gaba = 0*nS
-#     V = Vl + 0.5*mV*randn()
-#     ''', dt=trial_runtime, when='start')
-
-#     decisionI.run_regularly('''
-#     g_ampa = 0*nS
-#     g_nmda = 0*nS
-#     g_gaba = 0*nS
-#     V = Vl + 0.5*mV*randn()
-#     ''', dt=trial_runtime, when='start')
-
-#     # Stimulus-driven Poisson inputs (extra on top of baseline)
-#     # TUNING KNOB: if evidence is weak, increase this (e.g., 10*gextE)
-#     w_ext_stim_val = 20.0 * gextE
-
-#     poisson_inputs_stim = []
-#     stim_synapses = []
-
-#     for k in range(NUM_CLASSES):
-#         rate_expr = f"{stimTA_names[k]}(t)"
-#         pg = PoissonGroup(len(DE_list[k]), rates=rate_expr)
-#         syn = Synapses(pg, DE_list[k], model='w:siemens', on_pre='g_ampa_post += w', delay=0.1*ms)
-#         syn.connect(j='i')
-#         syn.w = w_ext_stim_val
-#         poisson_inputs_stim.append(pg)
-#         stim_synapses.append(syn)
-
-#     # ============================================================
-#     # Monitors: use SpikeMonitor for robust per-trial decision
-#     # ============================================================
-#     spike_mons = [SpikeMonitor(DE_list[k]) for k in range(NUM_CLASSES)]
-
-#     # Build Network
-#     net = Network()
-#     net.add(decisionE, decisionI)
-
-#     # baseline external
-#     for pg in G['DX_sel']:
-#         net.add(pg)
-#     net.add(G['DXN'], G['DXI'])
-#     for syn in C['ext_sel_conns']:
-#         net.add(syn)
-#     net.add(C['synEN'], C['synI'])
-
-#     # recurrent blocks
-#     for syn in C['ampa_blocks']:
-#         net.add(syn)
-#     for syn in C['nmda_blocks']:
-#         net.add(syn)
-
-#     net.add(C['C_EI_A'], C['C_EI_N'], C['C_IE'], C['C_II'])
-
-#     # stimulus inputs
-#     for pg in poisson_inputs_stim:
-#         net.add(pg)
-#     for syn in stim_synapses:
-#         net.add(syn)
-
-#     # monitors
-#     for sm in spike_mons:
-#         net.add(sm)
-
-#     # Initial conditions: keep neutral (reset handles noise)
-#     decisionE.V = Vl
-#     decisionI.V = Vl
-#     decisionE.g_ampa = 0*nS
-#     decisionE.g_nmda = 0*nS
-#     decisionE.g_gaba = 0*nS
-#     decisionI.g_ampa = 0*nS
-#     decisionI.g_nmda = 0*nS
-#     decisionI.g_gaba = 0*nS
-
-#     # Run concatenated trials
-#     total_runtime = trial_runtime * N_images
-#     print(f"Running {N_images} trials concatenated: total_runtime = {total_runtime}")
-#     net.run(total_runtime, report='text')
-
-#     # ============================================================
-#     # Decode per image using spike counts during stimulus window
-#     # ============================================================
-#     decisions = np.zeros(N_images, dtype=int)
-#     spike_counts_all = np.zeros((N_images, NUM_CLASSES), dtype=int)
-
-#     for img_idx in range(N_images):
-#         trial_t0 = img_idx * trial_runtime
-#         stim_start = trial_t0 + stim_on
-#         stim_end   = trial_t0 + stim_off
-
-#         counts = np.zeros(NUM_CLASSES, dtype=int)
-#         for k in range(NUM_CLASSES):
-#             tt = spike_mons[k].t
-#             counts[k] = int(np.sum((tt >= stim_start) & (tt < stim_end)))
-
-#         spike_counts_all[img_idx, :] = counts
-#         decisions[img_idx] = int(np.argmax(counts))
-
-#     acc = np.mean(decisions == y)
-#     print("Accuracy over all images:", acc)
-
-#     for i in range(min(10, N_images)):
-#         print(f"Image {i}: {names[i]} | Pred: {class_names[decisions[i]]} | True: {class_names[y[i]]} "
-#               f"| counts={spike_counts_all[i].tolist()}")
-
-#     np.save('decisions_all.npy', decisions)
-#     np.save('spike_counts_all.npy', spike_counts_all)
 
 # %% [code] {"jupyter":{"outputs_hidden":false}}
 """
@@ -2462,12 +1775,13 @@ except Exception as e:
 # These plots show the whole decision pipeline:
 # Conv3 evidence -> selective Wang pools -> competition through inhibition/NMDA -> choice, RT, and confidence.
 
-# %% [code] {"jupyter":{"outputs_hidden":false}}
+# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T17:18:18.805505Z","iopub.execute_input":"2026-07-11T17:18:18.806190Z","iopub.status.idle":"2026-07-11T17:18:23.781378Z","shell.execute_reply.started":"2026-07-11T17:18:18.806164Z","shell.execute_reply":"2026-07-11T17:18:23.780553Z"}}
 import os
 import shutil
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+from pathlib import Path
 
 def _load_if_needed(var_name, path, allow_pickle=False):
     if var_name in globals():
@@ -2500,6 +1814,9 @@ evidence_sums_diag = _load_if_needed("evidence_sums_all", "evidence_sums_all.npy
 class_names_diag = _load_if_needed("class_names", "class_names.npy", allow_pickle=True)
 if not isinstance(class_names_diag, list):
     class_names_diag = class_names_diag.tolist()
+test_paths_diag = _load_if_needed("names", "test_image_paths.npy", allow_pickle=True)
+if not isinstance(test_paths_diag, np.ndarray):
+    test_paths_diag = np.asarray(test_paths_diag, dtype=object)
 
 if "spike_times" in globals():
     spike_times_diag = [np.asarray(s, dtype=np.float64) for s in spike_times]
@@ -2518,6 +1835,106 @@ stim_off_ms_diag = float(decision_metadata["stim_off_ms"])
 trial_runtime_ms_diag = float(decision_metadata["trial_runtime_ms"])
 win_thr_spikes_diag = int(decision_metadata.get("win_thr_spikes", 15))
 margin_thr_diag = int(decision_metadata.get("margin_thr", 5))
+
+_IMAGE_PATH_CACHE = {}
+
+def resolve_trial_image_path(trial_idx, extra_roots=None):
+    """
+    Resolve the original input image for a trial.
+
+    The saved path may point to the old vision notebook location. On Kaggle,
+    this helper falls back to searching common roots by filename.
+    """
+    if not (0 <= trial_idx < len(test_paths_diag)):
+        return None
+
+    raw = str(test_paths_diag[trial_idx])
+    if raw in _IMAGE_PATH_CACHE:
+        return _IMAGE_PATH_CACHE[raw]
+
+    candidates = []
+    p = Path(raw)
+    candidates.append(p)
+    candidates.append(Path.cwd() / raw)
+
+    # If a Windows absolute path was saved, only the filename/class tail may
+    # still be useful on Kaggle.
+    parts = [part for part in p.parts if part not in (p.anchor, "")]
+    if len(parts) >= 2:
+        candidates.append(Path("/kaggle/input").joinpath(*parts[-2:]))
+        candidates.append(Path("/kaggle/working").joinpath(*parts[-2:]))
+    if len(parts) >= 3:
+        candidates.append(Path("/kaggle/input").joinpath(*parts[-3:]))
+        candidates.append(Path("/kaggle/working").joinpath(*parts[-3:]))
+
+    roots = [Path("/kaggle/input"), Path("/kaggle/working"), Path.cwd()]
+    if extra_roots:
+        roots.extend(Path(r) for r in extra_roots)
+
+    for c in candidates:
+        if c.exists() and c.is_file():
+            _IMAGE_PATH_CACHE[raw] = c
+            return c
+
+    filename = p.name
+    if filename:
+        for root in roots:
+            if not root.exists():
+                continue
+            try:
+                matches = list(root.rglob(filename))
+            except Exception:
+                matches = []
+            if matches:
+                _IMAGE_PATH_CACHE[raw] = matches[0]
+                return matches[0]
+
+    _IMAGE_PATH_CACHE[raw] = None
+    return None
+
+def load_trial_image(trial_idx):
+    path = resolve_trial_image_path(trial_idx)
+    if path is None:
+        return None, None
+    try:
+        from PIL import Image
+        img = Image.open(path).convert("RGB")
+        return np.asarray(img), path
+    except Exception as e:
+        print(f"[WARN] Could not load image for trial {trial_idx} from {path}: {e}")
+        return None, path
+
+def cumulative_counts_for_trial(trial_idx, frame_times_ms):
+    rel_spikes = _trial_spikes_relative_ms(trial_idx)
+    cum_counts = np.zeros((NUM_CLASSES_DIAG, len(frame_times_ms)), dtype=int)
+    for k, spk in enumerate(rel_spikes):
+        spk_sorted = np.sort(spk)
+        cum_counts[k] = np.searchsorted(spk_sorted, frame_times_ms, side="right")
+    return cum_counts, rel_spikes
+
+def simplex_vertices(num_classes):
+    if num_classes == 3:
+        return np.array([
+            [0.0, 0.0],
+            [1.0, 0.0],
+            [0.5, np.sqrt(3) / 2.0],
+        ], dtype=np.float64)
+    if num_classes == 4:
+        return np.array([
+            [1.0, 1.0, 1.0],
+            [1.0, -1.0, -1.0],
+            [-1.0, 1.0, -1.0],
+            [-1.0, -1.0, 1.0],
+        ], dtype=np.float64)
+    raise ValueError("Decision-space videos are implemented for 3 or 4 classes.")
+
+def proportions_to_simplex_xy(proportions):
+    verts = simplex_vertices(3)
+    return proportions @ verts
+
+def proportions_to_tetra_xyz(proportions):
+    verts = simplex_vertices(4)
+    return proportions @ verts
 
 def plot_decision_model_schema(class_names=class_names_diag):
     """
@@ -2710,14 +2127,17 @@ def plot_trial_decision_dynamics(trial_idx, bin_ms=25.0, raster_max_spikes_per_c
     stim_window_ms = stim_off_ms_diag - stim_on_ms_diag
     t_level = np.linspace(0, stim_window_ms, T_LEVELS_DIAG, endpoint=False)
 
-    fig = plt.figure(figsize=(16, 11))
-    gs = fig.add_gridspec(3, 2, height_ratios=[1.0, 1.0, 1.1])
+    img, img_path = load_trial_image(trial_idx)
+
+    fig = plt.figure(figsize=(19, 11))
+    gs = fig.add_gridspec(3, 3, height_ratios=[1.0, 1.0, 1.1], width_ratios=[1.35, 1.0, 0.95])
     ax_ev = fig.add_subplot(gs[0, 0])
     ax_raster = fig.add_subplot(gs[1, 0], sharex=ax_ev)
     ax_cum = fig.add_subplot(gs[2, 0], sharex=ax_ev)
     ax_counts = fig.add_subplot(gs[0, 1])
     ax_evsums = fig.add_subplot(gs[1, 1])
     ax_text = fig.add_subplot(gs[2, 1])
+    ax_img = fig.add_subplot(gs[:, 2])
 
     for k in range(NUM_CLASSES_DIAG):
         ax_ev.plot(t_level, stim_arr_diag[k, trial_idx], label=class_names_diag[k], linewidth=2)
@@ -2782,6 +2202,21 @@ def plot_trial_decision_dynamics(trial_idx, bin_ms=25.0, raster_max_spikes_per_c
     )
     ax_text.text(0.02, 0.98, info, ha="left", va="top", fontsize=12, family="monospace")
 
+    ax_img.axis("off")
+    if img is not None:
+        ax_img.imshow(img)
+        short_path = str(img_path)
+        if len(short_path) > 70:
+            short_path = "..." + short_path[-67:]
+        ax_img.set_title(f"Input image\n{short_path}", fontsize=10)
+    else:
+        ax_img.text(
+            0.5, 0.5,
+            "Input image not found\nCheck test_image_paths.npy\nor attach the image dataset",
+            ha="center", va="center", fontsize=11
+        )
+        ax_img.set_title("Input image")
+
     title_color = "green" if is_correct else "red"
     fig.suptitle(
         f"Trial {trial_idx} decision dynamics: true={class_names_diag[true]}, pred={class_names_diag[pred]}",
@@ -2828,20 +2263,26 @@ if spike_times_diag is not None:
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # # Decision Dynamics Videos
 # 
-# The GIF/MP4 files are saved under `decision_dynamics_videos/`.
-# On Kaggle, GIF is usually the safest format. MP4 is also attempted if `ffmpeg` is installed.
+# MP4 files are saved under `decision_dynamics_videos/`.
+# MP4 is much more memory-friendly than GIF in Kaggle notebooks.
 
-# %% [code] {"jupyter":{"outputs_hidden":false}}
+# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T17:18:41.634375Z","iopub.execute_input":"2026-07-11T17:18:41.635104Z","iopub.status.idle":"2026-07-11T17:21:05.448151Z","shell.execute_reply.started":"2026-07-11T17:18:41.635076Z","shell.execute_reply":"2026-07-11T17:21:05.447263Z"}}
 import os
 import shutil
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.animation import FuncAnimation, PillowWriter, FFMpegWriter
+from matplotlib.animation import FuncAnimation, FFMpegWriter
+from mpl_toolkits.mplot3d.art3d import Line3DCollection
+try:
+    from IPython.display import display, Video as IPyVideo
+except Exception:
+    display = None
+    IPyVideo = None
 
 def make_decision_trial_video(
     trial_idx,
     out_dir="decision_dynamics_videos",
-    file_format="gif",
+    file_format="mp4",
     fps=12,
     bin_ms=25.0,
     dpi=120,
@@ -2849,10 +2290,14 @@ def make_decision_trial_video(
     """
     Animate one trial's evidence and recurrent competition.
 
-    file_format:
-      - "gif": safest on Kaggle, uses Pillow
-      - "mp4": uses ffmpeg if installed
+    MP4 only. GIF is intentionally disabled because it can use too much RAM
+    in Kaggle notebooks.
     """
+    file_format = "mp4"
+    if shutil.which("ffmpeg") is None:
+        print("ffmpeg is not available, so MP4 cannot be saved. Install/enable ffmpeg; GIF fallback is disabled to save RAM.")
+        return None
+
     if spike_times_diag is None:
         raise RuntimeError("Spike times are unavailable. Re-run the Wang decision cell first.")
     if not (0 <= trial_idx < N_IMAGES_DIAG):
@@ -2860,26 +2305,24 @@ def make_decision_trial_video(
 
     os.makedirs(out_dir, exist_ok=True)
     stim_window_ms = stim_off_ms_diag - stim_on_ms_diag
-    rel_spikes = _trial_spikes_relative_ms(trial_idx)
+    img, img_path = load_trial_image(trial_idx)
     t_level = np.linspace(0, stim_window_ms, T_LEVELS_DIAG, endpoint=False)
     frame_times = np.arange(0, stim_window_ms + bin_ms, bin_ms)
     if frame_times[-1] < stim_window_ms:
         frame_times = np.append(frame_times, stim_window_ms)
 
-    cum_counts = np.zeros((NUM_CLASSES_DIAG, len(frame_times)), dtype=int)
-    for k, spk in enumerate(rel_spikes):
-        spk_sorted = np.sort(spk)
-        cum_counts[k] = np.searchsorted(spk_sorted, frame_times, side="right")
+    cum_counts, rel_spikes = cumulative_counts_for_trial(trial_idx, frame_times)
 
     pred = int(decisions_diag[trial_idx])
     true = int(y_diag[trial_idx])
     is_correct = pred == true
 
-    fig = plt.figure(figsize=(12, 8))
-    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.1])
+    fig = plt.figure(figsize=(15, 8))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1.0, 1.1], width_ratios=[1.2, 1.0, 0.85])
     ax_ev = fig.add_subplot(gs[0, 0])
     ax_cum = fig.add_subplot(gs[1, 0], sharex=ax_ev)
     ax_bar = fig.add_subplot(gs[:, 1])
+    ax_img = fig.add_subplot(gs[:, 2])
 
     ev_lines = []
     cum_lines = []
@@ -2924,6 +2367,17 @@ def make_decision_trial_video(
         family="monospace",
         bbox=dict(boxstyle="round", facecolor="white", alpha=0.85),
     )
+
+    ax_img.axis("off")
+    if img is not None:
+        ax_img.imshow(img)
+        short_path = str(img_path)
+        if len(short_path) > 55:
+            short_path = "..." + short_path[-52:]
+        ax_img.set_title(f"Input image\n{short_path}", fontsize=9)
+    else:
+        ax_img.text(0.5, 0.5, "Input image\nnot found", ha="center", va="center", fontsize=11)
+        ax_img.set_title("Input image")
 
     fig.suptitle(
         f"Trial {trial_idx}: true={class_names_diag[true]}, final pred={class_names_diag[pred]} ({'correct' if is_correct else 'wrong'})",
@@ -2981,18 +2435,229 @@ def make_decision_trial_video(
         blit=False,
     )
 
-    suffix = file_format.lower().strip(".")
-    if suffix == "mp4":
-        if shutil.which("ffmpeg") is None:
-            print("ffmpeg is not available; saving GIF instead.")
-            suffix = "gif"
-        else:
-            writer = FFMpegWriter(fps=fps, bitrate=1800)
-    if suffix == "gif":
-        writer = PillowWriter(fps=fps)
-
-    out_path = os.path.join(out_dir, f"trial_{trial_idx:04d}_decision_dynamics.{suffix}")
+    writer = FFMpegWriter(fps=fps, bitrate=1800)
+    out_path = os.path.join(out_dir, f"trial_{trial_idx:04d}_decision_dynamics.mp4")
     anim.save(out_path, writer=writer, dpi=dpi)
+    plt.close(fig)
+    print("Saved:", out_path)
+    return out_path
+
+VIDEO_DISPLAY_WIDTH_PX = 720
+
+def display_video_in_notebook(path, width=VIDEO_DISPLAY_WIDTH_PX):
+    """
+    Display saved MP4 inline when running in a notebook/Kaggle.
+
+    embed=False keeps memory lower than embedding the full video as base64.
+    width controls the visible notebook player size without changing the saved
+    MP4 resolution.
+    """
+    if display is None or path is None:
+        return
+    suffix = Path(path).suffix.lower()
+    try:
+        if suffix == ".mp4" and IPyVideo is not None:
+            display(IPyVideo(
+                path,
+                embed=False,
+                width=width,
+                html_attributes='controls style="max-width:100%; height:auto;"'
+            ))
+    except Exception as e:
+        print(f"[WARN] Could not display {path} inline:", e)
+
+def _save_animation(anim, out_path, file_format="mp4", fps=12, dpi=120):
+    """
+    Save animation as MP4 only.
+    """
+    if shutil.which("ffmpeg") is None:
+        print("ffmpeg is not available, so MP4 cannot be saved. GIF fallback is disabled to save RAM.")
+        return None
+    writer = FFMpegWriter(fps=fps, bitrate=1800)
+    out_path = str(Path(out_path).with_suffix(".mp4"))
+    anim.save(out_path, writer=writer, dpi=dpi)
+    return out_path
+
+def make_decision_space_video(
+    trial_idx,
+    out_dir="decision_dynamics_videos",
+    file_format="mp4",
+    fps=12,
+    bin_ms=25.0,
+    dpi=120,
+):
+    """
+    Animate the decision state in class-simplex space.
+
+    For 3 classes: triangle.
+    For 4 classes: tetrahedron/pyramid in 3D.
+
+    State at each frame = normalized cumulative selective-pool spike counts.
+    """
+    file_format = "mp4"
+    if shutil.which("ffmpeg") is None:
+        print("ffmpeg is not available, so MP4 cannot be saved. Install/enable ffmpeg; GIF fallback is disabled to save RAM.")
+        return None
+
+    if spike_times_diag is None:
+        raise RuntimeError("Spike times are unavailable. Re-run the Wang decision cell first.")
+    if NUM_CLASSES_DIAG not in (3, 4):
+        raise ValueError("Decision-space videos are currently implemented only for 3 or 4 classes.")
+
+    os.makedirs(out_dir, exist_ok=True)
+    stim_window_ms = stim_off_ms_diag - stim_on_ms_diag
+    frame_times = np.arange(0, stim_window_ms + bin_ms, bin_ms)
+    if frame_times[-1] < stim_window_ms:
+        frame_times = np.append(frame_times, stim_window_ms)
+
+    cum_counts, _ = cumulative_counts_for_trial(trial_idx, frame_times)
+    totals = cum_counts.sum(axis=0, keepdims=True).astype(np.float64)
+    proportions = np.divide(
+        cum_counts.astype(np.float64),
+        totals,
+        out=np.full_like(cum_counts, 1.0 / NUM_CLASSES_DIAG, dtype=np.float64),
+        where=totals > 0,
+    ).T  # (frames, C)
+
+    pred = int(decisions_diag[trial_idx])
+    true = int(y_diag[trial_idx])
+    is_correct = pred == true
+    img, _ = load_trial_image(trial_idx)
+
+    if NUM_CLASSES_DIAG == 3:
+        verts = simplex_vertices(3)
+        pts = proportions_to_simplex_xy(proportions)
+
+        fig = plt.figure(figsize=(10, 8))
+        ax = fig.add_subplot(1, 1, 1)
+        ax.set_aspect("equal")
+        ax.axis("off")
+
+        triangle = np.vstack([verts, verts[0]])
+        ax.plot(triangle[:, 0], triangle[:, 1], color="black", linewidth=1.5)
+        for k, (x, yv) in enumerate(verts):
+            ax.scatter([x], [yv], s=170, label=class_names_diag[k])
+            ax.text(x, yv + 0.06, f"D{k+1}\n{class_names_diag[k]}", ha="center", va="bottom", fontsize=10)
+
+        path_line, = ax.plot([], [], color="#6b46c1", linewidth=2.5, alpha=0.9)
+        current_dot = ax.scatter([], [], s=180, color="C3", zorder=5)
+        text_box = ax.text(
+            0.02, 0.98, "",
+            transform=ax.transAxes,
+            ha="left", va="top",
+            fontsize=11,
+            family="monospace",
+            bbox=dict(boxstyle="round", facecolor="white", alpha=0.9),
+        )
+
+        if img is not None:
+            inset = ax.inset_axes([0.73, 0.67, 0.24, 0.24])
+            inset.imshow(img)
+            inset.axis("off")
+            inset.set_title("Input", fontsize=9)
+
+        ax.set_xlim(-0.12, 1.12)
+        ax.set_ylim(-0.12, np.sqrt(3) / 2.0 + 0.18)
+        ax.set_title(
+            f"Triangle decision space | trial {trial_idx} | true={class_names_diag[true]}, pred={class_names_diag[pred]}",
+            color="green" if is_correct else "red",
+            fontsize=13,
+        )
+
+        def update(frame_idx):
+            x_now, y_now = pts[frame_idx]
+            path_line.set_data(pts[:frame_idx + 1, 0], pts[:frame_idx + 1, 1])
+            current_dot.set_offsets([[x_now, y_now]])
+            winner = int(np.argmax(proportions[frame_idx]))
+            probs = " ".join([f"{class_names_diag[k]}={proportions[frame_idx, k]:.2f}" for k in range(NUM_CLASSES_DIAG)])
+            text_box.set_text(
+                f"t={frame_times[frame_idx]:.0f} ms\n"
+                f"current winner: {class_names_diag[winner]}\n"
+                f"{probs}\n"
+                f"RT: {rt_ms_diag[trial_idx]:.0f} ms" if np.isfinite(rt_ms_diag[trial_idx]) else
+                f"t={frame_times[frame_idx]:.0f} ms\n"
+                f"current winner: {class_names_diag[winner]}\n"
+                f"{probs}\n"
+                f"RT: no crossing"
+            )
+            return path_line, current_dot, text_box
+
+        anim = FuncAnimation(fig, update, frames=len(frame_times), interval=1000 / fps, blit=False)
+        out_path = os.path.join(out_dir, f"trial_{trial_idx:04d}_decision_space_triangle.{file_format}")
+        out_path = _save_animation(anim, out_path, file_format=file_format, fps=fps, dpi=dpi)
+        plt.close(fig)
+        print("Saved:", out_path)
+        return out_path
+
+    # 4-class tetrahedron/pyramid video
+    verts = simplex_vertices(4)
+    pts = proportions_to_tetra_xyz(proportions)
+    edges = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+
+    fig = plt.figure(figsize=(10, 8))
+    ax = fig.add_subplot(1, 1, 1, projection="3d")
+
+    for i, j in edges:
+        ax.plot(
+            [verts[i, 0], verts[j, 0]],
+            [verts[i, 1], verts[j, 1]],
+            [verts[i, 2], verts[j, 2]],
+            color="black",
+            linewidth=1.3,
+            alpha=0.7,
+        )
+    for k, (x, yv, z) in enumerate(verts):
+        ax.scatter([x], [yv], [z], s=140)
+        ax.text(x, yv, z + 0.12, f"D{k+1}\n{class_names_diag[k]}", ha="center", fontsize=9)
+
+    path_line, = ax.plot([], [], [], color="#6b46c1", linewidth=2.5)
+    current_dot = ax.scatter([], [], [], s=170, color="C3")
+    text_box = ax.text2D(
+        0.02, 0.98, "",
+        transform=ax.transAxes,
+        ha="left", va="top",
+        fontsize=10,
+        family="monospace",
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.9),
+    )
+
+    ax.set_xlim(-1.15, 1.15)
+    ax.set_ylim(-1.15, 1.15)
+    ax.set_zlim(-1.15, 1.15)
+    ax.set_xlabel("simplex x")
+    ax.set_ylabel("simplex y")
+    ax.set_zlabel("simplex z")
+    ax.set_title(
+        f"Tetrahedron decision space | trial {trial_idx} | true={class_names_diag[true]}, pred={class_names_diag[pred]}",
+        color="green" if is_correct else "red",
+        fontsize=13,
+    )
+    if img is not None:
+        inset = fig.add_axes([0.73, 0.68, 0.20, 0.20])
+        inset.imshow(img)
+        inset.axis("off")
+        inset.set_title("Input", fontsize=9)
+
+    def update(frame_idx):
+        x_now, y_now, z_now = pts[frame_idx]
+        path_line.set_data(pts[:frame_idx + 1, 0], pts[:frame_idx + 1, 1])
+        path_line.set_3d_properties(pts[:frame_idx + 1, 2])
+        current_dot._offsets3d = ([x_now], [y_now], [z_now])
+        winner = int(np.argmax(proportions[frame_idx]))
+        probs = "\n".join([f"{class_names_diag[k]}={proportions[frame_idx, k]:.2f}" for k in range(NUM_CLASSES_DIAG)])
+        rt_text = f"{rt_ms_diag[trial_idx]:.0f} ms" if np.isfinite(rt_ms_diag[trial_idx]) else "no crossing"
+        text_box.set_text(
+            f"t={frame_times[frame_idx]:.0f} ms\n"
+            f"current winner: {class_names_diag[winner]}\n"
+            f"RT: {rt_text}\n"
+            f"{probs}"
+        )
+        ax.view_init(elev=22, azim=35 + 0.25 * frame_idx)
+        return path_line, current_dot, text_box
+
+    anim = FuncAnimation(fig, update, frames=len(frame_times), interval=1000 / fps, blit=False)
+    out_path = os.path.join(out_dir, f"trial_{trial_idx:04d}_decision_space_tetrahedron.{file_format}")
+    out_path = _save_animation(anim, out_path, file_format=file_format, fps=fps, dpi=dpi)
     plt.close(fig)
     print("Saved:", out_path)
     return out_path
@@ -3000,14 +2665,23 @@ def make_decision_trial_video(
 video_trials = interesting_trials if "interesting_trials" in globals() else select_interesting_trials(max_trials=3)
 video_paths = []
 if spike_times_diag is not None:
-    for trial_idx in video_trials:
-        video_paths.append(make_decision_trial_video(trial_idx, file_format="gif", fps=10, bin_ms=30.0))
+    if shutil.which("ffmpeg") is None:
+        print("ffmpeg is not available. No videos were generated because GIF output is disabled to avoid Kaggle RAM blowups.")
+        print("On Kaggle, ffmpeg is usually available. If not, run: !apt-get update && apt-get install -y ffmpeg")
+    else:
+        for trial_idx in video_trials:
+            video_paths.append(make_decision_trial_video(trial_idx, file_format="mp4", fps=12, bin_ms=25.0))
+            video_paths.append(make_decision_space_video(trial_idx, file_format="mp4", fps=12, bin_ms=25.0))
 
-    # Optional MP4 for the first representative trial if ffmpeg exists.
-    if shutil.which("ffmpeg") is not None and len(video_trials):
-        video_paths.append(make_decision_trial_video(video_trials[0], file_format="mp4", fps=12, bin_ms=25.0))
+video_paths = [p for p in video_paths if p is not None]
 
 print("Video files:", video_paths)
+
+DISPLAY_VIDEOS_IN_NOTEBOOK = True
+if DISPLAY_VIDEOS_IN_NOTEBOOK:
+    for path in video_paths:
+        # Change VIDEO_DISPLAY_WIDTH_PX above if you want smaller/larger players.
+        display_video_in_notebook(path)
 
 # %% [code] {"jupyter":{"outputs_hidden":false}}
 import numpy as np
@@ -3059,393 +2733,3 @@ plt.title("Wang Decision Circuit – Confusion Matrix")
 plt.xlabel("Predicted")
 plt.ylabel("True")
 plt.show()
-
-# %% [markdown] {"jupyter":{"outputs_hidden":false}}
-# # Load Behavioral Data
-
-# %% [code] {"jupyter":{"outputs_hidden":false}}
-import os
-import subprocess
-import pandas as pd
-from pathlib import Path
-
-LOCAL_BEHAVIOR_SOURCE_PATHS = {
-    "4-class": r"F:\Yashar\Projects\MATLAB\Projects\Multi-Choice project\Task_Design\data\4-class\series1",
-    "3-class": r"F:\Yashar\Projects\MATLAB\Projects\Multi-Choice project\Task_Design\data\3-class\final series 1",
-}
-
-KAGGLE_WORKING_REPO = Path("/kaggle/working/MultiChoice_selected_data")
-GITHUB_USER = "YasharRS"
-GITHUB_REPO = "MultiChoice_project"
-GITHUB_BRANCH = "analysis"
-
-def find_kaggle_behavior_dir(relative_parts):
-    """
-    Locate behavior folders either from an attached Kaggle dataset or from
-    /kaggle/working after sparse checkout.
-    """
-    candidates = []
-    input_root = Path("/kaggle/input")
-    if input_root.exists():
-        for base in input_root.iterdir():
-            candidates.append(base.joinpath(*relative_parts))
-            try:
-                candidates.extend(base.rglob(str(Path(*relative_parts))))
-            except Exception:
-                pass
-
-    candidates.append(KAGGLE_WORKING_REPO.joinpath("data", *relative_parts))
-    candidates.append(Path.cwd().joinpath("data", *relative_parts))
-
-    for c in candidates:
-        if c.exists() and c.is_dir():
-            return c
-    return None
-
-def sparse_checkout_behavior_data_if_needed():
-    """
-    Kaggle cannot see the Windows F: drive. If behavior folders are not attached
-    as a Kaggle dataset, this fallback clones only the needed data folders.
-    """
-    path_4 = find_kaggle_behavior_dir(["4-class", "series1"])
-    path_3 = find_kaggle_behavior_dir(["3-class", "final series 1"])
-    if path_3 is None:
-        path_3 = find_kaggle_behavior_dir(["final series 1"])
-    if path_4 is not None and path_3 is not None:
-        return path_4, path_3
-
-    try:
-        from kaggle_secrets import UserSecretsClient
-        from urllib.parse import quote
-        token = quote(UserSecretsClient().get_secret("GITHUB_TOKEN"), safe="")
-        repo_url = f"https://{GITHUB_USER}:{token}@github.com/{GITHUB_USER}/{GITHUB_REPO}.git"
-    except Exception as e:
-        print("Behavior data was not found under /kaggle/input and GitHub token is unavailable:", e)
-        print("Attach the corrected behavior folders as a Kaggle dataset or add GITHUB_TOKEN as a Kaggle secret.")
-        return path_4, path_3
-
-    if KAGGLE_WORKING_REPO.exists():
-        subprocess.run(["rm", "-rf", str(KAGGLE_WORKING_REPO)], check=False)
-    subprocess.run([
-        "git", "clone", "--depth", "1", "--filter=blob:none", "--sparse",
-        "--branch", GITHUB_BRANCH, repo_url, str(KAGGLE_WORKING_REPO)
-    ], check=True)
-    subprocess.run([
-        "git", "-C", str(KAGGLE_WORKING_REPO), "sparse-checkout", "set",
-        "data/4-class/series1",
-        "data/3-class/final series 1",
-        "data/final series 1",
-    ], check=True)
-
-    path_4 = KAGGLE_WORKING_REPO / "data" / "4-class" / "series1"
-    path_3 = KAGGLE_WORKING_REPO / "data" / "3-class" / "final series 1"
-    if not path_3.exists():
-        path_3 = KAGGLE_WORKING_REPO / "data" / "final series 1"
-    return path_4, path_3
-
-path_4_class, path_3_class = sparse_checkout_behavior_data_if_needed()
-
-print("Original local behavior sources:")
-for key, value in LOCAL_BEHAVIOR_SOURCE_PATHS.items():
-    print(f"  {key}: {value}")
-print("Kaggle behavior paths:")
-print("  4-class:", path_4_class)
-print("  3-class:", path_3_class)
-
-def count_loaded_subjects(path):
-    if path is None:
-        return 0, []
-    path = Path(path)
-    
-    if not path.exists():
-        return 0, []
-    
-    items = [p for p in path.iterdir() if not p.name.startswith(".")]
-    
-    # If subjects are stored as folders
-    subject_dirs = [p.name for p in items if p.is_dir()]
-    
-    if subject_dirs:
-        return len(subject_dirs), sorted(subject_dirs)
-    
-    # If subjects are stored as files
-    subject_files = [p.stem for p in items if p.is_file()]
-    return len(subject_files), sorted(subject_files)
-
-count_4, subjects_4 = count_loaded_subjects(path_4_class)
-count_3, subjects_3 = count_loaded_subjects(path_3_class)
-
-df = pd.DataFrame({
-    "Class Type": ["3-class", "4-class"],
-    "Directory": [str(path_3_class), str(path_4_class)],
-    "Number of Loaded Subjects": [count_3, count_4]
-})
-
-display(df)
-
-# %% [markdown] {"jupyter":{"outputs_hidden":false}}
-# # Fit Model Outputs to Subject Behavior
-
-# %% [code] {"jupyter":{"outputs_hidden":false}}
-import numpy as np
-import pandas as pd
-from pathlib import Path
-
-def mat_file_to_frame(path):
-    """
-    Best-effort loader for simple MATLAB behavior files.
-    It supports vector-like arrays with matching lengths and skips complex
-    MATLAB structs/cells that need project-specific parsing.
-    """
-    try:
-        from scipy.io import loadmat
-    except Exception as e:
-        print("scipy is unavailable; cannot read .mat file:", path, e)
-        return pd.DataFrame()
-
-    try:
-        mat = loadmat(path, squeeze_me=True, struct_as_record=False)
-    except Exception as e:
-        print("Skipping unreadable .mat file:", path, e)
-        return pd.DataFrame()
-
-    columns = {}
-    target_len = None
-    for key, value in mat.items():
-        if key.startswith("__"):
-            continue
-        arr = np.asarray(value)
-        if arr.dtype == object or arr.ndim == 0:
-            continue
-        if arr.ndim == 1:
-            vec = arr
-        elif arr.ndim == 2 and 1 in arr.shape:
-            vec = arr.reshape(-1)
-        else:
-            continue
-
-        if target_len is None:
-            target_len = len(vec)
-        if len(vec) == target_len:
-            columns[key] = vec
-
-    if not columns:
-        print("No simple vector columns found in .mat file:", path)
-        return pd.DataFrame()
-    return pd.DataFrame(columns)
-
-def load_behavior_tables(root):
-    """
-    Recursively load subject behavior files from csv/tsv/xlsx.
-    Returns one DataFrame with a source_file and subject_id column.
-    """
-    if root is None:
-        return pd.DataFrame()
-    root = Path(root)
-    if not root.exists():
-        return pd.DataFrame()
-
-    files = []
-    for pattern in ("*.csv", "*.tsv", "*.xlsx", "*.xls", "*.mat"):
-        files.extend(root.rglob(pattern))
-
-    tables = []
-    for f in sorted(files):
-        if f.name.startswith("."):
-            continue
-        try:
-            if f.suffix.lower() == ".csv":
-                d = pd.read_csv(f)
-            elif f.suffix.lower() == ".tsv":
-                d = pd.read_csv(f, sep="\t")
-            elif f.suffix.lower() == ".mat":
-                d = mat_file_to_frame(f)
-            else:
-                d = pd.read_excel(f)
-            if d.empty:
-                continue
-        except Exception as e:
-            print("Skipping unreadable behavior file:", f, e)
-            continue
-
-        d["source_file"] = str(f)
-        d["subject_id"] = f.parent.name if f.parent != root else f.stem
-        tables.append(d)
-
-    if not tables:
-        return pd.DataFrame()
-    return pd.concat(tables, ignore_index=True, sort=False)
-
-def _find_col(columns, candidates):
-    lut = {c.lower().strip(): c for c in columns}
-    for cand in candidates:
-        if cand in lut:
-            return lut[cand]
-    for c in columns:
-        low = c.lower().strip()
-        if any(cand in low for cand in candidates):
-            return c
-    return None
-
-def standardize_behavior_table(df):
-    """
-    Convert common subject-data schemas to:
-    subject_id, correct, rt_ms, confidence
-    """
-    out = pd.DataFrame()
-    out["subject_id"] = df["subject_id"] if "subject_id" in df else "unknown"
-
-    correct_col = _find_col(df.columns, ["correct", "accuracy", "is_correct", "iscorrect"])
-    rt_col = _find_col(df.columns, ["rt_ms", "reaction_time_ms", "response_time_ms", "rt", "reaction_time", "response_time"])
-    conf_col = _find_col(df.columns, ["confidence", "conf", "conf_rating", "rating"])
-
-    if correct_col is not None:
-        out["correct"] = pd.to_numeric(df[correct_col], errors="coerce")
-        if out["correct"].dropna().max() > 1:
-            out["correct"] = out["correct"] / 100.0
-    else:
-        out["correct"] = np.nan
-
-    if rt_col is not None:
-        out["rt_ms"] = pd.to_numeric(df[rt_col], errors="coerce")
-        if out["rt_ms"].dropna().median() < 20:
-            out["rt_ms"] = out["rt_ms"] * 1000.0
-    else:
-        out["rt_ms"] = np.nan
-
-    if conf_col is not None:
-        conf = pd.to_numeric(df[conf_col], errors="coerce")
-        finite = conf[np.isfinite(conf)]
-        if len(finite) and (finite.max() > 1 or finite.min() < 0):
-            conf = (conf - finite.min()) / (finite.max() - finite.min() + 1e-9)
-        out["confidence"] = conf
-    else:
-        out["confidence"] = np.nan
-
-    return out
-
-def summarize_behavior(std_behavior):
-    rows = []
-    for sid, g in std_behavior.groupby("subject_id"):
-        rows.append({
-            "subject_id": sid,
-            "n_trials": int(len(g)),
-            "accuracy": float(g["correct"].mean()) if g["correct"].notna().any() else np.nan,
-            "median_rt_ms": float(g["rt_ms"].median()) if g["rt_ms"].notna().any() else np.nan,
-            "mean_confidence": float(g["confidence"].mean()) if g["confidence"].notna().any() else np.nan,
-        })
-    return pd.DataFrame(rows)
-
-def _sigmoid(x):
-    return 1.0 / (1.0 + np.exp(-np.clip(x, -60, 60)))
-
-def model_summary_for_params(params, spike_counts, true_labels, rt_ms, confidence):
-    """
-    Cheap readout fit on top of one Brian run.
-    params = beta, lapse, rt_scale, rt_shift, conf_scale, conf_shift
-    """
-    beta, lapse, rt_scale, rt_shift, conf_scale, conf_shift = params
-    C = spike_counts.shape[1]
-
-    true_counts = spike_counts[np.arange(len(true_labels)), true_labels]
-    masked = spike_counts.copy()
-    masked[np.arange(len(true_labels)), true_labels] = -10**9
-    other_counts = masked.max(axis=1)
-    margin = true_counts - other_counts
-
-    p_correct = lapse * (1.0 / C) + (1.0 - lapse) * _sigmoid(beta * margin)
-    finite_rt = rt_ms[np.isfinite(rt_ms)]
-    base_rt = np.nanmedian(finite_rt) if len(finite_rt) else np.nan
-    base_conf = np.nanmean(confidence)
-
-    return {
-        "accuracy": float(np.nanmean(p_correct)),
-        "median_rt_ms": float(rt_scale * base_rt + rt_shift) if np.isfinite(base_rt) else np.nan,
-        "mean_confidence": float(np.clip(conf_scale * base_conf + conf_shift, 0.0, 1.0)),
-    }
-
-def fit_model_to_behavior_summary(subject_summary, spike_counts, true_labels, rt_ms, confidence):
-    from scipy.optimize import minimize
-
-    target = {
-        "accuracy": float(subject_summary["accuracy"]),
-        "median_rt_ms": float(subject_summary["median_rt_ms"]),
-        "mean_confidence": float(subject_summary["mean_confidence"]),
-    }
-
-    def objective(params):
-        pred = model_summary_for_params(params, spike_counts, true_labels, rt_ms, confidence)
-        loss = 0.0
-        if np.isfinite(target["accuracy"]):
-            loss += ((pred["accuracy"] - target["accuracy"]) / 0.10) ** 2
-        if np.isfinite(target["median_rt_ms"]) and np.isfinite(pred["median_rt_ms"]):
-            loss += ((pred["median_rt_ms"] - target["median_rt_ms"]) / 150.0) ** 2
-        if np.isfinite(target["mean_confidence"]):
-            loss += ((pred["mean_confidence"] - target["mean_confidence"]) / 0.10) ** 2
-        return loss
-
-    x0 = np.array([0.20, 0.05, 1.0, 0.0, 1.0, 0.0], dtype=float)
-    bounds = [
-        (0.001, 5.0),  # beta
-        (0.0, 0.5),    # lapse
-        (0.2, 5.0),    # rt_scale
-        (-500.0, 1000.0),
-        (0.1, 5.0),    # conf_scale
-        (-1.0, 1.0),   # conf_shift
-    ]
-    res = minimize(objective, x0, method="L-BFGS-B", bounds=bounds)
-    pred = model_summary_for_params(res.x, spike_counts, true_labels, rt_ms, confidence)
-    return res, pred
-
-def run_behavior_fit(behavior_root):
-    behavior_raw = load_behavior_tables(behavior_root)
-    if behavior_raw.empty:
-        print("No behavior files found under", behavior_root)
-        return None, None, None
-
-    behavior_std = standardize_behavior_table(behavior_raw)
-    behavior_summary = summarize_behavior(behavior_std)
-    display(behavior_summary)
-
-    try:
-        spike_counts = spike_counts_all
-        true = y
-        rts = rt_ms
-        conf = confidence
-    except NameError:
-        spike_counts = np.load("spike_counts_all.npy")
-        true = np.load("y_test_labels.npy").astype(int)
-        rts = np.load("rt_ms.npy")
-        conf = np.load("confidence.npy")
-
-    fit_rows = []
-    for _, row in behavior_summary.iterrows():
-        res, pred = fit_model_to_behavior_summary(row, spike_counts, true, rts, conf)
-        fit_rows.append({
-            "subject_id": row["subject_id"],
-            "loss": float(res.fun),
-            "beta": res.x[0],
-            "lapse": res.x[1],
-            "rt_scale": res.x[2],
-            "rt_shift": res.x[3],
-            "conf_scale": res.x[4],
-            "conf_shift": res.x[5],
-            "subject_accuracy": row["accuracy"],
-            "model_accuracy": pred["accuracy"],
-            "subject_median_rt_ms": row["median_rt_ms"],
-            "model_median_rt_ms": pred["median_rt_ms"],
-            "subject_mean_confidence": row["mean_confidence"],
-            "model_mean_confidence": pred["mean_confidence"],
-        })
-
-    fit_df = pd.DataFrame(fit_rows)
-    fit_df.to_csv("behavior_fit_summary.csv", index=False)
-    display(fit_df)
-    print("Saved behavior_fit_summary.csv")
-    return behavior_raw, behavior_summary, fit_df
-
-behavior_root = path_4_class if NUM_CLASSES == 4 else path_3_class
-behavior_raw, behavior_summary, behavior_fit = run_behavior_fit(behavior_root)
-
-# %% [markdown] {"jupyter":{"outputs_hidden":false}}
-# # The End
