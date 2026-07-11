@@ -1883,45 +1883,38 @@ print("✅ Saved: stim_all_CALIBRATED.npy, y_test_labels.npy, test_image_paths.n
 
 # %% [code] {"jupyter":{"outputs_hidden":false}}
 """
-Brian2 (cpp_standalone / cuda_standalone) Wang-like multi-class decision circuit
+Brian2 runtime-mode Wang (2002) multi-class decision circuit
 driven by calibrated Conv3 evidence stim_arr with shape (C, N_images, T_levels).
 
 Adds:
 - Decision accuracy
 - Reaction time (RT) per trial (ms from stim_on), NaN if no decision
 - Decision confidence per trial
-Standalone-safe: no python callbacks, no network_operation.
+
+Circuit goal:
+- no-departure Wang/Wimmer 2002 integration circuit, except D1/D2 is generalized
+  to D1..DC for 3-class or 4-class decisions.
+- Conv3 only supplies the external evidence rates into the selective pools.
 """
 
 from brian2 import *
 import numpy as np
 
 # ================================================================
-# Notebook-safe re-run (cpp_standalone limitation)
+# Notebook-safe re-run.
+# This faithful Wang implementation uses a Python network_operation for NMDA,
+# matching the original code, so do not use cpp_standalone/cuda_standalone here.
 # ================================================================
-device.reinit()
-device.activate()
+try:
+    device.reinit()
+except Exception:
+    pass
+set_device('runtime')
 
 # ================================================================
 # Device selection
 # ================================================================
-USE_CUDA = False
-if USE_CUDA:
-    try:
-        import brian2cuda
-        build_dir = "wang_cuda_run_calibrated_rt"
-        set_device("cuda_standalone", directory=build_dir, build_on_run=True)
-        print("Using CUDA device:", get_device())
-    except Exception as e:
-        print("CUDA device setup failed, falling back to CPU C++ standalone.")
-        print("Reason:", e)
-        build_dir = "wang_cpp_run_calibrated_rt"
-        set_device("cpp_standalone", directory=build_dir, build_on_run=True)
-        print("Using C++ standalone on CPU")
-else:
-    build_dir = "wang_cpp_run_calibrated_rt"
-    set_device("cpp_standalone", directory=build_dir, build_on_run=True)
-    print("Using C++ standalone on CPU")
+print("Using Brian2 runtime mode for original Wang NMDA network_operation.")
 
 start_scope()
 
@@ -1952,35 +1945,30 @@ print("stim mean per class:", np.round(stim_arr.mean(axis=(1,2)), 3).tolist())
 # ================================================================
 # Trial timing
 # ================================================================
-stim_on       = 300.0 * ms
-stim_off      = 800.0 * ms
-trial_runtime = 1500.0 * ms
+stim_on       = 50.0 * ms
+stim_off      = 2000.0 * ms
+trial_runtime = 3000.0 * ms
 
 # ================================================================
-# Wang-like model parameters (tuned to actually fire & compete)
+# Wang 2002 parameters, generalized only from 2 selective pools to C pools.
 # ================================================================
-# Profile notes:
-# - "fit_sparse" is the practical Conv3 -> behavior-fitting model.
-# - "wang_reference" is closer to the original binary Wang/Wimmer code.
-MODEL_PROFILE = "fit_sparse"       # "fit_sparse" or "wang_reference"
-SPARSE_WEIGHT_COMPENSATION = False # True preserves mean recurrent input when p_ee < 1
+MODEL_PROFILE = "multiclass_no_departure"
+SPARSE_WEIGHT_COMPENSATION = False
 
 WANG_DEPARTURE_TABLE = [
-    ("classes", "2 selective pools D1/D2 + DN", "dynamic D1..DC + shared DN", "needed for 3/4-class tasks"),
-    ("population size", "N=2000, NE=1600, NI=400", "fit_sparse N=1000; wang_reference N=2000", "speed on Kaggle vs closer reference"),
-    ("selective fraction", "f_E=0.15 per selective pool", "same f_E, with capacity check C*N_D <= NE", "preserves Wang pool fraction"),
-    ("within excitation", "w_p=1.6", "fit_sparse w_p=1.65; wang_reference w_p=1.6", "slightly stronger attractor for Conv3 evidence"),
-    ("cross excitation", "w_m=1-f_E*(w_p-1)/(1-f_E)", "same formula for every target pool", "keeps balanced mean E input per pool"),
-    ("DN wiring", "DN->D uses w_m; D->DN and DN->DN use 1.0", "same multiclass generalization", "preserves nonselective pool role"),
-    ("recurrent graph", "dense all-to-all", "fit_sparse p_ee=0.2; wang_reference p_ee=1.0", "Kaggle speed; optional mean-weight compensation"),
-    ("NMDA dynamics", "x/s rise, decay, saturation", "single exponential g_nmda", "standalone-safe simplification"),
-    ("background rates", "D1/D2 2392 Hz, DN/I 2400 Hz", "fit_sparse 10/5 Hz; wang_reference 2392/2400 Hz", "low baseline lets Conv3 evidence drive choices"),
-    ("external AMPA weights", "gextE=2.1 nS, gextI=1.62 nS", "gextE=2.1 nS, gextI=1.63 nS", "nearly preserved"),
-    ("stimulus input", "two Poisson streams around mu0=40 Hz", "C Conv3-derived Poisson streams", "connects vision model to decision pools"),
-    ("stimulus timing", "original example 50-2000 ms", "300-800 ms inside 1500 ms trial", "matches image-evidence decision epoch"),
-    ("choice readout", "population rate traces", "spike-count winner in stimulus window", "robust standalone readout"),
-    ("reaction time", "threshold crossing can be read from rates", "first count threshold with count-margin lead", "fit to behavioral RT"),
-    ("confidence", "not explicit in original code", "winner-runner count margin", "fit to subject confidence"),
+    ("classes", "2 selective pools D1/D2 + DN", "D1..DC + DN", "the requested 3/4-class extension"),
+    ("population size", "N=2000, NE=1600, NI=400", "same", "no departure"),
+    ("selective fraction", "f_E=0.15 per selective pool", "same per class, with C*N_D <= NE", "same rule generalized to C pools"),
+    ("within excitation", "w_p=1.6", "same", "no departure"),
+    ("cross excitation", "w_m=1-f_E*(w_p-1)/(1-f_E)", "same", "no departure"),
+    ("DN wiring", "DN->D uses w_m; D->DN and DN->DN use 1.0", "same", "no departure"),
+    ("recurrent graph", "dense all-to-all", "same", "no departure"),
+    ("NMDA dynamics", "xpre/spre rise, decay, saturation", "same", "no departure"),
+    ("background rates", "D1/D2 2392 Hz, DN/I 2400 Hz", "D1..DC 2392 Hz, DN/I 2400 Hz", "same rule generalized to C pools"),
+    ("external AMPA weights", "gextE=2.1 nS, gextI=1.62 nS", "same", "no departure"),
+    ("stimulus timing", "50-2000 ms inside 3000 ms trial", "same", "no departure"),
+    ("evidence adapter", "two task Poisson streams", "C Conv3-derived Poisson streams", "outside the recurrent Wang circuit"),
+    ("readout metrics", "rate traces available", "spike-count choice plus RT/confidence summaries", "analysis layer, not circuit change"),
 ]
 
 print("Model profile:", MODEL_PROFILE)
@@ -2000,22 +1988,12 @@ except Exception as e:
 f_E   = 0.15
 f_inh = 0.2
 
-if MODEL_PROFILE == "wang_reference":
-    N_tot = 2000
-    w_p = 1.6
-    p_ee = 1.0
-    nu_ext_sel = 2392 * Hz
-    nu_ext_nsel = 2400 * Hz
-    EVIDENCE_FLOOR_HZ = 0.0
-elif MODEL_PROFILE == "fit_sparse":
-    N_tot = 1000
-    w_p = 1.65
-    p_ee = 0.2
-    nu_ext_sel = 10 * Hz
-    nu_ext_nsel = 5 * Hz
-    EVIDENCE_FLOOR_HZ = 5.0
-else:
-    raise ValueError(f"Unknown MODEL_PROFILE={MODEL_PROFILE!r}")
+N_tot = 2000
+w_p = 1.6
+p_ee = 1.0
+nu_ext_sel = 2392 * Hz
+nu_ext_nsel = 2400 * Hz
+EVIDENCE_FLOOR_HZ = 0.0
 
 NE    = int(N_tot * (1.0 - f_inh))
 NI    = int(N_tot * f_inh)
@@ -2043,7 +2021,7 @@ d_rec    = 0.5   * ms
 
 # External weights
 gextE = 2.1  * nS
-gextI = 1.63 * nS
+gextI = 1.62 * nS
 
 # Neuron parameters
 CmE    = 0.5 * nF
@@ -2061,7 +2039,9 @@ VrevE = 0 * mV
 VrevI = -70 * mV
 tau_AMPA = 2.0 * ms
 tau_GABA = 5.0 * ms
-tau_NMDA = 100.0 * ms
+tau_NMDA_decay = 100.0 * ms
+tau_NMDA_rise = 2.0 * ms
+alpha_NMDA = 0.5 * kHz
 
 # ================================================================
 # ✅ Critical tuning knobs
@@ -2069,16 +2049,12 @@ tau_NMDA = 100.0 * ms
 # Baseline MUST be low so evidence dominates
 # nu_ext_sel and nu_ext_nsel are set by MODEL_PROFILE above.
 
-# Stimulus coupling MUST be strong enough to enter attractor regime
-# Start here; if still too silent, try 40*gextE.
-if MODEL_PROFILE == "fit_sparse":
-    w_ext_stim_val = 30.0 * gextE
-else:
-    w_ext_stim_val = 1.0 * gextE
+# External stimulus AMPA weight uses the same scaling as the original input synapses.
+w_ext_stim_val = gextE / gLeakE
 
 # Optional: prevent "no-spike" trials by flooring evidence inside window
 # (If your stim already never drops too low, you can disable this.)
-recurrent_weight_scale = (1.0 / p_ee) if (SPARSE_WEIGHT_COMPENSATION and p_ee < 1.0) else 1.0
+recurrent_weight_scale = 1.0
 print("recurrent_weight_scale =", recurrent_weight_scale)
 stim_arr = np.maximum(stim_arr, EVIDENCE_FLOOR_HZ).astype(np.float32)
 
@@ -2087,29 +2063,21 @@ stim_arr = np.maximum(stim_arr, EVIDENCE_FLOOR_HZ).astype(np.float32)
 # ================================================================
 def make_integration_circuit(num_classes):
     eqsE = '''
-    dV/dt = (
-        - g_ampa * (V - VrevE)
-        - g_nmda * (V - VrevE) / (1.0 + exp(-V/mV * 0.062) / 3.57)
-        - g_gaba * (V - VrevI)
-        - gLeakE * (V - Vl)
-    ) / CmE : volt (unless refractory)
-
-    dg_ampa/dt = -g_ampa / tau_AMPA : siemens
-    dg_nmda/dt = -g_nmda / tau_NMDA : siemens
-    dg_gaba/dt = -g_gaba / tau_GABA : siemens
+    dV/dt = (-gea*(V-VrevE) - gen*(V-VrevE)/(1.0+exp(-V/mV*0.062)/3.57) - gi*(V-VrevI) - (V-Vl)) / (tau): volt
+    dgea/dt = -gea/(tau_AMPA) : 1
+    dgi/dt = -gi/(tau_GABA) : 1
+    dspre/dt = -spre/(tau_NMDA_decay)+alpha_NMDA*xpre*(1-spre) : 1
+    dxpre/dt= -xpre/(tau_NMDA_rise) : 1
+    gen : 1
+    tau : second
     '''
 
     eqsI = '''
-    dV/dt = (
-        - g_ampa * (V - VrevE)
-        - g_nmda * (V - VrevE) / (1.0 + exp(-V/mV * 0.062) / 3.57)
-        - g_gaba * (V - VrevI)
-        - gLeakI * (V - Vl)
-    ) / CmI : volt (unless refractory)
-
-    dg_ampa/dt = -g_ampa / tau_AMPA : siemens
-    dg_nmda/dt = -g_nmda / tau_NMDA : siemens
-    dg_gaba/dt = -g_gaba / tau_GABA : siemens
+    dV/dt = (-gea*(V-VrevE) - gen*(V-VrevE)/(1.0+exp(-V/mV*0.062)/3.57) - gi*(V-VrevI) - (V-Vl)) / (tau): volt
+    dgea/dt = -gea/(tau_AMPA) : 1
+    dgi/dt = -gi/(tau_GABA) : 1
+    gen : 1
+    tau : second
     '''
 
     decisionE = NeuronGroup(
@@ -2122,8 +2090,9 @@ def make_integration_circuit(num_classes):
         threshold='V > Vt', reset='V = Vr',
         refractory=tau_refI, method='euler'
     )
+    decisionE.tau = CmE / gLeakE
+    decisionI.tau = CmI / gLeakI
 
-    # Subpops: D1..DC + DN
     DE_list = []
     start_idx = 0
     for _ in range(num_classes):
@@ -2131,83 +2100,87 @@ def make_integration_circuit(num_classes):
         start_idx += N_D
     decisionEN = decisionE[start_idx:]
 
-    # weights
-    wA_within = recurrent_weight_scale * w_p * gEE_AMPA
-    wA_cross  = recurrent_weight_scale * w_m * gEE_AMPA
-    wA_dn     = recurrent_weight_scale * gEE_AMPA
+    ampa_blocks = []
 
-    wN_within = recurrent_weight_scale * w_p * gEE_NMDA
-    wN_cross  = recurrent_weight_scale * w_m * gEE_NMDA
-    wN_dn     = recurrent_weight_scale * gEE_NMDA
+    def make_ampa_block(src, tgt, w):
+        syn = Synapses(src, tgt, 'w: 1', on_pre='gea += w', delay=d_rec)
+        syn.connect()
+        syn.w = w
+        ampa_blocks.append(syn)
 
-    ampa_blocks, nmda_blocks = [], []
+    wA_within = w_p * gEE_AMPA / gLeakE
+    wA_cross = w_m * gEE_AMPA / gLeakE
+    wA_dn = gEE_AMPA / gLeakE
 
-    def make_block(src, tgt, wA, wN):
-        synA = Synapses(src, tgt, model='w:siemens', on_pre='g_ampa_post += w', delay=d_rec)
-        synN = Synapses(src, tgt, model='w:siemens', on_pre='g_nmda_post += w', delay=d_rec)
-        synA.connect(p=p_ee)
-        synN.connect(p=p_ee)
-        synA.w = wA
-        synN.w = wN
-        ampa_blocks.append(synA)
-        nmda_blocks.append(synN)
-
-    # Di->Di and Di->Dj
     for k in range(num_classes):
-        make_block(DE_list[k], DE_list[k], wA_within, wN_within)
+        make_ampa_block(DE_list[k], DE_list[k], wA_within)
+
     for i_cls in range(num_classes):
         for j_cls in range(num_classes):
             if i_cls != j_cls:
-                make_block(DE_list[i_cls], DE_list[j_cls], wA_cross, wN_cross)
+                make_ampa_block(DE_list[i_cls], DE_list[j_cls], wA_cross)
 
-    # DN self and DN<->Di
-    make_block(decisionEN, decisionEN, wA_dn, wN_dn)
     for k in range(num_classes):
-        make_block(decisionEN, DE_list[k], wA_cross, wN_cross)
-        make_block(DE_list[k], decisionEN, wA_dn, wN_dn)
+        make_ampa_block(DE_list[k], decisionEN, wA_dn)
+        make_ampa_block(decisionEN, DE_list[k], wA_cross)
+    make_ampa_block(decisionEN, decisionEN, wA_dn)
 
-    # E->I
-    C_EI_A = Synapses(decisionE, decisionI, model='w:siemens', on_pre='g_ampa_post += w', delay=d_rec)
-    C_EI_N = Synapses(decisionE, decisionI, model='w:siemens', on_pre='g_nmda_post += w', delay=d_rec)
-    C_EI_A.connect(p=p_ee)
-    C_EI_N.connect(p=p_ee)
-    C_EI_A.w = recurrent_weight_scale * gEI_AMPA
-    C_EI_N.w = recurrent_weight_scale * gEI_NMDA
+    C_EI_A = Synapses(decisionE, decisionI, 'w: 1', on_pre='gea += w', delay=d_rec)
+    C_EI_A.connect()
+    C_EI_A.w = gEI_AMPA / gLeakI
 
-    # I->E, I->I
-    C_IE = Synapses(decisionI, decisionE, model='w:siemens', on_pre='g_gaba_post += w', delay=d_rec)
-    C_II = Synapses(decisionI, decisionI, model='w:siemens', on_pre='g_gaba_post += w', delay=d_rec)
-    C_IE.connect(p=p_ee)
-    C_II.connect(p=p_ee)
-    C_IE.w = recurrent_weight_scale * gIE_GABA
-    C_II.w = recurrent_weight_scale * gII_GABA
+    selfnmda = Synapses(decisionE, decisionE, 'w:1', on_pre='xpre_post += w', delay=d_rec)
+    selfnmda.connect(j='i')
+    selfnmda.w = 1
 
-    # Baseline external
+    @network_operation()
+    def update_nmda():
+        s_sel = [np.sum(np.asarray(pop.spre)) for pop in DE_list]
+        s_dn = np.sum(np.asarray(decisionEN.spre))
+        s_all = np.sum(s_sel) + s_dn
+
+        for k, pop in enumerate(DE_list):
+            pop.gen[:] = gEE_NMDA / gLeakE * (
+                w_p * s_sel[k] + w_m * (np.sum(s_sel) - s_sel[k]) + w_m * s_dn
+            )
+
+        decisionEN.gen[:] = gEE_NMDA / gLeakE * s_all
+        decisionI.gen[:] = gEI_NMDA / gLeakI * s_all
+
+    C_IE = Synapses(decisionI, decisionE, 'w: 1', on_pre='gi += w', delay=d_rec)
+    C_II = Synapses(decisionI, decisionI, 'w: 1', on_pre='gi += w', delay=d_rec)
+    C_IE.connect()
+    C_II.connect()
+    C_IE.w = gIE_GABA / gLeakE
+    C_II.w = gII_GABA / gLeakI
+
     ext_sel_groups, ext_sel_conns = [], []
     for k in range(num_classes):
         pg = PoissonGroup(len(DE_list[k]), rates=nu_ext_sel)
-        syn = Synapses(pg, DE_list[k], model='w:siemens', on_pre='g_ampa_post += w')
+        syn = Synapses(pg, DE_list[k], 'w : 1', on_pre='gea += w')
         syn.connect(j='i')
-        syn.w = gextE
+        syn.w = gextE / gLeakE
         ext_sel_groups.append(pg)
         ext_sel_conns.append(syn)
 
     extEN = PoissonGroup(len(decisionEN), rates=nu_ext_nsel)
-    extI  = PoissonGroup(NI, rates=nu_ext_nsel)
+    extI = PoissonGroup(NI, rates=nu_ext_nsel)
 
-    synEN = Synapses(extEN, decisionEN, model='w:siemens', on_pre='g_ampa_post += w')
-    synEN.connect(j='i'); synEN.w = gextE
+    synEN = Synapses(extEN, decisionEN, 'w : 1', on_pre='gea += w')
+    synEN.connect(j='i')
+    synEN.w = gextE / gLeakE
 
-    synI = Synapses(extI, decisionI, model='w:siemens', on_pre='g_ampa_post += w')
-    synI.connect(j='i'); synI.w = gextI
+    synI = Synapses(extI, decisionI, 'w : 1', on_pre='gea += w')
+    synI.connect(j='i')
+    synI.w = gextI / gLeakI
 
     groups = {'DE': decisionE, 'DI': decisionI, 'DX_sel': ext_sel_groups, 'DXN': extEN, 'DXI': extI}
     subgroups = {'DE_list': DE_list, 'DEN': decisionEN}
     conns = {
         'ampa_blocks': ampa_blocks,
-        'nmda_blocks': nmda_blocks,
+        'selfnmda': selfnmda,
+        'update_nmda': update_nmda,
         'C_EI_A': C_EI_A,
-        'C_EI_N': C_EI_N,
         'C_IE': C_IE,
         'C_II': C_II,
         'ext_sel_conns': ext_sel_conns,
@@ -2259,19 +2232,22 @@ DE_list   = S['DE_list']
 print("NE =", len(decisionE), "NI =", len(decisionI), "N_D =", N_D, "p_ee =", p_ee)
 print("nu_ext_sel =", nu_ext_sel, "nu_ext_nsel =", nu_ext_nsel, "w_ext_stim_val =", w_ext_stim_val)
 
-# Per-trial reset (+ noise)
+# Per-trial reset. This is the multi-trial equivalent of restoring the original
+# model state before each independent trial.
 decisionE.run_regularly('''
-g_ampa = 0*nS
-g_nmda = 0*nS
-g_gaba = 0*nS
-V = Vl + 0.5*mV*randn()
+gea = 0
+gi = 0
+gen = 0
+xpre = 0
+spre = 0
+V = Vl + 2*mV*rand()
 ''', dt=trial_runtime, when='start')
 
 decisionI.run_regularly('''
-g_ampa = 0*nS
-g_nmda = 0*nS
-g_gaba = 0*nS
-V = Vl + 0.5*mV*randn()
+gea = 0
+gi = 0
+gen = 0
+V = Vl + 2*mV*rand()
 ''', dt=trial_runtime, when='start')
 
 # Stimulus Poisson inputs driven by TimedArray
@@ -2280,7 +2256,7 @@ stim_synapses = []
 for k in range(NUM_CLASSES):
     rate_expr = f"{stimTA_names[k]}(t)"
     pg = PoissonGroup(len(DE_list[k]), rates=rate_expr)
-    syn = Synapses(pg, DE_list[k], model='w:siemens', on_pre='g_ampa_post += w', delay=0.1*ms)
+    syn = Synapses(pg, DE_list[k], model='w:1', on_pre='gea_post += w', delay=0.1*ms)
     syn.connect(j='i')
     syn.w = w_ext_stim_val
     poisson_inputs_stim.append(pg)
@@ -2306,9 +2282,8 @@ net.add(C['synEN'], C['synI'])
 # recurrent
 for syn in C['ampa_blocks']:
     net.add(syn)
-for syn in C['nmda_blocks']:
-    net.add(syn)
-net.add(C['C_EI_A'], C['C_EI_N'], C['C_IE'], C['C_II'])
+net.add(C['selfnmda'], C['update_nmda'])
+net.add(C['C_EI_A'], C['C_IE'], C['C_II'])
 
 # stimulus
 for pg in poisson_inputs_stim:
@@ -2323,12 +2298,14 @@ for sm in spike_mons:
 # init
 decisionE.V = Vl
 decisionI.V = Vl
-decisionE.g_ampa = 0*nS
-decisionE.g_nmda = 0*nS
-decisionE.g_gaba = 0*nS
-decisionI.g_ampa = 0*nS
-decisionI.g_nmda = 0*nS
-decisionI.g_gaba = 0*nS
+decisionE.gea = 0
+decisionE.gi = 0
+decisionE.gen = 0
+decisionE.xpre = 0
+decisionE.spre = 0
+decisionI.gea = 0
+decisionI.gi = 0
+decisionI.gen = 0
 
 # ================================================================
 # Run all trials concatenated
