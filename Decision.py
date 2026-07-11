@@ -10,8 +10,54 @@
 import numpy as np
 import torch
 from SpykeTorch import functional as sf
+from pathlib import Path
 
-visionmodule.eval()
+CONV3_CACHE_FILENAMES = {
+    "conv3_unp_train": "conv3_unpooled_train.npy",
+    "conv3_unp_test": "conv3_unpooled_test.npy",
+    "conv3_pool_train": "conv3_pooled_train.npy",
+    "conv3_pool_test": "conv3_pooled_test.npy",
+    "conv3_max_train": "conv3_maxpooled_train.npy",
+    "conv3_max_test": "conv3_maxpooled_test.npy",
+    "y_train": "y_train_labels.npy",
+    "y_test": "y_test_labels.npy",
+    "class_names": "class_names.npy",
+    "test_paths": "test_image_paths.npy",
+}
+
+def find_conv3_decision_cache():
+    candidates = [
+        Path("decision_conv3_cache"),
+        Path("/kaggle/working/decision_conv3_cache"),
+    ]
+    input_root = Path("/kaggle/input")
+    if input_root.exists():
+        for base in input_root.iterdir():
+            candidates.append(base)
+            candidates.append(base / "decision_conv3_cache")
+
+    required = list(CONV3_CACHE_FILENAMES.values())
+    for cache_dir in candidates:
+        if cache_dir.exists() and all((cache_dir / name).exists() for name in required):
+            return cache_dir
+    return None
+
+def load_conv3_decision_cache(cache_dir):
+    cache_dir = Path(cache_dir)
+    data = {}
+    for key, filename in CONV3_CACHE_FILENAMES.items():
+        path = cache_dir / filename
+        if key.startswith("conv3_"):
+            data[key] = np.load(path, mmap_mode="r")
+        elif key in ("class_names", "test_paths"):
+            data[key] = np.load(path, allow_pickle=True)
+        else:
+            data[key] = np.load(path)
+    data["class_names"] = data["class_names"].tolist()
+    print("Loaded Conv3 decision cache from:", cache_dir)
+    for key in ("conv3_unp_train", "conv3_unp_test", "conv3_pool_train", "conv3_pool_test", "conv3_max_train", "conv3_max_test"):
+        print(f"  {key}: {data[key].shape}")
+    return data
 
 @torch.no_grad()
 def collect_conv3_activity(dataset, model, pool_mode='unpooled', max_items=None):
@@ -61,30 +107,53 @@ def collect_conv3_activity(dataset, model, pool_mode='unpooled', max_items=None)
         T, C, H, W = act.shape
 
         if pool_mode == "unpooled":
-            act_flat = act.view(T, -1)                    # (T, C*H*W)
+            act_flat = act.reshape(T, -1)                 # (T, C*H*W)
         elif pool_mode == "pooled":
             act_flat = act.mean(dim=(-2, -1))             # (T, C)
         elif pool_mode == "maxpooled":
             act_flat = act.amax(dim=(-2, -1))             # (T, C)
 
-        acts.append(act_flat.cpu().numpy())
-        labels.append(y_i)
+        acts.append(act_flat.cpu().numpy().astype(np.float32))
+        labels.append(int(y_i.item()) if torch.is_tensor(y_i) else int(y_i))
 
     acts = np.stack(acts, axis=0)     # (N,T,K)
-    labels = np.array(labels)
+    labels = np.asarray(labels, dtype=np.int64)
 
     print(f"[{pool_mode}] Conv3 activity shape:", acts.shape)
     return acts, labels
 
-# ---------- Collect for TRAIN subset + TEST ----------
-conv3_unp_train, y_train = collect_conv3_activity(ETH_train_used, visionmodule, pool_mode="unpooled")
-conv3_unp_test,  y_test  = collect_conv3_activity(ETH_test,       visionmodule, pool_mode="unpooled")
+# ---------- Load cached Conv3 activity or collect from live vision model ----------
+conv3_cache_dir = find_conv3_decision_cache()
+if conv3_cache_dir is not None:
+    _cache = load_conv3_decision_cache(conv3_cache_dir)
+    conv3_unp_train = _cache["conv3_unp_train"]
+    conv3_unp_test = _cache["conv3_unp_test"]
+    conv3_pool_train = _cache["conv3_pool_train"]
+    conv3_pool_test = _cache["conv3_pool_test"]
+    conv3_max_train = _cache["conv3_max_train"]
+    conv3_max_test = _cache["conv3_max_test"]
+    y_train = _cache["y_train"].astype(int)
+    y_test = _cache["y_test"].astype(int)
+    class_names = _cache["class_names"]
+    test_paths = _cache["test_paths"]
+else:
+    if "visionmodule" not in globals():
+        raise RuntimeError(
+            "No Conv3 cache found and visionmodule is not defined. "
+            "Run the Conv3 cache export cell in vision.py first, then attach/copy "
+            "the decision_conv3_cache folder for this notebook."
+        )
+    visionmodule.eval()
 
-conv3_pool_train, _ = collect_conv3_activity(ETH_train_used, visionmodule, pool_mode="pooled")
-conv3_pool_test,  _ = collect_conv3_activity(ETH_test,       visionmodule, pool_mode="pooled")
+    conv3_unp_train, y_train = collect_conv3_activity(ETH_train_used, visionmodule, pool_mode="unpooled")
+    conv3_unp_test,  y_test  = collect_conv3_activity(ETH_test,       visionmodule, pool_mode="unpooled")
 
-conv3_max_train, _ = collect_conv3_activity(ETH_train_used, visionmodule, pool_mode="maxpooled")
-conv3_max_test,  _ = collect_conv3_activity(ETH_test,       visionmodule, pool_mode="maxpooled")
+    conv3_pool_train, _ = collect_conv3_activity(ETH_train_used, visionmodule, pool_mode="pooled")
+    conv3_pool_test,  _ = collect_conv3_activity(ETH_test,       visionmodule, pool_mode="pooled")
+
+    conv3_max_train, _ = collect_conv3_activity(ETH_train_used, visionmodule, pool_mode="maxpooled")
+    conv3_max_test,  _ = collect_conv3_activity(ETH_test,       visionmodule, pool_mode="maxpooled")
+    test_paths = np.array([p for (p, _) in ETH_test.dataset.samples], dtype=object)
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Selective Neurons
@@ -688,7 +757,6 @@ np.save("stim_all_maxpooled.npy", stim_arr_max)   # (C,N,T)
 
 # Also keep these the same as before (your decision code loads them)
 np.save("y_test_labels.npy", y_test)
-test_paths = np.array([p for (p, _) in ETH_test.dataset.samples])
 np.save("test_image_paths.npy", test_paths)
 np.save("class_names.npy", np.array(class_names, dtype=object))
 
@@ -730,7 +798,9 @@ print("  maxpooled:", acc_max)
 # ============================================================
 
 import numpy as np
+from sklearn.base import clone
 from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
@@ -877,27 +947,215 @@ def model_search_and_build_stim(act_train, act_test, sel_list, rep_name):
     return best_stim, best_acc, best
 
 # ----------------------------
-# RUN ALL 3 REPRESENTATIONS
+# Legacy test-leaky search is kept as a function above for comparison, but it
+# is not executed. The corrected validation-based calibration below replaces it.
 # ----------------------------
-stim_pool_best, acc_pool_best, model_pool = model_search_and_build_stim(
-    conv3_pool_train, conv3_pool_test, sel_pool, "Pooled Conv3"
-)
-stim_max_best, acc_max_best, model_max = model_search_and_build_stim(
-    conv3_max_train, conv3_max_test, sel_max, "Maxpooled Conv3"
-)
-stim_unp_best, acc_unp_best, model_unp = model_search_and_build_stim(
-    conv3_unp_train, conv3_unp_test, sel_unp, "Unpooled Conv3"
-)
+RUN_LEGACY_TEST_LEAKY_SEARCH = False
+if RUN_LEGACY_TEST_LEAKY_SEARCH:
+    stim_pool_best, acc_pool_best, model_pool = model_search_and_build_stim(
+        conv3_pool_train, conv3_pool_test, sel_pool, "Pooled Conv3"
+    )
+    stim_max_best, acc_max_best, model_max = model_search_and_build_stim(
+        conv3_max_train, conv3_max_test, sel_max, "Maxpooled Conv3"
+    )
+    stim_unp_best, acc_unp_best, model_unp = model_search_and_build_stim(
+        conv3_unp_train, conv3_unp_test, sel_unp, "Unpooled Conv3"
+    )
 
 print("\n✅ SUMMARY (best input-only accuracy):")
-print("  pooled   :", acc_pool_best, "best model:", model_pool)
-print("  maxpooled:", acc_max_best,  "best model:", model_max)
-print("  unpooled :", acc_unp_best,  "best model:", model_unp)
+if RUN_LEGACY_TEST_LEAKY_SEARCH:
+    print("  pooled   :", acc_pool_best, "best model:", model_pool)
+    print("  maxpooled:", acc_max_best,  "best model:", model_max)
+    print("  unpooled :", acc_unp_best,  "best model:", model_unp)
 
 # Optional save (these are directly usable by your Brian script if you point to them)
 # np.save("stim_all_pooled_BEST.npy",    stim_pool_best)
 # np.save("stim_all_maxpooled_BEST.npy", stim_max_best)
 # np.save("stim_all_unpooled_BEST.npy",  stim_unp_best)
+
+# %% [code] {"jupyter":{"outputs_hidden":false}}
+# ============================================================
+# Corrected calibration: choose evidence model on train/validation only
+# ============================================================
+
+def selected_temporal_envelope(act, selective_idxs, eps=1e-6):
+    """
+    Trial-wise temporal gain from selected Conv3 neurons.
+
+    This keeps the decision input tied to Conv3 spike timing instead of using
+    a flat stimulus across the whole decision stimulus window.
+    """
+    N, T, K = act.shape
+    env = np.zeros((N, T), dtype=np.float32)
+    used = 0
+    for idx in selective_idxs:
+        idx = np.asarray(idx, dtype=int)
+        idx = idx[(idx >= 0) & (idx < K)]
+        if idx.size == 0:
+            continue
+        env += act[:, :, idx].mean(axis=2).astype(np.float32)
+        used += 1
+    if used > 0:
+        env /= float(used)
+
+    env = np.maximum(env, 0.0)
+    env = env / (env.mean(axis=1, keepdims=True) + eps)
+    return np.clip(env, 0.25, 4.0).astype(np.float32)
+
+def stim_from_probs_and_conv3_time(
+    P,
+    act,
+    selective_idxs,
+    base_hz=BASE_HZ,
+    gain_hz=GAIN_HZ,
+    clip_hz=CLIP_HZ,
+    temporal_mode="conv3_envelope",
+):
+    N, C = P.shape
+    T = act.shape[1]
+
+    if temporal_mode == "flat":
+        envelope = np.ones((N, T), dtype=np.float32)
+    elif temporal_mode == "conv3_envelope":
+        envelope = selected_temporal_envelope(act, selective_idxs)
+    else:
+        raise ValueError(f"unknown temporal_mode={temporal_mode!r}")
+
+    stim = base_hz + gain_hz * P[:, :, None] * envelope[:, None, :]
+    stim = np.clip(stim, 0.0, clip_hz).astype(np.float32)  # (N,C,T)
+    return np.transpose(stim, (1, 0, 2))                   # (C,N,T)
+
+def candidate_evidence_models():
+    candidates = []
+    for Creg in [0.2, 0.5, 1.0, 2.0, 5.0, 10.0]:
+        candidates.append((
+            f"LogReg(C={Creg})",
+            Pipeline([
+                ("scaler", StandardScaler()),
+                ("clf", LogisticRegression(
+                    multi_class="multinomial",
+                    solver="lbfgs",
+                    C=Creg,
+                    max_iter=5000,
+                    class_weight="balanced",
+                    random_state=0
+                ))
+            ])
+        ))
+    candidates.append((
+        "SVC(RBF,prob)",
+        Pipeline([
+            ("scaler", StandardScaler()),
+            ("clf", SVC(
+                kernel="rbf",
+                C=5.0,
+                gamma="scale",
+                probability=True,
+                class_weight="balanced",
+                random_state=0
+            ))
+        ])
+    ))
+    return candidates
+
+def train_val_indices_for_calibration(y_train, val_size=0.25, random_state=0):
+    y_train = np.asarray(y_train, dtype=int)
+    counts = np.bincount(y_train)
+    if len(counts) == 0 or counts.min() < 2:
+        raise ValueError("Need at least two samples per class for calibration/validation split.")
+    n_classes = int(np.sum(counts > 0))
+    min_val_size = n_classes / float(len(y_train))
+    test_size = min(0.5, max(val_size, min_val_size))
+    splitter = StratifiedShuffleSplit(n_splits=1, test_size=test_size, random_state=random_state)
+    return next(splitter.split(np.zeros_like(y_train), y_train))
+
+def calibrate_representation_without_test_leakage(
+    act_train,
+    y_train,
+    act_test,
+    y_test,
+    sel_list,
+    rep_name,
+    temporal_mode="conv3_envelope",
+):
+    C = len(sel_list)
+    X_train = build_rich_features(act_train, sel_list, use_mean=True)
+    X_test = build_rich_features(act_test, sel_list, use_mean=True)
+    tr_idx, val_idx = train_val_indices_for_calibration(y_train)
+
+    best_name = None
+    best_model_template = None
+    best_val_acc = -1.0
+
+    print("\n" + "=" * 90)
+    print(f"{rep_name} - corrected calibration search on TRAIN split only")
+    for name, model in candidate_evidence_models():
+        model_val = clone(model)
+        P_val = predict_probs_with_model(
+            model_val,
+            X_train[tr_idx],
+            y_train[tr_idx],
+            X_train[val_idx],
+            C
+        )
+        stim_val = stim_from_probs_and_conv3_time(
+            P_val,
+            act_train[val_idx],
+            sel_list,
+            temporal_mode=temporal_mode
+        )
+        val_acc = input_only_accuracy(stim_val, y_train[val_idx])
+        if val_acc > best_val_acc:
+            best_val_acc = val_acc
+            best_name = name
+            best_model_template = model
+        print(f"  {name:<14} validation input-only acc = {val_acc:.4f}")
+
+    final_model = clone(best_model_template)
+    P_test = predict_probs_with_model(final_model, X_train, y_train, X_test, C)
+    stim_test = stim_from_probs_and_conv3_time(
+        P_test,
+        act_test,
+        sel_list,
+        temporal_mode=temporal_mode
+    )
+    test_acc = input_only_accuracy(stim_test, y_test)
+
+    print(f"BEST for {rep_name}: {best_name}  val_acc={best_val_acc:.4f}  test_check={test_acc:.4f}")
+    print("=" * 90)
+    return {
+        "stim": stim_test,
+        "val_acc": float(best_val_acc),
+        "test_acc": float(test_acc),
+        "model_name": best_name,
+        "model": final_model,
+        "temporal_mode": temporal_mode,
+        "representation": rep_name,
+    }
+
+calibration_results = {
+    "pooled": calibrate_representation_without_test_leakage(
+        conv3_pool_train, y_train, conv3_pool_test, y_test, sel_pool, "Pooled Conv3"
+    ),
+    "maxpooled": calibrate_representation_without_test_leakage(
+        conv3_max_train, y_train, conv3_max_test, y_test, sel_max, "Maxpooled Conv3"
+    ),
+    "unpooled": calibrate_representation_without_test_leakage(
+        conv3_unp_train, y_train, conv3_unp_test, y_test, sel_unp, "Unpooled Conv3"
+    ),
+}
+
+best_rep = max(calibration_results, key=lambda k: calibration_results[k]["val_acc"])
+best_cal = calibration_results[best_rep]
+
+print("\nCorrected calibration summary, chosen by validation accuracy:")
+for rep, result in calibration_results.items():
+    print(f"  {rep:<9} val={result['val_acc']:.4f} test_check={result['test_acc']:.4f} model={result['model_name']}")
+print("Chosen representation:", best_rep)
+
+np.save("stim_all_pooled_CALIBRATED.npy", calibration_results["pooled"]["stim"])
+np.save("stim_all_maxpooled_CALIBRATED.npy", calibration_results["maxpooled"]["stim"])
+np.save("stim_all_unpooled_CALIBRATED.npy", calibration_results["unpooled"]["stim"])
 
 # %% [code] {"jupyter":{"outputs_hidden":false}}
 # ============================================================
@@ -909,18 +1167,25 @@ import numpy as np
 
 # Pick the best one you got (example: unpooled)
 # stim_to_use must be shape (C, N_images, T_levels)
-stim_to_use = stim_unp_cal   # or stim_unp_best / stim_max_best / stim_pool_best
+stim_to_use = best_cal["stim"]
 
 # Sanity
 assert stim_to_use.ndim == 3, stim_to_use.shape
 C, N, T_levels = stim_to_use.shape
-print("Saving stim_arr:", stim_to_use.shape)
+print("Saving stim_arr:", stim_to_use.shape, "from", best_rep)
 
 # Save alongside the labels/names your Brian code loads
 np.save("stim_all_CALIBRATED.npy", stim_to_use.astype(np.float32))  # <-- NEW file
 np.save("y_test_labels.npy", y_test)
-np.save("test_image_paths.npy", np.array([p for (p, _) in ETH_test.dataset.samples], dtype=object))
+np.save("test_image_paths.npy", np.asarray(test_paths, dtype=object))
 np.save("class_names.npy", np.array(class_names, dtype=object))
+np.save("decision_input_metadata.npy", np.array([{
+    "chosen_representation": best_rep,
+    "chosen_model": best_cal["model_name"],
+    "validation_input_accuracy": best_cal["val_acc"],
+    "test_input_accuracy_check": best_cal["test_acc"],
+    "temporal_mode": best_cal["temporal_mode"],
+}], dtype=object))
 
 print("✅ Saved: stim_all_CALIBRATED.npy, y_test_labels.npy, test_image_paths.npy, class_names.npy")
 
@@ -1694,16 +1959,75 @@ trial_runtime = 1500.0 * ms
 # ================================================================
 # Wang-like model parameters (tuned to actually fire & compete)
 # ================================================================
-# Populations (smaller for speed; still works)
+# Profile notes:
+# - "fit_sparse" is the practical Conv3 -> behavior-fitting model.
+# - "wang_reference" is closer to the original binary Wang/Wimmer code.
+MODEL_PROFILE = "fit_sparse"       # "fit_sparse" or "wang_reference"
+SPARSE_WEIGHT_COMPENSATION = False # True preserves mean recurrent input when p_ee < 1
+
+WANG_DEPARTURE_TABLE = [
+    ("classes", "2 selective pools D1/D2 + DN", "dynamic D1..DC + shared DN", "needed for 3/4-class tasks"),
+    ("population size", "N=2000, NE=1600, NI=400", "fit_sparse N=1000; wang_reference N=2000", "speed on Kaggle vs closer reference"),
+    ("selective fraction", "f_E=0.15 per selective pool", "same f_E, with capacity check C*N_D <= NE", "preserves Wang pool fraction"),
+    ("within excitation", "w_p=1.6", "fit_sparse w_p=1.65; wang_reference w_p=1.6", "slightly stronger attractor for Conv3 evidence"),
+    ("cross excitation", "w_m=1-f_E*(w_p-1)/(1-f_E)", "same formula for every target pool", "keeps balanced mean E input per pool"),
+    ("DN wiring", "DN->D uses w_m; D->DN and DN->DN use 1.0", "same multiclass generalization", "preserves nonselective pool role"),
+    ("recurrent graph", "dense all-to-all", "fit_sparse p_ee=0.2; wang_reference p_ee=1.0", "Kaggle speed; optional mean-weight compensation"),
+    ("NMDA dynamics", "x/s rise, decay, saturation", "single exponential g_nmda", "standalone-safe simplification"),
+    ("background rates", "D1/D2 2392 Hz, DN/I 2400 Hz", "fit_sparse 10/5 Hz; wang_reference 2392/2400 Hz", "low baseline lets Conv3 evidence drive choices"),
+    ("external AMPA weights", "gextE=2.1 nS, gextI=1.62 nS", "gextE=2.1 nS, gextI=1.63 nS", "nearly preserved"),
+    ("stimulus input", "two Poisson streams around mu0=40 Hz", "C Conv3-derived Poisson streams", "connects vision model to decision pools"),
+    ("stimulus timing", "original example 50-2000 ms", "300-800 ms inside 1500 ms trial", "matches image-evidence decision epoch"),
+    ("choice readout", "population rate traces", "spike-count winner in stimulus window", "robust standalone readout"),
+    ("reaction time", "threshold crossing can be read from rates", "first count threshold with count-margin lead", "fit to behavioral RT"),
+    ("confidence", "not explicit in original code", "winner-runner count margin", "fit to subject confidence"),
+]
+
+print("Model profile:", MODEL_PROFILE)
+for item, original, current, reason in WANG_DEPARTURE_TABLE:
+    print(f"{item:<18} original: {original} | current: {current} | reason: {reason}")
+
+try:
+    import csv
+    with open("wang_departures_vs_original.csv", "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["component", "original_binary_wang_code", "current_multiclass_decision_code", "reason"])
+        writer.writerows(WANG_DEPARTURE_TABLE)
+    print("Saved wang_departures_vs_original.csv")
+except Exception as e:
+    print("Could not save wang_departures_vs_original.csv:", e)
+
 f_E   = 0.15
-N_tot = 1000
 f_inh = 0.2
-NE    = int(N_tot * (1.0 - f_inh))   # 800
-NI    = int(N_tot * f_inh)           # 200
-N_D   = int(f_E * NE)                # 120 per selective pool
+
+if MODEL_PROFILE == "wang_reference":
+    N_tot = 2000
+    w_p = 1.6
+    p_ee = 1.0
+    nu_ext_sel = 2392 * Hz
+    nu_ext_nsel = 2400 * Hz
+    EVIDENCE_FLOOR_HZ = 0.0
+elif MODEL_PROFILE == "fit_sparse":
+    N_tot = 1000
+    w_p = 1.65
+    p_ee = 0.2
+    nu_ext_sel = 10 * Hz
+    nu_ext_nsel = 5 * Hz
+    EVIDENCE_FLOOR_HZ = 5.0
+else:
+    raise ValueError(f"Unknown MODEL_PROFILE={MODEL_PROFILE!r}")
+
+NE    = int(N_tot * (1.0 - f_inh))
+NI    = int(N_tot * f_inh)
+N_D   = int(f_E * NE)
+
+if NUM_CLASSES * N_D > NE:
+    raise ValueError(
+        f"num_classes*N_D={NUM_CLASSES*N_D} exceeds NE={NE}. "
+        "Reduce f_E, reduce NUM_CLASSES, or increase N_tot."
+    )
 
 # Synaptic & cellular parameters
-w_p = 1.65
 w_m = 1.0 - f_E * (w_p - 1.0) / (1.0 - f_E)
 
 gEE_AMPA = 0.05  * nS
@@ -1715,7 +2039,7 @@ gII_GABA = 1.0   * nS
 d_rec    = 0.5   * ms
 
 # ✅ actually sparse (dense p=1 often behaves badly here)
-p_ee = 0.2
+# p_ee is set by MODEL_PROFILE above.
 
 # External weights
 gextE = 2.1  * nS
@@ -1743,16 +2067,19 @@ tau_NMDA = 100.0 * ms
 # ✅ Critical tuning knobs
 # ================================================================
 # Baseline MUST be low so evidence dominates
-nu_ext_sel  = 10 * Hz
-nu_ext_nsel = 5  * Hz
+# nu_ext_sel and nu_ext_nsel are set by MODEL_PROFILE above.
 
 # Stimulus coupling MUST be strong enough to enter attractor regime
 # Start here; if still too silent, try 40*gextE.
-w_ext_stim_val = 30.0 * gextE
+if MODEL_PROFILE == "fit_sparse":
+    w_ext_stim_val = 30.0 * gextE
+else:
+    w_ext_stim_val = 1.0 * gextE
 
 # Optional: prevent "no-spike" trials by flooring evidence inside window
 # (If your stim already never drops too low, you can disable this.)
-EVIDENCE_FLOOR_HZ = 5.0
+recurrent_weight_scale = (1.0 / p_ee) if (SPARSE_WEIGHT_COMPENSATION and p_ee < 1.0) else 1.0
+print("recurrent_weight_scale =", recurrent_weight_scale)
 stim_arr = np.maximum(stim_arr, EVIDENCE_FLOOR_HZ).astype(np.float32)
 
 # ================================================================
@@ -1805,13 +2132,13 @@ def make_integration_circuit(num_classes):
     decisionEN = decisionE[start_idx:]
 
     # weights
-    wA_within = w_p * gEE_AMPA
-    wA_cross  = w_m * gEE_AMPA
-    wA_dn     = gEE_AMPA
+    wA_within = recurrent_weight_scale * w_p * gEE_AMPA
+    wA_cross  = recurrent_weight_scale * w_m * gEE_AMPA
+    wA_dn     = recurrent_weight_scale * gEE_AMPA
 
-    wN_within = w_p * gEE_NMDA
-    wN_cross  = w_m * gEE_NMDA
-    wN_dn     = gEE_NMDA
+    wN_within = recurrent_weight_scale * w_p * gEE_NMDA
+    wN_cross  = recurrent_weight_scale * w_m * gEE_NMDA
+    wN_dn     = recurrent_weight_scale * gEE_NMDA
 
     ampa_blocks, nmda_blocks = [], []
 
@@ -1844,16 +2171,16 @@ def make_integration_circuit(num_classes):
     C_EI_N = Synapses(decisionE, decisionI, model='w:siemens', on_pre='g_nmda_post += w', delay=d_rec)
     C_EI_A.connect(p=p_ee)
     C_EI_N.connect(p=p_ee)
-    C_EI_A.w = gEI_AMPA
-    C_EI_N.w = gEI_NMDA
+    C_EI_A.w = recurrent_weight_scale * gEI_AMPA
+    C_EI_N.w = recurrent_weight_scale * gEI_NMDA
 
     # I->E, I->I
     C_IE = Synapses(decisionI, decisionE, model='w:siemens', on_pre='g_gaba_post += w', delay=d_rec)
     C_II = Synapses(decisionI, decisionI, model='w:siemens', on_pre='g_gaba_post += w', delay=d_rec)
     C_IE.connect(p=p_ee)
     C_II.connect(p=p_ee)
-    C_IE.w = gIE_GABA
-    C_II.w = gII_GABA
+    C_IE.w = recurrent_weight_scale * gIE_GABA
+    C_II.w = recurrent_weight_scale * gII_GABA
 
     # Baseline external
     ext_sel_groups, ext_sel_conns = [], []
@@ -2023,13 +2350,27 @@ margin_thr     = 5           # winner must lead runner-up by at least this many 
 rt_bin_ms      = 5.0         # time resolution for RT search
 rt_bin         = rt_bin_ms * ms
 
-decisions = np.zeros(N_images, dtype=int)
+decisions = np.full(N_images, -1, dtype=int)
 spike_counts_all = np.zeros((N_images, NUM_CLASSES), dtype=int)
 rt_ms = np.full(N_images, np.nan, dtype=np.float32)
 confidence = np.zeros(N_images, dtype=np.float32)
+evidence_sums_all = stim_arr.sum(axis=2).T.astype(np.float32)  # (N_images, NUM_CLASSES)
 
 # Pre-extract spike times arrays (seconds) for speed
 spike_times = [np.asarray(sm.t / second, dtype=np.float64) for sm in spike_mons]
+rng_readout = np.random.default_rng(0)
+
+def break_tie_with_evidence(counts, evidence_sums):
+    top = np.flatnonzero(counts == counts.max())
+    if top.size == 1:
+        return int(top[0])
+
+    ev = evidence_sums[top]
+    ev_top = top[np.flatnonzero(ev == ev.max())]
+    if ev_top.size == 1:
+        return int(ev_top[0])
+
+    return int(rng_readout.choice(ev_top))
 
 for img_idx in range(N_images):
     trial_t0 = float((img_idx * trial_runtime) / second)
@@ -2046,7 +2387,7 @@ for img_idx in range(N_images):
         win_spike_times.append(tt[mask])
 
     spike_counts_all[img_idx, :] = counts
-    winner = int(np.argmax(counts))
+    winner = break_tie_with_evidence(counts, evidence_sums_all[img_idx])
     decisions[img_idx] = winner
 
     # confidence from final counts
@@ -2104,6 +2445,26 @@ np.save("decisions_all.npy", decisions)
 np.save("spike_counts_all.npy", spike_counts_all)
 np.save("rt_ms.npy", rt_ms)
 np.save("confidence.npy", confidence)
+np.save("evidence_sums_all.npy", evidence_sums_all)
+
+try:
+    import pandas as pd
+    model_trial_metrics = pd.DataFrame({
+        "trial_index": np.arange(N_images),
+        "image_path": names,
+        "true_label": y,
+        "model_choice": decisions,
+        "model_correct": decisions == y,
+        "model_rt_ms": rt_ms,
+        "model_confidence": confidence,
+    })
+    for k, cname in enumerate(class_names):
+        model_trial_metrics[f"spike_count_{k}_{cname}"] = spike_counts_all[:, k]
+        model_trial_metrics[f"evidence_sum_{k}_{cname}"] = evidence_sums_all[:, k]
+    model_trial_metrics.to_csv("model_trial_metrics.csv", index=False)
+    print("Saved model_trial_metrics.csv")
+except Exception as e:
+    print("Could not save model_trial_metrics.csv:", e)
 
 # %% [code] {"jupyter":{"outputs_hidden":false}}
 import numpy as np
@@ -2160,60 +2521,97 @@ plt.show()
 # # Load Behavioral Data
 
 # %% [code] {"jupyter":{"outputs_hidden":false}}
-from kaggle_secrets import UserSecretsClient
-from urllib.parse import quote
-
-token = quote(UserSecretsClient().get_secret("GITHUB_TOKEN"), safe="")
-
-github_user = "YasharRS"
-repo = "MultiChoice_project"
-
-!rm -rf /kaggle/working/MultiChoice_selected_data
-
-!git clone --depth 1 --filter=blob:none --sparse --branch analysis \
-  https://{github_user}:{token}@github.com/{github_user}/{repo}.git \
-  /kaggle/working/MultiChoice_selected_data
-
-%cd /kaggle/working/MultiChoice_selected_data
-
-!git sparse-checkout set \
-  "data/4-class/series1" \
-  "data/final series 1"
-
-!find data -maxdepth 3 -type dfrom kaggle_secrets import UserSecretsClient
-from urllib.parse import quote
-
-token = quote(UserSecretsClient().get_secret("GITHUB_TOKEN"), safe="")
-
-github_user = "YasharRS"
-repo = "MultiChoice_project"
-
-!rm -rf /kaggle/working/MultiChoice_selected_data
-
-!git clone --depth 1 --filter=blob:none --sparse --branch analysis \
-  https://{github_user}:{token}@github.com/{github_user}/{repo}.git \
-  /kaggle/working/MultiChoice_selected_data
-
-%cd /kaggle/working/MultiChoice_selected_data
-
-!git sparse-checkout set \
-  "data/4-class/series1" \
-  "data/final series 1"
-
-!find data -maxdepth 3 -type d
-
-# %% [code] {"jupyter":{"outputs_hidden":false}}
-path1 = "/kaggle/working/MultiChoice_selected_data/data/4-class/series1"
-path2 = "/kaggle/working/MultiChoice_selected_data/data/final series 1"
-
 import os
+import subprocess
 import pandas as pd
 from pathlib import Path
 
-path_4_class = Path(path1)  # data/4-class/series1
-path_3_class = Path(path2)  # data/final series 1
+LOCAL_BEHAVIOR_SOURCE_PATHS = {
+    "4-class": r"F:\Yashar\Projects\MATLAB\Projects\Multi-Choice project\Task_Design\data\4-class\series1",
+    "3-class": r"F:\Yashar\Projects\MATLAB\Projects\Multi-Choice project\Task_Design\data\3-class\final series 1",
+}
+
+KAGGLE_WORKING_REPO = Path("/kaggle/working/MultiChoice_selected_data")
+GITHUB_USER = "YasharRS"
+GITHUB_REPO = "MultiChoice_project"
+GITHUB_BRANCH = "analysis"
+
+def find_kaggle_behavior_dir(relative_parts):
+    """
+    Locate behavior folders either from an attached Kaggle dataset or from
+    /kaggle/working after sparse checkout.
+    """
+    candidates = []
+    input_root = Path("/kaggle/input")
+    if input_root.exists():
+        for base in input_root.iterdir():
+            candidates.append(base.joinpath(*relative_parts))
+            try:
+                candidates.extend(base.rglob(str(Path(*relative_parts))))
+            except Exception:
+                pass
+
+    candidates.append(KAGGLE_WORKING_REPO.joinpath("data", *relative_parts))
+    candidates.append(Path.cwd().joinpath("data", *relative_parts))
+
+    for c in candidates:
+        if c.exists() and c.is_dir():
+            return c
+    return None
+
+def sparse_checkout_behavior_data_if_needed():
+    """
+    Kaggle cannot see the Windows F: drive. If behavior folders are not attached
+    as a Kaggle dataset, this fallback clones only the needed data folders.
+    """
+    path_4 = find_kaggle_behavior_dir(["4-class", "series1"])
+    path_3 = find_kaggle_behavior_dir(["3-class", "final series 1"])
+    if path_3 is None:
+        path_3 = find_kaggle_behavior_dir(["final series 1"])
+    if path_4 is not None and path_3 is not None:
+        return path_4, path_3
+
+    try:
+        from kaggle_secrets import UserSecretsClient
+        from urllib.parse import quote
+        token = quote(UserSecretsClient().get_secret("GITHUB_TOKEN"), safe="")
+        repo_url = f"https://{GITHUB_USER}:{token}@github.com/{GITHUB_USER}/{GITHUB_REPO}.git"
+    except Exception as e:
+        print("Behavior data was not found under /kaggle/input and GitHub token is unavailable:", e)
+        print("Attach the corrected behavior folders as a Kaggle dataset or add GITHUB_TOKEN as a Kaggle secret.")
+        return path_4, path_3
+
+    if KAGGLE_WORKING_REPO.exists():
+        subprocess.run(["rm", "-rf", str(KAGGLE_WORKING_REPO)], check=False)
+    subprocess.run([
+        "git", "clone", "--depth", "1", "--filter=blob:none", "--sparse",
+        "--branch", GITHUB_BRANCH, repo_url, str(KAGGLE_WORKING_REPO)
+    ], check=True)
+    subprocess.run([
+        "git", "-C", str(KAGGLE_WORKING_REPO), "sparse-checkout", "set",
+        "data/4-class/series1",
+        "data/3-class/final series 1",
+        "data/final series 1",
+    ], check=True)
+
+    path_4 = KAGGLE_WORKING_REPO / "data" / "4-class" / "series1"
+    path_3 = KAGGLE_WORKING_REPO / "data" / "3-class" / "final series 1"
+    if not path_3.exists():
+        path_3 = KAGGLE_WORKING_REPO / "data" / "final series 1"
+    return path_4, path_3
+
+path_4_class, path_3_class = sparse_checkout_behavior_data_if_needed()
+
+print("Original local behavior sources:")
+for key, value in LOCAL_BEHAVIOR_SOURCE_PATHS.items():
+    print(f"  {key}: {value}")
+print("Kaggle behavior paths:")
+print("  4-class:", path_4_class)
+print("  3-class:", path_3_class)
 
 def count_loaded_subjects(path):
+    if path is None:
+        return 0, []
     path = Path(path)
     
     if not path.exists():
@@ -2241,6 +2639,270 @@ df = pd.DataFrame({
 })
 
 display(df)
+
+# %% [markdown] {"jupyter":{"outputs_hidden":false}}
+# # Fit Model Outputs to Subject Behavior
+
+# %% [code] {"jupyter":{"outputs_hidden":false}}
+import numpy as np
+import pandas as pd
+from pathlib import Path
+
+def mat_file_to_frame(path):
+    """
+    Best-effort loader for simple MATLAB behavior files.
+    It supports vector-like arrays with matching lengths and skips complex
+    MATLAB structs/cells that need project-specific parsing.
+    """
+    try:
+        from scipy.io import loadmat
+    except Exception as e:
+        print("scipy is unavailable; cannot read .mat file:", path, e)
+        return pd.DataFrame()
+
+    try:
+        mat = loadmat(path, squeeze_me=True, struct_as_record=False)
+    except Exception as e:
+        print("Skipping unreadable .mat file:", path, e)
+        return pd.DataFrame()
+
+    columns = {}
+    target_len = None
+    for key, value in mat.items():
+        if key.startswith("__"):
+            continue
+        arr = np.asarray(value)
+        if arr.dtype == object or arr.ndim == 0:
+            continue
+        if arr.ndim == 1:
+            vec = arr
+        elif arr.ndim == 2 and 1 in arr.shape:
+            vec = arr.reshape(-1)
+        else:
+            continue
+
+        if target_len is None:
+            target_len = len(vec)
+        if len(vec) == target_len:
+            columns[key] = vec
+
+    if not columns:
+        print("No simple vector columns found in .mat file:", path)
+        return pd.DataFrame()
+    return pd.DataFrame(columns)
+
+def load_behavior_tables(root):
+    """
+    Recursively load subject behavior files from csv/tsv/xlsx.
+    Returns one DataFrame with a source_file and subject_id column.
+    """
+    if root is None:
+        return pd.DataFrame()
+    root = Path(root)
+    if not root.exists():
+        return pd.DataFrame()
+
+    files = []
+    for pattern in ("*.csv", "*.tsv", "*.xlsx", "*.xls", "*.mat"):
+        files.extend(root.rglob(pattern))
+
+    tables = []
+    for f in sorted(files):
+        if f.name.startswith("."):
+            continue
+        try:
+            if f.suffix.lower() == ".csv":
+                d = pd.read_csv(f)
+            elif f.suffix.lower() == ".tsv":
+                d = pd.read_csv(f, sep="\t")
+            elif f.suffix.lower() == ".mat":
+                d = mat_file_to_frame(f)
+            else:
+                d = pd.read_excel(f)
+            if d.empty:
+                continue
+        except Exception as e:
+            print("Skipping unreadable behavior file:", f, e)
+            continue
+
+        d["source_file"] = str(f)
+        d["subject_id"] = f.parent.name if f.parent != root else f.stem
+        tables.append(d)
+
+    if not tables:
+        return pd.DataFrame()
+    return pd.concat(tables, ignore_index=True, sort=False)
+
+def _find_col(columns, candidates):
+    lut = {c.lower().strip(): c for c in columns}
+    for cand in candidates:
+        if cand in lut:
+            return lut[cand]
+    for c in columns:
+        low = c.lower().strip()
+        if any(cand in low for cand in candidates):
+            return c
+    return None
+
+def standardize_behavior_table(df):
+    """
+    Convert common subject-data schemas to:
+    subject_id, correct, rt_ms, confidence
+    """
+    out = pd.DataFrame()
+    out["subject_id"] = df["subject_id"] if "subject_id" in df else "unknown"
+
+    correct_col = _find_col(df.columns, ["correct", "accuracy", "is_correct", "iscorrect"])
+    rt_col = _find_col(df.columns, ["rt_ms", "reaction_time_ms", "response_time_ms", "rt", "reaction_time", "response_time"])
+    conf_col = _find_col(df.columns, ["confidence", "conf", "conf_rating", "rating"])
+
+    if correct_col is not None:
+        out["correct"] = pd.to_numeric(df[correct_col], errors="coerce")
+        if out["correct"].dropna().max() > 1:
+            out["correct"] = out["correct"] / 100.0
+    else:
+        out["correct"] = np.nan
+
+    if rt_col is not None:
+        out["rt_ms"] = pd.to_numeric(df[rt_col], errors="coerce")
+        if out["rt_ms"].dropna().median() < 20:
+            out["rt_ms"] = out["rt_ms"] * 1000.0
+    else:
+        out["rt_ms"] = np.nan
+
+    if conf_col is not None:
+        conf = pd.to_numeric(df[conf_col], errors="coerce")
+        finite = conf[np.isfinite(conf)]
+        if len(finite) and (finite.max() > 1 or finite.min() < 0):
+            conf = (conf - finite.min()) / (finite.max() - finite.min() + 1e-9)
+        out["confidence"] = conf
+    else:
+        out["confidence"] = np.nan
+
+    return out
+
+def summarize_behavior(std_behavior):
+    rows = []
+    for sid, g in std_behavior.groupby("subject_id"):
+        rows.append({
+            "subject_id": sid,
+            "n_trials": int(len(g)),
+            "accuracy": float(g["correct"].mean()) if g["correct"].notna().any() else np.nan,
+            "median_rt_ms": float(g["rt_ms"].median()) if g["rt_ms"].notna().any() else np.nan,
+            "mean_confidence": float(g["confidence"].mean()) if g["confidence"].notna().any() else np.nan,
+        })
+    return pd.DataFrame(rows)
+
+def _sigmoid(x):
+    return 1.0 / (1.0 + np.exp(-np.clip(x, -60, 60)))
+
+def model_summary_for_params(params, spike_counts, true_labels, rt_ms, confidence):
+    """
+    Cheap readout fit on top of one Brian run.
+    params = beta, lapse, rt_scale, rt_shift, conf_scale, conf_shift
+    """
+    beta, lapse, rt_scale, rt_shift, conf_scale, conf_shift = params
+    C = spike_counts.shape[1]
+
+    true_counts = spike_counts[np.arange(len(true_labels)), true_labels]
+    masked = spike_counts.copy()
+    masked[np.arange(len(true_labels)), true_labels] = -10**9
+    other_counts = masked.max(axis=1)
+    margin = true_counts - other_counts
+
+    p_correct = lapse * (1.0 / C) + (1.0 - lapse) * _sigmoid(beta * margin)
+    finite_rt = rt_ms[np.isfinite(rt_ms)]
+    base_rt = np.nanmedian(finite_rt) if len(finite_rt) else np.nan
+    base_conf = np.nanmean(confidence)
+
+    return {
+        "accuracy": float(np.nanmean(p_correct)),
+        "median_rt_ms": float(rt_scale * base_rt + rt_shift) if np.isfinite(base_rt) else np.nan,
+        "mean_confidence": float(np.clip(conf_scale * base_conf + conf_shift, 0.0, 1.0)),
+    }
+
+def fit_model_to_behavior_summary(subject_summary, spike_counts, true_labels, rt_ms, confidence):
+    from scipy.optimize import minimize
+
+    target = {
+        "accuracy": float(subject_summary["accuracy"]),
+        "median_rt_ms": float(subject_summary["median_rt_ms"]),
+        "mean_confidence": float(subject_summary["mean_confidence"]),
+    }
+
+    def objective(params):
+        pred = model_summary_for_params(params, spike_counts, true_labels, rt_ms, confidence)
+        loss = 0.0
+        if np.isfinite(target["accuracy"]):
+            loss += ((pred["accuracy"] - target["accuracy"]) / 0.10) ** 2
+        if np.isfinite(target["median_rt_ms"]) and np.isfinite(pred["median_rt_ms"]):
+            loss += ((pred["median_rt_ms"] - target["median_rt_ms"]) / 150.0) ** 2
+        if np.isfinite(target["mean_confidence"]):
+            loss += ((pred["mean_confidence"] - target["mean_confidence"]) / 0.10) ** 2
+        return loss
+
+    x0 = np.array([0.20, 0.05, 1.0, 0.0, 1.0, 0.0], dtype=float)
+    bounds = [
+        (0.001, 5.0),  # beta
+        (0.0, 0.5),    # lapse
+        (0.2, 5.0),    # rt_scale
+        (-500.0, 1000.0),
+        (0.1, 5.0),    # conf_scale
+        (-1.0, 1.0),   # conf_shift
+    ]
+    res = minimize(objective, x0, method="L-BFGS-B", bounds=bounds)
+    pred = model_summary_for_params(res.x, spike_counts, true_labels, rt_ms, confidence)
+    return res, pred
+
+def run_behavior_fit(behavior_root):
+    behavior_raw = load_behavior_tables(behavior_root)
+    if behavior_raw.empty:
+        print("No behavior files found under", behavior_root)
+        return None, None, None
+
+    behavior_std = standardize_behavior_table(behavior_raw)
+    behavior_summary = summarize_behavior(behavior_std)
+    display(behavior_summary)
+
+    try:
+        spike_counts = spike_counts_all
+        true = y
+        rts = rt_ms
+        conf = confidence
+    except NameError:
+        spike_counts = np.load("spike_counts_all.npy")
+        true = np.load("y_test_labels.npy").astype(int)
+        rts = np.load("rt_ms.npy")
+        conf = np.load("confidence.npy")
+
+    fit_rows = []
+    for _, row in behavior_summary.iterrows():
+        res, pred = fit_model_to_behavior_summary(row, spike_counts, true, rts, conf)
+        fit_rows.append({
+            "subject_id": row["subject_id"],
+            "loss": float(res.fun),
+            "beta": res.x[0],
+            "lapse": res.x[1],
+            "rt_scale": res.x[2],
+            "rt_shift": res.x[3],
+            "conf_scale": res.x[4],
+            "conf_shift": res.x[5],
+            "subject_accuracy": row["accuracy"],
+            "model_accuracy": pred["accuracy"],
+            "subject_median_rt_ms": row["median_rt_ms"],
+            "model_median_rt_ms": pred["median_rt_ms"],
+            "subject_mean_confidence": row["mean_confidence"],
+            "model_mean_confidence": pred["mean_confidence"],
+        })
+
+    fit_df = pd.DataFrame(fit_rows)
+    fit_df.to_csv("behavior_fit_summary.csv", index=False)
+    display(fit_df)
+    print("Saved behavior_fit_summary.csv")
+    return behavior_raw, behavior_summary, fit_df
+
+behavior_root = path_4_class if NUM_CLASSES == 4 else path_3_class
+behavior_raw, behavior_summary, behavior_fit = run_behavior_fit(behavior_root)
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # # The End

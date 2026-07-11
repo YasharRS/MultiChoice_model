@@ -968,6 +968,151 @@ else:
                 save_every=10, stop_C=0.001, log_dir="convergence")
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
+# ### Save Conv3 Activity Cache for Decision Notebook
+
+# %% [code] {"jupyter":{"outputs_hidden":false}}
+# The decision model needs Conv3 activity per image/trial. This cell exports
+# unpooled, mean-pooled, and max-pooled Conv3 spike activity so Decision.py can
+# run later without re-running the vision model in the same notebook session.
+from pathlib import Path
+import json
+
+DECISION_CACHE_DIR = Path("/kaggle/working/decision_conv3_cache") if Path("/kaggle/working").exists() else Path("decision_conv3_cache")
+DECISION_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+@torch.no_grad()
+def conv3_activity_one_for_decision(x_i, model, pool_mode):
+    """
+    Compute one image's Conv3 spike activity for the decision cache.
+    Output shape is (T,K).
+    """
+    assert pool_mode in ("unpooled", "pooled", "maxpooled")
+
+    pot1 = model.conv1(x_i)
+    spk1, pot1 = sf.fire(pot1, model.conv1_t, True)
+    x2 = sf.pad(sf.pooling(spk1, 7, 6), (1, 1, 1, 1))
+
+    pot2 = model.conv2(x2)
+    spk2, pot2 = sf.fire(pot2, model.conv2_t, True)
+    x3 = sf.pad(sf.pooling(spk2, 2, 2), (2, 2, 2, 2))
+
+    pot3 = model.conv3(x3)
+    spk3, pot3 = sf.fire(pot3, model.conv3_t, True)  # (T,C3,H3,W3)
+
+    if pool_mode == "unpooled":
+        # Binary spikes, so uint8 is enough and much smaller than float32.
+        return spk3.reshape(spk3.shape[0], -1).to(torch.uint8)
+    if pool_mode == "pooled":
+        # Mean over H,W can be fractional. float16 is enough for evidence caching.
+        return spk3.float().mean(dim=(-2, -1)).to(torch.float16)
+    return spk3.amax(dim=(-2, -1)).to(torch.uint8)
+
+def export_conv3_activity_memmap(dataset, model, pool_mode, split_name, max_items=None):
+    """
+    Stream Conv3 activity straight to a .npy memmap file.
+    This avoids holding the full unpooled Conv3 tensor in RAM.
+    """
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = model.to(device)
+    model.eval()
+
+    n = len(dataset) if max_items is None else min(len(dataset), max_items)
+    if n == 0:
+        raise ValueError(f"Cannot export empty dataset for split={split_name}")
+
+    x0, y0 = dataset[0]
+    first = conv3_activity_one_for_decision(x0.to(device).float(), model, pool_mode)
+    out_dtype = np.float16 if pool_mode == "pooled" else np.uint8
+    out_shape = (n,) + tuple(first.shape)
+
+    out_path = DECISION_CACHE_DIR / f"conv3_{pool_mode}_{split_name}.npy"
+    label_path = DECISION_CACHE_DIR / f"y_{split_name}_labels.npy"
+
+    arr = np.lib.format.open_memmap(out_path, mode="w+", dtype=out_dtype, shape=out_shape)
+    labels = np.lib.format.open_memmap(label_path, mode="w+", dtype=np.int64, shape=(n,))
+
+    arr[0] = first.cpu().numpy().astype(out_dtype, copy=False)
+    labels[0] = int(y0.item()) if torch.is_tensor(y0) else int(y0)
+
+    del first
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+    for i in range(1, n):
+        x_i, y_i = dataset[i]
+        act = conv3_activity_one_for_decision(x_i.to(device).float(), model, pool_mode)
+        arr[i] = act.cpu().numpy().astype(out_dtype, copy=False)
+        labels[i] = int(y_i.item()) if torch.is_tensor(y_i) else int(y_i)
+
+        del act, x_i
+        if (i + 1) % 25 == 0:
+            arr.flush()
+            labels.flush()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            print(f"{split_name}/{pool_mode}: saved {i + 1}/{n}")
+
+    arr.flush()
+    labels.flush()
+    shape = tuple(arr.shape)
+    del arr, labels
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+    print(f"{split_name}/{pool_mode}: saved {shape} -> {out_path.name}")
+    return out_path, label_path, shape, str(np.dtype(out_dtype))
+
+def dataset_sample_paths_for_decision(dataset):
+    base = getattr(dataset, "dataset", dataset)
+    samples = getattr(base, "samples", None)
+    if samples is None:
+        return np.array([str(i) for i in range(len(dataset))], dtype=object)
+    return np.array([p for p, _ in samples], dtype=object)
+
+cache_shapes = {}
+cache_dtypes = {}
+for split_name, dataset in [("train", ETH_train_used), ("test", ETH_test)]:
+    for pool_mode in ["unpooled", "pooled", "maxpooled"]:
+        _, _, shape, dtype_name = export_conv3_activity_memmap(dataset, visionmodule, pool_mode, split_name)
+        cache_shapes[f"{pool_mode}_{split_name}"] = list(shape)
+        cache_dtypes[f"{pool_mode}_{split_name}"] = dtype_name
+
+np.save(DECISION_CACHE_DIR / "class_names.npy", np.array(class_names, dtype=object))
+np.save(DECISION_CACHE_DIR / "test_image_paths.npy", dataset_sample_paths_for_decision(ETH_test))
+
+# Saved for provenance/debugging. The decision model uses activity files above,
+# but these weight files let you inspect exactly which Conv3 kernels produced them.
+conv3_w = visionmodule.conv3.weight.detach().cpu().float()
+np.save(DECISION_CACHE_DIR / "conv3_weights.npy", conv3_w.numpy().astype(np.float32))
+np.save(DECISION_CACHE_DIR / "conv3_weights_unpooled.npy", conv3_w.reshape(conv3_w.shape[0], -1).numpy().astype(np.float32))
+if conv3_w.ndim >= 4:
+    np.save(DECISION_CACHE_DIR / "conv3_weights_pooled.npy", conv3_w.mean(dim=(-2, -1)).numpy().astype(np.float32))
+    np.save(DECISION_CACHE_DIR / "conv3_weights_maxpooled.npy", conv3_w.amax(dim=(-2, -1)).numpy().astype(np.float32))
+else:
+    np.save(DECISION_CACHE_DIR / "conv3_weights_pooled.npy", conv3_w.numpy().astype(np.float32))
+    np.save(DECISION_CACHE_DIR / "conv3_weights_maxpooled.npy", conv3_w.numpy().astype(np.float32))
+
+metadata = {
+    "description": "Conv3 spike activity cache for Decision.py",
+    "pool_modes": ["unpooled", "pooled", "maxpooled"],
+    "activity_shape": cache_shapes,
+    "activity_dtype": cache_dtypes,
+    "class_names": list(class_names),
+    "weight_files": [
+        "conv3_weights.npy",
+        "conv3_weights_unpooled.npy",
+        "conv3_weights_pooled.npy",
+        "conv3_weights_maxpooled.npy",
+    ],
+    "source": "vision.py",
+}
+with open(DECISION_CACHE_DIR / "metadata.json", "w") as f:
+    json.dump(metadata, f, indent=2)
+
+print("Saved Conv3 decision cache to:", DECISION_CACHE_DIR)
+print("In Kaggle, add this folder as an output dataset or keep Decision.py in the same notebook/session.")
+
+# %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Convergance Plot
 
 # %% [code] {"jupyter":{"outputs_hidden":false}}
