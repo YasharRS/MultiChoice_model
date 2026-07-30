@@ -1,7 +1,7 @@
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # # Vision Module
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-11T15:40:57.964001Z","iopub.execute_input":"2026-07-11T15:40:57.964618Z","iopub.status.idle":"2026-07-11T15:42:33.909668Z","shell.execute_reply.started":"2026-07-11T15:40:57.964553Z","shell.execute_reply":"2026-07-11T15:42:33.908695Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:35:51.657431Z","iopub.execute_input":"2026-07-29T16:35:51.658018Z","iopub.status.idle":"2026-07-29T16:37:34.207615Z","shell.execute_reply.started":"2026-07-29T16:35:51.658000Z","shell.execute_reply":"2026-07-29T16:37:34.206703Z"}}
 ###################################################################################
 # Reimplementation of the Digit Recognition Experiment Performed in:              #
 # https://www.sciencedirect.com/science/article/pii/S0893608017302903             #
@@ -41,7 +41,7 @@ use_cuda = True
 # TODO: 
 # show the best parameters for each class or add a function to handle this.
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-11T15:42:33.911090Z","iopub.execute_input":"2026-07-11T15:42:33.911442Z","iopub.status.idle":"2026-07-11T15:42:33.929525Z","shell.execute_reply.started":"2026-07-11T15:42:33.911411Z","shell.execute_reply":"2026-07-11T15:42:33.928819Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:37:34.211526Z","iopub.execute_input":"2026-07-29T16:37:34.211824Z","iopub.status.idle":"2026-07-29T16:37:34.230324Z","shell.execute_reply.started":"2026-07-29T16:37:34.211789Z","shell.execute_reply":"2026-07-29T16:37:34.229067Z"}}
 class visionmoduleETHSELECTED(nn.Module):
     def __init__(self):
         super(visionmoduleETHSELECTED, self).__init__()
@@ -177,7 +177,7 @@ class visionmoduleETHSELECTED(nn.Module):
         if layer_idx == 3:
             self.stdp3(self.ctx["input_spikes"], self.ctx["potentials"], self.ctx["output_spikes"], self.ctx["winners"])
 
-# %% [code] {"jupyter":{"source_hidden":true},"execution":{"iopub.status.busy":"2026-07-11T15:42:33.930395Z","iopub.execute_input":"2026-07-11T15:42:33.930738Z","iopub.status.idle":"2026-07-11T15:42:33.979157Z","shell.execute_reply.started":"2026-07-11T15:42:33.930714Z","shell.execute_reply":"2026-07-11T15:42:33.978333Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:37:40.922892Z","iopub.execute_input":"2026-07-29T16:37:40.923779Z","iopub.status.idle":"2026-07-29T16:37:40.949118Z","shell.execute_reply.started":"2026-07-29T16:37:40.923741Z","shell.execute_reply":"2026-07-29T16:37:40.948292Z"}}
 def train_unsupervise(network, data, layer_idx):
     network.train()
     for i in range(len(data)):
@@ -226,131 +226,9 @@ filter = utils.Filter(kernels, padding = 6, thresholds = 50)
 s1 = S1Transform(filter)
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
-# ### Model Schema and Important Parameters
-
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-11T15:42:33.980749Z","iopub.execute_input":"2026-07-11T15:42:33.981279Z","iopub.status.idle":"2026-07-11T15:42:34.888274Z","shell.execute_reply.started":"2026-07-11T15:42:33.981261Z","shell.execute_reply":"2026-07-11T15:42:34.887474Z"},"jupyter":{"source_hidden":true}}
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
-
-def plot_model_schema():
-    """
-    Visual summary of the preprocessing, STDP convolutional stack, and
-    downstream feature/classifier path used in this experiment.
-    """
-    stages = [
-        ("Input image", "RGB/gray ETH image"),
-        ("S1 / DoG", "gray -> DoG\n2 channels\npadding=6\nthreshold=50"),
-        ("Latency spikes", "Intensity2Latency\nT=30\nbinary spikes"),
-        ("Model input", "zero pad\n(2,2,2,2)"),
-        ("Conv1 + STDP", "2 -> 4\nk=5\nthr=10\nWTA k=5,r=3"),
-        ("Pool1", "7x7\nstride=6\npad=1"),
-        ("Conv2 + STDP", "4 -> 400\nk=16\nthr=60\nWTA k=8,r=1"),
-        ("Pool2", "2x2\nstride=2\npad=2"),
-        ("Conv3 + STDP", "400 -> 400\nk=5\nthr=2\nWTA k=8,r=1"),
-        ("Features", "Conv3 potentials\ntime reduce\nspatial global max\n400-D"),
-        ("Classifier", "Linear SVM\nLogReg"),
-    ]
-
-    fig, ax = plt.subplots(figsize=(22, 4.8))
-    ax.set_xlim(0, len(stages))
-    ax.set_ylim(0, 1)
-    ax.axis("off")
-
-    colors = [
-        "#f3f4f6", "#dbeafe", "#e0f2fe", "#fef3c7", "#dcfce7",
-        "#f3f4f6", "#dcfce7", "#f3f4f6", "#dcfce7", "#fae8ff", "#fee2e2",
-    ]
-
-    for i, ((title, detail), color) in enumerate(zip(stages, colors)):
-        x, y, w, h = i + 0.08, 0.25, 0.84, 0.5
-        box = FancyBboxPatch(
-            (x, y), w, h,
-            boxstyle="round,pad=0.03,rounding_size=0.03",
-            linewidth=1.2,
-            edgecolor="#374151",
-            facecolor=color,
-        )
-        ax.add_patch(box)
-        ax.text(x + w / 2, y + h * 0.68, title, ha="center", va="center",
-                fontsize=10, fontweight="bold")
-        ax.text(x + w / 2, y + h * 0.38, detail, ha="center", va="center",
-                fontsize=8)
-        if i < len(stages) - 1:
-            ax.annotate(
-                "",
-                xy=(i + 1.03, 0.5),
-                xytext=(i + 0.93, 0.5),
-                arrowprops=dict(arrowstyle="->", lw=1.5, color="#374151"),
-            )
-
-    ax.set_title("Vision Module Pipeline: DoG Spikes -> STDP Conv Stack -> Classical Classifier",
-                 fontsize=14, fontweight="bold", pad=16)
-    plt.tight_layout()
-    plt.show()
-
-def plot_model_parameter_summary():
-    """
-    Compact table of the important fixed hyperparameters currently used by
-    visionmoduleETHSELECTED and S1Transform.
-    """
-    rows = [
-        ["Preprocess", "grayscale", "convert non-L images to L"],
-        ["Preprocess", "pixel scale", "ToTensor() * 255"],
-        ["DoG", "kernels", "DoGKernel(7,1,2), DoGKernel(7,2,1)"],
-        ["DoG", "padding / threshold", "padding=6, thresholds=50"],
-        ["S1 latency", "timesteps", "30"],
-        ["S1 output", "shape idea", "(T, 2, H, W) binary spikes"],
-        ["Model input", "padding", "sf.pad(input, (2,2,2,2), 0)"],
-        ["Conv1", "channels / kernel / threshold", "2 -> 4, kernel=5, threshold=10"],
-        ["Conv1 STDP", "a+ / a-", "0.000004 / -0.000003"],
-        ["Conv1 WTA", "k / r", "5 / 3"],
-        ["Pool1", "kernel / stride / pad", "7 / 6 / 1"],
-        ["Conv2", "channels / kernel / threshold", "4 -> 400, kernel=16, threshold=60"],
-        ["Conv2 STDP", "a+ / a-", "0.00004 / -0.00003"],
-        ["Conv2 WTA", "k / r", "8 / 1"],
-        ["Pool2", "kernel / stride / pad", "2 / 2 / 2"],
-        ["Conv3", "channels / kernel / threshold", "400 -> 400, kernel=5, threshold=2"],
-        ["Conv3 STDP", "a+ / a-", "0.0004 / -0.0003"],
-        ["Conv3 WTA", "k / r", "8 / 1"],
-        ["Learning rate cap", "max a+", "0.15"],
-        ["Official features", "classifier input", "Conv3 global max, 400-D"],
-    ]
-
-    fig, ax = plt.subplots(figsize=(13, 8))
-    ax.axis("off")
-    table = ax.table(
-        cellText=rows,
-        colLabels=["Part", "Parameter", "Value"],
-        loc="center",
-        cellLoc="left",
-        colLoc="left",
-        colWidths=[0.18, 0.28, 0.54],
-    )
-    table.auto_set_font_size(False)
-    table.set_fontsize(9)
-    table.scale(1, 1.45)
-
-    for (row, col), cell in table.get_celld().items():
-        cell.set_edgecolor("#d1d5db")
-        if row == 0:
-            cell.set_facecolor("#111827")
-            cell.set_text_props(color="white", weight="bold")
-        elif row % 2 == 0:
-            cell.set_facecolor("#f9fafb")
-        else:
-            cell.set_facecolor("white")
-
-    ax.set_title("Important Model and Preprocessing Parameters", fontsize=14, fontweight="bold", pad=18)
-    plt.tight_layout()
-    plt.show()
-
-plot_model_schema()
-plot_model_parameter_summary()
-
-# %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Dataset
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T15:42:34.889229Z","iopub.execute_input":"2026-07-11T15:42:34.889623Z","iopub.status.idle":"2026-07-11T15:42:39.920223Z","shell.execute_reply.started":"2026-07-11T15:42:34.889564Z","shell.execute_reply":"2026-07-11T15:42:39.919558Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:37:49.925901Z","iopub.execute_input":"2026-07-29T16:37:49.926235Z","iopub.status.idle":"2026-07-29T16:37:52.897892Z","shell.execute_reply.started":"2026-07-29T16:37:49.926210Z","shell.execute_reply":"2026-07-29T16:37:52.897152Z"}}
 # ================== Select dataset ==================
 from torchvision.datasets import ImageFolder
 from SpykeTorch import utils as sp_utils
@@ -420,7 +298,7 @@ print("class_names (for confusion matrix etc.):", class_names)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # Now, Show me what you got ...
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T15:42:39.921123Z","iopub.execute_input":"2026-07-11T15:42:39.921383Z","iopub.status.idle":"2026-07-11T15:42:42.322211Z","shell.execute_reply.started":"2026-07-11T15:42:39.921363Z","shell.execute_reply":"2026-07-11T15:42:42.321621Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":true},"execution":{"iopub.status.busy":"2026-07-29T16:37:57.281424Z","iopub.execute_input":"2026-07-29T16:37:57.281827Z","iopub.status.idle":"2026-07-29T16:37:59.814955Z","shell.execute_reply.started":"2026-07-29T16:37:57.281803Z","shell.execute_reply":"2026-07-29T16:37:59.814200Z"}}
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
@@ -527,7 +405,7 @@ show_samples_with_filenames(
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Select the percentage and Count train/test samples
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T15:42:42.323404Z","iopub.execute_input":"2026-07-11T15:42:42.323708Z","iopub.status.idle":"2026-07-11T15:42:42.337796Z","shell.execute_reply.started":"2026-07-11T15:42:42.323689Z","shell.execute_reply":"2026-07-11T15:42:42.337140Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:38:07.016589Z","iopub.execute_input":"2026-07-29T16:38:07.017385Z","iopub.status.idle":"2026-07-29T16:38:07.030292Z","shell.execute_reply.started":"2026-07-29T16:38:07.017360Z","shell.execute_reply":"2026-07-29T16:38:07.029420Z"}}
 # ===============================================
 # BALANCED SUBSET (IN-PLACE) + SAMPLE COUNTS
 # ===============================================
@@ -642,7 +520,7 @@ for idx, count in test_counts.items():
     print(f"{idx_to_class_test[idx]}: {count}")
 print("Total test size:", len(ETH_test))
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T15:42:42.338810Z","iopub.execute_input":"2026-07-11T15:42:42.339481Z","iopub.status.idle":"2026-07-11T15:42:44.068502Z","shell.execute_reply.started":"2026-07-11T15:42:42.339451Z","shell.execute_reply":"2026-07-11T15:42:44.067848Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:38:10.733647Z","iopub.execute_input":"2026-07-29T16:38:10.734062Z","iopub.status.idle":"2026-07-29T16:38:10.738736Z","shell.execute_reply.started":"2026-07-29T16:38:10.734038Z","shell.execute_reply":"2026-07-29T16:38:10.737832Z"}}
 # # ===============================================
 # # SHOW TRAINING IMAGE ORDER (LABELS IN ORDER)
 # # ===============================================
@@ -673,7 +551,7 @@ print("Total test size:", len(ETH_test))
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Apply DoG and show timesteps
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T15:42:44.069499Z","iopub.execute_input":"2026-07-11T15:42:44.070179Z","iopub.status.idle":"2026-07-11T15:43:19.392637Z","shell.execute_reply.started":"2026-07-11T15:42:44.070150Z","shell.execute_reply":"2026-07-11T15:43:19.392021Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":true},"execution":{"iopub.status.busy":"2026-07-29T16:38:11.316746Z","iopub.execute_input":"2026-07-29T16:38:11.317401Z","iopub.status.idle":"2026-07-29T16:38:48.528749Z","shell.execute_reply.started":"2026-07-29T16:38:11.317372Z","shell.execute_reply":"2026-07-29T16:38:48.528089Z"}}
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
@@ -852,12 +730,12 @@ show_eth_samples_after_dog_and_timesteps(ETH_test.dataset, n_per_class=1)
 
 # print("=== RESET COMPLETE ===")
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T15:43:19.400007Z","iopub.execute_input":"2026-07-11T15:43:19.400292Z","iopub.status.idle":"2026-07-11T15:43:19.978438Z","shell.execute_reply.started":"2026-07-11T15:43:19.400257Z","shell.execute_reply":"2026-07-11T15:43:19.977855Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:38:50.418818Z","iopub.execute_input":"2026-07-29T16:38:50.419550Z","iopub.status.idle":"2026-07-29T16:38:50.950187Z","shell.execute_reply.started":"2026-07-29T16:38:50.419525Z","shell.execute_reply":"2026-07-29T16:38:50.949186Z"}}
 visionmodule = visionmoduleETHSELECTED()
 if use_cuda:
     visionmodule.cuda()
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-11T15:43:19.979443Z","iopub.execute_input":"2026-07-11T15:43:19.979699Z","iopub.status.idle":"2026-07-11T15:43:21.637224Z","shell.execute_reply.started":"2026-07-11T15:43:19.979676Z","shell.execute_reply":"2026-07-11T15:43:21.636605Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:38:50.951563Z","iopub.execute_input":"2026-07-29T16:38:50.951930Z","iopub.status.idle":"2026-07-30T00:25:38.779380Z","shell.execute_reply.started":"2026-07-29T16:38:50.951908Z","shell.execute_reply":"2026-07-30T00:25:38.778602Z"},"jupyter":{"outputs_hidden":false}}
 # === Convergence logging + plotting ===
 import os, time, datetime, csv
 import numpy as np
@@ -940,7 +818,7 @@ def train_layer(model, loader, layer_idx: int, total_epochs: int, save_path: str
 
 # ---------------- run training (creates CSVs) ----------------
 print("Training the first layer")
-if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l1.net"):
+if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l1.net-"):
     visionmodule.load_state_dict(torch.load("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l1.net"))
     print("Loaded existing checkpoint: saved_l1.net (skipping training).")
 else:
@@ -949,7 +827,7 @@ else:
                 save_every=10, stop_C=0.001, log_dir="convergence")
 
 print("\nTraining the second layer")
-if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l2.net"):
+if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l2.net-"):
     visionmodule.load_state_dict(torch.load("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l2.net"))
     print("Loaded existing checkpoint: saved_l2.net (skipping training).")
 else:
@@ -958,7 +836,7 @@ else:
                 save_every=10, stop_C=0.001, log_dir="convergence")
 
 print("\nTraining the third layer")
-if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l3.net"):
+if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l3.net-"):
     visionmodule.load_state_dict(torch.load("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l3.net"))
     print("Loaded existing checkpoint: saved_l3.net (skipping training).")
 else:
@@ -969,7 +847,7 @@ else:
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Save Weights
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-11T15:43:21.638022Z","iopub.execute_input":"2026-07-11T15:43:21.638324Z","iopub.status.idle":"2026-07-11T15:45:46.359150Z","shell.execute_reply.started":"2026-07-11T15:43:21.638283Z","shell.execute_reply":"2026-07-11T15:45:46.358264Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:31:54.264611Z","iopub.execute_input":"2026-07-29T16:31:54.265036Z","iopub.status.idle":"2026-07-29T16:31:59.030510Z","shell.execute_reply.started":"2026-07-29T16:31:54.265013Z","shell.execute_reply":"2026-07-29T16:31:59.029486Z"},"jupyter":{"outputs_hidden":false}}
 # The decision model needs Conv3 activity per image/trial. This cell exports
 # unpooled, mean-pooled, and max-pooled Conv3 spike activity so Decision.py can
 # run later without re-running the vision model in the same notebook session.
@@ -1217,7 +1095,7 @@ plot_all_conv_weight_hists(visionmodule, bins=40)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Visualize the kernels
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-10T19:18:18.943656Z","iopub.execute_input":"2026-07-10T19:18:18.944336Z","iopub.status.idle":"2026-07-10T19:18:32.977547Z","shell.execute_reply.started":"2026-07-10T19:18:18.944315Z","shell.execute_reply":"2026-07-10T19:18:32.976575Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:32:01.705190Z","iopub.execute_input":"2026-07-29T16:32:01.705744Z","iopub.status.idle":"2026-07-29T16:32:13.879896Z","shell.execute_reply.started":"2026-07-29T16:32:01.705721Z","shell.execute_reply":"2026-07-29T16:32:13.879039Z"}}
 # ====== KERNEL VISUALIZATION ======
 import math, numpy as np, matplotlib.pyplot as plt
 import torch
@@ -1267,7 +1145,7 @@ show_conv_kernels(visionmodule.conv3, title="Conv3 kernels (aggregated over in-c
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Spikes and potentials
 
-# %% [code] {"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:32:17.776655Z","iopub.execute_input":"2026-07-29T16:32:17.777073Z","iopub.status.idle":"2026-07-29T16:32:17.795866Z","shell.execute_reply.started":"2026-07-29T16:32:17.777050Z","shell.execute_reply":"2026-07-29T16:32:17.794971Z"},"jupyter":{"outputs_hidden":false}}
 # ====== INTERMEDIATE RESPONSES (one sample per class, L1–L3) ======
 import matplotlib.pyplot as plt
 import numpy as np
@@ -1411,7 +1289,7 @@ with torch.no_grad():
         plt.tight_layout()
         plt.show()
 
-# %% [code] {"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:32:43.823063Z","iopub.execute_input":"2026-07-29T16:32:43.823310Z","iopub.status.idle":"2026-07-29T16:32:55.187065Z","shell.execute_reply.started":"2026-07-29T16:32:43.823293Z","shell.execute_reply":"2026-07-29T16:32:55.186154Z"},"jupyter":{"outputs_hidden":false}}
 
 def pick_one_sample_per_class(imagefolder):
     idx_per_class = {}
@@ -1600,7 +1478,7 @@ plot_intermediate_dashboard(ETH_train, visionmodule, top_k_channels=4)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Feature Space
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"}}
+# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:32:57.270348Z","iopub.execute_input":"2026-07-29T16:32:57.271085Z","iopub.status.idle":"2026-07-29T16:34:30.573956Z","shell.execute_reply.started":"2026-07-29T16:32:57.271060Z","shell.execute_reply":"2026-07-29T16:34:30.572978Z"}}
 import numpy as np
 import matplotlib.pyplot as plt
 import torch
