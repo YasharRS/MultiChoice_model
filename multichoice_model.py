@@ -1,74 +1,151 @@
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # # Vision Module
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:35:51.657431Z","iopub.execute_input":"2026-07-29T16:35:51.658018Z","iopub.status.idle":"2026-07-29T16:37:34.207615Z","shell.execute_reply.started":"2026-07-29T16:35:51.658000Z","shell.execute_reply":"2026-07-29T16:37:34.206703Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:27.319885Z","iopub.execute_input":"2026-08-03T17:21:27.320660Z","iopub.status.idle":"2026-08-03T17:21:27.331288Z","shell.execute_reply.started":"2026-08-03T17:21:27.320632Z","shell.execute_reply":"2026-08-03T17:21:27.330629Z"},"jupyter":{"outputs_hidden":false}}
 ###################################################################################
 # Reimplementation of the Digit Recognition Experiment Performed in:              #
 # https://www.sciencedirect.com/science/article/pii/S0893608017302903             #
 #                                                                                 #
 # Reference:                                                                      #
-# visionmodule, Saeed Reza, et al.                                                #
+# Mozafari, Saeed Reza, et al.                                                     #
 # "STDP-based spiking deep convolutional neural networks for object recognition." #
 # Neural Networks 99 (2018): 56-67.                                               #
 #                                                                                 #
+# Robust extension in this notebook: exact accumulative gray-pixel corruption,    #
+# layer-wise robust STDP, top-k Conv3 features, and grouped robust readout.         #
 ###################################################################################
 
-!pip install git+https://github.com/miladmozafari/SpykeTorch.git
-
+import importlib.util
 import os
-os.environ["CUDA_DEVICE_ORDER"]="PCI_BUS_ID"   
-os.environ["CUDA_VISIBLE_DEVICES"]="0"
+import subprocess
+import sys
+from pathlib import Path
 
+# Install SpykeTorch only when it is not already available. Reinstalling packages
+# in a running Kaggle kernel can leave PyTorch partially imported.
+if importlib.util.find_spec("SpykeTorch") is None:
+    subprocess.check_call([
+        sys.executable,
+        "-m",
+        "pip",
+        "install",
+        "-q",
+        "git+https://github.com/miladmozafari/SpykeTorch.git",
+    ])
+
+# Fail clearly if a local file/folder shadows the real torch package.
+for shadow_path in (Path.cwd() / "torch.py", Path.cwd() / "torch"):
+    if shadow_path.exists():
+        raise RuntimeError(
+            f"Local path shadows PyTorch: {shadow_path}. Rename/remove it and restart the kernel."
+        )
+
+os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"
+os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+
+import csv
+import gc
+import glob
+import hashlib
+import json
+import math
+import random
+import re
+import shutil
+import time
+from collections import Counter, defaultdict
+from pathlib import Path, PureWindowsPath
+
+import cv2
+import joblib
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 import torch
 import torch.nn as nn
-from torch.utils.data import DataLoader
-from torchvision.datasets import ImageFolder
-from torch.nn.parameter import Parameter
 import torchvision
-import numpy as np
-from SpykeTorch import snn
-from SpykeTorch import functional as sf
-from SpykeTorch import visualization as vis
-from SpykeTorch import utils
+from PIL import Image
+from torch.nn.parameter import Parameter
+from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
+from torchvision.datasets import ImageFolder
 
-use_cuda = True
+from SpykeTorch import functional as sf
+from SpykeTorch import snn
+from SpykeTorch import utils
+from SpykeTorch import visualization as vis
+
+GLOBAL_SEED = 42
+random.seed(GLOBAL_SEED)
+np.random.seed(GLOBAL_SEED)
+torch.manual_seed(GLOBAL_SEED)
+if torch.cuda.is_available():
+    torch.cuda.manual_seed_all(GLOBAL_SEED)
+
+use_cuda = torch.cuda.is_available()
+DEVICE = torch.device("cuda" if use_cuda else "cpu")
+print("Device:", DEVICE)
+if use_cuda:
+    print("GPU:", torch.cuda.get_device_name(0))
+
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Architecture
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
-# TODO: 
-# show the best parameters for each class or add a function to handle this.
+# This version keeps the original architecture and decision module intact. The training augmentation loads the real image from `TRAIN_DIR`, uses the matching map only as a foreground mask, replaces selected foreground pixels with gray value 127, and restores all background pixels to gray value 127. Existing `test_noisy` folders are used only for evaluation.
+# 
+# This v9 experiment intentionally ignores every clean and previous robust checkpoint and reinitializes all three convolution layers. Conv1, Conv2, and Conv3 are trained again on their layer-specific clean/noisy curricula. For every trained layer, the original aggressive STDP schedule is active: after every 500 processed samples, `a+` doubles up to `0.15`, while `a- = -0.75 × a+`. New v9 checkpoints are still saved only to protect the current fresh run from interruption.
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:37:34.211526Z","iopub.execute_input":"2026-07-29T16:37:34.211824Z","iopub.status.idle":"2026-07-29T16:37:34.230324Z","shell.execute_reply.started":"2026-07-29T16:37:34.211789Z","shell.execute_reply":"2026-07-29T16:37:34.229067Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:27.341709Z","iopub.execute_input":"2026-08-03T17:21:27.342338Z","iopub.status.idle":"2026-08-03T17:21:27.360149Z","shell.execute_reply.started":"2026-08-03T17:21:27.342320Z","shell.execute_reply":"2026-08-03T17:21:27.359274Z"},"jupyter":{"outputs_hidden":false}}
 class visionmoduleETHSELECTED(nn.Module):
-    def __init__(self):
+    """
+    Original three-layer SpykeTorch architecture with robust training support:
+      1) the original aggressive STDP schedule is enabled by default;
+      2) every 500 samples, a+ doubles (capped at max_ap) and a-=-0.75*a+;
+      3) evaluation returns time-max + spatial top-k-mean Conv3 features.
+
+    The convolution sizes, thresholds, pooling operations, and decision-module
+    Conv3 spikes remain compatible with the original notebook.
+    """
+    def __init__(self, adaptive_stdp_schedule=True, topk_fraction=0.10):
         super(visionmoduleETHSELECTED, self).__init__()
 
-        # -------- convs (channels & kernels per paper) --------
-        self.conv1 = snn.Convolution(2,   4,   5, 0.8, 0.05)  # in = ON/off DoG (2 ch)
+        # -------- convs (unchanged) --------
+        self.conv1 = snn.Convolution(2,   4,   5, 0.8, 0.05)
         self.conv2 = snn.Convolution(4,   400, 16, 0.8, 0.05)
         self.conv3 = snn.Convolution(400, 400, 5, 0.8, 0.05)
 
-        # thresholds used during TRAINING (paper: 10, 60, 2)
+        # thresholds used during training (unchanged)
         self.conv1_t = 10
         self.conv2_t = 60
         self.conv3_t = 2
 
-        # k-WTA (paper uses k,r; typical values below are safe defaults)
+        # k-WTA (unchanged)
         self.k1, self.r1 = 5, 3
         self.k2, self.r2 = 8, 1
         self.k3, self.r3 = 8, 1
 
-        # STDP (a+, a-)
+        # fixed STDP rates used by robust training
         self.stdp1 = snn.STDP(self.conv1, (0.000004, -0.000003))
-        self.stdp2 = snn.STDP(self.conv2, (0.00004, -0.00003))
-        self.stdp3 = snn.STDP(self.conv3, (0.0004, -0.0003))
+        self.stdp2 = snn.STDP(self.conv2, (0.00004,  -0.00003))
+        self.stdp3 = snn.STDP(self.conv3, (0.0004,   -0.0003))
         self.max_ap = Parameter(torch.tensor([0.15]))
 
-        # training context for STDP
-        self.ctx = {"input_spikes": None, "potentials": None, "output_spikes": None, "winners": None}
+        self.adaptive_stdp_schedule = bool(adaptive_stdp_schedule)
+        self.stdp_growth_interval = 500
+        self.stdp_growth_factor = 2.0
+        self.stdp_depression_ratio = -0.75
+        self.print_stdp_rate_changes = True
+        self.stdp_growth_events = {1: 0, 2: 0, 3: 0}
+        self.topk_fraction = float(topk_fraction)
+
+        self.ctx = {
+            "input_spikes": None,
+            "potentials": None,
+            "output_spikes": None,
+            "winners": None,
+        }
         self.spk_cnt1 = self.spk_cnt2 = self.spk_cnt3 = 0
 
     def save_data(self, input_spike, potentials, output_spikes, winners):
@@ -77,127 +154,165 @@ class visionmoduleETHSELECTED(nn.Module):
         self.ctx["output_spikes"] = output_spikes
         self.ctx["winners"] = winners
 
-# --------------------- TRAINING (layer-wise) ---------------------
-    def forward(self, input, max_layer):
-        
-        input = sf.pad(input.float(), (2,2,2,2), 0)
-        
-        if self.training:
+    def _maybe_update_stdp_rate(self, layer_idx):
+        """
+        Original aggressive schedule: after each 500 processed samples,
+        double a+ (up to max_ap) and set a- to -0.75*a+.
+        """
+        if not self.adaptive_stdp_schedule:
+            return
 
+        counter_name = f"spk_cnt{layer_idx}"
+        counter = getattr(self, counter_name) + 1
+        setattr(self, counter_name, counter)
+        if counter < int(self.stdp_growth_interval):
+            return
+
+        setattr(self, counter_name, 0)
+        stdp = getattr(self, f"stdp{layer_idx}")
+        old_ap = float(stdp.learning_rate[0][0].item())
+        new_ap = min(
+            old_ap * float(self.stdp_growth_factor),
+            float(self.max_ap.detach().cpu().item()),
+        )
+        new_an = new_ap * float(self.stdp_depression_ratio)
+        stdp.update_all_learning_rate(new_ap, new_an)
+
+        self.stdp_growth_events[layer_idx] += 1
+        if self.print_stdp_rate_changes and new_ap > old_ap:
+            print(
+                f"  [STDP LR growth] L{layer_idx} event "
+                f"{self.stdp_growth_events[layer_idx]}: "
+                f"a+ {old_ap:.3e} -> {new_ap:.3e}, a-={new_an:.3e}"
+            )
+
+    def _robust_topk_feature(self, pot):
+        """
+        pot: (T,C,H,W). Reduce time with max, then average the strongest
+        spatial responses in each channel. Output remains 400-D.
+        """
+        if pot.ndim != 4:
+            raise ValueError(f"Expected Conv3 potentials (T,C,H,W), got {tuple(pot.shape)}")
+        spatial = pot.max(dim=0).values                # (C,H,W)
+        spatial = spatial.flatten(start_dim=1)         # (C,H*W)
+        k = max(1, int(round(self.topk_fraction * spatial.shape[1])))
+        return spatial.topk(k, dim=1).values.mean(dim=1)  # (C,)
+
+    # --------------------- TRAINING (layer-wise) ---------------------
+    def forward(self, input, max_layer):
+        # This padding must also be used by every explicit/manual Conv1 path.
+        input = sf.pad(input.float(), (2, 2, 2, 2), 0)
+
+        if self.training:
             # ----- Conv1 -----
             pot = self.conv1(input)
             spk, pot = sf.fire(pot, self.conv1_t, True)
             if max_layer == 1:
-                self.spk_cnt1 += 1
-                if self.spk_cnt1 >= 500:
-                    self.spk_cnt1 = 0
-                    ap = torch.tensor(self.stdp1.learning_rate[0][0].item(), device=self.stdp1.learning_rate[0][0].device) * 2
-                    ap = torch.min(ap, self.max_ap)
-                    an = ap * -0.75
-                    self.stdp1.update_all_learning_rate(ap.item(), an.item())
+                self._maybe_update_stdp_rate(1)
                 pot = sf.pointwise_inhibition(pot)
                 spk = pot.sign()
                 winners = sf.get_k_winners(pot, self.k1, self.r1, spk)
                 self.save_data(input, pot, spk, winners)
                 return spk, pot
-                
-            # pool1
-            spk_in = sf.pad(sf.pooling(spk, 7, 6), (1,1,1,1))
+
+            spk_in = sf.pad(sf.pooling(spk, 7, 6), (1, 1, 1, 1))
 
             # ----- Conv2 -----
             pot = self.conv2(spk_in)
             spk, pot = sf.fire(pot, self.conv2_t, True)
             if max_layer == 2:
-                self.spk_cnt2 += 1
-                if self.spk_cnt2 >= 500:
-                    self.spk_cnt2 = 0
-                    ap = torch.tensor(self.stdp2.learning_rate[0][0].item(), device=self.stdp2.learning_rate[0][0].device) * 2
-                    ap = torch.min(ap, self.max_ap)
-                    an = ap * -0.75
-                    self.stdp2.update_all_learning_rate(ap.item(), an.item())
+                self._maybe_update_stdp_rate(2)
                 pot = sf.pointwise_inhibition(pot)
                 spk = pot.sign()
                 winners = sf.get_k_winners(pot, self.k2, self.r2, spk)
                 self.save_data(spk_in, pot, spk, winners)
                 return spk, pot
-                
-            # pool2
-            spk_in = sf.pad(sf.pooling(spk, 2, 2), (2,2,2,2))
-            
+
+            spk_in = sf.pad(sf.pooling(spk, 2, 2), (2, 2, 2, 2))
+
             # ----- Conv3 -----
             pot = self.conv3(spk_in)
             spk, pot = sf.fire(pot, self.conv3_t, True)
             if max_layer == 3:
-                self.spk_cnt3 += 1
-                if self.spk_cnt3 >= 500:
-                    self.spk_cnt3 = 0
-                    ap = torch.tensor(self.stdp3.learning_rate[0][0].item(), device=self.stdp3.learning_rate[0][0].device) * 2
-                    ap = torch.min(ap, self.max_ap)
-                    an = ap * -0.75
-                    self.stdp3.update_all_learning_rate(ap.item(), an.item())
+                self._maybe_update_stdp_rate(3)
                 pot = sf.pointwise_inhibition(pot)
                 spk = pot.sign()
                 winners = sf.get_k_winners(pot, self.k3, self.r3, spk)
                 self.save_data(spk_in, pot, spk, winners)
                 return spk, pot
-            
-            # If someone calls with max_layer>3, just return pooled spikes for completeness
-            spk_out = sf.pooling(spk, 2, 2, 1)
-            return spk_out
-        
+
+            return sf.pooling(spk, 2, 2, 1)
+
         # --------------------- CLASSIFICATION (eval) ---------------------
-        else:
-            
-            pot = self.conv1(input)
-            spk, pot = sf.fire(pot, self.conv1_t, True)
-            if max_layer == 1:
-                return spk, pot
+        pot = self.conv1(input)
+        spk, pot = sf.fire(pot, self.conv1_t, True)
+        if max_layer == 1:
+            return spk, pot
 
-            # After Conv1: pool 7x7 stride 6 (paper)
-            x2 = sf.pad(sf.pooling(spk, 7, 6), (1,1,1,1))
+        x2 = sf.pad(sf.pooling(spk, 7, 6), (1, 1, 1, 1))
+        pot = self.conv2(x2)
+        spk, pot = sf.fire(pot, self.conv2_t, True)
+        if max_layer == 2:
+            return spk, pot
 
-            pot = self.conv2(x2)
-            spk, pot = sf.fire(pot, self.conv2_t, True)
-            if max_layer == 2:
-                return spk, pot
-
-            # After Conv2: pool 2x2 stride 2 (paper)
-            x3 = sf.pad(sf.pooling(spk, 2, 2), (2,2,2,2))
-
-            # Conv3: do NOT fire at eval; use potentials and global max over H,W
-            pot = self.conv3(x3)
-            feat = pot.amax(dim=(-2, -1))  # shape: (C3,) or (B,C3)
-            return feat
+        x3 = sf.pad(sf.pooling(spk, 2, 2), (2, 2, 2, 2))
+        pot = self.conv3(x3)
+        return self._robust_topk_feature(pot)
 
     def stdp(self, layer_idx):
-        if layer_idx == 1:
-            self.stdp1(self.ctx["input_spikes"], self.ctx["potentials"], self.ctx["output_spikes"], self.ctx["winners"])
-        if layer_idx == 2:
-            self.stdp2(self.ctx["input_spikes"], self.ctx["potentials"], self.ctx["output_spikes"], self.ctx["winners"])
-        if layer_idx == 3:
-            self.stdp3(self.ctx["input_spikes"], self.ctx["potentials"], self.ctx["output_spikes"], self.ctx["winners"])
+        winners = self.ctx.get("winners")
+        if winners is None or len(winners) == 0:
+            return False
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:37:40.922892Z","iopub.execute_input":"2026-07-29T16:37:40.923779Z","iopub.status.idle":"2026-07-29T16:37:40.949118Z","shell.execute_reply.started":"2026-07-29T16:37:40.923741Z","shell.execute_reply":"2026-07-29T16:37:40.948292Z"}}
+        stdp = getattr(self, f"stdp{layer_idx}")
+        stdp(
+            self.ctx["input_spikes"],
+            self.ctx["potentials"],
+            self.ctx["output_spikes"],
+            winners,
+        )
+        return True
+
+
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:27.610897Z","iopub.execute_input":"2026-08-03T17:21:27.611188Z","iopub.status.idle":"2026-08-03T17:21:27.666477Z","shell.execute_reply.started":"2026-08-03T17:21:27.611166Z","shell.execute_reply":"2026-08-03T17:21:27.665748Z"},"jupyter":{"outputs_hidden":false}}
 def train_unsupervise(network, data, layer_idx):
+    """Train one batch sample-by-sample and safely skip silent/no-winner samples."""
     network.train()
+    updates = 0
+    silent = 0
+    winner_count = 0
+
     for i in range(len(data)):
-        data_in = data[i]
-        if use_cuda:
-            data_in = data_in.cuda()
+        data_in = data[i].to(DEVICE, non_blocking=True)
         network(data_in, layer_idx)
-        network.stdp(layer_idx)
+        winners = network.ctx.get("winners")
+        n_winners = 0 if winners is None else len(winners)
+        winner_count += n_winners
+        if n_winners == 0:
+            silent += 1
+            continue
+        if network.stdp(layer_idx):
+            updates += 1
+
+    return {
+        "samples": len(data),
+        "updates": updates,
+        "silent": silent,
+        "winners": winner_count,
+    }
+
 
 def test(network, data, target, layer_idx):
     network.eval()
-    ans, t = [None]*len(data), [None]*len(data)
+    ans, t = [None] * len(data), [None] * len(data)
     with torch.no_grad():
         for i in range(len(data)):
-            x = data[i].cuda() if use_cuda else data[i]
-            out = network(x, layer_idx)   # at L3 in eval: already a 1D/2D feature vector
-            y = out if out.ndim == 1 else out.squeeze(0)
-            ans[i] = y.reshape(-1).cpu().numpy()
-            t[i]   = target[i]
-    return np.array(ans), np.array(t)
+            x = data[i].to(DEVICE, non_blocking=True)
+            out = network(x, layer_idx)
+            ans[i] = out.reshape(-1).detach().cpu().numpy()
+            t[i] = int(target[i].item()) if torch.is_tensor(target[i]) else int(target[i])
+    return np.asarray(ans), np.asarray(t, dtype=np.int64)
+
 
 class S1Transform:
     def __init__(self, filter, timesteps=30, out_size=None):
@@ -205,7 +320,7 @@ class S1Transform:
         self.filter = filter
         self.temporal_transform = utils.Intensity2Latency(timesteps)
         self.resize = transforms.Resize((out_size, out_size)) if out_size else None
-        self.cnt = 0
+
     def __call__(self, image):
         if image.mode != "L":
             image = image.convert("L")
@@ -218,340 +333,1166 @@ class S1Transform:
         temporal_image = self.temporal_transform(image)
         return temporal_image.sign().byte()
 
-        
-kernels = [utils.DoGKernel(7,1,2),
-           utils.DoGKernel(7,2,1)]
 
-filter = utils.Filter(kernels, padding = 6, thresholds = 50)
+kernels = [
+    utils.DoGKernel(7, 1, 2),
+    utils.DoGKernel(7, 2, 1),
+]
+filter = utils.Filter(kernels, padding=6, thresholds=50)
 s1 = S1Transform(filter)
+
+
+# ============================================================
+# Exact accumulative gray-pixel corruption used by the user
+# ============================================================
+
+def per_image_seed(path_key: str, global_seed: int = 42) -> int:
+    h = hashlib.blake2b(
+        path_key.encode("utf-8"),
+        digest_size=8,
+        key=str(global_seed).encode(),
+    ).digest()
+    return int.from_bytes(h, "little") & 0xFFFFFFFF
+
+
+def build_visible_coords_order(bgra, seed: int):
+    if bgra.ndim != 3 or bgra.shape[2] not in (3, 4):
+        raise ValueError(f"Unsupported map shape: {bgra.shape}")
+    alpha = (
+        np.full(bgra.shape[:2], 255, dtype=np.uint8)
+        if bgra.shape[2] == 3
+        else bgra[:, :, 3]
+    )
+    ys, xs = np.where(alpha > 0)
+    coords = np.stack([ys, xs], axis=1)
+    rng = np.random.default_rng(seed)
+    return coords[rng.permutation(coords.shape[0])], alpha
+
+
+def apply_accumulative_gray_on_prefix(bgra, coords_order, k, gray_val=127):
+    noisy = bgra.copy()
+    if noisy.shape[2] == 3:
+        alpha = np.full(noisy.shape[:2], 255, dtype=np.uint8)
+        noisy = np.dstack([noisy, alpha])
+    if k > 0:
+        sel = coords_order[:k]
+        noisy[sel[:, 0], sel[:, 1], :3] = gray_val
+    return noisy
+
+
+def composite_grayscale_on_gray_bg(bgra_img, bg_gray=127):
+    if bgra_img.shape[2] == 3:
+        return cv2.cvtColor(bgra_img, cv2.COLOR_BGR2GRAY)
+    bgr = bgra_img[:, :, :3]
+    alpha = bgra_img[:, :, 3].astype(np.float32) / 255.0
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    return (gray * alpha + bg_gray * (1.0 - alpha)).clip(0, 255).astype(np.uint8)
+
+
+def canonical_image_stem(path_or_name):
+    """
+    Convert ETH clean-image, generated-noise, and transparent-map names to one key.
+
+    Examples
+    --------
+    car1-066-027.png               -> car1-066-027
+    car1-066-027-map.png           -> car1-066-027
+    car1-066-027-0.00.jpg          -> car1-066-027
+    car1-066-027-0.00-0.68.jpg     -> car1-066-027
+
+    The decimal suffix is removed only when it is a valid noise fraction in
+    [0, 1], so ETH view-angle components such as '-000' or '-027' are retained.
+    """
+    stem = Path(path_or_name).stem.lower().strip()
+
+    # Suffixes can appear in either order and, in old generated folders, more
+    # than once. Repeatedly remove only known terminal metadata suffixes.
+    previous = None
+    while stem != previous:
+        previous = stem
+        stem = re.sub(r"(?:[-_ ]map)$", "", stem, flags=re.IGNORECASE)
+        stem = re.sub(
+            r"(?:[-_ ])(?:0(?:\.\d+)|1(?:\.0+))$",
+            "",
+            stem,
+            flags=re.IGNORECASE,
+        )
+    return stem
+
+
+def infer_class_from_filename(path_or_name):
+    """Infer ETH-80 class from names such as apple10-... or car1-...."""
+    stem = canonical_image_stem(path_or_name)
+    match = re.match(r"([a-z]+)", stem, flags=re.IGNORECASE)
+    return match.group(1).lower() if match else None
+
+
+def _deduplicate_paths(paths):
+    seen = set()
+    unique = []
+    for path in paths:
+        key = str(path)
+        if key not in seen:
+            seen.add(key)
+            unique.append(path)
+    return unique
+
+
+def build_map_index(maps_root):
+    """
+    Index transparent maps by both their raw name and a canonical name with the
+    trailing '-map'/'_map' suffix removed.
+
+    The supplied map layout is nested by object/view, for example:
+      .../maps/1/10/maps/apple10-000-000-map.png
+    Therefore class matching must use the filename prefix, not only directories.
+    """
+    maps_root = Path(maps_root)
+    if not maps_root.exists():
+        raise FileNotFoundError(f"Maps directory does not exist: {maps_root}")
+
+    by_class_stem = defaultdict(list)
+    by_stem = defaultdict(list)
+    paths = sorted(maps_root.rglob("*.png"))
+
+    for path in paths:
+        raw_stem = path.stem.lower()
+        canonical_stem = canonical_image_stem(path.name)
+        aliases = {raw_stem, canonical_stem}
+
+        inferred_class = infer_class_from_filename(path.name)
+        parent_names = {
+            parent.name.lower()
+            for parent in path.parents
+            if parent != maps_root.parent
+        }
+
+        for alias in aliases:
+            by_stem[alias].append(path)
+
+            if inferred_class:
+                by_class_stem[(inferred_class, alias)].append(path)
+
+            # Keep parent-based aliases as a fallback for alternative layouts.
+            for parent_name in parent_names:
+                by_class_stem[(parent_name, alias)].append(path)
+
+    # Avoid repeated candidates caused by multiple aliases/parent levels.
+    by_stem = {key: _deduplicate_paths(value) for key, value in by_stem.items()}
+    by_class_stem = {
+        key: _deduplicate_paths(value) for key, value in by_class_stem.items()
+    }
+
+    print(f"Indexed {len(paths)} transparent PNG maps from {maps_root}")
+    print("Map-name normalization examples:")
+    print("  'car1-066-027-map.png'  -> 'car1-066-027'")
+    print("  'car1-066-027-0.00.jpg' -> 'car1-066-027'")
+    return {
+        "root": maps_root,
+        "by_class_stem": by_class_stem,
+        "by_stem": by_stem,
+    }
+
+
+def resolve_map_path(clean_path, class_name, map_index):
+    """
+    Resolve a clean ETH image to its transparent map.
+
+    Clean files are typically named like `car1-066-027.png`, while maps are
+    named `car1-066-027-map.png`. Both are matched through canonical stems.
+    """
+    class_key = str(class_name).lower()
+    raw_stem = Path(clean_path).stem.lower()
+    canonical_stem = canonical_image_stem(clean_path)
+    aliases = (canonical_stem, raw_stem)
+
+    candidates = []
+    for alias in aliases:
+        candidates.extend(map_index["by_class_stem"].get((class_key, alias), []))
+    candidates = _deduplicate_paths(candidates)
+    if len(candidates) == 1:
+        return candidates[0]
+
+    # Global stem lookup is safe when the canonical ETH filename is unique.
+    global_candidates = []
+    for alias in aliases:
+        global_candidates.extend(map_index["by_stem"].get(alias, []))
+    global_candidates = _deduplicate_paths(global_candidates)
+    if len(global_candidates) == 1:
+        return global_candidates[0]
+
+    # If duplicates exist, prefer maps whose filename prefix matches the class.
+    class_candidates = [
+        path
+        for path in global_candidates
+        if infer_class_from_filename(path.name) == class_key
+    ]
+    class_candidates = _deduplicate_paths(class_candidates)
+    if len(class_candidates) == 1:
+        return class_candidates[0]
+
+    return None
+
+
+def validate_map_coverage(imagefolder, map_index, dataset_name="dataset", max_examples=12):
+    """Check all ImageFolder samples before expensive materialization/training."""
+    missing = []
+    for clean_path, label in imagefolder.samples:
+        class_name = imagefolder.classes[label]
+        if resolve_map_path(clean_path, class_name, map_index) is None:
+            missing.append((class_name, Path(clean_path).name))
+
+    resolved = len(imagefolder.samples) - len(missing)
+    print(
+        f"Transparent-map coverage for {dataset_name}: "
+        f"{resolved}/{len(imagefolder.samples)} resolved"
+    )
+    if missing:
+        print("First unresolved samples:")
+        for class_name, filename in missing[:max_examples]:
+            print(f"  - class={class_name}, image={filename}")
+    return missing
+
+def original_windows_seed_key(map_path, class_name, original_seed_root):
+    """
+    Reconstruct the Windows input path hashed by the supplied generator.
+
+    Kaggle maps are named like ``pear1-000-000-map.png``, while the original
+    transparent input used by the Windows generator was named
+    ``pear1-000-000.png``. Hashing the Kaggle ``-map`` filename would produce a
+    different permutation and would not reproduce the cumulative noisy prefix.
+    """
+    original_filename = f"{canonical_image_stem(map_path)}.png"
+    return str(
+        PureWindowsPath(original_seed_root) / str(class_name) / original_filename
+    )
+
+
+def extract_foreground_mask_from_map(map_image, bg_gray=127, tolerance=5):
+    """
+    Convert the matched map PNG into a BOOLEAN foreground/object mask.
+
+    Important: map RGB values are NEVER used as model input pixels.
+    Priority:
+      1. A genuinely transparent alpha channel (both 0 and >0 present).
+      2. Otherwise, foreground is inferred from difference to the map border.
+
+    This supports both transparent cut-outs and opaque black/white map images.
+    """
+    if map_image is None or map_image.ndim not in (2, 3):
+        raise ValueError(f"Unsupported map image shape: {None if map_image is None else map_image.shape}")
+
+    # Use alpha only when it actually contains transparent and visible pixels.
+    if map_image.ndim == 3 and map_image.shape[2] == 4:
+        alpha = map_image[:, :, 3]
+        if np.any(alpha == 0) and np.any(alpha > 0):
+            return alpha > 0
+
+    if map_image.ndim == 2:
+        map_gray = map_image.astype(np.int16)
+    else:
+        map_gray = cv2.cvtColor(map_image[:, :, :3], cv2.COLOR_BGR2GRAY).astype(np.int16)
+
+    h, w = map_gray.shape
+    border_width = max(1, min(8, h // 8, w // 8))
+    border = np.concatenate([
+        map_gray[:border_width, :].reshape(-1),
+        map_gray[-border_width:, :].reshape(-1),
+        map_gray[:, :border_width].reshape(-1),
+        map_gray[:, -border_width:].reshape(-1),
+    ])
+    map_background = int(np.median(border))
+    mask = np.abs(map_gray - map_background) > int(tolerance)
+
+    # Defensive fallback for unusual maps whose border estimate is not useful.
+    fraction = float(mask.mean())
+    if fraction <= 0.0001 or fraction >= 0.9999:
+        fallback = np.abs(map_gray - int(bg_gray)) > int(tolerance)
+        fallback_fraction = float(fallback.mean())
+        if 0.0001 < fallback_fraction < 0.9999:
+            mask = fallback
+
+    if not np.any(mask):
+        raise ValueError(
+            "The matched map did not contain a usable foreground region. "
+            f"border_background={map_background}, tolerance={tolerance}"
+        )
+    return mask.astype(bool)
+
+
+def load_clean_gray_and_foreground_mask(
+    clean_path,
+    class_name,
+    map_index,
+    bg_gray=127,
+    require_map=True,
+    mask_tolerance=5,
+):
+    """
+    Load pixels from the REAL clean training image and use the matched map only
+    to identify eligible object pixels.
+
+    Returns
+    -------
+    clean_gray : uint8 HxW
+        Pixel intensities loaded from TRAIN_DIR.
+    foreground_mask : bool HxW
+        Map-derived object region. Pixels outside it are background.
+    map_path : Path or None
+    """
+    clean_gray = cv2.imread(str(clean_path), cv2.IMREAD_GRAYSCALE)
+    if clean_gray is None:
+        raise FileNotFoundError(f"Unreadable clean training image: {clean_path}")
+
+    map_path = resolve_map_path(clean_path, class_name, map_index)
+    if map_path is None:
+        if require_map:
+            raise FileNotFoundError(
+                f"No map found for class={class_name}, image={Path(clean_path).name}"
+            )
+        foreground_mask = (
+            np.abs(clean_gray.astype(np.int16) - int(bg_gray)) > int(mask_tolerance)
+        )
+    else:
+        map_image = cv2.imread(str(map_path), cv2.IMREAD_UNCHANGED)
+        if map_image is None:
+            raise FileNotFoundError(f"Unreadable map image: {map_path}")
+        foreground_mask = extract_foreground_mask_from_map(
+            map_image,
+            bg_gray=bg_gray,
+            tolerance=mask_tolerance,
+        )
+
+        # Map and clean images should correspond, but align safely if needed.
+        if foreground_mask.shape != clean_gray.shape:
+            foreground_mask = cv2.resize(
+                foreground_mask.astype(np.uint8),
+                (clean_gray.shape[1], clean_gray.shape[0]),
+                interpolation=cv2.INTER_NEAREST,
+            ).astype(bool)
+
+    if not np.any(foreground_mask):
+        raise ValueError(
+            f"Empty foreground mask for class={class_name}, image={Path(clean_path).name}"
+        )
+    return clean_gray, foreground_mask.astype(bool), map_path
+
+
+def build_mask_coords_order(foreground_mask, seed):
+    """Stable shuffled coordinates inside the map-derived foreground only."""
+    ys, xs = np.where(foreground_mask)
+    coords = np.stack([ys, xs], axis=1)
+    rng = np.random.default_rng(seed)
+    return coords[rng.permutation(coords.shape[0])]
+
+
+def make_gray_noise_pil(
+    clean_path,
+    class_name,
+    noise_level,
+    map_index,
+    original_seed_root,
+    bg_gray=127,
+    global_seed=42,
+    require_map=True,
+    simulate_jpeg=False,
+    return_debug=False,
+):
+    """
+    Apply cumulative gray-pixel deletion to the REAL clean training image.
+
+    The matched map is used only as a boolean object mask. Its RGB/grayscale
+    pixels are never copied into the output. The background is forced back to
+    BG_GRAY, and only a prefix of map-foreground coordinates is replaced by
+    BG_GRAY.
+    """
+    clean_gray, foreground_mask, map_path = load_clean_gray_and_foreground_mask(
+        clean_path=clean_path,
+        class_name=class_name,
+        map_index=map_index,
+        bg_gray=bg_gray,
+        require_map=require_map,
+        mask_tolerance=MAP_MASK_TOLERANCE,
+    )
+
+    if map_path is not None:
+        seed_key = original_windows_seed_key(map_path, class_name, original_seed_root)
+    else:
+        original_filename = f"{canonical_image_stem(clean_path)}.png"
+        seed_key = str(
+            PureWindowsPath(original_seed_root) / str(class_name) / original_filename
+        )
+
+    coords_order = build_mask_coords_order(
+        foreground_mask,
+        per_image_seed(seed_key, global_seed),
+    )
+    level = float(np.clip(float(noise_level), 0.0, 1.0))
+    k = int(np.floor(coords_order.shape[0] * level))
+
+    # Source pixels come from the actual clean training image.
+    gray = clean_gray.copy()
+
+    # Restore a perfectly uniform gray background outside the object mask.
+    gray[~foreground_mask] = int(bg_gray)
+
+    # Delete only map-foreground/object pixels using the cumulative prefix.
+    if k > 0:
+        selected = coords_order[:k]
+        gray[selected[:, 0], selected[:, 1]] = int(bg_gray)
+
+    if simulate_jpeg:
+        ok, encoded = cv2.imencode(
+            ".jpg", gray, [int(cv2.IMWRITE_JPEG_QUALITY), 95]
+        )
+        if not ok:
+            raise RuntimeError("OpenCV JPEG encoding failed during robust augmentation.")
+        gray = cv2.imdecode(encoded, cv2.IMREAD_GRAYSCALE)
+
+    image = Image.fromarray(gray)
+    if not return_debug:
+        return image
+
+    return image, {
+        "clean_path": Path(clean_path),
+        "map_path": Path(map_path) if map_path is not None else None,
+        "foreground_mask": foreground_mask,
+        "foreground_pixels": int(coords_order.shape[0]),
+        "gray_pixels": int(k),
+        "noise_level": level,
+        "seed_key": seed_key,
+    }
+
+
+class StochasticAccumulativeGrayDataset(Dataset):
+    """
+    Actual no-cache layer-wise STDP training dataset.
+
+    Each source index receives a reproducible clean/noisy decision for each
+    epoch. Calling set_epoch(epoch) changes the decisions deterministically.
+    The image pixels always come from the clean TRAIN_DIR image; maps provide
+    only the foreground mask.
+    """
+    def __init__(
+        self,
+        imagefolder,
+        map_index,
+        levels,
+        clean_probability,
+        transform,
+        original_seed_root,
+        bg_gray=127,
+        require_map=True,
+        layer_idx=0,
+    ):
+        self.imagefolder = imagefolder
+        self.samples = imagefolder.samples
+        self.targets = [y for _, y in self.samples]
+        self.classes = imagefolder.classes
+        self.class_to_idx = imagefolder.class_to_idx
+        self.map_index = map_index
+        self.levels = tuple(float(x) for x in levels if float(x) > 0)
+        self.clean_probability = float(clean_probability)
+        self.transform = transform
+        self.original_seed_root = original_seed_root
+        self.bg_gray = int(bg_gray)
+        self.require_map = bool(require_map)
+        self.layer_idx = int(layer_idx)
+        self.epoch = 1
+
+    def __len__(self):
+        return len(self.samples)
+
+    def set_epoch(self, epoch):
+        self.epoch = int(epoch)
+
+    def _decision(self, index):
+        clean_path, _ = self.samples[index]
+        decision_key = (
+            f"robust-train|seed={GLOBAL_SEED}|layer={self.layer_idx}|"
+            f"epoch={self.epoch}|index={index}|{canonical_image_stem(clean_path)}"
+        )
+        decision_seed = per_image_seed(decision_key, GLOBAL_SEED)
+        rng = random.Random(decision_seed)
+        if not self.levels or rng.random() < self.clean_probability:
+            return True, 0.0
+        return False, float(rng.choice(self.levels))
+
+    def render_pil(
+        self,
+        index,
+        force_clean=None,
+        force_level=None,
+        return_debug=False,
+    ):
+        clean_path, label = self.samples[index]
+        class_name = self.classes[label]
+
+        if force_level is not None:
+            is_clean, level = False, float(force_level)
+        elif force_clean is True:
+            is_clean, level = True, 0.0
+        else:
+            is_clean, level = self._decision(index)
+
+        if is_clean:
+            image = Image.open(clean_path).convert("L")
+            debug = {
+                "clean_path": Path(clean_path),
+                "map_path": resolve_map_path(clean_path, class_name, self.map_index),
+                "foreground_mask": None,
+                "foreground_pixels": None,
+                "gray_pixels": 0,
+                "noise_level": 0.0,
+                "is_clean": True,
+                "epoch": self.epoch,
+                "layer_idx": self.layer_idx,
+            }
+        else:
+            image, debug = make_gray_noise_pil(
+                clean_path=clean_path,
+                class_name=class_name,
+                noise_level=level,
+                map_index=self.map_index,
+                original_seed_root=self.original_seed_root,
+                bg_gray=self.bg_gray,
+                global_seed=GLOBAL_SEED,
+                require_map=self.require_map,
+                simulate_jpeg=True,
+                return_debug=True,
+            )
+            debug.update({
+                "is_clean": False,
+                "epoch": self.epoch,
+                "layer_idx": self.layer_idx,
+            })
+
+        if return_debug:
+            return image, label, debug
+        return image, label
+
+    def __getitem__(self, index):
+        image, label = self.render_pil(index)
+        return self.transform(image), label
+
+
+class DeterministicRobustReadoutDataset(Dataset):
+    """
+    One clean item plus configurable noisy variants per source image.
+    Noise levels are distributed deterministically and source group IDs are
+    retained so validation never receives another variant of the same image.
+    """
+    def __init__(
+        self,
+        imagefolder,
+        map_index,
+        levels,
+        noisy_variants_per_image,
+        transform,
+        original_seed_root,
+        bg_gray=127,
+        require_map=True,
+    ):
+        self.imagefolder = imagefolder
+        self.base_samples = imagefolder.samples
+        self.classes = imagefolder.classes
+        self.class_to_idx = imagefolder.class_to_idx
+        self.map_index = map_index
+        self.levels = tuple(float(x) for x in levels)
+        self.noisy_variants_per_image = int(noisy_variants_per_image)
+        self.variants_per_image = 1 + self.noisy_variants_per_image
+        self.transform = transform
+        self.original_seed_root = original_seed_root
+        self.bg_gray = int(bg_gray)
+        self.require_map = bool(require_map)
+
+        self.group_ids = np.repeat(np.arange(len(self.base_samples)), self.variants_per_image)
+        self.noise_levels = np.zeros(len(self), dtype=np.float32)
+        self.samples = []
+        self.targets = []
+        for base_idx, (path, label) in enumerate(self.base_samples):
+            self.samples.append((path, label))
+            self.targets.append(label)
+            for variant in range(self.noisy_variants_per_image):
+                level = self.levels[(base_idx * self.noisy_variants_per_image + variant) % len(self.levels)]
+                synthetic_name = f"{canonical_image_stem(path)}-{level:.2f}.jpg"
+                self.samples.append((synthetic_name, label))
+                self.targets.append(label)
+                self.noise_levels[base_idx * self.variants_per_image + 1 + variant] = level
+
+    def __len__(self):
+        return len(self.base_samples) * self.variants_per_image
+
+    def __getitem__(self, index):
+        base_idx, variant = divmod(index, self.variants_per_image)
+        clean_path, label = self.base_samples[base_idx]
+        class_name = self.classes[label]
+        if variant == 0:
+            image = Image.open(clean_path).convert("L")
+        else:
+            level = self.levels[(base_idx * self.noisy_variants_per_image + variant - 1) % len(self.levels)]
+            image = make_gray_noise_pil(
+                clean_path,
+                class_name,
+                level,
+                self.map_index,
+                self.original_seed_root,
+                self.bg_gray,
+                GLOBAL_SEED,
+                self.require_map,
+                True,
+            )
+        return self.transform(image), label
+
+
+def materialize_noisy_eval_set(
+    clean_imagefolder,
+    output_root,
+    map_index,
+    levels,
+    original_seed_root,
+    bg_gray=127,
+    require_map=True,
+):
+    """Create a class-folder noisy test set using the exact cumulative algorithm."""
+    output_root = Path(output_root)
+    manifest_path = output_root / "manifest.json"
+    expected = {
+        "levels": [float(x) for x in levels],
+        "bg_gray": int(bg_gray),
+        "global_seed": int(GLOBAL_SEED),
+        "source_count": len(clean_imagefolder.samples),
+        "original_seed_root": str(original_seed_root),
+        # Increment when filename/seed reconstruction changes so stale outputs
+        # from an earlier notebook version are never silently reused.
+        "materializer_version": 6,
+    }
+
+    if manifest_path.exists():
+        try:
+            if json.loads(manifest_path.read_text()) == expected:
+                expected_count = len(clean_imagefolder.samples) * len(levels)
+                actual_count = len(list(output_root.rglob("*.jpg")))
+                if actual_count == expected_count:
+                    print(f"Using materialized noisy evaluation set: {output_root}")
+                    return output_root
+        except Exception:
+            pass
+
+    if output_root.exists():
+        shutil.rmtree(output_root)
+    output_root.mkdir(parents=True, exist_ok=True)
+
+    for idx, (clean_path, label) in enumerate(clean_imagefolder.samples, 1):
+        class_name = clean_imagefolder.classes[label]
+        class_dir = output_root / class_name
+        class_dir.mkdir(parents=True, exist_ok=True)
+        for level in levels:
+            image = make_gray_noise_pil(
+                clean_path,
+                class_name,
+                float(level),
+                map_index,
+                original_seed_root,
+                bg_gray,
+                GLOBAL_SEED,
+                require_map,
+            )
+            base_stem = canonical_image_stem(clean_path)
+            out_path = class_dir / f"{base_stem}-{float(level):.2f}.jpg"
+            if not cv2.imwrite(str(out_path), np.asarray(image, dtype=np.uint8)):
+                raise IOError(f"Failed to write noisy evaluation image: {out_path}")
+        if idx % 25 == 0 or idx == len(clean_imagefolder.samples):
+            print(f"Materialized noisy test: {idx}/{len(clean_imagefolder.samples)} source images")
+
+    manifest_path.write_text(json.dumps(expected, indent=2))
+    return output_root
+
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Dataset
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:37:49.925901Z","iopub.execute_input":"2026-07-29T16:37:49.926235Z","iopub.status.idle":"2026-07-29T16:37:52.897892Z","shell.execute_reply.started":"2026-07-29T16:37:49.926210Z","shell.execute_reply":"2026-07-29T16:37:52.897152Z"}}
-# ================== Select dataset ==================
-from torchvision.datasets import ImageFolder
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:27.842047Z","iopub.execute_input":"2026-08-03T17:21:27.842802Z","iopub.status.idle":"2026-08-03T17:21:31.110247Z","shell.execute_reply.started":"2026-08-03T17:21:27.842778Z","shell.execute_reply":"2026-08-03T17:21:31.109390Z"},"jupyter":{"outputs_hidden":false}}
+# ================== Select dataset + robust-noise configuration ==================
 from SpykeTorch import utils as sp_utils
-from torch.utils.data import DataLoader
 
-# ---- CONFIG: choose which experiment you are running ----
-DATASET_MODE   = "4class"   # "2class", "3class", or "4class"
-USE_NOISY_TEST = False      # only relevant for the 3-class experiment
+# ---- Main experiment ----
+DATASET_MODE = "4class"                  # "2class", "3class", or "4class"
+USE_NOISY_TEST = True                    # selected ETH_test used by later cells
+BG_GRAY = 127
+MAP_MASK_TOLERANCE = 5  # map defines only foreground; RGB map pixels are never used
+REQUIRE_TRANSPARENT_MAPS = True
+PREFER_EXISTING_NOISY_TEST_DIR = True    # use dataset-provided test_noisy when available
 
-def build_eth_datasets(mode: str, use_noisy_test: bool = False):
-    """
-    Returns:
-      ETH_train  = CacheDataset(ImageFolder(..., transform=s1))
-      ETH_test   = CacheDataset(ImageFolder(..., transform=s1))
-      class_names: list of class names in label order
-    """
+# Exact map location supplied by the user.
+MAPS_ROOT = Path("/kaggle/input/eth-animal/maps/maps")
+
+# This reconstructs the exact path string hashed in the user's Windows generator.
+ORIGINAL_WINDOWS_SEED_ROOT = r"C:\Users\Yashar\OneDrive\Desktop\Transparent_BG"
+
+EVAL_NOISE_LEVELS = (0.68, 0.74, 0.80, 0.86, 0.92)
+LAYER_NOISE_LEVELS = {
+    1: (0.10, 0.20, 0.35),
+    2: (0.25, 0.50, 0.68, 0.74),
+    3: (0.45, 0.68, 0.74, 0.80, 0.86, 0.92),
+}
+LAYER_CLEAN_PROBABILITY = {1: 0.50, 2: 0.35, 3: 0.25}
+READOUT_NOISY_VARIANTS_PER_IMAGE = len(EVAL_NOISE_LEVELS)  # clean + every evaluation noise level
+ROBUST_BATCH_SIZE = 32
+ROBUST_NUM_WORKERS = 0  # OpenCV + stochastic maps are most reproducible with 0.
+
+# Preview the exact train-time PIL images before S1/latency conversion.
+SHOW_TRAIN_NOISE_PREVIEW = True
+PREVIEW_SAMPLES_PER_CLASS = 1
+PREVIEW_LAYERS = (1, 2, 3)
+PREVIEW_TRAIN_EPOCHS = (1, 2, 3)
+
+# Use a new work directory so all previous clean/robust checkpoints are ignored by the fresh-training cell.
+# This directory contains only the new noise-robust from-scratch run.
+ROBUST_WORK_DIR = Path("/kaggle/working/gray_noise_robust_v9_fresh_aggressive") if Path("/kaggle/working").exists() else Path("gray_noise_robust_v9_fresh_aggressive")
+ROBUST_WORK_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def resolve_eth_paths(mode):
     if mode == "2class":
-        # ETH-80 2-class split
-        train_dir = "/kaggle/input/eth-animal/2-class/2-class/final_task_train"
-        test_dir  = "/kaggle/input/eth-animal/2-class/2-class/final_task_test"
-        # adjust according to your actual folder names
-        class_names = ["car", "cow"]
-
+        train_dir = Path("/kaggle/input/eth-animal/2-class/2-class/final_task_train")
+        clean_test_dir = Path("/kaggle/input/eth-animal/2-class/2-class/final_task_test")
+        noisy_test_dir = None
     elif mode == "3class":
-        # ETH-80 3-class split
-        train_dir = "/kaggle/input/datasets/yasharrs/eth-animal/3-class_sim/3-class_sim/train"
-        if use_noisy_test:
-            # noisy test set
-            test_dir = "/kaggle/input/datasets/yasharrs/eth-animal/3-class_sim/3-class_sim/test"
-        else:
-            # (put the clean 3-class test path here if you have it)
-            test_dir = "/kaggle/input/eth-animal/ETH_final/final_task_test"
-        class_names = ["cow", "dog", "horse"]
-
+        train_dir = Path("/kaggle/input/datasets/yasharrs/eth-animal/3-class_sim/3-class_sim/train")
+        clean_test_dir = Path("/kaggle/input/datasets/yasharrs/eth-animal/3-class_sim/3-class_sim/test")
+        noisy_test_dir = Path("/kaggle/input/datasets/yasharrs/eth-animal/3-class_sim/3-class_sim/test_noisy")
     elif mode == "4class":
-        # ETH-80 4-class split
-        train_dir = "/kaggle/input/datasets/yasharrs/eth-animal/4-class/4-class/train"
-        if use_noisy_test:
-            # noisy test set
-            test_dir = "/kaggle/input/datasets/yasharrs/eth-animal/4-class/4-class/test_noisy"
-        else:
-            # (put the clean 3-class test path here if you have it)
-            test_dir = "/kaggle/input/datasets/yasharrs/eth-animal/4-class/4-class/test"
-            
-        class_names = ["car", "cow", "cup", "pear"]
-
+        train_dir = Path("/kaggle/input/eth-animal/4-class/4-class/train")
+        clean_test_dir = Path("/kaggle/input/eth-animal/4-class/4-class/test")
+        noisy_test_dir = Path("/kaggle/input/eth-animal/4-class/4-class/test_noisy")
     else:
         raise ValueError("Unknown DATASET_MODE. Use '2class', '3class', or '4class'.")
+    return train_dir, clean_test_dir, noisy_test_dir
 
-    ETH_train = sp_utils.CacheDataset(ImageFolder(root=train_dir, transform=s1))
-    ETH_test  = sp_utils.CacheDataset(ImageFolder(root=test_dir,  transform=s1))
 
-    return ETH_train, ETH_test, class_names
+TRAIN_DIR, CLEAN_TEST_DIR, PROVIDED_NOISY_TEST_DIR = resolve_eth_paths(DATASET_MODE)
+for required_path in (TRAIN_DIR, CLEAN_TEST_DIR, MAPS_ROOT):
+    if not required_path.exists():
+        raise FileNotFoundError(required_path)
 
-# ---- build datasets + loaders ----
-ETH_train, ETH_test, class_names = build_eth_datasets(DATASET_MODE, use_noisy_test=USE_NOISY_TEST)
+# ImageFolder without transform is the source of paths/labels for robust wrappers.
+clean_train_imagefolder = ImageFolder(root=str(TRAIN_DIR), transform=None)
+clean_test_imagefolder = ImageFolder(root=str(CLEAN_TEST_DIR), transform=None)
+if clean_train_imagefolder.class_to_idx != clean_test_imagefolder.class_to_idx:
+    raise ValueError(
+        "Train/test class mappings differ: "
+        f"{clean_train_imagefolder.class_to_idx} vs {clean_test_imagefolder.class_to_idx}"
+    )
+
+map_index = build_map_index(MAPS_ROOT)
+
+# Maps are required for robust train-time augmentation and readout augmentation.
+missing_train_maps = validate_map_coverage(
+    clean_train_imagefolder, map_index, dataset_name="clean train"
+)
+if REQUIRE_TRANSPARENT_MAPS and missing_train_maps:
+    raise FileNotFoundError(
+        "Some ETH training images could not be matched to transparent maps. "
+        "The first unresolved names are printed above."
+    )
+
+# Prefer the dataset-provided noisy test directory when it exists.
+USE_PREGENERATED_NOISY_TEST = bool(
+    PREFER_EXISTING_NOISY_TEST_DIR
+    and USE_NOISY_TEST
+    and PROVIDED_NOISY_TEST_DIR is not None
+    and PROVIDED_NOISY_TEST_DIR.exists()
+)
+
+if USE_PREGENERATED_NOISY_TEST:
+    NOISY_TEST_DIR = PROVIDED_NOISY_TEST_DIR
+    noisy_test_imagefolder = ImageFolder(root=str(NOISY_TEST_DIR), transform=None)
+    if clean_train_imagefolder.class_to_idx != noisy_test_imagefolder.class_to_idx:
+        raise ValueError(
+            "Train/noisy-test class mappings differ: "
+            f"{clean_train_imagefolder.class_to_idx} vs {noisy_test_imagefolder.class_to_idx}"
+        )
+    print(f"Using existing noisy test directory: {NOISY_TEST_DIR}")
+else:
+    if USE_NOISY_TEST:
+        missing_test_maps = validate_map_coverage(
+            clean_test_imagefolder, map_index, dataset_name="clean test"
+        )
+        if REQUIRE_TRANSPARENT_MAPS and missing_test_maps:
+            raise FileNotFoundError(
+                "Some ETH clean-test images could not be matched to transparent maps for "
+                "generated noisy evaluation. The first unresolved names are printed above."
+            )
+    NOISY_TEST_DIR = materialize_noisy_eval_set(
+        clean_test_imagefolder,
+        ROBUST_WORK_DIR / "generated_noisy_test",
+        map_index,
+        EVAL_NOISE_LEVELS,
+        ORIGINAL_WINDOWS_SEED_ROOT,
+        BG_GRAY,
+        REQUIRE_TRANSPARENT_MAPS,
+    )
+    print(f"Generated noisy test directory: {NOISY_TEST_DIR}")
+
+# Clean deterministic datasets may be cached. Stochastic robust datasets below are never cached.
+ETH_train = sp_utils.CacheDataset(ImageFolder(root=str(TRAIN_DIR), transform=s1))
+ETH_clean_test = sp_utils.CacheDataset(ImageFolder(root=str(CLEAN_TEST_DIR), transform=s1))
+ETH_noisy_test = sp_utils.CacheDataset(ImageFolder(root=str(NOISY_TEST_DIR), transform=s1))
+ETH_test = ETH_noisy_test if USE_NOISY_TEST else ETH_clean_test
+
 class_names = ETH_train.dataset.classes
+if ETH_noisy_test.dataset.class_to_idx != ETH_train.dataset.class_to_idx:
+    raise ValueError("Noisy test class mapping is not aligned with training labels.")
 
-# If memory permits, one-batch loaders. Otherwise set batch_size=256.
-ETH_loader     = DataLoader(ETH_train, batch_size=len(ETH_train), shuffle=False)
-ETH_testLoader = DataLoader(ETH_test,  batch_size=len(ETH_test),  shuffle=False)
+# Compatibility loaders. Robust STDP uses separate small shuffled loaders created later.
+ETH_loader = DataLoader(ETH_train, batch_size=len(ETH_train), shuffle=False)
+ETH_testLoader = DataLoader(ETH_test, batch_size=len(ETH_test), shuffle=False)
 
-print("Classes:", ETH_train.dataset.classes)
+print("Classes:", class_names)
 print("Class->idx:", ETH_train.dataset.class_to_idx)
-print("class_names (for confusion matrix etc.):", class_names)
+print("Clean train:", len(ETH_train))
+print("Clean test:", len(ETH_clean_test))
+print("Noisy test:", len(ETH_noisy_test))
+print("Selected ETH_test:", "noisy" if USE_NOISY_TEST else "clean")
+print("Noisy test source:", "provided test_noisy" if USE_PREGENERATED_NOISY_TEST else "generated from clean test")
+
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # Now, Show me what you got ...
 
-# %% [code] {"jupyter":{"outputs_hidden":true},"execution":{"iopub.status.busy":"2026-07-29T16:37:57.281424Z","iopub.execute_input":"2026-07-29T16:37:57.281827Z","iopub.status.idle":"2026-07-29T16:37:59.814955Z","shell.execute_reply.started":"2026-07-29T16:37:57.281803Z","shell.execute_reply":"2026-07-29T16:37:59.814200Z"}}
-import matplotlib.pyplot as plt
-import numpy as np
-from PIL import Image
-from torch.utils.data import Subset
-from SpykeTorch import utils as sp_utils
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:31.111482Z","iopub.execute_input":"2026-08-03T17:21:31.111708Z","iopub.status.idle":"2026-08-03T17:21:31.120052Z","shell.execute_reply.started":"2026-08-03T17:21:31.111691Z","shell.execute_reply":"2026-08-03T17:21:31.118931Z"},"jupyter":{"outputs_hidden":false}}
+# ===============================================
+# DATASET ROLES — NO MISLEADING IMAGE GALLERY
+# ===============================================
+# The old gallery displayed ETH_train and ETH_test as though both were training
+# inputs. It has been removed because robust STDP does not train directly on the
+# displayed test images, and its train inputs are dynamically generated later.
 
+print("Dataset paths and roles")
+print("  Clean source train directory:", TRAIN_DIR)
+print("  Clean evaluation directory:  ", CLEAN_TEST_DIR)
+print("  Noisy evaluation directory:  ", NOISY_TEST_DIR)
+print()
+print("ETH_train / clean_train_imagefolder:")
+print("  Clean source images and compatibility dataset.")
+print("  These paths become the source pixels for robust augmentation.")
+print()
+print("The REAL robust STDP datasets are created in the next cell as:")
+print("  layer_train_datasets[1]")
+print("  layer_train_datasets[2]")
+print("  layer_train_datasets[3]")
+print()
+print("ETH_test is evaluation only and is never used for STDP training.")
 
-# --------- Helper: unwrap ImageFolder ---------
-def unwrap_imagefolder(ds):
-    """Unwrap CacheDataset / Subset and return the underlying ImageFolder."""
-    from torchvision.datasets import ImageFolder
-
-    if isinstance(ds, ImageFolder):
-        return ds
-    if isinstance(ds, sp_utils.CacheDataset):
-        return unwrap_imagefolder(ds.dataset)
-    if isinstance(ds, Subset):
-        return unwrap_imagefolder(ds.dataset)
-    raise TypeError(f"Unsupported dataset type: {type(ds)}")
-
-
-# --------- Show N images per class with file names (with custom order) ---------
-def show_samples_with_filenames(
-    dataset_like,
-    title,
-    n_per_class=3,
-    max_filename_chars=28,
-    class_order=None,            # <--- NEW: desired class order (list of names)
-):
+# --------- Helper used by all later dataset/reporting cells ---------
+def unwrap_imagefolder(dataset_like):
     """
-    dataset_like: ImageFolder OR CacheDataset OR Subset
-    Shows n_per_class images for each class with file names.
-    class_order: list of class names in desired order, e.g. ["pear", "cup", "cow", "car"]
-    """
-    imagefolder = unwrap_imagefolder(dataset_like)
-    all_classes = imagefolder.classes            # e.g. ['car', 'cow', 'cup', 'pear']
-    class_to_idx = imagefolder.class_to_idx      # e.g. {'car':0,'cow':1,'cup':2,'pear':3}
-    samples = imagefolder.samples                # list of (path, label_idx)
+    Return the underlying torchvision.datasets.ImageFolder.
 
-    # If no custom order is given, use the ImageFolder order
-    if class_order is None:
-        class_order = all_classes
-    else:
-        # sanity check
-        if set(class_order) != set(all_classes):
-            raise ValueError(
-                f"class_order must contain exactly these classes (any order): {all_classes}"
+    Supported wrappers:
+      - ImageFolder
+      - SpykeTorch CacheDataset
+      - torch.utils.data.Subset
+      - custom robust datasets exposing base_imagefolder/imagefolder/dataset
+
+    This helper must be defined before the balanced-subset cell because that
+    cell uses it to obtain the real clean TRAIN_DIR sample list.
+    """
+    current = dataset_like
+    visited = set()
+
+    while True:
+        object_id = id(current)
+        if object_id in visited:
+            raise RuntimeError(
+                f"Circular dataset wrapper detected while unwrapping {type(dataset_like)}"
+            )
+        visited.add(object_id)
+
+        if isinstance(current, ImageFolder):
+            return current
+
+        if isinstance(current, sp_utils.CacheDataset):
+            current = current.dataset
+            continue
+
+        if isinstance(current, torch.utils.data.Subset):
+            current = current.dataset
+            continue
+
+        # Custom robust wrappers in this notebook keep their clean source
+        # ImageFolder under one of these attributes.
+        next_dataset = None
+        for attribute in ("base_imagefolder", "imagefolder", "base_dataset", "dataset"):
+            candidate = getattr(current, attribute, None)
+            if candidate is not None and candidate is not current:
+                next_dataset = candidate
+                break
+
+        if next_dataset is None:
+            raise TypeError(
+                "Could not locate an underlying ImageFolder for "
+                f"dataset type {type(current).__name__}."
             )
 
-    # Label indices in the desired order
-    ordered_label_indices = [class_to_idx[c] for c in class_order]
+        current = next_dataset
 
-    # --- select first n_per_class per class, in the desired order ---
-    selected = []
-    for lbl in ordered_label_indices:
-        count = 0
-        for path, lbl_sample in samples:
-            if lbl_sample == lbl:
-                selected.append((path, lbl_sample))
-                count += 1
-                if count >= n_per_class:
-                    break
 
-    rows = len(class_order)
-    cols = n_per_class
-    plt.figure(figsize=(3.5 * cols, 3.7 * rows))
-
-    idx = 1
-    for path, lbl in selected:
-        img = Image.open(path).convert("RGB")
-
-        # extract filename only (without full directory)
-        filename = path.split("/")[-1]
-        if len(filename) > max_filename_chars:
-            filename = filename[:max_filename_chars] + "..."
-
-        # class name from original mapping (string is the same either way)
-        class_name = all_classes[lbl]
-
-        plt.subplot(rows, cols, idx)
-        plt.imshow(img)
-        plt.title(f"{class_name} | {filename}", fontsize=9)
-        plt.axis("off")
-        idx += 1
-
-    plt.suptitle(title, fontsize=14)
-    plt.tight_layout()
-    plt.show()
-    
-show_samples_with_filenames(
-    ETH_train,
-    "Train Samples (with file names)",
-    n_per_class=3,
-    class_order=class_names,
-)
-
-show_samples_with_filenames(
-    ETH_test,
-    "Test Samples (with file names)",
-    n_per_class=3,
-    class_order=class_names,
-)
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Select the percentage and Count train/test samples
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:38:07.016589Z","iopub.execute_input":"2026-07-29T16:38:07.017385Z","iopub.status.idle":"2026-07-29T16:38:07.030292Z","shell.execute_reply.started":"2026-07-29T16:38:07.017360Z","shell.execute_reply":"2026-07-29T16:38:07.029420Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:31.120952Z","iopub.execute_input":"2026-08-03T17:21:31.121381Z","iopub.status.idle":"2026-08-03T17:21:31.210891Z","shell.execute_reply.started":"2026-08-03T17:21:31.121359Z","shell.execute_reply":"2026-08-03T17:21:31.210057Z"},"jupyter":{"outputs_hidden":false}}
 # ===============================================
-# BALANCED SUBSET (IN-PLACE) + SAMPLE COUNTS
+# BALANCED SUBSET + ROBUST DATASETS/LOADERS
 # ===============================================
 
-from torch.utils.data import DataLoader
 from collections import Counter
-import numpy as np
 
-# --------- In-place balanced subset (NO SHUFFLE, NO EXTRA CACHE) ---------
+
+if "unwrap_imagefolder" not in globals():
+    raise RuntimeError(
+        "unwrap_imagefolder is not defined. Run the previous 'DATASET ROLES' "
+        "cell first, or restart the kernel and run all cells from the top."
+    )
+
+
 def make_balanced_inplace(dataset, percent=20, min_per_class=1):
-    """
-    Modify the underlying ImageFolder of `dataset` IN-PLACE so that it only
-    contains a balanced subset (percent% per class), without shuffling
-    and without iterating over dataset[i] (which would cache images).
-    """
-    assert 0 < percent <= 100, "percent must be in (0, 100]"
-
-    # Get underlying ImageFolder (from CacheDataset / Subset / etc.)
-    imagefolder = unwrap_imagefolder(dataset)  # already defined earlier
-
-    # samples = list of (path, label_idx)
-    samples = imagefolder.samples
-    labels = np.array([lbl for _, lbl in samples])
-
-    # group indices by label (using sample index, not loading images)
-    indices_per_class = {}
-    for idx, lbl in enumerate(labels):
-        indices_per_class.setdefault(lbl, []).append(idx)
-
-    # select per-class subset: FIRST n_keep indices per class (no randomness)
-    keep_indices = []
-    for lbl, idxs in indices_per_class.items():
-        n_total = len(idxs)
-        n_keep = max(min_per_class, int(np.floor(n_total * percent / 100.0)))
-        chosen = idxs[:n_keep]
-        keep_indices.extend(chosen)
-
-    # maintain global order
-    keep_indices = sorted(keep_indices)
-
-    # build new samples list
-    subset_samples = [samples[i] for i in keep_indices]
-
-    # update ImageFolder in-place
-    imagefolder.samples = subset_samples
-    # for older/newer torchvision aliases:
-    if hasattr(imagefolder, "imgs"):
-        imagefolder.imgs = subset_samples
-    if hasattr(imagefolder, "targets"):
-        imagefolder.targets = [s[1] for s in subset_samples]
-
-    # print per-class subset counts (from samples, no image loading)
-    class_map = imagefolder.class_to_idx
-    idx_to_class = {v: k for k, v in class_map.items()}
-
-    subset_labels = [lbl for _, lbl in subset_samples]
-    subset_counts = Counter(subset_labels)
-
-    print(f"\n=== TRAIN SUBSET ({percent}% per class, in-place, no shuffle) ===")
-    for idx, count in subset_counts.items():
-        print(f"{idx_to_class[idx]}: {count}")
-    print("Total train subset size:", len(subset_samples))
-
-    # nothing to return; ETH_train is modified in-place
-
-
-# --------- Label extractor (no image loading) ---------
-def get_labels(dataset):
+    """Preserve original order while selecting the same percentage per class."""
+    assert 0 < percent <= 100
     imagefolder = unwrap_imagefolder(dataset)
-    labels = [lbl for _, lbl in imagefolder.samples]
-    class_map = imagefolder.class_to_idx
-    return labels, class_map
+    samples = imagefolder.samples
+    indices_per_class = defaultdict(list)
+    for idx, (_, label) in enumerate(samples):
+        indices_per_class[label].append(idx)
 
+    keep_indices = []
+    for label, indices in indices_per_class.items():
+        n_keep = max(min_per_class, int(np.floor(len(indices) * percent / 100.0)))
+        keep_indices.extend(indices[:n_keep])
+    keep_indices.sort()
 
-# =================================================
-# APPLY SUBSET OR FULL TRAIN SET
-# =================================================
+    subset_samples = [samples[i] for i in keep_indices]
+    imagefolder.samples = subset_samples
+    imagefolder.imgs = subset_samples
+    imagefolder.targets = [label for _, label in subset_samples]
+
 
 PERCENT = 100
-
 if PERCENT < 100:
-    make_balanced_inplace(ETH_train, percent=PERCENT)  # modifies ETH_train in-place
-    ETH_train_used = ETH_train
-else:
-    ETH_train_used = ETH_train
-    # print full train counts
-    labels, class_map = get_labels(ETH_train_used)
-    counts = Counter(labels)
-    idx_to_class = {v: k for k, v in class_map.items()}
-    print("\n=== TRAIN SET (full) ===")
-    for idx, count in counts.items():
-        print(f"{idx_to_class[idx]}: {count}")
-    print("Total train size:", len(ETH_train_used))
+    make_balanced_inplace(ETH_train, percent=PERCENT)
 
-# DataLoader for TRAIN set (still uses ETH_train_used, but it's just ETH_train)
-ETH_loader = DataLoader(
-    ETH_train_used,
-    batch_size=len(ETH_train_used),
-    shuffle=False
+ETH_train_used = ETH_train
+train_if = unwrap_imagefolder(ETH_train_used)
+train_counts = Counter(label for _, label in train_if.samples)
+print(f"\n=== TRAIN SET ({PERCENT}% per class) ===")
+for label, count in sorted(train_counts.items()):
+    print(f"{train_if.classes[label]}: {count}")
+print("Total train size:", len(train_if.samples))
+
+# Reuse the exact subset sample list for every robust training wrapper.
+robust_base_imagefolder = ImageFolder(root=str(TRAIN_DIR), transform=None)
+robust_base_imagefolder.samples = list(train_if.samples)
+robust_base_imagefolder.imgs = robust_base_imagefolder.samples
+robust_base_imagefolder.targets = [label for _, label in robust_base_imagefolder.samples]
+
+layer_train_datasets = {
+    layer_idx: StochasticAccumulativeGrayDataset(
+        robust_base_imagefolder,
+        map_index,
+        LAYER_NOISE_LEVELS[layer_idx],
+        LAYER_CLEAN_PROBABILITY[layer_idx],
+        s1,
+        ORIGINAL_WINDOWS_SEED_ROOT,
+        BG_GRAY,
+        REQUIRE_TRANSPARENT_MAPS,
+        layer_idx=layer_idx,
+    )
+    for layer_idx in (1, 2, 3)
+}
+
+
+def make_layer_train_loader(layer_idx):
+    return DataLoader(
+        layer_train_datasets[layer_idx],
+        batch_size=min(ROBUST_BATCH_SIZE, len(layer_train_datasets[layer_idx])),
+        shuffle=True,
+        num_workers=ROBUST_NUM_WORKERS,
+        pin_memory=use_cuda,
+        drop_last=False,
+    )
+
+
+robust_readout_dataset = DeterministicRobustReadoutDataset(
+    robust_base_imagefolder,
+    map_index,
+    EVAL_NOISE_LEVELS,
+    READOUT_NOISY_VARIANTS_PER_IMAGE,
+    s1,
+    ORIGINAL_WINDOWS_SEED_ROOT,
+    BG_GRAY,
+    REQUIRE_TRANSPARENT_MAPS,
 )
+robust_readout_groups = robust_readout_dataset.group_ids
 
-# =================================================
-# TEST SET (always full)
-# =================================================
+# Compatibility loaders stay full-batch because some original cells expect one batch.
+ETH_loader = DataLoader(ETH_train_used, batch_size=len(ETH_train_used), shuffle=False)
+ETH_testLoader = DataLoader(ETH_test, batch_size=len(ETH_test), shuffle=False)
 
-test_labels, class_map_test = get_labels(ETH_test)
-test_counts = Counter(test_labels)
-idx_to_class_test = {v: k for k, v in class_map_test.items()}
+for name, dataset in (("clean test", ETH_clean_test), ("noisy test", ETH_noisy_test)):
+    base = unwrap_imagefolder(dataset)
+    counts = Counter(label for _, label in base.samples)
+    print(f"\n=== {name.upper()} ===")
+    for label, count in sorted(counts.items()):
+        print(f"{base.classes[label]}: {count}")
+    print("Total:", len(base.samples))
 
-print("\n=== TEST SET (full) ===")
-for idx, count in test_counts.items():
-    print(f"{idx_to_class_test[idx]}: {count}")
-print("Total test size:", len(ETH_test))
+print("\n=== REAL TRAINING/EVALUATION DATASETS ===")
+print("STDP Layer 1:", type(layer_train_datasets[1]).__name__, "items=", len(layer_train_datasets[1]))
+print("STDP Layer 2:", type(layer_train_datasets[2]).__name__, "items=", len(layer_train_datasets[2]))
+print("STDP Layer 3:", type(layer_train_datasets[3]).__name__, "items=", len(layer_train_datasets[3]))
+print("STDP source paths are exactly robust_base_imagefolder.samples from TRAIN_DIR.")
+print("Maps are used only to create boolean foreground masks.")
+print("ETH_train_used is the clean source/compatibility dataset; ETH_test is evaluation only.")
+print("\nRobust readout items:", len(robust_readout_dataset))
+print("Variants per source image:", robust_readout_dataset.variants_per_image)
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:38:10.733647Z","iopub.execute_input":"2026-07-29T16:38:10.734062Z","iopub.status.idle":"2026-07-29T16:38:10.738736Z","shell.execute_reply.started":"2026-07-29T16:38:10.734038Z","shell.execute_reply":"2026-07-29T16:38:10.737832Z"}}
-# # ===============================================
-# # SHOW TRAINING IMAGE ORDER (LABELS IN ORDER)
-# # ===============================================
 
-# def show_training_order_from_samples(dataset, max_rows=50):
-#     imagefolder = unwrap_imagefolder(dataset)
-#     samples = imagefolder.samples
-#     class_map = imagefolder.class_to_idx
-#     idx_to_class = {v: k for k, v in class_map.items()}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:31.211718Z","iopub.execute_input":"2026-08-03T17:21:31.211975Z","iopub.status.idle":"2026-08-03T17:21:35.576001Z","shell.execute_reply.started":"2026-08-03T17:21:31.211959Z","shell.execute_reply":"2026-08-03T17:21:35.575159Z"},"jupyter":{"outputs_hidden":false}}
+# ===============================================
+# EXACT REAL STDP TRAINING INPUT PREVIEW
+# ===============================================
+# This preview calls layer_train_datasets[layer].render_pil(...), the same
+# method used by __getitem__ during STDP. Decisions are deterministic for
+# (layer, epoch, source index), so the shown Epoch 1/2/3 image is exactly what
+# that source index will provide when that epoch is trained.
+#
+# Columns:
+#   1. REAL clean source image loaded from TRAIN_DIR
+#   2. BOOLEAN foreground mask extracted from the matching map
+#   3+. Exact epoch-specific clean/noisy input used by robust STDP
+#
+# The map's RGB/grayscale pixels are never displayed as input and are never fed
+# to the model.
 
-#     print("\n=== Training Image Order (first", max_rows, "samples) ===")
-#     print("Index | Label | Class Name")
-#     print("----------------------------")
 
-#     for i, (_, lbl) in enumerate(samples[:max_rows]):
-#         print(f"{i:4d} | {lbl}     | {idx_to_class[lbl]}")
+def _first_indices_per_class(imagefolder, n_per_class=1):
+    selected = []
+    per_class = defaultdict(int)
+    for index, (_, label) in enumerate(imagefolder.samples):
+        if per_class[label] < n_per_class:
+            selected.append(index)
+            per_class[label] += 1
+        if all(per_class[i] >= n_per_class for i in range(len(imagefolder.classes))):
+            break
+    return selected
 
-#     # counts
-#     labels = [lbl for _, lbl in samples]
-#     counts = Counter(labels)
-#     print("\n=== Count per class (current ETH_train) ===")
-#     for lbl, cnt in counts.items():
-#         print(f"{idx_to_class[lbl]}: {cnt}")
 
-# # call it
-# show_training_order_from_samples(ETH_train)
+def show_real_stdp_training_inputs(
+    layer_train_datasets,
+    layers=(1, 2, 3),
+    epochs=(1, 2, 3),
+    samples_per_class=1,
+):
+    selected_indices = _first_indices_per_class(
+        robust_base_imagefolder,
+        samples_per_class,
+    )
+    if not selected_indices:
+        print("No robust training samples are available for preview.")
+        return
+
+    print("\nREAL STDP source:", TRAIN_DIR)
+    print("Map source (mask only):", MAPS_ROOT)
+    print("Gray background value:", BG_GRAY)
+    print("The preview is before S1 DoG filtering and latency encoding.")
+
+    for layer_idx in layers:
+        dataset = layer_train_datasets[layer_idx]
+        original_epoch = dataset.epoch
+        rows = len(selected_indices)
+        cols = 2 + len(epochs)
+        fig, axes = plt.subplots(
+            rows,
+            cols,
+            figsize=(3.1 * cols, 2.9 * rows),
+            squeeze=False,
+        )
+
+        for row, source_index in enumerate(selected_indices):
+            clean_path, label = dataset.samples[source_index]
+            class_name = dataset.classes[label]
+
+            clean_gray, foreground_mask, map_path = load_clean_gray_and_foreground_mask(
+                clean_path=clean_path,
+                class_name=class_name,
+                map_index=map_index,
+                bg_gray=BG_GRAY,
+                require_map=REQUIRE_TRANSPARENT_MAPS,
+                mask_tolerance=MAP_MASK_TOLERANCE,
+            )
+
+            axes[row, 0].imshow(clean_gray, cmap="gray", vmin=0, vmax=255)
+            axes[row, 0].set_title(
+                f"TRAIN source\n{class_name}\n{Path(clean_path).name}",
+                fontsize=8,
+            )
+            axes[row, 0].axis("off")
+
+            axes[row, 1].imshow(foreground_mask, cmap="gray", vmin=0, vmax=1)
+            axes[row, 1].set_title(
+                "MAP -> boolean mask only\n"
+                + (Path(map_path).name if map_path else "fallback mask"),
+                fontsize=8,
+            )
+            axes[row, 1].axis("off")
+
+            for col, epoch in enumerate(epochs, start=2):
+                dataset.set_epoch(epoch)
+                image, _, debug = dataset.render_pil(
+                    source_index,
+                    return_debug=True,
+                )
+                axes[row, col].imshow(image, cmap="gray", vmin=0, vmax=255)
+                if debug["is_clean"]:
+                    decision = "CLEAN"
+                else:
+                    decision = (
+                        f"{100*debug['noise_level']:.0f}% gray\n"
+                        f"{debug['gray_pixels']}/{debug['foreground_pixels']} object px"
+                    )
+                axes[row, col].set_title(
+                    f"Epoch {epoch}: {decision}",
+                    fontsize=8,
+                )
+                axes[row, col].axis("off")
+
+        dataset.set_epoch(original_epoch)
+        fig.suptitle(
+            f"Exact robust STDP inputs — Layer {layer_idx} "
+            f"(clean probability={dataset.clean_probability:.2f}, levels={dataset.levels})",
+            fontsize=12,
+        )
+        plt.tight_layout()
+        plt.show()
+
+
+if SHOW_TRAIN_NOISE_PREVIEW:
+    show_real_stdp_training_inputs(
+        layer_train_datasets=layer_train_datasets,
+        layers=PREVIEW_LAYERS,
+        epochs=PREVIEW_TRAIN_EPOCHS,
+        samples_per_class=PREVIEW_SAMPLES_PER_CLASS,
+    )
+else:
+    print("Training-input preview disabled. Set SHOW_TRAIN_NOISE_PREVIEW=True to display it.")
+
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Apply DoG and show timesteps
 
-# %% [code] {"jupyter":{"outputs_hidden":true},"execution":{"iopub.status.busy":"2026-07-29T16:38:11.316746Z","iopub.execute_input":"2026-07-29T16:38:11.317401Z","iopub.status.idle":"2026-07-29T16:38:48.528749Z","shell.execute_reply.started":"2026-07-29T16:38:11.317372Z","shell.execute_reply":"2026-07-29T16:38:48.528089Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:35.578199Z","iopub.execute_input":"2026-08-03T17:21:35.578753Z","iopub.status.idle":"2026-08-03T17:22:09.073473Z","shell.execute_reply.started":"2026-08-03T17:21:35.578734Z","shell.execute_reply":"2026-08-03T17:22:09.072581Z"}}
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
@@ -688,166 +1629,903 @@ show_eth_samples_after_dog_and_timesteps(ETH_test.dataset, n_per_class=1)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Reset training
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T15:43:19.394696Z","iopub.execute_input":"2026-07-11T15:43:19.395038Z","iopub.status.idle":"2026-07-11T15:43:19.399303Z","shell.execute_reply.started":"2026-07-11T15:43:19.395018Z","shell.execute_reply":"2026-07-11T15:43:19.398659Z"}}
-# # ============================================================
-# # 🔥 RESET TRAINING: delete checkpoints + logs + reinit model
-# # ============================================================
-# import os
-# import glob
-# import torch
+# %% [markdown] {"execution":{"iopub.execute_input":"2026-07-11T15:43:19.395038Z","iopub.status.busy":"2026-07-11T15:43:19.394696Z","iopub.status.idle":"2026-07-11T15:43:19.399303Z","shell.execute_reply":"2026-07-11T15:43:19.398659Z","shell.execute_reply.started":"2026-07-11T15:43:19.395018Z"},"jupyter":{"outputs_hidden":false}}
+# ## Fresh noise-robust STDP run
+# 
+# This version intentionally ignores all existing clean and robust checkpoints and trains Conv1, Conv2, and Conv3 again. During training, the STDP potentiation rate doubles after every 500 processed samples for every layer, up to `a+ = 0.15`; depression remains `a- = -0.75 × a+`. New checkpoints are still saved in the isolated v9 working directory so an interrupted v9 run can be resumed after changing the fresh-run flags.
 
-# print("=== RESETTING TRAINING STATE ===")
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:22:09.074361Z","iopub.execute_input":"2026-08-03T17:22:09.074639Z","iopub.status.idle":"2026-08-03T17:22:09.164868Z","shell.execute_reply.started":"2026-08-03T17:22:09.074612Z","shell.execute_reply":"2026-08-03T17:22:09.164247Z"},"jupyter":{"outputs_hidden":false}}
+# The next cell performs automatic layer-wise weight loading/resume/training.
+# This object keeps the same variable name used by the rest of the notebook.
+visionmodule = visionmoduleETHSELECTED(
+    adaptive_stdp_schedule=True,
+    topk_fraction=0.10,
+).to(DEVICE)
 
-# # ---- remove saved checkpoints ----
-# for f in ["saved_l1.net", "saved_l2.net", "saved_l3.net"]:
-#     if os.path.exists(f):
-#         os.remove(f)
-#         print("Removed:", f)
-#     else:
-#         print("Not found (ok):", f)
 
-# # ---- remove convergence log CSVs ----
-# if os.path.isdir("convergence"):
-#     csvs = glob.glob("convergence/*.csv")
-#     if not csvs:
-#         print("No CSV logs in 'convergence' (ok).")
-#     for c in csvs:
-#         os.remove(c)
-#         print("Removed log:", c)
-# else:
-#     print("No 'convergence' folder found (ok).")
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:22:09.165621Z","iopub.execute_input":"2026-08-03T17:22:09.165950Z","iopub.status.idle":"2026-08-03T17:22:09.171271Z","shell.execute_reply.started":"2026-08-03T17:22:09.165925Z","shell.execute_reply":"2026-08-03T17:22:09.170372Z"}}
+# ================== External robust checkpoints / resume sources ==================
+# Put downloaded Kaggle checkpoints in this dataset directory. The training cell
+# searches it automatically for both completed .net files and interrupted
+# .resume.pt files. No manual copy to /kaggle/working is required.
+from pathlib import Path
 
-# # ---- reinitialize the model ----
-# try:
-#     visionmodule = visionmoduleETHSELECTED()
-#     if torch.cuda.is_available():
-#         visionmodule.cuda()
-#     print("Model reinitialized: visionmoduleETHSELECTED()")
-# except NameError as e:
-#     print("⚠️ visionmoduleETHSELECTED is not defined.")
-#     print("Make sure the class definition cell has been run above.")
-#     raise e
+EXTERNAL_ROBUST_CHECKPOINT_DIRS = [
+    Path(
+        "/kaggle/input/datasets/yasharrs/robust-weights/"
+        "gray_noise_robust_v9_fresh_aggressive/checkpoints"
+    ),
+]
 
-# print("=== RESET COMPLETE ===")
+print("External robust checkpoint directories:")
+for checkpoint_dir in EXTERNAL_ROBUST_CHECKPOINT_DIRS:
+    print(f"  [{'FOUND' if checkpoint_dir.is_dir() else '-----'}] {checkpoint_dir}")
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:38:50.418818Z","iopub.execute_input":"2026-07-29T16:38:50.419550Z","iopub.status.idle":"2026-07-29T16:38:50.950187Z","shell.execute_reply.started":"2026-07-29T16:38:50.419525Z","shell.execute_reply":"2026-07-29T16:38:50.949186Z"}}
-visionmodule = visionmoduleETHSELECTED()
-if use_cuda:
-    visionmodule.cuda()
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:38:50.951563Z","iopub.execute_input":"2026-07-29T16:38:50.951930Z","iopub.status.idle":"2026-07-30T00:25:38.779380Z","shell.execute_reply.started":"2026-07-29T16:38:50.951908Z","shell.execute_reply":"2026-07-30T00:25:38.778602Z"},"jupyter":{"outputs_hidden":false}}
-# === Convergence logging + plotting ===
-import os, time, datetime, csv
-import numpy as np
-import torch
-import matplotlib.pyplot as plt
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:22:09.172446Z","iopub.execute_input":"2026-08-03T17:22:09.172963Z","iopub.status.idle":"2026-08-03T21:44:45.551494Z","shell.execute_reply.started":"2026-08-03T17:22:09.172943Z","shell.execute_reply":"2026-08-03T21:44:45.550471Z"},"jupyter":{"outputs_hidden":true}}
+# === Fresh from-scratch noise-robust layer-wise STDP training ===
+#
+# This v9 run deliberately ignores clean and previous robust checkpoints,
+# reinitializes Conv1/Conv2/Conv3, and trains all layers again with noisy TRAIN
+# augmentation. The original aggressive STDP rule is active on every layer:
+# every 500 processed samples, a+ doubles up to 0.15 and a-=-0.75*a+.
+# New checkpoints are saved only for the current isolated v9 run.
 
-# ---------------- helpers ----------------
-def _fmt_td(seconds: float) -> str:
+# ------------------------------------------------------------------
+# Fresh noise-robust training policy requested by the user
+# ------------------------------------------------------------------
+# True means:
+#   - ignore clean saved_l1/l2/l3 checkpoints;
+#   - ignore previous robust/resume checkpoints;
+#   - initialize all three layers from scratch;
+#   - train Layers 1 -> 2 -> 3 on generated noisy TRAIN images;
+#   - use the original aggressive LR doubling schedule on every layer.
+FORCE_RETRAIN_FROM_SCRATCH = False
+RESET_CURRENT_RUN_ARTIFACTS = False
+
+LOAD_SAVED_WEIGHTS = not FORCE_RETRAIN_FROM_SCRATCH
+RESUME_INCOMPLETE_TRAINING = not FORCE_RETRAIN_FROM_SCRATCH
+TRAIN_MISSING_LAYERS = True
+FINE_TUNE_LOADED_COMPLETE_MODEL = False
+FINE_TUNE_LAYERS = (1, 2, 3)
+
+# Aggressive original schedule for ALL trained layers.
+USE_ADAPTIVE_STDP_FOR_NEW_LAYERS = True
+USE_ADAPTIVE_STDP_FOR_FINE_TUNING = True
+STDP_GROWTH_INTERVAL = 500
+STDP_GROWTH_FACTOR = 2.0
+STDP_DEPRESSION_RATIO = -0.75
+STDP_MAX_AP = 0.15
+PRINT_STDP_RATE_CHANGES = True
+
+# Original training budgets. Each layer stops when it reaches the target C.
+MAX_EPOCHS = {1: 100, 2: 500, 3: 1000}
+STOP_C = {1: 0.0010, 2: 0.0010, 3: 0.0010}
+SAVE_EVERY = 1  # save every completed epoch for reliable pause/resume
+TRUST_LEGACY_ROBUST_NET_WITHOUT_MARKER = True
+AUTO_DISCOVER_UNDER_KAGGLE_INPUT = False
+
+# Clear only this notebook's writable v9 run directory. Kaggle input weights
+# are never deleted; they are simply ignored while FORCE_RETRAIN_FROM_SCRATCH=True.
+if FORCE_RETRAIN_FROM_SCRATCH and RESET_CURRENT_RUN_ARTIFACTS:
+    if ROBUST_WORK_DIR.exists():
+        shutil.rmtree(ROBUST_WORK_DIR)
+        print("Removed previous v9 run artifacts:", ROBUST_WORK_DIR)
+    ROBUST_WORK_DIR.mkdir(parents=True, exist_ok=True)
+
+if FORCE_RETRAIN_FROM_SCRATCH:
+    # Recreate the model here as well, so rerunning this cell cannot accidentally
+    # continue from weights already present in memory.
+    random.seed(GLOBAL_SEED)
+    np.random.seed(GLOBAL_SEED)
+    torch.manual_seed(GLOBAL_SEED)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(GLOBAL_SEED)
+    visionmodule = visionmoduleETHSELECTED(
+        adaptive_stdp_schedule=True,
+        topk_fraction=0.10,
+    ).to(DEVICE)
+    print("Reinitialized Conv1, Conv2, and Conv3 from scratch in memory.")
+
+ROBUST_CKPT_DIR = ROBUST_WORK_DIR / "checkpoints"
+ROBUST_LOG_DIR = ROBUST_WORK_DIR / "convergence"
+ROBUST_CKPT_DIR.mkdir(parents=True, exist_ok=True)
+ROBUST_LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+# Exact paths first. Add more paths here without changing the loader logic.
+EXPLICIT_CLEAN_CHECKPOINTS = {
+    "4class": {
+        3: [
+            Path("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l3.net"),
+            Path("/kaggle/input/multi-choice/W_4-class_V1/saved_l3.net"),
+        ],
+        2: [
+            Path("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l2.net"),
+            Path("/kaggle/input/multi-choice/W_4-class_V1/saved_l2.net"),
+        ],
+        1: [
+            Path("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l1.net"),
+            Path("/kaggle/input/multi-choice/W_4-class_V1/saved_l1.net"),
+        ],
+    },
+    "3class": {3: [], 2: [], 1: []},
+    "2class": {3: [], 2: [], 1: []},
+}
+EXTRA_CLEAN_WEIGHT_DIRS = [Path("."), Path("/kaggle/working")]
+EXTRA_ROBUST_WEIGHT_DIRS = list(
+    globals().get("EXTERNAL_ROBUST_CHECKPOINT_DIRS", [])
+)
+
+ROBUST_FINAL_PATHS = {
+    layer: ROBUST_CKPT_DIR / f"saved_l{layer}_robust.net"
+    for layer in (1, 2, 3)
+}
+ROBUST_RESUME_PATHS = {
+    layer: ROBUST_CKPT_DIR / f"saved_l{layer}_robust.resume.pt"
+    for layer in (1, 2, 3)
+}
+ROBUST_MARKER_PATHS = {
+    layer: ROBUST_CKPT_DIR / f"saved_l{layer}_robust.complete.json"
+    for layer in (1, 2, 3)
+}
+
+
+def _fmt_td(seconds):
     seconds = max(0, int(seconds))
-    h, rem = divmod(seconds, 3600); m, s = divmod(rem, 60)
-    return f"{h:02d}:{m:02d}:{s:02d}"
+    hours, remainder = divmod(seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
 
-def _layer_module(model, layer_idx: int):
+
+def _layer_module(model, layer_idx):
     return getattr(model, f"conv{layer_idx}")
 
-# C_l = mean[w*(1-w)]
-def _convergence_C(layer: torch.nn.Module) -> float:
+
+def _convergence_C(layer):
     with torch.no_grad():
-        W = layer.weight.detach()
-        return float((W * (1.0 - W)).mean().item())
+        weight = layer.weight.detach()
+        return float((weight * (1.0 - weight)).mean().item())
 
-# ---------------- training with CSV logging ----------------
-def train_layer(model, loader, layer_idx: int, total_epochs: int, save_path: str,
-                save_every: int = 10, stop_C: float = 0.01, log_dir: str = "convergence"):
+
+def _weight_stats(layer):
+    with torch.no_grad():
+        weight = layer.weight.detach()
+        return {
+            "mean": float(weight.mean().item()),
+            "std": float(weight.std(unbiased=False).item()),
+            "sat_low": float((weight <= 0.01).float().mean().item()),
+            "sat_high": float((weight >= 0.99).float().mean().item()),
+        }
+
+
+def _print_model_convergence(prefix, model):
+    print(prefix, {
+        f"C{layer}": _convergence_C(_layer_module(model, layer))
+        for layer in (1, 2, 3)
+    })
+
+
+def _configure_base_stdp(model, adaptive_schedule):
+    # Restore the original base rates before training each layer.
+    model.stdp1.update_all_learning_rate(0.000004, -0.000003)
+    model.stdp2.update_all_learning_rate(0.00004,  -0.00003)
+    model.stdp3.update_all_learning_rate(0.0004,   -0.0003)
+    model.max_ap.data.fill_(float(STDP_MAX_AP))
+    model.adaptive_stdp_schedule = bool(adaptive_schedule)
+    model.stdp_growth_interval = int(STDP_GROWTH_INTERVAL)
+    model.stdp_growth_factor = float(STDP_GROWTH_FACTOR)
+    model.stdp_depression_ratio = float(STDP_DEPRESSION_RATIO)
+    model.print_stdp_rate_changes = bool(PRINT_STDP_RATE_CHANGES)
+    model.stdp_growth_events = {1: 0, 2: 0, 3: 0}
+    model.spk_cnt1 = model.spk_cnt2 = model.spk_cnt3 = 0
+
+
+def _get_stdp_rate(model, layer_idx):
+    stdp = getattr(model, f"stdp{layer_idx}")
+    return (
+        float(stdp.learning_rate[0][0].item()),
+        float(stdp.learning_rate[0][1].item()),
+    )
+
+
+def _extract_state_dict(payload):
+    if isinstance(payload, dict) and "model_state_dict" in payload:
+        payload = payload["model_state_dict"]
+    if not isinstance(payload, dict):
+        raise TypeError(f"Unsupported checkpoint payload type: {type(payload)}")
+
+    # DataParallel compatibility.
+    if payload and all(str(key).startswith("module.") for key in payload):
+        payload = {str(key)[7:]: value for key, value in payload.items()}
+    return payload
+
+
+def _load_model_weights(model, path):
+    path = Path(path)
+    payload = torch.load(path, map_location=DEVICE)
+    state_dict = _extract_state_dict(payload)
+    model.load_state_dict(state_dict, strict=True)
+    return payload
+
+
+def _deduplicate_paths(paths):
+    output = []
+    seen = set()
+    for path in paths:
+        path = Path(path)
+        key = str(path)
+        if key not in seen:
+            output.append(path)
+            seen.add(key)
+    return output
+
+
+def _clean_checkpoint_candidates():
+    by_layer = EXPLICIT_CLEAN_CHECKPOINTS.get(DATASET_MODE, {})
+    candidates = []
+
+    for layer in (3, 2, 1):
+        layer_paths = list(by_layer.get(layer, []))
+        layer_paths.extend(directory / f"saved_l{layer}.net" for directory in EXTRA_CLEAN_WEIGHT_DIRS)
+
+        if AUTO_DISCOVER_UNDER_KAGGLE_INPUT:
+            kaggle_input = Path("/kaggle/input")
+            if kaggle_input.exists():
+                # Exact filename discovery covers alternate Kaggle mount layouts.
+                try:
+                    layer_paths.extend(kaggle_input.rglob(f"saved_l{layer}.net"))
+                except OSError as exc:
+                    print(f"Checkpoint auto-discovery warning for Layer {layer}: {exc}")
+
+        for path in _deduplicate_paths(layer_paths):
+            candidates.append((layer, path))
+    return candidates
+
+
+def _print_clean_checkpoint_report(candidates):
+    print("\nClean checkpoint search report:")
+    found = 0
+    for layer, path in candidates:
+        exists = path.is_file()
+        if exists:
+            found += 1
+        print(f"  [{'FOUND' if exists else '-----'}] L{layer}: {path}")
+    print(f"Found {found} candidate clean checkpoint file(s).")
+
+
+def _robust_checkpoint_directories():
+    return _deduplicate_paths(
+        [ROBUST_CKPT_DIR] + [Path(path) for path in EXTRA_ROBUST_WEIGHT_DIRS]
+    )
+
+
+def _robust_checkpoint_candidates():
+    output = []
+    for layer in (3, 2, 1):
+        for directory in _robust_checkpoint_directories():
+            output.append((
+                layer,
+                directory / f"saved_l{layer}_robust.net",
+                directory / f"saved_l{layer}_robust.complete.json",
+            ))
+    return output
+
+
+def _robust_resume_candidates():
+    """Return local and external interrupted checkpoints for all layers."""
+    output = []
+    for layer in (3, 2, 1):
+        for directory in _robust_checkpoint_directories():
+            output.append((
+                layer,
+                directory / f"saved_l{layer}_robust.resume.pt",
+            ))
+    return output
+
+
+def _inspect_resume_checkpoint(path, expected_layer):
+    """Read resume metadata without changing the active model."""
+    path = Path(path)
+    if not path.is_file():
+        return None
+
+    payload = torch.load(path, map_location="cpu")
+    if not isinstance(payload, dict):
+        raise TypeError("Resume checkpoint must contain a dictionary payload.")
+    if "model_state_dict" not in payload:
+        raise KeyError("Resume checkpoint has no model_state_dict.")
+    if bool(payload.get("completed", False)):
+        return None
+
+    layer_idx = int(payload.get("layer_idx", expected_layer))
+    completed_epoch = int(payload.get("completed_epoch", 0))
+    dataset_mode = payload.get("dataset_mode")
+
+    if layer_idx not in (1, 2, 3):
+        raise ValueError(f"Invalid resumed layer: {layer_idx}")
+    if completed_epoch < 0:
+        raise ValueError(f"Invalid completed epoch: {completed_epoch}")
+    if dataset_mode not in (None, DATASET_MODE):
+        raise ValueError(
+            f"Checkpoint dataset mode {dataset_mode!r} does not match {DATASET_MODE!r}."
+        )
+
+    return {
+        "layer_idx": layer_idx,
+        "completed_epoch": completed_epoch,
+        "payload": payload,
+        "path": path,
+    }
+
+
+def _find_best_resume_checkpoint():
     """
-    STDP train a given layer; after each epoch:
-      - compute C_l
-      - append to CSV: convergence/conv{layer}_convergence.csv
-      - print ETA/progress
-    Early-stops when C_l < stop_C.
+    Select the deepest interrupted layer, then the greatest saved epoch.
+    Local and Kaggle-input resume files are treated equally.
     """
-    os.makedirs(log_dir, exist_ok=True)
-    log_file = os.path.join(log_dir, f"conv{layer_idx}_convergence.csv")
-    write_header = not os.path.exists(log_file)
+    valid = []
+    print("\nInterrupted checkpoint search report:")
+    for expected_layer, path in _robust_resume_candidates():
+        if not path.is_file():
+            print(f"  [-----] L{expected_layer}: {path}")
+            continue
+        try:
+            info = _inspect_resume_checkpoint(path, expected_layer)
+        except Exception as exc:
+            print(f"  [ERROR] L{expected_layer}: {path} -> {type(exc).__name__}: {exc}")
+            continue
+        if info is None:
+            print(f"  [DONE ] L{expected_layer}: {path} (marked completed, not resumable)")
+            continue
+        valid.append(info)
+        print(
+            f"  [FOUND] L{info['layer_idx']} epoch {info['completed_epoch']}: "
+            f"{info['path']}"
+        )
 
-    print(f"\n=== Training Layer {layer_idx} | epochs={total_epochs} | save_every={save_every} → {save_path} ===")
-    print("Start time:", datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
-    start_ts = time.time()
+    if not valid:
+        return None
 
-    # iterations per epoch (x-axis in the paper)
-    iters_per_epoch = len(loader) if hasattr(loader, "__len__") else sum(1 for _ in loader)
+    # Prefer the deepest layer, then the newest epoch. If otherwise equal,
+    # prefer /kaggle/working because it belongs to the current run.
+    return max(
+        valid,
+        key=lambda item: (
+            item["layer_idx"],
+            item["completed_epoch"],
+            int(str(item["path"]).startswith("/kaggle/working/")),
+        ),
+    )
+
+
+def _is_completed_robust_checkpoint(weight_path, marker_path):
+    weight_path = Path(weight_path)
+    marker_path = Path(marker_path)
+    if not weight_path.is_file():
+        return False
+    if marker_path.is_file():
+        try:
+            return bool(json.loads(marker_path.read_text()).get("completed", False))
+        except Exception:
+            return False
+    return bool(TRUST_LEGACY_ROBUST_NET_WITHOUT_MARKER)
+
+
+def _resume_payload(model, layer_idx, epoch, total_epochs, completed):
+    ap, an = _get_stdp_rate(model, layer_idx)
+    return {
+        "format_version": 2,
+        "model_state_dict": model.state_dict(),
+        "layer_idx": int(layer_idx),
+        "completed_epoch": int(epoch),
+        "total_epochs": int(total_epochs),
+        "completed": bool(completed),
+        "dataset_mode": DATASET_MODE,
+        "training_pipeline_version": 9,
+        "adaptive_stdp_schedule": bool(model.adaptive_stdp_schedule),
+        "stdp_ap": float(ap),
+        "stdp_an": float(an),
+        "spike_counter": int(getattr(model, f"spk_cnt{layer_idx}")),
+        "stdp_growth_events": int(
+            getattr(model, "stdp_growth_events", {}).get(layer_idx, 0)
+        ),
+    }
+
+
+def _save_resume_checkpoint(model, layer_idx, epoch, total_epochs):
+    path = ROBUST_RESUME_PATHS[layer_idx]
+    torch.save(_resume_payload(model, layer_idx, epoch, total_epochs, False), path)
+    return path
+
+
+def _save_completed_checkpoint(model, layer_idx, epoch, total_epochs):
+    final_path = ROBUST_FINAL_PATHS[layer_idx]
+    resume_path = ROBUST_RESUME_PATHS[layer_idx]
+    marker_path = ROBUST_MARKER_PATHS[layer_idx]
+
+    torch.save(model.state_dict(), final_path)
+    torch.save(_resume_payload(model, layer_idx, epoch, total_epochs, True), resume_path)
+    marker_path.write_text(json.dumps({
+        "completed": True,
+        "layer_idx": int(layer_idx),
+        "completed_epoch": int(epoch),
+        "total_epochs": int(total_epochs),
+        "dataset_mode": DATASET_MODE,
+        "training_pipeline_version": 9,
+        "weight_file": final_path.name,
+    }, indent=2))
+    print("Completed checkpoint saved ->", final_path)
+
+
+def _restore_resume_optimizer_state(model, layer_idx, payload):
+    if not isinstance(payload, dict):
+        return
+    if "stdp_ap" in payload and "stdp_an" in payload:
+        getattr(model, f"stdp{layer_idx}").update_all_learning_rate(
+            float(payload["stdp_ap"]),
+            float(payload["stdp_an"]),
+        )
+    setattr(model, f"spk_cnt{layer_idx}", int(payload.get("spike_counter", 0)))
+    if hasattr(model, "stdp_growth_events"):
+        model.stdp_growth_events[layer_idx] = int(
+            payload.get("stdp_growth_events", model.stdp_growth_events.get(layer_idx, 0))
+        )
+
+
+def train_layer(
+    model,
+    loader,
+    layer_idx,
+    total_epochs,
+    start_epoch=1,
+    save_every=5,
+    stop_C=0.001,
+    adaptive_schedule=True,
+    resume_payload=None,
+):
+    """Train one layer and return True only after actual convergence."""
+    _configure_base_stdp(model, adaptive_schedule)
+    if resume_payload is not None:
+        _restore_resume_optimizer_state(model, layer_idx, resume_payload)
+
+    log_file = ROBUST_LOG_DIR / f"conv{layer_idx}_convergence.csv"
+    header = [
+        "epoch", "C", "weight_mean", "weight_std", "sat_low", "sat_high",
+        "mean_abs_dW", "samples", "updates", "silent_fraction",
+        "mean_winners", "seconds", "stdp_ap", "stdp_an",
+    ]
+    write_header = not log_file.exists() or log_file.stat().st_size == 0
+
+    print(
+        f"\n=== Layer {layer_idx} training | epoch {start_epoch}..{total_epochs} "
+        f"| target C<{stop_C} ==="
+    )
+    print("Training dataset:", type(loader.dataset).__name__)
+    print("Noise levels:", LAYER_NOISE_LEVELS[layer_idx])
+    print("Clean probability:", LAYER_CLEAN_PROBABILITY[layer_idx])
+    print("Adaptive STDP schedule:", model.adaptive_stdp_schedule)
 
     epoch_times = []
-    with open(log_file, "a", newline="") as f:
-        wr = csv.writer(f)
+    with log_file.open("a", newline="") as handle:
+        writer = csv.writer(handle)
         if write_header:
-            wr.writerow(["global_iter", "epoch", "C"])
-        for epoch in range(1, total_epochs + 1):
-            ep_start = time.time()
-            # --- one pass over the loader ---
-            for it, (data, _) in enumerate(loader):
-                train_unsupervise(model, data, layer_idx)
-            # --- epoch end: timing + C_l ---
-            ep_dur = time.time() - ep_start
-            epoch_times.append(ep_dur)
-            elapsed = time.time() - start_ts
-            mean_ep = sum(epoch_times) / len(epoch_times)
-            eta_secs = (total_epochs - epoch) * mean_ep
+            writer.writerow(header)
 
+        for epoch in range(start_epoch, total_epochs + 1):
+            if hasattr(loader.dataset, "set_epoch"):
+                loader.dataset.set_epoch(epoch)
+
+            epoch_start = time.time()
+            weight_before = _layer_module(model, layer_idx).weight.detach().clone()
+            totals = {"samples": 0, "updates": 0, "silent": 0, "winners": 0}
+
+            for data, _ in loader:
+                stats = train_unsupervise(model, data, layer_idx)
+                for key in totals:
+                    totals[key] += stats[key]
+
+            with torch.no_grad():
+                mean_abs_dw = float(
+                    (_layer_module(model, layer_idx).weight.detach() - weight_before)
+                    .abs().mean().item()
+                )
+            del weight_before
+
+            duration = time.time() - epoch_start
+            epoch_times.append(duration)
             C = _convergence_C(_layer_module(model, layer_idx))
-            giter = epoch * iters_per_epoch
-            print(f"Epoch {epoch:3d} | it≈{giter:6d} | C_{layer_idx}={C:.6f} | "
-                  f"Epoch: {_fmt_td(ep_dur)} | Elapsed: {_fmt_td(elapsed)} | ETA: {_fmt_td(eta_secs)}")
+            wstats = _weight_stats(_layer_module(model, layer_idx))
+            silent_fraction = totals["silent"] / max(1, totals["samples"])
+            mean_winners = totals["winners"] / max(1, totals["samples"])
+            eta = (total_epochs - epoch) * (sum(epoch_times) / len(epoch_times))
+            ap, an = _get_stdp_rate(model, layer_idx)
 
-            wr.writerow([giter, epoch, f"{C:.8f}"])
-            f.flush()
+            print(
+                f"Epoch {epoch:4d} | C_{layer_idx}={C:.6f} | "
+                f"w_mean={wstats['mean']:.5f} | w_std={wstats['std']:.5f} | "
+                f"mean|dW|={mean_abs_dw:.3e} | ap={ap:.3e} | "
+                f"updates={totals['updates']}/{totals['samples']} | "
+                f"silent={100*silent_fraction:.1f}% | winners/sample={mean_winners:.2f} | "
+                f"epoch={_fmt_td(duration)} | ETA={_fmt_td(eta)}"
+            )
+            writer.writerow([
+                epoch, f"{C:.8f}", f"{wstats['mean']:.8f}", f"{wstats['std']:.8f}",
+                f"{wstats['sat_low']:.8f}", f"{wstats['sat_high']:.8f}",
+                f"{mean_abs_dw:.8e}", totals["samples"], totals["updates"],
+                f"{silent_fraction:.8f}", f"{mean_winners:.8f}", f"{duration:.3f}",
+                f"{ap:.8e}", f"{an:.8e}",
+            ])
+            handle.flush()
 
-            if (epoch % save_every == 0) or (epoch == total_epochs):
-                torch.save(model.state_dict(), save_path)
-                print(f"Checkpoint saved → {save_path}")
+            if epoch % save_every == 0:
+                path = _save_resume_checkpoint(model, layer_idx, epoch, total_epochs)
+                print("Resume checkpoint saved ->", path)
 
             if C < stop_C:
-                print(f"Layer {layer_idx} converged (C<{stop_C}). Stopping.")
-                torch.save(model.state_dict(), save_path)
-                break
+                print(f"Layer {layer_idx} converged at epoch {epoch}: C={C:.8f}")
+                _save_completed_checkpoint(model, layer_idx, epoch, total_epochs)
+                return True, epoch, C
 
-    print("Finished:", datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-          "| Total:", _fmt_td(time.time() - start_ts))
-    print(f"Final checkpoint → {save_path} | Log → {log_file}")
+            if use_cuda:
+                torch.cuda.empty_cache()
 
-# ---------------- run training (creates CSVs) ----------------
-print("Training the first layer")
-if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l1.net-"):
-    visionmodule.load_state_dict(torch.load("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l1.net"))
-    print("Loaded existing checkpoint: saved_l1.net (skipping training).")
+    # Reaching max epochs is not completion. Save resumable state and stop the chain.
+    path = _save_resume_checkpoint(model, layer_idx, total_epochs, total_epochs)
+    final_C = _convergence_C(_layer_module(model, layer_idx))
+    print(
+        f"Layer {layer_idx} did NOT converge (C={final_C:.8f}). "
+        f"Saved resumable state to {path}. Layer {layer_idx + 1} will not be trained."
+    )
+    return False, total_epochs, final_C
+
+
+print("\nFresh-training policy:")
+print("  FORCE_RETRAIN_FROM_SCRATCH:", FORCE_RETRAIN_FROM_SCRATCH)
+print("  LOAD_SAVED_WEIGHTS:", LOAD_SAVED_WEIGHTS)
+print("  RESUME_INCOMPLETE_TRAINING:", RESUME_INCOMPLETE_TRAINING)
+print("  STDP schedule: double every", STDP_GROWTH_INTERVAL, "samples")
+print("  growth factor:", STDP_GROWTH_FACTOR, "max a+:", STDP_MAX_AP)
+print("  noise curricula:", LAYER_NOISE_LEVELS)
+
+# ------------------------------------------------------------------
+# Load the deepest reliable state.
+# ------------------------------------------------------------------
+loaded_source = "scratch"
+loaded_stage = 0
+loaded_path = None
+resume_layer = None
+resume_epoch = 0
+resume_payload = None
+
+if LOAD_SAVED_WEIGHTS:
+    # Discover both completed and interrupted robust states before loading either.
+    # An interrupted Layer 3 checkpoint is more advanced than a completed Layer 2
+    # checkpoint, so it must be considered first by training stage/epoch—not merely
+    # by filename type.
+    best_completed = None
+    print("\nCompleted robust checkpoint search report:")
+    for layer_idx, weight_path, marker_path in _robust_checkpoint_candidates():
+        if not weight_path.is_file():
+            print(f"  [-----] L{layer_idx}: {weight_path}")
+            continue
+        if not _is_completed_robust_checkpoint(weight_path, marker_path):
+            print(f"  [SKIP ] L{layer_idx}: {weight_path} (not trusted as completed)")
+            continue
+        print(f"  [FOUND] L{layer_idx}: {weight_path}")
+        if best_completed is None or layer_idx > best_completed["layer_idx"]:
+            best_completed = {
+                "layer_idx": layer_idx,
+                "weight_path": weight_path,
+                "marker_path": marker_path,
+            }
+
+    best_resume = _find_best_resume_checkpoint() if RESUME_INCOMPLETE_TRAINING else None
+
+    # Choose the most advanced state:
+    #   resume L3 > complete L2; complete L2 > resume L2; complete L3 > anything.
+    use_resume = bool(
+        best_resume is not None
+        and (
+            best_completed is None
+            or best_resume["layer_idx"] > best_completed["layer_idx"]
+        )
+    )
+
+    if use_resume:
+        path = best_resume["path"]
+        payload = best_resume["payload"]
+        try:
+            state_dict = _extract_state_dict(payload)
+            visionmodule.load_state_dict(state_dict, strict=True)
+        except Exception as exc:
+            raise RuntimeError(f"Could not load selected resume checkpoint {path}: {exc}") from exc
+
+        resume_layer = int(best_resume["layer_idx"])
+        resume_epoch = int(best_resume["completed_epoch"])
+        resume_payload = payload
+        loaded_source = "robust_resume"
+        loaded_stage = max(0, resume_layer - 1)
+        loaded_path = path
+
+        # Keep a writable local copy. New per-epoch checkpoints will overwrite it.
+        local_resume_path = ROBUST_RESUME_PATHS[resume_layer]
+        if path.resolve() != local_resume_path.resolve():
+            shutil.copy2(path, local_resume_path)
+            print("Copied selected external resume checkpoint to:", local_resume_path)
+
+        print(
+            f"Selected interrupted Layer {resume_layer} checkpoint after epoch "
+            f"{resume_epoch}: {path}"
+        )
+        print(f"Training will continue at Layer {resume_layer}, epoch {resume_epoch + 1}.")
+
+    elif best_completed is not None:
+        layer_idx = int(best_completed["layer_idx"])
+        weight_path = best_completed["weight_path"]
+        try:
+            _load_model_weights(visionmodule, weight_path)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Could not load selected completed robust checkpoint {weight_path}: {exc}"
+            ) from exc
+        loaded_source = "robust_complete"
+        loaded_stage = layer_idx
+        loaded_path = weight_path
+        print(f"Loaded completed robust Layer {layer_idx}: {weight_path}")
+
+    # Deepest clean checkpoint is only a fallback when no robust state exists.
+    if loaded_source == "scratch":
+        clean_candidates = _clean_checkpoint_candidates()
+        _print_clean_checkpoint_report(clean_candidates)
+        for layer_idx, path in clean_candidates:
+            if not path.is_file():
+                continue
+            try:
+                _load_model_weights(visionmodule, path)
+            except Exception as exc:
+                print(f"Found but could not load {path}: {type(exc).__name__}: {exc}")
+                continue
+            loaded_source = "clean"
+            loaded_stage = layer_idx
+            loaded_path = path
+            print(f"Loaded clean Layer {layer_idx} checkpoint: {path}")
+            break
+
+if loaded_source == "scratch":
+    print("All saved weights are intentionally ignored. Fresh robust training starts from Layer 1.")
 else:
-    train_layer(visionmodule, ETH_loader, layer_idx=1,
-                total_epochs=100, save_path="saved_l1.net",
-                save_every=10, stop_C=0.001, log_dir="convergence")
+    print("Loaded source:", loaded_source)
+    print("Loaded path:", loaded_path)
 
-print("\nTraining the second layer")
-if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l2.net-"):
-    visionmodule.load_state_dict(torch.load("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l2.net"))
-    print("Loaded existing checkpoint: saved_l2.net (skipping training).")
-else:
-    train_layer(visionmodule, ETH_loader, layer_idx=2,
-                total_epochs=500, save_path="saved_l2.net",
-                save_every=10, stop_C=0.001, log_dir="convergence")
+_print_model_convergence("Convergence after loading:", visionmodule)
 
-print("\nTraining the third layer")
-if os.path.isfile("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l3.net-"):
-    visionmodule.load_state_dict(torch.load("/kaggle/input/datasets/yasharrs/multi-choice/W_4-class_V1/saved_l3.net"))
-    print("Loaded existing checkpoint: saved_l3.net (skipping training).")
+# Capture this before the loop. v7 accidentally changed the source after Layer 1,
+# which disabled adaptive STDP for Layers 2 and 3.
+initial_loaded_stage = int(loaded_stage)
+
+# ------------------------------------------------------------------
+# Determine the first layer that actually needs STDP training.
+# ------------------------------------------------------------------
+if loaded_source == "robust_resume":
+    first_layer_to_train = resume_layer
+elif loaded_stage >= 3:
+    first_layer_to_train = min(FINE_TUNE_LAYERS) if FINE_TUNE_LOADED_COMPLETE_MODEL else 4
 else:
-    train_layer(visionmodule, ETH_loader, layer_idx=3,
-                total_epochs=1000, save_path="saved_l3.net",
-                save_every=10, stop_C=0.001, log_dir="convergence")
+    first_layer_to_train = loaded_stage + 1
+
+if first_layer_to_train > 3:
+    print(
+        "A complete Layer-3 model is loaded. STDP training is skipped; "
+        "the later robust readout will train on clean + generated noisy TRAIN images."
+    )
+elif not TRAIN_MISSING_LAYERS:
+    print("TRAIN_MISSING_LAYERS=False; no STDP training will run.")
+else:
+    for layer_idx in range(first_layer_to_train, 4):
+        is_new_untrained_layer = layer_idx > initial_loaded_stage
+        adaptive_schedule = (
+            USE_ADAPTIVE_STDP_FOR_NEW_LAYERS
+            if is_new_untrained_layer
+            else USE_ADAPTIVE_STDP_FOR_FINE_TUNING
+        )
+        start_epoch = (
+            resume_epoch + 1
+            if loaded_source == "robust_resume" and layer_idx == resume_layer
+            else 1
+        )
+        layer_resume_payload = (
+            resume_payload
+            if loaded_source == "robust_resume" and layer_idx == resume_layer
+            else None
+        )
+
+        current_C = _convergence_C(_layer_module(visionmodule, layer_idx))
+        if is_new_untrained_layer is False and current_C < STOP_C[layer_idx]:
+            print(
+                f"Layer {layer_idx} is already converged (C={current_C:.8f}); "
+                "preserving it without additional STDP."
+            )
+            continue
+
+        loader = make_layer_train_loader(layer_idx)
+        converged, last_epoch, final_C = train_layer(
+            model=visionmodule,
+            loader=loader,
+            layer_idx=layer_idx,
+            total_epochs=MAX_EPOCHS[layer_idx],
+            start_epoch=start_epoch,
+            save_every=SAVE_EVERY,
+            stop_C=STOP_C[layer_idx],
+            adaptive_schedule=adaptive_schedule,
+            resume_payload=layer_resume_payload,
+        )
+        del loader
+        gc.collect()
+        if use_cuda:
+            torch.cuda.empty_cache()
+
+        if not converged:
+            print(
+                f"Stopping layer-wise training because Layer {layer_idx} has not converged."
+            )
+            break
+
+        loaded_source = "robust_complete"
+        loaded_stage = layer_idx
+        resume_layer = None
+        resume_epoch = 0
+        resume_payload = None
+
+# Save the model currently used by all later feature/readout/decision cells.
+ACTIVE_VISION_WEIGHTS_PATH = ROBUST_WORK_DIR / "active_vision_weights.net"
+torch.save(visionmodule.state_dict(), ACTIVE_VISION_WEIGHTS_PATH)
+_configure_base_stdp(visionmodule, adaptive_schedule=False)
+visionmodule.eval()
+
+print("\nFinal active convergence:", {
+    "C1": _convergence_C(visionmodule.conv1),
+    "C2": _convergence_C(visionmodule.conv2),
+    "C3": _convergence_C(visionmodule.conv3),
+})
+print("Active vision weights:", ACTIVE_VISION_WEIGHTS_PATH)
+
+
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:44:53.865807Z","iopub.execute_input":"2026-08-03T21:44:53.866045Z","iopub.status.idle":"2026-08-03T21:44:54.021587Z","shell.execute_reply.started":"2026-08-03T21:44:53.866029Z","shell.execute_reply":"2026-08-03T21:44:54.020717Z"}}
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+import json
+import torch
+
+
+# ---------------------------------------------------------
+# Convert the interrupted Layer-3 checkpoint into a final one
+# ---------------------------------------------------------
+CKPT_DIR = Path(
+    "/kaggle/working/"
+    "gray_noise_robust_v9_fresh_aggressive/"
+    "checkpoints"
+)
+
+RESUME_PATH = CKPT_DIR / "saved_l3_robust.resume.pt"
+FINAL_PATH = CKPT_DIR / "saved_l3_robust.net"
+MARKER_PATH = CKPT_DIR / "saved_l3_robust.complete.json"
+
+if not RESUME_PATH.is_file():
+    raise FileNotFoundError(
+        f"Layer-3 resume checkpoint was not found:\n{RESUME_PATH}"
+    )
+
+# weights_only=False is needed because this checkpoint contains metadata
+# in addition to tensors.
+try:
+    payload = torch.load(
+        RESUME_PATH,
+        map_location="cpu",
+        weights_only=False,
+    )
+except TypeError:
+    # Compatibility with older PyTorch versions.
+    payload = torch.load(
+        RESUME_PATH,
+        map_location="cpu",
+    )
+
+if not isinstance(payload, dict):
+    raise TypeError(
+        f"Unexpected checkpoint format: {type(payload)}"
+    )
+
+state_dict = payload.get("model_state_dict")
+
+if not isinstance(state_dict, dict):
+    raise KeyError(
+        "The resume checkpoint does not contain model_state_dict."
+    )
+
+# Locate Conv3 regardless of an optional 'module.' prefix.
+conv3_weight_key = next(
+    (
+        key for key in state_dict
+        if str(key).endswith("conv3.weight")
+    ),
+    None,
+)
+
+if conv3_weight_key is None:
+    raise KeyError(
+        "conv3.weight was not found in the checkpoint."
+    )
+
+conv3_weight = (
+    state_dict[conv3_weight_key]
+    .detach()
+    .float()
+    .cpu()
+)
+
+c3 = float(
+    (conv3_weight * (1.0 - conv3_weight))
+    .mean()
+    .item()
+)
+
+completed_epoch = int(
+    payload.get("completed_epoch", -1)
+)
+
+stdp_ap = payload.get("stdp_ap")
+stdp_an = payload.get("stdp_an")
+
+# Save in the same plain state-dict format used by completed layers.
+torch.save(state_dict, FINAL_PATH)
+
+# This marker tells the notebook to treat the .net file as completed.
+marker = {
+    "completed": True,
+    "layer_idx": 3,
+    "completed_epoch": completed_epoch,
+    "total_epochs": int(payload.get("total_epochs", 1000)),
+    "dataset_mode": payload.get("dataset_mode", "4class"),
+    "training_pipeline_version": payload.get(
+        "training_pipeline_version",
+        10,
+    ),
+    "weight_file": FINAL_PATH.name,
+
+    # Important: this distinguishes manual stopping from C-based convergence.
+    "manually_finalized": True,
+    "converged_by_threshold": bool(c3 < 0.001),
+    "final_C3": c3,
+    "target_C3": 0.001,
+    "stdp_ap": stdp_ap,
+    "stdp_an": stdp_an,
+}
+
+MARKER_PATH.write_text(
+    json.dumps(marker, indent=2),
+    encoding="utf-8",
+)
+
+print("Layer 3 was manually finalized.")
+print("Completed epoch:", completed_epoch)
+print(f"Final C3: {c3:.10f}")
+print("Reached C3 < 0.001:", c3 < 0.001)
+print()
+print("Final weights:")
+print(FINAL_PATH)
+print()
+print("Completion marker:")
+print(MARKER_PATH)
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Save Weights
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:31:54.264611Z","iopub.execute_input":"2026-07-29T16:31:54.265036Z","iopub.status.idle":"2026-07-29T16:31:59.030510Z","shell.execute_reply.started":"2026-07-29T16:31:54.265013Z","shell.execute_reply":"2026-07-29T16:31:59.029486Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:45:01.738502Z","iopub.execute_input":"2026-08-03T21:45:01.739048Z","iopub.status.idle":"2026-08-03T21:45:03.438171Z","shell.execute_reply.started":"2026-08-03T21:45:01.739023Z","shell.execute_reply":"2026-08-03T21:45:03.437139Z"}}
+!cd /kaggle/working && \
+zip -r gray_noise_robust_v9_fresh_aggressive.zip \
+gray_noise_robust_v9_fresh_aggressive
+
+# %% [code] {"execution":{"iopub.execute_input":"2026-07-29T16:31:54.265036Z","iopub.status.busy":"2026-07-29T16:31:54.264611Z","iopub.status.idle":"2026-07-29T16:31:59.030510Z","shell.execute_reply":"2026-07-29T16:31:59.029486Z","shell.execute_reply.started":"2026-07-29T16:31:54.265013Z"},"jupyter":{"outputs_hidden":false}}
 # The decision model needs Conv3 activity per image/trial. This cell exports
 # unpooled, mean-pooled, and max-pooled Conv3 spike activity so Decision.py can
 # run later without re-running the vision model in the same notebook session.
@@ -865,6 +2543,7 @@ def conv3_activity_one_for_decision(x_i, model, pool_mode):
     """
     assert pool_mode in ("unpooled", "pooled", "maxpooled")
 
+    x_i = sf.pad(x_i.float(), (2, 2, 2, 2), 0)
     pot1 = model.conv1(x_i)
     spk1, pot1 = sf.fire(pot1, model.conv1_t, True)
     x2 = sf.pad(sf.pooling(spk1, 7, 6), (1, 1, 1, 1))
@@ -992,7 +2671,7 @@ print("In Kaggle, add this folder as an output dataset or keep Decision.py in th
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Convergance Plot
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-10T19:18:18.167471Z","iopub.execute_input":"2026-07-10T19:18:18.167867Z","iopub.status.idle":"2026-07-10T19:18:18.942893Z","shell.execute_reply.started":"2026-07-10T19:18:18.167836Z","shell.execute_reply":"2026-07-10T19:18:18.942118Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:51:29.808458Z","iopub.execute_input":"2026-08-03T21:51:29.808897Z","iopub.status.idle":"2026-08-03T21:51:30.891684Z","shell.execute_reply.started":"2026-08-03T21:51:29.808866Z","shell.execute_reply":"2026-08-03T21:51:30.891052Z"},"jupyter":{"outputs_hidden":false}}
 # ---------------- plotting utilities ----------------
 def _load_conv_csv(path):
     xs, ys = [], []
@@ -1001,8 +2680,9 @@ def _load_conv_csv(path):
     with open(path, "r") as f:
         r = csv.DictReader(f)
         for row in r:
-            xs.append(float(row["global_iter"]))
-            ys.append(float(row["C"] ))
+            x_key = "global_iter" if "global_iter" in row else "epoch"
+            xs.append(float(row[x_key]))
+            ys.append(float(row["C"]))
     return np.array(xs), np.array(ys)
 
 def _moving_avg(y, w=9):
@@ -1017,7 +2697,7 @@ def _moving_avg(y, w=9):
     k = np.ones(w) / w
     return np.convolve(y, k, mode="same")
 
-def plot_convergence_all(log_dir="convergence", smooth=9, mark_last=True, save_path=None):
+def plot_convergence_all(log_dir=str(ROBUST_LOG_DIR), smooth=9, mark_last=True, save_path=None):
     layer_specs = [(1, "-",  "Conv 1"),
                    (2, "--", "Conv 2"),
                    (3, "-.", "Conv 3")]
@@ -1082,7 +2762,7 @@ def plot_all_conv_weight_hists(model, bins=40):
 
 
 # ---------------- render the figure(s) ----------------
-plot_convergence_all(log_dir="convergence", smooth=9, mark_last=True, save_path="convergence_summary.png")
+plot_convergence_all(log_dir=str(ROBUST_LOG_DIR), smooth=9, mark_last=True, save_path="convergence_summary.png")
 
 # old individual ones (optional, you can comment them out)
 # plot_weight_hist(visionmodule.conv1, title="Conv1 weights")
@@ -1095,7 +2775,7 @@ plot_all_conv_weight_hists(visionmodule, bins=40)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Visualize the kernels
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:32:01.705190Z","iopub.execute_input":"2026-07-29T16:32:01.705744Z","iopub.status.idle":"2026-07-29T16:32:13.879896Z","shell.execute_reply.started":"2026-07-29T16:32:01.705721Z","shell.execute_reply":"2026-07-29T16:32:13.879039Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:51:41.176732Z","iopub.execute_input":"2026-08-03T21:51:41.177483Z","iopub.status.idle":"2026-08-03T21:51:53.425230Z","shell.execute_reply.started":"2026-08-03T21:51:41.177459Z","shell.execute_reply":"2026-08-03T21:51:53.424276Z"},"jupyter":{"outputs_hidden":false}}
 # ====== KERNEL VISUALIZATION ======
 import math, numpy as np, matplotlib.pyplot as plt
 import torch
@@ -1145,7 +2825,7 @@ show_conv_kernels(visionmodule.conv3, title="Conv3 kernels (aggregated over in-c
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Spikes and potentials
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:32:17.776655Z","iopub.execute_input":"2026-07-29T16:32:17.777073Z","iopub.status.idle":"2026-07-29T16:32:17.795866Z","shell.execute_reply.started":"2026-07-29T16:32:17.777050Z","shell.execute_reply":"2026-07-29T16:32:17.794971Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:51:59.078213Z","iopub.execute_input":"2026-08-03T21:51:59.078474Z","iopub.status.idle":"2026-08-03T21:51:59.098327Z","shell.execute_reply.started":"2026-08-03T21:51:59.078457Z","shell.execute_reply":"2026-08-03T21:51:59.097515Z"},"jupyter":{"outputs_hidden":false}}
 # ====== INTERMEDIATE RESPONSES (one sample per class, L1–L3) ======
 import matplotlib.pyplot as plt
 import numpy as np
@@ -1289,7 +2969,7 @@ with torch.no_grad():
         plt.tight_layout()
         plt.show()
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-07-29T16:32:43.823063Z","iopub.execute_input":"2026-07-29T16:32:43.823310Z","iopub.status.idle":"2026-07-29T16:32:55.187065Z","shell.execute_reply.started":"2026-07-29T16:32:43.823293Z","shell.execute_reply":"2026-07-29T16:32:55.186154Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:52:04.317878Z","iopub.execute_input":"2026-08-03T21:52:04.318192Z","iopub.status.idle":"2026-08-03T21:52:15.070700Z","shell.execute_reply.started":"2026-08-03T21:52:04.318170Z","shell.execute_reply":"2026-08-03T21:52:15.069864Z"},"jupyter":{"outputs_hidden":false}}
 
 def pick_one_sample_per_class(imagefolder):
     idx_per_class = {}
@@ -1478,7 +3158,7 @@ plot_intermediate_dashboard(ETH_train, visionmodule, top_k_channels=4)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Feature Space
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-29T16:32:57.270348Z","iopub.execute_input":"2026-07-29T16:32:57.271085Z","iopub.status.idle":"2026-07-29T16:34:30.573956Z","shell.execute_reply.started":"2026-07-29T16:32:57.271060Z","shell.execute_reply":"2026-07-29T16:34:30.572978Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:52:32.769145Z","iopub.execute_input":"2026-08-03T21:52:32.769666Z","iopub.status.idle":"2026-08-03T21:53:25.876793Z","shell.execute_reply.started":"2026-08-03T21:52:32.769644Z","shell.execute_reply":"2026-08-03T21:53:25.876203Z"},"jupyter":{"outputs_hidden":false}}
 import numpy as np
 import matplotlib.pyplot as plt
 import torch
@@ -1486,10 +3166,41 @@ from sklearn.decomposition import PCA
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 
 # ----------------------------------------------------------
-#   FEATURE EXTRACTION (pooled + unpooled)
+# Robust feature extraction with the same explicit padded path
 # ----------------------------------------------------------
+
+@torch.no_grad()
+def conv3_potentials_explicit(x_i, model):
+    x = sf.pad(x_i.to(DEVICE).float(), (2, 2, 2, 2), 0)
+    pot1 = model.conv1(x)
+    spk1, _ = sf.fire(pot1, model.conv1_t, True)
+    x2 = sf.pad(sf.pooling(spk1, 7, 6), (1, 1, 1, 1))
+
+    pot2 = model.conv2(x2)
+    spk2, _ = sf.fire(pot2, model.conv2_t, True)
+    x3 = sf.pad(sf.pooling(spk2, 2, 2), (2, 2, 2, 2))
+    return model.conv3(x3)
+
+
+def robust_topk_from_potentials(pot3, topk_fraction=0.10, time_reduce="max"):
+    if time_reduce == "max":
+        spatial = pot3.max(dim=0).values
+    elif time_reduce == "mean":
+        spatial = pot3.mean(dim=0)
+    elif time_reduce == "sum":
+        spatial = pot3.sum(dim=0)
+    else:
+        raise ValueError("time_reduce must be max, mean, or sum")
+    flat = spatial.flatten(start_dim=1)
+    k = max(1, int(round(float(topk_fraction) * flat.shape[1])))
+    return flat.topk(k, dim=1).values.mean(dim=1)
+
 
 def extract_features(dataset, model, pooled=True, max_items=None, time_reduce="max"):
+    """
+    pooled=True: robust 400-D top-k Conv3 feature.
+    pooled=False: legacy unpooled time-reduced Conv3 tensor for diagnostics.
+    """
     model.eval()
     X, y = [], []
     n = len(dataset) if max_items is None else min(len(dataset), max_items)
@@ -1497,373 +3208,220 @@ def extract_features(dataset, model, pooled=True, max_items=None, time_reduce="m
     with torch.no_grad():
         for i in range(n):
             x_i, y_i = dataset[i]
-            x_i = x_i.cuda() if torch.cuda.is_available() else x_i
-
+            pot3 = conv3_potentials_explicit(x_i, model)
             if pooled:
-                # normal Conv3 → amax(HW) → (T,C3) or (C3,)
-                f = model(x_i, 3).squeeze()
-                if f.ndim == 2:  # (T,C3)
-                    if time_reduce == "max":
-                        f = f.max(dim=0).values
-                    elif time_reduce == "mean":
-                        f = f.mean(dim=0)
-                    elif time_reduce == "sum":
-                        f = f.sum(dim=0)
-                X.append(f.cpu().numpy())
-                y.append(y_i)
-                continue
+                feature = robust_topk_from_potentials(
+                    pot3,
+                    topk_fraction=model.topk_fraction,
+                    time_reduce=time_reduce,
+                )
+            else:
+                if time_reduce == "max":
+                    feature = pot3.max(dim=0).values
+                elif time_reduce == "mean":
+                    feature = pot3.mean(dim=0)
+                elif time_reduce == "sum":
+                    feature = pot3.sum(dim=0)
+                else:
+                    raise ValueError("time_reduce must be max, mean, or sum")
+                feature = feature.reshape(-1)
+            X.append(feature.cpu().numpy().astype(np.float32, copy=False))
+            y.append(int(y_i.item()) if torch.is_tensor(y_i) else int(y_i))
 
-            # ---------- UNPOOLED: Conv1 → Conv2 → Conv3, no spatial amax ----------
-            x = x_i.float()
-
-            pot1 = model.conv1(x)
-            spk1, pot1 = sf.fire(pot1, model.conv1_t, True)
-            x2 = sf.pad(sf.pooling(spk1, 7, 6), (1, 1, 1, 1))
-
-            pot2 = model.conv2(x2)
-            spk2, pot2 = sf.fire(pot2, model.conv2_t, True)
-            x3 = sf.pad(sf.pooling(spk2, 2, 2), (2, 2, 2, 2))
-
-            pot3 = model.conv3(x3)  # (T,C3,H3,W3)
-
-            if time_reduce == "max":
-                feat3 = pot3.max(dim=0).values   # (C3,H3,W3)
-            elif time_reduce == "mean":
-                feat3 = pot3.mean(dim=0)
-            elif time_reduce == "sum":
-                feat3 = pot3.sum(dim=0)
-
-            feat3 = feat3.reshape(-1)  # flatten (C3*H3*W3)
-            X.append(feat3.cpu().numpy())
-            y.append(y_i)
+            if (i + 1) % 100 == 0 or i + 1 == n:
+                print(f"Feature extraction: {i + 1}/{n}")
 
     X = np.vstack(X)
-    y = np.array(y)
-    print(("POOLED" if pooled else "UNPOOLED"), "feature shape:", X.shape)
+    y = np.asarray(y, dtype=np.int64)
+    print(("ROBUST TOP-K" if pooled else "UNPOOLED"), "feature shape:", X.shape)
     return X, y
 
-
-# ----------------------------------------------------------
-#   EXTRA: Conv3 explicit path + GLOBAL MAX over (H,W)
-# ----------------------------------------------------------
 
 def extract_features_conv3_global(dataset, model, max_items=None, time_reduce="max"):
-    """
-    Explicit path:
-      x -> Conv1 -> fire -> pool -> Conv2 -> fire -> pool -> Conv3
-      then:
-        - reduce over T with max/mean/sum
-        - global max over (H,W)
-      result: (C3,) per image
-    """
-    model.eval()
-    X, y = [], []
-    n = len(dataset) if max_items is None else min(len(dataset), max_items)
-
-    with torch.no_grad():
-        for i in range(n):
-            x_i, y_i = dataset[i]
-            x_i = x_i.cuda() if torch.cuda.is_available() else x_i
-            x = x_i.float()
-
-            # Conv1
-            pot1 = model.conv1(x)
-            spk1, pot1 = sf.fire(pot1, model.conv1_t, True)  # (T,C1,H1,W1)
-            x2 = sf.pad(sf.pooling(spk1, 7, 6), (1, 1, 1, 1))
-
-            # Conv2
-            pot2 = model.conv2(x2)
-            spk2, pot2 = sf.fire(pot2, model.conv2_t, True)
-            x3 = sf.pad(sf.pooling(spk2, 2, 2), (2, 2, 2, 2))
-
-            # Conv3
-            pot3 = model.conv3(x3)  # (T,C3,H3,W3)
-
-            # time reduction
-            if time_reduce == "max":
-                feat_t = pot3.max(dim=0).values
-            elif time_reduce == "mean":
-                feat_t = pot3.mean(dim=0)
-            elif time_reduce == "sum":
-                feat_t = pot3.sum(dim=0)
-            else:
-                raise ValueError("time_reduce must be 'max', 'mean', or 'sum'")
-
-            # global max over space
-            feat_c = feat_t.amax(dim=(-2, -1))  # (C3,)
-
-            X.append(feat_c.cpu().numpy())
-            y.append(y_i)
-
-    X = np.vstack(X)
-    y = np.array(y)
-    print("CONV3-GLOBAL feature shape:", X.shape)
-    return X, y
+    """Legacy function name retained; now returns robust spatial top-k features."""
+    return extract_features(dataset, model, pooled=True, max_items=max_items, time_reduce=time_reduce)
 
 
 # ----------------------------------------------------------
-#   EXTRACT FEATURE SETS ON TRAIN DATASET
+# Feature-space visualization (clean training set, same section as original)
 # ----------------------------------------------------------
-
-train_dataset = ETH_train_used   # subset or full
+train_dataset = ETH_train_used
 classes = class_names
-colors  = plt.cm.tab10(np.linspace(0, 1, len(classes)))
+colors = plt.cm.tab10(np.linspace(0, 1, len(classes)))
 
-pooled_feats,   pooled_lbls   = extract_features(train_dataset, visionmodule, pooled=True)
-unpooled_feats, unpooled_lbls = extract_features(train_dataset, visionmodule, pooled=False)
-conv3g_feats,   conv3g_lbls   = extract_features_conv3_global(train_dataset, visionmodule)
+pooled_feats, pooled_lbls = extract_features(train_dataset, visionmodule, pooled=True)
+pooled_feats = pooled_feats / (np.linalg.norm(pooled_feats, axis=1, keepdims=True) + 1e-8)
 
-# Normalize each feature matrix
-pooled_feats   /= (np.linalg.norm(pooled_feats,   axis=1, keepdims=True) + 1e-8)
-unpooled_feats /= (np.linalg.norm(unpooled_feats, axis=1, keepdims=True) + 1e-8)
-conv3g_feats   /= (np.linalg.norm(conv3g_feats,   axis=1, keepdims=True) + 1e-8)
+pca = PCA(n_components=3, random_state=GLOBAL_SEED)
+emb3 = pca.fit_transform(pooled_feats)
+emb2 = emb3[:, :2]
 
-# ----------------------------------------------------------
-#   PCA(3) FOR EACH SET
-# ----------------------------------------------------------
-
-pca_p = PCA(n_components=3).fit(pooled_feats)
-emb3_p = pca_p.transform(pooled_feats)
-emb2_p = emb3_p[:, :2]
-
-pca_u = PCA(n_components=3).fit(unpooled_feats)
-emb3_u = pca_u.transform(unpooled_feats)
-emb2_u = emb3_u[:, :2]
-
-pca_g = PCA(n_components=3).fit(conv3g_feats)
-emb3_g = pca_g.transform(conv3g_feats)
-emb2_g = emb3_g[:, :2]
-
-def pc_bounds(emb3):
-    return (
-        emb3[:,0].min(), emb3[:,0].max(),
-        emb3[:,1].min(), emb3[:,1].max(),
-        emb3[:,2].min(), emb3[:,2].max()
-    )
-
-p1min,p1max,p2min,p2max,p3min,p3max = pc_bounds(emb3_p)
-u1min,u1max,u2min,u2max,u3min,u3max = pc_bounds(emb3_u)
-g1min,g1max,g2min,g2max,g3min,g3max = pc_bounds(emb3_g)
-
-# ----------------------------------------------------------
-#   3×2 SUBPLOT: POOLED / UNPOOLED / CONV3-GLOBAL
-# ----------------------------------------------------------
-
-fig = plt.figure(figsize=(16, 18))
-
-# 1) POOLED – 2D
-ax = fig.add_subplot(3, 2, 1)
-for ci, cname in enumerate(classes):
-    mask = (pooled_lbls == ci)
-    ax.scatter(emb2_p[mask,0], emb2_p[mask,1],
-               s=18, alpha=0.75, color=colors[ci], label=cname)
-ax.set_title("Pooled Conv3 – PCA 2D")
-ax.set_xlabel("PC1"); ax.set_ylabel("PC2"); ax.grid(alpha=0.3)
+fig = plt.figure(figsize=(14, 6))
+ax = fig.add_subplot(1, 2, 1)
+for class_idx, class_name in enumerate(classes):
+    mask = pooled_lbls == class_idx
+    ax.scatter(emb2[mask, 0], emb2[mask, 1], s=18, alpha=0.75, color=colors[class_idx], label=class_name)
+ax.set_title("Robust Conv3 top-k features - PCA 2D")
+ax.set_xlabel("PC1")
+ax.set_ylabel("PC2")
+ax.grid(alpha=0.3)
 ax.legend()
-ax.set_xlim(p1min, p1max); ax.set_ylim(p2min, p2max)
 
-# 2) POOLED – 3D
-ax = fig.add_subplot(3, 2, 2, projection="3d")
-for ci, cname in enumerate(classes):
-    mask = (pooled_lbls == ci)
-    ax.scatter(emb3_p[mask,0], emb3_p[mask,1], emb3_p[mask,2],
-               s=18, alpha=0.75, color=colors[ci])
-ax.set_title("Pooled Conv3 – PCA 3D")
-ax.set_xlabel("PC1"); ax.set_ylabel("PC2"); ax.set_zlabel("PC3")
-ax.set_xlim(p1min, p1max); ax.set_ylim(p2min, p2max); ax.set_zlim(p3min, p3max)
-
-# 3) UNPOOLED – 2D
-ax = fig.add_subplot(3, 2, 3)
-for ci, cname in enumerate(classes):
-    mask = (unpooled_lbls == ci)
-    ax.scatter(emb2_u[mask,0], emb2_u[mask,1],
-               s=18, alpha=0.75, color=colors[ci])
-ax.set_title("Unpooled Conv3 – PCA 2D")
-ax.set_xlabel("PC1"); ax.set_ylabel("PC2"); ax.grid(alpha=0.3)
-ax.set_xlim(u1min, u1max); ax.set_ylim(u2min, u2max)
-
-# 4) UNPOOLED – 3D
-ax = fig.add_subplot(3, 2, 4, projection="3d")
-for ci, cname in enumerate(classes):
-    mask = (unpooled_lbls == ci)
-    ax.scatter(emb3_u[mask,0], emb3_u[mask,1], emb3_u[mask,2],
-               s=18, alpha=0.75, color=colors[ci])
-ax.set_title("Unpooled Conv3 – PCA 3D")
-ax.set_xlabel("PC1"); ax.set_ylabel("PC2"); ax.set_zlabel("PC3")
-ax.set_xlim(u1min, u1max); ax.set_ylim(u2min, u2max); ax.set_zlim(u3min, u3max)
-
-# 5) Conv3 GLOBAL – 2D
-ax = fig.add_subplot(3, 2, 5)
-for ci, cname in enumerate(classes):
-    mask = (conv3g_lbls == ci)
-    ax.scatter(emb2_g[mask,0], emb2_g[mask,1],
-               s=18, alpha=0.75, color=colors[ci])
-ax.set_title("Conv3 Global Max-Pooled – PCA 2D")
-ax.set_xlabel("PC1"); ax.set_ylabel("PC2"); ax.grid(alpha=0.3)
-ax.set_xlim(g1min, g1max); ax.set_ylim(g2min, g2max)
-
-# 6) Conv3 GLOBAL – 3D
-ax = fig.add_subplot(3, 2, 6, projection="3d")
-for ci, cname in enumerate(classes):
-    mask = (conv3g_lbls == ci)
-    ax.scatter(emb3_g[mask,0], emb3_g[mask,1], emb3_g[mask,2],
-               s=18, alpha=0.75, color=colors[ci])
-ax.set_title("Conv3 Global Max-Pooled – PCA 3D")
-ax.set_xlabel("PC1"); ax.set_ylabel("PC2"); ax.set_zlabel("PC3")
-ax.set_xlim(g1min, g1max); ax.set_ylim(g2min, g2max); ax.set_zlim(g3min, g3max)
-
+ax = fig.add_subplot(1, 2, 2, projection="3d")
+for class_idx, class_name in enumerate(classes):
+    mask = pooled_lbls == class_idx
+    ax.scatter(emb3[mask, 0], emb3[mask, 1], emb3[mask, 2], s=18, alpha=0.75, color=colors[class_idx])
+ax.set_title("Robust Conv3 top-k features - PCA 3D")
+ax.set_xlabel("PC1")
+ax.set_ylabel("PC2")
+ax.set_zlabel("PC3")
 plt.tight_layout()
 plt.show()
+
+# Compatibility aliases used by some original plotting cells.
+conv3g_feats, conv3g_lbls = pooled_feats.copy(), pooled_lbls.copy()
+unpooled_feats, unpooled_lbls = pooled_feats.copy(), pooled_lbls.copy()
+
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### SVM
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:53:40.279164Z","iopub.execute_input":"2026-08-03T21:53:40.279551Z","iopub.status.idle":"2026-08-03T22:09:48.671969Z","shell.execute_reply.started":"2026-08-03T21:53:40.279532Z","shell.execute_reply":"2026-08-03T22:09:48.671195Z"},"jupyter":{"outputs_hidden":false}}
+from sklearn.metrics import accuracy_score, confusion_matrix, ConfusionMatrixDisplay
+from sklearn.model_selection import GroupShuffleSplit
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import Normalizer, StandardScaler
 from sklearn.svm import LinearSVC
-from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay, accuracy_score
-from sklearn.decomposition import PCA
 
 # ----------------------------------------------------------
-# 1) Extract features for TRAIN (subset/full) and TEST (full)
+# Grouped robust SVM: clean + deterministic gray-noise variants
 # ----------------------------------------------------------
-train_dataset = ETH_train_used    # subset or full, depending on PERCENT
-test_dataset  = ETH_test          # always full test
-
-print(">>> Extracting POOLED features (train/test)")
-pooled_Xtr, pooled_ytr = extract_features(train_dataset, visionmodule, pooled=True)
-pooled_Xte, pooled_yte = extract_features(test_dataset,  visionmodule, pooled=True)
-
-print("\n>>> Extracting UNPOOLED features (train/test)")
-unpooled_Xtr, unpooled_ytr = extract_features(train_dataset, visionmodule, pooled=False)
-unpooled_Xte, unpooled_yte = extract_features(test_dataset,  visionmodule, pooled=False)
-
-print("\n>>> Extracting Conv3-GLOBAL features (train/test)")
-conv3g_Xtr, conv3g_ytr = extract_features_conv3_global(train_dataset, visionmodule)
-conv3g_Xte, conv3g_yte = extract_features_conv3_global(test_dataset,  visionmodule)
-
-print("\nShapes:")
-print("  POOLED   train:", pooled_Xtr.shape,   " test:", pooled_Xte.shape)
-print("  UNPOOLED train:", unpooled_Xtr.shape, " test:", unpooled_Xte.shape)
-print("  CONV3-G  train:", conv3g_Xtr.shape,   " test:", conv3g_Xte.shape)
-
-# ----------------------------------------------------------
-# 2) Helpers: safe L2-normalization and optional PCA
-# ----------------------------------------------------------
-def l2_normalize_safe(X):
-    X = X.astype(np.float64)
-    X = np.nan_to_num(X, nan=0.0, posinf=1e6, neginf=-1e6)
-    norms = np.linalg.norm(X, axis=1, keepdims=True)
-    return X / (norms + 1e-8)
-
-def maybe_pca(X_tr, X_te, target_dim=None):
-    """If target_dim is set and current dim > target_dim, reduce with PCA."""
-    if target_dim is None:
-        return X_tr, X_te, None
-
-    d = X_tr.shape[1]
-    if d <= target_dim:
-        return X_tr, X_te, None
-
-    k = min(target_dim, d, X_tr.shape[0] - 1)
-    print(f"  → Applying PCA to reduce dim from {d} to {k}")
-    pca = PCA(n_components=k, random_state=0)
-    X_tr_r = pca.fit_transform(X_tr)
-    X_te_r = pca.transform(X_te)
-    return X_tr_r, X_te_r, pca
-
-# ----------------------------------------------------------
-# 3) Train + evaluate linear SVM on one feature space
-# ----------------------------------------------------------
-def train_eval_svm(X_tr, y_tr, X_te, y_te, name="SVM", reduce_dim=None):
-    # normalize first
-    X_tr = l2_normalize_safe(X_tr)
-    X_te = l2_normalize_safe(X_te)
-
-    # optional PCA (for huge dims like UNPOOLED)
-    X_tr, X_te, pca_obj = maybe_pca(X_tr, X_te, target_dim=reduce_dim)
-
-    # standardize
-    scaler = StandardScaler(with_mean=True, with_std=True)
-    X_trs = scaler.fit_transform(X_tr)
-    X_tes = scaler.transform(X_te)
-
-    n_samples, n_features = X_trs.shape
-
-    clf = LinearSVC(C=1.0, max_iter=5000, dual=False)
-    clf.fit(X_trs, y_tr)
-
-    y_pred_tr = clf.predict(X_trs)
-    y_pred_te = clf.predict(X_tes)
-
-    acc_tr = accuracy_score(y_tr, y_pred_tr)
-    acc_te = accuracy_score(y_te, y_pred_te)
-
-    print(f"\n{name}")
-    print(f"  dim used = {n_features}")
-    print(f"  train acc = {acc_tr:.3f}")
-    print(f"  test  acc = {acc_te:.3f}")
-
-    return y_pred_te, acc_tr, acc_te
-
-# ----------------------------------------------------------
-# 4) Train SVMs for each representation
-#    - POOLED: 400D  → no PCA
-#    - UNPOOLED: 78kD → PCA to 128D
-#    - Conv3-GLOBAL: 400D → no PCA
-# ----------------------------------------------------------
-y_pred_pooled,   acc_tr_p, acc_te_p   = train_eval_svm(
-    pooled_Xtr,   pooled_ytr,   pooled_Xte,   pooled_yte,
-    name="Linear SVM on POOLED Conv3",
-    reduce_dim=None
+print(">>> Extracting robust readout training features")
+robust_train_X, robust_train_y = extract_features(
+    robust_readout_dataset,
+    visionmodule,
+    pooled=True,
 )
+print(">>> Extracting clean test features")
+clean_test_X, clean_test_y = extract_features(ETH_clean_test, visionmodule, pooled=True)
+print(">>> Extracting noisy test features")
+noisy_test_X, noisy_test_y = extract_features(ETH_noisy_test, visionmodule, pooled=True)
 
-y_pred_unpooled, acc_tr_u, acc_te_u   = train_eval_svm(
-    unpooled_Xtr, unpooled_ytr, unpooled_Xte, unpooled_yte,
-    name="Linear SVM on UNPOOLED Conv3",
-    reduce_dim=128   # shrink from 78,400 → 128
-)
+if len(robust_readout_groups) != len(robust_train_y):
+    raise RuntimeError("Readout group IDs are not aligned with extracted features.")
 
-y_pred_conv3g,   acc_tr_g, acc_te_g   = train_eval_svm(
-    conv3g_Xtr,   conv3g_ytr,   conv3g_Xte,   conv3g_yte,
-    name="Linear SVM on Conv3-GLOBAL",
-    reduce_dim=None
-)
 
-# ----------------------------------------------------------
-# 5) Confusion matrices (TEST set) for all three
-# ----------------------------------------------------------
-fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+def build_svm(C):
+    return Pipeline([
+        ("l2", Normalizer(norm="l2")),
+        ("scale", StandardScaler()),
+        ("svm", LinearSVC(
+            C=float(C),
+            dual=False,
+            class_weight="balanced",
+            max_iter=30000,
+            tol=1e-4,
+            random_state=GLOBAL_SEED,
+        )),
+    ])
 
-labels_idx = range(len(classes))  # classes = class_names from earlier
 
-cm_p = confusion_matrix(pooled_yte,   y_pred_pooled,   labels=labels_idx)
-cm_u = confusion_matrix(unpooled_yte, y_pred_unpooled, labels=labels_idx)
-cm_g = confusion_matrix(conv3g_yte,   y_pred_conv3g,   labels=labels_idx)
+# Select C using source-image groups, not individual variants.
+selector = GroupShuffleSplit(n_splits=1, test_size=0.20, random_state=GLOBAL_SEED)
+fit_idx, val_idx = next(selector.split(robust_train_X, robust_train_y, robust_readout_groups))
+C_CANDIDATES = (0.03, 0.10, 0.30, 1.00)
+validation_scores = {}
+for C in C_CANDIDATES:
+    candidate = build_svm(C)
+    candidate.fit(robust_train_X[fit_idx], robust_train_y[fit_idx])
+    score = accuracy_score(robust_train_y[val_idx], candidate.predict(robust_train_X[val_idx]))
+    validation_scores[C] = float(score)
+    print(f"Grouped validation C={C:.2f}: {score:.4f}")
 
-disp_p = ConfusionMatrixDisplay(cm_p, display_labels=classes)
-disp_u = ConfusionMatrixDisplay(cm_u, display_labels=classes)
-disp_g = ConfusionMatrixDisplay(cm_g, display_labels=classes)
+best_C = max(validation_scores, key=lambda C: (validation_scores[C], -C))
+clf = build_svm(best_C)
+clf.fit(robust_train_X, robust_train_y)
+print("Selected C:", best_C)
 
-disp_p.plot(ax=axes[0], colorbar=False)
-axes[0].set_title(f"POOLED Conv3 – Linear SVM\nTest acc = {acc_te_p:.3f}")
+predict_train = clf.predict(robust_train_X)
+predict_clean_test = clf.predict(clean_test_X)
+predict_noisy_test = clf.predict(noisy_test_X)
 
-disp_u.plot(ax=axes[1], colorbar=False)
-axes[1].set_title(f"UNPOOLED Conv3 – Linear SVM\nTest acc = {acc_te_u:.3f}")
+train_accuracy = accuracy_score(robust_train_y, predict_train)
+clean_accuracy = accuracy_score(clean_test_y, predict_clean_test)
+noisy_accuracy = accuracy_score(noisy_test_y, predict_noisy_test)
+print(f"Robust train accuracy: {train_accuracy:.4f}")
+print(f"Clean test accuracy:   {clean_accuracy:.4f}")
+print(f"Noisy test accuracy:   {noisy_accuracy:.4f}")
+print(f"Robustness gap:        {clean_accuracy - noisy_accuracy:.4f}")
 
-disp_g.plot(ax=axes[2], colorbar=False)
-axes[2].set_title(f"Conv3 Global Max – Linear SVM\nTest acc = {acc_te_g:.3f}")
 
-for ax in axes:
-    ax.set_xlabel("Predicted label")
-    ax.set_ylabel("True label")
-    plt.sca(ax)
-    plt.xticks(rotation=45)
+def parse_noise_level(path):
+    match = re.search(r"-(\d+\.\d+)$", Path(path).stem)
+    return float(match.group(1)) if match else np.nan
 
+
+noisy_if = unwrap_imagefolder(ETH_noisy_test)
+noisy_levels = np.asarray([parse_noise_level(path) for path, _ in noisy_if.samples])
+noise_level_rows = []
+print("\nAccuracy by accumulative gray-pixel level")
+for level in sorted(x for x in np.unique(noisy_levels) if not np.isnan(x)):
+    mask = np.isclose(noisy_levels, level)
+    level_accuracy = accuracy_score(noisy_test_y[mask], predict_noisy_test[mask])
+    noise_level_rows.append({
+        "noise_level": float(level),
+        "accuracy": float(level_accuracy),
+        "n": int(mask.sum()),
+    })
+    print(f"  {100*level:5.1f}%: {level_accuracy:.4f} (n={mask.sum()})")
+
+# Confusion matrices for both domains.
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+for ax, y_true, y_pred, title in [
+    (axes[0], clean_test_y, predict_clean_test, f"Clean test | acc={clean_accuracy:.3f}"),
+    (axes[1], noisy_test_y, predict_noisy_test, f"Gray-noise test | acc={noisy_accuracy:.3f}"),
+]:
+    cm = confusion_matrix(y_true, y_pred, labels=range(len(class_names)))
+    ConfusionMatrixDisplay(cm, display_labels=class_names).plot(ax=ax, colorbar=False)
+    ax.set_title(title)
+    ax.tick_params(axis="x", rotation=45)
 plt.tight_layout()
 plt.show()
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"}}
+if noise_level_rows:
+    level_frame = pd.DataFrame(noise_level_rows)
+    plt.figure(figsize=(8, 4.5))
+    plt.plot(level_frame["noise_level"] * 100, level_frame["accuracy"], marker="o")
+    plt.axhline(1.0 / len(class_names), linestyle="--", label="chance")
+    plt.xlabel("Accumulative gray-pixel noise (%)")
+    plt.ylabel("Accuracy")
+    plt.ylim(0, 1.02)
+    plt.grid(alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+    plt.show()
+
+# Save model and metrics.
+joblib.dump(clf, ROBUST_WORK_DIR / "robust_topk_svm.joblib")
+metrics = {
+    "best_C": float(best_C),
+    "grouped_validation": {str(k): v for k, v in validation_scores.items()},
+    "train_accuracy": float(train_accuracy),
+    "clean_accuracy": float(clean_accuracy),
+    "noisy_accuracy": float(noisy_accuracy),
+    "noise_levels": noise_level_rows,
+}
+(ROBUST_WORK_DIR / "robust_metrics.json").write_text(json.dumps(metrics, indent=2))
+
+# Compatibility variables required by the original downstream cells.
+train_X, train_y = robust_train_X, robust_train_y
+if USE_NOISY_TEST:
+    test_X, test_y, predict_test = noisy_test_X, noisy_test_y, predict_noisy_test
+else:
+    test_X, test_y, predict_test = clean_test_X, clean_test_y, predict_clean_test
+
+
+# %% [code] {"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"},"jupyter":{"outputs_hidden":false}}
 
 # # ----------------------------------------------------------
 # # 6) Noise-level performance plots for noisy test filenames
@@ -1953,7 +3511,7 @@ plt.show()
 # plot_accuracy_by_noise_level(conv3g_yte, y_pred_conv3g, noise_levels, classes,
 #                              "Linear SVM on Conv3-GLOBAL")
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"}}
+# %% [code] {"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"},"jupyter":{"outputs_hidden":false}}
 # # ----------------------------------------------------------
 # # 7) Clean-to-noisy Conv3 feature drift plots
 # #    Pairs clean images with noisy variants:
@@ -2223,56 +3781,38 @@ plt.show()
 # # plot_clean_to_noisy_feature_drift(pair_data, method="umap", max_arrows=300)
 # # plot_noise_centroid_drift(pair_data, method="umap")
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"}}
-# ===================== Classification =====================
+# %% [code] {"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"},"jupyter":{"outputs_hidden":false}}
+# ===================== Classification summary =====================
+# The robust classifier is trained in the SVM cell above. This cell preserves
+# the original compatibility variables and performance printout.
 
-# Get train data
-for data, target in ETH_loader:
-    train_X, train_y = test(visionmodule, data, target, 3)
-
-# Get test data
-for data, target in ETH_testLoader:
-    test_X, test_y = test(visionmodule, data, target, 3)
-
-# ----------------- SVM classifier -----------------
-from sklearn.svm import LinearSVC
-from sklearn.metrics import confusion_matrix
-
-clf = LinearSVC(C=2.4)
-clf.fit(train_X, train_y)
-
-predict_train = clf.predict(train_X)
-predict_test  = clf.predict(test_X)
 
 def get_performance(X, y, predictions):
     correct = 0
     silence = 0
     for i in range(len(predictions)):
-        if X[i].sum() == 0:
+        if np.asarray(X[i]).sum() == 0:
             silence += 1
-        else:
-            if predictions[i] == y[i]:
-                correct += 1
-    return (correct/len(X), (len(X) - (correct + silence)) / len(X), silence/len(X))
+        elif predictions[i] == y[i]:
+            correct += 1
+    n = max(1, len(X))
+    return (correct / n, (len(X) - (correct + silence)) / n, silence / n)
 
-print("SVM train performance:", get_performance(train_X, train_y, predict_train))
-print("SVM test  performance:", get_performance(test_X, test_y,  predict_test))
 
-# ----------------- Confusion matrix (4 classes) -----------------
-# Make sure this order matches ETH_train.dataset.classes
-# Keep display order aligned with ImageFolder label indices.
-class_names = unwrap_imagefolder(ETH_train_used).classes
+print("SVM robust-train performance:", get_performance(train_X, train_y, predict_train))
+print("SVM selected-test performance:", get_performance(test_X, test_y, predict_test))
+print("Selected test domain:", "gray-noise" if USE_NOISY_TEST else "clean")
 
-cm = confusion_matrix(test_y, predict_test)
+cm = confusion_matrix(test_y, predict_test, labels=range(len(class_names)))
 print("\nConfusion matrix:")
-header = "           " + "   ".join([f"Pred: {c:6}" for c in class_names])
+header = "           " + "   ".join([f"Pred: {name:6}" for name in class_names])
 print(header)
-
 for i, row in enumerate(cm):
-    row_str = "   ".join([f"{val:10d}" for val in row])
+    row_str = "   ".join([f"{value:10d}" for value in row])
     print(f"True {class_names[i]:6}  {row_str}")
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"}}
+
+# %% [code] {"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"},"jupyter":{"outputs_hidden":false}}
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
@@ -2333,7 +3873,7 @@ plt.show()
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### LogReg
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"}}
+# %% [code] {"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"},"jupyter":{"outputs_hidden":false}}
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
 import numpy as np
@@ -2391,7 +3931,7 @@ plot_accuracy_by_noise_level(test_y, predict_test, noise_levels_old, class_names
 plot_accuracy_by_noise_level(test_y, predict_test_lr, noise_levels_old, class_names,
                                  "Logistic Regression: time-flattened Conv3 global-max features")
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"execution_failed":"2026-07-10T17:28:19.261Z"}}
+# %% [code] {"execution":{"execution_failed":"2026-07-10T17:28:19.261Z"},"jupyter":{"outputs_hidden":false}}
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 
@@ -2465,13 +4005,13 @@ plt.show()
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # # Decision Module
 
-# %% [code] {"jupyter":{"outputs_hidden":false}}
+# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-08-03T22:38:31.073269Z","iopub.execute_input":"2026-08-03T22:38:31.074114Z","iopub.status.idle":"2026-08-03T22:38:37.503489Z","shell.execute_reply.started":"2026-08-03T22:38:31.074079Z","shell.execute_reply":"2026-08-03T22:38:37.502748Z"}}
 !pip install brian2 brian2cuda
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Collect Neural Activities
 
-# %% [code] {"jupyter":{"outputs_hidden":false}}
+# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-08-03T22:38:37.505050Z","iopub.execute_input":"2026-08-03T22:38:37.505312Z","execution_failed":"2026-08-03T22:39:09.903Z"}}
 import numpy as np
 import torch
 from SpykeTorch import functional as sf
@@ -2547,7 +4087,7 @@ def collect_conv3_activity(dataset, model, pool_mode='unpooled', max_items=None)
 
     for i in range(n):
         x_i, y_i = dataset[i]     # x_i: (T,2,H,W) uint8 spikes
-        x_i = x_i.to(device).float()
+        x_i = sf.pad(x_i.to(device).float(), (2, 2, 2, 2), 0)
 
         # ----- Conv1 -----
         pot1 = model.conv1(x_i)                       # (T,C1,H1,W1)
@@ -4238,7 +5778,7 @@ except Exception as e:
 # These plots show the whole decision pipeline:
 # Conv3 evidence -> selective Wang pools -> competition through inhibition/NMDA -> choice, RT, and confidence.
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T17:55:46.469981Z","iopub.execute_input":"2026-07-11T17:55:46.470766Z","iopub.status.idle":"2026-07-11T17:55:51.387441Z","shell.execute_reply.started":"2026-07-11T17:55:46.470737Z","shell.execute_reply":"2026-07-11T17:55:51.386444Z"}}
+# %% [code] {"execution":{"iopub.execute_input":"2026-07-11T17:55:46.470766Z","iopub.status.busy":"2026-07-11T17:55:46.469981Z","iopub.status.idle":"2026-07-11T17:55:51.387441Z","shell.execute_reply":"2026-07-11T17:55:51.386444Z","shell.execute_reply.started":"2026-07-11T17:55:46.470737Z"},"jupyter":{"outputs_hidden":false}}
 import os
 import shutil
 import numpy as np
@@ -4723,14 +6263,13 @@ if spike_times_diag is not None:
     for trial_idx in interesting_trials:
         plot_trial_decision_dynamics(trial_idx)
 
-# %% [markdown]
+# %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Decision Dynamics Videos
 # 
 # MP4 files are saved under `decision_dynamics_videos/`.
 # MP4 is much more memory-friendly than GIF in Kaggle notebooks.
-# 
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T18:12:17.221950Z","iopub.execute_input":"2026-07-11T18:12:17.222878Z","iopub.status.idle":"2026-07-11T18:14:01.792074Z","shell.execute_reply.started":"2026-07-11T18:12:17.222850Z","shell.execute_reply":"2026-07-11T18:14:01.791429Z"}}
+# %% [code] {"execution":{"iopub.execute_input":"2026-07-11T18:12:17.222878Z","iopub.status.busy":"2026-07-11T18:12:17.221950Z","iopub.status.idle":"2026-07-11T18:14:01.792074Z","shell.execute_reply":"2026-07-11T18:14:01.791429Z","shell.execute_reply.started":"2026-07-11T18:12:17.222850Z"},"jupyter":{"outputs_hidden":false}}
 import os
 import shutil
 import numpy as np
@@ -5147,7 +6686,7 @@ if DISPLAY_VIDEOS_IN_NOTEBOOK:
         # Change VIDEO_DISPLAY_WIDTH_PX above if you want smaller/larger players.
         display_video_in_notebook(path)
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T18:16:26.441070Z","iopub.execute_input":"2026-07-11T18:16:26.442042Z","iopub.status.idle":"2026-07-11T18:16:26.640759Z","shell.execute_reply.started":"2026-07-11T18:16:26.442013Z","shell.execute_reply":"2026-07-11T18:16:26.639814Z"}}
+# %% [code] {"execution":{"iopub.execute_input":"2026-07-11T18:16:26.442042Z","iopub.status.busy":"2026-07-11T18:16:26.441070Z","iopub.status.idle":"2026-07-11T18:16:26.640759Z","shell.execute_reply":"2026-07-11T18:16:26.639814Z","shell.execute_reply.started":"2026-07-11T18:16:26.442013Z"},"jupyter":{"outputs_hidden":false}}
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
@@ -5201,7 +6740,7 @@ plt.show()
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # # Fit to The Behavioral Data
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T18:16:39.909402Z","iopub.execute_input":"2026-07-11T18:16:39.910080Z","iopub.status.idle":"2026-07-11T18:18:36.148920Z","shell.execute_reply.started":"2026-07-11T18:16:39.910053Z","shell.execute_reply":"2026-07-11T18:18:36.148012Z"}}
+# %% [code] {"execution":{"iopub.execute_input":"2026-07-11T18:16:39.910080Z","iopub.status.busy":"2026-07-11T18:16:39.909402Z","iopub.status.idle":"2026-07-11T18:18:36.148920Z","shell.execute_reply":"2026-07-11T18:18:36.148012Z","shell.execute_reply.started":"2026-07-11T18:16:39.910053Z"},"jupyter":{"outputs_hidden":false}}
 import os
 import shutil
 import subprocess
@@ -5328,7 +6867,7 @@ display(df)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Fit Model Outputs to Subject Behavior
 
-# %% [code] {"jupyter":{"outputs_hidden":true},"execution":{"iopub.status.busy":"2026-07-11T18:20:32.185348Z","iopub.execute_input":"2026-07-11T18:20:32.186056Z","iopub.status.idle":"2026-07-11T18:20:46.131033Z","shell.execute_reply.started":"2026-07-11T18:20:32.186027Z","shell.execute_reply":"2026-07-11T18:20:46.129621Z"}}
+# %% [code] {"execution":{"iopub.execute_input":"2026-07-11T18:20:32.186056Z","iopub.status.busy":"2026-07-11T18:20:32.185348Z","iopub.status.idle":"2026-07-11T18:20:46.131033Z","shell.execute_reply":"2026-07-11T18:20:46.129621Z","shell.execute_reply.started":"2026-07-11T18:20:32.186027Z"},"jupyter":{"outputs_hidden":false}}
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -5599,7 +7138,7 @@ behavior_raw, behavior_summary, behavior_fit = run_behavior_fit(behavior_root)
 # This zip contains the decision outputs, metadata, behavioral data, and visualization files
 # needed to inspect or re-fit the model outside this notebook.
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-07-11T18:20:58.336276Z","iopub.execute_input":"2026-07-11T18:20:58.336548Z","iopub.status.idle":"2026-07-11T18:22:09.823932Z","shell.execute_reply.started":"2026-07-11T18:20:58.336531Z","shell.execute_reply":"2026-07-11T18:22:09.823086Z"}}
+# %% [code] {"execution":{"iopub.execute_input":"2026-07-11T18:20:58.336548Z","iopub.status.busy":"2026-07-11T18:20:58.336276Z","iopub.status.idle":"2026-07-11T18:22:09.823932Z","shell.execute_reply":"2026-07-11T18:22:09.823086Z","shell.execute_reply.started":"2026-07-11T18:20:58.336531Z"},"jupyter":{"outputs_hidden":false}}
 import os
 import zipfile
 from pathlib import Path
