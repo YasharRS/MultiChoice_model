@@ -1,7 +1,7 @@
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # # Vision Module
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:27.319885Z","iopub.execute_input":"2026-08-03T17:21:27.320660Z","iopub.status.idle":"2026-08-03T17:21:27.331288Z","shell.execute_reply.started":"2026-08-03T17:21:27.320632Z","shell.execute_reply":"2026-08-03T17:21:27.330629Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:46:07.149682Z","iopub.execute_input":"2026-08-05T08:46:07.150096Z","iopub.status.idle":"2026-08-05T08:46:07.162143Z","shell.execute_reply.started":"2026-08-05T08:46:07.150070Z","shell.execute_reply":"2026-08-05T08:46:07.161286Z"},"jupyter":{"outputs_hidden":false}}
 ###################################################################################
 # Reimplementation of the Digit Recognition Experiment Performed in:              #
 # https://www.sciencedirect.com/science/article/pii/S0893608017302903             #
@@ -88,7 +88,6 @@ print("Device:", DEVICE)
 if use_cuda:
     print("GPU:", torch.cuda.get_device_name(0))
 
-
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Architecture
 
@@ -97,7 +96,7 @@ if use_cuda:
 # 
 # This v9 experiment intentionally ignores every clean and previous robust checkpoint and reinitializes all three convolution layers. Conv1, Conv2, and Conv3 are trained again on their layer-specific clean/noisy curricula. For every trained layer, the original aggressive STDP schedule is active: after every 500 processed samples, `a+` doubles up to `0.15`, while `a- = -0.75 × a+`. New v9 checkpoints are still saved only to protect the current fresh run from interruption.
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:27.341709Z","iopub.execute_input":"2026-08-03T17:21:27.342338Z","iopub.status.idle":"2026-08-03T17:21:27.360149Z","shell.execute_reply.started":"2026-08-03T17:21:27.342320Z","shell.execute_reply":"2026-08-03T17:21:27.359274Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:46:07.170057Z","iopub.execute_input":"2026-08-05T08:46:07.170391Z","iopub.status.idle":"2026-08-05T08:46:07.191760Z","shell.execute_reply.started":"2026-08-05T08:46:07.170373Z","shell.execute_reply":"2026-08-05T08:46:07.191108Z"},"jupyter":{"outputs_hidden":false}}
 class visionmoduleETHSELECTED(nn.Module):
     """
     Original three-layer SpykeTorch architecture with robust training support:
@@ -124,7 +123,7 @@ class visionmoduleETHSELECTED(nn.Module):
         # k-WTA (unchanged)
         self.k1, self.r1 = 5, 3
         self.k2, self.r2 = 8, 1
-        self.k3, self.r3 = 8, 1
+        self.k3, self.r3 = 9, 1
 
         # fixed STDP rates used by robust training
         self.stdp1 = snn.STDP(self.conv1, (0.000004, -0.000003))
@@ -273,8 +272,7 @@ class visionmoduleETHSELECTED(nn.Module):
         )
         return True
 
-
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:27.610897Z","iopub.execute_input":"2026-08-03T17:21:27.611188Z","iopub.status.idle":"2026-08-03T17:21:27.666477Z","shell.execute_reply.started":"2026-08-03T17:21:27.611166Z","shell.execute_reply":"2026-08-03T17:21:27.665748Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:46:07.448086Z","iopub.execute_input":"2026-08-05T08:46:07.448493Z","iopub.status.idle":"2026-08-05T08:46:07.519341Z","shell.execute_reply.started":"2026-08-05T08:46:07.448469Z","shell.execute_reply":"2026-08-05T08:46:07.518668Z"}}
 def train_unsupervise(network, data, layer_idx):
     """Train one batch sample-by-sample and safely skip silent/no-winner samples."""
     network.train()
@@ -1008,16 +1006,15 @@ def materialize_noisy_eval_set(
     manifest_path.write_text(json.dumps(expected, indent=2))
     return output_root
 
-
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Dataset
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:27.842047Z","iopub.execute_input":"2026-08-03T17:21:27.842802Z","iopub.status.idle":"2026-08-03T17:21:31.110247Z","shell.execute_reply.started":"2026-08-03T17:21:27.842778Z","shell.execute_reply":"2026-08-03T17:21:31.109390Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:46:07.520447Z","iopub.execute_input":"2026-08-05T08:46:07.520713Z","iopub.status.idle":"2026-08-05T08:46:16.491269Z","shell.execute_reply.started":"2026-08-05T08:46:07.520686Z","shell.execute_reply":"2026-08-05T08:46:16.490587Z"},"jupyter":{"outputs_hidden":false}}
 # ================== Select dataset + robust-noise configuration ==================
 from SpykeTorch import utils as sp_utils
 
 # ---- Main experiment ----
-DATASET_MODE = "4class"                  # "2class", "3class", or "4class"
+DATASET_MODE = "3class"                  # "2class", "3class", or "4class"
 USE_NOISY_TEST = True                    # selected ETH_test used by later cells
 BG_GRAY = 127
 MAP_MASK_TOLERANCE = 5  # map defines only foreground; RGB map pixels are never used
@@ -1059,9 +1056,9 @@ def resolve_eth_paths(mode):
         clean_test_dir = Path("/kaggle/input/eth-animal/2-class/2-class/final_task_test")
         noisy_test_dir = None
     elif mode == "3class":
-        train_dir = Path("/kaggle/input/datasets/yasharrs/eth-animal/3-class_sim/3-class_sim/train")
-        clean_test_dir = Path("/kaggle/input/datasets/yasharrs/eth-animal/3-class_sim/3-class_sim/test")
-        noisy_test_dir = Path("/kaggle/input/datasets/yasharrs/eth-animal/3-class_sim/3-class_sim/test_noisy")
+        train_dir = Path("/kaggle/input/eth-animal/3-class_sim/3-class_sim/train")
+        clean_test_dir = Path("/kaggle/input/eth-animal/3-class_sim/3-class_sim/test")
+        noisy_test_dir = Path("/kaggle/input/eth-animal/3-class_sim/3-class_sim/test_noisy")
     elif mode == "4class":
         train_dir = Path("/kaggle/input/eth-animal/4-class/4-class/train")
         clean_test_dir = Path("/kaggle/input/eth-animal/4-class/4-class/test")
@@ -1157,11 +1154,10 @@ print("Noisy test:", len(ETH_noisy_test))
 print("Selected ETH_test:", "noisy" if USE_NOISY_TEST else "clean")
 print("Noisy test source:", "provided test_noisy" if USE_PREGENERATED_NOISY_TEST else "generated from clean test")
 
-
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # Now, Show me what you got ...
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:31.111482Z","iopub.execute_input":"2026-08-03T17:21:31.111708Z","iopub.status.idle":"2026-08-03T17:21:31.120052Z","shell.execute_reply.started":"2026-08-03T17:21:31.111691Z","shell.execute_reply":"2026-08-03T17:21:31.118931Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:46:16.492043Z","iopub.execute_input":"2026-08-05T08:46:16.492404Z","iopub.status.idle":"2026-08-05T08:46:16.502241Z","shell.execute_reply.started":"2026-08-05T08:46:16.492376Z","shell.execute_reply":"2026-08-05T08:46:16.501415Z"},"jupyter":{"outputs_hidden":false}}
 # ===============================================
 # DATASET ROLES — NO MISLEADING IMAGE GALLERY
 # ===============================================
@@ -1238,12 +1234,10 @@ def unwrap_imagefolder(dataset_like):
 
         current = next_dataset
 
-
-
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Select the percentage and Count train/test samples
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:31.120952Z","iopub.execute_input":"2026-08-03T17:21:31.121381Z","iopub.status.idle":"2026-08-03T17:21:31.210891Z","shell.execute_reply.started":"2026-08-03T17:21:31.121359Z","shell.execute_reply":"2026-08-03T17:21:31.210057Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:46:16.503100Z","iopub.execute_input":"2026-08-05T08:46:16.503452Z","iopub.status.idle":"2026-08-05T08:46:16.574637Z","shell.execute_reply.started":"2026-08-05T08:46:16.503425Z","shell.execute_reply":"2026-08-05T08:46:16.573901Z"},"jupyter":{"outputs_hidden":false}}
 # ===============================================
 # BALANCED SUBSET + ROBUST DATASETS/LOADERS
 # ===============================================
@@ -1358,8 +1352,7 @@ print("ETH_train_used is the clean source/compatibility dataset; ETH_test is eva
 print("\nRobust readout items:", len(robust_readout_dataset))
 print("Variants per source image:", robust_readout_dataset.variants_per_image)
 
-
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:31.211718Z","iopub.execute_input":"2026-08-03T17:21:31.211975Z","iopub.status.idle":"2026-08-03T17:21:35.576001Z","shell.execute_reply.started":"2026-08-03T17:21:31.211959Z","shell.execute_reply":"2026-08-03T17:21:35.575159Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:46:16.576481Z","iopub.execute_input":"2026-08-05T08:46:16.576676Z","iopub.status.idle":"2026-08-05T08:46:19.999020Z","shell.execute_reply.started":"2026-08-05T08:46:16.576659Z","shell.execute_reply":"2026-08-05T08:46:19.998272Z"},"jupyter":{"outputs_hidden":false}}
 # ===============================================
 # EXACT REAL STDP TRAINING INPUT PREVIEW
 # ===============================================
@@ -1488,11 +1481,10 @@ if SHOW_TRAIN_NOISE_PREVIEW:
 else:
     print("Training-input preview disabled. Set SHOW_TRAIN_NOISE_PREVIEW=True to display it.")
 
-
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Apply DoG and show timesteps
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:21:35.578199Z","iopub.execute_input":"2026-08-03T17:21:35.578753Z","iopub.status.idle":"2026-08-03T17:22:09.073473Z","shell.execute_reply.started":"2026-08-03T17:21:35.578734Z","shell.execute_reply":"2026-08-03T17:22:09.072581Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:46:19.999911Z","iopub.execute_input":"2026-08-05T08:46:20.000444Z","iopub.status.idle":"2026-08-05T08:46:46.066901Z","shell.execute_reply.started":"2026-08-05T08:46:20.000424Z","shell.execute_reply":"2026-08-05T08:46:46.066085Z"},"jupyter":{"outputs_hidden":false}}
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
@@ -1634,7 +1626,7 @@ show_eth_samples_after_dog_and_timesteps(ETH_test.dataset, n_per_class=1)
 # 
 # This version intentionally ignores all existing clean and robust checkpoints and trains Conv1, Conv2, and Conv3 again. During training, the STDP potentiation rate doubles after every 500 processed samples for every layer, up to `a+ = 0.15`; depression remains `a- = -0.75 × a+`. New checkpoints are still saved in the isolated v9 working directory so an interrupted v9 run can be resumed after changing the fresh-run flags.
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:22:09.074361Z","iopub.execute_input":"2026-08-03T17:22:09.074639Z","iopub.status.idle":"2026-08-03T17:22:09.164868Z","shell.execute_reply.started":"2026-08-03T17:22:09.074612Z","shell.execute_reply":"2026-08-03T17:22:09.164247Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:46:46.067823Z","iopub.execute_input":"2026-08-05T08:46:46.068052Z","iopub.status.idle":"2026-08-05T08:46:46.271727Z","shell.execute_reply.started":"2026-08-05T08:46:46.068036Z","shell.execute_reply":"2026-08-05T08:46:46.271078Z"},"jupyter":{"outputs_hidden":false}}
 # The next cell performs automatic layer-wise weight loading/resume/training.
 # This object keeps the same variable name used by the rest of the notebook.
 visionmodule = visionmoduleETHSELECTED(
@@ -1642,18 +1634,20 @@ visionmodule = visionmoduleETHSELECTED(
     topk_fraction=0.10,
 ).to(DEVICE)
 
-
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:22:09.165621Z","iopub.execute_input":"2026-08-03T17:22:09.165950Z","iopub.status.idle":"2026-08-03T17:22:09.171271Z","shell.execute_reply.started":"2026-08-03T17:22:09.165925Z","shell.execute_reply":"2026-08-03T17:22:09.170372Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:46:46.272469Z","iopub.execute_input":"2026-08-05T08:46:46.272703Z","iopub.status.idle":"2026-08-05T08:46:46.289323Z","shell.execute_reply.started":"2026-08-05T08:46:46.272681Z","shell.execute_reply":"2026-08-05T08:46:46.288511Z"},"jupyter":{"outputs_hidden":false}}
 # ================== External robust checkpoints / resume sources ==================
-# Put downloaded Kaggle checkpoints in this dataset directory. The training cell
-# searches it automatically for both completed .net files and interrupted
-# .resume.pt files. No manual copy to /kaggle/working is required.
+# Put downloaded Kaggle checkpoints in one of these dataset directories.
+# The training cell searches them automatically for completed .net files and
+# interrupted .resume.pt files. No manual copy to /kaggle/working is required.
 from pathlib import Path
 
 EXTERNAL_ROBUST_CHECKPOINT_DIRS = [
     Path(
+        "/kaggle/input/datasets/yasharrs/multi-choice/gray_noise_robust_v9_fresh_aggressive/gray_noise_robust_v9_fresh_aggressive/checkpoints"
+    ),
+    Path(
         "/kaggle/input/datasets/yasharrs/robust-weights/"
-        "gray_noise_robust_v9_fresh_aggressive/checkpoints"
+        "gray_noise_robust_3class_v11/checkpoints"
     ),
 ]
 
@@ -1662,13 +1656,27 @@ for checkpoint_dir in EXTERNAL_ROBUST_CHECKPOINT_DIRS:
     print(f"  [{'FOUND' if checkpoint_dir.is_dir() else '-----'}] {checkpoint_dir}")
 
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T17:22:09.172446Z","iopub.execute_input":"2026-08-03T17:22:09.172963Z","iopub.status.idle":"2026-08-03T21:44:45.551494Z","shell.execute_reply.started":"2026-08-03T17:22:09.172943Z","shell.execute_reply":"2026-08-03T21:44:45.550471Z"},"jupyter":{"outputs_hidden":true}}
+# %% [markdown]
+# ## Conv3 controlled `a+` escalation
+# 
+# Conv1 and Conv2 remain capped at `a+ = 0.15`. Conv3 may perform one additional
+# doubling from `0.15` to `0.30`.
+# 
+# A paused Conv3 checkpoint resumes normally. After another 500 processed samples,
+# the restored Conv3 rate can increase from `0.15` to `0.30`. The external
+# checkpoint path typo `checkpoints-` was also corrected.
+# 
+# Use `0.30` as an experimental upper bound and evaluate validation accuracy,
+# confusion matrices, and neuron diversity—not only the convergence statistic.
+# 
+
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:46:46.290314Z","iopub.execute_input":"2026-08-05T08:46:46.290535Z"}}
 # === Fresh from-scratch noise-robust layer-wise STDP training ===
 #
 # This v9 run deliberately ignores clean and previous robust checkpoints,
 # reinitializes Conv1/Conv2/Conv3, and trains all layers again with noisy TRAIN
 # augmentation. The original aggressive STDP rule is active on every layer:
-# every 500 processed samples, a+ doubles up to 0.15 and a-=-0.75*a+.
+# every 500 samples, a+ doubles; Conv1/2 cap at 0.15 and Conv3 at 0.30.
 # New checkpoints are saved only for the current isolated v9 run.
 
 # ------------------------------------------------------------------
@@ -1695,7 +1703,15 @@ USE_ADAPTIVE_STDP_FOR_FINE_TUNING = True
 STDP_GROWTH_INTERVAL = 500
 STDP_GROWTH_FACTOR = 2.0
 STDP_DEPRESSION_RATIO = -0.75
+
+# Layer-specific caps. Conv1/Conv2 retain the 0.15 cap.
+# Conv3 is allowed exactly one additional doubling: 0.15 -> 0.30.
 STDP_MAX_AP = 0.15
+STDP_MAX_AP_BY_LAYER = {
+    1: 0.15,
+    2: 0.15,
+    3: 0.15,
+}
 PRINT_STDP_RATE_CHANGES = True
 
 # Original training budgets. Each layer stops when it reaches the target C.
@@ -2085,8 +2101,26 @@ def train_layer(
 ):
     """Train one layer and return True only after actual convergence."""
     _configure_base_stdp(model, adaptive_schedule)
+
+    # Apply the cap for the layer currently being trained. For a resumed Conv3
+    # checkpoint whose saved a+ is 0.15, the restored rate stays at 0.15 and
+    # the next 500-sample growth event can double it once to 0.30.
+    layer_max_ap = float(
+        STDP_MAX_AP_BY_LAYER.get(layer_idx, STDP_MAX_AP)
+    )
+    model.max_ap.data.fill_(layer_max_ap)
+
     if resume_payload is not None:
         _restore_resume_optimizer_state(model, layer_idx, resume_payload)
+
+    current_ap, current_an = _get_stdp_rate(model, layer_idx)
+    if current_ap > layer_max_ap:
+        current_ap = layer_max_ap
+        current_an = current_ap * float(STDP_DEPRESSION_RATIO)
+        getattr(model, f"stdp{layer_idx}").update_all_learning_rate(
+            current_ap,
+            current_an,
+        )
 
     log_file = ROBUST_LOG_DIR / f"conv{layer_idx}_convergence.csv"
     header = [
@@ -2104,6 +2138,12 @@ def train_layer(
     print("Noise levels:", LAYER_NOISE_LEVELS[layer_idx])
     print("Clean probability:", LAYER_CLEAN_PROBABILITY[layer_idx])
     print("Adaptive STDP schedule:", model.adaptive_stdp_schedule)
+    print("Layer-specific max a+:", layer_max_ap)
+    if layer_idx == 3:
+        print(
+            "Conv3 escalation policy: double every "
+            f"{STDP_GROWTH_INTERVAL} samples, capped at {layer_max_ap:.2f}"
+        )
 
     epoch_times = []
     with log_file.open("a", newline="") as handle:
@@ -2184,7 +2224,8 @@ print("  FORCE_RETRAIN_FROM_SCRATCH:", FORCE_RETRAIN_FROM_SCRATCH)
 print("  LOAD_SAVED_WEIGHTS:", LOAD_SAVED_WEIGHTS)
 print("  RESUME_INCOMPLETE_TRAINING:", RESUME_INCOMPLETE_TRAINING)
 print("  STDP schedule: double every", STDP_GROWTH_INTERVAL, "samples")
-print("  growth factor:", STDP_GROWTH_FACTOR, "max a+:", STDP_MAX_AP)
+print("  growth factor:", STDP_GROWTH_FACTOR)
+print("  max a+ by layer:", STDP_MAX_AP_BY_LAYER)
 print("  noise curricula:", LAYER_NOISE_LEVELS)
 
 # ------------------------------------------------------------------
@@ -2389,143 +2430,166 @@ print("\nFinal active convergence:", {
 })
 print("Active vision weights:", ACTIVE_VISION_WEIGHTS_PATH)
 
+# %% [code]
+# from pathlib import Path
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:44:53.865807Z","iopub.execute_input":"2026-08-03T21:44:53.866045Z","iopub.status.idle":"2026-08-03T21:44:54.021587Z","shell.execute_reply.started":"2026-08-03T21:44:53.866029Z","shell.execute_reply":"2026-08-03T21:44:54.020717Z"}}
-from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
-import json
-import torch
+# OLD_CKPT_DIR = Path(
+#     "/kaggle/working/"
+#     "gray_noise_robust_v9_fresh_aggressive/"
+#     "checkpoints"
+# )
+
+# # Preserve Layer 1 and Layer 2.
+# # Remove only the stalled Layer 3 state.
+# for filename in (
+#     "saved_l3_robust.resume.pt",
+#     "saved_l3_robust.net",
+#     "saved_l3_robust.complete.json",
+# ):
+#     path = OLD_CKPT_DIR / filename
+
+#     if path.exists():
+#         path.unlink()
+#         print("Removed:", path)
+#     else:
+#         print("Not present:", path)
+
+# %% [code] {"jupyter":{"outputs_hidden":false}}
+# from pathlib import Path
+# from zipfile import ZipFile, ZIP_DEFLATED
+# import json
+# import torch
 
 
-# ---------------------------------------------------------
-# Convert the interrupted Layer-3 checkpoint into a final one
-# ---------------------------------------------------------
-CKPT_DIR = Path(
-    "/kaggle/working/"
-    "gray_noise_robust_v9_fresh_aggressive/"
-    "checkpoints"
-)
+# # ---------------------------------------------------------
+# # Convert the interrupted Layer-3 checkpoint into a final one
+# # ---------------------------------------------------------
+# CKPT_DIR = Path(
+#     "/kaggle/working/"
+#     "gray_noise_robust_v9_fresh_aggressive/"
+#     "checkpoints"
+# )
 
-RESUME_PATH = CKPT_DIR / "saved_l3_robust.resume.pt"
-FINAL_PATH = CKPT_DIR / "saved_l3_robust.net"
-MARKER_PATH = CKPT_DIR / "saved_l3_robust.complete.json"
+# RESUME_PATH = CKPT_DIR / "saved_l3_robust.resume.pt"
+# FINAL_PATH = CKPT_DIR / "saved_l3_robust.net"
+# MARKER_PATH = CKPT_DIR / "saved_l3_robust.complete.json"
 
-if not RESUME_PATH.is_file():
-    raise FileNotFoundError(
-        f"Layer-3 resume checkpoint was not found:\n{RESUME_PATH}"
-    )
+# if not RESUME_PATH.is_file():
+#     raise FileNotFoundError(
+#         f"Layer-3 resume checkpoint was not found:\n{RESUME_PATH}"
+#     )
 
-# weights_only=False is needed because this checkpoint contains metadata
-# in addition to tensors.
-try:
-    payload = torch.load(
-        RESUME_PATH,
-        map_location="cpu",
-        weights_only=False,
-    )
-except TypeError:
-    # Compatibility with older PyTorch versions.
-    payload = torch.load(
-        RESUME_PATH,
-        map_location="cpu",
-    )
+# # weights_only=False is needed because this checkpoint contains metadata
+# # in addition to tensors.
+# try:
+#     payload = torch.load(
+#         RESUME_PATH,
+#         map_location="cpu",
+#         weights_only=False,
+#     )
+# except TypeError:
+#     # Compatibility with older PyTorch versions.
+#     payload = torch.load(
+#         RESUME_PATH,
+#         map_location="cpu",
+#     )
 
-if not isinstance(payload, dict):
-    raise TypeError(
-        f"Unexpected checkpoint format: {type(payload)}"
-    )
+# if not isinstance(payload, dict):
+#     raise TypeError(
+#         f"Unexpected checkpoint format: {type(payload)}"
+#     )
 
-state_dict = payload.get("model_state_dict")
+# state_dict = payload.get("model_state_dict")
 
-if not isinstance(state_dict, dict):
-    raise KeyError(
-        "The resume checkpoint does not contain model_state_dict."
-    )
+# if not isinstance(state_dict, dict):
+#     raise KeyError(
+#         "The resume checkpoint does not contain model_state_dict."
+#     )
 
-# Locate Conv3 regardless of an optional 'module.' prefix.
-conv3_weight_key = next(
-    (
-        key for key in state_dict
-        if str(key).endswith("conv3.weight")
-    ),
-    None,
-)
+# # Locate Conv3 regardless of an optional 'module.' prefix.
+# conv3_weight_key = next(
+#     (
+#         key for key in state_dict
+#         if str(key).endswith("conv3.weight")
+#     ),
+#     None,
+# )
 
-if conv3_weight_key is None:
-    raise KeyError(
-        "conv3.weight was not found in the checkpoint."
-    )
+# if conv3_weight_key is None:
+#     raise KeyError(
+#         "conv3.weight was not found in the checkpoint."
+#     )
 
-conv3_weight = (
-    state_dict[conv3_weight_key]
-    .detach()
-    .float()
-    .cpu()
-)
+# conv3_weight = (
+#     state_dict[conv3_weight_key]
+#     .detach()
+#     .float()
+#     .cpu()
+# )
 
-c3 = float(
-    (conv3_weight * (1.0 - conv3_weight))
-    .mean()
-    .item()
-)
+# c3 = float(
+#     (conv3_weight * (1.0 - conv3_weight))
+#     .mean()
+#     .item()
+# )
 
-completed_epoch = int(
-    payload.get("completed_epoch", -1)
-)
+# completed_epoch = int(
+#     payload.get("completed_epoch", -1)
+# )
 
-stdp_ap = payload.get("stdp_ap")
-stdp_an = payload.get("stdp_an")
+# stdp_ap = payload.get("stdp_ap")
+# stdp_an = payload.get("stdp_an")
 
-# Save in the same plain state-dict format used by completed layers.
-torch.save(state_dict, FINAL_PATH)
+# # Save in the same plain state-dict format used by completed layers.
+# torch.save(state_dict, FINAL_PATH)
 
-# This marker tells the notebook to treat the .net file as completed.
-marker = {
-    "completed": True,
-    "layer_idx": 3,
-    "completed_epoch": completed_epoch,
-    "total_epochs": int(payload.get("total_epochs", 1000)),
-    "dataset_mode": payload.get("dataset_mode", "4class"),
-    "training_pipeline_version": payload.get(
-        "training_pipeline_version",
-        10,
-    ),
-    "weight_file": FINAL_PATH.name,
+# # This marker tells the notebook to treat the .net file as completed.
+# marker = {
+#     "completed": True,
+#     "layer_idx": 3,
+#     "completed_epoch": completed_epoch,
+#     "total_epochs": int(payload.get("total_epochs", 1000)),
+#     "dataset_mode": payload.get("dataset_mode", "4class"),
+#     "training_pipeline_version": payload.get(
+#         "training_pipeline_version",
+#         10,
+#     ),
+#     "weight_file": FINAL_PATH.name,
 
-    # Important: this distinguishes manual stopping from C-based convergence.
-    "manually_finalized": True,
-    "converged_by_threshold": bool(c3 < 0.001),
-    "final_C3": c3,
-    "target_C3": 0.001,
-    "stdp_ap": stdp_ap,
-    "stdp_an": stdp_an,
-}
+#     # Important: this distinguishes manual stopping from C-based convergence.
+#     "manually_finalized": True,
+#     "converged_by_threshold": bool(c3 < 0.001),
+#     "final_C3": c3,
+#     "target_C3": 0.001,
+#     "stdp_ap": stdp_ap,
+#     "stdp_an": stdp_an,
+# }
 
-MARKER_PATH.write_text(
-    json.dumps(marker, indent=2),
-    encoding="utf-8",
-)
+# MARKER_PATH.write_text(
+#     json.dumps(marker, indent=2),
+#     encoding="utf-8",
+# )
 
-print("Layer 3 was manually finalized.")
-print("Completed epoch:", completed_epoch)
-print(f"Final C3: {c3:.10f}")
-print("Reached C3 < 0.001:", c3 < 0.001)
-print()
-print("Final weights:")
-print(FINAL_PATH)
-print()
-print("Completion marker:")
-print(MARKER_PATH)
+# print("Layer 3 was manually finalized.")
+# print("Completed epoch:", completed_epoch)
+# print(f"Final C3: {c3:.10f}")
+# print("Reached C3 < 0.001:", c3 < 0.001)
+# print()
+# print("Final weights:")
+# print(FINAL_PATH)
+# print()
+# print("Completion marker:")
+# print(MARKER_PATH)
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Save Weights
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:45:01.738502Z","iopub.execute_input":"2026-08-03T21:45:01.739048Z","iopub.status.idle":"2026-08-03T21:45:03.438171Z","shell.execute_reply.started":"2026-08-03T21:45:01.739023Z","shell.execute_reply":"2026-08-03T21:45:03.437139Z"}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-05T08:43:05.654054Z","iopub.status.idle":"2026-08-05T08:43:05.654363Z","shell.execute_reply.started":"2026-08-05T08:43:05.654198Z","shell.execute_reply":"2026-08-05T08:43:05.654212Z"},"jupyter":{"outputs_hidden":false}}
 !cd /kaggle/working && \
 zip -r gray_noise_robust_v9_fresh_aggressive.zip \
 gray_noise_robust_v9_fresh_aggressive
 
-# %% [code] {"execution":{"iopub.execute_input":"2026-07-29T16:31:54.265036Z","iopub.status.busy":"2026-07-29T16:31:54.264611Z","iopub.status.idle":"2026-07-29T16:31:59.030510Z","shell.execute_reply":"2026-07-29T16:31:59.029486Z","shell.execute_reply.started":"2026-07-29T16:31:54.265013Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-04T21:00:09.132052Z","iopub.execute_input":"2026-08-04T21:00:09.132362Z","iopub.status.idle":"2026-08-04T21:00:19.239591Z","shell.execute_reply.started":"2026-08-04T21:00:09.132339Z","shell.execute_reply":"2026-08-04T21:00:19.238292Z"},"jupyter":{"outputs_hidden":false}}
 # The decision model needs Conv3 activity per image/trial. This cell exports
 # unpooled, mean-pooled, and max-pooled Conv3 spike activity so Decision.py can
 # run later without re-running the vision model in the same notebook session.
@@ -2671,7 +2735,7 @@ print("In Kaggle, add this folder as an output dataset or keep Decision.py in th
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Convergance Plot
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:51:29.808458Z","iopub.execute_input":"2026-08-03T21:51:29.808897Z","iopub.status.idle":"2026-08-03T21:51:30.891684Z","shell.execute_reply.started":"2026-08-03T21:51:29.808866Z","shell.execute_reply":"2026-08-03T21:51:30.891052Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-04T21:00:25.565870Z","iopub.execute_input":"2026-08-04T21:00:25.566483Z","iopub.status.idle":"2026-08-04T21:00:26.722013Z","shell.execute_reply.started":"2026-08-04T21:00:25.566441Z","shell.execute_reply":"2026-08-04T21:00:26.721179Z"},"jupyter":{"outputs_hidden":false}}
 # ---------------- plotting utilities ----------------
 def _load_conv_csv(path):
     xs, ys = [], []
@@ -2775,7 +2839,7 @@ plot_all_conv_weight_hists(visionmodule, bins=40)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Visualize the kernels
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:51:41.176732Z","iopub.execute_input":"2026-08-03T21:51:41.177483Z","iopub.status.idle":"2026-08-03T21:51:53.425230Z","shell.execute_reply.started":"2026-08-03T21:51:41.177459Z","shell.execute_reply":"2026-08-03T21:51:53.424276Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.status.busy":"2026-08-04T21:00:33.361855Z","iopub.execute_input":"2026-08-04T21:00:33.362244Z","iopub.status.idle":"2026-08-04T21:00:46.406334Z","shell.execute_reply.started":"2026-08-04T21:00:33.362221Z","shell.execute_reply":"2026-08-04T21:00:46.405634Z"},"jupyter":{"outputs_hidden":false}}
 # ====== KERNEL VISUALIZATION ======
 import math, numpy as np, matplotlib.pyplot as plt
 import torch
@@ -2825,7 +2889,7 @@ show_conv_kernels(visionmodule.conv3, title="Conv3 kernels (aggregated over in-c
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Spikes and potentials
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:51:59.078213Z","iopub.execute_input":"2026-08-03T21:51:59.078474Z","iopub.status.idle":"2026-08-03T21:51:59.098327Z","shell.execute_reply.started":"2026-08-03T21:51:59.078457Z","shell.execute_reply":"2026-08-03T21:51:59.097515Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.execute_input":"2026-08-03T21:51:59.078474Z","iopub.status.busy":"2026-08-03T21:51:59.078213Z","iopub.status.idle":"2026-08-03T21:51:59.098327Z","shell.execute_reply":"2026-08-03T21:51:59.097515Z","shell.execute_reply.started":"2026-08-03T21:51:59.078457Z"},"jupyter":{"outputs_hidden":false}}
 # ====== INTERMEDIATE RESPONSES (one sample per class, L1–L3) ======
 import matplotlib.pyplot as plt
 import numpy as np
@@ -2969,7 +3033,7 @@ with torch.no_grad():
         plt.tight_layout()
         plt.show()
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:52:04.317878Z","iopub.execute_input":"2026-08-03T21:52:04.318192Z","iopub.status.idle":"2026-08-03T21:52:15.070700Z","shell.execute_reply.started":"2026-08-03T21:52:04.318170Z","shell.execute_reply":"2026-08-03T21:52:15.069864Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.execute_input":"2026-08-03T21:52:04.318192Z","iopub.status.busy":"2026-08-03T21:52:04.317878Z","iopub.status.idle":"2026-08-03T21:52:15.070700Z","shell.execute_reply":"2026-08-03T21:52:15.069864Z","shell.execute_reply.started":"2026-08-03T21:52:04.318170Z"},"jupyter":{"outputs_hidden":false}}
 
 def pick_one_sample_per_class(imagefolder):
     idx_per_class = {}
@@ -3158,7 +3222,7 @@ plot_intermediate_dashboard(ETH_train, visionmodule, top_k_channels=4)
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### Feature Space
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:52:32.769145Z","iopub.execute_input":"2026-08-03T21:52:32.769666Z","iopub.status.idle":"2026-08-03T21:53:25.876793Z","shell.execute_reply.started":"2026-08-03T21:52:32.769644Z","shell.execute_reply":"2026-08-03T21:53:25.876203Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.execute_input":"2026-08-03T21:52:32.769666Z","iopub.status.busy":"2026-08-03T21:52:32.769145Z","iopub.status.idle":"2026-08-03T21:53:25.876793Z","shell.execute_reply":"2026-08-03T21:53:25.876203Z","shell.execute_reply.started":"2026-08-03T21:52:32.769644Z"},"jupyter":{"outputs_hidden":false}}
 import numpy as np
 import matplotlib.pyplot as plt
 import torch
@@ -3282,11 +3346,10 @@ plt.show()
 conv3g_feats, conv3g_lbls = pooled_feats.copy(), pooled_lbls.copy()
 unpooled_feats, unpooled_lbls = pooled_feats.copy(), pooled_lbls.copy()
 
-
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ### SVM
 
-# %% [code] {"execution":{"iopub.status.busy":"2026-08-03T21:53:40.279164Z","iopub.execute_input":"2026-08-03T21:53:40.279551Z","iopub.status.idle":"2026-08-03T22:09:48.671969Z","shell.execute_reply.started":"2026-08-03T21:53:40.279532Z","shell.execute_reply":"2026-08-03T22:09:48.671195Z"},"jupyter":{"outputs_hidden":false}}
+# %% [code] {"execution":{"iopub.execute_input":"2026-08-03T21:53:40.279551Z","iopub.status.busy":"2026-08-03T21:53:40.279164Z","iopub.status.idle":"2026-08-03T22:09:48.671969Z","shell.execute_reply":"2026-08-03T22:09:48.671195Z","shell.execute_reply.started":"2026-08-03T21:53:40.279532Z"},"jupyter":{"outputs_hidden":false}}
 from sklearn.metrics import accuracy_score, confusion_matrix, ConfusionMatrixDisplay
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import Pipeline
@@ -3419,7 +3482,6 @@ if USE_NOISY_TEST:
     test_X, test_y, predict_test = noisy_test_X, noisy_test_y, predict_noisy_test
 else:
     test_X, test_y, predict_test = clean_test_X, clean_test_y, predict_clean_test
-
 
 # %% [code] {"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"},"jupyter":{"outputs_hidden":false}}
 
@@ -3811,7 +3873,6 @@ for i, row in enumerate(cm):
     row_str = "   ".join([f"{value:10d}" for value in row])
     print(f"True {class_names[i]:6}  {row_str}")
 
-
 # %% [code] {"execution":{"execution_failed":"2026-07-10T17:28:19.260Z"},"jupyter":{"outputs_hidden":false}}
 import numpy as np
 import matplotlib.pyplot as plt
@@ -4005,13 +4066,13 @@ plt.show()
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # # Decision Module
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-08-03T22:38:31.073269Z","iopub.execute_input":"2026-08-03T22:38:31.074114Z","iopub.status.idle":"2026-08-03T22:38:37.503489Z","shell.execute_reply.started":"2026-08-03T22:38:31.074079Z","shell.execute_reply":"2026-08-03T22:38:37.502748Z"}}
+# %% [code] {"execution":{"iopub.execute_input":"2026-08-03T22:38:31.074114Z","iopub.status.busy":"2026-08-03T22:38:31.073269Z","iopub.status.idle":"2026-08-03T22:38:37.503489Z","shell.execute_reply":"2026-08-03T22:38:37.502748Z","shell.execute_reply.started":"2026-08-03T22:38:31.074079Z"},"jupyter":{"outputs_hidden":false}}
 !pip install brian2 brian2cuda
 
 # %% [markdown] {"jupyter":{"outputs_hidden":false}}
 # ## Collect Neural Activities
 
-# %% [code] {"jupyter":{"outputs_hidden":false},"execution":{"iopub.status.busy":"2026-08-03T22:38:37.505050Z","iopub.execute_input":"2026-08-03T22:38:37.505312Z","execution_failed":"2026-08-03T22:39:09.903Z"}}
+# %% [code] {"execution":{"execution_failed":"2026-08-03T22:39:09.903Z","iopub.execute_input":"2026-08-03T22:38:37.505312Z","iopub.status.busy":"2026-08-03T22:38:37.505050Z"},"jupyter":{"outputs_hidden":false}}
 import numpy as np
 import torch
 from SpykeTorch import functional as sf
