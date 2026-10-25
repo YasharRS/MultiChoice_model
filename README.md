@@ -22,8 +22,27 @@ they do not silently mix their decision parameters.
 
 The combined copy updates the legacy behavior-data paths to the current
 `MultiChoice_project` analysis branch and uses separate legacy working folders.
-The two modes preserve distinct scientific methods; the notebook does not
-silently mix their decision parameters.
+
+## Relationship to Kaggle
+
+The [`Multi_Alternative_DM` Kaggle notebook](https://www.kaggle.com/code/yasharrs/multi-alternative-dm)
+is the source of the v34 snapshot preserved in commit
+[`2bcde052`](https://github.com/YasharRS/Multichoice_model/commit/2bcde052565d9baf3e32c6169f3c02c18fe36855).
+The `priority_v34` mode in this repository's combined notebook comes from
+that snapshot. The `legacy_mc` mode comes from `MC-project` instead.
+
+**These are related copies, not an automatic GitHub–Kaggle sync.** The current
+Kaggle notebook was checked on 2026-10-26: it has 95 cells, compared with 83
+in the v34 snapshot, and does not contain this repository's `MERGED_PIPELINE`
+selector. Changes made on Kaggle after v34 are not automatically present in
+`multichoice_model_merged.ipynb`; edits to this repository do not automatically
+update the Kaggle notebook. Compare and intentionally transfer changes before
+treating either copy as the latest version of the other.
+
+The Kaggle notebook currently lists `yasharrs/eth-animal` and
+`yasharrs/multi-choice` as dataset sources. The combined notebook also reads
+behavioral data from the separate `MultiChoice_project` GitHub repository when
+that pipeline runs. These data dependencies do not synchronize notebook code.
 
 ## Original sources
 
@@ -41,4 +60,4 @@ original commits are ancestors of this repository's main branch. The v34 file
 is notebook JSON despite its `.py` suffix; the MC-project file is a Jupytext
 Python export.
 
-Later Kaggle versions 35 and 36 are not part of either original GitHub commit.
+Later Kaggle changes are not part of either original GitHub commit.
