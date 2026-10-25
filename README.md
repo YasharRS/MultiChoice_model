@@ -1,6 +1,7 @@
 # Multichoice model
 
-This repository preserves both original GitHub projects in one Git history.
+This repository has one active notebook and preserves both original projects
+in Git history.
 
 ## Combined notebook
 
@@ -21,23 +22,23 @@ they do not silently mix their decision parameters.
 
 The combined copy updates the legacy behavior-data paths to the current
 `MultiChoice_project` analysis branch and uses separate legacy working folders.
-The original source files below remain unchanged.
+The two modes preserve distinct scientific methods; the notebook does not
+silently mix their decision parameters.
 
-| Original project | Original main commit | Preserved file |
+## Original sources
+
+The original files were removed from the current tree after the combined
+notebook was verified. Their exact contents and full commit histories remain
+reachable through this repository:
+
+| Original project | Commit | Historical file |
 | --- | --- | --- |
-| `Multichoice_model` | `2bcde052565d9baf3e32c6169f3c02c18fe36855` | [`multichoice-model.py`](multichoice-model.py) |
-| `MC-project` | `bfb2d23b4f96fcf6e3f101fed035d9ef1d7a6064` | [`legacy/MC-project/multichoice_model.py`](legacy/MC-project/multichoice_model.py) |
+| `Multichoice_model` | `2bcde052565d9baf3e32c6169f3c02c18fe36855` | [`multichoice-model.py`](https://github.com/YasharRS/Multichoice_model/blob/2bcde052565d9baf3e32c6169f3c02c18fe36855/multichoice-model.py) |
+| `MC-project` | `bfb2d23b4f96fcf6e3f101fed035d9ef1d7a6064` | [`multichoice_model.py`](https://github.com/YasharRS/Multichoice_model/blob/bfb2d23b4f96fcf6e3f101fed035d9ef1d7a6064/multichoice_model.py) |
 
-The original `MC-project` `.gitignore` is preserved at
-[`legacy/MC-project/.gitignore`](legacy/MC-project/.gitignore). Both original
-commits are parents or ancestors of the merge commit, so their full Git
-histories remain available.
-
-`multichoice-model.py` is a Kaggle notebook export of
-`Multi_Alternative_DM` version 34. Despite its `.py` suffix, its contents are
-notebook JSON. The older `MC-project` file is a Jupytext-style Python export.
-They contain overlapping vision code and different decision and behavioral-fit
-implementations. Keeping both files preserves those alternatives; it does not
-select or combine their scientific methods into one runnable pipeline.
+The original `MC-project` `.gitignore` is also in its historical commit. Both
+original commits are ancestors of this repository's main branch. The v34 file
+is notebook JSON despite its `.py` suffix; the MC-project file is a Jupytext
+Python export.
 
 Later Kaggle versions 35 and 36 are not part of either original GitHub commit.
