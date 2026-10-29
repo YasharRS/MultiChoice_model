@@ -1,7 +1,45 @@
 # Multichoice model
 
-This repository has one active notebook and preserves both original projects
-in Git history.
+This repository contains the independent vision runner and the historical
+combined notebook. Both original projects are preserved in Git history.
+
+## Independent vision runner
+
+[`vision.ipynb`](vision.ipynb) runs the shared three/four-class frozen-vision
+implementation in [`vision/`](vision/), based on the supplied executed v31
+notebook. It fixes inconsistent Conv3 padding and noise-reporting dependencies,
+separates task checkpoints/caches, and compares reference/gray-background
+preprocessing with linear probes on potentials and first-crossing events.
+
+See [`VISION_README.md`](VISION_README.md) for Kaggle setup, output semantics,
+the tested interfaces, and the source bundle. This runner does not train the SNN
+or execute the Wang/subject-fit sections. The combined notebook below is retained
+unchanged as a separate historical pipeline.
+
+## Full Wang circuits and behavioral research
+
+The modular implementation now also includes:
+
+- [`decision/`](decision/): full spiking three-/four-choice Wang circuits and
+  CPU/CUDA fidelity checks; see [`requirements-wang.txt`](requirements-wang.txt).
+- [`bridge/`](bridge/): frozen Conv3 event pooling and class-evidence connectors;
+  see [`BRIDGE_COMPARISON_README.txt`](BRIDGE_COMPARISON_README.txt).
+- [`behavioral/`](behavioral/): human-data provenance, preprocessing, empirical
+  report layers, and staged fitting; see [`HUMAN_PILOT_README.md`](HUMAN_PILOT_README.md).
+- [`tools/`](tools/): private Kaggle submissions with isolated account
+  authentication, exact-version artifact preservation, and terminal dashboards.
+- [`tests/`](tests/): checks for model fidelity, data alignment, convergence,
+  leakage prevention, and execution safeguards.
+
+This is an in-progress research snapshot. Completed GPU executions and passing
+software checks do not establish a satisfactory fit to human behavior. The latest
+pilot screened frozen models; the iterative fitting and training comparison is
+being developed separately. Existing reference weights and notebook versions are
+preserved rather than overwritten.
+
+Generated outputs, human observations, trained weights and credentials remain in
+local/private research storage. Git tracks source code and reproducible execution
+tools; it is not the artifact backup or an automatic Kaggle synchronization.
 
 ## Combined notebook
 

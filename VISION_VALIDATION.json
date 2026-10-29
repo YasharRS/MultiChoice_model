@@ -1,0 +1,115 @@
+{
+  "validated_on": "2026-10-28",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "numpy": "1.26.4",
+    "Pillow": "11.3.0",
+    "scikit-learn": "1.7.2",
+    "SpykeTorch-miladmozafari": "0.0.1",
+    "spyketorch_commit": "aa302c77cb61de6ec64e40927313137a9855ec6a"
+  },
+  "full_test_suite": {
+    "passed": 84,
+    "failed": 0,
+    "elapsed_seconds": 101.84,
+    "includes": [
+      "three/four-class data and pairing",
+      "independent original-v31 forward parity",
+      "real task checkpoint loading and unchanged state",
+      "STDP one-step equivalence",
+      "empty/sparse encoding",
+      "gray-background control",
+      "linear-probe convergence and train-only folds",
+      "balanced training and exact resume guards",
+      "cache file/order/provenance integrity",
+      "first-ever crossing export under threshold flag reversals",
+      "private parallel Kaggle launcher and duplicate submission guards",
+      "complete intended-run report collection and invalid convergence rejection"
+    ]
+  },
+  "additional_growth_boundary_check": {
+    "passed": 1,
+    "elapsed_seconds": 22.8,
+    "scope": "original-v31 versus refactor on 500th sample for each layer"
+  },
+  "real_image_smoke": {
+    "completed": true,
+    "tasks": [
+      "3class",
+      "4class"
+    ],
+    "profiles": [
+      "v31_reference",
+      "gray_background"
+    ],
+    "representations": [
+      "temporal_potentials",
+      "temporal_event_counts"
+    ],
+    "counts": {
+      "3class": {
+        "train_clean": 6,
+        "test_clean": 3,
+        "test_noisy": 15
+      },
+      "4class": {
+        "train_clean": 4,
+        "test_clean": 4,
+        "test_noisy": 20
+      }
+    },
+    "scope": "end-to-end integration only, NOT a recognition accuracy benchmark",
+    "svm_note": "insufficient independent source groups were correctly rejected; LR/report/export paths completed"
+  },
+  "full_dataset_evaluation": {
+    "executed": false,
+    "reason": "First GPU attempt stopped before complete recognition reports; repaired run pending.",
+    "no_new_three_class_baseline_claimed": true,
+    "no_four_class_97_22_reproduction_claimed": true
+  },
+  "originals_preserved": true,
+  "snn_production_training_performed": false,
+  "wang_or_behavior_fitting_performed": false,
+  "source_sha256": {
+    "vision/__init__.py": "f1f358cc4f4a70c15d9783857cc795b33f258f7689c3009a6ba53524fefb30c0",
+    "vision/__main__.py": "82de0be65296d5f2b11ef616b543cd9ed95bda0a5ca5b51416c9aaea1101e5a8",
+    "vision/checkpoints.py": "09ac8066e3aa57fe5dd33abee7a140ecd135fbcfc19c47d86e74ff7a9136e55b",
+    "vision/config.py": "1e411fd1bf1c344e788a0518ae0b107be8a1aa845bc3a1109304a3cb45b68201",
+    "vision/data.py": "4a5173451b9fe435d075467352aa3d7ba8a16b387c61ecec1cd26a3cb80cd3a5",
+    "vision/evaluation.py": "e6cfe53d08e40eb9c55d7b8ef7a9e9fdd0034016f3543477dd462f0af5b20826",
+    "vision/model.py": "24eada00d23d32d10e375cc52098d033a5c10fe5179ba39a3c175770151dd8e6",
+    "vision/preprocessing.py": "e911c9f0f8a09fe5718fab1fd801eed07455356368e551a7e2679db19ac7ecf8",
+    "vision/training.py": "5366baa00edb64387f1b3afd03d8263839c97d66edc7b20ddf04a50c6500b9c0",
+    "vision/workflow.py": "860608d62195e88d944faaddcfef7cad72df4f16dc6328d15be30f6bd13ab62c",
+    "tests/test_data.py": "16b9ce111601d4cb703d09a6650104930d483550cc9099f02abfa2736b34b099",
+    "tests/test_evaluation.py": "354030193fdb2b96175411a8550155a318bc81322f65790f6007de0a346d10dd",
+    "tests/test_model.py": "7df8eebcfba402992667a61185fe53cf3cdf18ec9d801007fc291d14ec48bffe",
+    "tests/test_training.py": "805524afb0afff06e60789cf85fced36cbbb6f954de965832d373b013e54e1bc",
+    "tests/test_workflow.py": "fb4ba85b2951a5d13abe58cec81cf966da7ec204c1a98c46009edfed847f1e08"
+  },
+  "kaggle_first_attempt": {
+    "run_id": "20261028t143031z",
+    "jobs_submitted": 3,
+    "valid_recognition_results": false,
+    "outcomes": {
+      "3class-both": "failed during extraction",
+      "4class-reference": "failed during extraction",
+      "4class-gray": "failed during GitHub dependency download"
+    },
+    "export_failure": "Independent threshold flags were required to be monotone; actual GPU flags violated this assumption.",
+    "gpu_numerical_flicker": "Plausible, not independently established by a GPU trace."
+  },
+  "post_kaggle_repairs": {
+    "first_event_export": "Latch first-ever threshold crossings only during export; unchanged raw potentials, forward path and weights.",
+    "spyketorch_provisioning": "Separate hashed vendor archive with genuine original RECORD and direct_url provenance.",
+    "regressions": "First-event flicker/multiple-neuron/export-preservation tests passed, independent original-v31 forward parity and real checkpoint tests passed.",
+    "parallel_tool_tests": {
+      "collector": 13,
+      "launcher": 16
+    },
+    "full_suite_rerun": "84 tests passed in101.84s using a short Windows temporary path; original-v31 and real-weight checks enabled."
+  }
+}
