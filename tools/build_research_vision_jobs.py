@@ -1,0 +1,124 @@
+"""Private four-account feasibility checks for the iterative human-fit study."""
+from __future__ import annotations
+import argparse,ast,base64,hashlib,io,json,sys,zipfile
+from pathlib import Path
+import nbformat
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+from behavioral.pilot.common import write,sha
+from tools.build_parallel_vision_jobs import vendor_bundle,DEFAULT_VENDOR_ROOT,INPUTS,EXPECTED_CHECKPOINTS
+from tools.prepare_t4_vision_retry import GPU_IMAGE
+
+ACCOUNTS=(("yasharrs","yasharrs","3class","wang_3class"),
+          ("yasharrshahir","personal","4class","wang_4class"),
+          ("yshahir","yshahir","3class","noisy_stdp"),
+          ("thisisyrs","thisisyrs","4class","noisy_rstdp"))
+
+SMOKE=r'''
+from pathlib import Path
+import base64,hashlib,io,json,os,subprocess,sys,threading,time,traceback,zipfile
+from datetime import datetime,timezone
+for key in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","BLIS_NUM_THREADS"):os.environ[key]="1"
+started=time.monotonic();working=Path('/kaggle/working');code=working/'research_code';out=working/'research_outputs';out.mkdir(exist_ok=True)
+def digest(path):
+    with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def save(path,value):
+    path=Path(path);tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(value,indent=2,allow_nan=False));tmp.replace(path)
+report=dict(schema='iterative_research_smoke_v1',job=JOB,ref=JOB['kernel_slug'],version_number=1,status='starting',snn_training=False,human_data_uploaded=False)
+save(working/'remote_job_manifest.json',report)
+stop=threading.Event()
+def telemetry():
+    import csv
+    while not stop.is_set():
+        sample=dict(ref=JOB['kernel_slug'],version_number=1,measured_at=datetime.now(timezone.utc).isoformat(),source='notebook_nvidia_smi')
+        try:
+            raw=subprocess.run(['nvidia-smi','--query-gpu=index,name,utilization.gpu,memory.used,memory.total','--format=csv,noheader,nounits'],capture_output=True,text=True,check=True,timeout=5)
+            sample['gpus']=[dict(index=int(r[0]),name=r[1].strip(),utilization_percent=int(r[2]),memory_used_bytes=int(r[3])*1024**2,memory_total_bytes=int(r[4])*1024**2) for r in csv.reader(raw.stdout.splitlines())]
+        except Exception as exc:sample.update(gpus=[],error=type(exc).__name__)
+        with (out/'gpu_samples.jsonl').open('a') as f:f.write(json.dumps(sample)+'\n')
+        print('VISION_GPU '+json.dumps(sample,separators=(',',':')),flush=True);stop.wait(10)
+thread=threading.Thread(target=telemetry,daemon=True);thread.start()
+try:
+    for encoded,expected,destination in ((SOURCE,JOB['bundle_sha256'],code),(VENDOR,JOB['vendor_sha256'],code/'_vendor')):
+        raw=base64.b64decode(encoded)
+        if hashlib.sha256(raw).hexdigest()!=expected:raise ValueError('Immutable source differs')
+        with zipfile.ZipFile(io.BytesIO(raw)) as a:
+            for name in a.namelist():
+                if not (destination/name).resolve().is_relative_to(destination.resolve()):raise ValueError('Unsafe source entry')
+            a.extractall(destination)
+    sys.path[:0]=[str(code/'_vendor'),str(code)]
+    import numpy as np,torch
+    from PIL import Image
+    from vision.model import VisionModel
+    from vision.config import get_task,resolve_roots
+    from vision.data import task_manifests
+    from vision.checkpoints import load_evaluation_checkpoint,state_sha256
+    report['torch']=dict(version=torch.__version__,cuda_runtime=torch.version.cuda,cuda_available=torch.cuda.is_available(),devices=torch.cuda.device_count())
+    if not torch.cuda.is_available():raise RuntimeError('CPU-only Torch/environment: no GPU training or silent CPU fallback')
+    data,weights=resolve_roots();spec=get_task(JOB['tasks'][0]);manifest=task_manifests(spec,data)
+    masks={}
+    for p in (data/'maps').rglob('*-map.png'):masks.setdefault(p.name,[]).append(p)
+    rows=[];missing=[];ambiguous=[]
+    for item in manifest['train_clean']:
+        if time.monotonic()-started>JOB['wall_seconds']-300:raise TimeoutError('GPU smoke work budget exhausted; saving diagnostics')
+        name=Path(item.path).stem+'-map.png';matches=masks.get(name,[])
+        if not matches:missing.append(item.source_id);continue
+        if len(matches)>1 and len({digest(p) for p in matches})>1:ambiguous.append(item.source_id);continue
+        mask=matches[0]
+        with Image.open(item.path) as image,Image.open(mask) as m:
+            if image.size!=m.size or np.asarray(m).max()==0:raise ValueError('Mask shape/content mismatch: '+item.source_id)
+        rows.append(dict(source_id=item.source_id,label=item.label,path=item.relative_path,mask_path=mask.relative_to(data).as_posix(),image_sha256=digest(item.path),mask_sha256=digest(mask)))
+    save(out/'train_source_masks.json',rows)
+    report['training_data']=dict(expected=len(manifest['train_clean']),matched=len(rows),missing=missing,ambiguous=ambiguous,ready=not missing and not ambiguous,mask_files=len(masks))
+    model=VisionModel();binding=load_evaluation_checkpoint(model,spec,weights,'cuda');before=state_sha256(model)
+    x=torch.zeros(30,2,262,262,device='cuda',dtype=torch.uint8)
+    begin=torch.cuda.Event(enable_timing=True);end=torch.cuda.Event(enable_timing=True);begin.record()
+    activity=model.extract_conv3(x);end.record();torch.cuda.synchronize()
+    if activity.events.shape!=(30,400,15,15) or activity.events.any():raise ValueError('Invalid zero-input event geometry')
+    if before!=state_sha256(model):raise ValueError('Smoke changed SNN weights')
+    report.update(status='complete',checkpoint=binding,geometry=list(activity.events.shape),zero_spikes_preserved=True,
+                  cuda_forward_ms=begin.elapsed_time(end),gpu_name=torch.cuda.get_device_name(0))
+except Exception as exc:
+    report.update(status='failed',error=type(exc).__name__+': '+str(exc));(out/'failure.txt').write_text(traceback.format_exc())
+finally:
+    stop.set();thread.join(timeout=6);report.update(notebook_wall_seconds=time.monotonic()-started,ended_at=datetime.now(timezone.utc).isoformat())
+    save(out/'report.json',report);save(working/'remote_job_manifest.json',report)
+    print('RESEARCH_SMOKE '+json.dumps({k:report.get(k) for k in ('ref','status','gpu_name','error')},separators=(',',':')),flush=True)
+if report['status']!='complete':raise RuntimeError(report.get('error','GPU smoke failed'))
+'''
+
+def build(round_id):
+    run_id=round_id+'-smoke';prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
+    if prepared.exists():raise FileExistsError(prepared)
+    prepared.mkdir(parents=True);vendor,provenance=vendor_bundle(DEFAULT_VENDOR_ROOT)
+    source=io.BytesIO();source_files={}
+    with zipfile.ZipFile(source,'w',zipfile.ZIP_DEFLATED) as a:
+        for path in sorted((ROOT/'vision').glob('*.py')):
+            name='vision/'+path.name;raw=path.read_bytes();a.writestr(name,raw);source_files[name]=hashlib.sha256(raw).hexdigest()
+        a.writestr('source_manifest.json',json.dumps(dict(files=source_files,human_data_included=False)))
+    bundle=source.getvalue();bundle_path=prepared/'source.zip';bundle_path.write_bytes(bundle);(prepared/'vendor.zip').write_bytes(vendor)
+    jobs=[]
+    for account,profile,task,role in ACCOUNTS:
+        name='research-smoke-'+account;directory=prepared/name;directory.mkdir();slug=account+'/'+name+'-'+round_id
+        job=dict(job=name,account=account,profile=profile,tasks=[task],profiles=['v31_reference'],round_id=round_id,run_id=run_id,
+                 stage='research_gpu_smoke',role=role,directory=str(directory.resolve()),kernel_slug=slug,expected_version_number=1,
+                 expected_input_versions=INPUTS,expected_checkpoint_sha256={task:EXPECTED_CHECKPOINTS[task]},
+                 bundle_path=str(bundle_path.resolve()),bundle_sha256=hashlib.sha256(bundle).hexdigest(),vendor_sha256=hashlib.sha256(vendor).hexdigest(),
+                 requested_machine_shape='NvidiaTeslaP100',gpu_required=True,wall_seconds=600,round_account_budget_seconds=14400,
+                 human_data_uploaded=False,snn_training=False)
+        header='JOB='+repr(job)+'\nSOURCE='+repr(base64.b64encode(bundle).decode())+'\nVENDOR='+repr(base64.b64encode(vendor).decode())+'\n'
+        ast.parse(header+SMOKE)
+        notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell('# Iterative human fit: GPU and TRAIN-mask feasibility\nNo SNN training or human data upload.'),nbformat.v4.new_code_cell(header+SMOKE)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
+        path=directory/'research.ipynb';nbformat.write(notebook,path);job['notebook_sha256']=sha(path)
+        if path.stat().st_size>950000:raise ValueError('Notebook exceeds source limit')
+        write(directory/'job-spec.json',job)
+        write(directory/'kernel-metadata.json',dict(id=slug,title=slug.split('/')[1],code_file=path.name,language='python',kernel_type='notebook',is_private=True,
+              enable_gpu=True,enable_tpu=False,enable_internet=True,machine_shape='NvidiaTeslaP100',dataset_sources=[f"{p['owner']}/{n}" for n,p in INPUTS.items()],
+              kernel_sources=[],competition_sources=[],docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
+        jobs.append(job)
+    write(prepared/'jobs_manifest.json',dict(schema='parallel_vision_jobs_v1',stage='research_gpu_smoke',run_id=run_id,round_id=round_id,jobs=jobs,vendor_provenance=provenance))
+    state=ROOT.parent/'work/kaggle_parallel_vision'/run_id/'deployment.json'
+    return dict(jobs=str((prepared/'jobs_manifest.json').resolve()),state=str(state.resolve()))
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--round-id',required=True);a=p.parse_args();print(json.dumps(build(a.round_id)))

@@ -47,7 +47,19 @@ def isolated_import_check(raw,directory):
         for name in archive.namelist():
             if not (directory/name).resolve().is_relative_to(directory):raise ValueError("Unsafe source entry")
         archive.extractall(directory)
-    command='import sys,pathlib; p=pathlib.Path(sys.argv[1]).resolve(); sys.path.insert(0,str(p)); import behavioral.pilot.gpu; import bridge.compare_runner; import decision.model; assert all(not (getattr(m,"__file__",None) and pathlib.Path(m.__file__).resolve().is_relative_to(pathlib.Path(sys.argv[2]).resolve())) for m in list(sys.modules.values())); print("ISOLATED_GPU_IMPORTS_PASS")'
+    command='''import sys,pathlib
+p=pathlib.Path(sys.argv[1]).resolve(); repo=pathlib.Path(sys.argv[2]).resolve()
+sys.path.insert(0,str(p))
+import behavioral.pilot.gpu, bridge.compare_runner, decision.model
+for name,module in list(sys.modules.items()):
+    filename=getattr(module,"__file__",None)
+    if not filename:continue
+    origin=pathlib.Path(filename).resolve()
+    if name.split(".")[0] in {"behavioral","bridge","decision"}:
+        assert origin.is_relative_to(p), f"Project import escaped extracted bundle: {name}"
+    assert not (origin.is_relative_to(repo) and not origin.is_relative_to(p)), f"Original repository import: {name}"
+print("ISOLATED_GPU_IMPORTS_PASS")
+'''
     checked=subprocess.run([sys.executable,"-I","-c",command,str(directory),str(ROOT)],cwd=directory,capture_output=True,text=True,timeout=60)
     (directory/"import_check.log").write_text(checked.stdout+checked.stderr,encoding="utf-8")
     if checked.returncode or "ISOLATED_GPU_IMPORTS_PASS" not in checked.stdout:raise RuntimeError("Extracted GPU source dependency check failed: "+checked.stderr)
