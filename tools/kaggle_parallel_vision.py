@@ -85,12 +85,14 @@ def state_lock(state_path):
                 fcntl.flock(stream.fileno(), fcntl.LOCK_UN)
 
 
-def safe_message(message):
+def safe_message(message, max_length=700):
     """Retain useful errors without exposing signed URLs or bearer values."""
     message = re.sub(r"https?://[^\s\"'<>]+", "[URL omitted]", str(message))
     message = re.sub(r"\bKGAT_[A-Za-z0-9_]+\b", "[credential omitted]", message)
+    message = re.sub(r'''(?i)(["']?(?:bearer|token|password|api[_ -]?key)["']?\s*[:=]\s*)(["'])(.*?)\2''',
+                     lambda m: m[1] + m[2] + "[redacted]" + m[2], message)
     message = re.sub(r"(?i)(bearer|token|password|api[_ -]?key)([\s:=]+)[^\s,;]+", r"\1\2[redacted]", message)
-    return message[:700]
+    return message[:max_length]
 
 
 def error_info(exc):

@@ -41,6 +41,39 @@ Generated outputs, human observations, trained weights and credentials remain in
 local/private research storage. Git tracks source code and reproducible execution
 tools; it is not the artifact backup or an automatic Kaggle synchronization.
 
+## Iterative pooled-human study
+
+[`behavioral/research/`](behavioral/research/) adds source-grouped and
+subject-grouped five-fold internal validation for the same 20 subjects per task,
+a pre-search human-to-human discrepancy benchmark, and both parametric and
+histogram confidence calibration. Historical holdouts are explicitly reused;
+these comparisons are not independent final validation. The existing neural
+screen bank covers only five source images per class. Full stimulus coverage,
+reference/null comparisons and independent neural repeats are still required
+before accepting a human fit.
+
+[`vision/research_training.py`](vision/research_training.py) compares masked,
+gray-pixel noisy STDP and reward-modulated STDP with frozen Conv1/2. Learning and
+checkpoint selection use separate visual TRAIN source groups. Canonical image
+IDs bind the masks, including the four-class pear `-0.00.jpg` derivatives; PNG
+TRAIN aliases are preferred where present. Learning runs reserve time for saving
+and are supervised by an outer deadline. Initial, latest and validation-selected
+weights are distinct; a saved baseline is not evidence of successful retraining.
+Checkpoint metadata includes a training cursor and policy counters; automated
+checkpoint restoration is not yet implemented.
+
+The integrated read-only terminal viewer now selects a submitted research round
+and displays all four accounts, local fitting progress and exact-version GPU
+samples. Stale samples are labeled historical. Run it with the Python environment
+that has the Kaggle SDK and the locally configured isolated account profiles:
+
+```powershell
+python tools/watch_kaggle_vision.py
+```
+
+Prepared jobs and generated results are excluded from Git. Submitted notebooks
+retain their own source hashes; later source commits do not alter running jobs.
+
 ## Combined notebook
 
 [`multichoice_model_merged.ipynb`](multichoice_model_merged.ipynb) contains all

@@ -1,0 +1,141 @@
+"""Read-only four-account view for one iterative fitting round."""
+from __future__ import annotations
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime,timezone
+import json,sys,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+from tools.watch_kaggle_vision import poll_one,SnapshotMemory
+
+ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
+ACTIVE={'RUNNING','QUEUED'}
+
+def submitted(root=ROOT,round_id=None):
+    entries=[]
+    for path in (Path(root)/'dist/kaggle_parallel_vision').glob('*/jobs_manifest.json'):
+        try:
+            manifest=json.loads(path.read_text());rid=manifest.get('round_id')
+            if not manifest.get('stage','').startswith('research_') or not rid or round_id and rid!=round_id:continue
+            state_path=Path(root).parent/'work/kaggle_parallel_vision'/manifest['run_id']/'deployment.json'
+            state=json.loads(state_path.read_text())
+            if state['run_id']!=manifest['run_id']:continue
+            for job in manifest['jobs']:
+                saved=state.get('jobs',{}).get(job['job'],{})
+                if type(saved.get('version_number')) is int and saved['version_number']==1 and saved.get('ref')==job['kernel_slug']:
+                    entries.append(dict(round_id=rid,job=job,saved=saved,state_path=state_path,stamp=saved.get('submitted_at','')))
+        except (OSError,ValueError,KeyError,TypeError):continue
+    return entries
+
+def latest_round(root=ROOT):
+    entries=submitted(root)
+    if not entries:raise ValueError('No submitted research round')
+    return max(entries,key=lambda e:e['stamp'])['round_id']
+
+def pick(entries):
+    selected=[]
+    for account in ACCOUNTS:
+        candidates=[e for e in entries if e['job']['account']==account]
+        if candidates:selected.append(max(candidates,key=lambda e:(e['saved'].get('status') in ACTIVE,e['stamp'])))
+    return selected
+
+def enrich(row,entry,now):
+    row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
+    row['gpu']=None;row['stage_line']='Waiting for progress logs'
+    for line in row.get('all_lines',row.get('lines',[])):
+        if line.startswith('VISION_GPU '):
+            try:
+                sample=json.loads(line.split(' ',1)[1])
+                if sample.get('ref')==entry['job']['kernel_slug'] and sample.get('version_number')==1:row['gpu']=sample
+            except ValueError:pass
+        if line.startswith(('VISION_TRAIN ','RESEARCH_AUDIT ')):
+            try:
+                p=json.loads(line.split(' ',1)[1]);row['progress']=p
+                row['stage_line']=str(p.get('phase','source audit'))
+                if 'epoch' in p:row['stage_line']+=f" | epoch {p['epoch']}"
+                if 'done' in p:row['stage_line']+=f" | {p['done']}/{p.get('total')}"
+                if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s left"
+            except (ValueError,TypeError):pass
+    if entry['job'].get('operation')=='audit' and row['stage_line']=='Waiting for progress logs':row['stage_line']='CPU source/mask audit; detailed log published at completion'
+    gpu=row.get('gpu');fresh=False
+    if gpu and row.get('status')=='RUNNING':
+        try:fresh=0<=(now-datetime.fromisoformat(gpu['measured_at'].replace('Z','+00:00'))).total_seconds()<=90
+        except (ValueError,KeyError,TypeError):pass
+    row['gpu_fresh']=fresh
+    path=entry['state_path'].parent/'artifact_inventory'/(entry['job']['job']+'.json')
+    try:
+        inventory=json.loads(path.read_text())
+        if inventory.get('ref')==entry['job']['kernel_slug'] and inventory.get('version_number')==1:
+            row['backup']=dict(downloaded_files=inventory.get('downloaded_files',0),
+                available_files=inventory.get('available_files',inventory.get('currently_published_files',0)),
+                backup_complete=inventory.get('status')=='backed_up')
+    except (OSError,ValueError):pass
+    return row
+
+def snapshot(round_id,root=ROOT,memory=None):
+    entries=pick(submitted(root,round_id));now=datetime.now(timezone.utc);rows=[]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pending=[pool.submit(poll_one,e['job'],e['saved'],100) for e in entries]
+        for entry,future in zip(entries,pending):
+            try:rows.append(future.result())
+            except Exception as exc:rows.append(dict(job=entry['job']['job'],account=entry['job']['account'],version=1,status='READ_ERROR',lines=[],url='',error=type(exc).__name__))
+    if memory is not None:rows=memory.update(round_id,rows,now)
+    rows=[enrich(row,entry,now) for row,entry in zip(rows,entries)]
+    local=[]
+    for task in ('3class','4class'):
+        base=Path(root).parent/'work/iterative_human_fit'/round_id/'cpu'/task
+        for phase in ('refined','coarse'):
+            path=base/phase/'progress.json'
+            try:
+                p=json.loads(path.read_text());p.update(task=task,stage=phase);local.append(p);break
+            except (OSError,ValueError):pass
+    return dict(round_id=round_id,rows=rows,local=local,updated_at=now)
+
+def gpu_label(row):
+    if not row['job_spec'].get('gpu_required',True):return 'CPU task; no GPU requested'
+    gpu=row.get('gpu')
+    if not gpu:return 'No authenticated utilization sample'
+    devices=gpu.get('gpus',[])
+    if not devices:return 'No CUDA/GPU measurement available'
+    values='; '.join(f"GPU{r['index']} {r['utilization_percent']}% / {r['memory_used_bytes']/1024**2:.0f} MiB" for r in devices)
+    return values+(' (live)' if row['gpu_fresh'] else ' (last recorded, not live)')
+
+def render(value,plain=False):
+    if plain:
+        print(f"\nITERATIVE HUMAN FIT | {value['round_id']} | {value['updated_at']:%H:%M:%S UTC}")
+        print('Pooled 20 subjects/task; internal validation; no independent final test')
+        for row in value['rows']:
+            backup=row.get('backup',{});print(f"\n{row['account']} | {row['role']} | v1 | {row['status']}\n  {row['stage_line']}\n  {gpu_label(row)}")
+            print(f"  Backup {backup.get('downloaded_files',0)}/{backup.get('available_files',0)} published files | {row.get('url','')}")
+        for p in value['local']:print(f"LOCAL {p['task']} | {p['stage']} | {p['status']} | {p.get('cases_done',0)} cases")
+        return
+    from rich.console import Console
+    from rich.table import Table
+    from rich.panel import Panel
+    from rich.text import Text
+    console=Console(highlight=False,safe_box=True)
+    if console.is_terminal:console.clear()
+    console.print(Panel(f"Iterative human fitting — {value['round_id']}\nPooled 20 subjects/task · internal validation · every account below",border_style='cyan'))
+    table=Table(expand=True)
+    for label in ('Account','Work / progress','Status','GPU','Preservation'):table.add_column(label)
+    for row in value['rows']:
+        backup=row.get('backup',{});url=row.get('url','')
+        account=Text(row['account'],style='link '+url if url else '')
+        table.add_row(account,row['role']+'\n'+row['stage_line'],row['status'],gpu_label(row),
+            f"{backup.get('downloaded_files',0)}/{backup.get('available_files',0)} published files")
+    console.print(table)
+    for p in value['local']:console.print(f"Local behavior fit: {p['task']} / {p['stage']} — {p['status']}, {p.get('cases_done',0)} cases")
+
+def loop(round_id,args,root=ROOT):
+    memory=SnapshotMemory()
+    while True:
+        started=time.monotonic();value=snapshot(round_id,root,memory)
+        try:render(value,args.plain)
+        except ImportError:render(value,True)
+        if args.once:return 0
+        time.sleep(max(0,args.interval-(time.monotonic()-started)))
+
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--round-id');p.add_argument('--once',action='store_true');p.add_argument('--plain',action='store_true');p.add_argument('--interval',type=float,default=30)
+    a=p.parse_args();raise SystemExit(loop(a.round_id or latest_round(),a))

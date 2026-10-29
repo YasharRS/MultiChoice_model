@@ -1,0 +1,76 @@
+"""Read-only research routing and exact-version telemetry; no account calls."""
+import json
+from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
+
+from tools import watch_research as watch
+from tools import watch_kaggle_vision as integrated
+
+
+def fixture(root, run, account, *, status='RUNNING', version=1, stamp='2026-10-30T00:00:00Z'):
+    job=dict(job=run,account=account,kernel_slug=account+'/'+run,family='stdp',gpu_required=True)
+    path=root/'dist/kaggle_parallel_vision'/run/'jobs_manifest.json'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(dict(stage='research_train',round_id='round',run_id=run,jobs=[job])))
+    state=root.parent/'work/kaggle_parallel_vision'/run/'deployment.json'
+    state.parent.mkdir(parents=True,exist_ok=True)
+    state.write_text(json.dumps(dict(run_id=run,jobs={run:dict(ref=job['kernel_slug'],version_number=version,status=status,submitted_at=stamp)})))
+    return job,state
+
+
+def test_combined_view_chooses_active_exact_versions_and_ignores_rejected_submission(tmp_path):
+    root=tmp_path/'repo'
+    fixture(root,'old-smoke','yshahir',status='COMPLETE')
+    fixture(root,'active','yshahir',stamp='2026-10-30T00:01:00Z')
+    fixture(root,'rejected-title','yshahir',version=None,stamp='2026-10-30T00:03:00Z')
+    fixture(root,'invalid-bool','yasharrs',version=True)
+    for account in ('yasharrs','yasharrshahir','thisisyrs'):fixture(root,account+'-active',account)
+    selected=watch.pick(watch.submitted(root,'round'))
+    assert len(selected)==4
+    assert next(e for e in selected if e['job']['account']=='yshahir')['job']['job']=='active'
+    assert all(e['job']['job'] not in ('invalid-bool','rejected-title') for e in selected)
+
+
+def test_gpu_requires_fresh_measurement_of_exact_notebook_and_version(tmp_path):
+    root=tmp_path/'repo';job,state=fixture(root,'active','yshahir')
+    entry=dict(job=job,state_path=state)
+    now=datetime(2026,10,30,tzinfo=timezone.utc)
+    sample=dict(ref=job['kernel_slug'],version_number=1,measured_at=now.isoformat(),
+                gpus=[dict(index=0,utilization_percent=84,memory_used_bytes=1024**2)])
+    def row(sample,status='RUNNING'):
+        return watch.enrich(dict(status=status,all_lines=['VISION_GPU '+json.dumps(sample)]),entry,now)
+    assert row(sample)['gpu_fresh']
+    assert '(live)' in watch.gpu_label(row(sample))
+    assert not row(dict(sample,ref='other/run'))['gpu_fresh']
+    assert not row(dict(sample,version_number=2))['gpu_fresh']
+    assert not row(sample,'COMPLETE')['gpu_fresh']
+    stale=row(dict(sample,measured_at=(now-timedelta(seconds=91)).isoformat()))
+    assert 'not live' in watch.gpu_label(stale)
+    assert not row(dict(sample,measured_at='2026-10-30T00:00:00'))['gpu_fresh']
+    cpu=watch.enrich(dict(status='RUNNING'),dict(entry,job=dict(job,gpu_required=False,operation='audit')),now)
+    assert watch.gpu_label(cpu)=='CPU task; no GPU requested'
+
+
+def test_published_file_backup_counts_use_inventory_schema(tmp_path):
+    root=tmp_path/'repo';job,state=fixture(root,'active','yshahir')
+    path=state.parent/'artifact_inventory/active.json';path.parent.mkdir()
+    path.write_text(json.dumps(dict(ref=job['kernel_slug'],version_number=1,status='backed_up',downloaded_files=48,currently_published_files=48)))
+    row=watch.enrich(dict(status='COMPLETE'),dict(job=job,state_path=state),datetime.now(timezone.utc))
+    assert row['backup']==dict(backup_complete=True,downloaded_files=48,available_files=48)
+
+
+def test_familiar_entrypoint_routes_research_before_old_wang_history(tmp_path,monkeypatch):
+    monkeypatch.setattr(integrated,'ROOT',tmp_path)
+    monkeypatch.setattr(watch,'latest_round',lambda root:'round')
+    calls=[]
+    monkeypatch.setattr(watch,'loop',lambda round_id,args,root:calls.append(round_id) or 0)
+    monkeypatch.setattr(integrated,'_prefer_wang',lambda args:(_ for _ in ()).throw(AssertionError('Old Wang history must not override active research')))
+    assert integrated.main(['--once','--plain'])==0 and calls==['round']
+
+
+def test_long_training_progress_remains_parseable_and_credentials_are_redacted():
+    progress=dict(phase='training',policy_counts={f'images_class_{i}':100 for i in range(35)},token='private-value')
+    lines=list(integrated._event_lines('VISION_TRAIN '+json.dumps(progress)))
+    assert len(lines)==1 and len(lines[0])>700
+    value=json.loads(lines[0].split(' ',1)[1])
+    assert len(value['policy_counts'])==35 and 'private-value' not in lines[0]

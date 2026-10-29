@@ -98,8 +98,8 @@ def _event_lines(event):
         line = line.strip()
         if line:
             prefix = "[stderr] " if stream == "stderr" else ""
-            structured = line.startswith(("VISION_GPU ", "WANG_GPU ", "WANG_PROGRESS ", "WANG_STAGE ", "WANG_FINISHED "))
-            yield prefix + safe_message(line)[:2048 if structured else 260]
+            structured = line.startswith(("VISION_GPU ", "VISION_TRAIN ", "RESEARCH_AUDIT ", "WANG_GPU ", "WANG_PROGRESS ", "WANG_STAGE ", "WANG_FINISHED "))
+            yield prefix + safe_message(line, max_length=2048 if structured else 260)
 
 
 def parse_sse_line(line):
@@ -827,6 +827,16 @@ def main(argv=None):
         parser.error(str(exc))
     memory = SnapshotMemory()
     try:
+        if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+        from tools import watch_research
+        research_round=None
+        if args.jobs:
+            manifest=json.loads(Path(args.jobs).read_text(encoding='utf-8-sig'))
+            if manifest.get('stage','').startswith('research_'):research_round=manifest['round_id']
+        else:
+            try:research_round=watch_research.latest_round(ROOT)
+            except ValueError:pass
+        if research_round:return watch_research.loop(research_round,args,ROOT)
         if _prefer_wang(args):
             return _wang_integrated_loop(args, tz)
         if args.plain:

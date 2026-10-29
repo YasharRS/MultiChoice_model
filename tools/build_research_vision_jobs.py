@@ -61,7 +61,7 @@ try:
     rows=[];missing=[];ambiguous=[]
     for item in manifest['train_clean']:
         if time.monotonic()-started>JOB['wall_seconds']-300:raise TimeoutError('GPU smoke work budget exhausted; saving diagnostics')
-        name=Path(item.path).stem+'-map.png';matches=masks.get(name,[])
+        name=item.source_id.split('/',1)[1]+'-map.png';matches=masks.get(name,[])
         if not matches:missing.append(item.source_id);continue
         if len(matches)>1 and len({digest(p) for p in matches})>1:ambiguous.append(item.source_id);continue
         mask=matches[0]
@@ -87,8 +87,59 @@ finally:
 if report['status']!='complete':raise RuntimeError(report.get('error','GPU smoke failed'))
 '''
 
-def build(round_id):
-    run_id=round_id+'-smoke';prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
+def supervised_body(operation):
+    function='run' if operation=='train' else 'audit_sources'
+    child="""import json,sys,traceback
+from pathlib import Path
+from vision.research_training import FUNCTION
+r=json.loads(Path(sys.argv[1]).read_text())
+try:
+    result=FUNCTION(r['job'],r['output'],r['started'])
+except Exception as exc:
+    result=dict(status='failed',error=type(exc).__name__+': '+str(exc))
+    Path(r['output']).mkdir(parents=True,exist_ok=True)
+    (Path(r['output'])/'child_failure.txt').write_text(traceback.format_exc())
+Path(r['result']).write_text(json.dumps(result,allow_nan=False))
+raise SystemExit(0 if result['status'] in ('complete','partial') else 2)
+""".replace('FUNCTION',function)
+    return "    child_source="+repr(child)+r'''
+    worker=working/'run_research_worker.py';worker.write_text(child_source)
+    result_path=working/'research_child_result.json';request=working/'research_request.json'
+    save(request,dict(job=JOB,output=str(out/'learning'),started=started,result=str(result_path)))
+    environment=dict(os.environ,PYTHONPATH=str(code/'_vendor')+os.pathsep+str(code)+os.pathsep+os.environ.get('PYTHONPATH',''))
+    terminated=False;last_progress=0
+    with (out/'worker.log').open('w') as log:
+        process=subprocess.Popen([sys.executable,'-u',str(worker),str(request)],stdout=log,stderr=subprocess.STDOUT,env=environment,start_new_session=True)
+        try:
+            while process.poll() is None:
+                now=time.monotonic()
+                if now>=started+JOB['wall_seconds']-295:
+                    import signal
+                    os.killpg(process.pid,signal.SIGTERM)
+                    try:process.wait(timeout=5)
+                    except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);process.wait(timeout=5)
+                    terminated=True;break
+                if now-last_progress>=10:
+                    p=out/'learning/progress.json'
+                    if p.exists():
+                        try:print('VISION_TRAIN '+json.dumps(json.loads(p.read_text()),separators=(',',':')),flush=True)
+                        except (OSError,ValueError):pass
+                    last_progress=now
+                time.sleep(.5)
+        finally:
+            if process.poll() is None:
+                import signal
+                os.killpg(process.pid,signal.SIGKILL);process.wait(timeout=5)
+    result=json.loads(result_path.read_text()) if result_path.exists() else dict(status='partial' if terminated else 'failed',reason='outer watchdog deadline' if terminated else 'worker result unavailable')
+    if terminated:result.update(status='partial',reason='outer watchdog deadline; intermediate files retained')
+    report.update(status=result['status'],training_result=result,error=result.get('reason',result.get('error')),worker_exit_code=process.returncode,
+                  snn_training=JOB['operation']=='train',worker_sha256=digest(worker))
+'''
+
+def build(round_id,operation='smoke',task='3class',seed=0,only_account=None):
+    if operation not in ('smoke','train','audit'):raise ValueError(operation)
+    suffix='smoke' if operation=='smoke' else f'train-{task}-s{seed}' if operation=='train' else 'source-audit'
+    run_id=round_id+'-'+suffix+('-'+only_account if only_account else '');prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
     if prepared.exists():raise FileExistsError(prepared)
     prepared.mkdir(parents=True);vendor,provenance=vendor_bundle(DEFAULT_VENDOR_ROOT)
     source=io.BytesIO();source_files={}
@@ -97,28 +148,41 @@ def build(round_id):
             name='vision/'+path.name;raw=path.read_bytes();a.writestr(name,raw);source_files[name]=hashlib.sha256(raw).hexdigest()
         a.writestr('source_manifest.json',json.dumps(dict(files=source_files,human_data_included=False)))
     bundle=source.getvalue();bundle_path=prepared/'source.zip';bundle_path.write_bytes(bundle);(prepared/'vendor.zip').write_bytes(vendor)
+    assignments=ACCOUNTS if operation=='smoke' else (("yshahir","yshahir",task,"stdp"),("yasharrshahir","personal",task,"rstdp")) if operation=='train' else (("thisisyrs","thisisyrs",task,"source_audit"),)
+    if only_account:assignments=tuple(a for a in assignments if a[0]==only_account)
+    if not assignments:raise ValueError('No registered role for the requested account')
     jobs=[]
-    for account,profile,task,role in ACCOUNTS:
-        name='research-smoke-'+account;directory=prepared/name;directory.mkdir();slug=account+'/'+name+'-'+round_id
-        job=dict(job=name,account=account,profile=profile,tasks=[task],profiles=['v31_reference'],round_id=round_id,run_id=run_id,
-                 stage='research_gpu_smoke',role=role,directory=str(directory.resolve()),kernel_slug=slug,expected_version_number=1,
-                 expected_input_versions=INPUTS,expected_checkpoint_sha256={task:EXPECTED_CHECKPOINTS[task]},
+    for account,profile,task,role in assignments:
+        tasks=['3class','4class'] if operation=='audit' else [task]
+        name=(f'r-t-{task[0]}c-{role}-s{seed}-{account}' if operation=='train' else 'research-'+suffix+'-'+account)
+        directory=prepared/name;directory.mkdir();slug=account+'/'+name+'-'+round_id
+        if len(slug.split('/')[1])>50:raise ValueError('Kaggle notebook title exceeds 50 characters')
+        job=dict(job=name,account=account,profile=profile,tasks=tasks,profiles=['gray_background' if operation=='train' else 'v31_reference'],round_id=round_id,run_id=run_id,
+                 stage='research_'+operation,role=role,directory=str(directory.resolve()),kernel_slug=slug,expected_version_number=1,
+                 expected_input_versions=INPUTS,expected_checkpoint_sha256={t:EXPECTED_CHECKPOINTS[t] for t in tasks},
                  bundle_path=str(bundle_path.resolve()),bundle_sha256=hashlib.sha256(bundle).hexdigest(),vendor_sha256=hashlib.sha256(vendor).hexdigest(),
-                 requested_machine_shape='NvidiaTeslaP100',gpu_required=True,wall_seconds=600,round_account_budget_seconds=14400,
-                 human_data_uploaded=False,snn_training=False)
+                 requested_machine_shape='NvidiaTeslaP100',gpu_required=operation!='audit',wall_seconds=600 if operation=='smoke' else 3600,round_account_budget_seconds=14400,
+                 human_data_uploaded=False,snn_training=operation=='train',operation=operation,family=role,seed=seed,preprocessing='gray_background',max_epochs=30,learning_rate=.004)
+        execution=SMOKE
+        if operation in ('train','audit'):
+            start=execution.index('    data,weights=resolve_roots()');end=execution.index('\nexcept Exception as exc:',start)
+            body=supervised_body(operation)
+            execution=execution[:start]+body+execution[end:]
+            if operation=='audit':execution=execution.replace("    if not torch.cuda.is_available():raise RuntimeError('CPU-only Torch/environment: no GPU training or silent CPU fallback')",'    # CPU-only source auditing does not request or require CUDA.')
         header='JOB='+repr(job)+'\nSOURCE='+repr(base64.b64encode(bundle).decode())+'\nVENDOR='+repr(base64.b64encode(vendor).decode())+'\n'
-        ast.parse(header+SMOKE)
-        notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell('# Iterative human fit: GPU and TRAIN-mask feasibility\nNo SNN training or human data upload.'),nbformat.v4.new_code_cell(header+SMOKE)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
+        ast.parse(header+execution)
+        notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell('# Iterative human fit: '+operation+'\nNo human data upload. TRAIN-only model selection.'),nbformat.v4.new_code_cell(header+execution)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
         path=directory/'research.ipynb';nbformat.write(notebook,path);job['notebook_sha256']=sha(path)
         if path.stat().st_size>950000:raise ValueError('Notebook exceeds source limit')
         write(directory/'job-spec.json',job)
         write(directory/'kernel-metadata.json',dict(id=slug,title=slug.split('/')[1],code_file=path.name,language='python',kernel_type='notebook',is_private=True,
-              enable_gpu=True,enable_tpu=False,enable_internet=True,machine_shape='NvidiaTeslaP100',dataset_sources=[f"{p['owner']}/{n}" for n,p in INPUTS.items()],
+              enable_gpu=operation!='audit',enable_tpu=False,enable_internet=True,**({'machine_shape':'NvidiaTeslaP100'} if operation!='audit' else {}),dataset_sources=[f"{p['owner']}/{n}" for n,p in INPUTS.items()],
               kernel_sources=[],competition_sources=[],docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
         jobs.append(job)
-    write(prepared/'jobs_manifest.json',dict(schema='parallel_vision_jobs_v1',stage='research_gpu_smoke',run_id=run_id,round_id=round_id,jobs=jobs,vendor_provenance=provenance))
+    write(prepared/'jobs_manifest.json',dict(schema='parallel_vision_jobs_v1',stage='research_'+operation,run_id=run_id,round_id=round_id,jobs=jobs,vendor_provenance=provenance))
     state=ROOT.parent/'work/kaggle_parallel_vision'/run_id/'deployment.json'
     return dict(jobs=str((prepared/'jobs_manifest.json').resolve()),state=str(state.resolve()))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--round-id',required=True);a=p.parse_args();print(json.dumps(build(a.round_id)))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--round-id',required=True);p.add_argument('--operation',choices=('smoke','train','audit'),default='smoke');p.add_argument('--task',choices=('3class','4class'),default='3class');p.add_argument('--seed',type=int,default=0);p.add_argument('--only-account')
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.operation,a.task,a.seed,a.only_account)))
