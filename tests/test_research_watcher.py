@@ -89,3 +89,9 @@ def test_intrinsic_wang_progress_and_unused_accounts_are_explicit(tmp_path,monke
     active=value['rows'][0]
     assert '3/60 batches' in active['stage_line'] and 'sobol-00' in active['stage_line'] and active['gpu_fresh']
     assert all(row['status']=='IDLE' and 'Not assigned' in watch.gpu_label(row) for row in value['rows'][1:])
+
+
+def test_controller_status_stays_distinct_from_gpu_or_fitting_progress():
+    label=watch.controller_label(dict(phase='waiting_for_existing_stage',part='s2'))
+    assert label=='Waiting for current simulations, backups and human fits | s2'
+    assert 'confirmation still required' in watch.controller_label(dict(phase='candidate_requires_full_noisy_repeated_confirmation'))

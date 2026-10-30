@@ -98,7 +98,24 @@ def snapshot(round_id,root=ROOT,memory=None):
             try:
                 p=json.loads(path.read_text());p.update(task=task,stage=str(path.parent.relative_to(base)));local.append(p);break
             except (OSError,ValueError):pass
-    return dict(round_id=round_id,rows=rows,local=local,updated_at=now)
+    controller=None
+    try:
+        candidate=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/'bayesian_controller.json').read_text())
+        if candidate.get('round_id')==round_id:controller=candidate
+    except (OSError,ValueError):pass
+    return dict(round_id=round_id,rows=rows,local=local,updated_at=now,controller=controller)
+
+
+def controller_label(value):
+    phases=dict(waiting_for_existing_stage='Waiting for current simulations, backups and human fits',
+        proposing_measured_cv_candidates='Choosing next Wang parameters from measured results',
+        preparing_immutable_gpu_sources='Preparing the next fixed-weight circuit experiments',submitting_once='Submitting new candidate circuits',
+        monitoring_native_jobs_and_backups='Running full Wang candidates and preserving outputs',
+        verifying_full_native_banks_and_fitting_humans='Checking raw spikes and fitting human observations',
+        candidate_requires_full_noisy_repeated_confirmation='Promising candidate: full repeated confirmation still required',
+        bounded_search_finished_requires_review='Bounded search finished: results need review',stopped_without_retry='Needs review; no retry issued')
+    phase=phases.get(value.get('phase'),str(value.get('phase','Unknown phase')))
+    return phase+(' | '+value['part'] if value.get('part') else '')
 
 def gpu_label(row):
     if row.get('status')=='IDLE':return 'Not assigned in this round'
@@ -114,6 +131,7 @@ def render(value,plain=False):
     if plain:
         print(f"\nITERATIVE HUMAN FIT | {value['round_id']} | {value['updated_at']:%H:%M:%S UTC}")
         print('Pooled 20 subjects/task; internal validation; no independent final test')
+        if value.get('controller'):print('SEARCH: '+controller_label(value['controller']))
         for row in value['rows']:
             backup=row.get('backup',{});version='v'+str(row['version']) if row.get('version') else '—';print(f"\n{row['account']} | {row['role']} | {version} | {row['status']}\n  {row['stage_line']}\n  {gpu_label(row)}")
             print(f"  Backup {backup.get('downloaded_files',0)}/{backup.get('available_files',0)} published files | {row.get('url','')}")
@@ -126,6 +144,7 @@ def render(value,plain=False):
     console=Console(highlight=False,safe_box=True)
     if console.is_terminal:console.clear()
     console.print(Panel(f"Iterative human fitting — {value['round_id']}\nPooled 20 subjects/task · internal validation · every account below",border_style='cyan'))
+    if value.get('controller'):console.print('Search: '+controller_label(value['controller']),style='cyan')
     table=Table(expand=True)
     for label in ('Account','Work / progress','Status','GPU','Preservation'):table.add_column(label)
     for row in value['rows']:
