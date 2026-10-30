@@ -60,7 +60,7 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_
         if prior['task']!=task or prior['status']!='complete' or prior.get('original') is None:raise ValueError('Prior original-circuit comparator is incomplete')
         for name in ('cohort_sha256','trials_sha256','folds','observation_sha256','calibration_sha256'):
             if prior['coverage']['binding'][name]!=protocol['binding'][name]:raise ValueError('Prior comparator uses different human folds or objective')
-        for name in ('gain','contrast','window_ms'):
+        for name in ('gain','contrast','window_ms','evidence_case','mapping_sha256'):
             if prior['original']['setting'][name]!=best['setting'][name]:raise ValueError('Original comparator sensory input differs')
         reference=prior['original'];reference_provenance=dict(path=str(Path(reference_result).resolve()),sha256=sha(reference_result))
     bounds=read(benchmark)['thresholds_95'];accept={key:best['aggregate'][key]<=bounds[key] for key in metrics if key!='total'}

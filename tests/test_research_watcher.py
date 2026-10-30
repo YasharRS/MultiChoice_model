@@ -112,6 +112,16 @@ def test_controller_status_stays_distinct_from_gpu_or_fitting_progress():
     assert 'confirmation still required' in watch.controller_label(dict(phase='candidate_requires_full_noisy_repeated_confirmation'))
 
 
+def test_new_fixed_input_controller_takes_precedence_over_finished_older_search(tmp_path,monkeypatch):
+    root=tmp_path/'repo';fixture(root,'active','yasharrs')
+    base=root.parent/'work/iterative_human_fit/round';base.mkdir(parents=True,exist_ok=True)
+    (base/'capsule_intrinsic_controller.json').write_text(json.dumps(dict(round_id='round',status='needs_review',part='intrinsic-b1')))
+    (base/'activation-intrinsic_controller.json').write_text(json.dumps(dict(round_id='round',status='running',part='activation-intrinsic-s1')))
+    monkeypatch.setattr(watch,'poll_one',lambda job,saved,lines:dict(account=job['account'],job=job['job'],status='RUNNING',version=1,all_lines=[]))
+    value=watch.snapshot('round',root)
+    assert value['controller']['part']=='activation-intrinsic-s1'
+
+
 def test_vision_firing_threshold_is_distinct_from_wang_hz_in_local_fit_labels():
     label=watch.local_label(dict(phase='clean_train',threshold=.5,alpha=1.,fold=2,remaining_seconds=100))
     assert 'Conv3 threshold 0.5' in label and 'fold 3/5' in label and '100s left' in label

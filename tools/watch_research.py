@@ -125,11 +125,13 @@ def snapshot(round_id,root=ROOT,memory=None):
                 p=json.loads(path.read_text());p.update(task=task,stage=label);local.append(p)
             except (OSError,ValueError):pass
     controller=None
-    for name in ('capsule_intrinsic_controller.json','bayesian_controller.json'):
+    controllers=[]
+    for path in (Path(root).parent/'work/iterative_human_fit'/round_id).glob('*controller.json'):
         try:
-            candidate=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/name).read_text())
-            if candidate.get('round_id')==round_id:controller=candidate;break
+            candidate=json.loads(path.read_text())
+            if candidate.get('round_id')==round_id:controllers.append((candidate.get('status')=='running',path.stat().st_mtime,candidate))
         except (OSError,ValueError):pass
+    if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
     return dict(round_id=round_id,rows=rows,local=local,updated_at=now,controller=controller)
 
 

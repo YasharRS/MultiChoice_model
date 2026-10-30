@@ -175,6 +175,21 @@ reported as a neural result. The reference uses original Wang dynamics with
 the same connector. Historical original-connector results remain separate.
 All attempted GPU time counts toward the existing account-round budget.
 
+For a separately locked activation-profile bank, `--sensory-spec` binds the
+mapping, gain, contrast and duration before the same six Wang parameters vary.
+The convolution weights and activation settings then stay fixed throughout that
+search. `--prefix` isolates its controller, native banks and local human fits;
+`--bayes-batches` limits further proposals within the remaining account budget.
+The collector reconstructs every sensory schedule from the corresponding frozen
+SNN features, including the separately verified activation-profile TEST cache.
+
+`--private-bundle-inputs` keeps notebooks small by mounting a hash-named private
+source capsule owned by the executing account. The uploader checks existing
+versions before creation, verifies privacy/version/file identity, and never
+grants access or uploads human records. Workers verify the complete source hash
+before extraction. A source capsule or queued notebook does not establish GPU
+access, successful simulation or successful behavioral fitting.
+
 The frozen-layer and excitability audits isolate preprocessing/activation
 problems without changing convolution weights. Published raw summaries are
 independently verified before TRAIN source-grouped probes. Global summaries

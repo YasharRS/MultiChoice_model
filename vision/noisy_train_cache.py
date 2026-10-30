@@ -134,7 +134,7 @@ def run_task(job,task,device,output,deadline):
     return report
 
 
-def run(job,output,started):
+def run(job,output,started,worker_module='vision.noisy_train_cache'):
     import torch
     root=Path(output);root.mkdir(parents=True,exist_ok=True)
     if any(root.iterdir()):raise FileExistsError('Fresh augmented TRAIN output required')
@@ -145,7 +145,7 @@ def run(job,output,started):
         while pending or active:
             while pending and len(active)<min(count,2):
                 task=pending.pop(0);device='cuda:'+str(len(active));folder=root/task;log=(root/(task+'.log')).open('w');streams.append(log)
-                process=subprocess.Popen([sys.executable,'-u','-m','vision.noisy_train_cache','--job',str(root/'job.json'),'--task',task,
+                process=subprocess.Popen([sys.executable,'-u','-m',worker_module,'--job',str(root/'job.json'),'--task',task,
                     '--device',device,'--output',str(folder),'--deadline',str(deadline)],stdout=log,stderr=subprocess.STDOUT)
                 active.append((task,process))
             done=[]
@@ -161,15 +161,16 @@ def run(job,output,started):
             for task in job['tasks']:
                 path=root/task/'progress.json'
                 if path.exists():progress[task]=json.loads(path.read_text())
-            save(root/'progress.json',dict(phase='noisy_train_extraction',done=sum(p['done'] for p in progress.values()),
-                total=sum(t['training_rows'] for t in job['training_audit']['tasks'].values()),remaining_seconds=max(0,deadline-time.monotonic()),
+            expected=job.get('cache_expected_rows',{task:t['training_rows'] for task,t in job['training_audit']['tasks'].items()})
+            save(root/'progress.json',dict(phase=job.get('cache_progress_phase','noisy_train_extraction'),done=sum(p['done'] for p in progress.values()),
+                total=sum(expected.values()),remaining_seconds=max(0,deadline-time.monotonic()),
                 condition=' | '.join(t+' '+str(p['done'])+'/'+str(p['total']) for t,p in progress.items()),snn_training=False))
             time.sleep(2)
     finally:
         for _,process in active:
             if process.poll() is None:process.terminate()
         for stream in streams:stream.close()
-    result=dict(schema='noisy_visual_train_cache_v1',status='complete' if len(finished)==2 and all(r['status']=='complete' for r in finished.values()) else 'partial',
+    result=dict(schema=job.get('cache_kind','noisy_visual_train_cache_v1'),status='complete' if len(finished)==2 and all(r['status']=='complete' for r in finished.values()) else 'partial',
         tasks=finished,snn_training=False,human_data_uploaded=False,job=job)
     save(root/'manifest.json',result);return result
 

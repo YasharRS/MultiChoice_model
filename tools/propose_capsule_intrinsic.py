@@ -16,21 +16,41 @@ from behavioral.research.intrinsic_search import propose
 from decision.extended import ExtendedCircuit
 
 
-def prepare(round_id,part,bank,prior_comparison,*,start=0,count=4,history=(),include_default=False):
+def fixed_inputs(manifest,previous,sensory_spec=None):
+    if sensory_spec is None:
+        if manifest.get('sensory_family')=='frozen_gray_activation':raise ValueError('The activation branch needs explicit, locked sensory controls')
+        return {task:dict(evidence_case='robust-linear_temporal',**{key:previous['tasks'][task]['original']['setting'][key] for key in ('gain','contrast','window_ms')}) for task in ('3class','4class')}
+    spec=read(sensory_spec)
+    if spec['schema']!='fixed_wang_sensory_controls_v1' or spec['parameters_fitted'] or spec['evidence_manifest_sha256']!=manifest['_manifest_sha256'] or set(spec['tasks'])!={'3class','4class'}:raise ValueError('Explicit sensory control identity differs')
+    for task,setting in spec['tasks'].items():
+        if set(setting)!=set(('evidence_case','gain','contrast','window_ms')) or setting['evidence_case'] not in manifest['tasks'][task]['cases']:raise ValueError('Fixed sensory case missing or parameters ambiguous')
+        if not np.isfinite(setting['gain']) or setting['gain']<=0 or setting['contrast'] not in (1,1.5,2,3) or setting['window_ms'] not in (250,500,1000,1500):raise ValueError('Invalid fixed sensory controls')
+    return spec['tasks']
+
+
+def prepare(round_id,part,bank,prior_comparison,*,start=0,count=4,history=(),include_default=False,sensory_spec=None):
     bank,prior_comparison=map(Path,(bank,prior_comparison));destination=ROOT.parent/'work/iterative_human_fit'/round_id/('proposals_'+part+'.json')
     if destination.exists():raise FileExistsError('Inspect existing immutable intrinsic proposals')
     if not 1<=count<=4 or start<0 or (history and start+count>16) or (not history and start+count>8):raise ValueError('Eight Sobol then at most sixteen Bayesian points, four per stage')
-    manifest=read(bank);previous=read(prior_comparison)
+    manifest=read(bank);previous=read(prior_comparison);manifest['_manifest_sha256']=sha(bank)
+    review_path=ROOT.parent/'work/iterative_human_fit'/round_id/'fixed_evidence_search_review.json'
+    if review_path.exists():
+        review=read(review_path)
+        if review.get('stop_further_proposals') and review.get('evidence_manifest_sha256')==sha(bank) and part not in review.get('allowed_existing_stages',[]):
+            raise ValueError('Scientific review stopped further proposals for this fixed evidence bank; finish/preserve submitted stages and review the stronger TRAIN-derived input branch')
     if manifest['status']!='prepared' or manifest['human_data_included'] or manifest['test_training']:raise ValueError('Require fixed TRAIN-derived evidence')
+    inputs=fixed_inputs(manifest,previous,sensory_spec)
     result=dict(schema='capsule_intrinsic_candidates_v1',round_id=round_id,part=part,circuit_variant='extended_runtime_v2',
         evidence_manifest_sha256=sha(bank),prior_comparison_sha256=sha(prior_comparison),parameter_order=PARAMETER_ORDER,search_bounds=BOUNDS.tolist(),
         candidates_by_task={},fixed_evidence_case={},histories={},surrogate_only_for_proposals=True,full_native_validation_required=True,
-        sensory_parameters_fitted=False,snn_training=False,human_data_uploaded=False,reference_scope='Original Wang dynamics with the same fixed new connector')
+        sensory_parameters_fitted=False,snn_training=False,human_data_uploaded=False,reference_scope='Original Wang dynamics with the same fixed new connector',
+        fixed_sensory_settings=inputs,sensory_control_spec_sha256=None if sensory_spec is None else sha(sensory_spec),
+        sensory_control_spec_path=None if sensory_spec is None else str(Path(sensory_spec).resolve()))
     for task in ('3class','4class'):
-        name='robust-linear_temporal'
+        name=inputs[task]['evidence_case']
         if name not in manifest['tasks'][task]['cases']:raise ValueError('Registered TRAIN-selected temporal connector missing')
         result['fixed_evidence_case'][task]=name
-        sensory={key:previous['tasks'][task]['original']['setting'][key] for key in ('gain','contrast','window_ms')}
+        sensory={key:inputs[task][key] for key in ('gain','contrast','window_ms')}
         if history:
             reports=[];bindings=[]
             for stage in history:
@@ -60,6 +80,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('round-id','part'):p.add_argument('--'+name,required=True)
     for name in ('bank','prior-comparison'):p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--start',type=int,default=0);p.add_argument('--count',type=int,default=4);p.add_argument('--history',nargs='*',default=[]);p.add_argument('--include-default',action='store_true')
-    a=p.parse_args();path=prepare(a.round_id,a.part,a.bank,a.prior_comparison,start=a.start,count=a.count,history=a.history,include_default=a.include_default)
+    p.add_argument('--start',type=int,default=0);p.add_argument('--count',type=int,default=4);p.add_argument('--history',nargs='*',default=[]);p.add_argument('--include-default',action='store_true');p.add_argument('--sensory-spec',type=Path)
+    a=p.parse_args();path=prepare(a.round_id,a.part,a.bank,a.prior_comparison,start=a.start,count=a.count,history=a.history,include_default=a.include_default,sensory_spec=a.sensory_spec)
     print(json.dumps(dict(proposals=str(path.resolve()),sha256=sha(path),six_intrinsic_parameters=True,sensory_fixed=True)))

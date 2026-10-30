@@ -13,6 +13,7 @@ from bridge.evidence_capsule import EvidenceCapsule
 from bridge.augmented_evidence import RobustEvidenceModel
 from bridge.temporal_evidence import TemporalEvidenceModel
 from bridge.threshold_data import load_threshold_cache
+from bridge.activation_data import load_activation_test
 from decision.config import WangConfig
 from decision.extended import ExtendedCircuit
 from decision.validation import compare_snapshots
@@ -37,13 +38,20 @@ def sensory_reconstruction(job,capsule):
         model=original if name=='original' else (TemporalEvidenceModel if entry['family']=='linear_temporal' else RobustEvidenceModel).load(path)
         for split in ('test_clean','test_noisy'):
             if name=='original':arrays={n:a[split] for n,a in old['arrays'].items()};samples=old['samples'][split]
+            elif metadata.get('sensory_family')=='frozen_gray_activation':
+                activation_proof=Path(metadata['activation_test_proof'])
+                require(sha(activation_proof)==metadata['activation_test_proof_sha256']==entry['activation_test_proof_sha256'],'Activation TEST source proof changed')
+                data=load_activation_test(activation_proof,task,split,model.representation);arrays=data['arrays'];samples=data['samples'];provenance=data['provenance']
+                require(provenance['checkpoint_sha256']==source['checkpoint_sha256'] and provenance['parameter_sha256']==old['provenance']['parameter_sha256'],'Activation frozen SNN identity differs')
+                require(all(provenance[key]==entry[key]==model.fit_manifest['provenance'][key] for key in ('profile','activation_settings','threshold')),'Activation/model source settings differ')
             else:
                 data=load_threshold_cache(proof,task,entry['threshold'],split);arrays=data['arrays'];samples=data['samples']
             require([(r['source_id'],r['label'],r['noise_level']) for r in samples]==[(r['source_id'],r['label'],r['noise_level']) for r in capsule.samples[split]],'Canonical image/class/noise alignment differs')
             key='regional_sum' if model.representation=='regional_sum' else 'global_sum';actual=model.transform(arrays[key])
             require(np.allclose(actual,capsule.arrays[name][split],rtol=1e-10,atol=1e-12),'Actual mapping does not reconstruct published sensory evidence')
     return dict(original_checkpoint_sha256=source['checkpoint_sha256'],parameter_sha256=old['provenance']['parameter_sha256'],cases=list(capsule.cases),
-        local_bank_manifest_sha256=sha(origin),regenerated_from_original_spike_caches=True)
+        local_bank_manifest_sha256=sha(origin),regenerated_from_verified_spike_caches=True,
+        sensory_family=metadata.get('sensory_family','reference_preprocessing'))
 
 
 def verify(job,saved,root,output):

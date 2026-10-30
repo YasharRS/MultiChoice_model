@@ -18,7 +18,8 @@ def main(a):
         else:raise TimeoutError('Observation timeout; no remote changes/retries')
         if output.exists():raise FileExistsError('Existing verification must be reviewed')
         write(marker,dict(status='running',phase='independent_train_verification_and_sparse_materialization'))
-        subprocess.run([sys.executable,str(ROOT/'tools/collect_noisy_visual_train.py'),'--jobs',str(a.jobs),'--state',str(a.state),'--output',str(output)],check=True,timeout=900)
+        collector='collect_activation_test.py' if a.kind=='activation-test' else 'collect_noisy_visual_train.py'
+        subprocess.run([sys.executable,str(ROOT/'tools'/collector),'--jobs',str(a.jobs),'--state',str(a.state),'--output',str(output)],check=True,timeout=900)
         proof=read(output/'comparison.json');write(marker,dict(status='complete' if proof['status']=='verified' else 'needs_review',
             phase='augmented_train_cache_validation',proof=str((output/'comparison.json').resolve()),tasks={k:v['status'] for k,v in proof['tasks'].items()}));return 0
     except Exception as exc:
@@ -27,5 +28,5 @@ def main(a):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--jobs',type=Path,required=True);p.add_argument('--state',type=Path,required=True);p.add_argument('--seconds',type=int,default=6000)
+    p.add_argument('--jobs',type=Path,required=True);p.add_argument('--state',type=Path,required=True);p.add_argument('--seconds',type=int,default=6000);p.add_argument('--kind',choices=('noisy-train','activation-test'),default='noisy-train')
     raise SystemExit(main(p.parse_args()))

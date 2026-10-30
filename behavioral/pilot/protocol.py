@@ -6,7 +6,7 @@ from .common import NOISES,rank,fingerprint
 
 def contrast(evidence,multiplier):
     e=np.asarray(evidence,dtype=np.float64)
-    if e.ndim!=3 or e.shape[1]!=30 or not np.isfinite(e).all() or np.any(e<0) or multiplier not in (1.,2.):raise ValueError("Invalid causal evidence/contrast")
+    if e.ndim!=3 or e.shape[1]!=30 or not np.isfinite(e).all() or np.any(e<0) or multiplier not in (1.,1.5,2.,3.):raise ValueError("Invalid causal evidence/contrast")
     if multiplier==1:return e.copy()
     mean=e.mean(axis=2,keepdims=True)
     return np.maximum(0,mean+multiplier*(e-mean))

@@ -200,6 +200,8 @@ def account_client(job, timeout=(20, 120)):
 def prepare_job(job):
     directory = Path(job["directory"])
     metadata = json.loads((directory / "kernel-metadata.json").read_text())
+    if not isinstance(metadata.get('title'),str) or not 1<=len(metadata['title'])<=50:
+        raise ValueError('Kaggle notebook title must contain 1 to 50 characters; no submission attempted')
     source_bytes = (directory / metadata["code_file"]).read_bytes()
     if digest(source_bytes) != job["notebook_sha256"]:
         raise RuntimeError("Prepared notebook hash changed")

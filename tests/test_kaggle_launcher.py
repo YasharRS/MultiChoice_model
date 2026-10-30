@@ -11,6 +11,12 @@ import pytest
 from tools import kaggle_parallel_vision as launcher
 
 
+def test_oversized_title_is_rejected_locally_before_source_or_auth(tmp_path):
+    launcher.write_json(tmp_path/'kernel-metadata.json',{'title':'x'*51})
+    with pytest.raises(ValueError,match='1 to 50'):
+        launcher.prepare_job({'directory':str(tmp_path)})
+
+
 @pytest.mark.parametrize("ref", ["owner/slug", "/code/owner/slug", "https://www.kaggle.com/code/owner/slug", "https://kaggle.com/code/owner/slug"])
 def test_kernel_ref_normalization(ref):
     assert launcher.normalize_kernel_ref(ref, "owner/slug") == "owner/slug"
