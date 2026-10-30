@@ -22,6 +22,16 @@ def require(value,message):
 
 
 def verify(job,state,root,output):
+    variant=job.get('circuit_variant','core_runtime_v1')
+    if variant=='extended_runtime_v2':
+        from behavioral.research.extended_plan import make_search_plan
+        from decision.extended import ExtendedCircuit as CircuitParameters
+        gate_cases=('default','mixed_ab','mixed_ba','excitation_only','membrane_only')
+    elif variant=='core_runtime_v1':
+        from behavioral.research.intrinsic_plan import make_search_plan
+        from decision.tunable import CircuitParameters
+        gate_cases=('default','mixed_ab','mixed_ba')
+    else:raise ValueError('Unknown circuit variant')
     task=job['tasks'][0];k=job['n_choices'];prefix='human_outputs/';rows=[]
     summary=dict(task=task,ref=job['kernel_slug'],version=1,status='invalid',errors=[],verified_batches=0,native_trials=0)
     try:
@@ -31,6 +41,9 @@ def verify(job,state,root,output):
         remote=inv.json('remote_job_manifest.json');report=inv.json(prefix+'report.json');expected=dict(job);expected.pop('notebook_sha256',None)
         require(remote['kernel_slug']==job['kernel_slug'] and remote['bundle_sha256']==job['bundle_sha256'] and report['job']==expected,'Exact source/job identity differs')
         require(all(report.get(key) is False for key in ('snn_training','human_fitting','human_data_uploaded','cpu_fallback')) and report['recurrent_fitting'] is True,'Wrong scientific scope')
+        optimized=['w_plus','inhibition_scale','tau_nmda_ms','background_scale']
+        if variant=='extended_runtime_v2':optimized+=['selective_recurrence_scale','excitatory_tau_ms']
+        require(report['optimized_circuit_parameters']==optimized,'Executed search dimensions differ')
         cfg=WangConfig(k,batch_size=20,seed=1729,stim_on_ms=50,stim_off_ms=1050)
         require(report['config']==cfg.to_dict(),'Full circuit/integration configuration differs')
         require(sha(job['bundle_path'])==job['bundle_sha256'],'Immutable bundle changed')
@@ -43,7 +56,7 @@ def verify(job,state,root,output):
         require(gate['passed'] and cpu['passed'] and gate['source_hashes']==cpu['source_hashes'] and gate['batch_size']==2 and gate['full_neurons_per_replica']==2000,'Parameterized CUDA gate/config/source differs')
         require(gate['runtime_parameter_replacement'] is True,'No compiled parameter replacement evidence')
         checks={}
-        for name in ('default','mixed_ab','mixed_ba'):
+        for name in gate_cases:
             spec=cpu['cases'][str(k)]['files'][name+'.npz']
             with np.load(inv.get(code+'validation_evidence/tunable/'+spec['path']),allow_pickle=False) as a:reference={key:a[key] for key in a.files}
             with np.load(inv.get(prefix+'gpu_validation/'+name+'.npz'),allow_pickle=False) as a:actual={key:a[key] for key in a.files}

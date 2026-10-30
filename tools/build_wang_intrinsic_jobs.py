@@ -37,20 +37,34 @@ def previous_costs(round_id,account):
     return used,attempts
 
 
-def build(round_id,part,proposals,selection_root,human_root,cpu_gate):
+def build(round_id,part,proposals,selection_root,human_root,cpu_gate,variant='core_runtime_v1'):
+    if variant=='extended_runtime_v2':
+        from behavioral.research.extended_plan import make_search_plan
+        from decision.extended_validation import source_hashes
+        plan_file='behavioral/research/extended_plan.py'
+    elif variant=='core_runtime_v1':
+        from behavioral.research.intrinsic_plan import make_search_plan
+        from decision.tunable_validation import source_hashes
+        plan_file='behavioral/research/intrinsic_plan.py'
+    else:raise ValueError('Unknown circuit variant')
     proposals,selection_root,human_root,cpu_gate=map(Path,(proposals,selection_root,human_root,cpu_gate))
-    candidates=read(proposals)['candidates'];gate=read(cpu_gate/'report.json')
+    proposed=read(proposals);gate=read(cpu_gate/'report.json')
+    sets=proposed.get('candidates_by_task') or {task:proposed['candidates'] for task in ('3class','4class')}
+    if set(sets)!={'3class','4class'}:raise ValueError('Both task-specific candidate sets are required')
+    if proposed.get('circuit_variant',variant)!=variant:raise ValueError('Proposal and execution circuit variants differ')
     if not gate['passed'] or gate['source_hashes']!=source_hashes():raise ValueError('Missing/current intrinsic CPU numerical proof')
-    if len(candidates)>5:raise ValueError('At most four proposals plus the original circuit per one-hour notebook')
+    if any(not candidates or len(candidates)>5 for candidates in sets.values()):raise ValueError('One to five circuit candidates required per task')
+    costs={account:previous_costs(round_id,account) for account in ('yasharrs','yasharrshahir')}
+    if any(14400-used<900 for used,attempts in costs.values()):raise ValueError('Insufficient round budget before preparing new files')
     run_id=round_id+'-'+part;prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
     if prepared.exists():raise FileExistsError(prepared)
     prepared.mkdir(parents=True);root=ROOT.parent/'work/kaggle_parallel_vision'/run_id
     jobs=[];sources={};boot,execute=notebook_code()
     execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"')
     for k,account,profile in ((3,'yasharrs','yasharrs'),(4,'yasharrshahir','personal')):
-        used,attempts=previous_costs(round_id,account);budget=min(3600,int(14400-used))
+        used,attempts=costs[account];budget=min(3600,int(14400-used))
         if budget<900:raise ValueError('Four-hour account budget has insufficient remaining time')
-        task=f'{k}class';selection_path=selection_root/task/'refined/comparison.json';selection=read(selection_path)
+        task=f'{k}class';candidates=sets[task];selection_path=selection_root/task/'refined/comparison.json';selection=read(selection_path)
         if selection['status']!='complete' or selection['calibration_status']!='converged':raise ValueError('Prior input setting must be converged and locked')
         if selection['binding']['cohort_sha256']!=sha(human_root/'cohort.json') or selection['binding']['trials_sha256']!=sha(human_root/'trials.csv'):raise ValueError('Human source selection differs')
         data,model,frozen=frozen_inputs(ROOT.parent/'work/kaggle_bridge_comparison'/BASE_RUN,task)
@@ -61,7 +75,7 @@ def build(round_id,part,proposals,selection_root,human_root,cpu_gate):
         raw,source=source_bundle(k)
         with zipfile.ZipFile(io.BytesIO(raw)) as a:
             files={name:a.read(name) for name in a.namelist() if name!='source_manifest.json' and not name.startswith('validation_evidence/timed/')}
-        for name in ('behavioral/research/__init__.py','behavioral/research/intrinsic_plan.py','behavioral/research/intrinsic_gpu.py'):files[name]=(ROOT/name).read_bytes()
+        for name in ('behavioral/research/__init__.py','behavioral/research/intrinsic_plan.py','behavioral/research/intrinsic_gpu.py',plan_file):files[name]=(ROOT/name).read_bytes()
         files['validation_evidence/tunable/report.json']=(cpu_gate/'report.json').read_bytes()
         for spec in gate['cases'][str(k)]['files'].values():
             path=cpu_gate/spec['path']
@@ -75,18 +89,20 @@ def build(round_id,part,proposals,selection_root,human_root,cpu_gate):
             for name,value in sorted(files.items()):a.writestr(name,value)
             a.writestr('source_manifest.json',json.dumps(source,sort_keys=True))
         raw=memory.getvalue();bundle=prepared/f'source_K{k}.zip';bundle.write_bytes(raw);sources[str(k)]=source
-        isolated_import_check(raw,prepared/f'isolated_import_K{k}')
+        isolated_import_check(raw,prepared/f'isolated_import_K{k}',extra_modules=('behavioral.research.intrinsic_gpu',
+            'behavioral.research.extended_plan' if variant=='extended_runtime_v2' else 'behavioral.research.intrinsic_plan',
+            'decision.extended_validation' if variant=='extended_runtime_v2' else 'decision.tunable_validation'))
         name=f'wang-fit-{k}c-{part}';folder=prepared/name;folder.mkdir();slug=f'{account}/{name}-{round_id}'
         job=dict(job=name,n_choices=k,account=account,profile=profile,tasks=[task],profiles=['v31_reference'],run_id=run_id,round_id=round_id,
-            stage='research_wang_intrinsic',comparison_stage='wang_intrinsic_search',pilot_stage='intrinsic_search',
+            stage='research_wang_intrinsic',comparison_stage='wang_intrinsic_search',pilot_stage='intrinsic_search',circuit_variant=variant,
             directory=str(folder.resolve()),kernel_slug=slug,expected_version_number=1,expected_input_versions={},
             expected_checkpoint_sha256={task:frozen['checkpoint_sha256']},regional_source=frozen['regional_source'],model_source=frozen['model_source'],
             bundle_path=str(bundle.resolve()),bundle_sha256=sha(bundle),original_reference_sha256=REFERENCE_SHA256,seed=1729,packages=PACKAGES,
             wall_seconds=budget,round_account_budget_seconds=14400,prior_gpu_wall_seconds=used,prior_gpu_attempts=attempts,
             gpu_required=True,requested_machine_shape='NvidiaTeslaP100',scientific_preflight=dict(eligible=True),
             cohort_sha256=sha(human_root/'cohort.json'),selection_sha256=sha(selection_path),proposal_sha256=sha(proposals),
-            plan_builder_sha256=sha(ROOT/'behavioral/research/intrinsic_plan.py'),native_plan=plan,
-            clean_train_probability_bounds={setting['id']:bound},operation='wang_intrinsic_search',family='Wang w_plus / inhibition / NMDA / background',
+            plan_builder_sha256=sha(ROOT/plan_file),native_plan=plan,
+            clean_train_probability_bounds={setting['id']:bound},operation='wang_intrinsic_search',family='Wang w_plus / inhibition / NMDA / background'+(' / selective recurrence / E membrane tau' if variant=='extended_runtime_v2' else ''),
             snn_training=False,human_data_uploaded=False,recurrent_fitting=True,local_observation_fitting=True)
         compressed=base64.b64encode(zlib.compress(json.dumps(job).encode(),9)).decode()
         header='import json,zlib,base64\nJOB=json.loads(zlib.decompress(base64.b64decode('+repr(compressed)+')))\nBUNDLE_BASE64='+repr(base64.b64encode(raw).decode())+'\n'
@@ -113,4 +129,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('round-id','part'):p.add_argument('--'+key,required=True)
     for key in ('proposals','selection-root','human-root','cpu-gate'):p.add_argument('--'+key,type=Path,required=True)
-    a=p.parse_args();print(json.dumps(build(a.round_id,a.part,a.proposals,a.selection_root,a.human_root,a.cpu_gate),indent=2))
+    p.add_argument('--variant',choices=('core_runtime_v1','extended_runtime_v2'),default='core_runtime_v1')
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.part,a.proposals,a.selection_root,a.human_root,a.cpu_gate,a.variant),indent=2))

@@ -41,16 +41,17 @@ raise SystemExit(0 if result.get("status")=="complete" else 2)
     execute=(EXECUTE[:start]+"    worker.write_text("+repr(worker)+")\n"+EXECUTE[end:]).replace("wang_pilot_outputs.zip","human_pilot_outputs.zip")
     ast.parse(boot);ast.parse(execute);return boot,execute
 
-def isolated_import_check(raw,directory):
+def isolated_import_check(raw,directory,extra_modules=()):
     directory=Path(directory).resolve();directory.mkdir(parents=True,exist_ok=False)
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         for name in archive.namelist():
             if not (directory/name).resolve().is_relative_to(directory):raise ValueError("Unsafe source entry")
         archive.extractall(directory)
-    command='''import sys,pathlib
+    command='''import sys,pathlib,importlib,json
 p=pathlib.Path(sys.argv[1]).resolve(); repo=pathlib.Path(sys.argv[2]).resolve()
 sys.path.insert(0,str(p))
 import behavioral.pilot.gpu, bridge.compare_runner, decision.model
+for name in json.loads(sys.argv[3]):importlib.import_module(name)
 for name,module in list(sys.modules.items()):
     filename=getattr(module,"__file__",None)
     if not filename:continue
@@ -60,7 +61,7 @@ for name,module in list(sys.modules.items()):
     assert not (origin.is_relative_to(repo) and not origin.is_relative_to(p)), f"Original repository import: {name}"
 print("ISOLATED_GPU_IMPORTS_PASS")
 '''
-    checked=subprocess.run([sys.executable,"-I","-c",command,str(directory),str(ROOT)],cwd=directory,capture_output=True,text=True,timeout=60)
+    checked=subprocess.run([sys.executable,"-I","-c",command,str(directory),str(ROOT),json.dumps(list(extra_modules))],cwd=directory,capture_output=True,text=True,timeout=60)
     (directory/"import_check.log").write_text(checked.stdout+checked.stderr,encoding="utf-8")
     if checked.returncode or "ISOLATED_GPU_IMPORTS_PASS" not in checked.stdout:raise RuntimeError("Extracted GPU source dependency check failed: "+checked.stderr)
 

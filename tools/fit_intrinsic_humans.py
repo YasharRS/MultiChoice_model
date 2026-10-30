@@ -15,7 +15,7 @@ from behavioral.pilot.comparison import fit_null,null_loss,neural_summary
 from behavioral.research.screen_bank import run
 
 
-def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700):
+def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_result=None):
     human_root,bank_proof,output,benchmark=map(Path,(human_root,bank_proof,output,benchmark))
     output.mkdir(parents=True,exist_ok=True);started=time.monotonic();deadline=started+seconds
     def stamp(phase,**extra):
@@ -54,10 +54,20 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700):
             null_folds.append(dict(grouping=kind,fold=fold,score=score))
     metrics=('total','choice_jsd','time_quantile','confidence_quantile');null={key:float(np.mean([r['score'][key] for r in null_folds])) for key in metrics}
     original=[c for c in valid if c['setting']['id']=='original-circuit'];reference=min(original,key=lambda c:c['aggregate']['total']) if original else None
+    reference_provenance=None
+    if reference is None and reference_result is not None:
+        prior=read(reference_result)
+        if prior['task']!=task or prior['status']!='complete' or prior.get('original') is None:raise ValueError('Prior original-circuit comparator is incomplete')
+        for name in ('cohort_sha256','trials_sha256','folds','observation_sha256','calibration_sha256'):
+            if prior['coverage']['binding'][name]!=protocol['binding'][name]:raise ValueError('Prior comparator uses different human folds or objective')
+        for name in ('gain','contrast','window_ms'):
+            if prior['original']['setting'][name]!=best['setting'][name]:raise ValueError('Original comparator sensory input differs')
+        reference=prior['original'];reference_provenance=dict(path=str(Path(reference_result).resolve()),sha256=sha(reference_result))
     bounds=read(benchmark)['thresholds_95'];accept={key:best['aggregate'][key]<=bounds[key] for key in metrics if key!='total'}
     chosen=[r for r in native if r['candidate']==best['setting']['id'] and r['threshold_hz']==best['threshold_hz']]
     result=dict(schema='intrinsic_wang_human_fit_v1',status='complete',task=task,selected={key:best[key] for key in ('setting','threshold_hz','confidence','aggregate')},
         original=None if reference is None else {key:reference[key] for key in ('setting','threshold_hz','confidence','aggregate')},
+        original_comparator_provenance=reference_provenance,
         noise_only_null=dict(aggregate=null,folds=null_folds),registered_human_bounds={key:bounds[key] for key in metrics},
         within_human_bounds=accept,better_than_null=best['aggregate']['total']<null['total'],
         better_than_original=None if reference is None else best['aggregate']['total']<reference['aggregate']['total'],
@@ -65,6 +75,14 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700):
         native=neural_summary(chosen,k),coverage=protocol,bank_sha256=sha(bank_proof),benchmark_sha256=sha(benchmark),
         wall_seconds=time.monotonic()-started,goal_achieved=False,
         remaining='Full noisy stimulus coverage, repeated independent neural trials, confidence relationships and final all-20 refit still required.')
+    if deadline-time.monotonic()>10:
+        from behavioral.research.selected_report import refit_selected
+        stamp('selected_pooled_observation_refit')
+        pooled=refit_selected(human_root,bank_proof,result,output,deadline=deadline,
+            progress=lambda detail:stamp('selected_pooled_observation_refit',**detail))
+        result['pooled_refit']=dict(path=str((output/'pooled_refit.json').resolve()),status=pooled['status'],human_trials=pooled['human_trials'],full_human_trials=pooled['full_human_trials'])
+    else:result['pooled_refit']=dict(status='not_run_budget')
+    result['wall_seconds']=time.monotonic()-started
     write(output/'result.json',result);write(output/'progress.json',dict(status='complete',task=task,selected=best['setting']['id'],wall_seconds=result['wall_seconds']))
     return result
 
@@ -73,8 +91,9 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('human-root','bank-proof','output','benchmark'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--task',choices=('3class','4class'),required=True);p.add_argument('--seconds',type=float,default=2700)
+    p.add_argument('--reference-result',type=Path)
     a=p.parse_args()
-    try:r=fit_task(a.human_root,a.bank_proof,a.task,a.output,a.benchmark,a.seconds)
+    try:r=fit_task(a.human_root,a.bank_proof,a.task,a.output,a.benchmark,a.seconds,a.reference_result)
     except Exception as exc:
         write(a.output/'progress.json',dict(status='failed_or_incomplete',task=a.task,error=type(exc).__name__+': '+str(exc)));raise
     print(json.dumps(dict(status=r['status'],task=a.task,selected=r.get('selected'),initial_criteria_met=r.get('initial_criteria_met'))))

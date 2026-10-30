@@ -17,8 +17,12 @@ def main(a):
             if (destination/'result.json').is_file() and read(destination/'result.json').get('status')=='complete':continue
             destination.mkdir(parents=True,exist_ok=True);stream=(destination/'worker.log').open('w');streams.append(stream)
             benchmark=a.benchmark_root/task/'refined/human_benchmark.json'
-            processes.append(subprocess.Popen([str(a.python_fit),'-u',str(ROOT/'tools/fit_intrinsic_humans.py'),'--human-root',str(a.human_root),'--bank-proof',str(proof),
-                '--task',task,'--output',str(destination),'--benchmark',str(benchmark),'--seconds','2700'],stdout=stream,stderr=subprocess.STDOUT,env=environment))
+            command=[str(a.python_fit),'-u',str(ROOT/'tools/fit_intrinsic_humans.py'),'--human-root',str(a.human_root),'--bank-proof',str(proof),
+                '--task',task,'--output',str(destination),'--benchmark',str(benchmark),'--seconds','2700']
+            if a.reference_stage and part==a.part:
+                previous=ROOT.parent/'work/iterative_human_fit'/jobs['round_id']/'cpu'/task/a.reference_stage/'result.json'
+                command+=['--reference-result',str(previous)]
+            processes.append(subprocess.Popen(command,stdout=stream,stderr=subprocess.STDOUT,env=environment))
         write(status_path,dict(status='running',phase='pooled_cv_'+part,pids=[p.pid for p in processes]))
         limits=time.monotonic()+2820
         try:
@@ -53,6 +57,13 @@ def main(a):
     else:
         write(status_path,dict(status='running',phase='independent_raw_neural_verification'))
         subprocess.run([str(a.python_fit),str(ROOT/'tools/collect_wang_intrinsic.py'),'--jobs',str(a.jobs),'--state',str(a.state),'--output',str(output)],check=True)
+    if a.wait_for_postprocess:
+        while time.monotonic()-started<a.seconds:
+            dependency=read(a.wait_for_postprocess)
+            if dependency['status']=='complete':break
+            if dependency['status'] in ('needs_review','waiting_timeout'):raise ValueError('Previous local stage needs review; no extra fit processes started')
+            write(status_path,dict(status='waiting',phase='previous_local_fit_processes',dependency=str(a.wait_for_postprocess)));time.sleep(10)
+        else:raise TimeoutError('Previous fitting stage did not finish in the observation window')
     if not fit_pair(output/'comparison.json',a.part):return 2
     write(status_path,dict(status='complete',phase='local_calibration_finished'));return 0
 
@@ -60,5 +71,6 @@ def main(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('jobs','state','python-fit','human-root','benchmark-root'):p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--part',required=True);p.add_argument('--seconds',type=int,default=9000);p.add_argument('--reference-proof',type=Path);a=p.parse_args()
+    p.add_argument('--part',required=True);p.add_argument('--seconds',type=int,default=9000);p.add_argument('--reference-proof',type=Path)
+    p.add_argument('--reference-stage');p.add_argument('--wait-for-postprocess',type=Path);a=p.parse_args()
     raise SystemExit(main(a))

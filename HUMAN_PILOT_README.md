@@ -1,5 +1,12 @@
 # Frozen Vision → full Wang human-fitting pilot
 
+The fixed-circuit protocol below describes the original historical pilot.
+The subsequent user-authorized pooled study reuses all 20 subjects per task,
+uses five source folds and five subject folds internally, and explicitly fits
+intrinsic Wang parameters as described at the end of this document. Its GPU
+budget is four hours per account per round, at most one hour per notebook,
+including failed attempts and a five-minute saving reserve.
+
 This pilot keeps the SNN, reference preprocessing, clean-TRAIN connector weights,
 and all recurrent Wang parameters fixed. Each GPU batch contains 20 independent
 2,000-neuron circuits, with 0.1 ms Euler updates and float64 state. Human choices,
@@ -113,3 +120,40 @@ visual TEST images have already been inspected diagnostically, and the two SNN
 checkpoints have different training histories; report these predictive limits.
 Poor or incomplete outcomes are retained. SNN retraining or recurrent fitting is
 a later decision after this pilot report.
+
+## Intrinsic Wang optimization
+
+`tools/build_wang_intrinsic_jobs.py` runs full spiking circuits with frozen
+original Conv1–3 and clean-TRAIN connectors. Circuit changes are actual compiled
+neuron/synapse parameters, not changes to observation calibration.
+
+The first eight Sobol candidates vary `w_plus` (1.4–1.9), inhibition scale
+(0.75–1.25), NMDA decay (75–150 ms) and background rate scale (0.85–1.15).
+The separately validated `extended_runtime_v2` also varies selective recurrent
+gain (0.35–1.15) and excitatory membrane tau (10–40 ms). Selective gain scales
+both within- and between-pool recurrent AMPA/NMDA input to selective excitatory
+cells. It leaves nonselective targets unchanged. This is an explicit model
+variant; original source, references, caches and submitted bundles are retained.
+
+Both variants retain 2,000 neurons, 20 independent replicas, 0.1 ms Euler,
+float64, 0.5 ms recurrent delay and the original refractory/nonlinear NMDA
+mechanisms. Default parameters reproduce the original network. CPU replay,
+dense-graph comparisons and isolated-replica checks precede submission. Each
+GPU job independently verifies numerical parity and runtime parameter replacement
+before simulating image evidence. Background crossings gate readout thresholds.
+
+`tools/propose_wang_intrinsic.py` proposes separate task-specific Bayesian batches
+from completed, independently verified and preserved CV histories. A Gaussian
+process proposes candidates only: every reported neural result comes from the
+full circuit. Existing four-parameter observations enter the extended search
+with selective gain 1 and membrane tau 20 ms; extended circuits cannot silently
+be projected back into four dimensions. Human folds, sensory settings and
+calibration objectives must match throughout a search history.
+
+Selection uses internal source-image and subject CV. Selected observation
+parameters are subsequently refit on all 20 people for the covered images, with
+image-level confidence/accuracy/time relationships reported separately from
+distributional agreement. Search subsets are not full-stimulus confirmation,
+Sobol report-noise samples are not neural repeats, and this reused population
+is not an independent final human test. Success requires all registered
+behavioral components, full coverage and repeated native confirmation.

@@ -93,10 +93,10 @@ def snapshot(round_id,root=ROOT,memory=None):
     for task in ('3class','4class'):
         base=Path(root).parent/'work/iterative_human_fit'/round_id/'cpu'/task
         candidates=[base/phase/'progress.json' for phase in ('refined','coarse')]
-        candidates+=sorted(base.glob('s*/*/progress.json'),key=lambda p:p.stat().st_mtime,reverse=True)
+        candidates+=list(base.glob('s*/progress.json'))+list(base.glob('s*/*/progress.json'))+list(base.glob('full-reference/progress.json'))
         for path in sorted((p for p in candidates if p.is_file()),key=lambda p:p.stat().st_mtime,reverse=True):
             try:
-                p=json.loads(path.read_text());p.update(task=task,stage=path.parent.name);local.append(p);break
+                p=json.loads(path.read_text());p.update(task=task,stage=str(path.parent.relative_to(base)));local.append(p);break
             except (OSError,ValueError):pass
     return dict(round_id=round_id,rows=rows,local=local,updated_at=now)
 
@@ -117,7 +117,7 @@ def render(value,plain=False):
         for row in value['rows']:
             backup=row.get('backup',{});version='v'+str(row['version']) if row.get('version') else '—';print(f"\n{row['account']} | {row['role']} | {version} | {row['status']}\n  {row['stage_line']}\n  {gpu_label(row)}")
             print(f"  Backup {backup.get('downloaded_files',0)}/{backup.get('available_files',0)} published files | {row.get('url','')}")
-        for p in value['local']:print(f"LOCAL {p['task']} | {p['stage']} | {p['status']} | {p.get('cases_done',0)} cases")
+        for p in value['local']:print(f"LOCAL {p['task']} | {p['stage']} | {p['status']} | {p.get('phase',str(p.get('cases_done',0))+' cases')}")
         return
     from rich.console import Console
     from rich.table import Table
@@ -134,7 +134,7 @@ def render(value,plain=False):
         table.add_row(account,row['role']+'\n'+row['stage_line'],row['status'],gpu_label(row),
             f"{backup.get('downloaded_files',0)}/{backup.get('available_files',0)} published files")
     console.print(table)
-    for p in value['local']:console.print(f"Local behavior fit: {p['task']} / {p['stage']} — {p['status']}, {p.get('cases_done',0)} cases")
+    for p in value['local']:console.print(f"Local behavior fit: {p['task']} / {p['stage']} — {p['status']}, {p.get('phase',str(p.get('cases_done',0))+' cases')}")
 
 def loop(round_id,args,root=ROOT):
     memory=SnapshotMemory()

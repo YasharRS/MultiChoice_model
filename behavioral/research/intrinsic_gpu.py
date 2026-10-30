@@ -16,7 +16,10 @@ from decision.config import WangConfig
 
 def child_evaluate(payload):
     import brian2 as br
-    from decision.tunable import build_tunable_network as build_network,CircuitParameters
+    if payload['job'].get('circuit_variant','core_runtime_v1')=='extended_runtime_v2':
+        from decision.extended import build_extended_network as build_network,ExtendedCircuit as CircuitParameters
+    else:
+        from decision.tunable import build_tunable_network as build_network,CircuitParameters
     from decision.inputs import RateSchedule
     from decision.readout import causal_rates,threshold_readout
     from decision.runner import _array_payload
@@ -84,9 +87,14 @@ def run_stage(job,inputs,output,deadline,validation_dir):
     root=Path(output);root.mkdir(parents=True,exist_ok=True)
     if any(root.iterdir()):raise FileExistsError(root)
     cfg=WangConfig(job['n_choices'],batch_size=20,seed=1729,stim_on_ms=50,stim_off_ms=1050)
+    variant=job.get('circuit_variant','core_runtime_v1')
+    if variant not in ('core_runtime_v1','extended_runtime_v2'):raise ValueError('Unknown intrinsic circuit variant')
+    validation_module='decision.extended_validation' if variant=='extended_runtime_v2' else 'decision.tunable_validation'
+    optimized=['w_plus','inhibition_scale','tau_nmda_ms','background_scale']
+    if variant=='extended_runtime_v2':optimized+=['selective_recurrence_scale','excitatory_tau_ms']
     report=dict(schema='intrinsic_wang_gpu_report_v1',status='starting',job=job,config=cfg.to_dict(),snn_training=False,
         recurrent_fitting=True,human_fitting=False,human_data_uploaded=False,cpu_fallback=False,
-        optimized_circuit_parameters=['w_plus','inhibition_scale','tau_nmda_ms','background_scale'])
+        optimized_circuit_parameters=optimized,circuit_variant=variant)
     started=time.monotonic()
     def supervise(command,mode,limit):
         env=dict(os.environ,PYTHONPATH=str(Path(__file__).resolve().parents[2])+os.pathsep+os.environ.get('PYTHONPATH',''))
@@ -113,11 +121,23 @@ def run_stage(job,inputs,output,deadline,validation_dir):
         payload=dict(job=job,config=asdict(cfg),root=str(root),source=str(source),inputs=str(inputs),work_deadline=deadline-300)
         write(root/'payload.json',payload);write(root/'report.json',report)
         progress(root,'gpu_validation',condition='runtime Wang parameter / CPU-CUDA / isolated replica gate')
-        code=supervise([sys.executable,'-u','-m','decision.tunable_validation','--output',str(root/'gpu_validation'),
+        code=supervise([sys.executable,'-u','-m',validation_module,'--output',str(root/'gpu_validation'),
             '--reference',str(validation_dir),'--k',str(cfg.n_choices)],'validate',min(deadline-300,time.monotonic()+600))
         gate=read(root/'gpu_validation/report.json') if (root/'gpu_validation/report.json').exists() else {}
         report['gpu_validation']=gate
         if code or not gate.get('passed'):raise RuntimeError('Parameterized full Wang CUDA gate failed')
+        # Compiled gate intermediates are disposable build products. Keep the
+        # numerical NPZ fixtures/reports/logs, and move only the compiler cache
+        # outside working outputs so later stages do not publish ~800 redundant
+        # generated files per job. Previously submitted publications are intact.
+        import shutil
+        generated=(root/'gpu_validation/cuda_build').resolve()
+        expected=(root/'gpu_validation').resolve()
+        if generated.is_dir() and generated.parent==expected:
+            cache=Path('/kaggle/temp/intrinsic_gate_cache')/(job['job']+'-'+str(os.getpid()))
+            cache.parent.mkdir(parents=True,exist_ok=True)
+            if cache.exists():raise FileExistsError('Gate build cache destination already exists')
+            shutil.move(str(generated),str(cache));report['temporary_gate_build_cache']=str(cache)
         exitcode=supervise([sys.executable,'-u','-m','behavioral.research.intrinsic_gpu','--payload',str(root/'payload.json')],'evaluate',deadline-300)
         result=read(root/'result.json') if (root/'result.json').exists() else {}
         report.update(result=result,worker_exit_code=exitcode,status=result.get('status','failed'))

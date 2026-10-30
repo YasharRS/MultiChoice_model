@@ -33,3 +33,22 @@ def test_acquisition_proposes_distinct_in_domain_full_neural_candidates(tmp_path
 def test_different_human_folds_cannot_be_mixed_in_optimization_history(tmp_path):
     path,_=report(tmp_path);value=json.loads(path.read_text());value['binding']['cohort_sha256']='different';second=tmp_path/'changed.json';second.write_text(json.dumps(value))
     with pytest.raises(ValueError,match='different human folds'):observations([path,second])
+
+
+def test_extended_search_preserves_original_history_and_proposes_all_six_parameters(tmp_path):
+    from behavioral.research.extended_plan import PARAMETER_ORDER as order,BOUNDS as bounds
+    path,_=report(tmp_path);history,_=observations([path],variant='extended_runtime_v2')
+    assert all(r['circuit']['selective_recurrence_scale']==1. and r['circuit']['excitatory_tau_ms']==20. for r in history)
+    result=propose([path],count=2,variant='extended_runtime_v2')
+    assert result['circuit_variant']=='extended_runtime_v2' and len(result['parameter_order'])==6
+    for candidate in result['candidates']:
+        values=np.array([candidate['circuit'][key] for key in order])
+        assert np.all(values>=bounds[:,0]) and np.all(values<=bounds[:,1])
+    assert any(c['circuit']['selective_recurrence_scale']!=1. for c in result['candidates'])
+    value=json.loads(path.read_text());value['cases'][0]['setting']['circuit']=result['candidates'][0]['circuit'];path.write_text(json.dumps(value))
+    with pytest.raises(ValueError,match='cannot be projected'):observations([path])
+
+
+def test_changed_sensory_input_is_not_mistaken_for_intrinsic_improvement(tmp_path):
+    path,_=report(tmp_path);value=json.loads(path.read_text());value['cases'][1]['setting']['gain']=16.;path.write_text(json.dumps(value))
+    with pytest.raises(ValueError,match='different sensory input'):observations([path])
