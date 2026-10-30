@@ -36,6 +36,7 @@ def prepare(round_id,part,bank,start=0,count=4,include_reference=False,history=(
                 if fit['status'] not in ('complete','no_fittable_circuit_candidate') or fit.get('bank_sha256',sha(proof))!=sha(proof) or data['binding']['bank_sha256']!=sha(proof):raise ValueError('Joint human CV/native lineage differs')
                 endpoint=next(j for j in verified['jobs'] if j['task']==task)
                 if sha(endpoint['endpoint_path'])!=endpoint['endpoint_sha256'] or data['binding']['endpoint_sha256']!=endpoint['endpoint_sha256']:raise ValueError('Joint acquisition endpoint payload changed')
+                if data['binding'].get('threshold_eligibility')!=endpoint['threshold_eligibility']:raise ValueError('Joint human report changed its measured native control gate')
                 jobs=ROOT/'dist/kaggle_parallel_vision'/(round_id+'-'+stage)/'jobs_manifest.json'
                 if sha(jobs)!=read(native)['jobs_manifest_sha256']:raise ValueError('Joint native submission manifest changed')
                 if any(j['evidence_origin_manifest_sha256']!=sha(bank/'manifest.json') for j in read(jobs)['jobs']):raise ValueError('Joint history changed its frozen sensory bank')
