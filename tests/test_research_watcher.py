@@ -65,12 +65,12 @@ def test_retained_exact_version_progress_survives_empty_or_replayed_live_stream(
     sample=dict(ref=job['kernel_slug'],version_number=1,measured_at=now.isoformat(),gpus=[dict(index=0,utilization_percent=87,memory_used_bytes=1024**2)])
     later=dict(phase='intrinsic_search',measured_at=now.isoformat(),batches_done=12,batches_total=60)
     earlier=dict(later,measured_at=(now-timedelta(seconds=10)).isoformat(),batches_done=10)
-    log.write_text(json.dumps(dict(schema='vision_live_log_backup_v1',source='kaggle_exact_version_log_stream',ref=job['kernel_slug'],version_number=1,
-        events=[dict(data='WANG_GPU '+json.dumps(sample)),dict(data='WANG_PROGRESS '+json.dumps(later))])))
+    log.write_text(json.dumps(dict(schema='vision_live_log_backup_v1',source='kaggle_exact_version_log_stream',ref=job['kernel_slug'],version_number=1,note='بررسی 🧠',
+        events=[dict(data='WANG_GPU '+json.dumps(sample)),dict(data='WANG_PROGRESS '+json.dumps(later))]),ensure_ascii=False),encoding='utf-8-sig')
     inventory.write_text(json.dumps(dict(ref=job['kernel_slug'],version_number=1,live_log_backup=dict(manifest_path=str(log)))))
     value=watch.enrich(dict(status='RUNNING',all_lines=['WANG_PROGRESS '+json.dumps(earlier)]),entry,now)
     assert value['gpu_fresh'] and '12/60' in value['stage_line']
-    value=json.loads(log.read_text());value['version_number']=2;log.write_text(json.dumps(value))
+    value=json.loads(log.read_text(encoding='utf-8-sig'));value['version_number']=2;log.write_text(json.dumps(value),encoding='utf-8-sig')
     assert not watch.enrich(dict(status='RUNNING',all_lines=[]),entry,now)['gpu_fresh']
 
 

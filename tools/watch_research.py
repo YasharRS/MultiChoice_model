@@ -43,11 +43,11 @@ def retained_lines(entry):
     """Exact-version captured logs survive a short/empty live stream read."""
     root=entry['state_path'].parent
     try:
-        value=json.loads((root/'artifact_inventory'/(entry['job']['job']+'.json')).read_text())
+        value=json.loads((root/'artifact_inventory'/(entry['job']['job']+'.json')).read_text(encoding='utf-8-sig'))
         if value.get('ref')!=entry['job']['kernel_slug'] or value.get('version_number')!=1:return []
         p=Path(value['live_log_backup']['manifest_path']).resolve()
         if not p.is_relative_to(root.resolve()):return []
-        log=json.loads(p.read_text())
+        log=json.loads(p.read_text(encoding='utf-8-sig'))
         if log.get('schema')!='vision_live_log_backup_v1' or log.get('source')!='kaggle_exact_version_log_stream' or log.get('ref')!=entry['job']['kernel_slug'] or log.get('version_number')!=1:return []
         return [line for event in log.get('events',[]) for line in event.get('data','').splitlines()]
     except (OSError,ValueError,KeyError,TypeError):return []
