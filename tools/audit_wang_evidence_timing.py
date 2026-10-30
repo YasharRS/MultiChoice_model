@@ -21,21 +21,34 @@ def integral_choice(e,boundaries,stop):
         integrated_hz_ms=scores.tolist(),window_fraction=float(exposure.sum()/(boundaries[-1]-boundaries[0])))
 
 
-def audit(jobs,proof,output):
+def audit(jobs,proof,output,selected_fits=()):
     jobs,proof,output=map(Path,(jobs,proof,output))
     if output.exists():raise FileExistsError('Keep timing diagnostics immutable')
     manifest=read(jobs);bank=read(proof)
-    if bank['status']!='verified' or bank['jobs_manifest_sha256']!=sha(jobs):raise ValueError('Exact verified native bank required')
+    if bank['status']!='verified':raise ValueError('Exact verified native bank required')
+    native=read(bank['native_source_proof']) if 'native_source_proof' in bank else bank
+    if native is not bank and (sha(bank['native_source_proof'])!=bank['native_source_proof_sha256'] or native['status']!='verified'):
+        raise ValueError('Gated readout/native proof lineage differs')
+    if native['jobs_manifest_sha256']!=sha(jobs):raise ValueError('Exact verified native jobs required')
+    selected={}
+    for path in selected_fits:
+        fitted=read(path);refined=read(Path(path).parent/'refined/comparison.json')
+        if fitted['status']!='complete' or fitted['bank_sha256']!=sha(proof) or refined['binding']['bank_sha256']!=sha(proof):raise ValueError('Selected native fit lineage differs')
+        if fitted['task'] in selected:raise ValueError('Duplicate selected task fit')
+        selected[fitted['task']]={(c['setting']['id'],c['threshold_hz']) for c in refined['cases'] if c.get('status')=='converged'}
     result=dict(schema='wang_evidence_timing_audit_v1',status='complete',tasks={},native_bank_sha256=sha(proof),code_sha256=sha(__file__),
         retraining=False,parameters_selected=False,visual_test_labels_scope='Diagnostic localization only; no visual map or circuit is trained/selected by this audit',
-        scope='Integrated additional sensory drive is a diagnostic comparator, not proof of the universal information in the SNN. One native path/image is insufficient for precise image choice probabilities.')
+        scope='Integrated additional sensory drive is a diagnostic comparator, not proof of the universal information in the SNN. One native path/image is insufficient for precise image choice probabilities.',
+        readout_views_are_not_neural_repetitions=True,selected_fit_sha256={str(p):sha(p) for p in selected_fits})
     for job in manifest['jobs']:
         task=job['tasks'][0];entry=next(j for j in bank['jobs'] if j['task']==task)
+        if selected and task not in selected:continue
         if entry['status']!='verified' or sha(entry['endpoint_path'])!=entry['endpoint_sha256']:raise ValueError('Neural readouts changed')
         source=Path(job['evidence_origin_manifest'])
         if sha(source)!=job['evidence_origin_manifest_sha256']:raise ValueError('Fixed evidence bank changed')
         capsule=EvidenceCapsule(source.parent,sha(source),task,job['expected_checkpoint_sha256'][task]);groups=defaultdict(list)
         for row in read_endpoints(entry['endpoint_path']):
+            if selected and (row['candidate'],row['threshold_hz']) not in selected[task]:continue
             if row['phase'] in ('background_control','rotating_control','repeat_check') or row['noise_level']<=0:continue
             setting=row['setting'];e=contrast(capsule.evidence(setting['evidence_case'],row)[None],setting['contrast'])[0]*capsule.gain_hz(setting['evidence_case'],setting['gain'])
             boundaries=np.rint(np.linspace(50,50+setting['window_ms'],31)/.1)*.1;full=integral_choice(e,boundaries,boundaries[-1]);valid=not row['tie'] and not row['timeout'] and row['choice']>=0
@@ -60,4 +73,5 @@ def audit(jobs,proof,output):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('jobs','proof','output'):p.add_argument('--'+name,type=Path,required=True)
-    a=p.parse_args();r=audit(a.jobs,a.proof,a.output);print(json.dumps(dict(status=r['status'],tasks={task:len(values) for task,values in r['tasks'].items()})))
+    p.add_argument('--selected-fits',nargs='*',type=Path,default=[])
+    a=p.parse_args();r=audit(a.jobs,a.proof,a.output,a.selected_fits);print(json.dumps(dict(status=r['status'],tasks={task:len(values) for task,values in r['tasks'].items()})))
