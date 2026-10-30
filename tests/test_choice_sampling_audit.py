@@ -1,7 +1,7 @@
 """The hypothetical sampling audit must retain the registered JS definition."""
 import numpy as np
 import pytest
-from tools.audit_choice_sampling import sampling_errors
+from tools.audit_choice_sampling_coupling import sampling_errors
 
 
 def test_deterministic_per_image_choices_have_zero_sampling_discrepancy():
