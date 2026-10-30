@@ -162,6 +162,7 @@ def fit_task(human_root,bank_proof,task,output,benchmark,*,seconds=2700,role='re
         better_than_original=None if comparator is None else case['aggregate']['total']<comparator['aggregate']['total'],
         registered_human_bounds=limits,benchmark_sha256=sha(benchmark),native=neural_summary(native,k),
         initial_criteria_met=False,goal_achieved=False,independent_final_test=False,
+        interpretation='Summary matching of the same20 subjects, not an exact image likelihood or a fresh population test. Neural latency is not a human timer. Three-class robust and four-class historical SNN weights have different training histories.',
         remaining='Matched reference/candidate evidence, held-out confidence relationships and separate human/native uncertainty remain required.')
     result['initial_criteria_met']=bool(role=='candidate' and all(within.values()) and result['better_than_null'] and result['better_than_original'])
     stamp('all20_observation_refit')
@@ -198,6 +199,7 @@ if __name__=='__main__':
             result=fit_task(args.human_root,args.bank_proof,args.task,args.output,args.benchmark,
                 seconds=args.seconds,role=args.role,reference_fit=args.reference_fit)
     except Exception as exc:
-        write(args.output/'progress.json',dict(status='failed_or_incomplete',task=args.task,error=type(exc).__name__+': '+str(exc)))
+        if not isinstance(exc,FileExistsError):
+            write(args.output/'progress.json',dict(status='failed_or_incomplete',task=args.task,error=type(exc).__name__+': '+str(exc)))
         raise
     print({'status':result['status'],'task':args.task,'initial_criteria_met':result.get('initial_criteria_met')})

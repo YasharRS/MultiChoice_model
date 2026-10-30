@@ -62,3 +62,11 @@ def test_partial_or_inconsistent_paths_never_pass_full_data_acceptance(tmp_path,
         value['jobs'][0]['endpoint_sha256']=sha(merged)
     write(proof,value)
     with pytest.raises(ValueError):fitting.checked_inputs(human,proof,'3class')
+
+
+def test_an_existing_fit_output_is_preserved_before_any_input_or_parameter_work(tmp_path):
+    output=tmp_path/'keep-fit';write(output/'progress.json',dict(status='complete'))
+    before=sha(output/'progress.json')
+    with pytest.raises(FileExistsError):
+        fitting.fit_task(tmp_path/'unused-human',tmp_path/'unused-bank','3class',output,tmp_path/'unused-benchmark')
+    assert sha(output/'progress.json')==before
