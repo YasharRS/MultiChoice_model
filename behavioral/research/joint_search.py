@@ -178,12 +178,16 @@ def propose(reports,capsule,count=4,start=8,control_prior=()):
             domain=domain_check(candidate)
             if domain['valid']:candidate['rate_constraint']=domain;pool.append(candidate)
         for dimension_index,key in enumerate(PARAMETER_ORDER):
-            for fraction in (-.15,-.05,.05,.15):
-                circuit=dict(anchor['setting']['circuit']);value=circuit[key]+fraction*np.ptp(BOUNDS[dimension_index])
+            base_value=anchor['setting']['circuit'][key]
+            variants=[(base_value+fraction*np.ptp(BOUNDS[dimension_index]),'one_intrinsic_parameter_perturbation') for fraction in (-.15,-.05,.05,.15)]
+            variants.append((getattr(ExtendedCircuit(),key),'one_intrinsic_parameter_restored_to_reference'))
+            for value,kind in variants:
                 if not BOUNDS[dimension_index,0]<=value<=BOUNDS[dimension_index,1]:continue
+                if np.isclose(value,base_value,rtol=0,atol=1e-12):continue
+                circuit=dict(anchor['setting']['circuit'])
                 circuit[key]=value;candidate=dict(anchor['setting'],id=f'joint-{start:02d}',
                     circuit=ExtendedCircuit.from_dict(circuit).to_dict(),
-                    proposal_pool='one_intrinsic_parameter_perturbation',anchor_physical_candidate=anchor['id'],changed_intrinsic_parameter=key)
+                    proposal_pool=kind,anchor_physical_candidate=anchor['id'],changed_intrinsic_parameter=key)
                 domain=domain_check(candidate)
                 if domain['valid']:candidate['rate_constraint']=domain;pool.append(candidate)
     if len(pool)<count:raise ValueError('Insufficient physically valid acquisition points')
