@@ -54,11 +54,13 @@ def locked_fit(path,task,base,component='selected'):
     return chosen,value
 
 
-def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_index,shard_count,*,repeats=10,neural_seed=20261031,scope='full',component='selected'):
+def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_index,shard_count,*,repeats=10,neural_seed=20261031,scope='full',component='selected',attempt_tag=None):
     if scope not in ('full','search_subset'):raise ValueError('Explicit full or search_subset scope required')
     subset=scope=='search_subset'
     if account not in ('yasharrs','yasharrshahir','yshahir','thisisyrs'):raise ValueError('Unknown isolated account')
     if not round_id or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789' for c in round_id):raise ValueError('Invalid confirmation round')
+    if attempt_tag is not None and (not 1<=len(attempt_tag)<=8 or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789' for c in attempt_tag)):
+        raise ValueError('Explicit short alphanumeric attempt tag required; existing versions remain immutable')
     base_jobs,fit_result,bank_proof=map(Path,(base_jobs,fit_result,bank_proof));parent=read(base_jobs)
     base=next(j for j in parent['jobs'] if j['tasks']==[task]);k=int(task[0])
     if round_id==base['round_id']:raise ValueError('Confirmation needs its own recorded phase, retaining previous costs')
@@ -103,7 +105,8 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
         files[name]=(ROOT/name).read_bytes()
     tag='subset' if subset else 'full'
     model_tag='' if component=='selected' else '-reference'
-    part=f'{tag}{model_tag}-{k}c-s{shard_index}';run_id=round_id+'-'+part;prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
+    suffix='-'+attempt_tag if attempt_tag is not None else ''
+    part=f'{tag}{model_tag}-{k}c-s{shard_index}'+suffix;run_id=round_id+'-'+part;prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
     if prepared.exists():raise FileExistsError('Never replace a prepared confirmation shard')
     prepared.mkdir(parents=True);work=ROOT.parent/'work/kaggle_parallel_vision'/run_id
     source=copy.deepcopy(source);source.update(files={n:hashlib.sha256(v).hexdigest() for n,v in sorted(files.items())},contains_human_data=False,human_outcomes_included=False)
@@ -124,7 +127,7 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
         confirmation_is_new_parameter_search=False,repeated_scope=scope,source_component=component,
         full_stimulus_evaluation=not subset,subset_source_ids=source_ids,goal_complete=False)
     write(work/'evaluation_lock.json',lock);lock_sha=sha(work/'evaluation_lock.json')
-    name=f'wang-{tag}{model_tag}-{k}c-s{shard_index}';folder=prepared/name;folder.mkdir();slug=account+'/'+name+'-'+round_id
+    name=f'wang-{tag}{model_tag}-{k}c-s{shard_index}'+suffix;folder=prepared/name;folder.mkdir();slug=account+'/'+name+'-'+round_id
     job=copy.deepcopy(base)
     for key in ('proposal_sha256','parameter_order','search_bounds','notebook_sha256','preflight','model_source'):job.pop(key,None)
     job.update(job=name,account=account,profile=profile,run_id=run_id,round_id=round_id,directory=str(folder.resolve()),kernel_slug=slug,
@@ -135,6 +138,7 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
         new_round_reason='Fresh native-stream '+('internal-subset sampling diagnostic' if subset else 'full-coverage confirmation')+'; circuit, connector and readout already locked. Previous fitting/search costs retained.',
         recurrent_fitting=False,decision_readout=lock['readout'],locked_confidence_kind=chosen['confidence'],evaluation_lock_sha256=lock_sha,
         confirmation_forecast_seconds=forecast,stimulus_envelope_ms=50+setting['window_ms'])
+    if attempt_tag is not None:job['confirmation_attempt_tag']=attempt_tag
     # Per-shard identity and allocation must not change the shared model lock.
     if 'mapping_sha256' in setting and setting['mapping_sha256']!=case['mapping_sha256']:raise ValueError('Mapping changed')
     ref=account+f'/wang-source-{k}c-'+job['bundle_sha256'][:12]
@@ -164,4 +168,5 @@ if __name__=='__main__':
     p.add_argument('--repeats',type=int,default=10);p.add_argument('--neural-seed',type=int,default=20261031)
     p.add_argument('--scope',choices=('full','search_subset'),default='full')
     p.add_argument('--component',choices=('selected','original'),default='selected')
-    a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.fit_result,a.bank_proof,a.task,a.account,a.profile,a.shard_index,a.shard_count,repeats=a.repeats,neural_seed=a.neural_seed,scope=a.scope,component=a.component)))
+    p.add_argument('--attempt-tag',help='Distinct immutable preparation; needs a new manual scientific review and includes all prior same-round account costs')
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.fit_result,a.bank_proof,a.task,a.account,a.profile,a.shard_index,a.shard_count,repeats=a.repeats,neural_seed=a.neural_seed,scope=a.scope,component=a.component,attempt_tag=a.attempt_tag)))

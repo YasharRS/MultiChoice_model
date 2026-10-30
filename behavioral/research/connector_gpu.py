@@ -38,11 +38,11 @@ def child_evaluate(payload):
     from decision.runner import _array_payload
     root=Path(payload['root']);job=payload['job'];plan=job['native_plan'];validate_plan(plan)
     if job['sensory_kind']!='prepared_evidence_capsule' or job['circuit_variant']!='extended_runtime_v2':raise ValueError('Explicit robust evidence/full extended Wang required')
-    cfg=WangConfig(**payload['config']);task=f'{cfg.n_choices}class';spec=job['evidence_capsule']
+    cfg=WangConfig(**payload['config']);task=f'{cfg.n_choices}class';capsule_spec=job['evidence_capsule']
     if plan['stage'] in ('robust_full_repeated','robust_subset_repeated') and cfg.seed!=plan['neural_seed']:raise ValueError('Confirmation seed differs from the actual native circuit')
-    capsule=EvidenceCapsule(payload['source'],spec['manifest_sha256'],task,job['expected_checkpoint_sha256'][task])
+    capsule=EvidenceCapsule(payload['source'],capsule_spec['manifest_sha256'],task,job['expected_checkpoint_sha256'][task])
     result=dict(schema='human_pilot_native_result_v1',status='starting',stage=plan['stage'],batches=[],planned_batches=len(plan['batches']),
-        native_plan_sha256=plan['plan_sha256'],evidence_capsule_sha256=spec['manifest_sha256'],human_rows_used=False,
+        native_plan_sha256=plan['plan_sha256'],evidence_capsule_sha256=capsule_spec['manifest_sha256'],human_rows_used=False,
         full_neurons_per_replica=2000,snn_training=False,sensory_kind='prepared_evidence_capsule')
     write(root/'native_plan.json',plan);write(root/'result.json',result);times=[]
     try:
@@ -67,13 +67,13 @@ def child_evaluate(payload):
             np.savez_compressed(folder/'readout.npz',**readouts)
             if plan['stage'] in ('robust_full_repeated','robust_subset_repeated'):
                 from .gated_readout import gated_readout
-                spec=job['decision_readout']
-                if spec['threshold_hz'] not in THRESHOLDS:raise ValueError('Unregistered fixed confirmation threshold')
-                selected=gated_readout(rates,t,threshold_hz=spec['threshold_hz'],window_ms=setting['window_ms'],gate_fraction=spec['gate_fraction'])
+                readout_spec=job['decision_readout']
+                if readout_spec['threshold_hz'] not in THRESHOLDS:raise ValueError('Unregistered fixed confirmation threshold')
+                selected=gated_readout(rates,t,threshold_hz=readout_spec['threshold_hz'],window_ms=setting['window_ms'],gate_fraction=readout_spec['gate_fraction'])
                 np.savez_compressed(folder/'selected_readout.npz',**selected)
             write(folder/'batch.json',dict(batch,valid_slots=valid,padded_slots=[i for i in range(20) if i not in valid],native_seed=cfg.seed,
                 circuit_parameters=parameters.to_dict(),input_window_ms=[50,50+setting['window_ms']],model_sha256=case['mapping_sha256'],
-                evidence_case=name,evidence_capsule_sha256=spec['manifest_sha256'],
+                evidence_case=name,evidence_capsule_sha256=capsule_spec['manifest_sha256'],
                 bin_boundaries_ms=(np.rint(np.linspace(50,50+setting['window_ms'],31)/.1)*.1).tolist(),raster_slot=0,
                 artifacts={p.name:dict(bytes=p.stat().st_size,sha256=sha(p)) for p in folder.iterdir() if p.is_file()}))
             for name in br.device.run_args_arrays:
