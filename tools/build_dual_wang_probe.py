@@ -13,11 +13,14 @@ from tools.build_wang_jobs import PACKAGES,REFERENCE_SHA256
 from tools.prepare_t4_vision_retry import GPU_IMAGE
 
 
-def build(round_id,cpu_gate):
+def build(round_id,cpu_gate,account='yshahir',profile=None):
+    profiles=dict(yasharrs='yasharrs',yasharrshahir='personal',yshahir='yshahir',thisisyrs='thisisyrs')
+    if account not in profiles or profile not in (None,profiles[account]):raise ValueError('Explicit isolated account/profile required')
+    profile=profiles[account]
     cpu_gate=Path(cpu_gate);gate=read(cpu_gate/'report.json')
     if not gate['passed'] or gate['source_hashes']!=source_hashes():raise ValueError('Current full-neuron CPU parity required')
-    used,attempts=previous_costs(round_id,'yshahir');budget=min(3600,int(14400-used))
-    if budget<1200:raise ValueError('Insufficient third-account four-hour-round budget')
+    used,attempts=previous_costs(round_id,account);budget=min(3600,int(14400-used))
+    if budget<1200:raise ValueError('Insufficient remaining four-hour account budget')
     run=round_id+'-dual-gpu-check';folder=ROOT/'dist/kaggle_parallel_vision'/run
     if folder.exists():raise FileExistsError('Do not rebuild or resubmit a prepared probe')
     folder.mkdir(parents=True);raw,source=source_bundle(3)
@@ -37,11 +40,11 @@ def build(round_id,cpu_gate):
             info=zipfile.ZipInfo(n,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;a.writestr(info,b)
     raw=memory.getvalue();bundle=folder/'source.zip';bundle.write_bytes(raw)
     isolated_import_check(raw,folder/'isolated_source',extra_modules=('behavioral.research.dual_gpu','decision.extended_validation'))
-    digest=sha(bundle);data_slug='wang-source-dual-'+digest[:12];ref='yshahir/wang-dual-check-'+round_id;work=ROOT.parent/'work/kaggle_parallel_vision'/run
-    job=dict(job='wang-dual-check',account='yshahir',profile='yshahir',tasks=['3class','4class'],profiles=[],n_choices=3,run_id=run,round_id=round_id,
+    digest=sha(bundle);data_slug='wang-source-dual-'+digest[:12];ref=account+'/wang-dual-check-'+round_id;work=ROOT.parent/'work/kaggle_parallel_vision'/run
+    job=dict(job='wang-dual-check',account=account,profile=profile,tasks=['3class','4class'],profiles=[],n_choices=3,run_id=run,round_id=round_id,
         stage='research_wang_dual_gpu_probe',directory=str(folder.resolve()),kernel_slug=ref,expected_version_number=1,
-        bundle_input=dict(ref='yshahir/'+data_slug,file_name='wang_source.bin',sha256=digest,version=1,is_private=True),
-        expected_input_versions={data_slug:dict(owner='yshahir',version=1)},expected_checkpoint_sha256={},bundle_path=str(bundle.resolve()),bundle_sha256=digest,
+        bundle_input=dict(ref=account+'/'+data_slug,file_name='wang_source.bin',sha256=digest,version=1,is_private=True),
+        expected_input_versions={data_slug:dict(owner=account,version=1)},expected_checkpoint_sha256={},bundle_path=str(bundle.resolve()),bundle_sha256=digest,
         original_reference_sha256=REFERENCE_SHA256,seed=1729,packages=PACKAGES,wall_seconds=budget,round_account_budget_seconds=14400,
         prior_gpu_wall_seconds=used,prior_gpu_attempts=attempts,gpu_required=True,requested_machine_shape='NvidiaTeslaT4',
         operation='dual_gpu_fidelity_timing',family='Two physical GPUs / full Wang replay and timing; no fitting',
@@ -60,4 +63,6 @@ def build(round_id,cpu_gate):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--round-id',required=True);p.add_argument('--cpu-gate',type=Path,required=True);a=p.parse_args();print(json.dumps(build(a.round_id,a.cpu_gate)))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--round-id',required=True);p.add_argument('--cpu-gate',type=Path,required=True)
+    p.add_argument('--account',choices=('yasharrs','yasharrshahir','yshahir','thisisyrs'),default='yshahir');p.add_argument('--profile')
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.cpu_gate,a.account,a.profile)))

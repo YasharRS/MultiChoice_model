@@ -31,8 +31,11 @@ def native_equal(left,right):
 
 
 def validate_native_geometry(raw,k):
-    counts=raw['pool_counts']
-    if counts.shape!=(20,k,30000) or counts.dtype.kind not in 'ui' or not counts.any() or np.any(counts>240) or not np.allclose(raw['time_ms'],np.arange(30000)*.1,rtol=0,atol=1e-8):raise ValueError('Full20x2000 native coverage or physical clock differs')
+    counts=raw['pool_counts'];times=raw['time_ms']
+    if (counts.shape!=(20,k,30000) or counts.dtype.kind not in 'ui' or np.any(counts<0)
+            or np.any(counts>240) or not np.all(np.any(counts,axis=(1,2))) or times.shape!=(30000,)
+            or not np.allclose(times,np.arange(30000)*.1,rtol=0,atol=1e-8)):
+        raise ValueError('Full20x2000 native coverage or physical clock differs')
 
 
 def child(payload):
