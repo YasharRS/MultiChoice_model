@@ -16,7 +16,7 @@ from tools.run_wang_intrinsic_search import Search
 def main(a):
     runner=Search(a);runner.status=runner.root/'joint_controller.json';lock=runner.status.with_suffix('.lock')
     if a.state.exists():raise FileExistsError('Inspect an existing exact deployment; never resubmit this stage')
-    manifest=read(a.jobs);review=read(runner.root/'scientific_review.json')
+    manifest=read(a.jobs);review=read(a.review if a.review is not None else runner.root/'scientific_review.json')
     if manifest['stage']!='research_joint_wang' or review['jobs_sha256']!=sha(a.jobs) or review['human_fit_criteria_changed'] or review['authorized_stage']!=a.part:raise ValueError('Prepared joint stage lacks its recorded scientific review')
     descriptor=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY);os.write(descriptor,str(os.getpid()).encode());os.close(descriptor)
     logs=runner.root/'joint_logs'/a.part
@@ -62,4 +62,5 @@ if __name__=='__main__':
     for name in ('round-id','part'):p.add_argument('--'+name,required=True)
     for name in ('jobs','state','api-python','cpu-python','human-root','benchmark-root'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--reference-part');p.add_argument('--max-seconds',type=int,default=21600)
+    p.add_argument('--review',type=Path)
     raise SystemExit(main(p.parse_args()))
