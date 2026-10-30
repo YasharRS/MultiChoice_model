@@ -24,7 +24,11 @@ def reference_candidate(prior,profiled_default=False):
     return selected
 
 
-def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_result=None,profiled_default_reference=False):
+def default_case(case,profiled=False):
+    return case['setting']['id']=='original-circuit' or profiled and case['setting'].get('physical_candidate_id')=='original-circuit'
+
+
+def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_result=None,profiled_default_reference=False,joint_reference=False):
     human_root,bank_proof,output,benchmark=map(Path,(human_root,bank_proof,output,benchmark))
     output.mkdir(parents=True,exist_ok=True);started=time.monotonic();deadline=started+seconds
     def stamp(phase,**extra):
@@ -32,6 +36,7 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_
             remaining_seconds=max(0,deadline-time.monotonic()),**extra))
     proof=read(bank_proof)
     if proof['status']!='verified':raise ValueError('Require a fully verified native bank')
+    if joint_reference and (not proof.get('joint_search') or task not in proof.get('reference_settings',{})):raise ValueError('Joint comparison requires its registered unchanged reference setting')
     stage=output/'coarse';stage.mkdir(exist_ok=True)
     if not (stage/'human_benchmark.json').exists():shutil.copyfile(benchmark,stage/'human_benchmark.json')
     stamp('coarse_internal_cv');coarse=run(human_root,bank_proof,task,stage,seconds=max(1,min(900,deadline-time.monotonic())))
@@ -41,9 +46,12 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_
     # Give the preserved original circuit the same converged observation fit,
     # even when it is not one of the two promising intrinsic parameter sets.
     shortlist=dict(coarse);shortlist['nominees']=list(coarse['nominees'])
-    reference=[case for case in coarse['cases'] if case['setting']['id']=='original-circuit' and 'aggregate' in case]
-    if reference and not any(n['setting']['id']=='original-circuit' for n in shortlist['nominees']):
+    reference=[case for case in coarse['cases'] if default_case(case,joint_reference) and 'aggregate' in case]
+    if reference:
         best=min(reference,key=lambda c:c['aggregate']['total']);shortlist['nominees'].append({key:best[key] for key in ('setting','threshold_hz','confidence','aggregate')})
+        # The extra reference uses the same readout-family profiling. Do not
+        # attribute a gate-only change to intrinsic circuit optimization.
+        seen=set();shortlist['nominees']=[v for v in shortlist['nominees'] if not (v['setting']['id'] in seen or seen.add(v['setting']['id']))]
     shortlist_path=output/'refine_shortlist.json';write(shortlist_path,shortlist)
     refined=output/'refined';refined.mkdir(exist_ok=True)
     if not (refined/'human_benchmark.json').exists():shutil.copyfile(benchmark,refined/'human_benchmark.json')
@@ -62,7 +70,7 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_
             norms=make_target(train,k).norms;score=null_loss(make_target(test,k,norms),fit_null(train));score['time_quantile']=(score['DT_quantile']+score['RT_quantile'])/2
             null_folds.append(dict(grouping=kind,fold=fold,score=score))
     metrics=('total','choice_jsd','time_quantile','confidence_quantile');null={key:float(np.mean([r['score'][key] for r in null_folds])) for key in metrics}
-    original=[c for c in valid if c['setting']['id']=='original-circuit'];reference=min(original,key=lambda c:c['aggregate']['total']) if original else None
+    original=[c for c in valid if default_case(c,joint_reference)];reference=min(original,key=lambda c:c['aggregate']['total']) if original else None
     reference_provenance=None
     if reference is None and reference_result is not None:
         prior=read(reference_result)
@@ -71,10 +79,14 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_
         for name in ('cohort_sha256','trials_sha256','folds','observation_sha256','calibration_sha256'):
             if prior['coverage']['binding'][name]!=protocol['binding'][name]:raise ValueError('Prior comparator uses different human folds or objective')
         for name in ('gain','contrast','window_ms','evidence_case','mapping_sha256'):
-            if reference['setting'][name]!=best['setting'][name]:raise ValueError('Original comparator sensory input differs')
+            expected=proof['reference_settings'][task] if joint_reference else best['setting']
+            if reference['setting'][name]!=expected[name]:raise ValueError('Original comparator sensory input differs')
         reference_provenance=dict(path=str(Path(reference_result).resolve()),sha256=sha(reference_result),
             source_component='selected_profiled_original_circuit' if profiled_default_reference else 'original',
             profiled_default_readout=profiled_default_reference)
+    if joint_reference and reference is not None:
+        expected=proof['reference_settings'][task]
+        if any(reference['setting'][key]!=expected[key] for key in ('circuit','gain','contrast','window_ms','evidence_case','mapping_sha256')):raise ValueError('Joint comparator changed the registered reference model')
     bounds=read(benchmark)['thresholds_95'];accept={key:best['aggregate'][key]<=bounds[key] for key in metrics if key!='total'}
     chosen=[r for r in native if r['candidate']==best['setting']['id'] and r['threshold_hz']==best['threshold_hz']]
     result=dict(schema='intrinsic_wang_human_fit_v1',status='complete',task=task,selected={key:best[key] for key in ('setting','threshold_hz','confidence','aggregate')},
@@ -87,6 +99,7 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_
         native=neural_summary(chosen,k),coverage=protocol,bank_sha256=sha(bank_proof),benchmark_sha256=sha(benchmark),
         wall_seconds=time.monotonic()-started,goal_achieved=False,
         remaining='Full noisy stimulus coverage, repeated independent neural trials, confidence relationships and final all-20 refit still required.')
+    if joint_reference:result['comparison_scope']='Joint input and circuit optimization versus registered original global-temporal/Wang control; both use the same causal readout family and control eligibility.'
     if deadline-time.monotonic()>10:
         from behavioral.research.selected_report import refit_selected
         stamp('selected_pooled_observation_refit')
@@ -112,11 +125,12 @@ if __name__=='__main__':
     p.add_argument('--task',choices=('3class','4class'),required=True);p.add_argument('--seconds',type=float,default=2700)
     p.add_argument('--reference-result',type=Path)
     p.add_argument('--profiled-default-reference',action='store_true')
+    p.add_argument('--joint-reference',action='store_true')
     a=p.parse_args()
     from tools.cpu_fit_slots import reserve
     try:
         with reserve(ROOT.parent/'work/cpu_fit_slots',timeout=a.seconds):
-            r=fit_task(a.human_root,a.bank_proof,a.task,a.output,a.benchmark,a.seconds,a.reference_result,a.profiled_default_reference)
+            r=fit_task(a.human_root,a.bank_proof,a.task,a.output,a.benchmark,a.seconds,a.reference_result,a.profiled_default_reference,a.joint_reference)
     except Exception as exc:
         write(a.output/'progress.json',dict(status='failed_or_incomplete',task=a.task,error=type(exc).__name__+': '+str(exc)));raise
     print(json.dumps(dict(status=r['status'],task=a.task,selected=r.get('selected'),initial_criteria_met=r.get('initial_criteria_met'))))

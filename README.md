@@ -244,6 +244,18 @@ with the same five source folds and mean-loss regularization. All thirty bins
 remain available at inference. TRAIN diagnostics do not establish native Wang
 performance or a fit to human behavior, and never alter a submitted sensory bank.
 
+`prepare_joint_evidence.py` locks explicit TRAIN-selected connector cases, each
+with its weight and metadata digests, before transforming the existing TEST
+features. `propose_joint_wang.py` jointly varies six actual Wang parameters,
+sensory gain, contrast and duration, plus the registered connector hypothesis.
+Rate-domain violations are rejected before GPU dispatch; no schedule is clipped.
+The original global-temporal/Wang input is kept as an unchanged control.
+`run_joint_wang_stage.py` dispatches one reviewed stage once, preserves every
+published file and independently verifies spikes before local human fitting.
+Its new preferred-control eligibility is applied to reference and candidate
+readouts alike. This is a minimal technical responsiveness check; the registered
+human-fit bounds and held-out calibration objective remain unchanged.
+
 `tools/build_activation_train_job.py` locks an activation setting using only
 the small visual TRAIN screen, then confirms it on all clean/noisy visual
 TRAIN sources. The collector checks identical source pixels, generated noise

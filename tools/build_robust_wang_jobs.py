@@ -92,8 +92,9 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
     prior={account:previous_costs(source_round,account) for account in ('yasharrs','yasharrshahir')}
     current={account:previous_costs(round_id,account) for account in ('yasharrs','yasharrshahir')}
     proposed=None if proposals is None else read(proposals)
+    joint=proposed is not None and proposed.get('schema')=='joint_wang_candidates_v1'
     if proposed is not None:
-        if proposed['schema']!='capsule_intrinsic_candidates_v1' or proposed['round_id']!=round_id or proposed['part']!=part or proposed['circuit_variant']!='extended_runtime_v2':raise ValueError('Intrinsic proposal identity differs')
+        if proposed['schema'] not in ('capsule_intrinsic_candidates_v1','joint_wang_candidates_v1') or proposed['round_id']!=round_id or proposed['part']!=part or proposed['circuit_variant']!='extended_runtime_v2':raise ValueError('Intrinsic proposal identity differs')
         if proposed['evidence_manifest_sha256']!=sha(bank/'manifest.json'):raise ValueError('Intrinsic proposals refer to another fixed sensory bank')
         if set(proposed['candidates_by_task'])!={'3class','4class'}:raise ValueError('Both task-specific proposal sets required')
     if not part or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in part):raise ValueError('Invalid immutable stage name')
@@ -128,8 +129,8 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
         capsule=EvidenceCapsule(isolated/'evidence_inputs',sha(isolated/'evidence_inputs/manifest.json'),task,checkpoint)
         original,alternative=prior_circuits(comparison,task);setting=comparison['tasks'][task]['original']['setting']
         sensory={key:setting[key] for key in ('gain','contrast','window_ms')}
-        if proposed is not None:sensory=fixed_sensory(proposed,task,setting,bank_manifest)
-        elif bank_manifest.get('sensory_family')=='frozen_gray_activation':raise ValueError('Activation bank requires explicit fixed-input intrinsic proposals')
+        if proposed is not None and not joint:sensory=fixed_sensory(proposed,task,setting,bank_manifest)
+        elif proposed is None and bank_manifest.get('sensory_family')=='frozen_gray_activation':raise ValueError('Activation bank requires explicit fixed-input intrinsic proposals')
         if proposed is None:
             candidates=[dict(id='original-circuit',evidence_case='original',circuit=original.to_dict(),**sensory)]
             for name in sorted(c for c in capsule.cases if c!='original'):
@@ -139,7 +140,12 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
             candidates=proposed['candidates_by_task'][task]
             if not candidates:raise ValueError('No actual intrinsic candidates')
             for candidate in candidates:
-                if any(candidate[key]!=sensory[key] for key in sensory) or candidate['evidence_case']!=proposed['fixed_evidence_case'][task]:raise ValueError('Intrinsic experiment must keep sensory input fixed')
+                if joint:
+                    from behavioral.research.joint_search import features,rate_constraint,BOUNDS
+                    if proposed['search_bounds']!=BOUNDS.tolist():raise ValueError('Joint circuit trust region changed')
+                    features(candidate,sorted(capsule.cases))
+                    if not rate_constraint(capsule,candidate)['valid']:raise ValueError('Joint schedule outside its native rate domain')
+                elif any(candidate[key]!=sensory[key] for key in sensory) or candidate['evidence_case']!=proposed['fixed_evidence_case'][task]:raise ValueError('Intrinsic experiment must keep sensory input fixed')
                 ExtendedCircuit.from_dict(candidate['circuit'])
         if len(candidates)>5:raise ValueError('At most five controlled candidates fit one native screening notebook')
         plan=make_plan(capsule,task,candidates);name=f'wang-robust-{k}c' if proposed is None else f'wang-intrinsic-{k}c-{part}'
@@ -163,6 +169,19 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
             sensory_family=bank_manifest.get('sensory_family','reference_preprocessing'),sensory_parameters_fitted=False,
             snn_training=False,human_data_uploaded=False,recurrent_fitting=True,local_observation_fitting=True)
         if proposed is not None:job.update(proposal_sha256=sha(proposals),parameter_order=proposed['parameter_order'],search_bounds=proposed['search_bounds'],reference_scope='Original Wang circuit with the same new frozen sensory mapping; historical original-mapping comparison is separate')
+        if joint:
+            reference=proposed.get('reference_by_task',{}).get(task)
+            if reference is None:
+                reference=dict(id='original-circuit',evidence_case=bank_manifest['reference_case'],gain=8.,contrast=1.,window_ms=1000.,circuit=ExtendedCircuit().to_dict(),mapping_sha256=capsule.cases[bank_manifest['reference_case']]['mapping_sha256'])
+            job.update(stage='research_joint_wang',comparison_stage='joint_wang_search',operation='joint_wang_search',
+                family='Joint input gain/contrast/duration and six full Wang parameters; frozen TRAIN connectors',
+                sensory_parameters_fitted=True,joint_search=True,input_search=proposed['input_search'],joint_reference=reference,
+                reference_scope='Preserved previous global temporal connector and original Wang, with independently profiled causal readout',
+                new_round_reason='Previous fixed-input intrinsic search failed. New phase jointly tests TRAIN-locked connector hypotheses, input dynamics and a responsive local Wang parameter region; all preceding account costs retained.')
+            previous_round=bank_manifest.get('source_round_id')
+            if previous_round and previous_round!=source_round:
+                cost,history=previous_costs(previous_round,account)
+                job['intervening_scientific_round']=dict(round_id=previous_round,gpu_wall_seconds=cost,attempts=history)
         if private_bundle_inputs:
             slug_name=f'wang-source-{k}c-'+job['bundle_sha256'][:12]
             job['bundle_input']=dict(ref=account+'/'+slug_name,file_name='wang_source.bin',version=1,sha256=job['bundle_sha256'],is_private=True)
@@ -173,6 +192,7 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
             header+='from pathlib import Path\nimport hashlib\n_sources=[p for p in Path("/kaggle/input").rglob(JOB["bundle_input"]["file_name"]) if hashlib.sha256(p.read_bytes()).hexdigest()==JOB["bundle_sha256"]]\nif len(_sources)!=1: raise ValueError("Expected one exact private source bundle")\nBUNDLE_BASE64=base64.b64encode(_sources[0].read_bytes()).decode()\n'
         else:header+='BUNDLE_BASE64='+repr(base64.b64encode(raw).decode())+'\n'
         description='Separate original/prior Wang parameter controls' if proposed is None else 'Six intrinsic Wang parameters vary; connector, gain, contrast and window stay fixed. The reference is original Wang dynamics with this same connector'
+        if joint:description='Six actual Wang parameters and input gain/contrast/window vary jointly; TRAIN-selected connector hypotheses are frozen. Full 2,000 neurons per replica; no SNN retraining.'
         notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(f'# Robust spike evidence / full Wang / {k} choices\nOriginal frozen SNN. TRAIN-only learned sensory mappings. Full 20×2000 spiking circuits. {description}. Human rows remain local.'),
             nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
         for cell in notebook.cells:
@@ -184,7 +204,7 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
             enable_gpu=True,enable_tpu=False,enable_internet=True,dataset_sources=[job['bundle_input']['ref']] if private_bundle_inputs else [],competition_sources=[],kernel_sources=[],machine_shape='NvidiaTeslaP100',
             docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
         jobs.append(job)
-    manifest=prepared/'jobs_manifest.json';write(manifest,dict(schema='parallel_vision_jobs_v1',stage='research_robust_wang',run_id=run_id,round_id=round_id,
+    manifest=prepared/'jobs_manifest.json';write(manifest,dict(schema='parallel_vision_jobs_v1',stage='research_joint_wang' if joint else 'research_robust_wang',run_id=run_id,round_id=round_id,
         jobs=jobs,source_manifests=sources,human_outcomes_uploaded=False,source_round_id=source_round))
     write(work/'study_inputs.json',dict(schema='robust_wang_inputs_v1',evidence_origin_manifest=str((bank/'manifest.json').resolve()),
         human_root=str(human_root.resolve()),cohort_sha256=sha(human_root/'cohort.json'),trials_sha256=sha(human_root/'trials.csv'),

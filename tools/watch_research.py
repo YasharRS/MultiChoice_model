@@ -56,6 +56,7 @@ def retained_lines(entry):
 def enrich(row,entry,now):
     row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
+    if entry['job'].get('joint_search'):row['role']='Optimize 6 Wang parameters + input gain/contrast/duration; TRAIN connectors fixed'
     row['gpu']=None;row['stage_line']='Waiting for progress logs'
     for line in retained_lines(entry)+row.get('all_lines',row.get('lines',[])):
         if line.startswith(('VISION_GPU ','WANG_GPU ')):

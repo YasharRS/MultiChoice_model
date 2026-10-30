@@ -101,3 +101,20 @@ def test_portable_native_capsule_keeps_only_requested_task_and_archived_mapping_
     rows=[dict(task='3class',aggregate=dict(total=.1),setting=dict(circuit=original.to_dict())),
         dict(task='3class',aggregate=dict(total=.2),setting=dict(circuit=other.to_dict()))]
     assert prior_circuits(dict(cases=rows),'3class')==(original,other)
+
+
+def test_explicit_case_locks_keep_multiple_models_of_one_family_distinct(tmp_path):
+    import copy
+    m=fixture(tmp_path);case=m['tasks']['3class']['cases']['robust-linear']
+    second=copy.deepcopy(case);second['mapping_relative_path']='second.npz'
+    (tmp_path/'second.npz').write_bytes((tmp_path/'mapping.npz').read_bytes())
+    meta=json.loads((tmp_path/'mapping.json').read_text());meta['fit_manifest']['drive_mode']='instant'
+    write(tmp_path/'second.json',meta);second['mapping_metadata_sha256']=sha(tmp_path/'second.json');second['drive_mode']='instant'
+    m['tasks']['3class']['cases']['second']=second
+    lock=json.loads((tmp_path/'visual_train_selection.json').read_text());lock['schema']='locked_activation_case_selection_v1'
+    lock['selection']['3class']={name:dict(model_sha256=c['mapping_sha256'],metadata_sha256=c['mapping_metadata_sha256'],threshold=c['threshold'],mode=c['drive_mode'],family=c['family'],representation=c['representation']) for name,c in m['tasks']['3class']['cases'].items()}
+    write(tmp_path/'visual_train_selection.json',lock);m['selection_sha256']=sha(tmp_path/'visual_train_selection.json');write(tmp_path/'manifest.json',m)
+    assert set(load(tmp_path).cases)=={'robust-linear','second'}
+    lock['selection']['3class']['second']['metadata_sha256']=case['mapping_metadata_sha256']
+    write(tmp_path/'visual_train_selection.json',lock);m['selection_sha256']=sha(tmp_path/'visual_train_selection.json');write(tmp_path/'manifest.json',m)
+    with pytest.raises(ValueError,match='metadata differs'):load(tmp_path)

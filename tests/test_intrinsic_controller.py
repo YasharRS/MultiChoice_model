@@ -29,3 +29,10 @@ def test_native_completion_needs_exact_version_full_backup_and_local_proof(tmp_p
     write(state.parent/'postprocess.json',dict(status='complete'))
     write(state.parent/'verified/comparison.json',dict(status='invalid'))
     with pytest.raises(ValueError,match='Unverified native'):r.completed('s2')
+
+
+def test_joint_driver_never_resubmits_an_existing_deployment(tmp_path):
+    from tools.run_joint_wang_stage import main
+    state=tmp_path/'deployment.json';write(state,dict(unknown_push_outcome=True))
+    with pytest.raises(FileExistsError,match='never resubmit'):
+        main(SimpleNamespace(round_id='no-mutations-unit-test',state=state))

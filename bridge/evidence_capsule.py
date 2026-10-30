@@ -31,11 +31,13 @@ class EvidenceCapsule:
                 meta.get('temporal',False)!=case.get('temporal',False)):
                 raise ValueError('Sensory model metadata differs')
             if name!='original':
-                selected=self.locked_selection['selection'][task].get(case['family'])
+                by_case=self.locked_selection.get('schema')=='locked_activation_case_selection_v1'
+                selected=self.locked_selection['selection'][task].get(name if by_case else case['family'])
                 if (selected is None or selected['model_sha256']!=case['mapping_sha256'] or selected['threshold']!=case['threshold'] or
                     selected['mode']!=case['drive_mode'] or meta['fit_manifest']['drive_mode']!=case['drive_mode'] or
                     meta['fit_manifest']['training_data']!='clean_and_noisy_visual_TRAIN_only'):
                     raise ValueError('Mapping differs from locked noisy TRAIN choice')
+                if by_case and (selected['metadata_sha256']!=case['mapping_metadata_sha256'] or selected['family']!=case['family'] or selected['representation']!=case['representation']):raise ValueError('Case-specific mapping metadata differs')
             self.arrays[name]={}
             for split,entry in case['splits'].items():
                 if split not in ('test_clean','test_noisy'):raise ValueError('Unknown sensory split')
