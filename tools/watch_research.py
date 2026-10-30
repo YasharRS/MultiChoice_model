@@ -57,6 +57,11 @@ def enrich(row,entry,now):
     row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     if entry['job'].get('joint_search'):row['role']='Optimize 6 Wang parameters + input gain/contrast/duration; TRAIN connectors fixed'
+    repeated=entry['job'].get('native_plan',{})
+    if repeated.get('stage') in ('robust_full_repeated','robust_subset_repeated'):
+        coverage=repeated['coverage'];scope='full image set' if repeated['stage']=='robust_full_repeated' else 'internal image subset'
+        row['role']=(f"{entry['job']['n_choices']}-choice locked Wang; {coverage['native_repeats_per_image']} paths/image; "
+            f"shard {coverage['shard_index']+1}/{coverage['shard_count']} ({scope})")
     row['gpu']=None;row['stage_line']='Waiting for progress logs'
     for line in retained_lines(entry)+row.get('all_lines',row.get('lines',[])):
         if line.startswith(('VISION_GPU ','WANG_GPU ')):
@@ -147,7 +152,10 @@ def controller_label(value):
         proposing_actual_intrinsic_parameters='Proposing six actual Wang parameters; sensory input fixed',
         monitoring_exact_versions_and_all_backups='Running intrinsic Wang candidates; preserving all files',
         independent_native_verification_and_human_cv='Checking raw spikes and scoring human choice/time/confidence',
-        bounded_intrinsic_search_finished='Six-parameter Wang search finished: review required')
+        bounded_intrinsic_search_finished='Six-parameter Wang search finished: review required',
+        independent_raw_spike_and_input_verification='Verifying actual spikes and frozen sensory inputs',
+        converged_internal_human_fit='Fitting human choice, time and confidence locally',
+        joint_stage_complete_requires_scientific_review='Wang parameter search finished; human fit needs review')
     phase=phases.get(value.get('phase'),str(value.get('phase','Unknown phase')))
     return phase+(' | '+value['part'] if value.get('part') else '')
 

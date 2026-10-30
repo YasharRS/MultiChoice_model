@@ -62,6 +62,8 @@ def test_reconstruction_requires_fresh_seed_and_exact_subset_scope():
     job = dict(native_plan=plans[0], native_seed=20261101, tasks=['3class'],
                recurrent_fitting=False, decision_readout=dict(threshold_hz=25., gate_fraction=.75))
     assert reconstruct_repeated_plan(job, capsule) == plans[0]
+    from tools.collect_robust_wang import reconstruct_plan
+    assert reconstruct_plan(job,capsule)==plans[0]
     with pytest.raises(ValueError, match='fresh'):
         reconstruct_repeated_plan(dict(job, native_seed=1729), capsule)
     wrong = deepcopy(job)
@@ -70,6 +72,9 @@ def test_reconstruction_requires_fresh_seed_and_exact_subset_scope():
         reconstruct_repeated_plan(wrong, capsule)
     with pytest.raises(ValueError, match='locked'):
         reconstruct_repeated_plan(dict(job, recurrent_fitting=True), capsule)
+    unknown=deepcopy(job);unknown['native_plan']['stage']='unknown_repeated_experiment'
+    with pytest.raises(ValueError,match='Unknown repeated scope'):
+        reconstruct_plan(unknown,capsule)
 
 
 def test_subset_paths_cannot_be_certified_as_full_coverage():

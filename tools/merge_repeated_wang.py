@@ -43,7 +43,9 @@ def merge(proofs,bank,task,output):
         independent_final_test=False,goal_complete=False,control_note='Same-seed controls recur across shards; they are not additional independent control replications.',
         jobs=[dict(task=task,status='verified',endpoint_path=str(destination.resolve()),endpoint_sha256=sha(destination),
             threshold_eligibility={candidate:{h:eligible}},allowed_confidence=first['allowed_confidence'],native_trials=len(data),**{merged['coverage_field']:coverage},
-            background_crossings_by_shard=[e['background_crossings'] for e in entries])])
+            native_seed=first['native_seed'],decision_readout=first['decision_readout'],locked_candidate=first['locked_candidate'],
+            background_crossings_by_shard=[e['background_crossings'] for e in entries],
+            preferred_controls_by_shard=[e.get('preferred_controls',{}) for e in entries])])
     write(output/'comparison.json',result);return result
 
 
