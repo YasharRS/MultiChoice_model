@@ -61,3 +61,84 @@ def initial(capsule,count=8):
         candidate.update(sobol_index=i,rate_constraint=domain);result.append(candidate)
         if len(result)==count:return result,rejected
     raise ValueError('Unable to find registered valid initial rates; no GPU submission')
+
+
+def observations(reports,cases):
+    """Profile readout nuisance choices once per actual joint configuration."""
+    from behavioral.pilot.common import read,sha
+    records={};binding=None;mapping={}
+    for path in reports:
+        report=read(path)
+        current={key:report['binding'][key] for key in ('cohort_sha256','trials_sha256','folds','observation_sha256','calibration_sha256')}
+        if binding is None:binding=current
+        elif binding!=current:raise ValueError('Joint search mixes human folds or calibration objectives')
+        grouped={}
+        for row in report['cases']:
+            setting=row['setting'];physical=setting.get('physical_candidate_id')
+            if physical is None:raise ValueError('Joint acquisition requires registered causal readout views')
+            grouped.setdefault(physical,[]).append(row)
+        for physical,rows in grouped.items():
+            if physical in records:raise ValueError('Duplicate native joint configuration')
+            setting=rows[0]['setting'];name=setting['evidence_case'];digest=setting['mapping_sha256']
+            if name not in cases or name in mapping and mapping[name]!=digest:raise ValueError('A TRAIN connector changed within the joint search')
+            mapping[name]=digest
+            identity={key:setting[key] for key in ('circuit','gain','contrast','window_ms','evidence_case','mapping_sha256')}
+            if any(any(row['setting'][key]!=v for key,v in identity.items()) for row in rows):raise ValueError('Readout views do not share one physical configuration')
+            valid=[]
+            for row in rows:
+                if 'aggregate' not in row:continue
+                folds=row.get('folds',[])
+                if row.get('status')!='coarse_only' or len(folds)!=10 or any('validation' not in f for f in folds):raise ValueError('A joint acquisition score lacks ten valid internal folds')
+                if not np.isfinite(row['aggregate']['total']):raise ValueError('Nonfinite joint acquisition score')
+                if not np.isclose(row['aggregate']['total'],np.mean([f['validation']['total'] for f in folds]),atol=1e-12,rtol=1e-12):raise ValueError('Joint CV aggregate differs from its measured fold scores')
+                valid.append(row)
+            best=min(valid,key=lambda r:r['aggregate']['total']) if valid else None
+            records[physical]=dict(id=physical,setting=identity,features=features(setting,cases).tolist(),feasible=best is not None,
+                measured_coarse_cv_loss=None if best is None else best['aggregate']['total'],
+                profiled_readout=None if best is None else dict(gate=best['setting']['readout_gate_fraction'],threshold_hz=best['threshold_hz'],confidence=best['confidence']),
+                cv_report_sha256=sha(path),new_native_repetitions=0)
+    return list(records.values()),binding
+
+
+def propose(reports,capsule,count=4,start=8):
+    """Constrained EI proposes points; predictions are never neural evidence."""
+    import warnings
+    from scipy.stats import norm,qmc
+    from sklearn.gaussian_process import GaussianProcessRegressor,GaussianProcessClassifier
+    from sklearn.gaussian_process.kernels import ConstantKernel,Matern,WhiteKernel
+    if not 1<=count<=4 or not 8<=start<=24-count:raise ValueError('Sixteen Bayesian configurations follow the eight Sobol points')
+    cases=sorted(capsule.cases);history,binding=observations(reports,cases)
+    if not {f'joint-{i:02d}' for i in range(start)}<={r['id'] for r in history}:raise ValueError('Complete the registered joint native history before proposing more points')
+    if sum(r['id']!='original-circuit' for r in history)+count>24:raise ValueError('Joint round exceeds its twenty-four nonreference settings')
+    x=np.array([r['features'] for r in history]);feasible=np.array([r['feasible'] for r in history]);valid=[r for r in history if r['feasible']]
+    if not valid:raise ValueError('No responsive/calibratable native setting; inspect controls before more GPU work')
+    observed_x=np.array([r['features'] for r in valid]);observed_y=np.array([r['measured_coarse_cv_loss'] for r in valid]);dimension=x.shape[1]
+    pool=[]
+    for i,unit in enumerate(qmc.Sobol(10,scramble=True,seed=100+start).random_base2(12)):
+        candidate=decode(unit,cases,start);domain=rate_constraint(capsule,candidate)
+        if domain['valid']:candidate['rate_constraint']=domain;pool.append(candidate)
+    if len(pool)<count:raise ValueError('Insufficient physically valid acquisition points')
+    design=np.array([features(c,cases) for c in pool]);chosen=[]
+    if np.all(feasible):probability=np.ones(len(pool))
+    else:
+        with warnings.catch_warnings(record=True):
+            classifier=GaussianProcessClassifier(ConstantKernel(1.,(.1,10))*Matern(np.ones(dimension),(.05,5),nu=1.5),random_state=0).fit(x,feasible)
+        probability=classifier.predict_proba(design)[:,list(classifier.classes_).index(True)]
+    fit_objective=len(valid)>=2
+    for offset in range(count):
+        distance=np.min(np.linalg.norm(design[:,None]-x[None],axis=2),axis=1)
+        if fit_objective:
+            with warnings.catch_warnings(record=True) as captured:
+                gp=GaussianProcessRegressor(ConstantKernel(1.,(.01,100))*Matern(np.ones(dimension),(.05,5),nu=2.5)+WhiteKernel(.001,(1e-6,.25)),
+                    alpha=1e-8,normalize_y=True,n_restarts_optimizer=2,random_state=0).fit(observed_x,observed_y)
+            mean,sd=gp.predict(design,return_std=True);sd=np.maximum(sd,1e-12);delta=observed_y.min()-mean-.005;z=delta/sd
+            acquisition=(delta*norm.cdf(z)+sd*norm.pdf(z))*probability
+        else:
+            mean=np.full(len(pool),observed_y[0]);sd=np.ones(len(pool));acquisition=probability*distance;captured=[]
+        acquisition[distance<1e-3]=-np.inf;index=int(np.argmax(acquisition));candidate=dict(pool[index],id=f'joint-{start+offset:02d}',proposal='control_constrained_expected_improvement_mean_fantasy' if fit_objective else 'control_feasibility_exploration',
+            surrogate_mean=float(mean[index]),surrogate_sd=float(sd[index]),feasibility_probability=float(probability[index]),
+            surrogate_fit_warnings=[str(w.message) for w in captured])
+        chosen.append(candidate);x=np.vstack((x,design[index]));observed_x=np.vstack((observed_x,design[index]));observed_y=np.append(observed_y,mean[index])
+    return dict(candidates=chosen,history=history,binding=binding,reference_cases=cases,
+        acquisition_only=True,surrogate_only_for_proposals=True,full_native_validation_required=True,
+        invalid_configurations_have_no_fabricated_loss=True,readout_views_are_not_independent_neural_repetitions=True)

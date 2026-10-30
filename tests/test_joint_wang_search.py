@@ -28,3 +28,23 @@ def test_invalid_rate_candidates_are_rejected_without_clipping_or_normalization(
     assert not constraint['valid'] and not constraint['clipping'] and not constraint['labels_used']
     assert np.array_equal(data.arrays['a']['test_clean'],before)
     with pytest.raises(ValueError,match='Finite'):decode(np.full(10,np.nan),['a'],0)
+
+
+def test_joint_acquisition_uses_one_measured_configuration_per_readout_group(tmp_path):
+    from behavioral.pilot.common import write,read
+    from behavioral.research.joint_search import observations,propose
+    data=capsule();points,_=initial(data);cases=[]
+    for p in points:
+        value=float(np.mean((features(p,sorted(data.cases))-.4)**2)+.1)
+        setting=dict(p,physical_candidate_id=p['id'],readout_gate_fraction=0.,mapping_sha256='fixed-'+p['evidence_case'])
+        cases.append(dict(setting=setting,threshold_hz=25.,confidence='parametric',status='coarse_only',
+            aggregate=dict(total=value),folds=[dict(validation=dict(total=value)) for _ in range(10)]))
+    path=tmp_path/'measured.json';write(path,dict(binding={k:'fixed' for k in ('cohort_sha256','trials_sha256','folds','observation_sha256','calibration_sha256')},cases=cases))
+    history,_=observations([path],sorted(data.cases));assert len(history)==8
+    result=propose([path],data,count=2,start=8)
+    assert result['full_native_validation_required'] and result['invalid_configurations_have_no_fabricated_loss']
+    assert [p['id'] for p in result['candidates']]==['joint-08','joint-09']
+    assert all(rate_constraint(data,p)['valid'] for p in result['candidates'])
+    assert np.linalg.norm(features(result['candidates'][0],sorted(data.cases))-features(result['candidates'][1],sorted(data.cases)))>1e-3
+    v=read(path);v['cases'][0]['aggregate']['total']=0.;write(path,v)
+    with pytest.raises(ValueError,match='aggregate differs'):observations([path],sorted(data.cases))
