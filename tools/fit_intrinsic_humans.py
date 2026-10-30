@@ -93,7 +93,10 @@ if __name__=='__main__':
     p.add_argument('--task',choices=('3class','4class'),required=True);p.add_argument('--seconds',type=float,default=2700)
     p.add_argument('--reference-result',type=Path)
     a=p.parse_args()
-    try:r=fit_task(a.human_root,a.bank_proof,a.task,a.output,a.benchmark,a.seconds,a.reference_result)
+    from tools.cpu_fit_slots import reserve
+    try:
+        with reserve(ROOT.parent/'work/cpu_fit_slots',timeout=a.seconds):
+            r=fit_task(a.human_root,a.bank_proof,a.task,a.output,a.benchmark,a.seconds,a.reference_result)
     except Exception as exc:
         write(a.output/'progress.json',dict(status='failed_or_incomplete',task=a.task,error=type(exc).__name__+': '+str(exc)));raise
     print(json.dumps(dict(status=r['status'],task=a.task,selected=r.get('selected'),initial_criteria_met=r.get('initial_criteria_met'))))
