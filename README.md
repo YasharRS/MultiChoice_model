@@ -74,6 +74,39 @@ python tools/watch_kaggle_vision.py
 Prepared jobs and generated results are excluded from Git. Submitted notebooks
 retain their own source hashes; later source commits do not alter running jobs.
 
+## Intrinsic Wang parameter fitting
+
+[`decision/tunable.py`](decision/tunable.py) is a separate full-size variant;
+the reference in `decision/model.py` is preserved. It exposes recurrent
+`w_plus` (with the reference `w_minus` rule), inhibitory conductance scaling,
+NMDA decay time and background Poisson-rate scaling as executable run arguments.
+Every replica retains 1,600 excitatory and 400 inhibitory cells, independent
+nonlinear NMDA gates, the 0.5 ms recurrent delay, 0.1 ms Euler steps and float64.
+Changing a candidate does not require recompiling the full circuit.
+
+[`decision/tunable_validation.py`](decision/tunable_validation.py) checks the
+default against the original implementation, nondefault parameters against dense
+graphs, heterogeneous replica isolation, and CPU/CUDA state/spike parity after
+compiled parameter replacement. GPU searches must pass this gate on the assigned
+device. Short numerical parity does not establish a satisfactory behavioral fit.
+
+`tools/build_wang_intrinsic_jobs.py` prepares private two-account searches with
+the original frozen SNN/checkpoint and clean-TRAIN connector. Each circuit
+candidate receives 20 background controls, equal/rotating preference controls,
+and ten source images per class at all five noise levels. Ineligible thresholds
+are excluded when more than one background replica crosses them. Recorded
+earlier attempts count toward a four-hour account/round budget; each notebook
+has at most one hour, with five minutes reserved for saving.
+
+`tools/collect_wang_intrinsic.py` independently reconstructs raw neural inputs,
+parameter identities, parity fixtures, population counts and all readouts before
+`tools/fit_intrinsic_humans.py` performs pooled-human internal validation locally.
+`behavioral/research/intrinsic_search.py` proposes subsequent Bayesian candidates
+from measured validation losses. Surrogate predictions only guide proposals;
+reported neural results must come from the full spiking circuits. Full noisy
+stimulus coverage and independent repeat confirmation remain required after
+screening. This development is in progress, not a claim of successful human fit.
+
 ## Combined notebook
 
 [`multichoice_model_merged.ipynb`](multichoice_model_merged.ipynb) contains all

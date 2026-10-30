@@ -74,3 +74,18 @@ def test_long_training_progress_remains_parseable_and_credentials_are_redacted()
     assert len(lines)==1 and len(lines[0])>700
     value=json.loads(lines[0].split(' ',1)[1])
     assert len(value['policy_counts'])==35 and 'private-value' not in lines[0]
+
+
+def test_intrinsic_wang_progress_and_unused_accounts_are_explicit(tmp_path,monkeypatch):
+    root=tmp_path/'repo';fixture(root,'intrinsic','yasharrs')
+    now=datetime.now(timezone.utc)
+    sample=dict(ref='yasharrs/intrinsic',version_number=1,measured_at=now.isoformat(),gpus=[dict(index=0,utilization_percent=71,memory_used_bytes=1024**2)])
+    def poll(job,saved,lines):
+        return dict(account=job['account'],job=job['job'],version=1,status='RUNNING',all_lines=[
+            'WANG_GPU '+json.dumps(sample),'WANG_PROGRESS '+json.dumps(dict(phase='intrinsic_search',condition='sobol-00',batches_done=3,batches_total=60,remaining_work_seconds=1200))])
+    monkeypatch.setattr(watch,'poll_one',poll)
+    value=watch.snapshot('round',root)
+    assert len(value['rows'])==4
+    active=value['rows'][0]
+    assert '3/60 batches' in active['stage_line'] and 'sobol-00' in active['stage_line'] and active['gpu_fresh']
+    assert all(row['status']=='IDLE' and 'Not assigned' in watch.gpu_label(row) for row in value['rows'][1:])

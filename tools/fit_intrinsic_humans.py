@@ -1,0 +1,80 @@
+"""Local, bounded pooled-human fitting of verified intrinsic Wang candidates."""
+from __future__ import annotations
+import os
+for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','BLIS_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[key]='1'
+import argparse,json,shutil,sys,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+import numpy as np
+from behavioral.pilot.common import read,write,sha
+from behavioral.pilot.cohort import load_rows
+from behavioral.pilot.fitting import read_endpoints
+from behavioral.pilot.observation import make_target
+from behavioral.pilot.comparison import fit_null,null_loss,neural_summary
+from behavioral.research.screen_bank import run
+
+
+def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700):
+    human_root,bank_proof,output,benchmark=map(Path,(human_root,bank_proof,output,benchmark))
+    output.mkdir(parents=True,exist_ok=True);started=time.monotonic();deadline=started+seconds
+    def stamp(phase,**extra):
+        write(output/'progress.json',dict(task=task,status='running',phase=phase,elapsed_seconds=time.monotonic()-started,
+            remaining_seconds=max(0,deadline-time.monotonic()),**extra))
+    proof=read(bank_proof)
+    if proof['status']!='verified':raise ValueError('Require a fully verified native bank')
+    stage=output/'coarse';stage.mkdir(exist_ok=True)
+    if not (stage/'human_benchmark.json').exists():shutil.copyfile(benchmark,stage/'human_benchmark.json')
+    stamp('coarse_internal_cv');coarse=run(human_root,bank_proof,task,stage,seconds=max(1,min(900,deadline-time.monotonic())))
+    if coarse['status']!='complete':
+        result=dict(status='no_fittable_circuit_candidate',coarse=str(stage/'comparison.json'),goal_achieved=False)
+        write(output/'result.json',result);write(output/'progress.json',dict(status=result['status'],task=task));return result
+    # Give the preserved original circuit the same converged observation fit,
+    # even when it is not one of the two promising intrinsic parameter sets.
+    shortlist=dict(coarse);shortlist['nominees']=list(coarse['nominees'])
+    reference=[case for case in coarse['cases'] if case['setting']['id']=='original-circuit' and 'aggregate' in case]
+    if reference and not any(n['setting']['id']=='original-circuit' for n in shortlist['nominees']):
+        best=min(reference,key=lambda c:c['aggregate']['total']);shortlist['nominees'].append({key:best[key] for key in ('setting','threshold_hz','confidence','aggregate')})
+    shortlist_path=output/'refine_shortlist.json';write(shortlist_path,shortlist)
+    refined=output/'refined';refined.mkdir(exist_ok=True)
+    if not (refined/'human_benchmark.json').exists():shutil.copyfile(benchmark,refined/'human_benchmark.json')
+    stamp('converged_internal_cv');fitted=run(human_root,bank_proof,task,refined,refine=True,
+        seconds=max(1,deadline-time.monotonic()),shortlist_from=shortlist_path)
+    valid=[c for c in fitted['cases'] if c.get('status')=='converged' and 'aggregate' in c]
+    if not valid:raise ValueError('No converged intrinsic candidate calibration; completed folds preserved')
+    best=min(valid,key=lambda c:c['aggregate']['total'])
+    entry=next(j for j in proof['jobs'] if j['task']==task);native=[r for r in read_endpoints(entry['endpoint_path']) if r['noise_level']>0]
+    source_ids={r['source_id'] for r in native};humans=[r for r in load_rows(human_root,task) if r['source_id'] in source_ids]
+    protocol=read(stage/'cv_protocol.json');null_folds=[];k=int(task[0])
+    for kind,mapping in protocol['binding']['folds'].items():
+        field='source_id' if kind=='source' else 'subject_id'
+        for fold in range(5):
+            train=[r for r in humans if mapping[r[field]]!=fold];test=[r for r in humans if mapping[r[field]]==fold]
+            norms=make_target(train,k).norms;score=null_loss(make_target(test,k,norms),fit_null(train));score['time_quantile']=(score['DT_quantile']+score['RT_quantile'])/2
+            null_folds.append(dict(grouping=kind,fold=fold,score=score))
+    metrics=('total','choice_jsd','time_quantile','confidence_quantile');null={key:float(np.mean([r['score'][key] for r in null_folds])) for key in metrics}
+    original=[c for c in valid if c['setting']['id']=='original-circuit'];reference=min(original,key=lambda c:c['aggregate']['total']) if original else None
+    bounds=read(benchmark)['thresholds_95'];accept={key:best['aggregate'][key]<=bounds[key] for key in metrics if key!='total'}
+    chosen=[r for r in native if r['candidate']==best['setting']['id'] and r['threshold_hz']==best['threshold_hz']]
+    result=dict(schema='intrinsic_wang_human_fit_v1',status='complete',task=task,selected={key:best[key] for key in ('setting','threshold_hz','confidence','aggregate')},
+        original=None if reference is None else {key:reference[key] for key in ('setting','threshold_hz','confidence','aggregate')},
+        noise_only_null=dict(aggregate=null,folds=null_folds),registered_human_bounds={key:bounds[key] for key in metrics},
+        within_human_bounds=accept,better_than_null=best['aggregate']['total']<null['total'],
+        better_than_original=None if reference is None else best['aggregate']['total']<reference['aggregate']['total'],
+        initial_criteria_met=all(accept.values()) and best['aggregate']['total']<null['total'] and reference is not None and best['aggregate']['total']<reference['aggregate']['total'],
+        native=neural_summary(chosen,k),coverage=protocol,bank_sha256=sha(bank_proof),benchmark_sha256=sha(benchmark),
+        wall_seconds=time.monotonic()-started,goal_achieved=False,
+        remaining='Full noisy stimulus coverage, repeated independent neural trials, confidence relationships and final all-20 refit still required.')
+    write(output/'result.json',result);write(output/'progress.json',dict(status='complete',task=task,selected=best['setting']['id'],wall_seconds=result['wall_seconds']))
+    return result
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ('human-root','bank-proof','output','benchmark'):p.add_argument('--'+name,type=Path,required=True)
+    p.add_argument('--task',choices=('3class','4class'),required=True);p.add_argument('--seconds',type=float,default=2700)
+    a=p.parse_args()
+    try:r=fit_task(a.human_root,a.bank_proof,a.task,a.output,a.benchmark,a.seconds)
+    except Exception as exc:
+        write(a.output/'progress.json',dict(status='failed_or_incomplete',task=a.task,error=type(exc).__name__+': '+str(exc)));raise
+    print(json.dumps(dict(status=r['status'],task=a.task,selected=r.get('selected'),initial_criteria_met=r.get('initial_criteria_met'))))

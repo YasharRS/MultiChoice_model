@@ -43,20 +43,25 @@ def enrich(row,entry,now):
     row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
     row['gpu']=None;row['stage_line']='Waiting for progress logs'
     for line in row.get('all_lines',row.get('lines',[])):
-        if line.startswith('VISION_GPU '):
+        if line.startswith(('VISION_GPU ','WANG_GPU ')):
             try:
                 sample=json.loads(line.split(' ',1)[1])
                 if sample.get('ref')==entry['job']['kernel_slug'] and sample.get('version_number')==1:row['gpu']=sample
             except ValueError:pass
-        if line.startswith(('VISION_TRAIN ','RESEARCH_AUDIT ')):
+        if line.startswith(('VISION_TRAIN ','RESEARCH_AUDIT ','WANG_PROGRESS ')):
             try:
                 p=json.loads(line.split(' ',1)[1]);row['progress']=p
                 row['stage_line']=str(p.get('phase','source audit'))
                 if 'epoch' in p:row['stage_line']+=f" | epoch {p['epoch']}"
                 if 'done' in p:row['stage_line']+=f" | {p['done']}/{p.get('total')}"
+                if 'batches_total' in p:row['stage_line']+=f" | {p.get('batches_done',0)}/{p['batches_total']} batches"
+                if 'condition' in p:row['stage_line']+=' | '+str(p['condition'])
                 if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s left"
+                elif 'remaining_work_seconds' in p:row['stage_line']+=f" | {int(p['remaining_work_seconds'])}s left"
             except (ValueError,TypeError):pass
     if entry['job'].get('operation')=='audit' and row['stage_line']=='Waiting for progress logs':row['stage_line']='CPU source/mask audit; detailed log published at completion'
+    if row.get('status')=='COMPLETE':
+        row['stage_line']='GPU circuit bank finished; human fitting is separate' if entry['job'].get('operation')=='wang_intrinsic_search' else 'Finished; published results available'
     gpu=row.get('gpu');fresh=False
     if gpu and row.get('status')=='RUNNING':
         try:fresh=0<=(now-datetime.fromisoformat(gpu['measured_at'].replace('Z','+00:00'))).total_seconds()<=90
@@ -81,17 +86,22 @@ def snapshot(round_id,root=ROOT,memory=None):
             except Exception as exc:rows.append(dict(job=entry['job']['job'],account=entry['job']['account'],version=1,status='READ_ERROR',lines=[],url='',error=type(exc).__name__))
     if memory is not None:rows=memory.update(round_id,rows,now)
     rows=[enrich(row,entry,now) for row,entry in zip(rows,entries)]
+    by_account={row['account']:row for row in rows}
+    rows=[by_account.get(account,dict(account=account,job=account+'-idle',version=None,status='IDLE',role='No job assigned',
+        stage_line='No job assigned in this round',job_spec=dict(gpu_required=False),gpu_fresh=False,url='')) for account in ACCOUNTS]
     local=[]
     for task in ('3class','4class'):
         base=Path(root).parent/'work/iterative_human_fit'/round_id/'cpu'/task
-        for phase in ('refined','coarse'):
-            path=base/phase/'progress.json'
+        candidates=[base/phase/'progress.json' for phase in ('refined','coarse')]
+        candidates+=sorted(base.glob('s*/*/progress.json'),key=lambda p:p.stat().st_mtime,reverse=True)
+        for path in sorted((p for p in candidates if p.is_file()),key=lambda p:p.stat().st_mtime,reverse=True):
             try:
-                p=json.loads(path.read_text());p.update(task=task,stage=phase);local.append(p);break
+                p=json.loads(path.read_text());p.update(task=task,stage=path.parent.name);local.append(p);break
             except (OSError,ValueError):pass
     return dict(round_id=round_id,rows=rows,local=local,updated_at=now)
 
 def gpu_label(row):
+    if row.get('status')=='IDLE':return 'Not assigned in this round'
     if not row['job_spec'].get('gpu_required',True):return 'CPU task; no GPU requested'
     gpu=row.get('gpu')
     if not gpu:return 'No authenticated utilization sample'
@@ -105,7 +115,7 @@ def render(value,plain=False):
         print(f"\nITERATIVE HUMAN FIT | {value['round_id']} | {value['updated_at']:%H:%M:%S UTC}")
         print('Pooled 20 subjects/task; internal validation; no independent final test')
         for row in value['rows']:
-            backup=row.get('backup',{});print(f"\n{row['account']} | {row['role']} | v1 | {row['status']}\n  {row['stage_line']}\n  {gpu_label(row)}")
+            backup=row.get('backup',{});version='v'+str(row['version']) if row.get('version') else '—';print(f"\n{row['account']} | {row['role']} | {version} | {row['status']}\n  {row['stage_line']}\n  {gpu_label(row)}")
             print(f"  Backup {backup.get('downloaded_files',0)}/{backup.get('available_files',0)} published files | {row.get('url','')}")
         for p in value['local']:print(f"LOCAL {p['task']} | {p['stage']} | {p['status']} | {p.get('cases_done',0)} cases")
         return

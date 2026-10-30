@@ -21,7 +21,7 @@ class Alias:
 def require(ok,message):
     if not ok:raise ValueError(message)
 
-def verify(job,state,root,cohort,base,output):
+def verify(job,state,root,cohort,base,output,plan_builder=make_plan):
     task=job["tasks"][0];k=job["n_choices"];prefix="human_outputs/"
     summary=dict(task=task,ref=job["kernel_slug"],version=1,status="invalid",errors=[],native_trials=0,verified_batches=0)
     endpoints=[]
@@ -48,8 +48,8 @@ def verify(job,state,root,cohort,base,output):
         selected=None
         if job["pilot_stage"]=="confirm":
             selected=list({b["setting"]["id"]:b["setting"] for b in job["native_plan"]["batches"]}.values())
-        elif job["pilot_stage"]=="evaluate":selected=[job["native_plan"]["batches"][0]["setting"]]
-        plan=make_plan(cohort,data,task,job["pilot_stage"],selected)
+        elif job["pilot_stage"] in ("evaluate","frozen_full_noisy"):selected=[job["native_plan"]["batches"][0]["setting"]]
+        plan=plan_builder(cohort,data,task,job["pilot_stage"],selected)
         require(plan==job["native_plan"]==inv.json(prefix+"native_plan.json"),"Identity/role/native-slot plan differs")
         result=inv.json(prefix+"result.json")
         require(result==report["result"] and result["native_plan_sha256"]==plan["plan_sha256"],"Worker result/plan differs")

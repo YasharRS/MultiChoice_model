@@ -37,6 +37,8 @@ def run(human_root,bank_proof,task,output,*,refine=False,seconds=7200,shortlist_
     binding=dict(cohort_sha256=sha(human_root/"cohort.json"),trials_sha256=sha(human_root/"trials.csv"),bank_sha256=sha(bank_proof),
         endpoint_sha256=sha(path),folds=maps,observation_sha256=sha(Path(__file__).parents[1]/"pilot/observation.py"),
         calibration_sha256=sha(Path(__file__).with_name("calibration.py")),screen_sha256=sha(__file__))
+    eligibility=entry.get('threshold_eligibility')
+    if eligibility is not None:binding['threshold_eligibility']=eligibility
     allowed=None
     if refine:
         if shortlist_from is None:raise ValueError("Refinement requires an explicit coarse shortlist")
@@ -59,6 +61,11 @@ def run(human_root,bank_proof,task,output,*,refine=False,seconds=7200,shortlist_
     for candidate,setting in settings.items():
         thresholds=sorted({r["threshold_hz"] for r in native if r["candidate"]==candidate})
         for h in thresholds:
+            if eligibility is not None and not eligibility.get(candidate,{}).get(str(h),False):
+                for confidence in ('parametric','histogram'):
+                    cases.append(dict(setting=setting,threshold_hz=h,confidence=confidence,status='ineligible_background_crossing',folds=[],
+                        reason='More than one of twenty no-sensory circuits crossed this readout threshold'))
+                continue
             ns=[r for r in native if r["candidate"]==candidate and r["threshold_hz"]==h]
             for confidence in ("parametric","histogram"):
                 if allowed is not None and (candidate,h,confidence) not in allowed:continue
