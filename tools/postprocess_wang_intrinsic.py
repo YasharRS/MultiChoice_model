@@ -56,7 +56,8 @@ def main(a):
         if read(output/'comparison.json')['status']!='verified':raise ValueError('Existing invalid verification requires review')
     else:
         write(status_path,dict(status='running',phase='independent_raw_neural_verification'))
-        subprocess.run([str(a.python_fit),str(ROOT/'tools/collect_wang_intrinsic.py'),'--jobs',str(a.jobs),'--state',str(a.state),'--output',str(output)],check=True)
+        collector='collect_robust_wang.py' if getattr(a,'collector','intrinsic')=='robust' else 'collect_wang_intrinsic.py'
+        subprocess.run([str(a.python_fit),str(ROOT/'tools'/collector),'--jobs',str(a.jobs),'--state',str(a.state),'--output',str(output)],check=True)
     if a.wait_for_postprocess:
         while time.monotonic()-started<a.seconds:
             dependency=read(a.wait_for_postprocess)
@@ -72,5 +73,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('jobs','state','python-fit','human-root','benchmark-root'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--part',required=True);p.add_argument('--seconds',type=int,default=9000);p.add_argument('--reference-proof',type=Path)
-    p.add_argument('--reference-stage');p.add_argument('--wait-for-postprocess',type=Path);a=p.parse_args()
-    raise SystemExit(main(a))
+    p.add_argument('--reference-stage');p.add_argument('--wait-for-postprocess',type=Path)
+    p.add_argument('--collector',choices=('intrinsic','robust'),default='intrinsic');a=p.parse_args()
+    try:raise SystemExit(main(a))
+    except Exception as exc:
+        write(a.state.parent/'postprocess.json',dict(status='needs_review',phase='stopped_without_retry',error=type(exc).__name__+': '+str(exc)));raise

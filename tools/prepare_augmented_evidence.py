@@ -87,7 +87,8 @@ def prepare(round_id,output,temporal_tasks=()):
         record=dict(classes=old['classes'],checkpoint_sha256=source['checkpoint_sha256'],parameter_sha256=old['provenance']['parameter_sha256'],cases={})
         manifest['tasks'][task]=record
         original_path=artifact(source['model_inventory'],source['model_source']['path'])
-        cases=[('original',2.,original,original_path,'clean_visual_TRAIN_only')]
+        original_metadata=artifact(source['model_inventory'],source['model_source']['path'][:-4]+'.json')
+        cases=[('original',2.,original,original_path,original_metadata,'clean_visual_TRAIN_only')]
         for family,candidate in choices.items():
             path=Path(candidate['model_path']);temporal=family=='linear_temporal';model=(TemporalEvidenceModel if temporal else RobustEvidenceModel).load(path)
             if (model.fit_manifest['training_data']!='clean_and_noisy_visual_TRAIN_only' or
@@ -95,12 +96,12 @@ def prepare(round_id,output,temporal_tasks=()):
                 model.fit_manifest['provenance']['checkpoint_sha256']!=source['checkpoint_sha256'] or
                 model.fit_manifest['provenance']['parameter_sha256']!=old['provenance']['parameter_sha256']):
                 raise ValueError('Mapping training/checkpoint source differs')
-            cases.append(('robust-'+family,candidate['threshold'],model,path,'clean_and_noisy_visual_TRAIN_only'))
-        for name,threshold,model,path,training_scope in cases:
+            cases.append(('robust-'+family,candidate['threshold'],model,path,path.with_suffix('.json'),'clean_and_noisy_visual_TRAIN_only'))
+        for name,threshold,model,path,metadata_path,training_scope in cases:
             if tuple(old['classes'])!=model.classes:raise ValueError('Class order differs')
             folder=output/task/name;folder.mkdir(parents=True)
-            for p in (Path(path),Path(path).with_suffix('.json')):shutil.copyfile(p,folder/('mapping'+p.suffix))
-            entry=dict(threshold=threshold,mapping_sha256=sha(path),mapping_metadata_sha256=sha(Path(path).with_suffix('.json')),
+            for p in (Path(path),Path(metadata_path)):shutil.copyfile(p,folder/('mapping'+p.suffix))
+            entry=dict(threshold=threshold,mapping_sha256=sha(path),mapping_metadata_sha256=sha(metadata_path),
                 mapping_relative_path=(folder/'mapping.npz').relative_to(output).as_posix(),
                 positive_scale95=model.positive_scale95,family=model.family,representation=model.representation,
                 drive_mode=model.fit_manifest.get('drive_mode','instant'),temporal=model.temporal,alpha=model.alpha,training_scope=training_scope,splits={})
