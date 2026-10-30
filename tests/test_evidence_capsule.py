@@ -79,6 +79,13 @@ def test_sensory_native_plan_preserves_circuit_parameters_slots_and_real_duratio
     with pytest.raises(ValueError,match='truncated'):batch_input(capsule,plan['batches'][2],WangConfig(3,stim_off_ms=550))
     wrong=dict(candidate,gain=100000.)
     with pytest.raises(ValueError,match='domain'):make_plan(capsule,'3class',[wrong],5)
+    # Clean diagnostics are not scheduled by the noisy human screen. Their
+    # eventual physical validity is checked if/when a clean trial is simulated.
+    capsule.arrays['robust-linear']['test_clean']=np.full((108,30,3),1e8)
+    assert make_plan(capsule,'3class',[candidate],5)['stage']=='robust_connector_search'
+    clean_item=dict(capsule.samples['test_clean'][0],index=0)
+    clean_batch=dict(plan['batches'][2],items=[clean_item]+[None]*19)
+    with pytest.raises(ValueError,match='saturates'):batch_input(capsule,clean_batch,cfg)
 
 
 def test_portable_native_capsule_keeps_only_requested_task_and_archived_mapping_hashes(tmp_path):
