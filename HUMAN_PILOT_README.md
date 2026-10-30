@@ -216,3 +216,9 @@ hash-bound inputs. No clean/noisy TEST arrays or human responses enter this fit.
 `tools/run_threshold_connector_fits.py` waits for a fresh subsequent Wang GPU
 stage, runs at most two one-thread CPU workers for twenty minutes, and yields
 before the next human-fitting stage. Partial budget outcomes remain partial.
+`tools/prepare_threshold_evidence.py` locks that clean-TRAIN CV selection before
+loading TEST. It prepares all converged variants and the preserved original as
+nonnegative `(N,30,K)` spike-derived evidence banks, with mapping/SNN/source hashes
+and the already frozen TRAIN percentile scale. TEST confusion/prefix diagnostics
+do not revise selection. These banks are inputs for subsequent full-circuit
+experiments, not Wang or human-fitting results by themselves.
