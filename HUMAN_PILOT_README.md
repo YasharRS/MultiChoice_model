@@ -157,3 +157,18 @@ distributional agreement. Search subsets are not full-stimulus confirmation,
 Sobol report-noise samples are not neural repeats, and this reused population
 is not an independent final human test. Success requires all registered
 behavioral components, full coverage and repeated native confirmation.
+
+`tools/run_wang_intrinsic_search.py` can continue a submitted search after its
+existing monitor and postprocessor finish. It waits for exact-version complete
+backups and independent numerical verification, then proposes task-specific
+four-candidate Bayesian batches, prepares immutable sources, submits each once,
+monitors/backups, verifies raw spikes and performs local CV. It never resubmits
+an already prepared stage, retries an uncertain push, or claims final success
+from search-subset scores. A promising candidate or exhausted search budget
+requires scientific review/full confirmation. Account budgets remain enforced
+by the builder. Its process handle, rather than its lock file alone, establishes
+that the local controller is alive.
+
+`tools/plot_intrinsic_fit_review.py` saves source-bound CV component comparisons
+and descriptive all-20 pooled class/noise/image figures. Distributional fits and
+image-specific confidence/time relationships remain distinct diagnostics.
