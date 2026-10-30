@@ -112,6 +112,16 @@ def test_controller_status_stays_distinct_from_gpu_or_fitting_progress():
     assert 'confirmation still required' in watch.controller_label(dict(phase='candidate_requires_full_noisy_repeated_confirmation'))
 
 
+def test_direct_two_device_probe_stage_is_visible_without_inventing_gpu_usage(tmp_path):
+    root=tmp_path/'repo';job,state=fixture(root,'two-device-probe','yasharrshahir')
+    progress=dict(phase='dual_gpu_validation',condition='3choice full Wang / two physical GPUs',
+        measured_at=datetime.now(timezone.utc).isoformat())
+    row=watch.enrich(dict(status='RUNNING',all_lines=['WANG_STAGE '+json.dumps(progress)]),
+        dict(job=job,state_path=state),datetime.now(timezone.utc))
+    assert 'dual_gpu_validation' in row['stage_line'] and 'two physical GPUs' in row['stage_line']
+    assert row['gpu'] is None and not row['gpu_fresh']
+
+
 def test_new_fixed_input_controller_takes_precedence_over_finished_older_search(tmp_path,monkeypatch):
     root=tmp_path/'repo';fixture(root,'active','yasharrs')
     base=root.parent/'work/iterative_human_fit/round';base.mkdir(parents=True,exist_ok=True)

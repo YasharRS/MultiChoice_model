@@ -69,7 +69,7 @@ def enrich(row,entry,now):
                 sample=json.loads(line.split(' ',1)[1])
                 if sample.get('ref')==entry['job']['kernel_slug'] and sample.get('version_number')==1 and (not row['gpu'] or sample.get('measured_at','')>=row['gpu'].get('measured_at','')):row['gpu']=sample
             except ValueError:pass
-        if line.startswith(('VISION_TRAIN ','RESEARCH_AUDIT ','WANG_PROGRESS ')):
+        if line.startswith(('VISION_TRAIN ','RESEARCH_AUDIT ','WANG_PROGRESS ','WANG_STAGE ')):
             try:
                 p=json.loads(line.split(' ',1)[1])
                 if p.get('measured_at') and row.get('progress',{}).get('measured_at','')>p['measured_at']:continue
