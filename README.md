@@ -107,6 +107,37 @@ reported neural results must come from the full spiking circuits. Full noisy
 stimulus coverage and independent repeat confirmation remain required after
 screening. This development is in progress, not a claim of successful human fit.
 
+[`decision/extended.py`](decision/extended.py) additionally exposes selective
+recurrent excitation and the excitatory membrane time constant. The six-dimensional
+search changes actual circuit equations and conductances, separately for each
+task; the observation layer is calibrated afterward. Equal-input/default/dense
+and mixed-replica CPU/CUDA checks precede every extended native bank.
+
+## Frozen SNN and noisy-TRAIN connector branch
+
+`tools/audit_noisy_visual_train.py` checks canonical visual TRAIN identities,
+foreground masks, noise levels and separation from visual TEST. The private
+`vision/noisy_train_cache.py` worker preserves the original checkpoints and
+reference preprocessing. It uses existing four-class noisy TRAIN images and
+generates deterministic, masked three-class gray-pixel TRAIN augmentations.
+The two histories are recorded separately; human observations are never uploaded.
+Thresholds 0.5 and 2 produce first-event global/regional summaries without saving
+the complete spatial spike tensor or retraining any SNN layer.
+
+`tools/collect_noisy_visual_train.py` independently checks full source/noise
+coverage, exact clean-cache reproduction, unchanged weights and event geometry,
+then materializes hash-bound sparse CPU matrices. `bridge/augmented_evidence.py`
+provides separately identified noisy-TRAIN Ridge/soft mappings. An optional
+causal signed integration mode is connector memory, not repeated original spikes.
+Zero input remains zero, and the positive scaling percentile uses clean TRAIN.
+
+`tools/fit_augmented_connectors.py` keeps every noise derivative of a source in
+the same validation fold and selects from five source folds of noisy visual
+TRAIN. Test images and human outcomes do not select these mappings. The local
+queue reserves at most two one-thread workers and yields to native Wang human
+fits. These connector diagnostics are separate from intrinsic Wang optimization;
+better visual validation accuracy alone is not evidence of a better human fit.
+
 ## Combined notebook
 
 [`multichoice_model_merged.ipynb`](multichoice_model_merged.ipynb) contains all
