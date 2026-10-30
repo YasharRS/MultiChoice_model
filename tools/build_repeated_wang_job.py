@@ -47,6 +47,8 @@ def locked_fit(path,task,base,component='selected'):
     for key,v in chosen['aggregate'].items():
         if not np.isclose(v,np.mean([f['validation'][key] for f in folds]),atol=1e-12,rtol=1e-12):raise ValueError('Stored selected score differs from actual folds')
     setting=chosen['setting'];gate=setting.get('readout_gate_fraction',0.)
+    if setting.get('readout_rule','threshold_gate')!='threshold_gate':
+        raise ValueError('This readout family requires explicit repeated runtime/collector support; never substitute a threshold gate')
     if gate not in GATE_FRACTIONS or setting['evidence_case'] not in {c['evidence_case'] for c in base['native_plan']['candidates']}:
         raise ValueError('Selected source/readout differs from the native sensory template')
     return chosen,value

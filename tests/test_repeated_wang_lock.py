@@ -46,3 +46,9 @@ def test_repeated_reference_must_exist_as_an_actual_converged_native_case(tmp_pa
     assert locked_fit(path,'3class',base,'original')[0]==value['selected']
     cv=path.parent/'refined/comparison.json';value=read(cv);value['cases'][0]['status']='nonconverged';write(cv,value)
     with pytest.raises(ValueError,match='converged observation'):locked_fit(path,'3class',base,'original')
+
+
+def test_a_new_readout_family_cannot_silently_become_a_threshold_gate(tmp_path):
+    path,base=fixture(tmp_path);value=read(path);value['selected']['setting']['readout_rule']='dominance_gap';write(path,value)
+    cv=path.parent/'refined/comparison.json';report=read(cv);report['cases'][0]['setting']=value['selected']['setting'];write(cv,report)
+    with pytest.raises(ValueError,match='never substitute'):locked_fit(path,'3class',base)
