@@ -86,7 +86,11 @@ def run_stage(job,inputs,output,deadline,validation_dir):
     from bridge.compare_runner import source_root
     root=Path(output);root.mkdir(parents=True,exist_ok=True)
     if any(root.iterdir()):raise FileExistsError(root)
-    cfg=WangConfig(job['n_choices'],batch_size=20,seed=1729,stim_on_ms=50,stim_off_ms=1050)
+    sensory_kind=job.get('sensory_kind','frozen_original_mapping')
+    if sensory_kind not in ('frozen_original_mapping','prepared_evidence_capsule'):raise ValueError('Unknown native sensory provider')
+    envelope=job.get('stimulus_envelope_ms',1050)
+    if not 50<envelope<=3000:raise ValueError('Invalid native stimulus envelope')
+    cfg=WangConfig(job['n_choices'],batch_size=20,seed=1729,stim_on_ms=50,stim_off_ms=envelope)
     variant=job.get('circuit_variant','core_runtime_v1')
     if variant not in ('core_runtime_v1','extended_runtime_v2'):raise ValueError('Unknown intrinsic circuit variant')
     validation_module='decision.extended_validation' if variant=='extended_runtime_v2' else 'decision.tunable_validation'
@@ -117,7 +121,20 @@ def run_stage(job,inputs,output,deadline,validation_dir):
                 if process.poll() is None:_stop(process)
         return process.returncode
     try:
-        validate_plan(job['native_plan']);source=source_root(inputs,job['regional_source']);report['gpu_preflight']=gpu_preflight()
+        validate_plan(job['native_plan'])
+        if sensory_kind=='prepared_evidence_capsule':
+            from bridge.evidence_capsule import EvidenceCapsule
+            spec=job['evidence_capsule'];code_root=Path(__file__).resolve().parents[2];source=(code_root/spec['relative_directory']).resolve()
+            if not source.is_relative_to(code_root):raise ValueError('Sensory capsule escaped immutable code bundle')
+            task=f"{cfg.n_choices}class";capsule=EvidenceCapsule(source,spec['manifest_sha256'],task,job['expected_checkpoint_sha256'][task])
+            for batch in job['native_plan']['batches']:
+                if batch['setting']['evidence_case'] not in capsule.cases or 50+batch['setting']['window_ms']>envelope:
+                    raise ValueError('Unknown sensory mapping or input truncated by native envelope')
+            report['evidence_capsule_sha256']=spec['manifest_sha256'];worker_module='behavioral.research.connector_gpu'
+        else:
+            if 'evidence_capsule' in job or envelope!=1050:raise ValueError('Legacy intrinsic jobs keep their original source/envelope contract')
+            source=source_root(inputs,job['regional_source']);worker_module='behavioral.research.intrinsic_gpu'
+        report['sensory_kind']=sensory_kind;report['gpu_preflight']=gpu_preflight()
         payload=dict(job=job,config=asdict(cfg),root=str(root),source=str(source),inputs=str(inputs),work_deadline=deadline-300)
         write(root/'payload.json',payload);write(root/'report.json',report)
         progress(root,'gpu_validation',condition='runtime Wang parameter / CPU-CUDA / isolated replica gate')
@@ -138,7 +155,7 @@ def run_stage(job,inputs,output,deadline,validation_dir):
             cache.parent.mkdir(parents=True,exist_ok=True)
             if cache.exists():raise FileExistsError('Gate build cache destination already exists')
             shutil.move(str(generated),str(cache));report['temporary_gate_build_cache']=str(cache)
-        exitcode=supervise([sys.executable,'-u','-m','behavioral.research.intrinsic_gpu','--payload',str(root/'payload.json')],'evaluate',deadline-300)
+        exitcode=supervise([sys.executable,'-u','-m',worker_module,'--payload',str(root/'payload.json')],'evaluate',deadline-300)
         result=read(root/'result.json') if (root/'result.json').exists() else {}
         report.update(result=result,worker_exit_code=exitcode,status=result.get('status','failed'))
         if exitcode or report.get('termination'):report['status']='partial' if report.get('termination') else 'failed'

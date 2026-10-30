@@ -7,6 +7,7 @@ import tools.fit_augmented_connectors as runner
 from tools.fit_augmented_connectors import source_folds,rank,LEVELS
 from bridge.augmented_evidence import RobustEvidenceModel
 from tools.run_augmented_connector_fits import cpu_window
+from tools.prepare_augmented_evidence import selected_mappings
 
 
 def rows():
@@ -60,6 +61,7 @@ def test_complete_cv_refits_on_audited_train_and_resumes_identical_folds(tmp_pat
     assert all(c['noisy_balanced_accuracy']==1. for c in report['candidates'])
     assert report['selected_by_family']['linear']['threshold']==2.
     assert report['selected_by_family']['linear']['mode']=='instant'
+    assert set(selected_mappings(report))=={'soft','linear'}
     model=RobustEvidenceModel.load(report['selected_by_family']['linear']['model_path'])
     assert model.fit_manifest['source_count']==15 and model.fit_manifest['row_count']==90
     assert not model.transform(np.zeros((1,30,400),dtype=np.uint16)).any()

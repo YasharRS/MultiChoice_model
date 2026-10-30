@@ -138,6 +138,17 @@ queue reserves at most two one-thread workers and yields to native Wang human
 fits. These connector diagnostics are separate from intrinsic Wang optimization;
 better visual validation accuracy alone is not evidence of a better human fit.
 
+`tools/prepare_augmented_evidence.py` locks the TRAIN winners before producing
+diagnostic clean/noisy class-evidence arrays. `bridge/evidence_capsule.py` loads
+these arrays without Torch, checks the original checkpoint and mapping hashes,
+and requires complete image/noise coverage with identical row order across
+mappings. `behavioral/research/connector_plan.py` and `connector_gpu.py` provide
+an explicitly separate sensory provider for the full, parameterized Wang graph.
+Variable input durations are checked against the compiled stimulus envelope;
+the historical intrinsic jobs retain their original input path and envelope.
+These interfaces alone do not establish that a new connector has been simulated
+or fitted to human data.
+
 ## Combined notebook
 
 [`multichoice_model_merged.ipynb`](multichoice_model_merged.ipynb) contains all
