@@ -97,10 +97,13 @@ def snapshot(round_id,root=ROOT,memory=None):
             try:
                 p=json.loads(path.read_text());p.update(task=task,stage=str(path.parent.relative_to(base)));local.append(p);break
             except (OSError,ValueError):pass
-        path=Path(root).parent/'work/iterative_human_fit'/round_id/'threshold_connectors'/task/'progress.json'
-        try:
-            p=json.loads(path.read_text());p.update(task=task,stage='clean-TRAIN threshold connectors');local.append(p)
-        except (OSError,ValueError):pass
+        for folder,label in (('threshold_connectors','clean visual TRAIN threshold mappings'),
+            ('augmented_connectors','noisy visual TRAIN mappings (not human fitting)'),
+            ('temporal_connectors','regional/temporal visual TRAIN mappings (not human fitting)')):
+            path=Path(root).parent/'work/iterative_human_fit'/round_id/folder/task/'progress.json'
+            try:
+                p=json.loads(path.read_text());p.update(task=task,stage=label);local.append(p)
+            except (OSError,ValueError):pass
     controller=None
     try:
         candidate=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/'bayesian_controller.json').read_text())
@@ -133,7 +136,7 @@ def gpu_label(row):
 
 def local_label(progress):
     detail=progress.get('phase',str(progress.get('cases_done',progress.get('candidates_done',0)))+' cases')
-    for field,label in (('candidate','candidate'),('selected','selected'),('threshold','Conv3 threshold'),('threshold_hz','decision Hz'),('alpha','Ridge alpha'),('grouping','groups')):
+    for field,label in (('candidate','candidate'),('selected','selected'),('threshold','Conv3 threshold'),('threshold_hz','decision Hz'),('alpha','Ridge alpha'),('grouping','groups'),('family','mapping'),('mode','drive')):
         if field in progress:detail+=' | '+label+' '+str(progress[field])
     if 'fold' in progress:detail+=f" | fold {progress['fold']+1}/5"
     if 'remaining_seconds' in progress:detail+=f" | {int(progress['remaining_seconds'])}s left"

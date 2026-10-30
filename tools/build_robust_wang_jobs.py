@@ -1,0 +1,143 @@
+"""Prepare a controlled new sensory-family round after the bounded intrinsic search."""
+from __future__ import annotations
+import argparse,ast,base64,hashlib,io,json,sys,zipfile,zlib
+from pathlib import Path
+import nbformat
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+from behavioral.pilot.common import read,write,sha
+from behavioral.research.connector_plan import make_plan
+from decision.extended import ExtendedCircuit
+from decision.extended_validation import source_hashes
+from bridge.evidence_capsule import EvidenceCapsule
+from tools.build_human_pilot import source_bundle,notebook_code,isolated_import_check
+from tools.build_wang_intrinsic_jobs import previous_costs
+from tools.build_wang_jobs import PACKAGES,REFERENCE_SHA256
+from tools.prepare_t4_vision_retry import GPU_IMAGE
+
+
+def prior_circuits(comparison,task):
+    rows=sorted((r for r in comparison['cases'] if r['task']==task),key=lambda r:r['aggregate']['total'])
+    original=ExtendedCircuit();fallback=None
+    for row in rows:
+        candidate=ExtendedCircuit.from_dict(row['setting']['circuit'])
+        if candidate!=original:fallback=candidate;break
+    if fallback is None:raise ValueError('No measured distinct intrinsic circuit to compare')
+    return original,fallback
+
+
+def capsule_files(bank,task):
+    bank=Path(bank);manifest=read(bank/'manifest.json')
+    if manifest['status']!='prepared' or manifest['human_data_included'] or manifest['test_training']:raise ValueError('Invalid prepared sensory bank')
+    manifest=json.loads(json.dumps(manifest));manifest['tasks']={task:manifest['tasks'][task]};files={}
+    # Native workers consume schedules, not mapping weight matrices. Complete
+    # mapper snapshots stay in the local recovery bank and are independently
+    # used to reconstruct evidence after collection. Metadata/digests travel.
+    for case in manifest['tasks'][task]['cases'].values():case['mapping_bytes_embedded']=False
+    files['evidence_inputs/manifest.json']=json.dumps(manifest,sort_keys=True).encode()
+    selection=bank/'visual_train_selection.json'
+    if sha(selection)!=manifest['selection_sha256']:raise ValueError('Locked TRAIN selection changed')
+    files['evidence_inputs/visual_train_selection.json']=selection.read_bytes()
+    for case in manifest['tasks'][task]['cases'].values():
+        model=bank/case['mapping_relative_path']
+        if sha(model)!=case['mapping_sha256']:raise ValueError('Archived local mapping changed')
+        paths={str(Path(case['mapping_relative_path']).with_suffix('.json')).replace('\\','/'):case['mapping_metadata_sha256']}
+        paths.update({entry['relative_path']:entry['sha256'] for entry in case['splits'].values()})
+        for relative,digest in paths.items():
+            path=(bank/relative).resolve()
+            if not path.is_relative_to(bank.resolve()) or sha(path)!=digest:raise ValueError('Sensory capsule file changed or escaped')
+            files['evidence_inputs/'+relative]=path.read_bytes()
+    return files
+
+
+def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate):
+    bank,intrinsic_comparison,human_root,cpu_gate=map(Path,(bank,intrinsic_comparison,human_root,cpu_gate))
+    parent=ROOT.parent/'work/iterative_human_fit'/source_round;controller=read(parent/'bayesian_controller.json')
+    if controller['status']!='needs_scientific_review':raise ValueError('Do not overlap the bounded intrinsic search or restart a failed controller')
+    comparison=read(intrinsic_comparison)
+    if comparison['round_id']!=source_round or comparison['parts']!=controller['history']:raise ValueError('Final measured intrinsic history is required')
+    for task,entry in comparison['tasks'].items():
+        if all(entry['within_human_bounds'].values()) and entry['better_than_null'] and entry['better_than_original']:
+            raise ValueError('A promising existing model needs full confirmation before another sensory-family screen')
+        for key,name in (('cohort_sha256','cohort.json'),('trials_sha256','trials.csv')):
+            if comparison['bindings'][task][key]!=sha(human_root/name):raise ValueError('Human comparator provenance differs')
+    for p,digest in comparison['inputs'].items():
+        if sha(p)!=digest:raise ValueError('Measured prior comparison changed')
+    gate=read(cpu_gate/'report.json')
+    if not gate['passed'] or gate['source_hashes']!=source_hashes():raise ValueError('Current full-size intrinsic CPU proof required')
+    if read(bank/'manifest.json')['round_id']!=source_round:raise ValueError('TRAIN evidence comes from another round')
+    prior={account:previous_costs(source_round,account) for account in ('yasharrs','yasharrshahir')}
+    run_id=round_id+'-robust-s1';prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
+    if prepared.exists():raise FileExistsError('Inspect an existing preparation instead of rebuilding')
+    prepared.mkdir(parents=True);work=ROOT.parent/'work/kaggle_parallel_vision'/run_id;jobs=[];sources={}
+    boot,execute=notebook_code();execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"')
+    for k,account,profile in ((3,'yasharrs','yasharrs'),(4,'yasharrshahir','personal')):
+        task=f'{k}class';files=capsule_files(bank,task);raw,source=source_bundle(k)
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            files.update({name:archive.read(name) for name in archive.namelist() if name!='source_manifest.json' and not name.startswith('validation_evidence/timed/')})
+        for name in ('behavioral/research/__init__.py','behavioral/research/intrinsic_gpu.py','behavioral/research/intrinsic_plan.py',
+            'behavioral/research/connector_gpu.py','behavioral/research/connector_plan.py'):files[name]=(ROOT/name).read_bytes()
+        files['validation_evidence/tunable/report.json']=(cpu_gate/'report.json').read_bytes()
+        for spec in gate['cases'][str(k)]['files'].values():
+            path=cpu_gate/spec['path']
+            if sha(path)!=spec['sha256']:raise ValueError('CPU fixture changed')
+            files['validation_evidence/tunable/'+spec['path']]=path.read_bytes()
+        source.update(files={name:hashlib.sha256(value).hexdigest() for name,value in sorted(files.items())},
+            contains_human_data=False,human_outcomes_included=False,contains_vision_weights=False,
+            contains_spike_derived_class_evidence=True,tunable_cpu_gate_sha256=sha(cpu_gate/'report.json'))
+        memory=io.BytesIO()
+        with zipfile.ZipFile(memory,'w',zipfile.ZIP_DEFLATED) as archive:
+            for name,value in sorted(files.items()):archive.writestr(name,value)
+            archive.writestr('source_manifest.json',json.dumps(source,sort_keys=True))
+        raw=memory.getvalue();bundle=prepared/f'source_K{k}.zip';bundle.write_bytes(raw);sources[str(k)]=source
+        isolated=prepared/f'isolated_import_K{k}'
+        isolated_import_check(raw,isolated,extra_modules=('bridge.evidence_capsule','behavioral.research.connector_gpu','behavioral.research.connector_plan','decision.extended_validation'))
+        portable=read(isolated/'evidence_inputs/manifest.json');checkpoint=portable['tasks'][task]['checkpoint_sha256']
+        capsule=EvidenceCapsule(isolated/'evidence_inputs',sha(isolated/'evidence_inputs/manifest.json'),task,checkpoint)
+        original,alternative=prior_circuits(comparison,task);setting=comparison['tasks'][task]['original']['setting']
+        sensory={key:setting[key] for key in ('gain','contrast','window_ms')};candidates=[dict(id='original-circuit',evidence_case='original',circuit=original.to_dict(),**sensory)]
+        for name in sorted(c for c in capsule.cases if c!='original'):
+            for label,circuit in (('default',original),('prior-circuit',alternative)):
+                candidates.append(dict(id=name+'-'+label,evidence_case=name,circuit=circuit.to_dict(),**sensory))
+        if len(candidates)>5:raise ValueError('At most five controlled candidates fit one native screening notebook')
+        plan=make_plan(capsule,task,candidates);name=f'wang-robust-{k}c';folder=prepared/name;folder.mkdir();slug=f'{account}/{name}-{round_id}'
+        job=dict(job=name,n_choices=k,account=account,profile=profile,tasks=[task],profiles=['v31_reference'],run_id=run_id,round_id=round_id,
+            source_round_id=source_round,stage='research_robust_wang',comparison_stage='robust_connector_search',pilot_stage='robust_connector_search',
+            circuit_variant='extended_runtime_v2',sensory_kind='prepared_evidence_capsule',stimulus_envelope_ms=50+max(c['window_ms'] for c in candidates),
+            directory=str(folder.resolve()),kernel_slug=slug,expected_version_number=1,expected_input_versions={},
+            expected_checkpoint_sha256={task:checkpoint},evidence_capsule=dict(relative_directory='evidence_inputs',manifest_sha256=sha(isolated/'evidence_inputs/manifest.json')),
+            evidence_origin_manifest=str((bank/'manifest.json').resolve()),evidence_origin_manifest_sha256=sha(bank/'manifest.json'),
+            bundle_path=str(bundle.resolve()),bundle_sha256=sha(bundle),original_reference_sha256=REFERENCE_SHA256,seed=1729,packages=PACKAGES,
+            wall_seconds=3600,round_account_budget_seconds=14400,prior_gpu_wall_seconds=0.,prior_gpu_attempts=[],
+            previous_scientific_round_gpu_wall_seconds=prior[account][0],previous_scientific_round_attempts=prior[account][1],
+            new_round_reason='New noisy-visual-TRAIN connector family; prior bounded intrinsic search did not meet human fit criteria',
+            gpu_required=True,requested_machine_shape='NvidiaTeslaP100',scientific_preflight=dict(eligible=True),
+            cohort_sha256=sha(human_root/'cohort.json'),intrinsic_comparison_sha256=sha(intrinsic_comparison),native_plan=plan,
+            operation='robust_connector_native_screen',family='noisy-TRAIN spike evidence / full parameterized Wang',
+            snn_training=False,human_data_uploaded=False,recurrent_fitting=True,local_observation_fitting=True)
+        compressed=base64.b64encode(zlib.compress(json.dumps(job).encode(),9)).decode()
+        header='import json,zlib,base64\nJOB=json.loads(zlib.decompress(base64.b64decode('+repr(compressed)+')))\nBUNDLE_BASE64='+repr(base64.b64encode(raw).decode())+'\n'
+        notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(f'# Robust spike evidence / full Wang / {k} choices\nOriginal frozen SNN. TRAIN-only learned sensory mappings. Full 20×2000 spiking circuits; same sensory settings and separate original/prior Wang parameter controls. Human rows remain local.'),
+            nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
+        for cell in notebook.cells:
+            if cell.cell_type=='code':ast.parse(cell.source)
+        path=folder/'wang_robust.ipynb';nbformat.write(notebook,path)
+        if path.stat().st_size>=950000:raise ValueError('Source exceeds notebook cap; preserve preparation and use a separate private capsule input')
+        job['notebook_sha256']=sha(path);write(folder/'job-spec.json',job)
+        write(folder/'kernel-metadata.json',dict(id=slug,title=slug.split('/')[1],code_file=path.name,language='python',kernel_type='notebook',is_private=True,
+            enable_gpu=True,enable_tpu=False,enable_internet=True,dataset_sources=[],competition_sources=[],kernel_sources=[],machine_shape='NvidiaTeslaP100',
+            docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
+        jobs.append(job)
+    manifest=prepared/'jobs_manifest.json';write(manifest,dict(schema='parallel_vision_jobs_v1',stage='research_robust_wang',run_id=run_id,round_id=round_id,
+        jobs=jobs,source_manifests=sources,human_outcomes_uploaded=False,source_round_id=source_round))
+    write(work/'study_inputs.json',dict(schema='robust_wang_inputs_v1',evidence_origin_manifest=str((bank/'manifest.json').resolve()),
+        human_root=str(human_root.resolve()),cohort_sha256=sha(human_root/'cohort.json'),trials_sha256=sha(human_root/'trials.csv'),
+        intrinsic_comparison=str(intrinsic_comparison.resolve()),intrinsic_comparison_sha256=sha(intrinsic_comparison),cpu_gate=str(cpu_gate.resolve())))
+    return dict(jobs=str(manifest.resolve()),state=str((work/'deployment.json').resolve()))
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ('round-id','source-round'):p.add_argument('--'+name,required=True)
+    for name in ('bank','intrinsic-comparison','human-root','cpu-gate'):p.add_argument('--'+name,type=Path,required=True)
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.source_round,a.bank,a.intrinsic_comparison,a.human_root,a.cpu_gate)))

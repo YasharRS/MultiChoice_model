@@ -11,6 +11,7 @@ from behavioral.pilot.common import read,write,sha,BASE_RUN,artifact
 from behavioral.pilot.diagnostics import frozen_inputs
 from bridge.threshold_data import load_threshold_cache
 from bridge.augmented_evidence import RobustEvidenceModel
+from bridge.temporal_evidence import TemporalEvidenceModel
 from bridge.evidence import evidence_metrics
 from tools.fit_augmented_connectors import rank
 
@@ -38,7 +39,23 @@ def selected_mappings(report):
     return result
 
 
-def prepare(round_id,output):
+def selected_temporal(report):
+    if (report['schema']!='temporal_noisy_train_connector_cv_v1' or report['status']!='complete' or report['snn_training'] or
+        report['human_data_used'] or report['test_data_used_for_selection']):raise ValueError('Complete temporal noisy-TRAIN CV required')
+    candidates=[c for c in report['candidates'] if c.get('eligible_visual_train_gate') and c['status']=='converged']
+    if not candidates:return None
+    candidate=min(candidates,key=rank);expected={k:v for k,v in candidate.items() if k!='cv_alphas'}
+    if expected!=report['selected']:raise ValueError('Temporal winner differs from retained TRAIN ranking')
+    for alpha in candidate['cv_alphas']:
+        if len(alpha['folds'])!=5 or {f['fold'] for f in alpha['folds']}!=set(range(5)) or any(f['status']!='converged' for f in alpha['folds']):raise ValueError('Incomplete temporal CV')
+        score=float(np.mean([f['metrics'][candidate['mode']]['noisy_balanced_accuracy'] for f in alpha['folds']]))
+        if not np.isclose(score,alpha['noisy_balanced_accuracy'],rtol=1e-12,atol=1e-12):raise ValueError('Temporal CV score differs')
+    path=Path(expected['model_path'])
+    if sha(path)!=expected['model_sha256'] or sha(path.with_suffix('.json'))!=expected['metadata_sha256']:raise ValueError('Temporal TRAIN model changed')
+    return expected
+
+
+def prepare(round_id,output,temporal_tasks=()):
     output=Path(output)
     if output.exists():raise FileExistsError('Prepared evidence banks are immutable')
     base=ROOT.parent/'work/iterative_human_fit'/round_id
@@ -46,11 +63,21 @@ def prepare(round_id,output):
     augmented_proof=ROOT.parent/'work/kaggle_parallel_vision'/(round_id+'-noisy-train')/'verified/comparison.json'
     reports={task:read(base/'augmented_connectors'/task/'comparison.json') for task in ('3class','4class')}
     chosen={task:selected_mappings(report) for task,report in reports.items()}
+    temporal_proof=ROOT.parent/'work/kaggle_parallel_vision'/(round_id+'-noisy-train')/'verified_regional/comparison.json'
+    temporal_reports={}
+    for task in temporal_tasks:
+        path=base/'temporal_connectors'/task/'comparison.json';report=read(path);candidate=selected_temporal(report)
+        if report['binding']['proof_sha256']!=sha(temporal_proof) or read(temporal_proof)['parent_verification_sha256']!=sha(augmented_proof):raise ValueError('Temporal TRAIN provenance differs')
+        shared_split=read(base/'augmented_connectors'/task/'source_folds.json');temporal_split=read(base/'temporal_connectors'/task/'source_folds.json')
+        if shared_split!=temporal_split:raise ValueError('Temporal and shared-time validation folds differ')
+        temporal_reports[task]=sha(path)
+        if candidate is not None and ('linear' not in chosen[task] or rank(candidate)<rank(chosen[task]['linear'])):
+            chosen[task].pop('linear',None);chosen[task]['linear_temporal']=candidate
     if not all(chosen.values()):raise ValueError('At least one TRAIN-eligible connector per task is required')
     if any(report['binding']['proof_sha256']!=sha(augmented_proof) for report in reports.values()):raise ValueError('TRAIN cache provenance changed')
     output.mkdir(parents=True)
     selection=dict(schema='locked_noisy_visual_train_connector_selection_v1',selection=chosen,test_used_for_selection=False,human_outcomes_used=False,
-        reports={task:sha(base/'augmented_connectors'/task/'comparison.json') for task in reports})
+        reports={task:sha(base/'augmented_connectors'/task/'comparison.json') for task in reports},temporal_reports=temporal_reports)
     write(output/'visual_train_selection.json',selection);locked=sha(output/'visual_train_selection.json')
     manifest=dict(schema='prepared_robust_spike_evidence_bank_v1',status='preparing',round_id=round_id,
         selection_sha256=locked,threshold_proof_sha256=sha(threshold_proof),augmented_train_proof_sha256=sha(augmented_proof),
@@ -62,9 +89,9 @@ def prepare(round_id,output):
         original_path=artifact(source['model_inventory'],source['model_source']['path'])
         cases=[('original',2.,original,original_path,'clean_visual_TRAIN_only')]
         for family,candidate in choices.items():
-            path=Path(candidate['model_path']);model=RobustEvidenceModel.load(path)
+            path=Path(candidate['model_path']);temporal=family=='linear_temporal';model=(TemporalEvidenceModel if temporal else RobustEvidenceModel).load(path)
             if (model.fit_manifest['training_data']!='clean_and_noisy_visual_TRAIN_only' or
-                model.fit_manifest['provenance']['proof_sha256']!=sha(augmented_proof) or
+                model.fit_manifest['provenance']['proof_sha256']!=sha(temporal_proof if temporal else augmented_proof) or
                 model.fit_manifest['provenance']['checkpoint_sha256']!=source['checkpoint_sha256'] or
                 model.fit_manifest['provenance']['parameter_sha256']!=old['provenance']['parameter_sha256']):
                 raise ValueError('Mapping training/checkpoint source differs')
@@ -98,4 +125,5 @@ def prepare(round_id,output):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--round-id',required=True);p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();r=prepare(a.round_id,a.output);print(json.dumps(dict(status=r['status'],tasks=list(r['tasks']),wang_simulated=False)))
+    p.add_argument('--temporal-tasks',nargs='*',choices=('3class','4class'),default=[])
+    a=p.parse_args();r=prepare(a.round_id,a.output,a.temporal_tasks);print(json.dumps(dict(status=r['status'],tasks=list(r['tasks']),wang_simulated=False)))

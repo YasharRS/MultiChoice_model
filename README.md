@@ -149,6 +149,22 @@ the historical intrinsic jobs retain their original input path and envelope.
 These interfaces alone do not establish that a new connector has been simulated
 or fitted to human data.
 
+The temporal extension in `bridge/temporal_evidence.py` fits signed, bin-specific
+Ridge contributions using sparse whole-image designs and training-fold RMS.
+It retains causality at inference. Each numerical fit is reused for instantaneous
+and signed-integrated drive; failed convergence yields no validation score.
+`tools/materialize_augmented_regions.py` recovers the already verified regional
+TRAIN events without rerunning the SNN. Its proof remains bound to the original
+full cache verification. Temporal CV has separate immutable models and reports.
+
+`tools/build_robust_wang_jobs.py` prepares a subsequent controlled sensory-family
+round only after the bounded intrinsic search ends and is reviewed. Native
+workers receive spike-derived evidence, mapping metadata and digests; complete
+mapping matrices stay in the local recovery bank. The collector regenerates the
+sensory evidence from those matrices and original SNN caches before trusting
+any saved neural readout. A preparation or a completed visual CV is not a
+successful native Wang execution or human fit.
+
 ## Combined notebook
 
 [`multichoice_model_merged.ipynb`](multichoice_model_merged.ipynb) contains all

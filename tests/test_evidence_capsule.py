@@ -79,3 +79,18 @@ def test_sensory_native_plan_preserves_circuit_parameters_slots_and_real_duratio
     with pytest.raises(ValueError,match='truncated'):batch_input(capsule,plan['batches'][2],WangConfig(3,stim_off_ms=550))
     wrong=dict(candidate,gain=100000.)
     with pytest.raises(ValueError,match='domain'):make_plan(capsule,'3class',[wrong],5)
+
+
+def test_portable_native_capsule_keeps_only_requested_task_and_archived_mapping_hashes(tmp_path):
+    from tools.build_robust_wang_jobs import capsule_files,prior_circuits
+    m=fixture(tmp_path);m['tasks']['4class']=dict(classes=['other'],cases={});write(tmp_path/'manifest.json',m)
+    files=capsule_files(tmp_path,'3class');portable=tmp_path/'portable';portable.mkdir()
+    for name,value in files.items():p=portable/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(value)
+    capsule=EvidenceCapsule(portable/'evidence_inputs',sha(portable/'evidence_inputs/manifest.json'),'3class','original-SNN')
+    assert list(capsule.manifest['tasks'])==['3class']
+    assert not (portable/'evidence_inputs/mapping.npz').exists()
+    assert capsule.cases['robust-linear']['mapping_sha256']==sha(tmp_path/'mapping.npz')
+    original=ExtendedCircuit();other=ExtendedCircuit(excitatory_tau_ms=35.)
+    rows=[dict(task='3class',aggregate=dict(total=.1),setting=dict(circuit=original.to_dict())),
+        dict(task='3class',aggregate=dict(total=.2),setting=dict(circuit=other.to_dict()))]
+    assert prior_circuits(dict(cases=rows),'3class')==(original,other)

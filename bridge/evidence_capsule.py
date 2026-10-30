@@ -20,11 +20,15 @@ class EvidenceCapsule:
         self.cases=spec['cases'];self.arrays={};self.samples={};self.manifest=manifest
         for name,case in self.cases.items():
             if not np.isfinite(case['positive_scale95']) or case['positive_scale95']<=0:raise ValueError('Invalid clean TRAIN sensory scale')
-            mapping=self.bound(case['mapping_relative_path'],case['mapping_sha256'])
+            if case.get('mapping_bytes_embedded',True):mapping=self.bound(case['mapping_relative_path'],case['mapping_sha256'])
+            else:
+                mapping=self.root/case['mapping_relative_path']
+                if len(case['mapping_sha256'])!=64 or any(c not in '0123456789abcdef' for c in case['mapping_sha256']):raise ValueError('Invalid archived mapping digest')
             meta=json.loads(self.bound(mapping.relative_to(self.root).with_suffix('.json').as_posix(),case['mapping_metadata_sha256']).read_text())
-            expected='spike_evidence_mapping_v1' if name=='original' else 'robust_spike_evidence_mapping_v1'
+            expected='spike_evidence_mapping_v1' if name=='original' else 'causal_temporal_spike_mapping_v1' if case['family']=='linear_temporal' else 'robust_spike_evidence_mapping_v1'
             if (meta['schema']!=expected or meta['npz_sha256']!=case['mapping_sha256'] or tuple(meta['classes'])!=self.classes or
-                meta['positive_scale95']!=case['positive_scale95'] or meta['family']!=case['family'] or meta['representation']!=case['representation']):
+                meta['positive_scale95']!=case['positive_scale95'] or meta['family']!=case['family'] or meta['representation']!=case['representation'] or
+                meta.get('temporal',False)!=case.get('temporal',False)):
                 raise ValueError('Sensory model metadata differs')
             if name!='original':
                 selected=self.locked_selection['selection'][task].get(case['family'])
