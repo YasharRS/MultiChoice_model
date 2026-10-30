@@ -34,3 +34,15 @@ def test_temporal_ridge_separates_equal_total_features_and_matches_dense_objecti
     assert not model.transform(np.zeros((1,30,400),dtype=np.uint16)).any()
     p=tmp_path/'model.npz';model.save(p);np.testing.assert_allclose(TemporalEvidenceModel.load(p).transform(x),e)
     with pytest.raises(ValueError):image_design(d['matrices']['times'],len(x)-1)
+
+
+def test_mean_loss_regularization_keeps_same_shrinkage_when_training_rows_repeat():
+    from scipy.sparse import vstack
+    d,x=data();ids=np.arange(len(x));design=image_design(d['matrices']['times'],len(x));model=fit_temporal(d,design,ids,None,mean_loss_lambda=.1)
+    repeated=dict(d,rows=d['rows']*2,matrices={key:vstack([value,value],format='csr') for key,value in d['matrices'].items()})
+    other=fit_temporal(repeated,image_design(repeated['matrices']['times'],len(x)*2),np.arange(len(x)*2),None,mean_loss_lambda=.1)
+    np.testing.assert_allclose(other.weights,model.weights,atol=1e-8,rtol=1e-6)
+    assert model.alpha==.1*len(x) and other.alpha==model.alpha*2
+    assert model.fit_manifest['regularization']['convention']=='mean squared error plus lambda L2'
+    with pytest.raises(ValueError,match='alpha=None'):fit_temporal(d,design,ids,1.,mean_loss_lambda=.1)
+    with pytest.raises(ValueError,match='sum-loss alpha'):fit_temporal(d,design,ids,33.)

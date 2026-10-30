@@ -39,19 +39,35 @@ def pick(entries):
         if candidates:selected.append(max(candidates,key=lambda e:(e['saved'].get('status') in ACTIVE,e['stamp'])))
     return selected
 
+def retained_lines(entry):
+    """Exact-version captured logs survive a short/empty live stream read."""
+    root=entry['state_path'].parent
+    try:
+        value=json.loads((root/'artifact_inventory'/(entry['job']['job']+'.json')).read_text())
+        if value.get('ref')!=entry['job']['kernel_slug'] or value.get('version_number')!=1:return []
+        p=Path(value['live_log_backup']['manifest_path']).resolve()
+        if not p.is_relative_to(root.resolve()):return []
+        log=json.loads(p.read_text())
+        if log.get('schema')!='vision_live_log_backup_v1' or log.get('source')!='kaggle_exact_version_log_stream' or log.get('ref')!=entry['job']['kernel_slug'] or log.get('version_number')!=1:return []
+        return [line for event in log.get('events',[]) for line in event.get('data','').splitlines()]
+    except (OSError,ValueError,KeyError,TypeError):return []
+
+
 def enrich(row,entry,now):
     row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     row['gpu']=None;row['stage_line']='Waiting for progress logs'
-    for line in row.get('all_lines',row.get('lines',[])):
+    for line in retained_lines(entry)+row.get('all_lines',row.get('lines',[])):
         if line.startswith(('VISION_GPU ','WANG_GPU ')):
             try:
                 sample=json.loads(line.split(' ',1)[1])
-                if sample.get('ref')==entry['job']['kernel_slug'] and sample.get('version_number')==1:row['gpu']=sample
+                if sample.get('ref')==entry['job']['kernel_slug'] and sample.get('version_number')==1 and (not row['gpu'] or sample.get('measured_at','')>=row['gpu'].get('measured_at','')):row['gpu']=sample
             except ValueError:pass
         if line.startswith(('VISION_TRAIN ','RESEARCH_AUDIT ','WANG_PROGRESS ')):
             try:
-                p=json.loads(line.split(' ',1)[1]);row['progress']=p
+                p=json.loads(line.split(' ',1)[1])
+                if p.get('measured_at') and row.get('progress',{}).get('measured_at','')>p['measured_at']:continue
+                row['progress']=p
                 row['stage_line']=str(p.get('phase','source audit'))
                 if 'epoch' in p:row['stage_line']+=f" | epoch {p['epoch']}"
                 if 'done' in p:row['stage_line']+=f" | {p['done']}/{p.get('total')}"
@@ -102,7 +118,8 @@ def snapshot(round_id,root=ROOT,memory=None):
             ('augmented_connectors','noisy visual TRAIN mappings (not human fitting)'),
             ('temporal_connectors','regional/temporal visual TRAIN mappings (not human fitting)'),
             ('layer_probes','frozen layer information diagnostic (not human fitting)'),
-            ('excitability_probes','fixed-weight TRAIN activation diagnostic (not human fitting)')):
+            ('excitability_probes','fixed-weight TRAIN activation diagnostic (not human fitting)'),
+            ('activation_connectors','full visual TRAIN activation confirmation (not human fitting)')):
             path=Path(root).parent/'work/iterative_human_fit'/round_id/folder/task/'progress.json'
             try:
                 p=json.loads(path.read_text());p.update(task=task,stage=label);local.append(p)

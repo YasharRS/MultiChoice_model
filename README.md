@@ -182,6 +182,18 @@ screen activation settings economically; their accuracy is a visual diagnostic,
 not a human-fit score or proof that other SNN information is absent. These
 audits do not change a running Wang experiment's fixed sensory inputs.
 
+`tools/build_activation_train_job.py` locks an activation setting using only
+the small visual TRAIN screen, then confirms it on all clean/noisy visual
+TRAIN sources. The collector checks identical source pixels, generated noise
+and exact reproduction of the earlier selected-source activation summaries.
+Convolution checkpoints stay original. Separate mean-loss temporal Ridge CV
+uses `alpha=lambda*N_train`, including each fold and the full refit, with its
+own provenance. The historical fixed-alpha objective remains unchanged.
+`run_activation_connector_fits.py` waits for a free Wang fitting window and
+uses the shared two-process limit. Human rows and TEST never select this map.
+The dashboard can read preserved exact-version progress when a short live
+stream replays an older prefix; GPU samples still expire after 90 seconds.
+
 ## Combined notebook
 
 [`multichoice_model_merged.ipynb`](multichoice_model_merged.ipynb) contains all

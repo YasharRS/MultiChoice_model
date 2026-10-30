@@ -10,6 +10,8 @@ from .augmented_evidence import drive
 from .evidence import encoded,ALPHAS
 from .data import sha256
 
+MEAN_LOSS_LAMBDAS=(.01,.03,.1,.3,1.)
+
 
 def image_design(times,n):
     if times.shape[0]!=n*30:raise ValueError('Thirty ordered sparse rows per image required')
@@ -72,9 +74,14 @@ class TemporalEvidenceModel:
         return cls(tuple(m['classes']),m['representation'],w,rms,m['positive_scale95'],m['fit_manifest'],m['alpha'])
 
 
-def fit_temporal(data,design,indices,alpha):
+def fit_temporal(data,design,indices,alpha,*,mean_loss_lambda=None):
     indices=np.asarray(indices,dtype=int);rows=[data['rows'][i] for i in indices];classes=tuple(data['classes']);k=len(classes);f=data['matrices']['times'].shape[1]
-    if alpha not in ALPHAS or design.shape!=(len(data['rows']),30*f):raise ValueError('Registered alpha and aligned spatiotemporal TRAIN design required')
+    if mean_loss_lambda is None:
+        if alpha not in ALPHAS:raise ValueError('Registered sum-loss alpha required')
+    else:
+        if alpha is not None or mean_loss_lambda not in MEAN_LOSS_LAMBDAS:raise ValueError('Explicit registered mean-loss lambda requires alpha=None')
+        alpha=float(mean_loss_lambda)*len(indices)
+    if design.shape!=(len(data['rows']),30*f):raise ValueError('Aligned spatiotemporal TRAIN design required')
     if any(r['split']!='train_augmented' for r in rows):raise ValueError('Only visual TRAIN may fit temporal evidence')
     labels=np.array([r['label'] for r in rows])
     if any(not np.any(labels==c) for c in range(k)):raise ValueError('Every TRAIN class is required')
@@ -91,5 +98,6 @@ def fit_temporal(data,design,indices,alpha):
         provenance=data['provenance'],linear_fits=fits,drive_mode='instant',input_scaling='TRAIN-only per-bin RMS; no centering or intercept',
         temporal_interpretation='learned signed bin contributions; future input never contributes to earlier evidence',
         percentile_scale='positive clean training-fold evidence only')
+    if mean_loss_lambda is not None:manifest['regularization']=dict(convention='mean squared error plus lambda L2',lambda_value=float(mean_loss_lambda),effective_sum_loss_alpha=alpha,training_rows=len(indices))
     model=TemporalEvidenceModel(classes,data['provenance']['representation'],w,rms.reshape(30,f),1.,manifest,alpha)
     return model.set_mode('instant',data,clean)

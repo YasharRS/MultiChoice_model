@@ -13,6 +13,17 @@ from .threshold_sweep import save,sample_identity,threshold_summaries
 def digest(value):return hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
 
 
+def extraction_settings(job,task):
+    profile=job.get('preprocessing','v31_reference');activation=job.get('activation_settings',{}).get(task,dict(conv1_t=10,conv2_t=60))
+    thresholds=job.get('thresholds_by_task',{}).get(task,job['thresholds']);kind=job.get('reference_kind','original_clean_reference')
+    if profile not in ('v31_reference','gray_background') or kind not in ('original_clean_reference','selected_train_activation_audit'):raise ValueError('Unknown explicit frozen activation profile/reference')
+    if len(set(thresholds))!=len(thresholds) or any(not np.isfinite(t) or t<=0 for t in thresholds):raise ValueError('Positive distinct Conv3 thresholds required')
+    if any(not np.isfinite(activation[key]) or activation[key]<=0 for key in ('conv1_t','conv2_t')):raise ValueError('Positive early-layer firing thresholds required')
+    if kind=='original_clean_reference' and (profile!='v31_reference' or activation['conv1_t']!=10 or activation['conv2_t']!=60 or 2 not in thresholds):raise ValueError('Changed preprocessing/activation cannot claim original-clean reproduction')
+    if kind=='selected_train_activation_audit' and (profile!='gray_background' or len(thresholds)!=1 or not job.get('reference_source_ids',{}).get(task)):raise ValueError('A changed frozen activation needs its own selected-TRAIN proof')
+    return profile,activation,list(thresholds),kind
+
+
 def noise_spec(level,settings):
     from .gray_noise import GrayNoise
     return GrayNoise(level,mode=settings['mode'],seed=settings['seed'],gray=settings['gray'],jpeg_quality=settings['jpeg_quality'])
@@ -50,9 +61,10 @@ def run_task(job,task,device,output,deadline):
     if not torch.cuda.is_available():raise RuntimeError('Actual CUDA required; no CPU fallback')
     torch.cuda.set_device(torch.device(device));torch.set_num_threads(1)
     data_root,weights=resolve_roots();spec=TASKS[task];audit=job['training_audit']['tasks'][task];reference=job['reference_arrays'][task]
+    profile,activation,thresholds,reference_kind=extraction_settings(job,task)
     report=dict(schema='noisy_visual_train_task_cache_v1',task=task,status='starting',classes=list(spec.classes),device=device,
-        thresholds=job['thresholds'],expected_rows=audit['training_rows'],snn_training=False,human_data_used=False,profile='v31_reference',chunks=[])
-    processed=0;pending=[];buffers={f'{t:g}':[] for t in job['thresholds']};hashes={name:hashlib.sha256() for name in ('global_sum','regional_sum')}
+        thresholds=thresholds,activation_settings=activation,reference_kind=reference_kind,expected_rows=audit['training_rows'],snn_training=False,human_data_used=False,profile=profile,chunks=[])
+    processed=0;pending=[];buffers={f'{t:g}':[] for t in thresholds};hashes={name:hashlib.sha256() for name in ('global_sum','regional_sum')}
     def flush():
         if not pending:return
         start=processed-len(pending);stem=f'chunk_{start:05d}_{processed:05d}';arrays={}
@@ -76,7 +88,12 @@ def run_task(job,task,device,output,deadline):
         existing=existing_noisy_lookup(data_root,spec,audit) if task=='4class' else None
         model=VisionModel();checkpoint=load_evaluation_checkpoint(model,spec,weights,device);before=state_sha256(model)
         if checkpoint['checkpoint_sha256']!=audit['checkpoint_sha256'] or before!=audit['parameter_sha256']:raise ValueError('Original saved SNN differs')
-        report['checkpoint']=checkpoint;transform=S1Transform('v31_reference')
+        model.conv1_t=activation['conv1_t'];model.conv2_t=activation['conv2_t']
+        report['checkpoint']=checkpoint;transform=S1Transform(profile)
+        if profile=='gray_background':
+            with torch.no_grad():blank=model.extract_conv3(transform(Image.new('L',(256,256),127)).to(device)).potentials
+            if any(v['global_sum'].any() for v in threshold_summaries(blank,thresholds).values()):raise ValueError('Corrected blank image generates activity')
+            report['gray_blank_events']=0
         for source_index,(row,canonical_row) in enumerate(zip(clean,source_records)):
             for level in (0.,*audit['noise_levels']):
                 if time.monotonic()>=deadline:raise TimeoutError('TRAIN extraction save reserve reached')
@@ -94,9 +111,11 @@ def run_task(job,task,device,output,deadline):
                     with Image.open(io.BytesIO(raw)) as image:spikes=transform(image)
                     input_audit=dict(input_audit,kind='generated_noisy_TRAIN',encoded_sha256=hashlib.sha256(raw).hexdigest())
                 with torch.no_grad():raw=model.extract_conv3(spikes.to(device)).potentials
-                summary=threshold_summaries(raw,job['thresholds'])
-                if level==0:
-                    for name in hashes:hashes[name].update(np.ascontiguousarray(summary['2'][name]).tobytes())
+                summary=threshold_summaries(raw,thresholds)
+                check=level==0 if reference_kind=='original_clean_reference' else row.source_id in job['reference_source_ids'][task]
+                if check:
+                    baseline=summary['2' if reference_kind=='original_clean_reference' else f'{thresholds[0]:g}']
+                    for name in hashes:hashes[name].update(np.ascontiguousarray(baseline[name]).tobytes())
                 for key,value in summary.items():buffers[key].append(value)
                 pending.append(dict(source_id=row.source_id,label=row.label,source_index=source_index,noise_level=level,
                     training_data=True,split='train_augmented',input=input_audit));processed+=1
@@ -105,9 +124,9 @@ def run_task(job,task,device,output,deadline):
                     save(root/'progress.json',dict(phase='noisy_train_extraction',task=task,done=processed,total=audit['training_rows'],remaining_seconds=max(0,deadline-time.monotonic())))
         flush()
         if processed!=audit['training_rows']:raise ValueError('TRAIN augmented coverage differs')
-        if any(hashes[name].hexdigest()!=reference[name+'_sha256'] for name in hashes):raise ValueError('Clean threshold-2 arrays do not reproduce the original cache')
+        if any(hashes[name].hexdigest()!=reference[name+'_sha256'] for name in hashes):raise ValueError('Frozen activation arrays do not reproduce their declared reference')
         if state_sha256(model)!=before:raise ValueError('Frozen convolution weights changed')
-        report.update(status='complete',weights_unchanged=True,parameter_sha256=before,clean_reference_exact=True)
+        report.update(status='complete',weights_unchanged=True,parameter_sha256=before,clean_reference_exact=reference_kind=='original_clean_reference',reference_audit_exact=True)
     except Exception as exc:
         flush();report.update(status='partial' if isinstance(exc,TimeoutError) else 'failed',error=type(exc).__name__+': '+str(exc))
         (root/'failure.txt').write_text(traceback.format_exc())

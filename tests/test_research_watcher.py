@@ -59,6 +59,21 @@ def test_published_file_backup_counts_use_inventory_schema(tmp_path):
     assert row['backup']==dict(backup_complete=True,downloaded_files=48,available_files=48)
 
 
+def test_retained_exact_version_progress_survives_empty_or_replayed_live_stream(tmp_path):
+    root=tmp_path/'repo';job,state=fixture(root,'active','yshahir');entry=dict(job=job,state_path=state)
+    now=datetime.now(timezone.utc);log=state.parent/'captured.json';inventory=state.parent/'artifact_inventory/active.json';inventory.parent.mkdir()
+    sample=dict(ref=job['kernel_slug'],version_number=1,measured_at=now.isoformat(),gpus=[dict(index=0,utilization_percent=87,memory_used_bytes=1024**2)])
+    later=dict(phase='intrinsic_search',measured_at=now.isoformat(),batches_done=12,batches_total=60)
+    earlier=dict(later,measured_at=(now-timedelta(seconds=10)).isoformat(),batches_done=10)
+    log.write_text(json.dumps(dict(schema='vision_live_log_backup_v1',source='kaggle_exact_version_log_stream',ref=job['kernel_slug'],version_number=1,
+        events=[dict(data='WANG_GPU '+json.dumps(sample)),dict(data='WANG_PROGRESS '+json.dumps(later))])))
+    inventory.write_text(json.dumps(dict(ref=job['kernel_slug'],version_number=1,live_log_backup=dict(manifest_path=str(log)))))
+    value=watch.enrich(dict(status='RUNNING',all_lines=['WANG_PROGRESS '+json.dumps(earlier)]),entry,now)
+    assert value['gpu_fresh'] and '12/60' in value['stage_line']
+    value=json.loads(log.read_text());value['version_number']=2;log.write_text(json.dumps(value))
+    assert not watch.enrich(dict(status='RUNNING',all_lines=[]),entry,now)['gpu_fresh']
+
+
 def test_familiar_entrypoint_routes_research_before_old_wang_history(tmp_path,monkeypatch):
     monkeypatch.setattr(integrated,'ROOT',tmp_path)
     monkeypatch.setattr(watch,'latest_round',lambda root:'round')

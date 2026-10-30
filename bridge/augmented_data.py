@@ -18,5 +18,7 @@ def load_augmented(proof,task,threshold):
         if list(matrix.shape)!=spec['shape'] or matrix.nnz!=spec['nnz']:raise ValueError('Sparse TRAIN shape changed')
         matrices[name]=matrix
     if matrices['totals'].shape[0]!=len(rows) or matrices['times'].shape[0]!=len(rows)*30:raise ValueError('TRAIN temporal alignment differs')
-    return dict(rows=rows,classes=entry['classes'],matrices=matrices,provenance=dict(proof_sha256=sha256(proof),task=task,threshold=float(threshold),
-        representation=entry['representation'],checkpoint_sha256=entry['checkpoint_sha256'],parameter_sha256=entry['parameter_sha256'],source_origin=entry['source_origin']))
+    provenance=dict(proof_sha256=sha256(proof),task=task,threshold=float(threshold),representation=entry['representation'],checkpoint_sha256=entry['checkpoint_sha256'],parameter_sha256=entry['parameter_sha256'],source_origin=entry['source_origin'])
+    for key in ('profile','activation_settings','reference_kind','activation_selection_sha256'):
+        if key in entry:provenance[key]=entry[key]
+    return dict(rows=rows,classes=entry['classes'],matrices=matrices,provenance=provenance)
