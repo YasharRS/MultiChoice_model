@@ -16,6 +16,18 @@ from .calibration import fit,score
 
 METRICS=("total","choice_jsd","DT_quantile","RT_quantile","time_quantile","confidence_quantile")
 
+def nominate_physical(cases,count=2):
+    """Profile readout views without spending both slots on one neural circuit."""
+    ranked=sorted((c for c in cases if 'aggregate' in c),key=lambda c:(c['aggregate']['total'],c['setting']['gain'],c['setting']['contrast'],c['setting']['window_ms'],abs(c['threshold_hz']-25)))
+    nominees=[];physical=set()
+    for case in ranked:
+        identity=case['setting'].get('physical_candidate_id',case['setting']['id'])
+        if identity not in physical:
+            physical.add(identity);nominees.append({key:case[key] for key in ('setting','threshold_hz','confidence','aggregate')})
+        if len(nominees)==count:break
+    return nominees
+
+
 def run(human_root,bank_proof,task,output,*,refine=False,seconds=7200,shortlist_from=None):
     human_root,bank_proof,output=map(Path,(human_root,bank_proof,output));output.mkdir(parents=True,exist_ok=True)
     proof=read(bank_proof)
@@ -66,8 +78,10 @@ def run(human_root,bank_proof,task,output,*,refine=False,seconds=7200,shortlist_
         for h in thresholds:
             if eligibility is not None and not eligibility.get(candidate,{}).get(str(h),False):
                 for confidence in confidence_kinds:
-                    cases.append(dict(setting=setting,threshold_hz=h,confidence=confidence,status='ineligible_background_crossing',folds=[],
-                        reason='More than one of twenty no-sensory circuits crossed this readout threshold'))
+                    background_failed=entry.get('background_crossings',{}).get(candidate,{}).get(str(h),0)>1
+                    cases.append(dict(setting=setting,threshold_hz=h,confidence=confidence,
+                        status='ineligible_background_crossing' if background_failed else 'ineligible_preferred_control',folds=[],
+                        reason='More than one of twenty no-sensory circuits crossed this readout threshold' if background_failed else 'The registered preferred-input control did not meet its required response/accuracy/recall criteria'))
                 continue
             ns=[r for r in native if r["candidate"]==candidate and r["threshold_hz"]==h]
             for confidence in confidence_kinds:
@@ -108,11 +122,8 @@ def run(human_root,bank_proof,task,output,*,refine=False,seconds=7200,shortlist_
     result=dict(schema="pooled_neural_bank_cv_v1",status="complete",task=task,binding=binding,cases=cases,
         ranking_method="mean of five source and five subject validation folds; lower discrepancy wins",
         calibration_status="converged" if refine else "coarse_only",independent_final_test=False,wall_seconds=time.monotonic()-started)
-    ranked=sorted(eligible,key=lambda c:(c["aggregate"]["total"],c["setting"]["gain"],c["setting"]["contrast"],c["setting"]["window_ms"],abs(c["threshold_hz"]-25)))
-    nominees=[]
-    for case in ranked:
-        if case["setting"]["id"] not in {c["setting"]["id"] for c in nominees}:nominees.append({key:case[key] for key in ("setting","threshold_hz","confidence","aggregate")})
-        if len(nominees)==2:break
+    nominees=nominate_physical(eligible)
+    result['nomination_unit']='physical_candidate_id, falling back to legacy candidate id; readout views share one slot'
     result["nominees"]=nominees
     if not nominees:result.update(status="failed",reason="No candidate has all ten valid calibration folds")
     write(output/"comparison.json",result);write(output/"progress.json",dict(status=result["status"],task=task,cases_done=len(cases),wall_seconds=result["wall_seconds"]))
