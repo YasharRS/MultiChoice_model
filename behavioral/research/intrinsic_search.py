@@ -49,7 +49,8 @@ def propose(paths,count=4,start_index=0,variant='core_runtime_v1'):
     from sklearn.gaussian_process.kernels import ConstantKernel,Matern,WhiteKernel
     order,bounds,factory=search_domain(variant);dimensions=len(order)
     history,binding=observations(paths,variant)
-    if len(history)<8:raise ValueError('Complete the initial Sobol design before Bayesian proposals')
+    if not {f'sobol-{i:02d}' for i in range(8)}<={r['id'] for r in history}:
+        raise ValueError('Complete all eight registered Sobol candidates before Bayesian proposals')
     x=np.array([r['unit_point'] for r in history]);y=np.array([r['surrogate_target'] for r in history])
     pool=qmc.Sobol(dimensions,scramble=True,seed=100+start_index).random_base2(12);chosen=[]
     for offset in range(count):

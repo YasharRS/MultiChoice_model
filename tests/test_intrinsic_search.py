@@ -52,3 +52,8 @@ def test_extended_search_preserves_original_history_and_proposes_all_six_paramet
 def test_changed_sensory_input_is_not_mistaken_for_intrinsic_improvement(tmp_path):
     path,_=report(tmp_path);value=json.loads(path.read_text());value['cases'][1]['setting']['gain']=16.;path.write_text(json.dumps(value))
     with pytest.raises(ValueError,match='different sensory input'):observations([path])
+
+
+def test_reference_circuit_does_not_replace_a_missing_initial_sobol_candidate(tmp_path):
+    path,_=report(tmp_path);value=json.loads(path.read_text());value['cases'][0]['setting']['id']='original-circuit';path.write_text(json.dumps(value))
+    with pytest.raises(ValueError,match='eight registered Sobol'):propose([path])

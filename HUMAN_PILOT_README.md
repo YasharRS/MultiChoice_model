@@ -172,3 +172,8 @@ that the local controller is alive.
 `tools/plot_intrinsic_fit_review.py` saves source-bound CV component comparisons
 and descriptive all-20 pooled class/noise/image figures. Distributional fits and
 image-specific confidence/time relationships remain distinct diagnostics.
+`tools/collect_intrinsic_search.py` ranks converged cases across search parts,
+checks all ten distinct source/subject folds and reconstructs aggregate scores
+from their saved validation records. Its comparison and CSV retain the original
+circuit, image-free null, registered human bounds and parameter values; a best
+search-subset case is never labelled a completed human-model fit.
