@@ -73,7 +73,17 @@ def fixed_sensory(proposed,task,previous,manifest):
     return {key:setting[key] for key in old}
 
 
-def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,proposals=None,part='robust-s1',private_bundle_inputs=False):
+def account_assignments(accounts=None):
+    profiles=dict(yasharrs='yasharrs',yasharrshahir='personal',yshahir='yshahir',thisisyrs='thisisyrs')
+    accounts=accounts if accounts is not None else {'3class':'yasharrs','4class':'yasharrshahir'}
+    if set(accounts)!={'3class','4class'} or any(a not in profiles for a in accounts.values()):
+        raise ValueError('Both tasks need explicit configured isolated accounts')
+    if len(set(accounts.values()))!=2:raise ValueError('Separate accounts avoid sharing an unreserved stage budget')
+    return [(k,accounts[f'{k}class'],profiles[accounts[f'{k}class']]) for k in (3,4)]
+
+
+def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,proposals=None,part='robust-s1',private_bundle_inputs=False,accounts=None):
+    assignments=account_assignments(accounts)
     bank,intrinsic_comparison,human_root,cpu_gate=map(Path,(bank,intrinsic_comparison,human_root,cpu_gate))
     parent=ROOT.parent/'work/iterative_human_fit'/source_round;controller=read(parent/'bayesian_controller.json')
     if controller['status']!='needs_scientific_review':raise ValueError('Do not overlap the bounded intrinsic search or restart a failed controller')
@@ -89,8 +99,8 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
     gate=read(cpu_gate/'report.json')
     if not gate['passed'] or gate['source_hashes']!=source_hashes():raise ValueError('Current full-size intrinsic CPU proof required')
     bank_manifest=validate_bank_round(bank,round_id,source_round)
-    prior={account:previous_costs(source_round,account) for account in ('yasharrs','yasharrshahir')}
-    current={account:previous_costs(round_id,account) for account in ('yasharrs','yasharrshahir')}
+    prior={account:previous_costs(source_round,account) for _,account,_ in assignments}
+    current={account:previous_costs(round_id,account) for _,account,_ in assignments}
     proposed=None if proposals is None else read(proposals)
     joint=proposed is not None and proposed.get('schema')=='joint_wang_candidates_v1'
     if proposed is not None:
@@ -102,7 +112,7 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
     if prepared.exists():raise FileExistsError('Inspect an existing preparation instead of rebuilding')
     prepared.mkdir(parents=True);work=ROOT.parent/'work/kaggle_parallel_vision'/run_id;jobs=[];sources={}
     boot,execute=notebook_code();execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"')
-    for k,account,profile in ((3,'yasharrs','yasharrs'),(4,'yasharrshahir','personal')):
+    for k,account,profile in assignments:
         used,attempts=current[account];budget=min(3600,int(14400-used))
         if budget<900:raise ValueError('Insufficient remaining four-hour account budget')
         task=f'{k}class';files=capsule_files(bank,task);raw,source=source_bundle(k)
@@ -217,4 +227,7 @@ if __name__=='__main__':
     for name in ('round-id','source-round'):p.add_argument('--'+name,required=True)
     for name in ('bank','intrinsic-comparison','human-root','cpu-gate'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--proposals',type=Path);p.add_argument('--part',default='robust-s1');p.add_argument('--private-bundle-inputs',action='store_true')
-    a=p.parse_args();print(json.dumps(build(a.round_id,a.source_round,a.bank,a.intrinsic_comparison,a.human_root,a.cpu_gate,a.proposals,a.part,a.private_bundle_inputs)))
+    p.add_argument('--account-3class',choices=('yasharrs','yasharrshahir','yshahir','thisisyrs'),default='yasharrs')
+    p.add_argument('--account-4class',choices=('yasharrs','yasharrshahir','yshahir','thisisyrs'),default='yasharrshahir')
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.source_round,a.bank,a.intrinsic_comparison,a.human_root,a.cpu_gate,a.proposals,a.part,a.private_bundle_inputs,
+        accounts={'3class':a.account_3class,'4class':a.account_4class})))
