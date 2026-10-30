@@ -68,6 +68,25 @@ def control_features(design):
     return np.asarray(design)[...,np.r_[np.arange(6),8]]
 
 
+def nominal_training(history,prior=()):
+    """Each physical nominal protocol contributes once, across image mappings."""
+    groups={}
+    for row in history:
+        vector=tuple(control_features(row['features']).tolist())
+        groups.setdefault(vector,set()).add(bool(row['controls_eligible']))
+    for row in prior:
+        if row['status']!='consistent' or row['seed']!=1729:raise ValueError('A control prior contains discordant or unmatched streams')
+        circuit=ExtendedCircuit.from_dict(row['circuit']);p=np.array([getattr(circuit,k) for k in PARAMETER_ORDER])
+        vector=tuple(np.r_[(p-BOUNDS[:,0])/(BOUNDS[:,1]-BOUNDS[:,0]),np.log(row['window_ms']/250)/np.log(6)].tolist())
+        groups.setdefault(vector,set()).add(bool(row['controls_eligible']))
+    accepted=[(vector,next(iter(labels))) for vector,labels in groups.items() if len(labels)==1]
+    if not accepted or not any(label for _,label in accepted):raise ValueError('No consistent responsive nominal-control observations; inspect conflicting source streams')
+    return np.asarray([v for v,_ in accepted]),np.asarray([label for _,label in accepted]),dict(
+        input_rows=len(history)+len(prior),unique_nominal_protocols=len(groups),training_points=len(accepted),
+        discordant_points_excluded=sum(len(labels)>1 for labels in groups.values()),
+        repeated_image_mappings_not_counted_as_independent_controls=True)
+
+
 def initial(capsule,count=8):
     from scipy.stats import qmc
     if not 1<=count<=8:raise ValueError('At most eight initial Sobol candidates')
@@ -128,7 +147,7 @@ def observations(reports,cases):
     return list(records.values()),binding
 
 
-def propose(reports,capsule,count=4,start=8):
+def propose(reports,capsule,count=4,start=8,control_prior=()):
     """Constrained EI proposes points; predictions are never neural evidence."""
     import warnings
     from scipy.stats import norm,qmc
@@ -175,7 +194,8 @@ def propose(reports,capsule,count=4,start=8):
         with warnings.catch_warnings(record=True):
             classifier=GaussianProcessClassifier(ConstantKernel(1.,(.1,10))*Matern(np.ones(train.shape[1]),(.05,5),nu=1.5),random_state=0).fit(train,labels)
         return classifier.predict_proba(target)[:,list(classifier.classes_).index(True)]
-    control_probability=probability_of_pass(control_features(x),controls,control_features(design))
+    physical_x,physical_labels,control_training=nominal_training(history,control_prior)
+    control_probability=probability_of_pass(physical_x,physical_labels,control_features(design))
     calibration_probability=probability_of_pass(x[controls],feasible[controls],design)
     probability=control_probability*calibration_probability
     fit_objective=len(valid)>=2
@@ -198,4 +218,5 @@ def propose(reports,capsule,count=4,start=8):
         acquisition_only=True,surrogate_only_for_proposals=True,full_native_validation_required=True,
         invalid_configurations_have_no_fabricated_loss=True,readout_views_are_not_independent_neural_repetitions=True,
         nominal_control_model_excludes_gain_contrast_connector=True,exact_rate_domain_maxima_cached=True,
-        conditional_and_single_parameter_pools_are_unrun_proposals=True,proposal_pool_size=len(pool))
+        conditional_and_single_parameter_pools_are_unrun_proposals=True,proposal_pool_size=len(pool),
+        nominal_control_training=control_training,prior_controls_used_only_for_feasibility=True)

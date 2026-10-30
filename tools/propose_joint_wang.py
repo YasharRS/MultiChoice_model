@@ -10,7 +10,7 @@ from bridge.evidence_capsule import EvidenceCapsule
 from decision.extended import ExtendedCircuit
 
 
-def prepare(round_id,part,bank,start=0,count=4,include_reference=False,history=()):
+def prepare(round_id,part,bank,start=0,count=4,include_reference=False,history=(),control_prior=None):
     bank=Path(bank);manifest=read(bank/'manifest.json');root=ROOT.parent/'work/iterative_human_fit'/round_id
     output=root/('proposals_'+part+'.json')
     if output.exists():raise FileExistsError('Never replace joint proposals')
@@ -41,7 +41,12 @@ def prepare(round_id,part,bank,start=0,count=4,include_reference=False,history=(
                 if sha(jobs)!=read(native)['jobs_manifest_sha256']:raise ValueError('Joint native submission manifest changed')
                 if any(j['evidence_origin_manifest_sha256']!=sha(bank/'manifest.json') for j in read(jobs)['jobs']):raise ValueError('Joint history changed its frozen sensory bank')
                 reports.append(cv);bindings.append(dict(stage=stage,native_sha256=sha(native),gated_sha256=sha(proof),fit_sha256=sha(fitted),cv_sha256=sha(cv)))
-            proposal=propose(reports,capsule,count,start);selected=proposal['candidates'];result['histories'][task]=dict(source_bindings=bindings,proposal=proposal)
+            prior=[]
+            if control_prior is not None:
+                from behavioral.research.control_prior import load
+                prior=load(control_prior,task)
+            proposal=propose(reports,capsule,count,start,prior);selected=proposal['candidates'];result['histories'][task]=dict(source_bindings=bindings,proposal=proposal,
+                nominal_control_prior_sha256=None if control_prior is None else sha(control_prior))
         else:
             candidates,rejected=initial(capsule);result['sobol_rate_rejections'][task]=rejected
             selected=candidates[start:start+count]
@@ -57,4 +62,5 @@ if __name__=='__main__':
     for name in ('round-id','part'):p.add_argument('--'+name,required=True)
     p.add_argument('--bank',type=Path,required=True);p.add_argument('--start',type=int,default=0);p.add_argument('--count',type=int,default=4);p.add_argument('--include-reference',action='store_true')
     p.add_argument('--history',nargs='*',default=[])
-    a=p.parse_args();path=prepare(a.round_id,a.part,a.bank,a.start,a.count,a.include_reference,a.history);print(json.dumps(dict(path=str(path.resolve()),sha256=sha(path))))
+    p.add_argument('--control-prior',type=Path)
+    a=p.parse_args();path=prepare(a.round_id,a.part,a.bank,a.start,a.count,a.include_reference,a.history,a.control_prior);print(json.dumps(dict(path=str(path.resolve()),sha256=sha(path))))
