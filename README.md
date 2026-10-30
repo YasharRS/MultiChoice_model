@@ -194,6 +194,14 @@ uses the shared two-process limit. Human rows and TEST never select this map.
 The dashboard can read preserved exact-version progress when a short live
 stream replays an older prefix; GPU samples still expire after 90 seconds.
 
+Selected-model relationship audits reconstruct each saved, converged source
+and subject validation fold and verify its numerical loss before reporting
+image-specific confidence, accuracy and timing agreement. Subject folds do not
+create new neural replications. Descriptive 10/10-person split reliability
+provides context for image correlations; it never replaces the registered
+pre-search summary-distance bounds. Circuit selection used the same internal
+folds, so these reports are explicitly neither nested nor independent tests.
+
 ## Combined notebook
 
 [`multichoice_model_merged.ipynb`](multichoice_model_merged.ipynb) contains all

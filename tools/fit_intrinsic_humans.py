@@ -83,7 +83,14 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_
         result['pooled_refit']=dict(path=str((output/'pooled_refit.json').resolve()),status=pooled['status'],human_trials=pooled['human_trials'],full_human_trials=pooled['full_human_trials'])
     else:result['pooled_refit']=dict(status='not_run_budget')
     result['wall_seconds']=time.monotonic()-started
-    write(output/'result.json',result);write(output/'progress.json',dict(status='complete',task=task,selected=best['setting']['id'],wall_seconds=result['wall_seconds']))
+    write(output/'result.json',result)
+    if deadline-time.monotonic()>20:
+        from tools.audit_selected_relationships import audit
+        stamp('held_out_observation_relationship_audit')
+        # The audit binds this immutable result snapshot. Do not modify the
+        # selected-fit file after writing its provenance into that report.
+        audit(human_root,output,bank_proof,task,output/'relationship_audit')
+    write(output/'progress.json',dict(status='complete',task=task,selected=best['setting']['id'],wall_seconds=result['wall_seconds']))
     return result
 
 
