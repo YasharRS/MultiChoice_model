@@ -177,3 +177,42 @@ checks all ten distinct source/subject folds and reconstructs aggregate scores
 from their saved validation records. Its comparison and CSV retain the original
 circuit, image-free null, registered human bounds and parameter values; a best
 search-subset case is never labelled a completed human-model fit.
+
+## Frozen-weight vision parameter diagnostics
+
+`tools/build_frozen_threshold_job.py` prepares a separate private third-account
+cache of Conv3 firing thresholds 0.5, 1, 2 and 4 for both tasks. Each image passes
+the original saved Conv1–3 and reference preprocessing once. First-event spatial
+summaries are reduced on the GPU and saved as compressed chunks; full spatial
+cubes are not saved or transferred to CPU for each threshold. This is an
+explicit firing-threshold variant, not new SNN weight training or synthetic
+spike injection. Summaries for threshold 2 must exactly reproduce the original
+global/regional arrays in original image/label/noise order, and SNN state hashes
+must remain unchanged. Clean TRAIN and both TEST splits remain separate.
+
+`tools/postprocess_frozen_thresholds.py` waits for the exact-version complete
+backup, then `tools/collect_frozen_thresholds.py` independently checks source and
+pinned SpykeTorch files, original checkpoints, all image counts and chunk bounds,
+spatial/first-event constraints, threshold monotonicity, and exact reference
+arrays. `bridge/threshold_data.py` loads only a verified requested setting without
+Torch; it does not materialize duplicate uncompressed caches on disk.
+
+`tools/audit_evidence_ceiling.py` is diagnostic only. It compares identical
+observed pooled vectors with human accuracy; neither it nor raw spike counts
+select a threshold or train a decoder on noisy TEST. Per-noise optimistic bounds
+grant separate label lookup. The joint bound groups inputs across all five
+noises. These same-dataset bounds do not demonstrate generalization, a universal
+information limit of the full SNN, or successful human fitting. Subsequent
+connectors must still learn from permitted visual TRAIN data, and behaviorally
+chosen parameters require source/subject validation and native confirmation.
+
+`tools/fit_threshold_connectors.py` keeps the previously selected linear family,
+spatial representation and temporal parameterization, then chooses Ridge alpha
+from the registered five-value grid with five class-balanced source folds of
+clean visual TRAIN. Each threshold, including 2, receives a separately named new
+mapping; the historical connector remains intact. Failed fits receive no CV
+score. Completed folds and full-TRAIN mappings can be resumed only with identical
+hash-bound inputs. No clean/noisy TEST arrays or human responses enter this fit.
+`tools/run_threshold_connector_fits.py` waits for a fresh subsequent Wang GPU
+stage, runs at most two one-thread CPU workers for twenty minutes, and yields
+before the next human-fitting stage. Partial budget outcomes remain partial.
