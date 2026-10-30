@@ -203,6 +203,10 @@ def prepare_job(job):
     if not isinstance(metadata.get('title'),str) or not 1<=len(metadata['title'])<=50:
         raise ValueError('Kaggle notebook title must contain 1 to 50 characters; no submission attempted')
     source_bytes = (directory / metadata["code_file"]).read_bytes()
+    if metadata.get('kernel_type')=='notebook' or metadata['code_file'].endswith('.ipynb'):
+        notebook=json.loads(source_bytes)
+        if not notebook.get('metadata',{}).get('kernelspec',{}).get('name'):
+            raise ValueError('Kaggle notebook requires an explicit kernelspec name; no submission attempted')
     if digest(source_bytes) != job["notebook_sha256"]:
         raise RuntimeError("Prepared notebook hash changed")
     if metadata["id"] != job["kernel_slug"] or metadata["id"].split("/")[0] != job["account"]:

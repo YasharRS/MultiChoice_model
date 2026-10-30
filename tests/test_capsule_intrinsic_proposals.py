@@ -49,3 +49,40 @@ def test_explicit_activation_controls_allow_new_evidence_but_never_change_with_c
         assert len({tuple(c['circuit'][p] for p in PARAMETER_ORDER) for c in result['candidates_by_task'][task]})==5
     value=read(spec);value['evidence_manifest_sha256']='changed';write(spec,value)
     with pytest.raises(ValueError,match='identity differs'):module.prepare('r','a-s2',bank,prior,sensory_spec=spec)
+    value['evidence_manifest_sha256']=sha(bank);write(spec,value)
+    review=repo.parent/'work/iterative_human_fit/r'/('fixed_evidence_review_'+sha(bank)[:12]+'.json')
+    write(review,dict(stop_further_proposals=True,evidence_manifest_sha256=sha(bank),allowed_existing_stages=['a-s1'],reason='assess causal readout timing first'))
+    with pytest.raises(ValueError,match='causal readout timing'):module.prepare('r','a-b1',bank,prior,sensory_spec=spec)
+
+
+def test_profiled_acquisition_is_bound_to_native_paths_and_immutable_cv(tmp_path,monkeypatch):
+    from behavioral.pilot.common import sha
+    from behavioral.research.gated_readout import GATE_FRACTIONS
+    from decision.extended import ExtendedCircuit
+    repo=tmp_path/'repo';repo.mkdir();monkeypatch.setattr(module,'ROOT',repo)
+    root=repo.parent/'work/iterative_human_fit/r';bank=tmp_path/'bank.json';prior=tmp_path/'prior.json'
+    tasks=('3class','4class');sensory=dict(evidence_case='robust-linear_temporal',gain=8,contrast=1,window_ms=1000)
+    write(bank,dict(status='prepared',human_data_included=False,test_training=False,tasks={t:dict(cases={sensory['evidence_case']:{}}) for t in tasks}))
+    write(prior,dict(tasks={t:dict(original=dict(setting=sensory)) for t in tasks}))
+    proof=repo.parent/'work/kaggle_parallel_vision/r-s1/verified/comparison.json';write(proof,dict(status='verified'))
+    derived=tmp_path/'gated.json';write(derived,dict(native_source_proof_sha256=sha(proof)))
+    profile=dict(schema='profiled_wang_search_history_v1',round_id='r',stages=['s1'],evidence_manifest_sha256=sha(bank),gate_fractions=list(GATE_FRACTIONS),tasks={})
+    profiled_reports=[]
+    for task in tasks:
+        fitted=root/'cpu'/task/'s1/result.json';write(fitted,dict(status='complete',bank_sha256=sha(proof)))
+        coarse=fitted.parent/'coarse/comparison.json';write(coarse,dict(binding=dict(bank_sha256=sha(proof)),cases=[dict(setting=sensory)]))
+        report=tmp_path/(task+'-profiled.json');write(report,dict(cases=[dict(setting=sensory)]));profiled_reports.append(report)
+        entry={}
+        for key,path in (('report',report),('coarse',coarse),('fit',fitted),('native_proof',proof),('gated_proof',derived)):
+            entry[key]=str(path);entry[key+'_sha256']=sha(path)
+        profile['tasks'][task]={'s1':entry}
+    path=tmp_path/'profile.json';write(path,profile)
+    seen=[]
+    def acquire(reports,*args):
+        seen.extend(reports)
+        return dict(history=[dict(id=f'sobol-{i:02d}') for i in range(8)],candidates=[dict(id='bayes-00',circuit=ExtendedCircuit().to_dict())])
+    monkeypatch.setattr(module,'propose',acquire)
+    result=read(module.prepare('r','b1',bank,prior,count=1,history=['s1'],profiled_history=path))
+    assert seen==profiled_reports and result['profiled_readout_history']['acquisition_only']
+    write(profiled_reports[0],dict(changed=True))
+    with pytest.raises(ValueError,match='source changed'):module.prepare('r','b2',bank,prior,count=1,history=['s1'],profiled_history=path)

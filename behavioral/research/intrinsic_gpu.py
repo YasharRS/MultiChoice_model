@@ -81,6 +81,15 @@ def child_evaluate(payload):
     finally:write(root/"result.json",result)
     return result
 
+def neural_seed_for_job(job):
+    seed=job.get('native_seed',1729);plan=job['native_plan']
+    if plan['stage']=='robust_full_repeated':
+        if seed==1729 or seed!=plan.get('neural_seed'):raise ValueError('Repeated confirmation needs its explicit fresh native seed')
+    elif seed!=1729:raise ValueError('Existing search experiments retain their native seed')
+    if isinstance(seed,bool) or not isinstance(seed,int) or not 0<=seed<2**32:raise ValueError('Native seed must be an unsigned32-bit integer')
+    return seed
+
+
 def run_stage(job,inputs,output,deadline,validation_dir):
     from decision.runner import gpu_preflight,_stop
     from bridge.compare_runner import source_root
@@ -90,7 +99,7 @@ def run_stage(job,inputs,output,deadline,validation_dir):
     if sensory_kind not in ('frozen_original_mapping','prepared_evidence_capsule'):raise ValueError('Unknown native sensory provider')
     envelope=job.get('stimulus_envelope_ms',1050)
     if not 50<envelope<=3000:raise ValueError('Invalid native stimulus envelope')
-    cfg=WangConfig(job['n_choices'],batch_size=20,seed=1729,stim_on_ms=50,stim_off_ms=envelope)
+    cfg=WangConfig(job['n_choices'],batch_size=20,seed=neural_seed_for_job(job),stim_on_ms=50,stim_off_ms=envelope)
     variant=job.get('circuit_variant','core_runtime_v1')
     if variant not in ('core_runtime_v1','extended_runtime_v2'):raise ValueError('Unknown intrinsic circuit variant')
     validation_module='decision.extended_validation' if variant=='extended_runtime_v2' else 'decision.tunable_validation'

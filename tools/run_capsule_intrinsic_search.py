@@ -24,9 +24,10 @@ class CapsuleSearch(Search):
         if jobs.parent.exists() or state.exists():raise FileExistsError('Prepared/submitted stage exists; inspect instead of retrying')
         logs=self.root/'capsule_controller_logs'/part;self.stamp('proposing_actual_intrinsic_parameters',part=part,history=history)
         arguments=['--round-id',self.a.round_id,'--part',part,'--bank',self.a.bank/'manifest.json',
-            '--prior-comparison',self.a.intrinsic_comparison,'--count','4','--start',str(index)]
+            '--prior-comparison',self.a.intrinsic_comparison,'--count',str(getattr(self.a,'proposal_count',4)),'--start',str(index)]
         if not sobol:arguments+=['--history',*history]
         if getattr(self.a,'sensory_spec',None):arguments+=['--sensory-spec',self.a.sensory_spec]
+        if getattr(self.a,'profiled_history',None):arguments+=['--profiled-history',self.a.profiled_history]
         self.command(self.a.cpu_python,'propose_capsule_intrinsic.py',*arguments,log=logs/'propose.log',timeout=300)
         self.command(self.a.wang_python,'build_robust_wang_jobs.py','--round-id',self.a.round_id,'--source-round',self.a.source_round,
             '--part',part,'--proposals',self.root/('proposals_'+part+'.json'),'--bank',self.a.bank,
@@ -43,7 +44,7 @@ class CapsuleSearch(Search):
         self.stamp('independent_native_verification_and_human_cv',part=part,history=history)
         self.command(self.a.wang_python,'postprocess_wang_intrinsic.py','--jobs',jobs,'--state',state,'--part',part,'--collector','robust',
             '--python-fit',self.a.cpu_python,'--human-root',self.a.human_root,'--benchmark-root',self.a.benchmark_root,
-            '--reference-stage',self.prefix+'-s1','--seconds','7200',log=logs/'postprocess.log',timeout=7500)
+            '--reference-stage',getattr(self.a,'reference_stage',self.prefix+'-s1'),'--seconds','7200',log=logs/'postprocess.log',timeout=7500)
         if not self.completed(part):raise ValueError('Stage lacks exact native/backup/CV completion evidence')
 
     def main(self):

@@ -15,7 +15,16 @@ from behavioral.pilot.comparison import fit_null,null_loss,neural_summary
 from behavioral.research.screen_bank import run
 
 
-def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_result=None):
+def reference_candidate(prior,profiled_default=False):
+    if not profiled_default:return prior.get('original')
+    selected=prior.get('selected')
+    if selected is None or selected['setting'].get('physical_candidate_id')!='original-circuit':raise ValueError('Profiled comparator must retain original Wang dynamics')
+    from decision.extended import ExtendedCircuit
+    if ExtendedCircuit.from_dict(selected['setting']['circuit'])!=ExtendedCircuit():raise ValueError('Profiled comparator changed recurrent dynamics')
+    return selected
+
+
+def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_result=None,profiled_default_reference=False):
     human_root,bank_proof,output,benchmark=map(Path,(human_root,bank_proof,output,benchmark))
     output.mkdir(parents=True,exist_ok=True);started=time.monotonic();deadline=started+seconds
     def stamp(phase,**extra):
@@ -57,12 +66,15 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700,reference_
     reference_provenance=None
     if reference is None and reference_result is not None:
         prior=read(reference_result)
-        if prior['task']!=task or prior['status']!='complete' or prior.get('original') is None:raise ValueError('Prior original-circuit comparator is incomplete')
+        reference=reference_candidate(prior,profiled_default_reference)
+        if prior['task']!=task or prior['status']!='complete' or reference is None:raise ValueError('Prior original-circuit comparator is incomplete')
         for name in ('cohort_sha256','trials_sha256','folds','observation_sha256','calibration_sha256'):
             if prior['coverage']['binding'][name]!=protocol['binding'][name]:raise ValueError('Prior comparator uses different human folds or objective')
         for name in ('gain','contrast','window_ms','evidence_case','mapping_sha256'):
-            if prior['original']['setting'][name]!=best['setting'][name]:raise ValueError('Original comparator sensory input differs')
-        reference=prior['original'];reference_provenance=dict(path=str(Path(reference_result).resolve()),sha256=sha(reference_result))
+            if reference['setting'][name]!=best['setting'][name]:raise ValueError('Original comparator sensory input differs')
+        reference_provenance=dict(path=str(Path(reference_result).resolve()),sha256=sha(reference_result),
+            source_component='selected_profiled_original_circuit' if profiled_default_reference else 'original',
+            profiled_default_readout=profiled_default_reference)
     bounds=read(benchmark)['thresholds_95'];accept={key:best['aggregate'][key]<=bounds[key] for key in metrics if key!='total'}
     chosen=[r for r in native if r['candidate']==best['setting']['id'] and r['threshold_hz']==best['threshold_hz']]
     result=dict(schema='intrinsic_wang_human_fit_v1',status='complete',task=task,selected={key:best[key] for key in ('setting','threshold_hz','confidence','aggregate')},
@@ -99,11 +111,12 @@ if __name__=='__main__':
     for name in ('human-root','bank-proof','output','benchmark'):p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--task',choices=('3class','4class'),required=True);p.add_argument('--seconds',type=float,default=2700)
     p.add_argument('--reference-result',type=Path)
+    p.add_argument('--profiled-default-reference',action='store_true')
     a=p.parse_args()
     from tools.cpu_fit_slots import reserve
     try:
         with reserve(ROOT.parent/'work/cpu_fit_slots',timeout=a.seconds):
-            r=fit_task(a.human_root,a.bank_proof,a.task,a.output,a.benchmark,a.seconds,a.reference_result)
+            r=fit_task(a.human_root,a.bank_proof,a.task,a.output,a.benchmark,a.seconds,a.reference_result,a.profiled_default_reference)
     except Exception as exc:
         write(a.output/'progress.json',dict(status='failed_or_incomplete',task=a.task,error=type(exc).__name__+': '+str(exc)));raise
     print(json.dumps(dict(status=r['status'],task=a.task,selected=r.get('selected'),initial_criteria_met=r.get('initial_criteria_met'))))

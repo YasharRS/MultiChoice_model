@@ -190,6 +190,41 @@ grants access or uploads human records. Workers verify the complete source hash
 before extraction. A source capsule or queued notebook does not establish GPU
 access, successful simulation or successful behavioral fitting.
 
+`audit_wang_evidence_timing.py` and `audit_wang_timecourse.py` distinguish the
+information available before the original first crossing from later causal
+population states. Fixed-time state decoders are diagnostics, not revised
+behavioral decisions or bounds on all information in the SNN.
+`build_gated_readout_bank.py` tests a new, explicit decision-availability rule
+at fixed fractions of the modeled evidence window. Zero delay must reproduce
+every original outcome; true ties and timeouts remain unanswered. Neural
+latencies retain the original input-onset origin. These are multiple readout
+views of the same physical trajectories, never new neural repetitions.
+
+`profile_wang_search_history.py` profiles that same prespecified readout family
+for each physical circuit before Bayesian acquisition. All views of one
+trajectory contribute one six-parameter circuit observation. Coarse moments
+rank proposals; they are not accepted converged fits. `run_profiled_wang_batch.py`
+runs at most two new circuits per task once, within the existing account budget,
+then preserves, independently verifies and calibrates their actual spiking
+results. The sensory mapping and gain/contrast/window remain fixed throughout.
+
+`audit_choice_sampling.py` provides a conditional human-frequency sampling
+reference for finite neural-path counts. It is neither a Wang prediction nor
+a lower bound or replacement for the registered human acceptance bands.
+`repeated_plan.py` prepares full clean/noisy, ten-to-twenty-path slot/shard
+plans with a fresh native seed; production deployment/collection still needs
+to bind and independently verify the complete selected evaluation plan.
+
+The separate dual-GPU probe is experimental. Adoption requires a full-size
+CPU/CUDA gate on each physical device and unchanged native spikes under
+sequential/concurrent execution, followed by actual measured timings. Unit
+tests and a GPU assignment alone do not validate that execution path.
+
+`deduplicate_verified_artifacts.py` can share storage for byte-identical binary
+files in terminal, fully verified artifact inventories. Every archive path,
+payload hash and inventory is retained. Such archived payloads must remain
+immutable; create new files or replace atomically when changing data.
+
 The frozen-layer and excitability audits isolate preprocessing/activation
 problems without changing convolution weights. Published raw summaries are
 independently verified before TRAIN source-grouped probes. Global summaries
