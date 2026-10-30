@@ -15,6 +15,22 @@ from tools.build_wang_jobs import PACKAGES,REFERENCE_SHA256
 from tools.prepare_t4_vision_retry import GPU_IMAGE
 
 
+def empty_bootstrap_failure(inventory,state_root):
+    """A logged pre-cell failure has no worker files; retain full budget cost."""
+    if (inventory.get('session_status')!='ERROR' or inventory.get('status')!='no_outputs'
+            or inventory.get('listing_stale') is not False or inventory.get('errors')!=[]
+            or inventory.get('files')!=[] or inventory.get('currently_published_files')!=0
+            or inventory.get('available_files')!=0 or inventory.get('downloaded_files')!=0):
+        return False
+    log=inventory.get('log_backup',{})
+    if log.get('source')!='published_log' or not log.get('sha256') or not log.get('local_path'):
+        return False
+    path=Path(log['local_path']).resolve()
+    if not path.is_relative_to(Path(state_root).resolve()) or not path.is_file() or sha(path)!=log['sha256']:
+        return False
+    return 'No kernel name found in notebook and no override provided.' in path.read_text(encoding='utf-8')
+
+
 def previous_costs(round_id,account):
     used=0.;attempts=[]
     for path in (ROOT/'dist/kaggle_parallel_vision').glob(round_id+'-*/jobs_manifest.json'):
@@ -27,7 +43,10 @@ def previous_costs(round_id,account):
             if previous.get('ref')!=job['kernel_slug'] or previous.get('status') not in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED'):
                 raise ValueError('Previous round job is still active or has unknown identity')
             inventory=read(state_path.parent/'artifact_inventory'/(job['job']+'.json'))
-            if not inventory.get('backup_complete') or inventory.get('ref')!=job['kernel_slug'] or inventory.get('version_number')!=previous['version_number']:
+            if inventory.get('ref')!=job['kernel_slug'] or inventory.get('version_number')!=previous['version_number']:
+                raise ValueError('Previous round output identity differs')
+            empty=previous['status']=='ERROR' and empty_bootstrap_failure(inventory,state_path.parent)
+            if not inventory.get('backup_complete') and not empty:
                 raise ValueError('Previous round outputs are not completely preserved')
             entry=next((item for item in inventory['files'] if item['name']=='remote_job_manifest.json'),None)
             if entry is None:
@@ -39,7 +58,8 @@ def previous_costs(round_id,account):
                 elapsed=read(remote_path).get('notebook_wall_seconds')
             conservative=elapsed is None
             elapsed=float(job['wall_seconds'] if conservative else elapsed);used+=elapsed
-            attempts.append(dict(ref=job['kernel_slug'],version=previous['version_number'],wall_seconds=elapsed,conservative_full_budget=conservative,status=previous['status']))
+            attempts.append(dict(ref=job['kernel_slug'],version=previous['version_number'],wall_seconds=elapsed,conservative_full_budget=conservative,status=previous['status'],
+                empty_bootstrap_failure=empty,publication_limitation='No published worker files; hash-verified published log proves failure before notebook cells.' if empty else None))
     return used,attempts
 
 

@@ -1,53 +1,128 @@
-"""Quantify one-path sampling variability without changing the human-fit bands."""
+"""Local measurement audit, not a Wang result or a model-selection score.
+
+Draw hypothetical responses from each image's empirical human distribution and
+measure the existing choice discrepancy at different native sample sizes. This
+uses held-out outcomes to define an optimistic oracle only for the audit. It
+cannot propose or select a circuit, threshold, connector or report calibration.
+"""
 from __future__ import annotations
-import argparse,json,os,sys
-for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','BLIS_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[key]='1'
+import argparse
+from collections import defaultdict
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 import numpy as np
-from behavioral.pilot.common import read,write,sha
+from scipy.special import rel_entr
+from behavioral.pilot.common import read, write, sha
 from behavioral.pilot.cohort import load_rows
-from behavioral.research.choice_sampling import conditional_choice_reference
+from behavioral.pilot.observation import balanced_weights, choice_matrix
 
 
-def audit(human_root,fit_root,task,benchmark,output):
-    human_root,fit_root,benchmark,output=map(Path,(human_root,fit_root,benchmark,output))
-    if output.exists():raise FileExistsError('Keep sampling references immutable')
-    protocol=read(fit_root/'coarse/cv_protocol.json');binding=protocol['binding']
-    if binding['cohort_sha256']!=sha(human_root/'cohort.json') or binding['trials_sha256']!=sha(human_root/'trials.csv'):raise ValueError('Human/protocol source changed')
-    rows=load_rows(human_root,task);sources=set(binding['folds']['source']);rows=[r for r in rows if r['source_id'] in sources]
-    bound=read(benchmark)['thresholds_95']['choice_jsd'];results=[]
-    for grouping,mapping in binding['folds'].items():
-        field='source_id' if grouping=='source' else 'subject_id'
+def sampling_errors(probabilities, groups, targets, repeats, draws, rng, *, coupling):
+    """Return the same normalized JS with equal source weights per condition."""
+    probabilities = np.asarray(probabilities, dtype=float)
+    groups = np.asarray(groups, dtype=int)
+    targets = np.asarray(targets, dtype=float)
+    if (probabilities.ndim != 2 or targets.ndim != 2 or
+            probabilities.shape[1] != targets.shape[1] or
+            probabilities.shape[0] != len(groups) or not len(groups) or
+            repeats < 1 or draws < 1 or not np.isfinite(probabilities).all() or
+            np.any(probabilities < 0) or not np.allclose(probabilities.sum(1), 1) or
+            set(groups) != set(range(len(targets))) or
+            coupling not in ('independent_images', 'shared_quantiles')):
+        raise ValueError('Invalid hypothetical response distribution or sampling protocol')
+    errors = []
+    cdf = probabilities.cumsum(axis=1)
+    for _ in range(draws):
+        shape = (len(probabilities), repeats) if coupling == 'independent_images' else (1, repeats)
+        uniform = np.broadcast_to(rng.random(shape), (len(probabilities), repeats))
+        choices = (uniform[:, :, None] >= cdf[:, None, :]).sum(axis=2)
+        matrix = np.zeros_like(targets)
+        for group in range(len(targets)):
+            values = choices[groups == group].ravel()
+            matrix[group] = np.bincount(values, minlength=targets.shape[1]) / len(values)
+        middle = (targets + matrix) / 2
+        errors.append(float(np.mean(np.sum(.5 * rel_entr(targets, middle) +
+            .5 * rel_entr(matrix, middle), axis=1)) / np.log(2)))
+    return np.asarray(errors)
+
+
+def audit(human_root, cv_protocol, benchmark, task, output, *, draws=200,
+          repeats=(1, 5, 10, 20), seed=0):
+    human_root, cv_protocol, benchmark, output = map(Path, (human_root, cv_protocol, benchmark, output))
+    if output.exists():
+        raise FileExistsError('Preserve the measurement audit as a separate immutable result')
+    protocol = read(cv_protocol)
+    binding = protocol['binding']
+    if (binding['cohort_sha256'] != sha(human_root / 'cohort.json') or
+            binding['trials_sha256'] != sha(human_root / 'trials.csv') or
+            binding['observation_sha256'] != sha(ROOT / 'behavioral/pilot/observation.py')):
+        raise ValueError('Human folds or the registered choice metric changed')
+    k = int(task[0])
+    sources = binding['folds']['source']
+    rows = [r for r in load_rows(human_root, task) if r['source_id'] in sources]
+    limit = read(benchmark)['thresholds_95']['choice_jsd']
+    image_rows = defaultdict(list)
+    for row in rows:
+        image_rows[row['source_id'], row['noise_level']].append(row)
+    probabilities = {key: np.bincount([r['choice_vision'] for r in values], minlength=k+2) / len(values)
+                     for key, values in image_rows.items()}
+    rng = np.random.default_rng(seed)
+    results = []
+    for grouping, mapping in binding['folds'].items():
+        field = 'source_id' if grouping == 'source' else 'subject_id'
         for fold in range(5):
-            test=[r for r in rows if mapping[r[field]]==fold]
-            for repeats in (1,5,10,20):
-                value=conditional_choice_reference(test,int(task[0]),repeats,draws=200,seed=1000*int(task[0])+100*fold+repeats+(0 if grouping=='source' else 50))
-                value.update(grouping=grouping,fold=fold,fraction_at_or_below_fixed_choice_bound=float(np.mean(np.array(value['choice_jsd_samples'])<=bound)))
-                results.append(value)
-    result=dict(schema='human_conditional_choice_sampling_reference_v1',task=task,cohort_sha256=sha(human_root/'cohort.json'),
-        trials_sha256=sha(human_root/'trials.csv'),protocol_sha256=sha(fit_root/'coarse/cv_protocol.json'),benchmark_sha256=sha(benchmark),fixed_choice_bound=bound,
-        fit_parameters_changed=False,criterion_changed=False,neural_results_included=False,rows=results,summary={})
-    for grouping in ('source','subject'):
-        result['summary'][grouping]={str(repeats):dict(mean_choice_jsd=float(np.mean([r['choice_jsd_mean'] for r in results if r['grouping']==grouping and r['native_like_draws_per_image']==repeats])),
-            mean_fraction_below_fixed_bound=float(np.mean([r['fraction_at_or_below_fixed_choice_bound'] for r in results if r['grouping']==grouping and r['native_like_draws_per_image']==repeats]))) for repeats in (1,5,10,20)}
-    result['summary']['pooled_cv']=pooled_summary(results,bound)
-    write(output,result);return result
+            target_rows = [r for r in rows if mapping[r[field]] == fold]
+            groups, target = choice_matrix(target_rows, k, True, balanced_weights(target_rows, True))
+            group_index = {group: i for i, group in enumerate(groups)}
+            images = sorted({(r['source_id'], r['noise_level']) for r in target_rows})
+            labels = {key: image_rows[key][0]['true_label_vision'] for key in images}
+            indices = [group_index[(float(key[1]), labels[key])] for key in images]
+            p = [probabilities[key] for key in images]
+            for coupling in ('independent_images', 'shared_quantiles'):
+                for repeat in repeats:
+                    values = sampling_errors(p, indices, target, repeat, draws, rng, coupling=coupling)
+                    results.append(dict(grouping=grouping, fold=fold, hypothetical_paths_per_image=repeat,
+                        coupling=coupling, images=len(images), human_trials=len(target_rows),
+                        mean=float(values.mean()), median=float(np.median(values)),
+                        q025=float(np.quantile(values, .025)), q975=float(np.quantile(values, .975)),
+                        fraction_within_registered_human95=float(np.mean(values <= limit))))
+    summary = []
+    for grouping in binding['folds']:
+        for coupling in ('independent_images', 'shared_quantiles'):
+            for repeat in repeats:
+                selected = [r for r in results if r['grouping'] == grouping and
+                    r['coupling'] == coupling and r['hypothetical_paths_per_image'] == repeat]
+                summary.append(dict(grouping=grouping, coupling=coupling,
+                    hypothetical_paths_per_image=repeat,
+                    mean_jsd=float(np.mean([r['mean'] for r in selected])),
+                    mean_fraction_within_human95=float(np.mean([
+                        r['fraction_within_registered_human95'] for r in selected]))))
+    result = dict(schema='hypothetical_choice_sampling_audit_v1', status='complete', task=task,
+        model_selection_allowed=False, circuit_or_connector_parameters_selected=False,
+        new_wang_paths=0, simulated_draws_are_not_neural_repetitions=True,
+        distributions='Per-image empirical human choice frequencies pooled across the same20 subjects, including validation observations: an optimistic measurement oracle, not a fitted predictive model.',
+        limitations=['Finite empirical human probabilities; not a theorem or lower bound on model error.',
+            'Independent images and shared inverse-CDF quantiles are stylized covariance scenarios; actual neural stream covariance is not measured here.',
+            'No time/confidence results and no change to the fixed human95 thresholds or model-selection loss.'],
+        registered_human_choice95=limit, draws=draws, seed=seed,
+        cv_protocol_sha256=sha(cv_protocol), benchmark_sha256=sha(benchmark),
+        cohort_sha256=binding['cohort_sha256'], trials_sha256=binding['trials_sha256'],
+        observation_sha256=binding['observation_sha256'], audit_source_sha256=sha(Path(__file__)),
+        summary=summary, folds=results, goal_complete=False)
+    write(output, result)
+    return result
 
 
-def pooled_summary(results,bound):
-    summary={}
-    for repeats in (1,5,10,20):
-        selected=[r for r in results if r['native_like_draws_per_image']==repeats]
-        if {(r['grouping'],r['fold']) for r in selected}!={(g,f) for g in ('source','subject') for f in range(5)} or len(selected)!=10:raise ValueError('All ten CV folds required')
-        values=np.mean([r['choice_jsd_samples'] for r in selected],axis=0)
-        summary[str(repeats)]=dict(mean_choice_jsd=float(values.mean()),quantiles={str(q):float(np.quantile(values,q)) for q in (.025,.5,.975)},fraction_below_fixed_bound=float(np.mean(values<=bound)))
-    return summary
-
-
-if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__)
-    for name in ('human-root','fit-root','benchmark','output'):p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--task',choices=('3class','4class'),required=True);a=p.parse_args();r=audit(a.human_root,a.fit_root,a.task,a.benchmark,a.output)
-    print(json.dumps(dict(task=r['task'],fixed_choice_bound=r['fixed_choice_bound'],summary=r['summary'])))
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('human-root', 'cv-protocol', 'benchmark', 'output'):
+        parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--task', choices=('3class', '4class'), required=True)
+    parser.add_argument('--draws', type=int, default=200)
+    args = parser.parse_args()
+    result = audit(args.human_root, args.cv_protocol, args.benchmark, args.task, args.output, draws=args.draws)
+    print({'status': result['status'], 'task': result['task'], 'new_wang_paths': 0})
