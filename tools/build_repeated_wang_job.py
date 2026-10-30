@@ -12,6 +12,7 @@ if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 import numpy as np
 from behavioral.pilot.common import read,write,sha
 from behavioral.research.repeated_plan import make_repeated_plan
+from behavioral.research.repeated_subset_plan import make_subset_plan
 from behavioral.research.gated_readout import GATE_FRACTIONS
 from bridge.evidence_capsule import EvidenceCapsule
 from decision.extended_validation import source_hashes
@@ -20,12 +21,22 @@ from tools.build_wang_intrinsic_jobs import previous_costs
 from tools.prepare_t4_vision_retry import GPU_IMAGE
 
 
-def locked_fit(path,task,base):
+def locked_fit(path,task,base,component='selected'):
     path=Path(path);value=read(path)
     if value['status']!='complete' or value['task']!=task:raise ValueError('A completed actual native fit is required')
     # The caller supplies the native proof explicitly below; never infer it
     # from candidate names or use a surrogate prediction as an observation.
-    chosen=value['selected'];report=read(path.parent/'refined/comparison.json')
+    if component not in ('selected','original') or not value.get(component):
+        raise ValueError('The requested actual selected/original model is unavailable')
+    chosen=value[component]
+    if component=='original':
+        from decision.extended import ExtendedCircuit
+        if ExtendedCircuit.from_dict(chosen['setting']['circuit'])!=ExtendedCircuit():
+            raise ValueError('The repeated reference changed original Wang dynamics')
+        if 'joint_reference' in base and any(chosen['setting'][key]!=base['joint_reference'][key]
+                for key in ('gain','contrast','window_ms','evidence_case','mapping_sha256')):
+            raise ValueError('The repeated reference changed its registered sensory input')
+    report=read(path.parent/'refined/comparison.json')
     if report['binding']['bank_sha256']!=value['bank_sha256']:raise ValueError('CV and selected native bank differ')
     for key in ('cohort_sha256','trials_sha256','folds','observation_sha256','calibration_sha256'):
         if report['binding'][key]!=value['coverage']['binding'][key]:raise ValueError('Selected human calibration provenance differs')
@@ -41,13 +52,15 @@ def locked_fit(path,task,base):
     return chosen,value
 
 
-def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_index,shard_count,*,repeats=10,neural_seed=20261031):
+def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_index,shard_count,*,repeats=10,neural_seed=20261031,scope='full',component='selected'):
+    if scope not in ('full','search_subset'):raise ValueError('Explicit full or search_subset scope required')
+    subset=scope=='search_subset'
     if account not in ('yasharrs','yasharrshahir','yshahir','thisisyrs'):raise ValueError('Unknown isolated account')
     if not round_id or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789' for c in round_id):raise ValueError('Invalid confirmation round')
     base_jobs,fit_result,bank_proof=map(Path,(base_jobs,fit_result,bank_proof));parent=read(base_jobs)
     base=next(j for j in parent['jobs'] if j['tasks']==[task]);k=int(task[0])
     if round_id==base['round_id']:raise ValueError('Confirmation needs its own recorded phase, retaining previous costs')
-    chosen,fitted=locked_fit(fit_result,task,base);proof=read(bank_proof)
+    chosen,fitted=locked_fit(fit_result,task,base,component);proof=read(bank_proof)
     if proof['status']!='verified' or sha(bank_proof)!=fitted['bank_sha256'] or proof['cohort_sha256']!=base['cohort_sha256']:raise ValueError('Selected fit/native/cohort lineage differs')
     entry=next(j for j in proof['jobs'] if j['task']==task)
     if sha(entry['endpoint_path'])!=entry['endpoint_sha256']:raise ValueError('Selected actual neural outputs changed')
@@ -59,7 +72,22 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
     origin=Path(base['evidence_origin_manifest'])
     if sha(origin)!=base['evidence_origin_manifest_sha256']:raise ValueError('Original sensory capsule changed')
     local=EvidenceCapsule(origin.parent,sha(origin),task,base['expected_checkpoint_sha256'][task])
-    setting=chosen['setting'];plan=make_repeated_plan(local,task,setting,repeats=repeats,shard_index=shard_index,shard_count=shard_count,neural_seed=neural_seed)
+    setting=chosen['setting'];source_ids=None
+    if subset:
+        # This is exactly the previously evaluated source bank, selected before
+        # its outcomes existed. Do not pick easy images or omit noisy variants.
+        with Path(entry['endpoint_path']).open() as stream:
+            source_ids=sorted({r['source_id'] for line in stream if
+                (r:=json.loads(line))['candidate']==setting['id'] and
+                r['threshold_hz']==chosen['threshold_hz'] and r['noise_level']>0})
+        from collections import Counter
+        source_labels={r['source_id']:r['label'] for r in local.samples['test_noisy'] if r['source_id'] in source_ids}
+        if Counter(source_labels.values())!={c:10 for c in range(k)}:
+            raise ValueError('The registered search subset needs all ten sources per class')
+    def planned(capsule):
+        options=dict(repeats=repeats,shard_index=shard_index,shard_count=shard_count,neural_seed=neural_seed)
+        return make_subset_plan(capsule,task,setting,source_ids,**options) if subset else make_repeated_plan(capsule,task,setting,**options)
+    plan=planned(local)
     budget=min(3600,int(14400-used));forecast=len(plan['batches'])*32.+450.+300.
     if forecast>budget:raise ValueError('Measured conservative batch/setup/save estimate exceeds remaining account/notebook budget')
     if sha(base['bundle_path'])!=base['bundle_sha256']:raise ValueError('Native source template changed')
@@ -69,9 +97,11 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
     if any(hashlib.sha256(files[n]).hexdigest()!=digest for n,digest in source['files'].items()):raise ValueError('Source template payload changed')
     gate=json.loads(files['validation_evidence/tunable/report.json'])
     if not gate['passed'] or gate['source_hashes']!=source_hashes():raise ValueError('Full-size CPU validation no longer matches circuit source')
-    for name in ('behavioral/research/intrinsic_gpu.py','behavioral/research/connector_gpu.py','behavioral/research/gated_readout.py','behavioral/research/repeated_plan.py'):
+    for name in ('behavioral/research/intrinsic_gpu.py','behavioral/research/connector_gpu.py','behavioral/research/gated_readout.py','behavioral/research/repeated_plan.py','behavioral/research/repeated_subset_plan.py','behavioral/research/repeated_subset_validation.py'):
         files[name]=(ROOT/name).read_bytes()
-    part=f'full-{k}c-s{shard_index}';run_id=round_id+'-'+part;prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
+    tag='subset' if subset else 'full'
+    model_tag='' if component=='selected' else '-reference'
+    part=f'{tag}{model_tag}-{k}c-s{shard_index}';run_id=round_id+'-'+part;prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
     if prepared.exists():raise FileExistsError('Never replace a prepared confirmation shard')
     prepared.mkdir(parents=True);work=ROOT.parent/'work/kaggle_parallel_vision'/run_id
     source=copy.deepcopy(source);source.update(files={n:hashlib.sha256(v).hexdigest() for n,v in sorted(files.items())},contains_human_data=False,human_outcomes_included=False)
@@ -84,22 +114,23 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
     capsule=EvidenceCapsule(isolated/'evidence_inputs',base['evidence_capsule']['manifest_sha256'],task,base['expected_checkpoint_sha256'][task])
     case=capsule.cases[setting['evidence_case']]
     if setting['mapping_sha256']!=case['mapping_sha256']:raise ValueError('Selected mapping differs from immutable sensory capsule')
-    if make_repeated_plan(capsule,task,setting,repeats=repeats,shard_index=shard_index,shard_count=shard_count,neural_seed=neural_seed)!=plan:raise ValueError('Portable/local confirmation plans differ')
+    if planned(capsule)!=plan:raise ValueError('Portable/local confirmation plans differ')
     lock=dict(schema='fixed_full_wang_evaluation_lock_v1',task=task,setting=setting,readout=dict(threshold_hz=chosen['threshold_hz'],gate_fraction=setting.get('readout_gate_fraction',0.)),
         confidence_kind=chosen['confidence'],selection_result_sha256=sha(fit_result),selection_cv_sha256=sha(fit_result.parent/'refined/comparison.json'),
         selection_native_proof_sha256=sha(bank_proof),base_jobs_manifest_sha256=sha(base_jobs),evidence_origin_manifest_sha256=base['evidence_origin_manifest_sha256'],
         native_repetitions=repeats,neural_seed=neural_seed,internal_selection=True,independent_final_test=False,all_human_fit_criteria_met=fitted['initial_criteria_met'],
-        confirmation_is_new_parameter_search=False,goal_complete=False)
+        confirmation_is_new_parameter_search=False,repeated_scope=scope,source_component=component,
+        full_stimulus_evaluation=not subset,subset_source_ids=source_ids,goal_complete=False)
     write(work/'evaluation_lock.json',lock);lock_sha=sha(work/'evaluation_lock.json')
-    name=f'wang-full-{k}c-s{shard_index}';folder=prepared/name;folder.mkdir();slug=account+'/'+name+'-'+round_id
+    name=f'wang-{tag}{model_tag}-{k}c-s{shard_index}';folder=prepared/name;folder.mkdir();slug=account+'/'+name+'-'+round_id
     job=copy.deepcopy(base)
     for key in ('proposal_sha256','parameter_order','search_bounds','notebook_sha256','preflight','model_source'):job.pop(key,None)
     job.update(job=name,account=account,profile=profile,run_id=run_id,round_id=round_id,directory=str(folder.resolve()),kernel_slug=slug,
-        stage='research_wang_full_repeated',operation='frozen_full_repeated_confirmation',family='Fixed full Wang; ten fresh native paths per image',
-        pilot_stage='robust_full_repeated',comparison_stage='robust_full_repeated',native_plan=plan,native_seed=neural_seed,
+        stage=f'research_wang_{tag}_repeated',operation=f'frozen_{tag}_repeated_confirmation',family='Fixed full Wang; ten fresh native paths per image'+(' / internal noisy subset' if subset else ''),
+        pilot_stage=plan['stage'],comparison_stage=plan['stage'],native_plan=plan,native_seed=neural_seed,
         bundle_path=str(bundle.resolve()),bundle_sha256=sha(bundle),wall_seconds=budget,prior_gpu_wall_seconds=used,prior_gpu_attempts=attempts,
         previous_scientific_round_gpu_wall_seconds=previous,previous_scientific_round_attempts=history,
-        new_round_reason='Fresh native-stream full-coverage confirmation; circuit, connector and readout already locked. Previous fitting/search costs retained.',
+        new_round_reason='Fresh native-stream '+('internal-subset sampling diagnostic' if subset else 'full-coverage confirmation')+'; circuit, connector and readout already locked. Previous fitting/search costs retained.',
         recurrent_fitting=False,decision_readout=lock['readout'],locked_confidence_kind=chosen['confidence'],evaluation_lock_sha256=lock_sha,
         confirmation_forecast_seconds=forecast,stimulus_envelope_ms=50+setting['window_ms'])
     # Per-shard identity and allocation must not change the shared model lock.
@@ -111,7 +142,7 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
     header='import json,zlib,base64\nJOB=json.loads(zlib.decompress(base64.b64decode('+repr(compressed)+')))\n'
     header+='from pathlib import Path\nimport hashlib\n_sources=[p for p in Path("/kaggle/input").rglob(JOB["bundle_input"]["file_name"]) if hashlib.sha256(p.read_bytes()).hexdigest()==JOB["bundle_sha256"]]\nif len(_sources)!=1: raise ValueError("Expected one exact private source bundle")\nBUNDLE_BASE64=base64.b64encode(_sources[0].read_bytes()).decode()\n'
     boot,execute=notebook_code();execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"')
-    notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(f'# Full {k}-choice Wang confirmation\nFrozen SNN, connector, recurrent parameters and decision readout. Full 20×2000 circuits. No human rows or parameter optimization in this worker.'),nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
+    notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(f'# {tag.title()} {k}-choice Wang confirmation\nFrozen SNN, connector, recurrent parameters and decision readout. Full 20×2000 circuits. No human rows or parameter optimization in this worker. '+('Internal noisy search subset; this is not full image coverage.' if subset else 'Full clean/noisy image coverage.')),nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
     for cell in notebook.cells:
         if cell.cell_type=='code':ast.parse(cell.source)
     path=folder/'wang_full_repeated.ipynb';nbformat.write(notebook,path)
@@ -119,7 +150,7 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
     job['notebook_sha256']=sha(path);write(folder/'job-spec.json',job)
     write(folder/'kernel-metadata.json',dict(id=slug,title=slug.split('/')[1],code_file=path.name,language='python',kernel_type='notebook',is_private=True,
         enable_gpu=True,enable_tpu=False,enable_internet=True,dataset_sources=[ref],competition_sources=[],kernel_sources=[],machine_shape='NvidiaTeslaP100',docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
-    destination=prepared/'jobs_manifest.json';write(destination,dict(schema='parallel_vision_jobs_v1',stage='research_wang_full_repeated',run_id=run_id,round_id=round_id,jobs=[job],source_manifests={str(k):source},human_outcomes_uploaded=False))
+    destination=prepared/'jobs_manifest.json';write(destination,dict(schema='parallel_vision_jobs_v1',stage=f'research_wang_{tag}_repeated',run_id=run_id,round_id=round_id,jobs=[job],source_manifests={str(k):source},human_outcomes_uploaded=False))
     return dict(jobs=str(destination.resolve()),state=str((work/'deployment.json').resolve()),evaluation_lock_sha256=lock_sha)
 
 
@@ -129,4 +160,6 @@ if __name__=='__main__':
     for name in ('task','account','profile'):p.add_argument('--'+name,required=True)
     for name in ('shard-index','shard-count'):p.add_argument('--'+name,type=int,required=True)
     p.add_argument('--repeats',type=int,default=10);p.add_argument('--neural-seed',type=int,default=20261031)
-    a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.fit_result,a.bank_proof,a.task,a.account,a.profile,a.shard_index,a.shard_count,repeats=a.repeats,neural_seed=a.neural_seed)))
+    p.add_argument('--scope',choices=('full','search_subset'),default='full')
+    p.add_argument('--component',choices=('selected','original'),default='selected')
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.fit_result,a.bank_proof,a.task,a.account,a.profile,a.shard_index,a.shard_count,repeats=a.repeats,neural_seed=a.neural_seed,scope=a.scope,component=a.component)))

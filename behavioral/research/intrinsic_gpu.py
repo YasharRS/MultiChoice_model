@@ -83,7 +83,7 @@ def child_evaluate(payload):
 
 def neural_seed_for_job(job):
     seed=job.get('native_seed',1729);plan=job['native_plan']
-    if plan['stage']=='robust_full_repeated':
+    if plan['stage'] in ('robust_full_repeated','robust_subset_repeated'):
         if seed==1729 or seed!=plan.get('neural_seed'):raise ValueError('Repeated confirmation needs its explicit fresh native seed')
     elif seed!=1729:raise ValueError('Existing search experiments retain their native seed')
     if isinstance(seed,bool) or not isinstance(seed,int) or not 0<=seed<2**32:raise ValueError('Native seed must be an unsigned32-bit integer')
@@ -105,12 +105,13 @@ def run_stage(job,inputs,output,deadline,validation_dir):
     validation_module='decision.extended_validation' if variant=='extended_runtime_v2' else 'decision.tunable_validation'
     optimized=['w_plus','inhibition_scale','tau_nmda_ms','background_scale']
     if variant=='extended_runtime_v2':optimized+=['selective_recurrence_scale','excitatory_tau_ms']
-    full=job['native_plan']['stage']=='robust_full_repeated'
-    if full and job.get('recurrent_fitting') is not False:raise ValueError('Full confirmation must keep its selected Wang circuit fixed')
+    full=job['native_plan']['stage'] in ('robust_full_repeated','robust_subset_repeated')
+    if full and job.get('recurrent_fitting') is not False:raise ValueError('Repeated confirmation must keep its selected Wang circuit fixed')
     report=dict(schema='intrinsic_wang_gpu_report_v1',status='starting',job=job,config=cfg.to_dict(),snn_training=False,
         recurrent_fitting=not full,human_fitting=False,human_data_uploaded=False,cpu_fallback=False,
         optimized_circuit_parameters=[] if full else optimized,circuit_variant=variant)
     if full:report['fixed_circuit_parameters']=job['native_plan']['batches'][0]['setting']['circuit']
+    if full:report['repeated_scope']=job['native_plan']['coverage'].get('scope','full_clean_noisy_evaluation')
     started=time.monotonic()
     def supervise(command,mode,limit):
         env=dict(os.environ,PYTHONPATH=str(Path(__file__).resolve().parents[2])+os.pathsep+os.environ.get('PYTHONPATH',''))

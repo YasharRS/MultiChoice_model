@@ -34,3 +34,15 @@ def test_failed_before_bootstrap_still_consumes_its_full_account_budget(tmp_path
     write(root/'artifact_inventory/failed.json',dict(backup_complete=True,ref=job['kernel_slug'],version_number=1,files=[]))
     used,attempts=budget.previous_costs('round','yshahir')
     assert used==3600 and attempts[0]['conservative_full_budget']
+
+
+def test_repeated_reference_must_exist_as_an_actual_converged_native_case(tmp_path):
+    from decision.extended import ExtendedCircuit
+    path,base=fixture(tmp_path)
+    with pytest.raises(ValueError,match='unavailable'):locked_fit(path,'3class',base,'original')
+    value=read(path);value['selected']['setting']['circuit']=ExtendedCircuit().to_dict()
+    value['original']=dict(value['selected']);write(path,value)
+    cv=path.parent/'refined/comparison.json';report=read(cv);report['cases'][0]['setting']=value['selected']['setting'];write(cv,report)
+    assert locked_fit(path,'3class',base,'original')[0]==value['selected']
+    cv=path.parent/'refined/comparison.json';value=read(cv);value['cases'][0]['status']='nonconverged';write(cv,value)
+    with pytest.raises(ValueError,match='converged observation'):locked_fit(path,'3class',base,'original')

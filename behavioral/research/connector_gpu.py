@@ -39,7 +39,7 @@ def child_evaluate(payload):
     root=Path(payload['root']);job=payload['job'];plan=job['native_plan'];validate_plan(plan)
     if job['sensory_kind']!='prepared_evidence_capsule' or job['circuit_variant']!='extended_runtime_v2':raise ValueError('Explicit robust evidence/full extended Wang required')
     cfg=WangConfig(**payload['config']);task=f'{cfg.n_choices}class';spec=job['evidence_capsule']
-    if plan['stage']=='robust_full_repeated' and cfg.seed!=plan['neural_seed']:raise ValueError('Confirmation seed differs from the actual native circuit')
+    if plan['stage'] in ('robust_full_repeated','robust_subset_repeated') and cfg.seed!=plan['neural_seed']:raise ValueError('Confirmation seed differs from the actual native circuit')
     capsule=EvidenceCapsule(payload['source'],spec['manifest_sha256'],task,job['expected_checkpoint_sha256'][task])
     result=dict(schema='human_pilot_native_result_v1',status='starting',stage=plan['stage'],batches=[],planned_batches=len(plan['batches']),
         native_plan_sha256=plan['plan_sha256'],evidence_capsule_sha256=spec['manifest_sha256'],human_rows_used=False,
@@ -65,7 +65,7 @@ def child_evaluate(payload):
             folder=root/'batches'/f"batch_{batch['index']:04d}";folder.mkdir(parents=True)
             np.savez_compressed(folder/'activity.npz',**_array_payload(raw),input_evidence=e,gain_hz=gain)
             np.savez_compressed(folder/'readout.npz',**readouts)
-            if plan['stage']=='robust_full_repeated':
+            if plan['stage'] in ('robust_full_repeated','robust_subset_repeated'):
                 from .gated_readout import gated_readout
                 spec=job['decision_readout']
                 if spec['threshold_hz'] not in THRESHOLDS:raise ValueError('Unregistered fixed confirmation threshold')

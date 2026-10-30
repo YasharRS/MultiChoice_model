@@ -77,3 +77,11 @@ def test_subset_native_validator_rejects_reused_streams_and_incomplete_coverage(
     other=next(r for r in corrupted if r['index']==first['index'] and r['repeat']!=first['repeat'])
     other['slot']=other['expected_slot']=first['slot'];other['physical_native_path']['slot']=first['slot']
     with pytest.raises(ValueError,match='reused'):verify(corrupted)
+
+
+def test_subset_gpu_contract_requires_its_new_actual_seed():
+    from behavioral.research.intrinsic_gpu import neural_seed_for_job
+    job=dict(native_plan=dict(stage='robust_subset_repeated',neural_seed=20261101),native_seed=20261101)
+    assert neural_seed_for_job(job)==20261101
+    with pytest.raises(ValueError,match='explicit fresh'):
+        neural_seed_for_job(dict(job,native_seed=1729))
