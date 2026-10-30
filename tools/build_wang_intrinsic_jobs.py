@@ -29,9 +29,15 @@ def previous_costs(round_id,account):
             inventory=read(state_path.parent/'artifact_inventory'/(job['job']+'.json'))
             if not inventory.get('backup_complete') or inventory.get('ref')!=job['kernel_slug'] or inventory.get('version_number')!=previous['version_number']:
                 raise ValueError('Previous round outputs are not completely preserved')
-            entry=next(item for item in inventory['files'] if item['name']=='remote_job_manifest.json');remote_path=Path(entry['local_path'])
-            if sha(remote_path)!=entry['sha256']:raise ValueError('Previous runtime evidence changed')
-            elapsed=read(remote_path).get('notebook_wall_seconds');conservative=elapsed is None
+            entry=next((item for item in inventory['files'] if item['name']=='remote_job_manifest.json'),None)
+            if entry is None:
+                if previous['status'] not in ('ERROR','CANCEL_ACKNOWLEDGED'):raise ValueError('A completed job lacks its runtime evidence')
+                elapsed=None
+            else:
+                remote_path=Path(entry['local_path'])
+                if sha(remote_path)!=entry['sha256']:raise ValueError('Previous runtime evidence changed')
+                elapsed=read(remote_path).get('notebook_wall_seconds')
+            conservative=elapsed is None
             elapsed=float(job['wall_seconds'] if conservative else elapsed);used+=elapsed
             attempts.append(dict(ref=job['kernel_slug'],version=previous['version_number'],wall_seconds=elapsed,conservative_full_budget=conservative,status=previous['status']))
     return used,attempts

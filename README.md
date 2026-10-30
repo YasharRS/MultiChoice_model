@@ -212,8 +212,13 @@ results. The sensory mapping and gain/contrast/window remain fixed throughout.
 reference for finite neural-path counts. It is neither a Wang prediction nor
 a lower bound or replacement for the registered human acceptance bands.
 `repeated_plan.py` prepares full clean/noisy, ten-to-twenty-path slot/shard
-plans with a fresh native seed; production deployment/collection still needs
-to bind and independently verify the complete selected evaluation plan.
+plans with a fresh native seed. `build_repeated_wang_job.py` prepares a shard
+only from a verified native result and ten converged human CV folds; it does
+not upload or submit. The worker freezes circuit and readout, and saves both
+canonical and selected readouts alongside raw spikes. The independent collector
+reconstructs the entire plan/input/readout. `merge_repeated_wang.py` rejects
+missing shards, reused per-image native streams and changed model locks.
+This infrastructure is not evidence that full repeated GPU evaluation ran.
 
 The separate dual-GPU probe is experimental. Adoption requires a full-size
 CPU/CUDA gate on each physical device and unchanged native spikes under
@@ -231,6 +236,13 @@ independently verified before TRAIN source-grouped probes. Global summaries
 screen activation settings economically; their accuracy is a visual diagnostic,
 not a human-fit score or proof that other SNN information is absent. These
 audits do not change a running Wang experiment's fixed sensory inputs.
+
+The TRAIN region materializer also supports the independently selected frozen
+activation thresholds. `fit_activation_connectors.py --family linear_shared`
+compares temporally shared Ridge weights on global or regional spike summaries,
+with the same five source folds and mean-loss regularization. All thirty bins
+remain available at inference. TRAIN diagnostics do not establish native Wang
+performance or a fit to human behavior, and never alter a submitted sensory bank.
 
 `tools/build_activation_train_job.py` locks an activation setting using only
 the small visual TRAIN screen, then confirms it on all clean/noisy visual

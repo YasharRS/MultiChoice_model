@@ -38,6 +38,9 @@ def run(human_root,bank_proof,task,output,*,refine=False,seconds=7200,shortlist_
         endpoint_sha256=sha(path),folds=maps,observation_sha256=sha(Path(__file__).parents[1]/"pilot/observation.py"),
         calibration_sha256=sha(Path(__file__).with_name("calibration.py")),screen_sha256=sha(__file__))
     eligibility=entry.get('threshold_eligibility')
+    confidence_kinds=tuple(entry.get('allowed_confidence',('parametric','histogram')))
+    if not confidence_kinds or len(set(confidence_kinds))!=len(confidence_kinds) or any(c not in ('parametric','histogram') for c in confidence_kinds):raise ValueError('Invalid locked confidence calibration family')
+    if 'allowed_confidence' in entry:binding['allowed_confidence']=list(confidence_kinds)
     if eligibility is not None:binding['threshold_eligibility']=eligibility
     allowed=None
     if refine:
@@ -47,7 +50,7 @@ def run(human_root,bank_proof,task,output,*,refine=False,seconds=7200,shortlist_
             if previous["binding"][key]!=binding[key]:raise ValueError("Coarse shortlist provenance differs")
         ids={c["setting"]["id"] for c in previous["nominees"]};allowed=set()
         for candidate in ids:
-            for confidence in ("parametric","histogram"):
+            for confidence in confidence_kinds:
                 valid=[c for c in previous["cases"] if c["setting"]["id"]==candidate and c["confidence"]==confidence and "aggregate" in c]
                 if valid:
                     best=min(valid,key=lambda c:c["aggregate"]["total"])
@@ -62,12 +65,12 @@ def run(human_root,bank_proof,task,output,*,refine=False,seconds=7200,shortlist_
         thresholds=sorted({r["threshold_hz"] for r in native if r["candidate"]==candidate})
         for h in thresholds:
             if eligibility is not None and not eligibility.get(candidate,{}).get(str(h),False):
-                for confidence in ('parametric','histogram'):
+                for confidence in confidence_kinds:
                     cases.append(dict(setting=setting,threshold_hz=h,confidence=confidence,status='ineligible_background_crossing',folds=[],
                         reason='More than one of twenty no-sensory circuits crossed this readout threshold'))
                 continue
             ns=[r for r in native if r["candidate"]==candidate and r["threshold_hz"]==h]
-            for confidence in ("parametric","histogram"):
+            for confidence in confidence_kinds:
                 if allowed is not None and (candidate,h,confidence) not in allowed:continue
                 case=dict(setting=setting,threshold_hz=h,confidence=confidence,folds=[])
                 for kind,mapping in maps.items():

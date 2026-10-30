@@ -55,3 +55,13 @@ def test_native_seed_is_executed_explicitly_without_mutating_legacy_search():
     assert neural_seed_for_job(full)==20261031
     with pytest.raises(ValueError,match='explicit fresh'):neural_seed_for_job(dict(full,native_seed=1729))
     with pytest.raises(ValueError,match='retain'):neural_seed_for_job(dict(native_plan=dict(stage='intrinsic_search'),native_seed=20261031))
+
+
+def test_raw_collector_reconstructs_complete_shard_and_its_fixed_readout():
+    from tools.collect_robust_wang import reconstruct_plan
+    capsule=Capsule(3);setting=dict(id='locked',evidence_case='locked',gain=8.,contrast=1.,window_ms=1000.,circuit=ExtendedCircuit().to_dict())
+    plan=make_repeated_plan(capsule,'3class',setting,shard_count=4,shard_index=1)
+    job=dict(tasks=['3class'],native_plan=plan,native_seed=20261031,recurrent_fitting=False,decision_readout=dict(threshold_hz=25.,gate_fraction=.75))
+    assert reconstruct_plan(job,capsule)==plan
+    with pytest.raises(ValueError,match='locked circuit'):reconstruct_plan(dict(job,recurrent_fitting=True),capsule)
+    with pytest.raises(ValueError,match='readout'):reconstruct_plan(dict(job,decision_readout=dict(threshold_hz=22.,gate_fraction=.75)),capsule)

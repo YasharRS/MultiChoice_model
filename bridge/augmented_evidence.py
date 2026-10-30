@@ -52,6 +52,14 @@ class RobustEvidenceModel:
         raw=np.asarray(data['matrices']['times'][rows].dot((self.weights/self.rms).T)).reshape(len(indices),30,len(self.classes))
         return drive(raw,self.fit_manifest['drive_mode'])
 
+    def set_mode(self,mode,data,clean):
+        clean=np.asarray(clean,dtype=int)
+        if mode not in MODES or not len(clean) or any(data['rows'][i]['noise_level']!=0 or data['rows'][i]['split']!='train_augmented' for i in clean):raise ValueError('Causal mode scaling requires clean visual TRAIN only')
+        self.fit_manifest=dict(self.fit_manifest,drive_mode=mode)
+        evidence=self.sparse_transform(data,clean)
+        if not np.isfinite(evidence).all() or not all(np.any(evidence[:,:,c]>0) for c in range(len(self.classes))):raise ValueError('A class has no positive clean TRAIN evidence')
+        self.positive_scale95=float(np.quantile(evidence[evidence>0],.95));return self
+
     def save(self,path):
         path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
         if path.exists() or path.with_suffix('.json').exists():raise FileExistsError('Robust mapping snapshots are immutable')
@@ -74,7 +82,7 @@ class RobustEvidenceModel:
         return model
 
 
-def fit_augmented(data,indices,*,family,mode,alpha=None):
+def fit_augmented(data,indices,*,family,mode,alpha=None,mean_loss_lambda=None):
     if family not in ('linear','soft') or mode not in MODES:raise ValueError('Unsupported robust evidence family/mode')
     indices=np.asarray(indices,dtype=int);rows=[data['rows'][i] for i in indices];labels=np.array([r['label'] for r in rows]);classes=tuple(data['classes']);k=len(classes)
     if any(not np.any(labels==c) for c in range(k)):raise ValueError('Every class must have training observations')
@@ -84,7 +92,13 @@ def fit_augmented(data,indices,*,family,mode,alpha=None):
         source_count=len({r['source_id'] for r in rows}),drive_mode=mode,provenance=data['provenance'],temporal=False,
         input_scaling='TRAIN-only RMS without centering',percentile_scale='positive clean TRAIN evidence only',bias=False)
     if family=='linear':
-        if alpha not in ALPHAS:raise ValueError('Unregistered Ridge alpha')
+        if mean_loss_lambda is None:
+            if alpha not in ALPHAS:raise ValueError('Unregistered Ridge alpha')
+        else:
+            from .temporal_evidence import MEAN_LOSS_LAMBDAS
+            if alpha is not None or mean_loss_lambda not in MEAN_LOSS_LAMBDAS:raise ValueError('Explicit registered mean-loss lambda requires alpha=None')
+            alpha=float(mean_loss_lambda)*len(indices)
+            manifest['regularization']=dict(convention='mean squared error plus lambda L2',lambda_value=float(mean_loss_lambda),effective_sum_loss_alpha=alpha,training_rows=len(indices))
         rms=np.sqrt(np.asarray(x.power(2).mean(axis=0)).ravel());rms[rms==0]=1.;design=x.multiply(1/rms).tocsr();weights=[];fits=[]
         for c in range(k):
             solved=lsqr(design,np.where(labels==c,1.,-1./(k-1)),damp=np.sqrt(alpha),atol=1e-6,btol=1e-6,iter_lim=2000)
@@ -93,6 +107,7 @@ def fit_augmented(data,indices,*,family,mode,alpha=None):
             weights.append(solved[0]);fits.append(result)
         weights=np.asarray(weights);manifest['linear_fits']=fits
     else:
+        if mean_loss_lambda is not None:raise ValueError('Soft pooling has no Ridge regularization')
         means=np.vstack([np.asarray(x[labels==c].mean(axis=0)).ravel() for c in range(k)])
         weights=np.maximum(means-(means.sum(axis=0,keepdims=True)-means)/(k-1),0.);denom=weights.sum(axis=1,keepdims=True)
         weights=np.divide(weights,denom,out=np.zeros_like(weights),where=denom>0);rms=np.ones(f);alpha=None

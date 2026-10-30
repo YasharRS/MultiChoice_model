@@ -105,9 +105,12 @@ def run_stage(job,inputs,output,deadline,validation_dir):
     validation_module='decision.extended_validation' if variant=='extended_runtime_v2' else 'decision.tunable_validation'
     optimized=['w_plus','inhibition_scale','tau_nmda_ms','background_scale']
     if variant=='extended_runtime_v2':optimized+=['selective_recurrence_scale','excitatory_tau_ms']
+    full=job['native_plan']['stage']=='robust_full_repeated'
+    if full and job.get('recurrent_fitting') is not False:raise ValueError('Full confirmation must keep its selected Wang circuit fixed')
     report=dict(schema='intrinsic_wang_gpu_report_v1',status='starting',job=job,config=cfg.to_dict(),snn_training=False,
-        recurrent_fitting=True,human_fitting=False,human_data_uploaded=False,cpu_fallback=False,
-        optimized_circuit_parameters=optimized,circuit_variant=variant)
+        recurrent_fitting=not full,human_fitting=False,human_data_uploaded=False,cpu_fallback=False,
+        optimized_circuit_parameters=[] if full else optimized,circuit_variant=variant)
+    if full:report['fixed_circuit_parameters']=job['native_plan']['batches'][0]['setting']['circuit']
     started=time.monotonic()
     def supervise(command,mode,limit):
         env=dict(os.environ,PYTHONPATH=str(Path(__file__).resolve().parents[2])+os.pathsep+os.environ.get('PYTHONPATH',''))

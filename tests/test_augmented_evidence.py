@@ -44,3 +44,16 @@ def test_robust_schema_prevents_legacy_loader_from_ignoring_memory(tmp_path):
     loaded=RobustEvidenceModel.load(p);np.testing.assert_allclose(loaded.transform(x),model.transform(x))
     with pytest.raises(ValueError):EvidenceModel.load(p)
     assert not loaded.transform(np.zeros((1,30,400),dtype=np.uint16)).any()
+
+
+def test_shared_mean_loss_scaling_preserves_weights_when_training_is_duplicated():
+    from scipy.sparse import vstack
+    d,x=data();indices=np.arange(len(x));model=fit_augmented(d,indices,family='linear',mode='instant',mean_loss_lambda=.1)
+    duplicated=dict(d,rows=d['rows']*2,matrices={name:vstack([a,a],format='csr') for name,a in d['matrices'].items()})
+    other=fit_augmented(duplicated,np.arange(len(x)*2),family='linear',mode='instant',mean_loss_lambda=.1)
+    np.testing.assert_allclose(model.weights,other.weights,atol=1e-6)
+    assert other.alpha==pytest.approx(2*model.alpha)
+    clean=[i for i,r in enumerate(d['rows']) if r['noise_level']==0]
+    model.set_mode('signed_integrated',d,clean)
+    assert not model.transform(np.zeros_like(x[:1])).any()
+    with pytest.raises(ValueError,match='clean visual TRAIN'):model.set_mode('instant',d,[1])

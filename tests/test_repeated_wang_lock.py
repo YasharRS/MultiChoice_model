@@ -1,0 +1,36 @@
+"""Actual converged folds and a native source, not a predicted score, lock a model."""
+from pathlib import Path
+import pytest
+from behavioral.pilot.common import read,write
+from tools.build_repeated_wang_job import locked_fit
+from tools import build_wang_intrinsic_jobs as budget
+
+
+def fixture(tmp_path):
+    setting=dict(id='actual-gate075',evidence_case='actual',readout_gate_fraction=.75)
+    case=dict(setting=setting,threshold_hz=25.,confidence='parametric',status='converged',aggregate=dict(total=.2),
+        folds=[dict(grouping=kind,fold=i,status='converged',validation=dict(total=.2)) for kind in ('source','subject') for i in range(5)])
+    binding={key:'fixed' for key in ('cohort_sha256','trials_sha256','folds','observation_sha256','calibration_sha256','bank_sha256')}
+    result=tmp_path/'result.json'
+    write(result,dict(status='complete',task='3class',bank_sha256='fixed',coverage=dict(binding=binding),selected={k:case[k] for k in ('setting','threshold_hz','confidence','aggregate')}))
+    write(tmp_path/'refined/comparison.json',dict(binding=binding,cases=[case]))
+    return result,dict(native_plan=dict(candidates=[dict(evidence_case='actual')]))
+
+
+def test_confirmation_cannot_lock_incomplete_or_inconsistent_fit(tmp_path):
+    path,base=fixture(tmp_path);assert locked_fit(path,'3class',base)[0]['setting']['id']=='actual-gate075'
+    cv=path.parent/'refined/comparison.json';v=read(cv);v['cases'][0]['folds'][0]['status']='nonconverged';write(cv,v)
+    with pytest.raises(ValueError,match='converged validation'):locked_fit(path,'3class',base)
+    path,base=fixture(tmp_path);v=read(cv);v['cases'][0]['folds'][0]['validation']['total']=.1;write(cv,v)
+    with pytest.raises(ValueError,match='differs from actual folds'):locked_fit(path,'3class',base)
+
+
+def test_failed_before_bootstrap_still_consumes_its_full_account_budget(tmp_path,monkeypatch):
+    repo=tmp_path/'repo';monkeypatch.setattr(budget,'ROOT',repo)
+    job=dict(job='failed',account='yshahir',kernel_slug='yshahir/failed',wall_seconds=3600)
+    write(repo/'dist/kaggle_parallel_vision/round-probe/jobs_manifest.json',dict(run_id='round-probe',jobs=[job]))
+    root=tmp_path/'work/kaggle_parallel_vision/round-probe'
+    write(root/'deployment.json',dict(jobs=dict(failed=dict(ref=job['kernel_slug'],version_number=1,status='ERROR'))))
+    write(root/'artifact_inventory/failed.json',dict(backup_complete=True,ref=job['kernel_slug'],version_number=1,files=[]))
+    used,attempts=budget.previous_costs('round','yshahir')
+    assert used==3600 and attempts[0]['conservative_full_budget']

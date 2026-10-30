@@ -26,6 +26,19 @@ def require(value,message):
     if not value:raise ValueError(message)
 
 
+def reconstruct_plan(job,capsule):
+    supplied=job['native_plan']
+    if supplied['stage']!='robust_full_repeated':return make_plan(capsule,job['tasks'][0],supplied['candidates'],supplied['sources_per_class'])
+    from behavioral.research.repeated_plan import make_repeated_plan
+    from behavioral.research.intrinsic_gpu import neural_seed_for_job
+    from behavioral.research.gated_readout import GATE_FRACTIONS
+    require(job.get('recurrent_fitting') is False and len(supplied['candidates'])==1,'Confirmation must retain one locked circuit')
+    readout=job['decision_readout'];coverage=supplied['coverage']
+    require(readout['threshold_hz'] in THRESHOLDS and readout['gate_fraction'] in GATE_FRACTIONS,'Confirmation readout is not a locked registered rule')
+    return make_repeated_plan(capsule,job['tasks'][0],supplied['candidates'][0],
+        repeats=coverage['native_repeats_per_image'],shard_index=coverage['shard_index'],shard_count=coverage['shard_count'],neural_seed=neural_seed_for_job(job))
+
+
 def sensory_reconstruction(job,capsule):
     origin=Path(job['evidence_origin_manifest']);require(sha(origin)==job['evidence_origin_manifest_sha256'],'Local immutable sensory bank changed')
     metadata=read(origin);task=job['tasks'][0];old,original,source=frozen_inputs(ROOT.parent/'work/kaggle_bridge_comparison'/BASE_RUN,task)
@@ -62,9 +75,10 @@ def verify(job,saved,root,output):
         inv=Inventory(root/'artifact_inventory'/(job['job']+'.json'),job,saved,root);require(inv.value['backup_complete'],'All published files must be preserved first')
         report=inv.json(prefix+'report.json');remote=inv.json('remote_job_manifest.json');expected=dict(job);expected.pop('notebook_sha256',None)
         require(report['job']==expected and remote['kernel_slug']==job['kernel_slug'] and remote['bundle_sha256']==job['bundle_sha256'],'Remote job/source differs')
-        require(all(report.get(f) is False for f in ('snn_training','human_fitting','human_data_uploaded','cpu_fallback')) and report['recurrent_fitting'] is True,'Scientific scope differs')
+        full=job['native_plan']['stage']=='robust_full_repeated'
+        require(all(report.get(f) is False for f in ('snn_training','human_fitting','human_data_uploaded','cpu_fallback')) and report['recurrent_fitting'] is (not full),'Scientific scope differs')
         require(report['sensory_kind']=='prepared_evidence_capsule' and report['circuit_variant']=='extended_runtime_v2','Sensory/circuit provider differs')
-        require(report['optimized_circuit_parameters']==['w_plus','inhibition_scale','tau_nmda_ms','background_scale','selective_recurrence_scale','excitatory_tau_ms'],'Actual circuit search dimensions differ')
+        require(report['optimized_circuit_parameters']==([] if full else ['w_plus','inhibition_scale','tau_nmda_ms','background_scale','selective_recurrence_scale','excitatory_tau_ms']),'Actual circuit search dimensions differ')
         require(sha(job['bundle_path'])==job['bundle_sha256'],'Source ZIP changed')
         portable=output/(task+'_capsule');portable.mkdir()
         with zipfile.ZipFile(job['bundle_path']) as archive:
@@ -76,6 +90,9 @@ def verify(job,saved,root,output):
                     p=(portable/Path(name).relative_to('evidence_inputs')).resolve()
                     require(p.is_relative_to(portable.resolve()),'Unsafe capsule path');p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(archive.read(name))
             cpu=json.loads(archive.read('validation_evidence/tunable/report.json'))
+        if full:
+            for name in ('decision/readout.py','behavioral/research/gated_readout.py','behavioral/research/repeated_plan.py'):
+                require(sha(ROOT/name)==source['files'][name],'Confirmation interpretation source changed: '+name)
         capsule=EvidenceCapsule(portable,job['evidence_capsule']['manifest_sha256'],task,job['expected_checkpoint_sha256'][task])
         summary['sensory_reconstruction']=sensory_reconstruction(job,capsule)
         gate=inv.json(prefix+'gpu_validation/report.json')
@@ -87,9 +104,9 @@ def verify(job,saved,root,output):
             with np.load(inv.get(prefix+'gpu_validation/'+name+'.npz'),allow_pickle=False) as a:actual={key:a[key] for key in a.files}
             checks[name]=compare_snapshots(reference,actual);require(checks[name]['passed']==gate['cases'][name]['passed'] is True,'Independent full-neuron CUDA parity failed')
         summary['independent_gpu_parity']=checks
-        supplied=job['native_plan'];plan=make_plan(capsule,task,supplied['candidates'],supplied['sources_per_class'])
+        supplied=job['native_plan'];plan=reconstruct_plan(job,capsule)
         require(plan==supplied==inv.json(prefix+'native_plan.json'),'Sensory/circuit/source/native-slot plan differs')
-        cfg=WangConfig(k,batch_size=20,seed=1729,stim_on_ms=50,stim_off_ms=50+max(c['window_ms'] for c in plan['candidates']))
+        cfg=WangConfig(k,batch_size=20,seed=job.get('native_seed',1729),stim_on_ms=50,stim_off_ms=50+max(c['window_ms'] for c in plan['candidates']))
         require(report['config']==cfg.to_dict() and cfg.stim_off_ms==job['stimulus_envelope_ms'],'Full circuit/envelope configuration differs')
         result=inv.json(prefix+'result.json');require(report['result']==result and result['status']=='complete' and len(result['batches'])==result['planned_batches']==len(plan['batches']) and result['evidence_capsule_sha256']==job['evidence_capsule']['manifest_sha256'],'Native coverage incomplete')
         background={}
@@ -97,7 +114,7 @@ def verify(job,saved,root,output):
             setting=batch['setting'];name=setting['evidence_case'];case=capsule.cases[name];gain=capsule.gain_hz(name,setting['gain'])
             index=batch['index'];path=prefix+f'batches/batch_{index:04d}/';meta=inv.json(path+'batch.json');parameters=ExtendedCircuit.from_dict(setting['circuit'])
             require(all(meta[field]==batch[field] for field in ('index','items','setting','phase')),'Saved batch plan differs')
-            require(meta['circuit_parameters']==parameters.to_dict() and meta['native_seed']==1729 and meta['model_sha256']==case['mapping_sha256'] and meta['evidence_capsule_sha256']==job['evidence_capsule']['manifest_sha256'],'Native circuit/model identity differs')
+            require(meta['circuit_parameters']==parameters.to_dict() and meta['native_seed']==cfg.seed and meta['model_sha256']==case['mapping_sha256'] and meta['evidence_capsule_sha256']==job['evidence_capsule']['manifest_sha256'],'Native circuit/model identity differs')
             e=np.zeros((20,30,k));valid=[];control=all('control' in item for item in batch['items'] if item is not None)
             for slot,item in enumerate(batch['items']):
                 if item is None:continue
@@ -123,21 +140,40 @@ def verify(job,saved,root,output):
                 for h in THRESHOLDS:
                     r=threshold_readout(rates,t,threshold_hz=h,stimulus_on_ms=50)
                     for field,value in r.items():require(np.allclose(a[f'h{h:g}_{field}'],value,equal_nan=True,rtol=1e-10,atol=1e-8),'Readout differs from raw spikes')
-                    if batch['phase']=='background_control':background.setdefault(setting['id'],{})[str(h)]=int(np.count_nonzero(~r['timeout']))
-                    for slot in valid:
+                    if batch['phase']=='background_control' and not full:background.setdefault(setting['id'],{})[str(h)]=int(np.count_nonzero(~r['timeout']))
+                    for slot in ([] if full else valid):
                         number=lambda field:float(r[field][slot]) if np.isfinite(r[field][slot]) else None
                         rows.append(dict(task=task,candidate=setting['id'],setting=setting,threshold_hz=h,phase=batch['phase'],batch=index,slot=slot,**batch['items'][slot],
                             choice=int(r['choice'][slot]),tie=bool(r['tie'][slot]),timeout=bool(r['timeout'][slot]),
                             L_s=None if number('neural_latency_ms') is None else number('neural_latency_ms')/1000,gap_hz=number('confidence_rate_gap_hz'),input_mean_hz=means[slot].tolist()))
+            if full:
+                from behavioral.research.gated_readout import gated_readout
+                spec=job['decision_readout'];h=spec['threshold_hz']
+                r=gated_readout(rates,t,threshold_hz=h,window_ms=setting['window_ms'],gate_fraction=spec['gate_fraction'])
+                with np.load(inv.get(path+'selected_readout.npz'),allow_pickle=False) as a:
+                    for field,value in r.items():require(np.allclose(a[field],value,equal_nan=True,rtol=1e-10,atol=1e-8),'Locked readout differs from raw native spikes')
+                if batch['phase']=='background_control':background.setdefault(setting['id'],{})[str(h)]=int(np.count_nonzero(~r['timeout']))
+                for slot in valid:
+                    number=lambda field:float(r[field][slot]) if np.isfinite(r[field][slot]) else None
+                    rows.append(dict(task=task,candidate=setting['id'],setting=setting,threshold_hz=h,phase=batch['phase'],batch=index,slot=slot,**batch['items'][slot],
+                        choice=int(r['choice'][slot]),tie=bool(r['tie'][slot]),timeout=bool(r['timeout'][slot]),
+                        L_s=None if number('neural_latency_ms') is None else number('neural_latency_ms')/1000,gap_hz=number('confidence_rate_gap_hz'),input_mean_hz=means[slot].tolist(),
+                        readout_gate_fraction=spec['gate_fraction'],native_seed=cfg.seed,
+                        physical_native_path=dict(ref=job['kernel_slug'],version=1,batch=index,slot=slot,seed=cfg.seed)))
             summary['verified_batches']+=1;summary['native_trials']+=len(valid)
         require(summary['native_trials']==result['trial_count'],'Native trial count differs')
         eligibility={c:{h:n<=1 for h,n in values.items()} for c,values in background.items()}
-        require(len(eligibility)==len(plan['candidates']) and all(len(v)==7 for v in eligibility.values()),'Background gate incomplete')
+        require(len(eligibility)==len(plan['candidates']) and all(len(v)==(1 if full else 7) for v in eligibility.values()),'Background gate incomplete')
         destination=output/(task+'_endpoints.jsonl')
         with destination.open('x') as stream:
             for row in rows:stream.write(json.dumps(row,separators=(',',':'),allow_nan=False)+'\n')
         summary.update(status='verified',threshold_eligibility=eligibility,background_crossings=background,endpoint_path=str(destination.resolve()),
             endpoint_sha256=sha(destination),inventory_sha256=sha(inv.path),source_bundle_sha256=job['bundle_sha256'],plan_sha256=plan['plan_sha256'])
+        if full:
+            require(report['fixed_circuit_parameters']==plan['batches'][0]['setting']['circuit'],'Fixed confirmation circuit differs')
+            summary.update(full_repeated_coverage=plan['coverage'],native_seed=cfg.seed,decision_readout=job['decision_readout'],
+                locked_candidate=plan['batches'][0]['setting'],evaluation_lock_sha256=job['evaluation_lock_sha256'],
+                allowed_confidence=[job['locked_confidence_kind']],search_performed=False)
     except (ValueError,KeyError,TypeError,OSError,IndexError) as exc:summary['errors']=[type(exc).__name__+': '+str(exc)]
     return summary
 
