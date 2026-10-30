@@ -95,3 +95,18 @@ def test_controller_status_stays_distinct_from_gpu_or_fitting_progress():
     label=watch.controller_label(dict(phase='waiting_for_existing_stage',part='s2'))
     assert label=='Waiting for current simulations, backups and human fits | s2'
     assert 'confirmation still required' in watch.controller_label(dict(phase='candidate_requires_full_noisy_repeated_confirmation'))
+
+
+def test_vision_firing_threshold_is_distinct_from_wang_hz_in_local_fit_labels():
+    label=watch.local_label(dict(phase='clean_train',threshold=.5,alpha=1.,fold=2,remaining_seconds=100))
+    assert 'Conv3 threshold 0.5' in label and 'fold 3/5' in label and '100s left' in label
+    assert 'decision Hz 25' in watch.local_label(dict(phase='human_cv',threshold_hz=25))
+
+
+def test_bayesian_parts_are_not_hidden_by_the_previous_sobol_progress(tmp_path,monkeypatch):
+    root=tmp_path/'repo';fixture(root,'active','yasharrs')
+    path=root.parent/'work/iterative_human_fit/round/cpu/3class/b1/progress.json';path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(dict(status='complete',selected='bayes-00')))
+    monkeypatch.setattr(watch,'poll_one',lambda job,saved,lines:dict(account=job['account'],job=job['job'],status='RUNNING',version=1,all_lines=[]))
+    value=watch.snapshot('round',root)
+    assert value['local'][0]['stage']=='b1' and value['local'][0]['selected']=='bayes-00'

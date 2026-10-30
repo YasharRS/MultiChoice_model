@@ -92,12 +92,15 @@ def snapshot(round_id,root=ROOT,memory=None):
     local=[]
     for task in ('3class','4class'):
         base=Path(root).parent/'work/iterative_human_fit'/round_id/'cpu'/task
-        candidates=[base/phase/'progress.json' for phase in ('refined','coarse')]
-        candidates+=list(base.glob('s*/progress.json'))+list(base.glob('s*/*/progress.json'))+list(base.glob('full-reference/progress.json'))
+        candidates=list(base.glob('*/progress.json'))+list(base.glob('*/*/progress.json'))
         for path in sorted((p for p in candidates if p.is_file()),key=lambda p:p.stat().st_mtime,reverse=True):
             try:
                 p=json.loads(path.read_text());p.update(task=task,stage=str(path.parent.relative_to(base)));local.append(p);break
             except (OSError,ValueError):pass
+        path=Path(root).parent/'work/iterative_human_fit'/round_id/'threshold_connectors'/task/'progress.json'
+        try:
+            p=json.loads(path.read_text());p.update(task=task,stage='clean-TRAIN threshold connectors');local.append(p)
+        except (OSError,ValueError):pass
     controller=None
     try:
         candidate=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/'bayesian_controller.json').read_text())
@@ -127,6 +130,15 @@ def gpu_label(row):
     values='; '.join(f"GPU{r['index']} {r['utilization_percent']}% / {r['memory_used_bytes']/1024**2:.0f} MiB" for r in devices)
     return values+(' (live)' if row['gpu_fresh'] else ' (last recorded, not live)')
 
+
+def local_label(progress):
+    detail=progress.get('phase',str(progress.get('cases_done',progress.get('candidates_done',0)))+' cases')
+    for field,label in (('candidate','candidate'),('selected','selected'),('threshold','Conv3 threshold'),('threshold_hz','decision Hz'),('alpha','Ridge alpha'),('grouping','groups')):
+        if field in progress:detail+=' | '+label+' '+str(progress[field])
+    if 'fold' in progress:detail+=f" | fold {progress['fold']+1}/5"
+    if 'remaining_seconds' in progress:detail+=f" | {int(progress['remaining_seconds'])}s left"
+    return detail
+
 def render(value,plain=False):
     if plain:
         print(f"\nITERATIVE HUMAN FIT | {value['round_id']} | {value['updated_at']:%H:%M:%S UTC}")
@@ -135,7 +147,7 @@ def render(value,plain=False):
         for row in value['rows']:
             backup=row.get('backup',{});version='v'+str(row['version']) if row.get('version') else '—';print(f"\n{row['account']} | {row['role']} | {version} | {row['status']}\n  {row['stage_line']}\n  {gpu_label(row)}")
             print(f"  Backup {backup.get('downloaded_files',0)}/{backup.get('available_files',0)} published files | {row.get('url','')}")
-        for p in value['local']:print(f"LOCAL {p['task']} | {p['stage']} | {p['status']} | {p.get('phase',str(p.get('cases_done',0))+' cases')}")
+        for p in value['local']:print(f"LOCAL {p['task']} | {p['stage']} | {p['status']} | {local_label(p)}")
         return
     from rich.console import Console
     from rich.table import Table
@@ -153,7 +165,7 @@ def render(value,plain=False):
         table.add_row(account,row['role']+'\n'+row['stage_line'],row['status'],gpu_label(row),
             f"{backup.get('downloaded_files',0)}/{backup.get('available_files',0)} published files")
     console.print(table)
-    for p in value['local']:console.print(f"Local behavior fit: {p['task']} / {p['stage']} — {p['status']}, {p.get('phase',str(p.get('cases_done',0))+' cases')}")
+    for p in value['local']:console.print(f"Local fit: {p['task']} / {p['stage']} — {p['status']}, {local_label(p)}")
 
 def loop(round_id,args,root=ROOT):
     memory=SnapshotMemory()
