@@ -50,7 +50,7 @@ def capsule_files(bank,task):
     return files
 
 
-def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate):
+def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,proposals=None,part='robust-s1'):
     bank,intrinsic_comparison,human_root,cpu_gate=map(Path,(bank,intrinsic_comparison,human_root,cpu_gate))
     parent=ROOT.parent/'work/iterative_human_fit'/source_round;controller=read(parent/'bayesian_controller.json')
     if controller['status']!='needs_scientific_review':raise ValueError('Do not overlap the bounded intrinsic search or restart a failed controller')
@@ -67,11 +67,20 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate):
     if not gate['passed'] or gate['source_hashes']!=source_hashes():raise ValueError('Current full-size intrinsic CPU proof required')
     if read(bank/'manifest.json')['round_id']!=source_round:raise ValueError('TRAIN evidence comes from another round')
     prior={account:previous_costs(source_round,account) for account in ('yasharrs','yasharrshahir')}
-    run_id=round_id+'-robust-s1';prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
+    current={account:previous_costs(round_id,account) for account in ('yasharrs','yasharrshahir')}
+    proposed=None if proposals is None else read(proposals)
+    if proposed is not None:
+        if proposed['schema']!='capsule_intrinsic_candidates_v1' or proposed['round_id']!=round_id or proposed['part']!=part or proposed['circuit_variant']!='extended_runtime_v2':raise ValueError('Intrinsic proposal identity differs')
+        if proposed['evidence_manifest_sha256']!=sha(bank/'manifest.json'):raise ValueError('Intrinsic proposals refer to another fixed sensory bank')
+        if set(proposed['candidates_by_task'])!={'3class','4class'}:raise ValueError('Both task-specific proposal sets required')
+    if not part or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in part):raise ValueError('Invalid immutable stage name')
+    run_id=round_id+'-'+part;prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
     if prepared.exists():raise FileExistsError('Inspect an existing preparation instead of rebuilding')
     prepared.mkdir(parents=True);work=ROOT.parent/'work/kaggle_parallel_vision'/run_id;jobs=[];sources={}
     boot,execute=notebook_code();execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"')
     for k,account,profile in ((3,'yasharrs','yasharrs'),(4,'yasharrshahir','personal')):
+        used,attempts=current[account];budget=min(3600,int(14400-used))
+        if budget<900:raise ValueError('Insufficient remaining four-hour account budget')
         task=f'{k}class';files=capsule_files(bank,task);raw,source=source_bundle(k)
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
             files.update({name:archive.read(name) for name in archive.namelist() if name!='source_manifest.json' and not name.startswith('validation_evidence/timed/')})
@@ -95,12 +104,20 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate):
         portable=read(isolated/'evidence_inputs/manifest.json');checkpoint=portable['tasks'][task]['checkpoint_sha256']
         capsule=EvidenceCapsule(isolated/'evidence_inputs',sha(isolated/'evidence_inputs/manifest.json'),task,checkpoint)
         original,alternative=prior_circuits(comparison,task);setting=comparison['tasks'][task]['original']['setting']
-        sensory={key:setting[key] for key in ('gain','contrast','window_ms')};candidates=[dict(id='original-circuit',evidence_case='original',circuit=original.to_dict(),**sensory)]
-        for name in sorted(c for c in capsule.cases if c!='original'):
-            for label,circuit in (('default',original),('prior-circuit',alternative)):
-                candidates.append(dict(id=name+'-'+label,evidence_case=name,circuit=circuit.to_dict(),**sensory))
+        sensory={key:setting[key] for key in ('gain','contrast','window_ms')}
+        if proposed is None:
+            candidates=[dict(id='original-circuit',evidence_case='original',circuit=original.to_dict(),**sensory)]
+            for name in sorted(c for c in capsule.cases if c!='original'):
+                for label,circuit in (('default',original),('prior-circuit',alternative)):
+                    candidates.append(dict(id=name+'-'+label,evidence_case=name,circuit=circuit.to_dict(),**sensory))
+        else:
+            candidates=proposed['candidates_by_task'][task]
+            if not candidates:raise ValueError('No actual intrinsic candidates')
+            for candidate in candidates:
+                if any(candidate[key]!=sensory[key] for key in sensory) or candidate['evidence_case']!=proposed['fixed_evidence_case'][task]:raise ValueError('Intrinsic experiment must keep sensory input fixed')
+                ExtendedCircuit.from_dict(candidate['circuit'])
         if len(candidates)>5:raise ValueError('At most five controlled candidates fit one native screening notebook')
-        plan=make_plan(capsule,task,candidates);name=f'wang-robust-{k}c';folder=prepared/name;folder.mkdir();slug=f'{account}/{name}-{round_id}'
+        plan=make_plan(capsule,task,candidates);name=f'wang-robust-{k}c' if proposed is None else f'wang-intrinsic-{k}c-{part}';folder=prepared/name;folder.mkdir();slug=f'{account}/{name}-{round_id}'
         job=dict(job=name,n_choices=k,account=account,profile=profile,tasks=[task],profiles=['v31_reference'],run_id=run_id,round_id=round_id,
             source_round_id=source_round,stage='research_robust_wang',comparison_stage='robust_connector_search',pilot_stage='robust_connector_search',
             circuit_variant='extended_runtime_v2',sensory_kind='prepared_evidence_capsule',stimulus_envelope_ms=50+max(c['window_ms'] for c in candidates),
@@ -108,16 +125,18 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate):
             expected_checkpoint_sha256={task:checkpoint},evidence_capsule=dict(relative_directory='evidence_inputs',manifest_sha256=sha(isolated/'evidence_inputs/manifest.json')),
             evidence_origin_manifest=str((bank/'manifest.json').resolve()),evidence_origin_manifest_sha256=sha(bank/'manifest.json'),
             bundle_path=str(bundle.resolve()),bundle_sha256=sha(bundle),original_reference_sha256=REFERENCE_SHA256,seed=1729,packages=PACKAGES,
-            wall_seconds=3600,round_account_budget_seconds=14400,prior_gpu_wall_seconds=0.,prior_gpu_attempts=[],
+            wall_seconds=budget,round_account_budget_seconds=14400,prior_gpu_wall_seconds=used,prior_gpu_attempts=attempts,
             previous_scientific_round_gpu_wall_seconds=prior[account][0],previous_scientific_round_attempts=prior[account][1],
-            new_round_reason='New noisy-visual-TRAIN connector family; prior bounded intrinsic search did not meet human fit criteria',
+            new_round_reason='New noisy-visual-TRAIN connector family; prior bounded intrinsic search did not meet human fit criteria' if proposed is None else 'Six actual intrinsic Wang parameters; robust TRAIN-selected sensory mapping/gain/contrast/window fixed',
             gpu_required=True,requested_machine_shape='NvidiaTeslaP100',scientific_preflight=dict(eligible=True),
             cohort_sha256=sha(human_root/'cohort.json'),intrinsic_comparison_sha256=sha(intrinsic_comparison),native_plan=plan,
             operation='robust_connector_native_screen',family='noisy-TRAIN spike evidence / full parameterized Wang',
             snn_training=False,human_data_uploaded=False,recurrent_fitting=True,local_observation_fitting=True)
+        if proposed is not None:job.update(proposal_sha256=sha(proposals),parameter_order=proposed['parameter_order'],search_bounds=proposed['search_bounds'],reference_scope='Original Wang circuit with the same new frozen sensory mapping; historical original-mapping comparison is separate')
         compressed=base64.b64encode(zlib.compress(json.dumps(job).encode(),9)).decode()
         header='import json,zlib,base64\nJOB=json.loads(zlib.decompress(base64.b64decode('+repr(compressed)+')))\nBUNDLE_BASE64='+repr(base64.b64encode(raw).decode())+'\n'
-        notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(f'# Robust spike evidence / full Wang / {k} choices\nOriginal frozen SNN. TRAIN-only learned sensory mappings. Full 20×2000 spiking circuits; same sensory settings and separate original/prior Wang parameter controls. Human rows remain local.'),
+        description='Separate original/prior Wang parameter controls' if proposed is None else 'Six intrinsic Wang parameters vary; connector, gain, contrast and window stay fixed. The reference is original Wang dynamics with this same connector'
+        notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(f'# Robust spike evidence / full Wang / {k} choices\nOriginal frozen SNN. TRAIN-only learned sensory mappings. Full 20×2000 spiking circuits. {description}. Human rows remain local.'),
             nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
         for cell in notebook.cells:
             if cell.cell_type=='code':ast.parse(cell.source)
@@ -140,4 +159,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('round-id','source-round'):p.add_argument('--'+name,required=True)
     for name in ('bank','intrinsic-comparison','human-root','cpu-gate'):p.add_argument('--'+name,type=Path,required=True)
-    a=p.parse_args();print(json.dumps(build(a.round_id,a.source_round,a.bank,a.intrinsic_comparison,a.human_root,a.cpu_gate)))
+    p.add_argument('--proposals',type=Path);p.add_argument('--part',default='robust-s1')
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.source_round,a.bank,a.intrinsic_comparison,a.human_root,a.cpu_gate,a.proposals,a.part)))

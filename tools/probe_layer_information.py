@@ -36,11 +36,12 @@ def metrics(scores,truth,k):
     return dict(n=len(truth),balanced_accuracy=float(recall.mean()),recall=recall.tolist(),confusion=matrix.tolist(),unresolved=int(np.count_nonzero(~unique)))
 
 
-def run(proof,task,output,seconds=900):
+def run(proof,task,output,seconds=900,prefixes=(5,10,15,20,25,30)):
     proof,output=map(Path,(proof,output));output.mkdir(parents=True,exist_ok=True);started=time.monotonic();deadline=started+seconds
     value=read(proof)
-    if value['schema']!='verified_frozen_layer_train_audit_v1' or value['status']!='verified':raise ValueError('Verified frozen TRAIN layers required')
-    task_data=value['tasks'][task];k=len(task_data['classes']);binding=dict(proof_sha256=sha(proof),code_sha256=sha(__file__),alpha=100.,seed=0)
+    if value['schema'] not in ('verified_frozen_layer_train_audit_v1','verified_frozen_excitability_train_audit_v1') or value['status']!='verified':raise ValueError('Verified frozen TRAIN layers required')
+    if not prefixes or any(n not in (5,10,15,20,25,30) for n in prefixes) or len(set(prefixes))!=len(prefixes):raise ValueError('Distinct ordinal prefixes required')
+    task_data=value['tasks'][task];k=len(task_data['classes']);binding=dict(proof_sha256=sha(proof),code_sha256=sha(__file__),alpha=100.,seed=0,prefixes=list(prefixes))
     result=dict(schema='frozen_layer_information_probe_v1',status='running',task=task,binding=binding,cases=[],human_fitted=False,snn_training=False,
         scope='Diagnostic linear probe on visual TRAIN source folds; a weak probe alone does not establish absent SNN information',prefix_units='ordinal visual bins, not ms or RT')
     try:
@@ -53,8 +54,8 @@ def run(proof,task,output,seconds=900):
                 if sha(path)!=spec['sha256']:raise ValueError('Layer sparse features changed')
                 x=load_npz(path);f=x.shape[1]//30
                 if x.shape[0]!=len(rows) or x.shape[1]%30:raise ValueError('Layer prefix alignment differs')
-                for prefix in (5,10,15,20,25,30):
-                    case=dict(profile=profile,layer=layer,prefix_bins=prefix,folds=[]);data=x[:,:prefix*f].tocsr()
+                for prefix in prefixes:
+                    case=dict(profile=profile,layer=layer,prefix_bins=prefix,folds=[],setting_spec=entry.get('setting_specs',{}).get(layer));data=x[:,:prefix*f].tocsr()
                     for number in range(5):
                         if time.monotonic()>=deadline-15:raise TimeoutError('Layer probe deadline; completed folds retained')
                         write(output/'progress.json',dict(status='running',phase='frozen_layer_information_probe',task=task,profile=profile,layer=layer,
@@ -92,6 +93,7 @@ def run(proof,task,output,seconds=900):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('proof','output'):p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--task',choices=('3class','4class'),required=True);p.add_argument('--seconds',type=int,default=900);a=p.parse_args()
-    with reserve(ROOT.parent/'work/cpu_fit_slots',timeout=2700):r=run(a.proof,a.task,a.output,a.seconds)
+    p.add_argument('--task',choices=('3class','4class'),required=True);p.add_argument('--seconds',type=int,default=900)
+    p.add_argument('--prefixes',nargs='+',type=int,default=[5,10,15,20,25,30]);a=p.parse_args()
+    with reserve(ROOT.parent/'work/cpu_fit_slots',timeout=2700):r=run(a.proof,a.task,a.output,a.seconds,a.prefixes)
     print(json.dumps(dict(status=r['status'],task=a.task,cases=len(r['cases']))))

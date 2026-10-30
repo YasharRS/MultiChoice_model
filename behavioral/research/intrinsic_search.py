@@ -27,7 +27,7 @@ def observations(paths,variant='core_runtime_v1'):
         settings={case['setting']['id']:case['setting'] for case in report['cases']}
         for candidate,setting in settings.items():
             if candidate in records:raise ValueError('Duplicate circuit proposal in search history')
-            current_sensory={key:setting[key] for key in ('gain','contrast','window_ms')}
+            current_sensory={key:setting.get(key) for key in ('gain','contrast','window_ms','evidence_case','mapping_sha256')}
             if sensory is None:sensory=current_sensory
             elif current_sensory!=sensory:raise ValueError('Circuit search mixes different sensory input settings')
             if variant=='core_runtime_v1' and (setting['circuit'].get('selective_recurrence_scale',1.)!=1. or setting['circuit'].get('excitatory_tau_ms',20.)!=20.):

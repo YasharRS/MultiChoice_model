@@ -57,3 +57,10 @@ def test_changed_sensory_input_is_not_mistaken_for_intrinsic_improvement(tmp_pat
 def test_reference_circuit_does_not_replace_a_missing_initial_sobol_candidate(tmp_path):
     path,_=report(tmp_path);value=json.loads(path.read_text());value['cases'][0]['setting']['id']='original-circuit';path.write_text(json.dumps(value))
     with pytest.raises(ValueError,match='eight registered Sobol'):propose([path])
+
+
+def test_changed_connector_cannot_masquerade_as_intrinsic_parameter_improvement(tmp_path):
+    path,_=report(tmp_path);value=json.loads(path.read_text())
+    for case in value['cases']:case['setting'].update(evidence_case='fixed',mapping_sha256='same')
+    value['cases'][1]['setting']['mapping_sha256']='other';path.write_text(json.dumps(value))
+    with pytest.raises(ValueError,match='different sensory input'):observations([path])

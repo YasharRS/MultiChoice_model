@@ -165,6 +165,23 @@ sensory evidence from those matrices and original SNN caches before trusting
 any saved neural readout. A preparation or a completed visual CV is not a
 successful native Wang execution or human fit.
 
+`tools/propose_capsule_intrinsic.py` and `run_capsule_intrinsic_search.py` perform
+a controlled six-parameter Wang search with the new spike connector, sensory
+gain, contrast and duration fixed. Actual recurrent excitation, inhibition,
+NMDA decay, background drive, selective recurrence and excitatory membrane tau
+vary in full 2,000-neuron circuits. Eight Sobol points precede at most sixteen
+Bayesian proposals. Measured human CV guides proposals; a surrogate is never
+reported as a neural result. The reference uses original Wang dynamics with
+the same connector. Historical original-connector results remain separate.
+All attempted GPU time counts toward the existing account-round budget.
+
+The frozen-layer and excitability audits isolate preprocessing/activation
+problems without changing convolution weights. Published raw summaries are
+independently verified before TRAIN source-grouped probes. Global summaries
+screen activation settings economically; their accuracy is a visual diagnostic,
+not a human-fit score or proof that other SNN information is absent. These
+audits do not change a running Wang experiment's fixed sensory inputs.
+
 ## Combined notebook
 
 [`multichoice_model_merged.ipynb`](multichoice_model_merged.ipynb) contains all

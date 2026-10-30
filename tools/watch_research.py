@@ -41,6 +41,7 @@ def pick(entries):
 
 def enrich(row,entry,now):
     row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
+    if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     row['gpu']=None;row['stage_line']='Waiting for progress logs'
     for line in row.get('all_lines',row.get('lines',[])):
         if line.startswith(('VISION_GPU ','WANG_GPU ')):
@@ -99,16 +100,19 @@ def snapshot(round_id,root=ROOT,memory=None):
             except (OSError,ValueError):pass
         for folder,label in (('threshold_connectors','clean visual TRAIN threshold mappings'),
             ('augmented_connectors','noisy visual TRAIN mappings (not human fitting)'),
-            ('temporal_connectors','regional/temporal visual TRAIN mappings (not human fitting)')):
+            ('temporal_connectors','regional/temporal visual TRAIN mappings (not human fitting)'),
+            ('layer_probes','frozen layer information diagnostic (not human fitting)'),
+            ('excitability_probes','fixed-weight TRAIN activation diagnostic (not human fitting)')):
             path=Path(root).parent/'work/iterative_human_fit'/round_id/folder/task/'progress.json'
             try:
                 p=json.loads(path.read_text());p.update(task=task,stage=label);local.append(p)
             except (OSError,ValueError):pass
     controller=None
-    try:
-        candidate=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/'bayesian_controller.json').read_text())
-        if candidate.get('round_id')==round_id:controller=candidate
-    except (OSError,ValueError):pass
+    for name in ('capsule_intrinsic_controller.json','bayesian_controller.json'):
+        try:
+            candidate=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/name).read_text())
+            if candidate.get('round_id')==round_id:controller=candidate;break
+        except (OSError,ValueError):pass
     return dict(round_id=round_id,rows=rows,local=local,updated_at=now,controller=controller)
 
 
@@ -119,7 +123,11 @@ def controller_label(value):
         monitoring_native_jobs_and_backups='Running full Wang candidates and preserving outputs',
         verifying_full_native_banks_and_fitting_humans='Checking raw spikes and fitting human observations',
         candidate_requires_full_noisy_repeated_confirmation='Promising candidate: full repeated confirmation still required',
-        bounded_search_finished_requires_review='Bounded search finished: results need review',stopped_without_retry='Needs review; no retry issued')
+        bounded_search_finished_requires_review='Bounded search finished: results need review',stopped_without_retry='Needs review; no retry issued',
+        proposing_actual_intrinsic_parameters='Proposing six actual Wang parameters; sensory input fixed',
+        monitoring_exact_versions_and_all_backups='Running intrinsic Wang candidates; preserving all files',
+        independent_native_verification_and_human_cv='Checking raw spikes and scoring human choice/time/confidence',
+        bounded_intrinsic_search_finished='Six-parameter Wang search finished: review required')
     phase=phases.get(value.get('phase'),str(value.get('phase','Unknown phase')))
     return phase+(' | '+value['part'] if value.get('part') else '')
 
