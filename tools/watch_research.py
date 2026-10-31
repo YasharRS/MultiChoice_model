@@ -72,7 +72,12 @@ def enrich(row,entry,now):
     repeated=entry['job'].get('native_plan',{})
     if repeated.get('stage') in ('robust_full_repeated','robust_subset_repeated'):
         coverage=repeated['coverage'];scope='full image set' if repeated['stage']=='robust_full_repeated' else 'internal image subset'
-        row['role']=(f"{entry['job']['n_choices']}-choice locked Wang; {coverage['native_repeats_per_image']} paths/image; "
+        circuit=repeated.get('candidates',[{}])[0].get('circuit',{})
+        defaults=dict(w_plus=1.6,inhibition_scale=1.,tau_nmda_ms=100.,background_scale=1.,selective_recurrence_scale=1.,excitatory_tau_ms=20.)
+        kind='locked'
+        if all(key in circuit for key in defaults):
+            kind='tuned' if any(abs(circuit[key]-v)>1e-12 for key,v in defaults.items()) else 'original'
+        row['role']=(f"{entry['job']['n_choices']}-choice {kind} Wang; {coverage['native_repeats_per_image']} paths/image; "
             f"shard {coverage['shard_index']+1}/{coverage['shard_count']} ({scope})")
         if entry['job'].get('native_execution')=='two_gpu_repeated_v1':row['role']+='; two-device backend'
     row['gpu']=None;row['stage_line']='Waiting for progress logs'

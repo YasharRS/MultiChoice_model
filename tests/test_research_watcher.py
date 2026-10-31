@@ -169,3 +169,14 @@ def test_dashboard_links_cannot_escape_the_named_research_phase(tmp_path):
     root=tmp_path/'repo';p=root.parent/'work/iterative_human_fit/round/continuation.json';p.parent.mkdir(parents=True)
     p.write_text(json.dumps(dict(dashboard_related_rounds=['../other'])))
     assert watch.related_rounds('round',root)==['round']
+
+
+def test_repeated_reference_and_actual_intrinsic_changes_have_distinct_roles(tmp_path):
+    root=tmp_path/'repo';job,state=fixture(root,'repeat','yasharrs')
+    circuit=dict(w_plus=1.6,inhibition_scale=1.,tau_nmda_ms=100.,background_scale=1.,selective_recurrence_scale=1.,excitatory_tau_ms=20.)
+    job.update(n_choices=3,native_execution='two_gpu_repeated_v1',native_plan=dict(stage='robust_full_repeated',
+        candidates=[dict(circuit=circuit)],coverage=dict(native_repeats_per_image=10,shard_index=0,shard_count=4)))
+    def row():return watch.enrich(dict(status='RUNNING',all_lines=[]),dict(job=job,state_path=state),datetime.now(timezone.utc))
+    assert 'original Wang' in row()['role'] and 'two-device backend' in row()['role']
+    circuit['w_plus']=1.51
+    assert 'tuned Wang' in row()['role']
