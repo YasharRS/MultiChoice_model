@@ -123,6 +123,12 @@ def attach_context(value,root):
     context['research_stage']=dict(name=continuation.get('active_stage',''),
         visual_status=followup.get('status'),evidence_status=preparation.get('status'),
         human_goal_complete=continuation.get('goal_complete') is True)
+    confidence={}
+    for task,path in continuation.get('timed_confidence_followup',{}).get('reviews',{}).items():
+        path=managed(path,root);record=read_json(path) if path else {}
+        if record.get('schema')=='verified_nested_timed_confidence_review_v1' and record.get('status')=='verified' and record.get('task')==task:
+            confidence[task]=record['aggregate']
+    context['confidence_only_followup']=confidence
     for row in value['rows']:
         if report_kind=='coupling' and row.get('job_spec',{}).get('run_id')==continuation.get('controlled_coupling',{}).get('run_id'):
             row['human_comparison_stage']='reviewed_not_promoted'
@@ -442,7 +448,12 @@ def fit_panel(value,compact=False):
     previous=value.get('context',{}).get('report_is_previous_stage')
     title='LAST VERIFIED HUMAN COMPARISON' if previous else 'HUMAN FIT / LOCAL CPU'
     if previous:note.append(' Current execution has no reviewed human score yet.')
-    return Panel(Group(table,text,note) if not compact else Group(table,note),title=title,border_style='blue',padding=(0,1))
+    followup=value.get('context',{}).get('confidence_only_followup',{})
+    extra=Text()
+    if followup:
+        pairs='; '.join(f"{task} {a['reference']['confidence_quantile']:.3f} → {a['selected']['confidence_quantile']:.3f}" for task,a in followup.items())
+        extra=Text('Stage4 confidence-only error: '+pairs+'. Choices and times fixed; internal subsets.',style='cyan')
+    return Panel(Group(table,text,note,extra) if not compact else Group(table,note,extra),title=title,border_style='blue',padding=(0,1))
 
 
 def log_panel(rows,height):

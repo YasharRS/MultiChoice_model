@@ -98,6 +98,14 @@ def test_r10_observer_comparison_is_not_labelled_as_an_r1_pilot_or_promoted():
     assert not task['promoted'] and 'candidate' in reviewed['aggregate'] and 'selected' not in reviewed['aggregate']
 
 
+def test_confidence_followup_is_labelled_as_fixed_choices_and_times():
+    v,now=fixture();v['context']['confidence_only_followup']={'4class':{'reference':{'confidence_quantile':.209},'selected':{'confidence_quantile':.201}}}
+    stream=io.StringIO();Console(file=stream,width=180,color_system=None).print(ui.fit_panel(v))
+    shown=stream.getvalue()
+    assert 'Stage4 confidence-only error' in shown and '0.209 → 0.201' in shown
+    assert 'Choices and times fixed' in shown
+
+
 def test_eta_uses_only_advancing_observed_batch_intervals():
     v,now=fixture();r=v['rows'][0]
     r['progress_history']=[dict(phase='compiling',elapsed_seconds=9999)]
