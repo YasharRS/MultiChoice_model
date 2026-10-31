@@ -29,9 +29,14 @@ from tools.prepare_t4_vision_retry import GPU_IMAGE
 from tools.wang_source_overlay import assemble
 
 
-def qualified_account(account,phase):
+def qualified_account(account,phase,native_proof=None):
     from tools.kaggle_parallel_vision import registered_profiles
     profiles=registered_profiles()
+    if native_proof is not None:
+        from tools.wang_account_qualification import native_qualification
+        profile='personal' if account=='yasharrshahir' else account
+        if profile not in profiles:raise ValueError('Registered isolated account required')
+        return native_qualification(ROOT,account,phase,native_proof)
     if account not in profiles or profiles[account].get('credential_store')!='os_keychain' or profiles[account].get('role')!='compute':
         raise ValueError('Explicitly authorized isolated compute account required')
     path=ROOT/'dist/kaggle_parallel_vision'/(phase+'-account-gpu-probes')/'jobs_manifest.json'
@@ -48,7 +53,7 @@ def qualified_account(account,phase):
     return dict(report_sha256=sha(inv.get('gpu_access_report.json')),ref=job['kernel_slug'],version=1)
 
 
-def build(lock_path,model,account,shard_index,shard_count,part,isolation):
+def build(lock_path,model,account,shard_index,shard_count,part,isolation,native_qualification=None):
     lock_path,isolation=Path(lock_path).resolve(),Path(isolation).resolve();lock=read(lock_path)
     verification=read(lock_path.parent/'lock_verification.json')
     if lock['status']!='locked_for_independent_native_sampling' or verification['status']!='verified_without_refitting' or verification['deployment_lock_sha256']!=sha(lock_path):
@@ -59,7 +64,7 @@ def build(lock_path,model,account,shard_index,shard_count,part,isolation):
     parent_path=Path(lock['source_jobs']);parent=read(parent_path)
     if sha(parent_path)!=lock['source_jobs_sha256']:raise ValueError('Actual source experiment changed')
     old=next(j for j in parent['jobs'] if j['tasks']==[lock['task']]);phase=old['round_id']
-    qualification=qualified_account(account,phase);used,attempts=previous_costs(phase,account)
+    qualification=qualified_account(account,phase,native_qualification);used,attempts=previous_costs(phase,account)
     budget=min(3600,int(14400-used));task=lock['task'];k=int(task[0])
     if not part or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in part):raise ValueError('Safe immutable stage name required')
     component=lock['calibrations'][model];view=component['view'];candidate=view['setting']
@@ -88,16 +93,14 @@ def build(lock_path,model,account,shard_index,shard_count,part,isolation):
     overlay=dict(source_manifest=source,replacements_base64=replacements)
     raw=assemble(base,old['bundle_sha256'],overlay);target.mkdir(parents=True);bundle=target/f'source_K{k}.zip';bundle.write_bytes(raw)
     isolated_import_check(raw,isolation,extra_modules=('behavioral.research.locked_readout','behavioral.research.connector_gpu','decision.extended_validation'))
-    own=ROOT.parent/'work/kaggle_parallel_vision'/(phase+'-new-accounts')/'source_uploads'/f'source-{task}-{account}.json'
-    journal=read(own)
-    if journal['status']!='ready_private_v1' or journal['bundle_sha256']!=old['bundle_sha256'] or journal.get('is_private') is not True:
-        raise ValueError('Account-owned immutable private base source is not ready')
+    from tools.wang_account_qualification import private_base
+    journal=private_base(old,account,phase,ROOT)
     work=ROOT.parent/'work/kaggle_parallel_vision'/run_id;folder=target/name;folder.mkdir()
     job=copy.deepcopy(old)
     for key in ('controlled_intrinsic','varied_intrinsic_dimensions','controlled_coupling','controlled_coupling_design',
                 'reference_scope','proposal_sha256','parameter_order','search_bounds','notebook_sha256'):
         job.pop(key,None)
-    job.update(job=name,account=account,profile=account,kernel_slug=account+'/'+name+'-'+phase,run_id=run_id,round_id=phase,
+    job.update(job=name,account=account,profile='personal' if account=='yasharrshahir' else account,kernel_slug=account+'/'+name+'-'+phase,run_id=run_id,round_id=phase,
         directory=str(folder.resolve()),stage='research_wang_subset_repeated',operation='frozen_subset_repeated_confirmation',
         family='Fixed exact-policy R10 native subset sampling / '+model,sensory_kind='prepared_evidence_capsule',circuit_variant='extended_runtime_v2',
         native_plan=plan,native_seed=20261101,pilot_stage=plan['stage'],comparison_stage=plan['stage'],recurrent_fitting=False,
@@ -137,4 +140,5 @@ if __name__=='__main__':
     for name in ('lock','isolation'):p.add_argument('--'+name,type=Path,required=True)
     for name in ('model','account','part'):p.add_argument('--'+name,required=True)
     for name in ('shard-index','shard-count'):p.add_argument('--'+name,type=int,required=True)
-    a=p.parse_args();print(json.dumps(build(a.lock,a.model,a.account,a.shard_index,a.shard_count,a.part,a.isolation)))
+    p.add_argument('--native-qualification',type=Path,help='Preserved independently verified same-phase full Wang CUDA report for an existing account')
+    a=p.parse_args();print(json.dumps(build(a.lock,a.model,a.account,a.shard_index,a.shard_count,a.part,a.isolation,a.native_qualification)))
