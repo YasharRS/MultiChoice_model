@@ -88,7 +88,7 @@ def attach_context(value,root):
     # Each task may have a newer independently reviewed physical experiment.
     # Keep its scope visible; do not label these as results of a running R10 job.
     report=dict(report,tasks=dict(report.get('tasks',{})))
-    for key in ('targeted_intrinsic','balanced_memory_followup'):
+    for key in ('targeted_intrinsic','balanced_memory_followup','background_readout_reselection'):
         section=continuation.get(key,{});path=managed(section.get('human_review'),root)
         reviewed=read_json(path) if path else {}
         if reviewed.get('status')=='verified' and reviewed.get('task') in ('3class','4class'):
