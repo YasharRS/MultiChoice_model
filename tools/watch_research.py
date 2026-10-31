@@ -207,6 +207,34 @@ def linked_readout_progress(round_id,root=ROOT):
                 process_liveness_verified=False)
             values.append(p)
         except (OSError,ValueError,TypeError):continue
+    for task,path in continuation.get('frozen_case_analysis',{}).get('fits',{}).items():
+        try:
+            folder=Path(path).resolve()
+            if task not in ('3class','4class') or not folder.is_relative_to(base.resolve()):continue
+            progress=folder/'progress.json';p=json.loads(progress.read_text())
+            if p.get('task')!=task:continue
+            complete=False
+            report=folder/'comparison.json'
+            if report.is_file():
+                result=json.loads(report.read_text())
+                complete=(result.get('schema')=='matched_fixed_SNN_case_readout_comparison_v1'
+                    and result.get('status')=='complete' and set(result.get('cases',{}))=={'original','physical_initial','trained'})
+                if complete:
+                    for case in result['cases'].values():
+                        proof=Path(case['review'])
+                        with proof.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+                        checked=json.loads(proof.read_text())
+                        complete=complete and digest==case['review_sha256'] and checked.get('status')=='verified' and checked.get('contexts_replayed')==41
+            p.update(stage='Matched original / threshold-only / trained SNN readout CV; TRAIN only, no human fit',
+                status='complete' if complete else 'needs_review' if p.get('status')=='needs_review' else 'progress_recorded',
+                independent_review_verified=complete,human_fit_accepted=False,wang_simulated=False,
+                progress_age_seconds=max(0,time.time()-progress.stat().st_mtime),process_liveness_verified=False)
+            case=p.get('case')
+            if case in ('original','physical_initial','trained'):
+                detail=folder/case/'progress.json'
+                if detail.is_file():p['case_progress']=json.loads(detail.read_text())
+            values.append(p)
+        except (OSError,ValueError,KeyError,TypeError):continue
     return values
 
 

@@ -130,3 +130,22 @@ def test_matched_case_nested_fit_and_independent_replay_use_only_train_rows(tmp_
         with np.load(path, allow_pickle=False) as a:
             assert not np.any(a['training_indices'] >= len(rows))
             assert not np.any(a['validation_indices'] >= len(rows))
+
+
+def test_dashboard_requires_all_three_reviewed_cases_before_calling_analysis_complete(tmp_path):
+    from tools.watch_research import linked_readout_progress
+    root = tmp_path/'repo'; root.mkdir()
+    base = tmp_path/'work/iterative_human_fit/round0'; folder = base/'cases'; folder.mkdir(parents=True)
+    (base/'continuation.json').write_text(json.dumps(dict(frozen_case_analysis=dict(fits={'3class':str(folder)}))))
+    (folder/'progress.json').write_text(json.dumps(dict(task='3class', status='complete')))
+    assert linked_readout_progress('round0', root)[0]['status'] == 'progress_recorded'
+    cases = {}
+    for case in ('original', 'physical_initial', 'trained'):
+        path = folder/(case+'.json'); path.write_text(json.dumps(dict(status='verified', contexts_replayed=41)))
+        cases[case] = dict(review=str(path), review_sha256=sha256(path))
+    (folder/'comparison.json').write_text(json.dumps(dict(schema='matched_fixed_SNN_case_readout_comparison_v1', status='complete', cases=cases)))
+    result = linked_readout_progress('round0', root)[0]
+    assert result['status'] == 'complete' and result['independent_review_verified']
+    assert not result['human_fit_accepted'] and not result['process_liveness_verified']
+    (folder/'trained.json').write_text(json.dumps(dict(status='verified', contexts_replayed=1)))
+    assert linked_readout_progress('round0', root)[0]['status'] == 'progress_recorded'
