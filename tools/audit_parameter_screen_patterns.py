@@ -22,6 +22,21 @@ from behavioral.research.calibration import score
 from behavioral.research.selected_report import descriptive
 from tools.benchmark_human_image_relations import matrices,rho,centered,FIELDS
 from tools.audit_decision_readout_support import support
+from tools.profile_parameter_screen_humans import same_protocol
+
+
+def model_cv(fitted,fit_root,model):
+    if fitted['schema']=='paired_intrinsic_R3_human_fit_v1':
+        path=Path(fit_root)/'refined/comparison.json';expected=fitted['refined_sha256']
+    elif fitted['schema']=='profiled_intrinsic_R3_predictive_fit_v1':
+        path=Path(model['source_cv']['path']);expected=model['source_cv']['sha256']
+    else:raise ValueError('Explicit matched or profiled intrinsic comparison required')
+    if sha(path)!=expected:raise ValueError('Actual conditional CV source changed')
+    value=read(path)
+    if value.get('schema')!='pooled_neural_bank_cv_v1' or value.get('status')!='complete':raise ValueError('Completed conditional CV source required')
+    selected=[c for c in value['cases'] if all(c[key]==model[key] for key in ('setting','threshold_hz','confidence','aggregate','folds'))]
+    if len(selected)!=1:raise ValueError('Selected model differs from its retained actual CV case')
+    return path,value
 
 
 def check_r3(rows):
@@ -63,12 +78,14 @@ def relationships(images):
 def audit(human_root,bank_path,fit_root,output):
     human_root,bank_path,fit_root,output=map(Path,(human_root,bank_path,fit_root,output))
     if output.exists():raise FileExistsError('Keep every image-pattern audit immutable')
-    fitted=read(fit_root/'result.json');bank=read(bank_path);cv=read(fit_root/'refined/comparison.json')
-    if (fitted.get('schema')!='paired_intrinsic_R3_human_fit_v1' or fitted.get('status')!='complete'
-            or fitted['source_bank_sha256']!=sha(bank_path) or fitted['refined_sha256']!=sha(fit_root/'refined/comparison.json')
+    fitted=read(fit_root/'result.json');bank=read(bank_path)
+    if (fitted.get('schema') not in ('paired_intrinsic_R3_human_fit_v1','profiled_intrinsic_R3_predictive_fit_v1') or fitted.get('status')!='complete'
+            or fitted['source_bank_sha256']!=sha(bank_path)
             or bank.get('status')!='verified' or bank.get('schema')!='verified_intrinsic_R3_dominance_bank_v1'):
         raise ValueError('Complete converged paired fit and its exact verified neural bank required')
+    cv_path,cv=model_cv(fitted,fit_root,next(iter(fitted['models'].values())))
     task=fitted['task'];k=int(task[0]);entry=bank['jobs'][0];binding=cv['binding']
+    if binding['bank_sha256']!=sha(bank_path):raise ValueError('Conditional CV uses a different native bank')
     for key,name in [('cohort_sha256','cohort.json'),('trials_sha256','trials.csv')]:
         if binding[key]!=sha(human_root/name):raise ValueError('Human cohort or observations changed')
     for key,name in [('observation_sha256','behavioral/pilot/observation.py'),('calibration_sha256','behavioral/research/calibration.py')]:
@@ -83,7 +100,10 @@ def audit(human_root,bank_path,fit_root,output):
             values=null_loss(make_target(held,k,make_target(train,k).norms),fit_null(train))
             values['time_quantile']=(values['DT_quantile']+values['RT_quantile'])/2;nulls.append(values)
     metrics=('total','choice_jsd','DT_quantile','RT_quantile','time_quantile','confidence_quantile')
+    cv_sources={}
     for physical,case in fitted['models'].items():
+        path,conditional=model_cv(fitted,fit_root,case);case_binding=conditional['binding'];same_protocol(binding,case_binding)
+        cv_sources[physical]=dict(path=str(path.resolve()),sha256=sha(path))
         rows=[r for r in endpoints if r['candidate']==case['setting']['id'] and r['threshold_hz']==case['threshold_hz'] and r['noise_level']>0]
         check_r3(rows);images=[]
         records=[r for r in case['folds'] if r['grouping']=='source']
@@ -92,7 +112,7 @@ def audit(human_root,bank_path,fit_root,output):
             fold=record['fold'];train=[r for r in human if maps['source'][r['source_id']]!=fold]
             held=[r for r in human if maps['source'][r['source_id']]==fold]
             native=[r for r in rows if maps['source'][r['source_id']]==fold]
-            identity=fingerprint(dict(binding=binding,candidate=case['setting']['id'],threshold=case['threshold_hz'],confidence=case['confidence'],kind='source',fold=fold,refine=True))
+            identity=fingerprint(dict(binding=case_binding,candidate=case['setting']['id'],threshold=case['threshold_hz'],confidence=case['confidence'],kind='source',fold=fold,refine=True))
             if record['input_sha256']!=identity or record['status']!='converged':raise ValueError('Saved held-out fit identity differs')
             current,validation=fold_images(train,held,native,record['calibration'],k)
             if any(abs(validation[m]-record['validation'][m])>1e-9 for m in metrics):raise ValueError('Held-out score no longer reconstructs')
@@ -105,7 +125,8 @@ def audit(human_root,bank_path,fit_root,output):
             images_without_unique_choices=sum(not r['model']['unique'] for r in images))
     result=dict(schema='paired_intrinsic_R3_source_heldout_patterns_v1',status='complete',task=task,models=models,
         null_cv={m:float(np.mean([r[m] for r in nulls])) for m in metrics},
-        source_bank_sha256=sha(bank_path),fit_result_sha256=sha(fit_root/'result.json'),cv_sha256=sha(fit_root/'refined/comparison.json'),
+        source_bank_sha256=sha(bank_path),fit_result_sha256=sha(fit_root/'result.json'),model_cv_sources=cv_sources,
+        source_comparison_schema=fitted['schema'],same_readout_for_both_circuits=fitted.get('same_readout_for_both_circuits',True),
         cohort_sha256=sha(human_root/'cohort.json'),trials_sha256=sha(human_root/'trials.csv'),
         new_neural_simulations=0,new_calibration_fits=0,human_fit_bands_changed=False,goal_achieved=False,
         native_repeats_per_image=3,sobol_points_are_not_neural_repeats=True,

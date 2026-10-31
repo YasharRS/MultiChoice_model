@@ -1,7 +1,8 @@
 from copy import deepcopy
 import numpy as np
 import pytest
-from tools.audit_parameter_screen_patterns import fold_images,check_r3,relationships
+from tools.audit_parameter_screen_patterns import fold_images,check_r3,relationships,model_cv
+from behavioral.pilot.common import write,sha
 
 
 def inputs():
@@ -47,3 +48,13 @@ def test_readout_views_cannot_masquerade_as_more_neural_repetitions():
     with pytest.raises(ValueError,match='distinct actual'):check_r3(rows+deepcopy(rows))
     bad=deepcopy(rows);bad[0]['expected_slot']=19
     with pytest.raises(ValueError,match='distinct actual'):check_r3(bad)
+
+
+def test_profiled_models_retain_their_own_actual_conditional_fit_binding(tmp_path):
+    case=dict(setting={'id':'model'},threshold_hz=30.,confidence='parametric',aggregate={'total':.2},folds=[])
+    path=tmp_path/'actual/comparison.json';write(path,dict(schema='pooled_neural_bank_cv_v1',status='complete',cases=[case],binding={'coarse_shortlist_sha256':'actual-selection'}))
+    model=dict(case,source_cv=dict(path=str(path),sha256=sha(path)))
+    actual,value=model_cv({'schema':'profiled_intrinsic_R3_predictive_fit_v1'},tmp_path,model)
+    assert actual==path and value['binding']['coarse_shortlist_sha256']=='actual-selection'
+    changed=dict(model,threshold_hz=10.)
+    with pytest.raises(ValueError,match='retained actual CV case'):model_cv({'schema':'profiled_intrinsic_R3_predictive_fit_v1'},tmp_path,changed)
