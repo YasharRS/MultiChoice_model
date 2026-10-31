@@ -150,7 +150,9 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
             for name,value in sorted(dict(files,**{'source_manifest.json':json.dumps(source,sort_keys=True).encode()}).items()):
                 info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;archive.writestr(info,value)
         raw=memory.getvalue();bundle=prepared/f'source_K{k}.zip';bundle.write_bytes(raw);sources[str(k)]=source
-        isolated=prepared/f'isolated_import_K{k}'
+        # Linux wheel filenames are long; keep local validation below the
+        # Windows legacy path limit without changing their signed filenames.
+        isolated=prepared/(f'i{k}' if offline_environment is not None else f'isolated_import_K{k}')
         isolated_import_check(raw,isolated,extra_modules=('bridge.evidence_capsule','behavioral.research.connector_gpu','behavioral.research.connector_plan','decision.extended_validation'))
         portable=read(isolated/'evidence_inputs/manifest.json');checkpoint=portable['tasks'][task]['checkpoint_sha256']
         capsule=EvidenceCapsule(isolated/'evidence_inputs',sha(isolated/'evidence_inputs/manifest.json'),task,checkpoint)
