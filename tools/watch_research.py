@@ -82,6 +82,9 @@ def enrich(row,entry,now):
     if variant in ('synaptic_normalization', 'winner_history'):
         intervention='bounded synaptic normalization' if variant=='synaptic_normalization' else 'winner-history eligibility'
         row['role']=f"{entry['job']['tasks'][0]} R-STDP + {intervention}; Conv1/2 fixed; human fit pending"
+    if variant in ('incoming_mass_threshold','synaptic_budget'):
+        intervention='physical channel thresholds from initial masses' if variant=='incoming_mass_threshold' else 'shrink-only synaptic budget'
+        row['role']=f"{entry['job']['tasks'][0]} R-STDP + {intervention}; Conv1/2 fixed; human fit pending"
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     if entry['job'].get('joint_search'):row['role']='Optimize 6 Wang parameters + input gain/contrast/duration; TRAIN connectors fixed'
     if entry['job'].get('controlled_coupling'):row['role']='Compare frozen connectors / input duration and strength; original full Wang fixed'
