@@ -18,8 +18,8 @@ def common_control_gates(bank,physical_ids):
     entry=bank['jobs'][0]
     if sha(entry['endpoint_path'])!=entry['endpoint_sha256']:
         raise ValueError('Retained actual neural endpoints changed')
-    return [view['gate_fraction'] for view in bank['registered_views']
-            if all(entry['threshold_eligibility'][name+'-'+view['id']]['25.0'] for name in physical_ids)]
+    return sorted({view['gate_fraction'] for view in bank['registered_views']
+            if all(entry['threshold_eligibility'][name+'-'+view['id']][str(float(view.get('threshold_hz',25.)))] for name in physical_ids)})
 
 
 def main(a):
@@ -55,8 +55,9 @@ def main(a):
         runner.command(a.cpu_python,'collect_robust_wang.py','--jobs',a.jobs,'--state',a.state,'--output',raw,
                        log=logs/'native_verification.log',timeout=900)
         derived=a.state.parent/'dominance_bank'
+        sensitivity=['--threshold-sensitivity'] if job['control_nomination'].get('readout_sensitivity') else []
         runner.command(a.cpu_python,'build_parameter_dominance_bank.py','--jobs',a.jobs,'--state',a.state,
-                       '--proof',raw/'comparison.json','--output',derived,log=logs/'readouts.log',timeout=300)
+                       '--proof',raw/'comparison.json','--output',derived,*sensitivity,log=logs/'readouts.log',timeout=600)
         physical=[c['id'] for c in job['native_plan']['candidates']]
         gates=common_control_gates(read(derived/'comparison.json'),physical)
         if not gates:

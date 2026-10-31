@@ -19,9 +19,13 @@ from decision.readout import causal_rates
 from tools.collect_kaggle_wang_results import Inventory
 
 
-def registered_views():
-    return [dict(id=f'dominance-g{int(g*100):03d}',rule='causal_activity_and_dominance',
-                 threshold_hz=25.,margin_hz=5.,gate_fraction=g) for g in (0.,.5,.75)]
+def registered_views(thresholds=(25.,)):
+    thresholds=tuple(float(h) for h in thresholds)
+    if thresholds not in ((25.,),(10.,15.,20.,25.,30.,35.,40.)):
+        raise ValueError('Use fixed25Hz or the user-specified10-to40Hz sensitivity family')
+    return [dict(id=(f'dominance-g{int(g*100):03d}' if thresholds==(25.,) else f'dominance-h{h:g}-g{int(g*100):03d}'),
+                 rule='causal_activity_and_dominance',threshold_hz=h,margin_hz=5.,gate_fraction=g)
+            for h in thresholds for g in (0.,.5,.75)]
 
 
 def derive_rows(original,items,config,values,*,ref,seed,batch):
@@ -45,7 +49,7 @@ def derive_rows(original,items,config,values,*,ref,seed,batch):
     return records
 
 
-def build(jobs,state,proof,output):
+def build(jobs,state,proof,output,thresholds=(25.,)):
     jobs,state,proof,output=map(Path,(jobs,state,proof,output))
     if output.exists():raise FileExistsError('Keep each source and readout derivation immutable')
     manifest=read(jobs);bank=read(proof)
@@ -61,7 +65,7 @@ def build(jobs,state,proof,output):
     if not inv.value['backup_complete'] or sha(inv.path)!=entry['inventory_sha256']:raise ValueError('All source files must be preserved')
     original={(r['batch'],r['slot']):r for r in read_endpoints(entry['endpoint_path']) if r['threshold_hz']==25.}
     if len(original)!=entry['native_trials']:raise ValueError('Source readout views cannot be counted as native repetitions')
-    configs=registered_views();crossings={};preferred={};seen=set();count=0;output.mkdir(parents=True)
+    configs=registered_views(thresholds);crossings={};preferred={};seen=set();count=0;output.mkdir(parents=True)
     destination=output/(task+'_endpoints.jsonl')
     with destination.open('x') as stream:
         for batch in job['native_plan']['batches']:
@@ -78,11 +82,12 @@ def build(jobs,state,proof,output):
                 values={key:value[i] for key,value in results.items()}
                 derived=derive_rows(rows,batch['items'],config,values,ref=job['kernel_slug'],seed=1729,batch=batch['index'])
                 candidate=derived[0]['candidate']
-                if batch['phase']=='background_control':crossings[candidate]={'25.0':int(np.count_nonzero(~values['timeout']))}
-                if batch['phase']=='rotating_control':preferred[candidate]={'25.0':preferred_response(batch['items'],values['choice'],job['n_choices'])}
+                h=str(float(config['threshold_hz']))
+                if batch['phase']=='background_control':crossings[candidate]={h:int(np.count_nonzero(~values['timeout']))}
+                if batch['phase']=='rotating_control':preferred[candidate]={h:preferred_response(batch['items'],values['choice'],job['n_choices'])}
                 for row in derived:stream.write(json.dumps(row,separators=(',',':'),allow_nan=False)+'\n');count+=1
-    if len(seen)!=entry['native_trials'] or count!=3*len(seen):raise ValueError('Incomplete readout coverage')
-    eligibility={name:{'25.0':numbers['25.0']<=1 and preferred[name]['25.0']['eligible']} for name,numbers in crossings.items()}
+    if len(seen)!=entry['native_trials'] or count!=len(configs)*len(seen):raise ValueError('Incomplete readout coverage')
+    eligibility={name:{h:value<=1 and preferred[name][h]['eligible'] for h,value in numbers.items()} for name,numbers in crossings.items()}
     coverage_key='intrinsic_control_coverage' if controls else 'parameter_screen_coverage'
     result=dict(schema='verified_intrinsic_control_dominance_bank_v1' if controls else 'verified_intrinsic_R3_dominance_bank_v1',status='verified',cohort_sha256=bank['cohort_sha256'],
         native_source_proof=str(proof.resolve()),native_source_proof_sha256=sha(proof),
@@ -94,10 +99,15 @@ def build(jobs,state,proof,output):
             native_trials=len(seen),derived_endpoint_rows=count,threshold_eligibility=eligibility,
             background_crossings=crossings,preferred_controls=preferred,**{coverage_key:entry[coverage_key]})])
     if controls:result.update(human_fitting_allowed=False,neural_image_trials=0)
+    if len(configs)>3:
+        result.update(readout_sensitivity_after_fixed25_control_failure=True,
+            sensitivity_scope='User-authorized10..40Hz readouts of already-saved full-neuron paths. Human outcomes were not consulted to define the family. Earlier fixed25Hz failures remain preserved.')
     write(output/'comparison.json',result);return result
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('jobs','state','proof','output'):p.add_argument('--'+name,type=Path,required=True)
-    a=p.parse_args();v=build(a.jobs,a.state,a.proof,a.output);print(json.dumps(dict(status=v['status'],new_neural_simulations=0)))
+    p.add_argument('--threshold-sensitivity',action='store_true')
+    a=p.parse_args();v=build(a.jobs,a.state,a.proof,a.output,(10.,15.,20.,25.,30.,35.,40.) if a.threshold_sensitivity else (25.,))
+    print(json.dumps(dict(status=v['status'],new_neural_simulations=0)))

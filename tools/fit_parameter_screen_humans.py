@@ -1,8 +1,8 @@
 """Bounded, matched-readout human fitting of two actual intrinsic Wang circuits.
 
-The primary contrast holds25Hz and5Hz dominance fixed for BOTH circuits. One
-common availability gate is selected from the three registered views by mean
-coarse loss across both circuits, then held identical during refinement. This
+The primary contrast holds threshold and5Hz dominance fixed for BOTH circuits.
+One common threshold/availability pair is selected from the retained views by
+mean coarse loss across both circuits, then held identical during refinement. This
 exploratory internal R3 bank cannot pass R10/full-image acceptance.
 """
 from __future__ import annotations
@@ -27,21 +27,22 @@ def shared_readout_shortlist(coarse):
     for c in coarse['cases']:
         if c.get('status')!='coarse_only' or 'aggregate' not in c:continue
         setting=c['setting'];name=setting['physical_candidate_id'];identities.add(name)
-        if c['threshold_hz']!=25. or setting['readout_margin_hz']!=5.:raise ValueError('Registered common threshold/margin changed')
-        by_gate.setdefault(setting['readout_gate_fraction'],{}).setdefault(name,[]).append(c)
+        if c['threshold_hz'] not in (10.,15.,20.,25.,30.,35.,40.) or setting['readout_margin_hz']!=5.:raise ValueError('Registered common threshold/margin changed')
+        key=c['threshold_hz'],setting['readout_gate_fraction']
+        by_gate.setdefault(key,{}).setdefault(name,[]).append(c)
     if len(identities)!=2 or 'paired-original' not in identities:raise ValueError('Both intrinsic circuits need eligible coarse fits')
     scores=[]
-    for gate,models in by_gate.items():
+    for (threshold,gate),models in by_gate.items():
         if set(models)!=identities:continue
         best={name:min(values,key=lambda c:c['aggregate']['total']) for name,values in models.items()}
-        scores.append(dict(gate_fraction=gate,mean_coarse_loss=sum(c['aggregate']['total'] for c in best.values())/2,
+        scores.append(dict(threshold_hz=threshold,gate_fraction=gate,mean_coarse_loss=sum(c['aggregate']['total'] for c in best.values())/2,
                            selected=best))
     if not scores:raise ValueError('No common registered readout passed both circuits')
-    chosen=min(scores,key=lambda r:(r['mean_coarse_loss'],r['gate_fraction']))
+    chosen=min(scores,key=lambda r:(r['mean_coarse_loss'],abs(r['threshold_hz']-25.),r['gate_fraction']))
     short=dict(coarse,nominees=[{key:c[key] for key in ('setting','threshold_hz','confidence','aggregate')}
                                for c in chosen['selected'].values()],
-        shared_gate_selection=dict(gate_fraction=chosen['gate_fraction'],criterion='Mean coarse total across both physical circuits; equal scores prefer earlier gate',
-                                   alternatives=[{key:r[key] for key in ('gate_fraction','mean_coarse_loss')} for r in scores]),
+        shared_gate_selection=dict(threshold_hz=chosen['threshold_hz'],gate_fraction=chosen['gate_fraction'],criterion='Mean coarse total across both physical circuits; ties prefer threshold closest to25Hz, then earlier gate',
+                                   alternatives=[{key:r[key] for key in ('threshold_hz','gate_fraction','mean_coarse_loss')} for r in scores]),
         same_readout_required_for_intrinsic_attribution=True)
     return short
 
@@ -92,7 +93,7 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700):
     result.update(schema='paired_intrinsic_R3_human_fit_v1',task=task,source_bank_sha256=sha(bank_proof),
                   shortlist_sha256=sha(shortlist),cohort_sha256=sha(human_root/'cohort.json'),
                   benchmark_sha256=sha(benchmark),all20_subjects_in_internal_cv=True,
-                  primary_readout=dict(threshold_hz=25.,margin_hz=5.,gate_fraction=shared['shared_gate_selection']['gate_fraction'],causal_window_ms=50.),
+                  primary_readout=dict(threshold_hz=shared['shared_gate_selection']['threshold_hz'],margin_hz=5.,gate_fraction=shared['shared_gate_selection']['gate_fraction'],causal_window_ms=50.),
                   shared_gate_selection=shared['shared_gate_selection'],refined_sha256=sha(output/'refined/comparison.json'))
     write(output/'result.json',result);return result
 

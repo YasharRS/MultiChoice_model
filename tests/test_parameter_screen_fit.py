@@ -39,3 +39,14 @@ def test_intrinsic_comparison_cannot_cherry_pick_different_availability_gates():
     short=shared_readout_shortlist({'cases':cases})
     assert short['shared_gate_selection']['gate_fraction']==.5
     assert len(short['nominees'])==2 and {c['setting']['readout_gate_fraction'] for c in short['nominees']}=={.5}
+
+
+def test_intrinsic_effect_cannot_hide_different_thresholds_between_circuits():
+    cases=[]
+    for name,losses in [('paired-original',(.1,.5)),('alternate',(.6,.2))]:
+        for h,loss in zip((15.,25.),losses):
+            cases.append(dict(status='coarse_only',setting=dict(id=name+str(h),physical_candidate_id=name,
+                readout_gate_fraction=.5,readout_margin_hz=5.),threshold_hz=h,confidence='parametric',aggregate={'total':loss}))
+    short=shared_readout_shortlist({'cases':cases})
+    assert short['shared_gate_selection']['threshold_hz']==25.
+    assert {c['threshold_hz'] for c in short['nominees']}=={25.}

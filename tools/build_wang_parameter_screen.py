@@ -75,15 +75,18 @@ def qualified_nominee(review_path, bank_path, task, nominee_id, case, mapping_sh
     gates = []
     for view in bank['registered_views']:
         alias = nominee_id + '-' + view['id']
-        blank = entry['background_crossings'][alias]['25.0']
-        preferred = entry['preferred_controls'][alias]['25.0']
+        h=str(float(view.get('threshold_hz',25.)))
+        blank = entry['background_crossings'][alias][h]
+        preferred = entry['preferred_controls'][alias][h]
         if blank <= 1 and preferred['eligible']:
             gates.append(view['gate_fraction'])
+    gates=sorted(set(gates))
     if gates != nominee['eligible_gates']:
         raise ValueError('Nominee eligibility differs from the measured registered controls')
     return setting, dict(review_path=str(review_path.resolve()), review_sha256=sha(review_path),
                          bank_path=str(bank_path.resolve()), bank_sha256=sha(bank_path),
                          nominee_id=nominee_id, eligible_gates=gates,
+                         readout_sensitivity=bank.get('readout_sensitivity_after_fixed25_control_failure',False),
                          human_fit_evaluated=False, no_automatic_submission=True)
 
 
@@ -128,8 +131,8 @@ def build(round_id,base_jobs,base_proof,task,account,profile,mode='memory',
         import hashlib
         if any(hashlib.sha256(z.read(name)).hexdigest()!=digest for name,digest in source['files'].items()):raise ValueError('Native source payload changed')
     k=int(task[0]);tag={'memory':'memory','balance':'balance','qualified':'qualified'}[mode]
-    name=f'wang-mem-{k}c' if mode=='memory' else f'wang-{tag}-{k}c'
-    run=round_id+f'-{tag}-{k}c'
+    name=(f'wang-mem-{k}c' if mode=='memory' else f'wang-q{k}c-{nominee_id}' if mode=='qualified' else f'wang-{tag}-{k}c')
+    run=round_id+(f'-{tag}-{nominee_id}-{k}c' if mode=='qualified' else f'-{tag}-{k}c')
     prepared=ROOT/'dist/kaggle_parallel_vision'/run;work=ROOT.parent/'work/kaggle_parallel_vision'/run
     if prepared.exists() or work.exists():raise FileExistsError('Never overwrite a prepared/submitted scientific experiment')
     folder=prepared/name;folder.mkdir(parents=True);bundle=prepared/f'source_K{k}.zip'

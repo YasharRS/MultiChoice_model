@@ -36,9 +36,11 @@ def review(bank,output):
         for key in ('physical_candidate_id','readout_rule','readout_gate_fraction','readout_margin_hz'):original.pop(key,None)
         vector=np.array([setting['circuit'][key] for key in PARAMETER_ORDER]);checks=[]
         for view in proof['registered_views']:
-            alias=name+'-'+view['id'];blank=entry['background_crossings'][alias]['25.0'];preferred=entry['preferred_controls'][alias]['25.0']
-            checks.append(dict(gate_fraction=view['gate_fraction'],background_crossings=blank,preferred=preferred,eligible=blank<=1 and preferred['eligible']))
-        records.append(dict(id=name,setting=original,checks=checks,eligible_gates=[r['gate_fraction'] for r in checks if r['eligible']],
+            h=str(float(view['threshold_hz']))
+            alias=name+'-'+view['id'];blank=entry['background_crossings'][alias][h];preferred=entry['preferred_controls'][alias][h]
+            checks.append(dict(threshold_hz=view['threshold_hz'],gate_fraction=view['gate_fraction'],background_crossings=blank,preferred=preferred,eligible=blank<=1 and preferred['eligible']))
+        records.append(dict(id=name,setting=original,checks=checks,eligible_gates=sorted({r['gate_fraction'] for r in checks if r['eligible']}),
+            eligible_readouts=[{key:r[key] for key in ('threshold_hz','gate_fraction')} for r in checks if r['eligible']],
             unit_point=((vector-BOUNDS[:,0])/(BOUNDS[:,1]-BOUNDS[:,0])).tolist(),
             distance_from_original=float(np.linalg.norm((vector-baseline)/(BOUNDS[:,1]-BOUNDS[:,0])))))
     nominees=shortlist(records)

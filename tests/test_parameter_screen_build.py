@@ -70,3 +70,13 @@ def test_control_nominee_cannot_swap_in_untested_intrinsic_values(tmp_path):
     write(review,document)
     with pytest.raises(ValueError,match='actual simulated controls'):
         builder.qualified_nominee(review,bank,'4class','balance-05','locked','frozen')
+
+
+def test_registered_threshold_sensitivity_keeps_primary25hz_results_reproducible():
+    from tools.build_parameter_dominance_bank import registered_views
+    old=registered_views();family=registered_views((10.,15.,20.,25.,30.,35.,40.))
+    assert len(old)==3 and all(v['threshold_hz']==25. for v in old)
+    assert [v['id'] for v in old]==['dominance-g000','dominance-g050','dominance-g075']
+    assert len(family)==21 and len({v['id'] for v in family})==21
+    assert {v['margin_hz'] for v in family}=={5.}
+    with pytest.raises(ValueError):registered_views((1.,100.))
