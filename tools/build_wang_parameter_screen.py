@@ -95,7 +95,7 @@ def qualified_nominee(review_path, bank_path, task, nominee_id, case, mapping_sh
 
 
 def build(round_id,base_jobs,base_proof,task,account,profile,mode='memory',
-          control_review=None,control_bank=None,nominee_id=None):
+          control_review=None,control_bank=None,nominee_id=None,adaptive_proposals=None):
     if not round_id or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789' for c in round_id):raise ValueError('Explicit immutable phase required')
     profiles=dict(yasharrs='yasharrs',yasharrshahir='personal',yshahir='yshahir',thisisyrs='thisisyrs')
     if task not in ('3class','4class') or profiles.get(account)!=profile:
@@ -118,15 +118,40 @@ def build(round_id,base_jobs,base_proof,task,account,profile,mode='memory',
     elif mode=='balance':
         from behavioral.research.intrinsic_control_grid import make_plan as control_plan,candidates
         plan=control_plan(capsule,task,candidates(task,locked[0]['evidence_case']))
+    elif mode=='adaptive':
+        from tools.propose_constrained_wang import phase_points,unit
+        from behavioral.research.intrinsic_control_grid import make_plan as control_plan
+        from behavioral.pilot.common import fingerprint
+        if adaptive_proposals is None:raise ValueError('An explicit preserved adaptive proposal is required')
+        proposed=read(adaptive_proposals)
+        if (proposed.get('schema')!='constrained_wang_controls_v1' or proposed['task']!=task or proposed['round_id']!=round_id
+                or proposed['new_unique_points']!=9 or proposed['total_phase_unique_points']>24
+                or not proposed['surrogate_only_for_proposals'] or proposed['human_fit_evaluated']):
+            raise ValueError('Unchanged six-parameter proposal and original phase cap required')
+        for key in ('source_control_review','source_control_bank','source_human_profile'):
+            if sha(proposed[key]['path'])!=proposed[key]['sha256']:raise ValueError('Adaptive search provenance changed')
+        previous,ledger=phase_points(round_id,task)
+        if ledger!=proposed['phase_ledger'] or len(previous)!=proposed['previous_submitted_unique_points']:
+            raise ValueError('Submitted phase history changed after proposal preparation')
+        points={fingerprint(p.tolist()) for p in previous}
+        settings=proposed['candidates']
+        new={fingerprint(unit(c['circuit']).tolist()) for c in settings}-points
+        if len(new)!=9 or len(points|new)>24:raise ValueError('Nine genuinely new bounded circuit settings required')
+        case=locked[0]['evidence_case']
+        if any(c['evidence_case']!=case or c['mapping_sha256']!=capsule.cases[case]['mapping_sha256'] for c in settings):
+            raise ValueError('Adaptive optimization cannot change the frozen sensory mapping')
+        plan=control_plan(capsule,task,settings)
+        nomination=dict(proposals_path=str(Path(adaptive_proposals).resolve()),proposals_sha256=sha(adaptive_proposals),
+                        previous_points=len(previous),new_points=9,total_points=len(points|new),surrogate_is_not_a_fit=True)
     elif mode=='qualified':
         if not all((control_review,control_bank,nominee_id)):
             raise ValueError('Explicit control review, bank and nominee required; never auto-select')
         case=locked[0]['evidence_case']
         setting,nomination=qualified_nominee(control_review,control_bank,task,nominee_id,case,capsule.cases[case]['mapping_sha256'])
         plan=make_plan(capsule,task,qualified_pair(task,case,setting))
-    else:raise ValueError('Explicit memory, balance-control or qualified circuit mode required')
+    else:raise ValueError('Explicit memory, balance, adaptive or qualified circuit mode required')
     budget,forecast=screen_budget(used,len(plan['batches']))
-    if mode=='balance':
+    if mode in ('balance','adaptive'):
         budget=min(budget,2100)
         if forecast>budget:raise ValueError('Control screen cannot fit its35minute including saving cap')
     with zipfile.ZipFile(base['bundle_path']) as z:
@@ -134,7 +159,7 @@ def build(round_id,base_jobs,base_proof,task,account,profile,mode='memory',
         if not cpu['passed'] or cpu['source_hashes']!=source_hashes():raise ValueError('Unchanged full-size circuit parity proof required')
         import hashlib
         if any(hashlib.sha256(z.read(name)).hexdigest()!=digest for name,digest in source['files'].items()):raise ValueError('Native source payload changed')
-    k=int(task[0]);tag={'memory':'memory','balance':'balance','qualified':'qualified'}[mode]
+    k=int(task[0]);tag={'memory':'memory','balance':'balance','adaptive':'adaptive','qualified':'qualified'}[mode]
     name=(f'wang-mem-{k}c' if mode=='memory' else f'wang-q{k}c-{nominee_id}' if mode=='qualified' else f'wang-{tag}-{k}c')
     run=round_id+(f'-{tag}-{nominee_id}-{k}c' if mode=='qualified' else f'-{tag}-{k}c')
     prepared=ROOT/'dist/kaggle_parallel_vision'/run;work=ROOT.parent/'work/kaggle_parallel_vision'/run
@@ -168,6 +193,10 @@ def build(round_id,base_jobs,base_proof,task,account,profile,mode='memory',
         job.update(operation='qualified_intrinsic_screen_r3',family='Control-qualified intrinsic Wang versus original / paired noisy images R3',
             varied_intrinsic_parameters=varied,control_nomination=nomination,
             new_round_reason='Manually selected technically qualified joint circuit from preserved controls. Compare actual intrinsic parameter changes against the original with the same frozen connector, sensory scale and native streams. Human fit remains unproven; R3 is only search fidelity. Existing phase caps and all failed attempts retained.')
+    if mode=='adaptive':
+        job.update(operation='intrinsic_adaptive_controls',family='Six-parameter constrained Bayesian Wang proposals / full native control circuits',
+            varied_intrinsic_parameters=list(plan['parameter_order']),adaptive_proposal=nomination,
+            new_round_reason='Use measured converged human CV and actual native feasibility to propose nine new joint intrinsic settings. Only two human objective locations support this sparse surrogate; predictions are not measured fits. Three old circuits repeat as controls. All2000neurons, sensory settings and phase24-point/four-hour caps retained.')
     ref=account+f'/wang-source-{k}c-'+job['bundle_sha256'][:12]
     job['bundle_input']=dict(ref=ref,file_name='wang_source.bin',version=1,sha256=job['bundle_sha256'],is_private=True)
     job['expected_input_versions']={ref.split('/')[1]:dict(owner=account,version=1)}
@@ -175,7 +204,7 @@ def build(round_id,base_jobs,base_proof,task,account,profile,mode='memory',
     header='import json,zlib,base64\nJOB=json.loads(zlib.decompress(base64.b64decode('+repr(compressed)+')))\n'
     header+='from pathlib import Path\nimport hashlib\n_sources=[p for p in Path("/kaggle/input").rglob(JOB["bundle_input"]["file_name"]) if hashlib.sha256(p.read_bytes()).hexdigest()==JOB["bundle_sha256"]]\nif len(_sources)!=1: raise ValueError("Expected one exact private source bundle")\nBUNDLE_BASE64=base64.b64encode(_sources[0].read_bytes()).decode()\n'
     boot,execute=notebook_code();execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"')
-    description=(f'# {k}-choice intrinsic Wang parameter comparison\nTwo real2000-neuron circuit settings. Three actual paths per noisy search image; not R10 acceptance.' if mode!='balance' else
+    description=(f'# {k}-choice intrinsic Wang parameter comparison\nTwo real2000-neuron circuit settings. Three actual paths per noisy search image; not R10 acceptance.' if mode not in ('balance','adaptive') else
                  f'# {k}-choice joint intrinsic Wang balance constraints\nTwelve actual2000-neuron parameter configurations, twenty independent replicas per batch. Background/equal/preferred controls only. No human-stimulus evaluation or fitted human scores.')
     notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(description+' Frozen SNN/connector. No human rows uploaded.'),
         nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
@@ -196,7 +225,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('round-id','task','account','profile'):p.add_argument('--'+name,required=True)
     for name in ('base-jobs','base-proof'):p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--mode',choices=('memory','balance','qualified'),default='memory')
+    p.add_argument('--mode',choices=('memory','balance','adaptive','qualified'),default='memory')
+    p.add_argument('--adaptive-proposals',type=Path)
     p.add_argument('--control-review',type=Path);p.add_argument('--control-bank',type=Path);p.add_argument('--nominee-id')
     a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.base_proof,a.task,a.account,a.profile,a.mode,
-                                          a.control_review,a.control_bank,a.nominee_id)))
+                                          a.control_review,a.control_bank,a.nominee_id,a.adaptive_proposals)))
