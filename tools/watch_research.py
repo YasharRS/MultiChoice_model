@@ -2,7 +2,7 @@
 from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
-import json,re,sys,time
+import hashlib,json,re,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
@@ -176,6 +176,26 @@ def linked_readout_progress(round_id,root=ROOT):
             status='complete' if complete else recorded if recorded in ('failed','failed_or_incomplete','incomplete_or_nonconverged','no_eligible_sustained_rule') else 'progress_recorded'
             p.update(stage=label,status=status,
                 progress_age_seconds=max(0,time.time()-progress.stat().st_mtime),process_liveness_verified=False)
+            values.append(p)
+        except (OSError,ValueError,TypeError):continue
+    kernel=continuation.get('kernel_control',{})
+    for task,path in kernel.get('fits',{}).items():
+        try:
+            folder=Path(path).resolve()
+            if task not in ('3class','4class') or not folder.is_relative_to(base.resolve()):continue
+            p=json.loads((folder/'progress.json').read_text());report=folder/'comparison.json'
+            result=json.loads(report.read_text());complete=result.get('status')=='complete' and len(result.get('outer_folds',[]))==5
+            verified=False
+            review=Path(kernel.get('reviews',{}).get(task,''))
+            if complete and review.is_file() and review.resolve().is_relative_to(base.resolve()):
+                proof=json.loads(review.read_text())
+                with report.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+                verified=proof.get('status')=='verified' and proof.get('comparison_sha256')==digest and proof.get('contexts_replayed')==41
+            p.update(stage='Causal-kernel visual TRAIN screen; no Wang/human fit',task=task,
+                status='complete' if complete and verified else 'review_pending' if complete else 'progress_recorded',
+                outer_folds_complete=len(result.get('outer_folds',[])),
+                human_fit_accepted=False,wang_simulated=False,independent_review_verified=verified,
+                process_liveness_verified=False)
             values.append(p)
         except (OSError,ValueError,TypeError):continue
     return values
