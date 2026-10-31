@@ -51,7 +51,11 @@ def build(round_id,base_jobs,base_proof,task,account,profile):
     origin=Path(base['evidence_origin_manifest'])
     if sha(origin)!=base['evidence_origin_manifest_sha256']:raise ValueError('Sensory evidence bank changed')
     capsule=EvidenceCapsule(origin.parent,sha(origin),task,base['expected_checkpoint_sha256'][task])
-    plan=make_plan(capsule,task,memory_pair(task))
+    # Historical immutable capsules use an older name for this same mapping.
+    # Retain that source identity instead of assuming the newer bank alias.
+    locked=base['native_plan']['candidates']
+    if len(locked)!=1:raise ValueError('One independently verified native reference required')
+    plan=make_plan(capsule,task,memory_pair(task,locked[0]['evidence_case']))
     budget,forecast=screen_budget(used,len(plan['batches']))
     with zipfile.ZipFile(base['bundle_path']) as z:
         source=json.loads(z.read('source_manifest.json'));cpu=json.loads(z.read('validation_evidence/tunable/report.json'))

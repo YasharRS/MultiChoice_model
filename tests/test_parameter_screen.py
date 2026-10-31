@@ -48,6 +48,14 @@ def test_same_physical_source_plan_is_independent_of_human_outcomes_and_does_not
     assert set(plan['parameter_order'])==set(ExtendedCircuit.__dataclass_fields__)
 
 
+def test_historical_mapping_alias_is_preserved_without_substituting_another_connector():
+    capsule=Capsule(3);capsule.cases['activation-linear_temporal']=capsule.cases['locked']
+    pair=memory_pair('3class','activation-linear_temporal')
+    plan=make_plan(capsule,'3class',pair)
+    assert all(b['setting']['evidence_case']=='activation-linear_temporal' for b in plan['batches'])
+    assert all(b['setting']['mapping_sha256']=='fixed' for b in plan['batches'])
+
+
 def test_intrinsic_screen_cannot_hide_input_or_reference_changes():
     capsule = Capsule(3); capsule.cases['reference-global-temporal'] = capsule.cases['locked']
     candidates = memory_pair('3class')
