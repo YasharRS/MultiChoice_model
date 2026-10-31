@@ -145,3 +145,27 @@ def test_bayesian_parts_are_not_hidden_by_the_previous_sobol_progress(tmp_path,m
     monkeypatch.setattr(watch,'poll_one',lambda job,saved,lines:dict(account=job['account'],job=job['job'],status='RUNNING',version=1,all_lines=[]))
     value=watch.snapshot('round',root)
     assert value['local'][0]['stage']=='b1' and value['local'][0]['selected']=='bayes-00'
+
+
+def test_explicit_linked_confirmation_keeps_all_active_accounts_visible(tmp_path,monkeypatch):
+    root=tmp_path/'repo'
+    fixture(root,'reference','yshahir')
+    fixture(root,'candidate','yasharrs')
+    candidate=root/'dist/kaggle_parallel_vision/candidate/jobs_manifest.json'
+    value=json.loads(candidate.read_text());value['round_id']='confirmation';candidate.write_text(json.dumps(value))
+    fixture(root,'unrelated','yasharrshahir')
+    unrelated=root/'dist/kaggle_parallel_vision/unrelated/jobs_manifest.json'
+    value=json.loads(unrelated.read_text());value['round_id']='other';unrelated.write_text(json.dumps(value))
+    continuation=root.parent/'work/iterative_human_fit/confirmation/continuation.json';continuation.parent.mkdir(parents=True)
+    continuation.write_text(json.dumps(dict(dashboard_related_rounds=['round','confirmation'])))
+    monkeypatch.setattr(watch,'poll_one',lambda job,saved,lines:dict(account=job['account'],job=job['job'],status=saved['status'],version=1,all_lines=[]))
+    value=watch.snapshot('confirmation',root)
+    active={r['account']:r['job'] for r in value['rows'] if r['status']!='IDLE'}
+    assert active=={'yshahir':'reference','yasharrs':'candidate'}
+    assert value['related_rounds']==['confirmation','round']
+
+
+def test_dashboard_links_cannot_escape_the_named_research_phase(tmp_path):
+    root=tmp_path/'repo';p=root.parent/'work/iterative_human_fit/round/continuation.json';p.parent.mkdir(parents=True)
+    p.write_text(json.dumps(dict(dashboard_related_rounds=['../other'])))
+    assert watch.related_rounds('round',root)==['round']

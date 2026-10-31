@@ -2,7 +2,7 @@
 from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
-import json,sys,time
+import json,re,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
@@ -39,6 +39,17 @@ def pick(entries):
         if candidates:selected.append(max(candidates,key=lambda e:(e['saved'].get('status') in ACTIVE,e['stamp'])))
     return selected
 
+
+def related_rounds(round_id,root=ROOT):
+    """Only explicitly linked research phases share a view; unrelated jobs stay out."""
+    try:
+        value=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/'continuation.json').read_text())
+        linked=value.get('dashboard_related_rounds',[round_id])
+        if (not isinstance(linked,list) or any(not isinstance(r,str) or not re.fullmatch('[a-z0-9]{1,80}',r) for r in linked)):
+            return [round_id]
+        return sorted(set([round_id,*linked]))
+    except (OSError,ValueError,TypeError):return [round_id]
+
 def retained_lines(entry):
     """Exact-version captured logs survive a short/empty live stream read."""
     root=entry['state_path'].parent
@@ -54,6 +65,7 @@ def retained_lines(entry):
 
 
 def enrich(row,entry,now):
+    row['round_id']=entry.get('round_id')
     row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     if entry['job'].get('joint_search'):row['role']='Optimize 6 Wang parameters + input gain/contrast/duration; TRAIN connectors fixed'
@@ -62,6 +74,7 @@ def enrich(row,entry,now):
         coverage=repeated['coverage'];scope='full image set' if repeated['stage']=='robust_full_repeated' else 'internal image subset'
         row['role']=(f"{entry['job']['n_choices']}-choice locked Wang; {coverage['native_repeats_per_image']} paths/image; "
             f"shard {coverage['shard_index']+1}/{coverage['shard_count']} ({scope})")
+        if entry['job'].get('native_execution')=='two_gpu_repeated_v1':row['role']+='; two-device backend'
     row['gpu']=None;row['stage_line']='Waiting for progress logs'
     for line in retained_lines(entry)+row.get('all_lines',row.get('lines',[])):
         if line.startswith(('VISION_GPU ','WANG_GPU ')):
@@ -101,7 +114,8 @@ def enrich(row,entry,now):
     return row
 
 def snapshot(round_id,root=ROOT,memory=None):
-    entries=pick(submitted(root,round_id));now=datetime.now(timezone.utc);rows=[]
+    linked=related_rounds(round_id,root)
+    entries=pick([e for e in submitted(root) if e['round_id'] in linked]);now=datetime.now(timezone.utc);rows=[]
     with ThreadPoolExecutor(max_workers=4) as pool:
         pending=[pool.submit(poll_one,e['job'],e['saved'],100) for e in entries]
         for entry,future in zip(entries,pending):
@@ -132,13 +146,15 @@ def snapshot(round_id,root=ROOT,memory=None):
             except (OSError,ValueError):pass
     controller=None
     controllers=[]
-    for path in (Path(root).parent/'work/iterative_human_fit'/round_id).glob('*controller.json'):
+    controller_paths=[p for rid in linked for p in (Path(root).parent/'work/iterative_human_fit'/rid).glob('*controller.json')]
+    controller_paths+=[e['state_path'].parent/'confirmation_controller.json' for e in entries]
+    for path in controller_paths:
         try:
             candidate=json.loads(path.read_text())
-            if candidate.get('round_id')==round_id:controllers.append((candidate.get('status')=='running',path.stat().st_mtime,candidate))
+            if candidate.get('round_id') in linked:controllers.append((candidate.get('status')=='running',path.stat().st_mtime,candidate))
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
-    return dict(round_id=round_id,rows=rows,local=local,updated_at=now,controller=controller)
+    return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller)
 
 
 def controller_label(value):
@@ -156,6 +172,8 @@ def controller_label(value):
         independent_raw_spike_and_input_verification='Verifying actual spikes and frozen sensory inputs',
         converged_internal_human_fit='Fitting human choice, time and confidence locally',
         joint_stage_complete_requires_scientific_review='Wang parameter search finished; human fit needs review')
+    phases.update(monitoring_exact_version_and_preserving_every_file='Running locked native confirmation; preserving published files',
+        all_published_files_preserved_requires_raw_verification='All published files preserved; raw native replay still needs review')
     phase=phases.get(value.get('phase'),str(value.get('phase','Unknown phase')))
     return phase+(' | '+value['part'] if value.get('part') else '')
 
@@ -182,6 +200,7 @@ def render(value,plain=False):
     if plain:
         print(f"\nITERATIVE HUMAN FIT | {value['round_id']} | {value['updated_at']:%H:%M:%S UTC}")
         print('Pooled 20 subjects/task; internal validation; no independent final test')
+        if len(value.get('related_rounds',[]))>1:print('Linked phases: '+', '.join(value['related_rounds']))
         if value.get('controller'):print('SEARCH: '+controller_label(value['controller']))
         for row in value['rows']:
             backup=row.get('backup',{});version='v'+str(row['version']) if row.get('version') else '—';print(f"\n{row['account']} | {row['role']} | {version} | {row['status']}\n  {row['stage_line']}\n  {gpu_label(row)}")
@@ -195,6 +214,7 @@ def render(value,plain=False):
     console=Console(highlight=False,safe_box=True)
     if console.is_terminal:console.clear()
     console.print(Panel(f"Iterative human fitting — {value['round_id']}\nPooled 20 subjects/task · internal validation · every account below",border_style='cyan'))
+    if len(value.get('related_rounds',[]))>1:console.print('Linked phases: '+', '.join(value['related_rounds']),style='dim')
     if value.get('controller'):console.print('Search: '+controller_label(value['controller']),style='cyan')
     table=Table(expand=True)
     for label in ('Account','Work / progress','Status','GPU','Preservation'):table.add_column(label)
