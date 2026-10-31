@@ -119,6 +119,30 @@ def enrich(row,entry,now):
     except (OSError,ValueError):pass
     return row
 
+def linked_readout_progress(round_id,root=ROOT):
+    """Show explicitly linked local studies without inferring process liveness."""
+    base=Path(root).parent/'work/iterative_human_fit';values=[]
+    try:links=json.loads((base/round_id/'continuation.json').read_text()).get('readout_revision',{}).get('fits',{})
+    except (OSError,ValueError,TypeError):return values
+    for task,path in links.items():
+        try:
+            folder=Path(path).resolve()
+            if task not in ('3class','4class') or not folder.is_relative_to(base.resolve()):continue
+            progress=folder/'progress.json';p=json.loads(progress.read_text())
+            if p.get('task')!=task:continue
+            result=folder/'result.json';complete=False
+            if result.is_file():
+                r=json.loads(result.read_text());folds=r.get('folds',[])
+                complete=(r.get('status')=='complete' and len(folds)==10 and
+                    {(f.get('grouping'),f.get('fold')) for f in folds}=={(kind,n) for kind in ('source','subject') for n in range(5)} and
+                    all(f.get('status')=='converged' for f in folds))
+            p.update(stage='nested sustained-readout human comparison',status='complete' if complete else 'progress_recorded',
+                progress_age_seconds=max(0,time.time()-progress.stat().st_mtime),process_liveness_verified=False)
+            values.append(p)
+        except (OSError,ValueError,TypeError):continue
+    return values
+
+
 def snapshot(round_id,root=ROOT,memory=None):
     linked=related_rounds(round_id,root)
     entries=pick([e for e in submitted(root) if e['round_id'] in linked]);now=datetime.now(timezone.utc);rows=[]
@@ -164,6 +188,7 @@ def snapshot(round_id,root=ROOT,memory=None):
                     p.update(task=entry['job']['tasks'][0],stage=label+' / '+path.parent.name)
                     local.append(p);break
                 except (OSError,ValueError):pass
+    local.extend(linked_readout_progress(round_id,root))
     controller=None
     controllers=[]
     controller_paths=[p for rid in linked for p in (Path(root).parent/'work/iterative_human_fit'/rid).glob('*controller.json')]
@@ -201,6 +226,7 @@ def controller_label(value):
         local_all20_subject_and_source_validation='Comparing intrinsic Wang parameters against all20 humans locally',
         no_common_technically_eligible_readout='Circuit controls failed; no human fit score was created',
         paired_intrinsic_human_fit_finished_requires_review='Paired intrinsic human fit finished; scientific review required')
+    phases.update(monitoring_frozen_coupling='Matched connector / input-timing experiment; original Wang fixed; preserving exact versions')
     phase=phases.get(value.get('phase'),str(value.get('phase','Unknown phase')))
     return phase+(' | '+value['part'] if value.get('part') else '')
 
@@ -221,6 +247,7 @@ def local_label(progress):
         if field in progress:detail+=' | '+label+' '+str(progress[field])
     if 'fold' in progress:detail+=f" | fold {progress['fold']+1}/5"
     if 'remaining_seconds' in progress:detail+=f" | {int(progress['remaining_seconds'])}s left"
+    if 'progress_age_seconds' in progress:detail+=f" | saved {int(progress['progress_age_seconds'])}s ago"
     return detail
 
 def render(value,plain=False):

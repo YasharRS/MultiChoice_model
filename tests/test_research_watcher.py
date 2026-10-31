@@ -15,6 +15,25 @@ def test_full_image_reference_human_fits_are_visible_without_a_gpu_job(tmp_path)
     assert any(r['stage']=='full-image R10 reference human fit' and r['fold']==2 for r in state['local'])
 
 
+def test_linked_sustained_study_is_visible_without_claiming_live_process(tmp_path):
+    root=tmp_path/'repo';root.mkdir();base=root.parent/'work/iterative_human_fit'
+    fit=base/'readout/fit2_3class';fit.mkdir(parents=True)
+    (fit/'progress.json').write_text(json.dumps(dict(task='3class',status='running',phase='complete')))
+    parent=base/'round';parent.mkdir();(parent/'continuation.json').write_text(json.dumps(dict(readout_revision=dict(fits={'3class':str(fit)}))))
+    first=watch.linked_readout_progress('round',root)
+    assert first[0]['status']=='progress_recorded' and not first[0]['process_liveness_verified']
+    (fit/'result.json').write_text(json.dumps(dict(status='complete',folds=[dict(grouping=g,fold=f,status='converged') for g in ('source','subject') for f in range(5)])))
+    assert watch.linked_readout_progress('round',root)[0]['status']=='complete'
+    assert any(r['stage']=='nested sustained-readout human comparison' for r in watch.snapshot('round',root)['local'])
+
+
+def test_linked_readout_paths_cannot_read_unrelated_folders(tmp_path):
+    root=tmp_path/'repo';root.mkdir();parent=root.parent/'work/iterative_human_fit/round';parent.mkdir(parents=True)
+    outside=tmp_path/'unrelated';outside.mkdir();(outside/'progress.json').write_text(json.dumps(dict(task='3class',status='running')))
+    (parent/'continuation.json').write_text(json.dumps(dict(readout_revision=dict(fits={'3class':str(outside)}))))
+    assert watch.linked_readout_progress('round',root)==[]
+
+
 def fixture(root, run, account, *, status='RUNNING', version=1, stamp='2026-10-30T00:00:00Z'):
     job=dict(job=run,account=account,kernel_slug=account+'/'+run,family='stdp',gpu_required=True)
     path=root/'dist/kaggle_parallel_vision'/run/'jobs_manifest.json'
