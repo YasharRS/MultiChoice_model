@@ -147,7 +147,8 @@ def linked_readout_progress(round_id,root=ROOT):
         ('fixed_R10_observer_recalibration','nested R10 time/confidence recalibration'),
         ('memory_timing_human_fit','nested input-duration/gain and readout comparison'),
         ('subset_sustained_readout','nested sustained readout on fixed-connector R10'),
-        ('timed_confidence_followup','stage4 confidence-only nested calibration; choices/times fixed')]
+        ('timed_confidence_followup','stage4 confidence-only nested calibration; choices/times fixed'),
+        ('incoming_confidence_followup','stage4 incoming evidence + neural time confidence; choices/times fixed')]
         for task,path in continuation.get(section,{}).get('fits',{}).items()]
     for task,path,label in links:
         try:
@@ -178,6 +179,9 @@ def snapshot(round_id,root=ROOT,memory=None):
         for entry,future in zip(entries,pending):
             try:rows.append(future.result())
             except Exception as exc:rows.append(dict(job=entry['job']['job'],account=entry['job']['account'],version=1,status='READ_ERROR',lines=[],url='',error=type(exc).__name__))
+    # Samples can arrive while polling. Compare their clocks with the completed
+    # observation, not its start, which could mark a new sample as "future".
+    now=datetime.now(timezone.utc)
     if memory is not None:rows=memory.update(round_id,rows,now)
     rows=[enrich(row,entry,now) for row,entry in zip(rows,entries)]
     ordered=[]

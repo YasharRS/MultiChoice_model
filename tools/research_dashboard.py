@@ -124,10 +124,12 @@ def attach_context(value,root):
         visual_status=followup.get('status'),evidence_status=preparation.get('status'),
         human_goal_complete=continuation.get('goal_complete') is True)
     confidence={}
-    for task,path in continuation.get('timed_confidence_followup',{}).get('reviews',{}).items():
-        path=managed(path,root);record=read_json(path) if path else {}
-        if record.get('schema')=='verified_nested_timed_confidence_review_v1' and record.get('status')=='verified' and record.get('task')==task:
-            confidence[task]=record['aggregate']
+    for section,schema in [('timed_confidence_followup','verified_nested_timed_confidence_review_v1'),
+                           ('incoming_confidence_followup','verified_nested_incoming_confidence_review_v1')]:
+        for task,path in continuation.get(section,{}).get('reviews',{}).items():
+            path=managed(path,root);record=read_json(path) if path else {}
+            if record.get('schema')==schema and record.get('status')=='verified' and record.get('task')==task:
+                confidence[task]=record['aggregate']
     context['confidence_only_followup']=confidence
     for row in value['rows']:
         if report_kind=='coupling' and row.get('job_spec',{}).get('run_id')==continuation.get('controlled_coupling',{}).get('run_id'):

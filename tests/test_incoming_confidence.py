@@ -26,6 +26,8 @@ def test_incoming_margin_is_causal_signed_and_independent_of_true_category():
     assert model.chosen_margin(rates,bounds,.05,0)==pytest.approx(-before)
     assert model.chosen_margin(np.zeros_like(rates),bounds,2.,1)==0
     assert model.chosen_margin(rates,bounds,0.,2)==0
+    # Full-window mean must respect unequal actual bin durations.
+    assert model.chosen_margin(np.array([[0.,0.],[10.,0.]]),np.array([0.,.01,.04]),.04,0)/.04==pytest.approx(7.5)
     with pytest.raises(ValueError):model.chosen_margin(rates,bounds,.05,-1)
 
 

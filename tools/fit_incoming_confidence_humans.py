@@ -67,7 +67,10 @@ def add_features(bank,views,native):
                     cache[key]=(rates,bounds)
                 rates,bounds=cache[key]
                 if 'input_mean_hz' in row:
-                    np.testing.assert_allclose(rates.mean(axis=0),row['input_mean_hz'],rtol=1e-10,atol=1e-10)
+                    # Rounded30-bin boundaries alternate durations on the.1ms
+                    # grid. Native means use elapsed-time weights, not the mean
+                    # of30 bins with artificially equal durations.
+                    np.testing.assert_allclose(np.average(rates,axis=0,weights=np.diff(bounds)),row['input_mean_hz'],rtol=1e-10,atol=1e-10)
                 updated['incoming_chosen_margin_hzs']=model.chosen_margin(rates,bounds,row['L_s'],int(row['choice']))
             else:updated['incoming_chosen_margin_hzs']=None
             result.append(updated)
