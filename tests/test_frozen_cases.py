@@ -73,3 +73,13 @@ def test_shared_prefix_rejects_different_lower_weights_and_detects_extraction_mu
     with torch.no_grad():second.conv1.weight[0,0,0,0]+=1.
     with pytest.raises(ValueError):extractor.verify_weights_unchanged()
     with pytest.raises(ValueError):SharedFrozenExtractor(dict(first=first,second=second))
+
+
+def test_physical_threshold_changes_cannot_hide_behind_an_unchanged_weight_hash():
+    torch.set_num_threads(1)
+    model=IncomingMassVisionModel().eval();model.configure_channel_thresholds(fraction=.5)
+    extractor=SharedFrozenExtractor(dict(physical=model))
+    before=state_sha256(model)
+    model.conv3_channel_thresholds[0]*=.5
+    assert state_sha256(model)==before
+    with pytest.raises(ValueError,match='activation'):extractor.verify_weights_unchanged()

@@ -98,7 +98,7 @@ def _event_lines(event):
         line = line.strip()
         if line:
             prefix = "[stderr] " if stream == "stderr" else ""
-            structured = line.startswith(("VISION_GPU ", "VISION_TRAIN ", "RESEARCH_AUDIT ", "WANG_GPU ", "WANG_PROGRESS ", "WANG_STAGE ", "WANG_FINISHED "))
+            structured = line.startswith(("VISION_GPU ", "VISION_TRAIN ", "VISION_CACHE ", "RESEARCH_AUDIT ", "WANG_GPU ", "WANG_PROGRESS ", "WANG_STAGE ", "WANG_FINISHED "))
             yield prefix + safe_message(line, max_length=2048 if structured else 260)
 
 

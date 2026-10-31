@@ -92,12 +92,19 @@ class SharedFrozenExtractor:
         first = next(iter(self.models.values()))
         self.prefix = first
         self.initial_parameters = {name: state_sha256(m) for name, m in self.models.items()}
+        self.initial_activation = {name: self.activation_signature(m) for name, m in self.models.items()}
         common = [layer_hash(first, i) for i in (1, 2)]
         for model in self.models.values():
             if ([layer_hash(model, i) for i in (1, 2)] != common
                     or (model.conv1_t, model.conv2_t) != (first.conv1_t, first.conv2_t)
                     or model.conv3.weight.device != first.conv3.weight.device):
                 raise ValueError('Cases cannot share different lower weights/thresholds/devices')
+
+    @staticmethod
+    def activation_signature(model):
+        values=getattr(model,'conv3_channel_thresholds',None)
+        digest=None if values is None else hashlib.sha256(values.detach().cpu().numpy().tobytes()).hexdigest()
+        return (float(model.conv1_t),float(model.conv2_t),float(model.conv3_t),digest)
 
     @torch.no_grad()
     def __call__(self, spikes, *, verify_full_paths=False):
@@ -126,4 +133,6 @@ class SharedFrozenExtractor:
     def verify_weights_unchanged(self):
         if {name: state_sha256(m) for name, m in self.models.items()} != self.initial_parameters:
             raise ValueError('Frozen sensory weights changed during extraction')
+        if {name:self.activation_signature(m) for name,m in self.models.items()}!=self.initial_activation:
+            raise ValueError('Frozen physical activation changed during extraction')
         return True

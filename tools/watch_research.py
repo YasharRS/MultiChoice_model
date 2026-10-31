@@ -86,7 +86,9 @@ def enrich(row,entry,now):
         intervention='physical channel thresholds from initial masses' if variant=='incoming_mass_threshold' else 'shrink-only synaptic budget'
         row['role']=f"{entry['job']['tasks'][0]} R-STDP + {intervention}; Conv1/2 fixed; human fit pending"
     if variant=='multiwinner_class_modulated':
-        row['role']='3class k8 class-modulated additive STDP; fixed physical channel thresholds; human fit pending'
+        row['role']=entry['job']['tasks'][0]+' k8 class-modulated additive STDP; fixed physical channel thresholds; human fit pending'
+    if entry['job'].get('stage')=='research_frozen_case_cache':
+        row['role']=entry['job']['tasks'][0]+' frozen Conv3: original / threshold-only / trained; no learning'
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     if entry['job'].get('joint_search'):row['role']='Optimize 6 Wang parameters + input gain/contrast/duration; TRAIN connectors fixed'
     if entry['job'].get('controlled_coupling'):row['role']='Compare frozen connectors / input duration and strength; original full Wang fixed'
@@ -104,6 +106,9 @@ def enrich(row,entry,now):
         row['role']=(f"{entry['job']['n_choices']}-choice {kind} Wang; {coverage['native_repeats_per_image']} paths/image; "
             f"shard {coverage['shard_index']+1}/{coverage['shard_count']} ({scope})")
         if entry['job'].get('native_execution')=='two_gpu_repeated_v1':row['role']+='; two-device backend'
+        if entry['job'].get('kernel_repeated_comparison'):
+            setting=repeated['candidates'][0]
+            row['role']+=' | '+entry['job']['component']+' '+setting['evidence_case']+f" gain{setting['gain']:g}"
     row['gpu']=None;row['stage_line']='Waiting for progress logs';row['progress_history']=[]
     for line in retained_lines(entry)+row.get('all_lines',row.get('lines',[])):
         if line.startswith(('VISION_GPU ','WANG_GPU ')):
@@ -111,7 +116,7 @@ def enrich(row,entry,now):
                 sample=json.loads(line.split(' ',1)[1])
                 if sample.get('ref')==entry['job']['kernel_slug'] and sample.get('version_number')==1 and (not row['gpu'] or sample.get('measured_at','')>=row['gpu'].get('measured_at','')):row['gpu']=sample
             except ValueError:pass
-        if line.startswith(('VISION_TRAIN ','RESEARCH_AUDIT ','WANG_PROGRESS ','WANG_STAGE ')):
+        if line.startswith(('VISION_TRAIN ','VISION_CACHE ','RESEARCH_AUDIT ','WANG_PROGRESS ','WANG_STAGE ')):
             try:
                 p=json.loads(line.split(' ',1)[1])
                 if p.get('measured_at') and type(p.get('batches_done')) is int and type(p.get('batches_total')) is int:
