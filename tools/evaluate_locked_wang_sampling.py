@@ -67,7 +67,7 @@ def evaluate(lock_path, bank_path, component, human_root, output):
         raise ValueError('Original locked R1 calibration score no longer reconstructs')
     native = make_native(rows, k)
     measured = score(target, native, part['calibration'])
-    descriptive_rows = descriptive(human, native, part['calibration'])
+    descriptive_rows, _ = descriptive(human, native, part['calibration'])
     null = null_loss(target, fit_null(human)); null['time_quantile'] = (null['DT_quantile'] + null['RT_quantile']) / 2
     eligible = entry['threshold_eligibility'][entry['locked_candidate']['id']][str(entry['decision_readout']['threshold_hz'])]
     result = dict(schema='frozen_observer_fresh_native_sampling_v1',
