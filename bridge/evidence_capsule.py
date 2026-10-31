@@ -25,19 +25,23 @@ class EvidenceCapsule:
                 mapping=self.root/case['mapping_relative_path']
                 if len(case['mapping_sha256'])!=64 or any(c not in '0123456789abcdef' for c in case['mapping_sha256']):raise ValueError('Invalid archived mapping digest')
             meta=json.loads(self.bound(mapping.relative_to(self.root).with_suffix('.json').as_posix(),case['mapping_metadata_sha256']).read_text())
-            expected='spike_evidence_mapping_v1' if name=='original' else 'causal_temporal_spike_mapping_v1' if case['family']=='linear_temporal' else 'robust_spike_evidence_mapping_v1'
+            calibrated=case['family']=='causal_calibrated_linear'
+            expected='spike_evidence_mapping_v1' if name=='original' else 'causal_calibrated_spike_mapping_v1' if calibrated else 'causal_temporal_spike_mapping_v1' if case['family']=='linear_temporal' else 'robust_spike_evidence_mapping_v1'
             if (meta['schema']!=expected or meta['npz_sha256']!=case['mapping_sha256'] or tuple(meta['classes'])!=self.classes or
                 meta['positive_scale95']!=case['positive_scale95'] or meta['family']!=case['family'] or meta['representation']!=case['representation'] or
                 meta.get('temporal',False)!=case.get('temporal',False)):
                 raise ValueError('Sensory model metadata differs')
             if name!='original':
-                by_case=self.locked_selection.get('schema')=='locked_activation_case_selection_v1'
+                by_case=self.locked_selection.get('schema') in ('locked_activation_case_selection_v1','locked_causal_train_selection_v1')
                 selected=self.locked_selection['selection'][task].get(name if by_case else case['family'])
                 if (selected is None or selected['model_sha256']!=case['mapping_sha256'] or selected['threshold']!=case['threshold'] or
                     selected['mode']!=case['drive_mode'] or meta['fit_manifest']['drive_mode']!=case['drive_mode'] or
                     meta['fit_manifest']['training_data']!='clean_and_noisy_visual_TRAIN_only'):
                     raise ValueError('Mapping differs from locked noisy TRAIN choice')
                 if by_case and (selected['metadata_sha256']!=case['mapping_metadata_sha256'] or selected['family']!=case['family'] or selected['representation']!=case['representation']):raise ValueError('Case-specific mapping metadata differs')
+                if calibrated and (self.locked_selection.get('schema')!='locked_causal_train_selection_v1' or
+                    any(selected.get(key)!=case.get(key) or meta['fit_manifest'].get(key)!=case.get(key) for key in ('class_rms_beta','time_power'))):
+                    raise ValueError('Causal calibration differs from its visual TRAIN lock')
             self.arrays[name]={}
             for split,entry in case['splits'].items():
                 if split not in ('test_clean','test_noisy'):raise ValueError('Unknown sensory split')

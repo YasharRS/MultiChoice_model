@@ -12,6 +12,7 @@ from behavioral.research.connector_plan import make_plan
 from bridge.evidence_capsule import EvidenceCapsule
 from bridge.augmented_evidence import RobustEvidenceModel
 from bridge.temporal_evidence import TemporalEvidenceModel
+from bridge.causal_calibration import CausalCalibratedEvidenceModel
 from bridge.threshold_data import load_threshold_cache
 from bridge.activation_data import load_activation_test
 from decision.config import WangConfig
@@ -49,7 +50,8 @@ def sensory_reconstruction(job,capsule):
     for name,entry in local.cases.items():
         published=capsule.cases[name];require(all(entry[key]==published[key] for key in entry),'Portable mapping/evidence metadata changed')
         path=origin.parent/entry['mapping_relative_path']
-        model=original if name=='original' else (TemporalEvidenceModel if entry['family']=='linear_temporal' else RobustEvidenceModel).load(path)
+        loader=CausalCalibratedEvidenceModel if entry['family']=='causal_calibrated_linear' else TemporalEvidenceModel if entry['family']=='linear_temporal' else RobustEvidenceModel
+        model=original if name=='original' else loader.load(path)
         for split in ('test_clean','test_noisy'):
             if name=='original':arrays={n:a[split] for n,a in old['arrays'].items()};samples=old['samples'][split]
             elif metadata.get('sensory_family')=='frozen_gray_activation':

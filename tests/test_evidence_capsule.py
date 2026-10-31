@@ -118,3 +118,18 @@ def test_explicit_case_locks_keep_multiple_models_of_one_family_distinct(tmp_pat
     lock['selection']['3class']['second']['metadata_sha256']=case['mapping_metadata_sha256']
     write(tmp_path/'visual_train_selection.json',lock);m['selection_sha256']=sha(tmp_path/'visual_train_selection.json');write(tmp_path/'manifest.json',m)
     with pytest.raises(ValueError,match='metadata differs'):load(tmp_path)
+
+
+def test_causal_class_gains_and_time_envelope_must_match_the_frozen_train_lock(tmp_path):
+    m=fixture(tmp_path);case=m['tasks']['3class']['cases']['robust-linear'];path=tmp_path/'mapping.json'
+    meta=json.loads(path.read_text());meta.update(schema='causal_calibrated_spike_mapping_v1',family='causal_calibrated_linear')
+    meta['fit_manifest'].update(class_rms_beta=.5,time_power=2.)
+    write(path,meta);case.update(family=meta['family'],class_rms_beta=.5,time_power=2.,mapping_metadata_sha256=sha(path))
+    lock=dict(schema='locked_causal_train_selection_v1',test_used_for_selection=False,human_outcomes_used=False,
+        selection={'3class':{'robust-linear':dict(model_sha256=case['mapping_sha256'],metadata_sha256=case['mapping_metadata_sha256'],
+            threshold=case['threshold'],mode=case['drive_mode'],family=case['family'],representation=case['representation'],class_rms_beta=.5,time_power=2.)}})
+    write(tmp_path/'visual_train_selection.json',lock);m['selection_sha256']=sha(tmp_path/'visual_train_selection.json');write(tmp_path/'manifest.json',m)
+    assert load(tmp_path).cases['robust-linear']['time_power']==2.
+    lock['selection']['3class']['robust-linear']['time_power']=1.
+    write(tmp_path/'visual_train_selection.json',lock);m['selection_sha256']=sha(tmp_path/'visual_train_selection.json');write(tmp_path/'manifest.json',m)
+    with pytest.raises(ValueError,match='Causal calibration differs'):load(tmp_path)
