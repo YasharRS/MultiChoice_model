@@ -21,6 +21,7 @@ from behavioral.pilot.comparison import fit_null,null_loss,neural_summary
 from behavioral.research.calibration import score
 from behavioral.research.selected_report import descriptive
 from tools.benchmark_human_image_relations import matrices,rho,centered,FIELDS
+from tools.audit_decision_readout_support import support
 
 
 def check_r3(rows):
@@ -99,6 +100,8 @@ def audit(human_root,bank_path,fit_root,output):
         if len(images)!=len({(r['source_id'],r['noise_level']) for r in rows}):raise ValueError('An image was omitted or appeared in two held-out folds')
         models[physical]=dict(confidence=case['confidence'],setting=case['setting'],threshold_hz=case['threshold_hz'],
             cv=case['aggregate'],relationships=relationships(images),images=images,by_noise=neural_summary(rows,k),
+            native_readout_support=support(rows,case['setting']['window_ms']*case['setting']['readout_gate_fraction']/1000,
+                                           case['setting']['readout_margin_hz']),
             images_without_unique_choices=sum(not r['model']['unique'] for r in images))
     result=dict(schema='paired_intrinsic_R3_source_heldout_patterns_v1',status='complete',task=task,models=models,
         null_cv={m:float(np.mean([r[m] for r in nulls])) for m in metrics},
