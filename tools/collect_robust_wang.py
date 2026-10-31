@@ -233,7 +233,7 @@ def verify(job,saved,root,output):
 
 
 def collect(jobs,state,output):
-    jobs,state,output=map(Path,(jobs,state,output))
+    jobs,state,output=map(lambda p:Path(p).resolve(),(jobs,state,output))
     if output.exists():raise FileExistsError('Keep native verification immutable')
     manifest=read(jobs);deployment=read(state);require(manifest['run_id']==deployment['run_id'],'Deployment differs');output.mkdir(parents=True)
     cohort={j['cohort_sha256'] for j in manifest['jobs']};require(len(cohort)==1,'Human cohorts differ')
