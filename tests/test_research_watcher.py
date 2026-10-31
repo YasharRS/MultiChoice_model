@@ -68,6 +68,21 @@ def test_combined_view_chooses_active_exact_versions_and_ignores_rejected_submis
     assert all(e['job']['job'] not in ('invalid-bool','rejected-title') for e in selected)
 
 
+def test_two_active_notebooks_on_one_account_are_both_polled_and_retained(tmp_path,monkeypatch):
+    root=tmp_path/'repo'
+    fixture(root,'first-active','yshahir',stamp='2026-10-30T00:00:00Z')
+    fixture(root,'second-active','yshahir',stamp='2026-10-30T00:01:00Z')
+    fixture(root,'last-completed','yshahir',status='COMPLETE',stamp='2026-10-30T00:02:00Z')
+    seen=[]
+    def poll(job,saved,lines):
+        seen.append(job['job'])
+        return dict(account=job['account'],job=job['job'],version=1,status=saved['status'],all_lines=[])
+    monkeypatch.setattr(watch,'poll_one',poll)
+    value=watch.snapshot('round',root)
+    assert set(seen)=={'first-active','second-active','last-completed'}
+    assert len([r for r in value['rows'] if r['status']=='RUNNING'])==2
+
+
 def test_gpu_requires_fresh_measurement_of_exact_notebook_and_version(tmp_path):
     root=tmp_path/'repo';job,state=fixture(root,'active','yshahir')
     entry=dict(job=job,state_path=state)
@@ -118,6 +133,17 @@ def test_familiar_entrypoint_routes_research_before_old_wang_history(tmp_path,mo
     monkeypatch.setattr(watch,'loop',lambda round_id,args,root:calls.append(round_id) or 0)
     monkeypatch.setattr(integrated,'_prefer_wang',lambda args:(_ for _ in ()).throw(AssertionError('Old Wang history must not override active research')))
     assert integrated.main(['--once','--plain'])==0 and calls==['round']
+
+
+def test_default_view_follows_new_round_but_explicit_round_stays_pinned(tmp_path,monkeypatch):
+    seen=[]
+    monkeypatch.setattr(watch,'latest_round',lambda root:'new')
+    monkeypatch.setattr(watch,'snapshot',lambda rid,root,memory:seen.append(rid) or {})
+    monkeypatch.setattr(watch,'render',lambda value,plain:None)
+    args=SimpleNamespace(plain=True,once=True,interval=30,follow_latest_research=True)
+    assert watch.loop('old',args,tmp_path)==0 and seen==['new']
+    args.follow_latest_research=False
+    assert watch.loop('old',args,tmp_path)==0 and seen==['new','old']
 
 
 def test_long_training_progress_remains_parseable_and_credentials_are_redacted():

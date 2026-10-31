@@ -836,7 +836,9 @@ def main(argv=None):
         else:
             try:research_round=watch_research.latest_round(ROOT)
             except ValueError:pass
-        if research_round:return watch_research.loop(research_round,args,ROOT)
+        if research_round:
+            args.follow_latest_research=not bool(args.jobs)
+            return watch_research.loop(research_round,args,ROOT)
         if _prefer_wang(args):
             return _wang_integrated_loop(args, tz)
         if args.plain:

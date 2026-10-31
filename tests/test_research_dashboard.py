@@ -122,3 +122,53 @@ def test_links_and_directory_actions_are_restricted_to_the_viewer_scope(tmp_path
     assert len(opened)==1
     assert ui.managed(tmp_path/'private',root) is None
     assert ui.managed(root.parent/'work/results',root) is not None
+
+
+def test_overview_keeps_all_accounts_and_ended_workers_distinct_from_live_measurements():
+    v,now=fixture()
+    rendered=text(v,now,overview=True)
+    assert all(account in rendered for account in ui.ACCOUNTS)
+    assert '85% LIVE' in rendered and 'Ended; no active run' in rendered
+    assert '[4] thisisyrs' in rendered and 'ALL FOUR ACCOUNTS' in rendered
+    assert 'Historical sample only' not in rendered
+    for row in v['rows'][:2]:row['status']='COMPLETE'
+    v['context']['research_stage']=dict(evidence_status='prepared_not_submitted',visual_status='complete_verified')
+    rendered=text(v,now,overview=True)
+    assert 'No tracked notebook is currently running.' in rendered
+    assert 'NOT SUBMITTED' in rendered and '85% LIVE' not in rendered
+    assert 'TRAIN connector review complete' in rendered
+    narrow=text(v,now,width=80,height=34,overview=True)
+    assert 'NOT SUBMITTED' in narrow and 'No tracked notebook is currently running' in narrow
+    assert '[4] thisisyrs' in narrow and 'does not stop Kaggle' in narrow
+
+
+def test_overview_read_failure_never_claims_no_notebooks_are_running():
+    v,now=fixture()
+    for row in v['rows']:row['status']='READ_ERROR'
+    rendered=text(v,now,overview=True)
+    assert 'activity is unconfirmed' in rendered
+    assert 'No tracked notebook is currently running' not in rendered
+
+
+def test_new_submitted_causal_stage_does_not_keep_the_local_not_submitted_banner():
+    v,now=fixture();v['context']['research_stage']=dict(evidence_status='prepared_not_submitted')
+    v['rows'][0]['job_spec']['controlled_coupling_design']='causal_train_v1'
+    assert 'NOT SUBMITTED' not in text(v,now,overview=True)
+
+
+def test_overview_number_keys_open_each_account_including_historical_fourth(tmp_path,monkeypatch):
+    v,now=fixture();opened=[]
+    v['rows'][3]['url']='https://www.kaggle.com/code/thisisyrs/previous'
+    monkeypatch.setattr(ui.webbrowser,'open',lambda url:opened.append(url))
+    ui.open_action('4',v,tmp_path/'repo',overview=True)
+    assert opened==['https://www.kaggle.com/code/thisisyrs/previous']
+    assert '[4] thisisyrs' in text(v,now,width=80,height=34,overview=True)
+
+
+def test_artifact_view_counts_only_available_files_and_does_not_invent_weights():
+    v,now=fixture();v['rows'][0]['artifact_details']=dict(bytes=1024,categories=ui.artifact_categories([
+        dict(name='population_activity.npz'),dict(name='input_model.npz'),dict(name='report.json')]))
+    v['rows'][0]['backup']=dict(downloaded_files=3,available_files=3,backup_complete=True)
+    rendered=text(v,now,artifacts=True)
+    assert '3/3 files' in rendered and 'Weights / models: 1' in rendered
+    assert 'Activity / features: 1' in rendered and 'do not retrain convolution weights' in rendered

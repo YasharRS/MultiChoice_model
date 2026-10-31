@@ -23,6 +23,7 @@ from tools.watch_kaggle_vision import monitor_timezone,safe_message
 
 ACTIVE={'RUNNING','QUEUED'}
 COLORS={'RUNNING':'bright_cyan','QUEUED':'yellow','COMPLETE':'green','ERROR':'red','READ_ERROR':'yellow','IDLE':'dim'}
+ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 
 
 def timestamp(value):
@@ -81,6 +82,12 @@ def attach_context(value,root):
     if current.get('status')=='complete_verified':report_path,report,report_kind=current_path,current,'coupling'
     context=dict(focus_run_id=focus,history=history,fit_report=report,fit_report_kind=report_kind,
         result_directory=str(report_path.parent) if report_path else None,backup_directory=None)
+    followup=continuation.get('visual_evidence_followup',{})
+    folder=managed(followup.get('path'),root)
+    preparation=read_json(folder/'evidence_bank/preparation.json') if folder else {}
+    context['research_stage']=dict(name=continuation.get('active_stage',''),
+        visual_status=followup.get('status'),evidence_status=preparation.get('status'),
+        human_goal_complete=continuation.get('goal_complete') is True)
     for row in value['rows']:
         if report_kind=='coupling' and row.get('job_spec',{}).get('run_id')==continuation.get('controlled_coupling',{}).get('run_id'):
             row['human_comparison_stage']='reviewed_not_promoted'
@@ -91,13 +98,119 @@ def attach_context(value,root):
         verified=sum(f.get('backup_status') in ('downloaded','verified') for f in inventory.get('files',[]))
         row['artifact_details']=dict(bytes=inventory.get('downloaded_bytes',sum(f.get('downloaded_bytes',0) for f in inventory.get('files',[]))),
             verified_files=verified,log_retained=bool(inventory.get('live_log_backup',{}).get('manifest_path')),
-            errors=[safe_message(str(e)) for e in inventory.get('errors',[])][:2])
+            errors=[safe_message(str(e)) for e in inventory.get('errors',[])][:2],
+            categories=artifact_categories(inventory.get('files',[])))
         proof=read_json(folder/'verified/comparison.json')
         found=[e for e in proof.get('jobs',[]) if e.get('ref')==row['job_spec']['kernel_slug'] and e.get('version')==row.get('version')]
         row['native_validation']=found[0] if len(found)==1 else {}
         if row['job_spec'].get('run_id')==focus:context['backup_directory']=str(folder)
     value['context']=context
     return value
+
+
+def artifact_categories(files):
+    """Summarize published files; never imply a missing checkpoint was trained."""
+    counts={}
+    for item in files:
+        name=str(item.get('name','')).lower()
+        kind=('Weights / models' if name.endswith(('.net','.pth','.pt','.joblib','.pkl')) or
+              ('model' in name and name.endswith('.npz')) else
+              'Activity / features' if name.endswith(('.npz','.npy','.bin')) else
+              'Figures' if name.endswith(('.png','.svg','.gif','.jpg','.pdf')) else
+              'Reports / tables' if name.endswith(('.json','.csv','.md','.html','.zip')) else 'Logs / other')
+        counts[kind]=counts.get(kind,0)+1
+    return counts
+
+
+def account_rows(value):
+    """Stable account order, including completed and historical failed runs."""
+    rows=[]
+    for account in ACCOUNTS:
+        candidates=[r for r in value['rows'] if r.get('account')==account]
+        row=next((r for r in candidates if r.get('status') in ACTIVE),candidates[0] if candidates else None)
+        rows.append(row or dict(account=account,status='IDLE',job_spec={},url='',version=None))
+    return rows
+
+
+def overview_panel(value,now,width,height=42):
+    compact=width<110
+    table=Table(box=box.SIMPLE_HEAVY,expand=True,padding=(0,1))
+    headings=('Account','State / batches','GPU','Backup') if compact else ('Account / last notebook','Kaggle / progress','GPU measurement','Saved outputs')
+    for index,label in enumerate(headings):
+        table.add_column(label,ratio=(3,3,2,2)[index] if compact else (3 if index==0 else 2),overflow='fold')
+    for number,row in enumerate(account_rows(value),1):
+        status=row.get('status','UNKNOWN');spec=row.get('job_spec',{})
+        ref=spec.get('kernel_slug','');name=ref.split('/',1)[-1]
+        title=Text(f'[{number}] '+row['account'],style='bold bright_cyan')
+        if safe_url(row.get('url')):title.stylize('link '+row['url'])
+        subtitle=(name or 'No submitted notebook') if width>=110 else (
+            str(spec['n_choices'])+' choices' if spec.get('n_choices') else 'CPU audit' if not spec.get('gpu_required',True) else 'Last notebook' if name else 'No notebook')
+        if len(subtitle)>43:subtitle=subtitle[:40]+'...'
+        title.append('\n'+subtitle,style='dim')
+        if row.get('version'):title.append(f" / v{row['version']}",style='dim')
+        label=Text(status,style=COLORS.get(status,'white'))
+        if not compact and status in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED'):
+            label.append('\nEnded; no active run',style='dim')
+        elif status=='READ_ERROR':label.append('\nStatus unknown' if compact else '\nCurrent status unknown',style='yellow')
+        p=progress(row)
+        if p:label.append(f"\n{p['done']}/{p['total']} "+('verified' if compact and p['source']=='verified_raw' else 'batches' if compact else f"batches ({p['percent']:.0f}%)"),style='dim')
+        samples=gpu_rows(row,now);live=[x for x in samples if x['fresh']]
+        gpu=Text()
+        if not spec.get('gpu_required',True):gpu.append('CPU only' if compact else 'CPU notebook',style='dim')
+        elif live:
+            for item in live:
+                d=item['device'];pct=d.get('utilization_percent')
+                gpu.append(f"GPU{d.get('index','?')} {pct if pct is not None else '?'}% LIVE\n",style='green')
+                if not compact:gpu.append(size(d.get('memory_used_bytes'))+' VRAM\n',style='dim')
+        elif samples:
+            gpu.append('Not live\n' if compact else 'Historical sample only\n',style='dim')
+            gpu.append(('Last ' if compact else '')+duration(samples[-1]['age'])+('' if compact else ' ago; not live'),style='yellow')
+        else:gpu.append('No sample' if compact else 'No utilization sample',style='dim')
+        if not compact and status in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED'):gpu.append('\nWorker ended',style='dim')
+        backup=row.get('backup',{});total=backup.get('available_files',0);done=backup.get('downloaded_files',0)
+        saved=Text(f'{done}/{total}'+('' if compact else ' files') if total else 'Not published yet' if status in ACTIVE else 'No inventory',
+            style='green' if total and backup.get('backup_complete') else 'yellow')
+        if total:saved.append('\n'+size(row.get('artifact_details',{}).get('bytes')),style='dim')
+        if not compact and p and p['source']=='verified_raw':saved.append('\nNative activity verified',style='green')
+        table.add_row(title,label,gpu,saved)
+    stage=value.get('context',{}).get('research_stage',{})
+    active=sum(r.get('status') in ACTIVE for r in value['rows'])
+    unknown=sum(r.get('status')=='READ_ERROR' for r in value['rows'])
+    message=(f'{active} tracked notebook(s) active.' if active else 'No tracked notebook is currently running.' if not unknown else
+             'Live status could not be read for every account; activity is unconfirmed.')
+    note=Text(message,style='bold bright_cyan' if active else 'bold yellow')
+    causal_submitted=any(r.get('job_spec',{}).get('controlled_coupling_design')=='causal_train_v1' and r.get('version') for r in value['rows'])
+    if stage.get('evidence_status')=='prepared_not_submitted' and not causal_submitted:
+        note.append('\nNext connector: NOT SUBMITTED.' if compact else '\nNext connector evidence: prepared locally; NOT SUBMITTED to Kaggle.',style='yellow')
+    elif stage.get('name'):
+        note.append('\nProject stage: '+stage['name'].replace('_',' '),style='white')
+    if stage.get('visual_status')=='complete_verified':
+        note.append('\nTRAIN connector review complete.' if compact else '\nTRAIN connector review complete. This is separate from Wang simulation and human fitting.',style='dim')
+    body=[table,note]
+    if not compact and height>=46:
+        pipeline=Table(box=box.SIMPLE,expand=True,padding=(0,1))
+        for heading in ('Research step','Status','Meaning'):pipeline.add_column(heading)
+        pipeline.add_row('1. SNN / Conv1-3','Frozen','Saved vision weights are reused; no new SNN training.')
+        visual_label='Verified' if stage.get('visual_status')=='complete_verified' else 'See CPU records'
+        pipeline.add_row('2. Connector / TRAIN',visual_label,'Visual evidence review; separate from human-fit results.')
+        pipeline.add_row('3. Wang simulation','ACTIVE' if active else 'Awaiting next submission' if stage.get('evidence_status')=='prepared_not_submitted' and not causal_submitted else 'See exact versions above','Full spiking circuits; progress and GPU use come from worker logs.')
+        pipeline.add_row('4. Human fit','Not accepted' if not stage.get('human_goal_complete') else 'See reviewed report','Last verified comparison below; it is not a score for an unrun model.')
+        body.append(pipeline)
+    return Panel(Group(*body),title='ALL FOUR ACCOUNTS / exact submitted versions',border_style='cyan',padding=(0,1))
+
+
+def artifacts_panel(value,height):
+    table=Table(box=box.SIMPLE,expand=True)
+    for label in ('Account','Published / saved','Contents','Local verification'):table.add_column(label,overflow='fold')
+    for row in account_rows(value):
+        b=row.get('backup',{});d=row.get('artifact_details',{});n=b.get('available_files',0)
+        categories='\n'.join(f'{kind}: {count}' for kind,count in d.get('categories',{}).items())
+        table.add_row(row['account'],f"{b.get('downloaded_files',0)}/{n} files\n{size(d.get('bytes'))}" if n else 'Awaiting publication',
+            categories or 'No inventory available',Text('Backup complete' if b.get('backup_complete') else 'Backup pending',
+            style='green' if b.get('backup_complete') else 'yellow'))
+    return Panel(Group(table,Text('Published files only. B opens the latest backup folder; F opens reviewed results.\n'
+        'Frozen SNN checkpoints are inputs; these Wang runs do not retrain convolution weights.',style='dim')),
+        title='OUTPUTS / downloaded inventories',border_style='green')
 
 
 def current_rows(value):
@@ -291,7 +404,7 @@ def cpu_panel(value,height):
         title='LOCAL CPU / saved progress',border_style='blue')
 
 
-def build_dashboard(value,*,width=150,height=42,now=None,details=False,history=False,logs=False,cpu=False,refreshing=False,error=None,selected_task=0):
+def build_dashboard(value,*,width=150,height=42,now=None,details=False,history=False,logs=False,cpu=False,overview=False,artifacts=False,refreshing=False,error=None,selected_task=0):
     now=now or datetime.now(timezone.utc);local=now.astimezone(monitor_timezone('Asia/Tehran'));active=current_rows(value)
     layout=Layout();header=Table.grid(expand=True);header.add_column(ratio=1);header.add_column(justify='right')
     header.add_row(Text('VISION → WANG → HUMAN BEHAVIOR',style='bold bright_cyan'),Text(local.strftime('%H:%M:%S Tehran'),style='bold'))
@@ -299,16 +412,18 @@ def build_dashboard(value,*,width=150,height=42,now=None,details=False,history=F
     header.add_row(Text(f"Round {value['round_id']}  |  {n} {'active' if width<105 else 'tracked active notebooks'}",style='white'),Text('Refreshing…' if refreshing else 'Human fit: NOT ACCEPTED',style='cyan' if refreshing else 'yellow'))
     if error:header.add_row(Text(safe_message(str(error)),style='yellow'),Text('Last snapshot retained',style='yellow'))
     accounts=Table.grid(expand=True,padding=(0,1))
-    for _ in value['rows']:accounts.add_column(ratio=1)
+    for _ in ACCOUNTS:accounts.add_column(ratio=1)
     account_cells=[]
-    for r in value['rows']:
+    for r in account_rows(value):
         is_current=r in active;label=r.get('status','UNKNOWN') if is_current else 'No active tracked job' if width>=120 else 'No active job'
         account_cells.append(Text(r['account']+'\n'+label,style=COLORS.get(r.get('status')) if is_current else 'dim'))
     accounts.add_row(*account_cells)
     pagesize=2 if width>=105 else 1
     offset=pagesize*(selected_task%math.ceil(len(active)/pagesize)) if active else 0
     visible=[dict(r,display_index=i+1) for i,r in enumerate(active) if offset<=i<offset+pagesize]
-    if cpu:main=cpu_panel(value,height)
+    if overview:main=overview_panel(value,now,width,height)
+    elif artifacts:main=artifacts_panel(value,height)
+    elif cpu:main=cpu_panel(value,height)
     elif details:main=conditions(visible)
     elif history:
         table=Table(box=box.SIMPLE,expand=True);[table.add_column(x) for x in ('Account','Notebook / exact version','Saved status')]
@@ -321,18 +436,22 @@ def build_dashboard(value,*,width=150,height=42,now=None,details=False,history=F
         main.split_row(*[Layout(p) for p in panels])
     else:main=Panel('No tracked active jobs in this research round. Saved results and history remain available.',title='KAGGLE',border_style='blue')
     last=age(value.get('updated_at').isoformat() if isinstance(value.get('updated_at'),datetime) else value.get('updated_at'),now)
-    footer=Text(f"Q quit  1-4 notebook  Tab next ({offset+1 if active else 0}-{offset+len(visible)}/{len(active)})  D setup  L logs  H history\n",style='bold')
-    footer.append('C CPU  B backup  F results  R refresh · snapshot '+duration(last)+' ago\n',style='dim')
-    footer.append('Closing this viewer does not stop Kaggle. GPU LIVE only if fresh.',style='dim')
+    paging=f" ({offset+1 if active else 0}-{offset+len(visible)}/{len(active)})" if not overview and not artifacts else ''
+    footer=Text('O overview  N runs  A outputs  L logs  C CPU  H history  D setup\n',style='bold')
+    footer.append('1-4 open  Tab next'+paging+'  B backup  F results  R refresh  Q quit\n',style='dim')
+    footer.append('Snapshot '+duration(last)+' ago · Closing this viewer does not stop Kaggle.',style='dim')
     fit_height=7 if height>=40 else 6
-    layout.split_column(Layout(Panel(header,border_style='cyan',padding=(0,1)),size=5 if error else 4),
-        Layout(Panel(accounts,border_style='grey35',padding=(0,1)),size=4),Layout(main,ratio=1,minimum_size=12),
-        Layout(fit_panel(value,compact=height<40 or width<110),size=fit_height),Layout(footer,size=3))
+    sections=[Layout(Panel(header,border_style='cyan',padding=(0,1)),size=5 if error else 4)]
+    if not overview and not artifacts:sections.append(Layout(Panel(accounts,border_style='grey35',padding=(0,1)),size=4))
+    sections.append(Layout(main,ratio=1,minimum_size=12))
+    if not artifacts:sections.append(Layout(fit_panel(value,compact=height<40 or width<110),size=fit_height))
+    sections.append(Layout(footer,size=3))
+    layout.split_column(*sections)
     return layout
 
 
-def open_action(key,value,root):
-    rows=current_rows(value)
+def open_action(key,value,root,overview=False):
+    rows=account_rows(value) if overview else current_rows(value)
     if key in ('1','2','3','4'):
         index=int(key)-1
         if index<len(rows) and safe_url(rows[index].get('url')):webbrowser.open(rows[index]['url'])
@@ -345,7 +464,7 @@ def open_action(key,value,root):
 def live_loop(fetch,args,root):
     """Network reads run in one background poll; the terminal never freezes."""
     console=Console(highlight=False,safe_box=True);pool=ThreadPoolExecutor(max_workers=1)
-    value=None;future=pool.submit(fetch);last_started=time.monotonic();error=None;details=False;history=False;logs=False;cpu=False;selected_task=0
+    value=None;future=pool.submit(fetch);last_started=time.monotonic();error=None;details=False;history=False;logs=False;cpu=False;overview=True;artifacts=False;selected_task=0
     placeholder=Panel('Connecting to the tracked Kaggle notebooks…',title='KAGGLE / LIVE RESEARCH',border_style='cyan')
     try:
         with Live(placeholder,console=console,screen=True,auto_refresh=False,vertical_overflow='crop') as live:
@@ -361,16 +480,14 @@ def live_loop(fetch,args,root):
                     import msvcrt
                     if msvcrt.kbhit():key=msvcrt.getwch().lower()
                 if key=='q':break
-                if key=='d':details=not details;history=False;logs=False;cpu=False
-                if key=='h':history=not history;details=False;logs=False;cpu=False
-                if key=='l':logs=not logs;details=False;history=False;cpu=False
-                if key=='c':cpu=not cpu;details=False;history=False;logs=False
-                if key=='\t':selected_task+=1
+                if key in ('o','n','a','d','h','l','c'):
+                    overview=key=='o';artifacts=key=='a';details=key=='d';history=key=='h';logs=key=='l';cpu=key=='c'
+                if key=='\t':selected_task+=1;overview=False;artifacts=False
                 if key=='r' and future is None:future=pool.submit(fetch);last_started=time.monotonic()
                 if value is not None:
-                    if key in ('1','2','3','4','b','f'):open_action(key,value,root)
+                    if key in ('1','2','3','4','b','f'):open_action(key,value,root,overview=overview or artifacts)
                     live.update(build_dashboard(value,width=console.width,height=console.height,details=details,history=history,logs=logs,cpu=cpu,
-                        refreshing=future is not None,error=error,selected_task=selected_task),refresh=True)
+                        overview=overview,artifacts=artifacts,refreshing=future is not None,error=error,selected_task=selected_task),refresh=True)
                 elif error:live.update(Panel('Waiting for a successful read. '+error,title='Connection issue',border_style='yellow'),refresh=True)
                 time.sleep(.5)
     except KeyboardInterrupt:pass

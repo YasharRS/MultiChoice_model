@@ -36,7 +36,11 @@ def pick(entries):
     selected=[]
     for account in ACCOUNTS:
         candidates=[e for e in entries if e['job']['account']==account]
-        if candidates:selected.append(max(candidates,key=lambda e:(e['saved'].get('status') in ACTIVE,e['stamp'])))
+        if not candidates:continue
+        latest=max(candidates,key=lambda e:e['stamp'])
+        # One account may have several workers. Never hide a second active run.
+        selected.extend(sorted([e for e in candidates if e['saved'].get('status') in ACTIVE or e is latest],
+            key=lambda e:e['stamp'],reverse=True))
     return selected
 
 
@@ -159,9 +163,12 @@ def snapshot(round_id,root=ROOT,memory=None):
             except Exception as exc:rows.append(dict(job=entry['job']['job'],account=entry['job']['account'],version=1,status='READ_ERROR',lines=[],url='',error=type(exc).__name__))
     if memory is not None:rows=memory.update(round_id,rows,now)
     rows=[enrich(row,entry,now) for row,entry in zip(rows,entries)]
-    by_account={row['account']:row for row in rows}
-    rows=[by_account.get(account,dict(account=account,job=account+'-idle',version=None,status='IDLE',role='No job assigned',
-        stage_line='No job assigned in this round',job_spec=dict(gpu_required=False),gpu_fresh=False,url='')) for account in ACCOUNTS]
+    ordered=[]
+    for account in ACCOUNTS:
+        matches=[row for row in rows if row['account']==account]
+        ordered.extend(matches or [dict(account=account,job=account+'-idle',version=None,status='IDLE',role='No job assigned',
+            stage_line='No job assigned in this round',job_spec=dict(gpu_required=False),gpu_fresh=False,url='')])
+    rows=ordered
     local=[]
     for task in ('3class','4class'):
         base=Path(root).parent/'work/iterative_human_fit'/round_id/'cpu'/task
@@ -270,17 +277,20 @@ def render(value,plain=False):
     from rich.console import Console
     from tools.research_dashboard import build_dashboard,attach_context
     console=Console(highlight=False,safe_box=True)
-    console.print(build_dashboard(attach_context(value,ROOT),width=console.width,height=max(console.height,36)))
+    console.print(build_dashboard(attach_context(value,ROOT),width=console.width,height=max(console.height,36),overview=True))
 
 def loop(round_id,args,root=ROOT):
     memory=SnapshotMemory()
+    def fetch():
+        current=latest_round(root) if getattr(args,'follow_latest_research',False) else round_id
+        return snapshot(current,root,memory)
     if not args.plain and not args.once:
         try:
             from tools.research_dashboard import live_loop,attach_context
-            return live_loop(lambda:attach_context(snapshot(round_id,root,memory),root),args,root)
+            return live_loop(lambda:attach_context(fetch(),root),args,root)
         except ImportError:pass
     while True:
-        started=time.monotonic();value=snapshot(round_id,root,memory)
+        started=time.monotonic();value=fetch()
         try:render(value,args.plain)
         except ImportError:render(value,True)
         if args.once:return 0
