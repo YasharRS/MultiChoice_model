@@ -1,8 +1,9 @@
 """Bounded, matched-readout human fitting of two actual intrinsic Wang circuits.
 
-The primary contrast fixes the causal readout at25Hz,5Hz dominance and a0.5
-availability gate for BOTH circuits. Only the common seven-parameter report
-layer is fitted locally. This exploratory R3 bank cannot pass R10 acceptance.
+The primary contrast holds25Hz and5Hz dominance fixed for BOTH circuits. One
+common availability gate is selected from the three registered views by mean
+coarse loss across both circuits, then held identical during refinement. This
+exploratory internal R3 bank cannot pass R10/full-image acceptance.
 """
 from __future__ import annotations
 import os
@@ -20,11 +21,29 @@ from decision.extended import ExtendedCircuit
 METRICS=('total','choice_jsd','DT_quantile','RT_quantile','time_quantile','confidence_quantile')
 
 
-def fixed_primary_rows(rows):
-    selected=[r for r in rows if r['threshold_hz']==25. and r['readout_margin_hz']==5. and r['readout_gate_fraction']==.5]
-    identities={r['setting']['physical_candidate_id'] for r in selected}
-    if len(identities)!=2 or 'paired-original' not in identities:raise ValueError('Both actual circuits with the same primary readout required')
-    return selected
+def shared_readout_shortlist(coarse):
+    """Never let a different gate masquerade as an intrinsic-parameter effect."""
+    by_gate={};identities=set()
+    for c in coarse['cases']:
+        if c.get('status')!='coarse_only' or 'aggregate' not in c:continue
+        setting=c['setting'];name=setting['physical_candidate_id'];identities.add(name)
+        if c['threshold_hz']!=25. or setting['readout_margin_hz']!=5.:raise ValueError('Registered common threshold/margin changed')
+        by_gate.setdefault(setting['readout_gate_fraction'],{}).setdefault(name,[]).append(c)
+    if len(identities)!=2 or 'paired-original' not in identities:raise ValueError('Both intrinsic circuits need eligible coarse fits')
+    scores=[]
+    for gate,models in by_gate.items():
+        if set(models)!=identities:continue
+        best={name:min(values,key=lambda c:c['aggregate']['total']) for name,values in models.items()}
+        scores.append(dict(gate_fraction=gate,mean_coarse_loss=sum(c['aggregate']['total'] for c in best.values())/2,
+                           selected=best))
+    if not scores:raise ValueError('No common registered readout passed both circuits')
+    chosen=min(scores,key=lambda r:(r['mean_coarse_loss'],r['gate_fraction']))
+    short=dict(coarse,nominees=[{key:c[key] for key in ('setting','threshold_hz','confidence','aggregate')}
+                               for c in chosen['selected'].values()],
+        shared_gate_selection=dict(gate_fraction=chosen['gate_fraction'],criterion='Mean coarse total across both physical circuits; equal scores prefer earlier gate',
+                                   alternatives=[{key:r[key] for key in ('gate_fraction','mean_coarse_loss')} for r in scores]),
+        same_readout_required_for_intrinsic_attribution=True)
+    return short
 
 
 def summarize(cases,limits):
@@ -63,25 +82,18 @@ def fit_task(human_root,bank_proof,task,output,benchmark,seconds=2700):
         raise ValueError('Unchanged all20 cohort and verified actual intrinsic R3 bank required')
     entry=next(e for e in proof['jobs'] if e['task']==task)
     if sha(entry['endpoint_path'])!=entry['endpoint_sha256']:raise ValueError('Neural outcomes changed')
-    selected=fixed_primary_rows(read_endpoints(entry['endpoint_path']));output.mkdir(parents=True)
-    path=output/'primary_native_paths.jsonl'
-    with path.open('x') as stream:
-        for row in selected:stream.write(json.dumps(row,separators=(',',':'),allow_nan=False)+'\n')
-    filtered=dict(proof,native_source_readout_bank=str(bank_proof.resolve()),native_source_readout_bank_sha256=sha(bank_proof),
-                  primary_readout=dict(threshold_hz=25.,margin_hz=5.,gate_fraction=.5,causal_window_ms=50.))
-    names={r['candidate'] for r in selected}
-    filtered['jobs']=[dict(entry,endpoint_path=str(path.resolve()),endpoint_sha256=sha(path),derived_endpoint_rows=len(selected),
-        threshold_eligibility={n:v for n,v in entry['threshold_eligibility'].items() if n in names})]
-    primary=output/'primary_bank.json';write(primary,filtered);deadline=time.monotonic()+seconds
+    output.mkdir(parents=True);deadline=time.monotonic()+seconds;shortlist=None
     for stage in ('coarse','refined'):
         folder=output/stage;folder.mkdir();shutil.copyfile(benchmark,folder/'human_benchmark.json')
-        run(human_root,primary,task,folder,refine=stage=='refined',seconds=max(0,deadline-time.monotonic()),
-            shortlist_from=None if stage=='coarse' else output/'coarse/comparison.json')
+        run(human_root,bank_proof,task,folder,refine=stage=='refined',seconds=max(0,deadline-time.monotonic()),shortlist_from=shortlist)
+        if stage=='coarse':
+            shared=shared_readout_shortlist(read(folder/'comparison.json'));shortlist=output/'shared_readout_shortlist.json';write(shortlist,shared)
     refined=read(output/'refined/comparison.json');result=summarize(refined['cases'],read(benchmark)['thresholds_95'])
     result.update(schema='paired_intrinsic_R3_human_fit_v1',task=task,source_bank_sha256=sha(bank_proof),
-                  primary_bank_sha256=sha(primary),cohort_sha256=sha(human_root/'cohort.json'),
+                  shortlist_sha256=sha(shortlist),cohort_sha256=sha(human_root/'cohort.json'),
                   benchmark_sha256=sha(benchmark),all20_subjects_in_internal_cv=True,
-                  primary_readout=filtered['primary_readout'],refined_sha256=sha(output/'refined/comparison.json'))
+                  primary_readout=dict(threshold_hz=25.,margin_hz=5.,gate_fraction=shared['shared_gate_selection']['gate_fraction'],causal_window_ms=50.),
+                  shared_gate_selection=shared['shared_gate_selection'],refined_sha256=sha(output/'refined/comparison.json'))
     write(output/'result.json',result);return result
 
 

@@ -1,6 +1,6 @@
 from copy import deepcopy
 import pytest
-from tools.fit_parameter_screen_humans import summarize,METRICS
+from tools.fit_parameter_screen_humans import summarize,shared_readout_shortlist,METRICS
 from decision.extended import ExtendedCircuit
 
 
@@ -28,3 +28,14 @@ def test_duplicate_folds_or_invented_aggregate_cannot_enter_parameter_selection(
     with pytest.raises(ValueError,match='retained fold'):summarize([bad],{})
     bad=deepcopy(a);bad['folds'][0]['status']='timeout'
     assert summarize([bad],{})['status']=='incomplete_or_invalid_parameter_contrast'
+
+
+def test_intrinsic_comparison_cannot_cherry_pick_different_availability_gates():
+    cases=[]
+    for name,losses in [('paired-original',(.1,.3,.2)),('alternate',(.5,.1,.2))]:
+        for g,loss in zip((0.,.5,.75),losses):
+            cases.append(dict(status='coarse_only',setting=dict(id=name+str(g),physical_candidate_id=name,
+                readout_gate_fraction=g,readout_margin_hz=5.),threshold_hz=25.,confidence='parametric',aggregate={'total':loss}))
+    short=shared_readout_shortlist({'cases':cases})
+    assert short['shared_gate_selection']['gate_fraction']==.5
+    assert len(short['nominees'])==2 and {c['setting']['readout_gate_fraction'] for c in short['nominees']}=={.5}
