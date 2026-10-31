@@ -75,7 +75,11 @@ def attach_context(value,root):
         status=e['saved'].get('status','UNKNOWN'),submitted_at=e['stamp']) for e in sorted(entries,key=lambda e:e['stamp'],reverse=True)[:16]]
     fits=continuation.get('readout_revision',{});report_path=managed(fits.get('complete_comparison'),root)
     report=read_json(report_path) if report_path else {}
-    context=dict(focus_run_id=focus,history=history,fit_report=report,
+    report_kind='readout'
+    current_path=managed(continuation.get('controlled_coupling',{}).get('complete_comparison'),root)
+    current=read_json(current_path) if current_path else {}
+    if current.get('status')=='complete_verified':report_path,report,report_kind=current_path,current,'coupling'
+    context=dict(focus_run_id=focus,history=history,fit_report=report,fit_report_kind=report_kind,
         result_directory=str(report_path.parent) if report_path else None,backup_directory=None)
     for row in value['rows']:
         folder=managed(row.get('state_directory'),root)
@@ -232,17 +236,22 @@ def conditions(rows):
 
 def fit_panel(value,compact=False):
     report=value.get('context',{}).get('fit_report',{});tasks=report.get('tasks',{})
-    headings=('Problem','Ref → alternative','Fit error / decision') if compact else ('Problem','Reference','Last alternative','Total fit error','Decision')
+    coupling=value.get('context',{}).get('fit_report_kind')=='coupling'
+    headings=('Problem','Ref → alternative','Fit error / decision') if compact else ('Problem','Ref → selected accuracy','Choice error','Time error','C error','Total Δ','Decision') if coupling else ('Problem','Reference','Last alternative','Total fit error','Decision')
     table=Table(box=None,expand=True,padding=(0,1));[table.add_column(x) for x in headings]
     for task,t in tasks.items():
-        old=t.get('heldout_patterns',{}).get('legacy',{});new=t.get('heldout_patterns',{}).get('sustained',{})
+        old=t.get('heldout_patterns',{}).get('reference' if coupling else 'legacy',{});new=t.get('heldout_patterns',{}).get('selected' if coupling else 'sustained',{})
         old_acc=f"{100*old.get('accuracy',0):.1f}%";new_acc=f"{100*new.get('accuracy',0):.1f}%"
         error=f"{100*t.get('relative_total_error_increase',0):+.1f}%"
         decision='Not promoted' if not t.get('promoted') else 'See validation'
-        table.add_row(task,old_acc+' → '+new_acc,error+' / '+decision) if compact else table.add_row(task,old_acc,new_acc,error,Text(decision,style='yellow'))
+        if compact:table.add_row(task,old_acc+' → '+new_acc,error+' / '+decision)
+        elif coupling:
+            a=t['aggregate'];pairs=[f"{a['reference'][key]:.3f} → {a['selected'][key]:.3f}" for key in ('choice_jsd','time_quantile','confidence_quantile')]
+            table.add_row(task,old_acc+' → '+new_acc,*pairs,error,Text(decision,style='yellow'))
+        else:table.add_row(task,old_acc,new_acc,error,Text(decision,style='yellow'))
     if not tasks:table.add_row(*(['--']*(len(headings)-1)), 'No validated human comparison yet')
-    text=Text('20 subjects/problem; grouped internal validation. Accuracy is on noisy stimuli.',style='dim')
-    note=Text('Previous readout comparison only; current-stage human fit pending.' if compact else 'These are the completed readout results. Human fitting of the current Kaggle stage is pending.',style='yellow')
+    text=Text('20 subjects; matched noisy R1 subset, 10 sources/class. Source-held-out accuracy; lower fit errors are better.' if coupling else '20 subjects/problem; grouped internal validation. Accuracy is on noisy stimuli.',style='dim')
+    note=Text('Pilot verified; human-fit criteria still unmet. Full coverage / repeated confirmation required.' if coupling else 'Previous readout comparison only; current-stage human fit pending.' if compact else 'These are the completed readout results. Human fitting of the current Kaggle stage is pending.',style='yellow')
     return Panel(Group(table,text,note) if not compact else Group(table,note),title='HUMAN FIT / LOCAL CPU',border_style='blue',padding=(0,1))
 
 

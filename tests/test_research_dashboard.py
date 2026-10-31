@@ -102,6 +102,16 @@ def test_cpu_records_are_not_labeled_as_verified_live_processes():
     assert 'Powell' in rendered and 'Saved progress is not proof' in rendered
 
 
+def test_current_coupling_errors_are_not_confused_with_the_old_readout_comparison():
+    v,now=fixture();scores=dict(choice_jsd=.2,time_quantile=.3,confidence_quantile=.1)
+    v['context'].update(fit_report_kind='coupling',fit_report=dict(tasks={'3class':dict(
+        heldout_patterns=dict(reference=dict(accuracy=.4),selected=dict(accuracy=.5)),
+        aggregate=dict(reference=scores,selected=scores),relative_total_error_increase=-.01,promoted=False)}))
+    rendered=text(v,now)
+    assert 'Choice error' in rendered and '40.0% → 50.0%' in rendered
+    assert 'human-fit criteria still unmet' in rendered and 'current-stage human fit pending' not in rendered
+
+
 def test_links_and_directory_actions_are_restricted_to_the_viewer_scope(tmp_path,monkeypatch):
     root=tmp_path/'repo';root.mkdir();v,_=fixture();opened=[]
     monkeypatch.setattr(ui.webbrowser,'open',lambda url:opened.append(url))

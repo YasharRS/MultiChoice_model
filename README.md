@@ -86,6 +86,16 @@ authenticated sample of the exact notebook/version, at most 90 seconds old,
 while its run is active. A completed notebook's last sample is historical.
 The full-screen renderer requires `rich==15.0.0`; `--plain` retains the text view.
 
+The matched connector/input pilot uses `tools/build_coupling_readout_bank.py`,
+`tools/fit_coupling_humans.py`, `tools/review_coupling_humans.py` and
+`tools/summarize_coupling_human_study.py`. It compares each physical model with
+the same noisy stimuli and random slots, selecting readout and confidence rules
+inside outer TRAIN only. Its R1 subset baseline is freshly calibrated; scores
+are not compared directly with the full-image R10 reference. The independent
+review reconstructs inner screening, converged calibrations and outer scores
+before publishing figures. A small aggregate improvement cannot promote this
+pilot or satisfy the full human-fit goal.
+
 Prepared jobs and generated results are excluded from Git. Submitted notebooks
 retain their own source hashes; later source commits do not alter running jobs.
 
