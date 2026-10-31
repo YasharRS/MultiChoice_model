@@ -66,10 +66,10 @@ def child_evaluate(payload):
             np.savez_compressed(folder/'activity.npz',**_array_payload(raw),input_evidence=e,gain_hz=gain)
             np.savez_compressed(folder/'readout.npz',**readouts)
             if plan['stage'] in ('robust_full_repeated','robust_subset_repeated'):
-                from .gated_readout import gated_readout
+                from .locked_readout import apply_policy
                 readout_spec=job['decision_readout']
                 if readout_spec['threshold_hz'] not in THRESHOLDS:raise ValueError('Unregistered fixed confirmation threshold')
-                selected=gated_readout(rates,t,threshold_hz=readout_spec['threshold_hz'],window_ms=setting['window_ms'],gate_fraction=readout_spec['gate_fraction'])
+                selected=apply_policy(rates,t,readout_spec,window_ms=setting['window_ms'])
                 np.savez_compressed(folder/'selected_readout.npz',**selected)
             write(folder/'batch.json',dict(batch,valid_slots=valid,padded_slots=[i for i in range(20) if i not in valid],native_seed=cfg.seed,
                 circuit_parameters=parameters.to_dict(),input_window_ms=[50,50+setting['window_ms']],model_sha256=case['mapping_sha256'],

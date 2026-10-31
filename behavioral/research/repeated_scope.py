@@ -26,10 +26,8 @@ def reconstruct_repeated_plan(job, capsule):
     if job.get('recurrent_fitting') is not False or len(supplied['candidates']) != 1:
         raise ValueError('Repeated sampling must retain one locked circuit')
     readout = job['decision_readout']
-    if (readout.get('rule', 'threshold_gate') != 'threshold_gate' or
-            readout['threshold_hz'] not in THRESHOLDS or
-            readout['gate_fraction'] not in GATE_FRACTIONS):
-        raise ValueError('Unsupported locked decision readout')
+    from .locked_readout import validate_policy
+    validate_policy(readout)
     coverage = supplied['coverage']
     options = dict(repeats=coverage['native_repeats_per_image'],
                    shard_index=coverage['shard_index'],

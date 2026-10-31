@@ -121,6 +121,8 @@ def verify(job,saved,root,output):
             cpu=json.loads(archive.read('validation_evidence/tunable/report.json'))
         if repeated:
             interpretation=['decision/readout.py','behavioral/research/gated_readout.py','behavioral/research/repeated_plan.py']
+            if job['decision_readout'].get('rule')=='sustained_same_winner':
+                interpretation+=['behavioral/research/locked_readout.py','behavioral/research/sustained_readout.py','behavioral/research/dominance_readout.py']
             if job['native_plan']['stage']=='robust_subset_repeated':interpretation+=['behavioral/research/repeated_subset_plan.py','behavioral/research/repeated_subset_validation.py']
             for name in interpretation:
                 require(sha(ROOT/name)==source['files'][name],'Confirmation interpretation source changed: '+name)
@@ -180,9 +182,9 @@ def verify(job,saved,root,output):
                             choice=int(r['choice'][slot]),tie=bool(r['tie'][slot]),timeout=bool(r['timeout'][slot]),
                             L_s=None if number('neural_latency_ms') is None else number('neural_latency_ms')/1000,gap_hz=number('confidence_rate_gap_hz'),input_mean_hz=means[slot].tolist()))
             if repeated:
-                from behavioral.research.gated_readout import gated_readout
+                from behavioral.research.locked_readout import apply_policy,row_metadata
                 spec=job['decision_readout'];h=spec['threshold_hz']
-                r=gated_readout(rates,t,threshold_hz=h,window_ms=setting['window_ms'],gate_fraction=spec['gate_fraction'])
+                r=apply_policy(rates,t,spec,window_ms=setting['window_ms'])
                 with np.load(inv.get(path+'selected_readout.npz'),allow_pickle=False) as a:
                     for field,value in r.items():require(np.allclose(a[field],value,equal_nan=True,rtol=1e-10,atol=1e-8),'Locked readout differs from raw native spikes')
                 if batch['phase']=='background_control':background.setdefault(setting['id'],{})[str(h)]=int(np.count_nonzero(~r['timeout']))
@@ -194,7 +196,7 @@ def verify(job,saved,root,output):
                     rows.append(dict(task=task,candidate=setting['id'],setting=setting,threshold_hz=h,phase=batch['phase'],batch=index,slot=slot,**batch['items'][slot],
                         choice=int(r['choice'][slot]),tie=bool(r['tie'][slot]),timeout=bool(r['timeout'][slot]),
                         L_s=None if number('neural_latency_ms') is None else number('neural_latency_ms')/1000,gap_hz=number('confidence_rate_gap_hz'),input_mean_hz=means[slot].tolist(),
-                        readout_gate_fraction=spec['gate_fraction'],native_seed=cfg.seed,
+                        readout_gate_fraction=spec['gate_fraction'],native_seed=cfg.seed,**row_metadata(spec),
                         physical_native_path=dict(ref=job['kernel_slug'],version=1,batch=index,slot=slot,seed=cfg.seed)))
             summary['verified_batches']+=1;summary['native_trials']+=len(valid)
         require(summary['native_trials']==result['trial_count'],'Native trial count differs')

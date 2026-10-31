@@ -30,7 +30,8 @@ def extension_payloads(left,right):
                 raise ValueError('Source ZIP has unbound payloads')
             if any(hashlib.sha256(z.read(name)).hexdigest()!=digest for name,digest in manifest['files'].items()):
                 raise ValueError('Source payload hash mismatch')
-        old=set(a.namelist())-{'source_manifest.json','evidence_inputs/manifest.json'}
+        selection_path='evidence_inputs/visual_train_selection.json'
+        old=set(a.namelist())-{'source_manifest.json','evidence_inputs/manifest.json',selection_path}
         old_runtime={p for p in old if not p.startswith('evidence_inputs/')}
         new_runtime={p for p in b.namelist() if p!='source_manifest.json' and not p.startswith('evidence_inputs/')}
         if old_runtime!=new_runtime or any(p not in b.namelist() or a.read(p)!=b.read(p) for p in old):
@@ -39,7 +40,22 @@ def extension_payloads(left,right):
         for task,entry in am['tasks'].items():
             for name,case in entry['cases'].items():
                 if bm['tasks'][task]['cases'].get(name)!=case:raise ValueError('Historical evidence metadata changed')
-        return dict(unchanged_runtime_files=len(old_runtime),unchanged_historical_payloads=len(old))
+        selection_note=None
+        if selection_path in a.namelist():
+            old_selection=json.loads(a.read(selection_path));new_selection=json.loads(b.read(selection_path))
+            for key,value in old_selection.items():
+                if key=='selection':
+                    # The old summary also listed K4, although this source only
+                    # contained K3 evidence. Dropping that unused task is not a
+                    # change to any executed mapping or native input.
+                    for task in am['tasks']:
+                        for name,record in value[task].items():
+                            if new_selection[key][task].get(name)!=record:raise ValueError('Historical TRAIN selection changed')
+                elif new_selection.get(key)!=value:raise ValueError('Historical selection provenance changed')
+            selection_note=dict(historical_task_records_unchanged=list(am['tasks']),
+                omitted_unexecuted_tasks=sorted(set(old_selection['selection'])-set(new_selection['selection'])),
+                summary_bytes_changed=a.read(selection_path)!=b.read(selection_path))
+        return dict(unchanged_runtime_files=len(old_runtime),unchanged_historical_payloads=len(old),selection_summary=selection_note)
 
 
 def anchor_signature(batch):
@@ -48,7 +64,9 @@ def anchor_signature(batch):
         raise ValueError('Only the original global reference is an anchor')
     if len(batch['items'])!=20:raise ValueError('Twenty physical replica slots required')
     for slot,item in enumerate(batch['items']):
-        if item is not None and 'control' not in item and (item.get('expected_slot')!=slot or item.get('split')!='test_noisy'):
+        # R1 search plans encode the physical slot by list position; later
+        # repeated plans additionally store expected_slot. Both are preserved.
+        if item is not None and 'control' not in item and (item.get('expected_slot',slot)!=slot or item.get('split')!='test_noisy'):
             raise ValueError('Actual image/slot alignment differs')
     return fingerprint(dict(phase=batch['phase'],circuit=ExtendedCircuit.from_dict(s['circuit']).to_dict(),
         evidence_case=s['evidence_case'],mapping_sha256=s['mapping_sha256'],gain=s['gain'],

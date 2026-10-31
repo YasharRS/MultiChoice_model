@@ -2,6 +2,7 @@
 from __future__ import annotations
 from collections import defaultdict
 from behavioral.pilot.common import fingerprint
+from .locked_readout import require_row_policy
 
 
 def validate_subset_rows(rows,capsule,candidate,readout,coverage,*,neural_seed):
@@ -37,8 +38,7 @@ def validate_subset_rows(rows,capsule,candidate,readout,coverage,*,neural_seed):
             raise ValueError('Subset image/class/noise alignment differs')
         if row['setting']!=candidate or row['candidate']!=candidate['id']:
             raise ValueError('Locked subset circuit changed')
-        if row['threshold_hz']!=readout['threshold_hz'] or row['readout_gate_fraction']!=readout['gate_fraction']:
-            raise ValueError('Locked subset decision readout changed')
+        require_row_policy(row,readout)
         path=row['physical_native_path']
         if (row['native_seed']!=neural_seed or path['seed']!=neural_seed or
                 path['version']!=1 or path['slot']!=row['slot'] or path['batch']!=row['batch'] or

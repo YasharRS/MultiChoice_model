@@ -85,6 +85,16 @@ def attach_context(value,root):
     causal_report=read_json(causal_path) if causal_path else {}
     causal_reviewed=causal_report.get('status')=='complete_verified'
     if causal_reviewed:report_path,report,report_kind=causal_path,causal_report,'coupling'
+    # Each task may have a newer independently reviewed physical experiment.
+    # Keep its scope visible; do not label these as results of a running R10 job.
+    report=dict(report,tasks=dict(report.get('tasks',{})))
+    for key in ('targeted_intrinsic','balanced_memory_followup'):
+        section=continuation.get(key,{});path=managed(section.get('human_review'),root)
+        reviewed=read_json(path) if path else {}
+        if reviewed.get('status')=='verified' and reviewed.get('task') in ('3class','4class'):
+            task=dict(reviewed,promoted=False)
+            a=task['aggregate'];task['relative_total_error_increase']=a['selected']['total']/a['reference']['total']-1
+            report['tasks'][reviewed['task']]=task;report_kind='coupling';report_path=path
     context=dict(focus_run_id=focus,history=history,fit_report=report,fit_report_kind=report_kind,
         result_directory=str(report_path.parent) if report_path else None,backup_directory=None)
     context['report_is_previous_stage']=bool(causal_reviewed and focus not in causal.get('run_ids',[]))
@@ -108,9 +118,11 @@ def attach_context(value,root):
             verified_files=verified,log_retained=bool(inventory.get('live_log_backup',{}).get('manifest_path')),
             errors=[safe_message(str(e)) for e in inventory.get('errors',[])][:2],
             categories=artifact_categories(inventory.get('files',[])))
-        proof_folder='verified_intrinsic' if row.get('job_spec',{}).get('controlled_intrinsic') else 'verified_causal' if row.get('job_spec',{}).get('controlled_coupling_design')=='causal_train_v1' else 'verified'
-        proof=read_json(folder/proof_folder/'comparison.json')
-        found=[e for e in proof.get('jobs',[]) if e.get('ref')==row['job_spec']['kernel_slug'] and e.get('version')==row.get('version')]
+        found=[]
+        for proof_folder in ('verified_memory','verified_intrinsic','verified_causal','verified'):
+            proof=read_json(folder/proof_folder/'comparison.json')
+            matches=[e for e in proof.get('jobs',[]) if e.get('ref')==row['job_spec']['kernel_slug'] and e.get('version')==row.get('version')]
+            if matches:found=matches;break
         row['native_validation']=found[0] if len(found)==1 else {}
         if row['job_spec'].get('run_id')==focus:context['backup_directory']=str(folder)
     value['context']=context
@@ -134,7 +146,8 @@ def artifact_categories(files):
 def account_rows(value):
     """Stable account order, including completed and historical failed runs."""
     rows=[]
-    for account in ACCOUNTS:
+    names=(*ACCOUNTS,*sorted(({r['account'] for r in value['rows']}|set(value.get('account_quotas',{})))-set(ACCOUNTS)))
+    for account in names:
         candidates=[r for r in value['rows'] if r.get('account')==account]
         row=next((r for r in candidates if r.get('status') in ACTIVE),candidates[0] if candidates else None)
         rows.append(row or dict(account=account,status='IDLE',job_spec={},url='',version=None))
@@ -142,9 +155,9 @@ def account_rows(value):
 
 
 def overview_panel(value,now,width,height=42):
-    compact=width<110
+    compact=width<110 or len(account_rows(value))>4 and height<50
     table=Table(box=box.SIMPLE_HEAVY,expand=True,padding=(0,1))
-    headings=('Account','State / batches','GPU','Backup') if compact else ('Account / last notebook','Kaggle / progress','GPU measurement','Saved outputs')
+    headings=('Account','State / batches','GPU / quota left','Backup') if compact else ('Account / last notebook','Kaggle / progress','GPU measurement / quota left','Saved outputs')
     for index,label in enumerate(headings):
         table.add_column(label,ratio=(3,3,2,2)[index] if compact else (3 if index==0 else 2),overflow='fold')
     for number,row in enumerate(account_rows(value),1):
@@ -176,6 +189,14 @@ def overview_panel(value,now,width,height=42):
             gpu.append(('Last ' if compact else '')+duration(samples[-1]['age'])+('' if compact else ' ago; not live'),style='yellow')
         else:gpu.append('No sample' if compact else 'No utilization sample',style='dim')
         if not compact and status in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED'):gpu.append('\nWorker ended',style='dim')
+        quota=value.get('account_quotas',{}).get(row['account'],{})
+        remaining=quota.get('remaining_hours');measured_age=age(quota.get('checked_at'),now)
+        prefix='' if gpu.plain.endswith('\n') else '\n'
+        if remaining is not None and measured_age is not None:
+            current=quota.get('status')=='available' and measured_age<=180
+            gpu.append(prefix+('' if compact else 'Quota ')+f"{remaining:.2f}h left"+('' if current else ' (stale)'),style='bright_cyan' if current else 'yellow')
+            if not compact:gpu.append(' / checked '+duration(measured_age)+' ago',style='dim')
+        elif 'account_quotas' in value:gpu.append(prefix+('Quota: unavailable' if quota.get('status')=='unavailable' else 'Quota: checking'),style='dim')
         backup=row.get('backup',{});total=backup.get('available_files',0);done=backup.get('downloaded_files',0)
         saved=Text(f'{done}/{total}'+('' if compact else ' files') if total else 'Not published yet' if status in ACTIVE else 'No inventory',
             style='green' if total and backup.get('backup_complete') else 'yellow')
@@ -205,7 +226,9 @@ def overview_panel(value,now,width,height=42):
         pipeline.add_row('3. Wang simulation','ACTIVE' if active else 'Awaiting next submission' if stage.get('evidence_status')=='prepared_not_submitted' and not causal_submitted else 'See exact versions above','Full spiking circuits; progress and GPU use come from worker logs.')
         pipeline.add_row('4. Human fit','Not accepted' if not stage.get('human_goal_complete') else 'See reviewed report','Last verified comparison below; it is not a score for an unrun model.')
         body.append(pipeline)
-    return Panel(Group(*body),title='ALL FOUR ACCOUNTS / exact submitted versions',border_style='cyan',padding=(0,1))
+    if 'account_quotas' in value:body.append(Text('Quota left = account-wide Kaggle GPU allowance; separate from live utilization and project time limits.',style='dim'))
+    count=len(account_rows(value));label='FOUR' if count==4 else str(count)
+    return Panel(Group(*body),title=f'ALL {label} ACCOUNTS / exact submitted versions',border_style='cyan',padding=(0,1))
 
 
 def artifacts_panel(value,height):
@@ -356,6 +379,8 @@ def conditions(rows):
         spec=row.get('job_spec',{});checkpoint=next(iter(spec.get('expected_checkpoint_sha256',{}).values()),'unknown')
         body=Group(table,Text('SNN checkpoint: '+checkpoint[:16]+'…',style='dim'),
             Text('20 isolated circuits × 2,000 neurons; 0.1 ms; float64. No SNN retraining.',style='dim'))
+        if spec.get('stage')=='gpu_account_qualification':
+            body=Text('Hardware qualification only: nvcc, real CUDA float64 kernel and utilization samples. No Wang simulation or human fitting.')
         panels.append(Panel(body,title=str(spec.get('n_choices','?'))+' choices / planned comparisons',border_style='cyan'))
     return Columns(panels,equal=True,expand=True)
 
@@ -380,7 +405,7 @@ def fit_panel(value,compact=False):
     note=Text(('R1 pilot verified; human-fit criteria unmet. Full coverage still required.' if compact else 'Pilot verified; human-fit criteria still unmet. Full coverage / repeated confirmation required.') if coupling else 'Previous readout comparison only; current-stage human fit pending.' if compact else 'These are the completed readout results. Human fitting of the current Kaggle stage is pending.',style='yellow')
     previous=value.get('context',{}).get('report_is_previous_stage')
     title='LAST VERIFIED HUMAN COMPARISON' if previous else 'HUMAN FIT / LOCAL CPU'
-    if previous:note.append(' New intrinsic experiment: human scores pending.')
+    if previous:note.append(' Current execution has no reviewed human score yet.')
     return Panel(Group(table,text,note) if not compact else Group(table,note),title=title,border_style='blue',padding=(0,1))
 
 
@@ -424,7 +449,7 @@ def build_dashboard(value,*,width=150,height=42,now=None,details=False,history=F
     header.add_row(Text(f"Round {value['round_id']}  |  {n} {'active' if width<105 else 'tracked active notebooks'}",style='white'),Text('Refreshing…' if refreshing else 'Human fit: NOT ACCEPTED',style='cyan' if refreshing else 'yellow'))
     if error:header.add_row(Text(safe_message(str(error)),style='yellow'),Text('Last snapshot retained',style='yellow'))
     accounts=Table.grid(expand=True,padding=(0,1))
-    for _ in ACCOUNTS:accounts.add_column(ratio=1)
+    for _ in account_rows(value):accounts.add_column(ratio=1)
     account_cells=[]
     for r in account_rows(value):
         is_current=r in active;label=r.get('status','UNKNOWN') if is_current else 'No active tracked job' if width>=120 else 'No active job'
@@ -450,13 +475,14 @@ def build_dashboard(value,*,width=150,height=42,now=None,details=False,history=F
     last=age(value.get('updated_at').isoformat() if isinstance(value.get('updated_at'),datetime) else value.get('updated_at'),now)
     paging=f" ({offset+1 if active else 0}-{offset+len(visible)}/{len(active)})" if not overview and not artifacts else ''
     footer=Text('O overview  N runs  A outputs  L logs  C CPU  H history  D setup\n',style='bold')
-    footer.append('1-4 open  Tab next'+paging+'  B backup  F results  R refresh  Q quit\n',style='dim')
+    footer.append(f'1-{len(account_rows(value))} open  Tab next'+paging+'  B backup  F results  R refresh  Q quit\n',style='dim')
     footer.append('Snapshot '+duration(last)+' ago · Closing this viewer does not stop Kaggle.',style='dim')
     fit_height=7 if height>=40 else 6
     sections=[Layout(Panel(header,border_style='cyan',padding=(0,1)),size=5 if error else 4)]
     if not overview and not artifacts:sections.append(Layout(Panel(accounts,border_style='grey35',padding=(0,1)),size=4))
     sections.append(Layout(main,ratio=1,minimum_size=12))
-    if not artifacts:sections.append(Layout(fit_panel(value,compact=height<40 or width<110),size=fit_height))
+    if not artifacts and not (overview and len(account_rows(value))>4 and height<44):
+        sections.append(Layout(fit_panel(value,compact=height<40 or width<110),size=fit_height))
     sections.append(Layout(footer,size=3))
     layout.split_column(*sections)
     return layout
@@ -464,7 +490,7 @@ def build_dashboard(value,*,width=150,height=42,now=None,details=False,history=F
 
 def open_action(key,value,root,overview=False):
     rows=account_rows(value) if overview else current_rows(value)
-    if key in ('1','2','3','4'):
+    if key in tuple(str(i) for i in range(1,min(9,len(rows))+1)):
         index=int(key)-1
         if index<len(rows) and safe_url(rows[index].get('url')):webbrowser.open(rows[index]['url'])
     elif key in ('b','f'):
@@ -497,7 +523,7 @@ def live_loop(fetch,args,root):
                 if key=='\t':selected_task+=1;overview=False;artifacts=False
                 if key=='r' and future is None:future=pool.submit(fetch);last_started=time.monotonic()
                 if value is not None:
-                    if key in ('1','2','3','4','b','f'):open_action(key,value,root,overview=overview or artifacts)
+                    if key in ('1','2','3','4','5','6','7','8','9','b','f'):open_action(key,value,root,overview=overview or artifacts)
                     live.update(build_dashboard(value,width=console.width,height=console.height,details=details,history=history,logs=logs,cpu=cpu,
                         overview=overview,artifacts=artifacts,refreshing=future is not None,error=error,selected_task=selected_task),refresh=True)
                 elif error:live.update(Panel('Waiting for a successful read. '+error,title='Connection issue',border_style='yellow'),refresh=True)

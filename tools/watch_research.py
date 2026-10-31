@@ -16,7 +16,8 @@ def submitted(root=ROOT,round_id=None):
     for path in (Path(root)/'dist/kaggle_parallel_vision').glob('*/jobs_manifest.json'):
         try:
             manifest=json.loads(path.read_text());rid=manifest.get('round_id')
-            if not manifest.get('stage','').startswith('research_') or not rid or round_id and rid!=round_id:continue
+            stage=manifest.get('stage','')
+            if not (stage.startswith('research_') or stage=='gpu_account_qualification') or not rid or round_id and rid!=round_id:continue
             state_path=Path(root).parent/'work/kaggle_parallel_vision'/manifest['run_id']/'deployment.json'
             state=json.loads(state_path.read_text())
             if state['run_id']!=manifest['run_id']:continue
@@ -34,7 +35,7 @@ def latest_round(root=ROOT):
 
 def pick(entries):
     selected=[]
-    for account in ACCOUNTS:
+    for account in (*ACCOUNTS,*sorted({e['job']['account'] for e in entries}-set(ACCOUNTS))):
         candidates=[e for e in entries if e['job']['account']==account]
         if not candidates:continue
         latest=max(candidates,key=lambda e:e['stamp'])
@@ -287,7 +288,10 @@ def loop(round_id,args,root=ROOT):
     memory=SnapshotMemory()
     def fetch():
         current=latest_round(root) if getattr(args,'follow_latest_research',False) else round_id
-        return snapshot(current,root,memory)
+        value=snapshot(current,root,memory)
+        from tools.kaggle_account_quota import snapshot as quota_snapshot
+        value['account_quotas']=quota_snapshot(Path(root).parent/'work/dashboard_live_20261031/account_gpu_quotas.json')
+        return value
     if not args.plain and not args.once:
         try:
             from tools.research_dashboard import live_loop,attach_context

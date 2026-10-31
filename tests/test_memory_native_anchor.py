@@ -37,3 +37,18 @@ def test_anchor_matching_keeps_source_noise_and_replica_slot():
     assert anchor_signature(other)!=key
     other=deepcopy(batch);other['items'][1]=other['items'][0];other['items'][0]=None
     with pytest.raises(ValueError,match='alignment'):anchor_signature(other)
+    original=deepcopy(batch);original['items'][0].pop('expected_slot')
+    moved=deepcopy(original);moved['items'][1]=moved['items'][0];moved['items'][0]=None
+    assert anchor_signature(original)!=anchor_signature(moved)
+
+
+def test_append_only_selection_summary_cannot_change_executed_historical_mappings(tmp_path):
+    old=tmp_path/'old.zip';new=tmp_path/'new.zip';selection='evidence_inputs/visual_train_selection.json'
+    a={'worker.py':b'unchanged',selection:json.dumps(dict(selection={'3class':{'reference':{'hash':'fixed'}},'4class':{}},human_outcomes_used=False)).encode()}
+    capsule(old,a,{'reference':{}})
+    b=dict(a);b[selection]=json.dumps(dict(selection={'3class':{'reference':{'hash':'fixed'},'new':{}}},human_outcomes_used=False)).encode()
+    capsule(new,b,{'reference':{},'new':{}})
+    assert extension_payloads(old,new)['selection_summary']['omitted_unexecuted_tasks']==['4class']
+    b[selection]=json.dumps(dict(selection={'3class':{'reference':{'hash':'changed'}}},human_outcomes_used=False)).encode()
+    capsule(new,b,{'reference':{},'new':{}})
+    with pytest.raises(ValueError,match='Historical TRAIN'):extension_payloads(old,new)

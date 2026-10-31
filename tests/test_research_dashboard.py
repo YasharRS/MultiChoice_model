@@ -35,6 +35,17 @@ def test_exact_version_measurement_is_required_and_complete_is_not_live():
     assert not ui.gpu_rows(r,now)[0]['fresh']
 
 
+def test_six_account_overview_shows_real_quota_separately_from_utilization():
+    v,now=fixture()
+    for account in ('aahm18766','ibrainbytes'):
+        v['rows'].append(dict(account=account,status='QUEUED',version=1,job_spec={'gpu_required':True},backup={}))
+    v['account_quotas']={a:dict(remaining_hours=29.75,checked_at=now.isoformat(),status='available') for a in ('aahm18766','ibrainbytes')}
+    for width in (95,160):
+        rendered=text(v,now,width=width,height=44,overview=True)
+        assert 'aahm18766' in rendered and 'ibrainbytes' in rendered and '29.75h left' in rendered
+        assert 'ALL 6 ACCOUNTS' in rendered and '85% LIVE' in rendered
+
+
 def test_historical_error_is_not_a_current_notebook_failure_and_all_accounts_stay_visible():
     v,now=fixture();assert len(ui.current_rows(v))==2
     rendered=text(v,now)
