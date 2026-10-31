@@ -73,6 +73,11 @@ def enrich(row,entry,now):
     row['round_id']=entry.get('round_id')
     row['state_directory']=str(entry['state_path'].parent.resolve())
     row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
+    if entry['job'].get('comparison_design')=='matched_activation_lower_layers_and_noise_v1':
+        if entry['job'].get('operation')=='train':
+            rule='R-STDP' if entry['job']['family']=='rstdp' else 'STDP'
+            row['role']=f"{entry['job']['tasks'][0]} {rule} Conv3 training; Conv1/2 fixed; human fit pending"
+        else:row['role']='Frozen layer evidence audit on visual TRAIN; no human fit'
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     if entry['job'].get('joint_search'):row['role']='Optimize 6 Wang parameters + input gain/contrast/duration; TRAIN connectors fixed'
     if entry['job'].get('controlled_coupling'):row['role']='Compare frozen connectors / input duration and strength; original full Wang fixed'
@@ -176,7 +181,7 @@ def snapshot(round_id,root=ROOT,memory=None):
     if memory is not None:rows=memory.update(round_id,rows,now)
     rows=[enrich(row,entry,now) for row,entry in zip(rows,entries)]
     ordered=[]
-    for account in ACCOUNTS:
+    for account in (*ACCOUNTS,*sorted({row['account'] for row in rows}-set(ACCOUNTS))):
         matches=[row for row in rows if row['account']==account]
         ordered.extend(matches or [dict(account=account,job=account+'-idle',version=None,status='IDLE',role='No job assigned',
             stage_line='No job assigned in this round',job_spec=dict(gpu_required=False),gpu_fresh=False,url='')])

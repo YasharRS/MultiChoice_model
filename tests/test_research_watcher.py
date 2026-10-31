@@ -83,6 +83,25 @@ def test_two_active_notebooks_on_one_account_are_both_polled_and_retained(tmp_pa
     assert len([r for r in value['rows'] if r['status']=='RUNNING'])==2
 
 
+def test_fifth_and_sixth_accounts_keep_their_running_jobs_in_the_snapshot(tmp_path,monkeypatch):
+    root=tmp_path/'repo'
+    accounts=('yasharrs','yshahir','yasharrshahir','aahm18766','ibrainbytes')
+    for account in accounts:fixture(root,account+'-active',account)
+    monkeypatch.setattr(watch,'poll_one',lambda job,saved,lines:dict(account=job['account'],job=job['job'],version=1,status='RUNNING',all_lines=[]))
+    value=watch.snapshot('round',root)
+    assert {r['account'] for r in value['rows'] if r['status']=='RUNNING'}==set(accounts)
+    assert any(r['account']=='thisisyrs' and r['status']=='IDLE' for r in value['rows'])
+
+
+def test_matched_training_role_never_implies_human_fit_is_complete(tmp_path):
+    root=tmp_path/'repo';job,state=fixture(root,'active','aahm18766')
+    job.update(comparison_design='matched_activation_lower_layers_and_noise_v1',operation='train',tasks=['4class'],family='rstdp')
+    row=watch.enrich(dict(status='RUNNING',all_lines=[]),dict(job=job,state_path=state),datetime.now(timezone.utc))
+    assert 'human fit pending' in row['role'] and 'R-STDP' in row['role']
+    job.update(operation='layer_audit')
+    assert 'no human fit' in watch.enrich(dict(status='RUNNING',all_lines=[]),dict(job=job,state_path=state),datetime.now(timezone.utc))['role']
+
+
 def test_gpu_requires_fresh_measurement_of_exact_notebook_and_version(tmp_path):
     root=tmp_path/'repo';job,state=fixture(root,'active','yshahir')
     entry=dict(job=job,state_path=state)
