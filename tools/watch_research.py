@@ -69,6 +69,7 @@ def enrich(row,entry,now):
     row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     if entry['job'].get('joint_search'):row['role']='Optimize 6 Wang parameters + input gain/contrast/duration; TRAIN connectors fixed'
+    if entry['job'].get('controlled_coupling'):row['role']='Compare frozen connectors / input duration and strength; original full Wang fixed'
     repeated=entry['job'].get('native_plan',{})
     if repeated.get('stage') in ('robust_full_repeated','robust_subset_repeated'):
         coverage=repeated['coverage'];scope='full image set' if repeated['stage']=='robust_full_repeated' else 'internal image subset'

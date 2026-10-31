@@ -103,6 +103,12 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
     current={account:previous_costs(round_id,account) for _,account,_ in assignments}
     proposed=None if proposals is None else read(proposals)
     joint=proposed is not None and proposed.get('schema')=='joint_wang_candidates_v1'
+    if joint and not isinstance(proposed.get('input_search'),dict):
+        raise ValueError('Joint/coupling preparation needs an explicit input-search specification')
+    if proposed is not None and proposed.get('controlled_coupling'):
+        from tools.prepare_coupling_ablation import candidates as coupling_candidates
+        if proposed.get('candidates_by_task')!={task:coupling_candidates(task) for task in ('3class','4class')}:
+            raise ValueError('Controlled coupling differs from its registered matched contrast table')
     if proposed is not None:
         if proposed['schema'] not in ('capsule_intrinsic_candidates_v1','joint_wang_candidates_v1') or proposed['round_id']!=round_id or proposed['part']!=part or proposed['circuit_variant']!='extended_runtime_v2':raise ValueError('Intrinsic proposal identity differs')
         if proposed['evidence_manifest_sha256']!=sha(bank/'manifest.json'):raise ValueError('Intrinsic proposals refer to another fixed sensory bank')
@@ -153,7 +159,11 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
                 if joint:
                     from behavioral.research.joint_search import features,rate_constraint,BOUNDS
                     if proposed['search_bounds']!=BOUNDS.tolist():raise ValueError('Joint circuit trust region changed')
-                    features(candidate,sorted(capsule.cases))
+                    # A registered ablation is not a Bayesian acquisition.
+                    # Its fixed gain2 control may lie outside that older GP
+                    # proposal box; the exact contrast table above, original
+                    # circuit check below and physical rate bound still apply.
+                    if not proposed.get('controlled_coupling'):features(candidate,sorted(capsule.cases))
                     if not rate_constraint(capsule,candidate)['valid']:raise ValueError('Joint schedule outside its native rate domain')
                 elif any(candidate[key]!=sensory[key] for key in sensory) or candidate['evidence_case']!=proposed['fixed_evidence_case'][task]:raise ValueError('Intrinsic experiment must keep sensory input fixed')
                 ExtendedCircuit.from_dict(candidate['circuit'])
@@ -192,6 +202,12 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
             if previous_round and previous_round!=source_round:
                 cost,history=previous_costs(previous_round,account)
                 job['intervening_scientific_round']=dict(round_id=previous_round,gpu_wall_seconds=cost,attempts=history)
+        if proposed is not None and proposed.get('controlled_coupling'):
+            if not joint or any(ExtendedCircuit.from_dict(c['circuit'])!=ExtendedCircuit() for c in candidates):
+                raise ValueError('Controlled coupling requires unchanged original recurrent dynamics')
+            job.update(recurrent_fitting=False,controlled_coupling=True,new_unique_intrinsic_parameter_points=0,
+                family='Matched frozen connector / input timing and strength; original Wang dynamics fixed',
+                new_round_reason='Controlled coupling ablation inside the existing phase and remaining four-hour account budget; no new intrinsic parameter points')
         if private_bundle_inputs:
             slug_name=f'wang-source-{k}c-'+job['bundle_sha256'][:12]
             job['bundle_input']=dict(ref=account+'/'+slug_name,file_name='wang_source.bin',version=1,sha256=job['bundle_sha256'],is_private=True)
@@ -203,6 +219,7 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
         else:header+='BUNDLE_BASE64='+repr(base64.b64encode(raw).decode())+'\n'
         description='Separate original/prior Wang parameter controls' if proposed is None else 'Six intrinsic Wang parameters vary; connector, gain, contrast and window stay fixed. The reference is original Wang dynamics with this same connector'
         if joint:description='Six actual Wang parameters and input gain/contrast/window vary jointly; TRAIN-selected connector hypotheses are frozen. Full 2,000 neurons per replica; no SNN retraining.'
+        if job.get('controlled_coupling'):description='Matched TRAIN-derived connector and input duration/strength contrasts. Original recurrent parameters fixed; full2,000 neurons per replica. Existing account costs and phase cap retained.'
         notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(f'# Robust spike evidence / full Wang / {k} choices\nOriginal frozen SNN. TRAIN-only learned sensory mappings. Full 20×2000 spiking circuits. {description}. Human rows remain local.'),
             nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
         for cell in notebook.cells:
