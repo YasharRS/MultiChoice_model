@@ -53,7 +53,9 @@ def build(lock_path,model,account,shard_index,shard_count,part,isolation):
     verification=read(lock_path.parent/'lock_verification.json')
     if lock['status']!='locked_for_independent_native_sampling' or verification['status']!='verified_without_refitting' or verification['deployment_lock_sha256']!=sha(lock_path):
         raise ValueError('Reviewed, independently reconstructed deployment lock required')
-    if model not in ('reference','selected'):raise ValueError('Explicit reference or selected physical model required')
+    if model not in ('reference','selected','alternative'):raise ValueError('Explicit reference, selected or nominated alternative physical model required')
+    if model=='alternative' and (not lock.get('nominated_alternative') or lock.get('alternative_is_primary_selected') is not False):
+        raise ValueError('An unpromoted TRAIN-only alternative nomination is required')
     parent_path=Path(lock['source_jobs']);parent=read(parent_path)
     if sha(parent_path)!=lock['source_jobs_sha256']:raise ValueError('Actual source experiment changed')
     old=next(j for j in parent['jobs'] if j['tasks']==[lock['task']]);phase=old['round_id']

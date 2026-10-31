@@ -19,12 +19,20 @@ def review(lock_path,human_root):
     bank,human,native,controls,coverage=load_bank(lock['bank'],human_root)
     allowed={c['index']:native[c['index']] for c in controls if c['controls_eligible']};k=int(lock['task'][0])
     checks=check_selection(root,read(root/'selection.json'),human,allowed,bank['views'],'source',k)
+    if lock.get('nominated_alternative'):
+        from tools.lock_nominated_alternative import nominee
+        chosen=nominee(read(root/'selection.json'));nomination=lock['nominated_alternative']
+        if chosen['id']!=nomination['id'] or chosen['view_spec']!=lock['calibrations']['alternative']['view']:
+            raise ValueError('Alternative differs from its TRAIN-only nomination')
+        parent=read(lock['parent_deployment_lock'])
+        if sha(lock['parent_deployment_lock'])!=lock['parent_deployment_lock_sha256'] or any(lock['calibrations'][name]!=parent['calibrations'][name] for name in ('reference','selected')):
+            raise ValueError('The original primary selection/calibration changed')
     target=make_target(human,k)
     for part in lock['calibrations'].values():
         v=next(i for i,spec in enumerate(bank['views']) if spec==part['view'])
         check_calibration(target,make_native(native[v],k),part['calibration'],part['confidence'])
     result=dict(status='verified_without_refitting',deployment_lock_sha256=sha(lock_path),training_inner_scores_reconstructed=checks,
-        all20_calibrations_reconstructed=2,new_optimized_fits=0,new_neural_paths=0,code_sha256=sha(__file__),goal_complete=False)
+        all20_calibrations_reconstructed=len(lock['calibrations']),new_optimized_fits=0,new_neural_paths=0,code_sha256=sha(__file__),goal_complete=False)
     write(output,result);return result
 
 
