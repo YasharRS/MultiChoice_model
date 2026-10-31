@@ -82,6 +82,8 @@ def attach_context(value,root):
     context=dict(focus_run_id=focus,history=history,fit_report=report,fit_report_kind=report_kind,
         result_directory=str(report_path.parent) if report_path else None,backup_directory=None)
     for row in value['rows']:
+        if report_kind=='coupling' and row.get('job_spec',{}).get('run_id')==continuation.get('controlled_coupling',{}).get('run_id'):
+            row['human_comparison_stage']='reviewed_not_promoted'
         folder=managed(row.get('state_directory'),root)
         if not folder:continue
         inventory=read_json(folder/'artifact_inventory'/(row.get('job','')+'.json'))
@@ -137,7 +139,9 @@ def eta(row):
 
 def phase(row):
     status=row.get('status','UNKNOWN');p=progress(row);name=row.get('progress',{}).get('phase','')
-    if status=='COMPLETE':return 'Native coverage verified; human fit pending' if p and p['source']=='verified_raw' else 'Execution ended; validate coverage'
+    if status=='COMPLETE':
+        if p and p['source']=='verified_raw':return 'Native verified; human comparison reviewed' if row.get('human_comparison_stage')=='reviewed_not_promoted' else 'Native coverage verified; human fit pending'
+        return 'Execution ended; validate coverage'
     if status=='ERROR':return 'Kaggle run failed; inspect preserved log'
     if status=='QUEUED':return 'Waiting for a Kaggle worker'
     if status=='READ_ERROR':return 'Connection read failed; last data retained'
@@ -251,7 +255,7 @@ def fit_panel(value,compact=False):
         else:table.add_row(task,old_acc,new_acc,error,Text(decision,style='yellow'))
     if not tasks:table.add_row(*(['--']*(len(headings)-1)), 'No validated human comparison yet')
     text=Text('20 subjects; matched noisy R1 subset, 10 sources/class. Source-held-out accuracy; lower fit errors are better.' if coupling else '20 subjects/problem; grouped internal validation. Accuracy is on noisy stimuli.',style='dim')
-    note=Text('Pilot verified; human-fit criteria still unmet. Full coverage / repeated confirmation required.' if coupling else 'Previous readout comparison only; current-stage human fit pending.' if compact else 'These are the completed readout results. Human fitting of the current Kaggle stage is pending.',style='yellow')
+    note=Text(('R1 pilot verified; human-fit criteria unmet. Full coverage still required.' if compact else 'Pilot verified; human-fit criteria still unmet. Full coverage / repeated confirmation required.') if coupling else 'Previous readout comparison only; current-stage human fit pending.' if compact else 'These are the completed readout results. Human fitting of the current Kaggle stage is pending.',style='yellow')
     return Panel(Group(table,text,note) if not compact else Group(table,note),title='HUMAN FIT / LOCAL CPU',border_style='blue',padding=(0,1))
 
 

@@ -57,6 +57,8 @@ def test_full_progress_requires_matching_verified_native_files_not_complete_stat
     r['native_validation']=dict(status='verified',errors=[],ref=r['job_spec']['kernel_slug'],version=1,verified_batches=10,native_trials=200)
     assert ui.progress(r)['source']=='verified_raw' and ui.progress(r)['done']==10
     assert 'Native coverage verified' in ui.phase(r)
+    r['human_comparison_stage']='reviewed_not_promoted'
+    assert ui.phase(r)=='Native verified; human comparison reviewed'
     r['native_validation']['version']=2
     assert ui.progress(r)['source']=='worker_log' and ui.progress(r)['done']==3
 
