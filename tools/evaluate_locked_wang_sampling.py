@@ -25,12 +25,12 @@ from tools.fit_coupling_humans import load_bank
 from tools.fit_repeated_wang_humans import METRICS
 
 
-def validate_component(lock, entry, component, lock_sha):
+def validate_component(lock, entry, component, lock_sha, native_lock_sha):
     if component not in lock['calibrations']:
         raise ValueError('An explicitly locked component is required')
     part = lock['calibrations'][component]; view = part['view']
     policy = {k: view[k] for k in ('rule', 'threshold_hz', 'margin_hz', 'dwell_ms', 'gate_fraction')}
-    if (entry['task'] != lock['task'] or entry['evaluation_lock_sha256'] != lock_sha
+    if (entry['task'] != lock['task'] or native_lock_sha != lock_sha
             or entry['locked_candidate'] != view['setting'] or entry['decision_readout'] != policy
             or entry['allowed_confidence'] != [part['confidence']]
             or part['calibration']['status'] != 'converged'
@@ -49,7 +49,7 @@ def evaluate(lock_path, bank_path, component, human_root, output):
             or verification['deployment_lock_sha256'] != sha(lock_path)):
         raise ValueError('An independently reconstructed observation lock is required')
     proof, entry, rows = checked_subset(bank_path, lock['task'])
-    part = validate_component(lock, entry, component, sha(lock_path))
+    part = validate_component(lock, entry, component, sha(lock_path), proof['evaluation_lock_sha256'])
     if (proof['cohort_sha256'] != lock['cohort_sha256']
             or sha(human_root / 'cohort.json') != lock['cohort_sha256']
             or sha(human_root / 'trials.csv') != lock['trials_sha256']
@@ -69,12 +69,15 @@ def evaluate(lock_path, bank_path, component, human_root, output):
     measured = score(target, native, part['calibration'])
     descriptive_rows = descriptive(human, native, part['calibration'])
     null = null_loss(target, fit_null(human)); null['time_quantile'] = (null['DT_quantile'] + null['RT_quantile']) / 2
-    result = dict(schema='frozen_observer_fresh_native_sampling_v1', status='verified_without_refitting',
+    eligible = entry['threshold_eligibility'][entry['locked_candidate']['id']][str(entry['decision_readout']['threshold_hz'])]
+    result = dict(schema='frozen_observer_fresh_native_sampling_v1',
+        status='verified_without_refitting' if eligible else 'diagnostic_only_background_ineligible',
         task=lock['task'], component=component, component_is_primary_selected=component == 'selected',
         inputs=dict(lock=str(lock_path), lock_sha256=sha(lock_path), bank=str(bank_path), bank_sha256=sha(bank_path),
                     cohort_sha256=lock['cohort_sha256'], trials_sha256=lock['trials_sha256'], code_sha256=sha(__file__)),
         physical_model=entry['locked_candidate'], readout=entry['decision_readout'], confidence=part['confidence'],
         coverage=entry['subset_repeated_coverage'], covered_human_rows=len(human), subjects=20,
+        technical_controls_eligible=bool(eligible), background_crossings_by_shard=entry['background_crossings_by_shard'],
         original_R1_score=replay, fresh_native_score=measured,
         fresh_minus_R1={m: measured[m] - replay[m] for m in METRICS}, pooled_image_uninformative_null=null,
         observation_parameters_changed=False, optimized_fits=0, new_neural_paths=0,
