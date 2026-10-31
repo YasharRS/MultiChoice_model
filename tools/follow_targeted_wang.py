@@ -60,7 +60,7 @@ def run(a):
         command(a.science_python,'fit_coupling_humans.py','--bank-path',bank/'manifest.json','--human-root',a.human_root,'--benchmark',a.benchmark,'--output',fit,'--seconds','2700',seconds=2760)
         stamp('independent_human_review')
         review=a.study/'review_4class'
-        command(a.science_python,'review_coupling_humans.py','--fit',fit/'result.json','--output',review,seconds=900)
+        command(a.science_python,'review_coupling_humans.py','--fit',fit,'--output',review,seconds=900)
         check();result=read(review/'comparison.json')
         if result['status']!='verified':raise ValueError('Human score reconstruction rejected')
         write(a.study/'completion.json',dict(status='verified_requires_scientific_review',review=str(review/'comparison.json'),review_sha256=sha(review/'comparison.json'),
