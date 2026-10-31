@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse,ast,base64,copy,hashlib,io,json,sys,zipfile,zlib
 from pathlib import Path
 import nbformat
+import math
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 import numpy as np
@@ -54,7 +55,30 @@ def locked_fit(path,task,base,component='selected'):
     return chosen,value
 
 
-def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_index,shard_count,*,repeats=10,neural_seed=20261031,scope='full',component='selected',attempt_tag=None):
+def carried_round_costs(round_id,base_round,account,rounds,already_counted=()):
+    """Retain terminal prior-phase costs without turning them into a new cap.
+
+    Active/unpreserved previous jobs still fail through previous_costs. A new
+    explicit confirmation phase does not erase failed or successful old work.
+    """
+    rounds=list(rounds)
+    if len(rounds)!=len(set(rounds)) or any(not r or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789' for c in r)
+            or r in (round_id,base_round) for r in rounds):
+        raise ValueError('Distinct additional prior rounds, excluding current/base, required')
+    seen={(a['ref'],a['version']) for a in already_counted};result={}
+    for previous in sorted(rounds):
+        used,attempts=previous_costs(previous,account)
+        if not math.isfinite(used) or used<0:raise ValueError('Invalid preserved previous cost')
+        for attempt in attempts:
+            identity=attempt['ref'],attempt['version']
+            if identity in seen:raise ValueError('A submitted version was counted in two budget phases')
+            seen.add(identity)
+        result[previous]=dict(gpu_wall_seconds=used,attempts=attempts,
+            historical_round_within_four_hour_cap=used<=14400)
+    return result
+
+
+def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_index,shard_count,*,repeats=10,neural_seed=20261031,scope='full',component='selected',attempt_tag=None,carry_rounds=()):
     if scope not in ('full','search_subset'):raise ValueError('Explicit full or search_subset scope required')
     subset=scope=='search_subset'
     if account not in ('yasharrs','yasharrshahir','yshahir','thisisyrs'):raise ValueError('Unknown isolated account')
@@ -73,6 +97,7 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
         native=next((r for line in stream if (r:=json.loads(line))['candidate']==chosen['setting']['id'] and r['threshold_hz']==chosen['threshold_hz']),None)
     if native is None or native['setting']!=chosen['setting']:raise ValueError('Selected parameters are not bound to actual native paths')
     used,attempts=previous_costs(round_id,account);previous,history=previous_costs(base['round_id'],account)
+    carried=carried_round_costs(round_id,base['round_id'],account,carry_rounds,[*attempts,*history])
     origin=Path(base['evidence_origin_manifest'])
     if sha(origin)!=base['evidence_origin_manifest_sha256']:raise ValueError('Original sensory capsule changed')
     local=EvidenceCapsule(origin.parent,sha(origin),task,base['expected_checkpoint_sha256'][task])
@@ -139,6 +164,10 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
         recurrent_fitting=False,decision_readout=lock['readout'],locked_confidence_kind=chosen['confidence'],evaluation_lock_sha256=lock_sha,
         confirmation_forecast_seconds=forecast,stimulus_envelope_ms=50+setting['window_ms'])
     if attempt_tag is not None:job['confirmation_attempt_tag']=attempt_tag
+    if carried:
+        job['additional_previous_scientific_rounds']=carried
+        job['recorded_prior_scientific_round_gpu_wall_seconds']=previous+sum(c['gpu_wall_seconds'] for c in carried.values())
+        job['new_round_reason']+=' Additional prior phases and their failed/successful exact versions are retained explicitly; only this registered phase receives a new account cap.'
     # Per-shard identity and allocation must not change the shared model lock.
     if 'mapping_sha256' in setting and setting['mapping_sha256']!=case['mapping_sha256']:raise ValueError('Mapping changed')
     ref=account+f'/wang-source-{k}c-'+job['bundle_sha256'][:12]
@@ -169,4 +198,5 @@ if __name__=='__main__':
     p.add_argument('--scope',choices=('full','search_subset'),default='full')
     p.add_argument('--component',choices=('selected','original'),default='selected')
     p.add_argument('--attempt-tag',help='Distinct immutable preparation; needs a new manual scientific review and includes all prior same-round account costs')
-    a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.fit_result,a.bank_proof,a.task,a.account,a.profile,a.shard_index,a.shard_count,repeats=a.repeats,neural_seed=a.neural_seed,scope=a.scope,component=a.component,attempt_tag=a.attempt_tag)))
+    p.add_argument('--carry-round',dest='carry_rounds',action='append',default=[],help='Additional completed/preserved related phase whose costs remain recorded; repeat for each earlier phase')
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.fit_result,a.bank_proof,a.task,a.account,a.profile,a.shard_index,a.shard_count,repeats=a.repeats,neural_seed=a.neural_seed,scope=a.scope,component=a.component,attempt_tag=a.attempt_tag,carry_rounds=a.carry_rounds)))
