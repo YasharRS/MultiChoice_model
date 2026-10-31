@@ -4,7 +4,7 @@ import pytest
 
 from bridge.cumulative_kernel import CumulativeKernelEvidenceModel
 from tools.build_kernel_wang_jobs import candidates
-from tools.collect_kernel_wang import controlled_coupling_scope, dense_kernel_transform
+from tools.collect_kernel_wang import controlled_coupling_scope, dense_kernel_transform, dense_temporal_transform, verify_portable_cases
 from tools.fit_kernel_humans import best_record, physical_shortlist
 
 
@@ -13,6 +13,35 @@ def job():
                 controlled_coupling_design='kernel_train_v1', recurrent_fitting=False,
                 new_unique_intrinsic_parameter_points=0,
                 native_plan=dict(candidates=candidates()))
+
+
+def test_portable_weight_omission_keeps_exact_model_and_activation_identity():
+    from types import SimpleNamespace
+    entry = dict(mapping_sha256='a'*64, positive_scale95=2., threshold=10.,
+                 activation_settings=dict(conv1_t=5, conv2_t=5))
+    local = SimpleNamespace(cases={'causal-kernel': entry})
+    portable = SimpleNamespace(cases={'causal-kernel': dict(entry, mapping_bytes_embedded=False)})
+    verify_portable_cases(local, portable)
+    for key, value in [('mapping_sha256', 'b'*64), ('positive_scale95', 3.),
+                       ('threshold', 2.), ('unregistered_field', True)]:
+        changed = copy.deepcopy(portable)
+        changed.cases['causal-kernel'][key] = value
+        with pytest.raises(ValueError):
+            verify_portable_cases(local, changed)
+
+
+@pytest.mark.parametrize('mode', ['instant', 'signed_integrated'])
+def test_linear_reference_reconstructs_its_locked_signed_temporal_mode(mode):
+    from bridge.temporal_evidence import TemporalEvidenceModel
+    x = np.zeros((1, 30, 400))
+    x[0, :3, 0] = 1.
+    weights = np.zeros((30, 3, 400))
+    weights[:3, 0, 0] = [2., -3., 2.]
+    model = TemporalEvidenceModel(('cow', 'dog', 'horse'), 'global_sum', weights,
+        np.ones((30, 400)), 1., dict(drive_mode=mode), 1.)
+    values = dense_temporal_transform(model, x)
+    np.testing.assert_array_equal(values, model.transform(x))
+    np.testing.assert_array_equal(values[0, :3, 0], [2., 0., 1.] if mode == 'signed_integrated' else [2., 0., 2.])
 
 
 def test_native_scope_rejects_changed_neurons_input_and_unregistered_candidates():

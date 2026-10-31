@@ -44,7 +44,7 @@ def execution():
     return source.replace(old, 'from vision.multiwinner_training import run as run')
 
 
-def build(round_id, root=ROOT, assignments=ASSIGNMENTS):
+def build(round_id, root=ROOT, assignments=ASSIGNMENTS, part='multiwinner-snn'):
     root = Path(root)
     if not re.fullmatch(r'\d{8}t\d{6}z', round_id):
         raise ValueError('UTC round identifier required')
@@ -52,7 +52,9 @@ def build(round_id, root=ROOT, assignments=ASSIGNMENTS):
         raise ValueError('Immutable matched parent training helpers changed')
     if not assignments or len({a[0] for a in assignments}) != len(assignments):
         raise ValueError('Exactly one bounded experiment per assigned account')
-    run_id = round_id+'-multiwinner-snn'
+    if not re.fullmatch(r'[a-z0-9-]+', part):
+        raise ValueError('Safe immutable preparation part required')
+    run_id = round_id+'-'+part
     prepared = root/'dist/kaggle_parallel_vision'/run_id
     if prepared.exists():
         raise FileExistsError(prepared)
@@ -74,11 +76,11 @@ def build(round_id, root=ROOT, assignments=ASSIGNMENTS):
     (prepared/'vendor.zip').write_bytes(vendor)
     jobs = []
     for account, profile, task, variant in assignments:
-        if account not in PROFILES or profile != PROFILES[account] or task != '3class' or variant not in ('multiwinner_class_modulated',):
+        if account not in PROFILES or profile != PROFILES[account] or task not in ('3class','4class') or variant not in ('multiwinner_class_modulated',):
             raise ValueError('Unregistered task, GPU account or intervention')
         family = 'rstdp'
         tasks = [task]
-        name = 'snn-3c-k8teach'
+        name = 'snn-'+task[0]+'c-k8teach'
         slug = account+'/'+name+'-'+round_id
         directory = prepared/name
         directory.mkdir()
@@ -131,8 +133,9 @@ def build(round_id, root=ROOT, assignments=ASSIGNMENTS):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--round-id', required=True)
+    parser.add_argument('--part', default='multiwinner-snn')
     parser.add_argument('--assignment', action='append', nargs=3, metavar=('ACCOUNT','TASK','VARIANT'))
     args = parser.parse_args()
     roles = ASSIGNMENTS if not args.assignment else tuple((a, PROFILES[a], t, v) for a,t,v in args.assignment)
     if len({a[0] for a in roles}) != len(roles):raise ValueError('Only one job per account in a deployment')
-    print(json.dumps(build(args.round_id, assignments=roles)))
+    print(json.dumps(build(args.round_id, assignments=roles, part=args.part)))

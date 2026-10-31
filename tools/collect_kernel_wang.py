@@ -58,12 +58,33 @@ def dense_kernel_transform(model, array):
     return np.maximum(phi @ model.weights, 0.)
 
 
+def verify_portable_cases(local, capsule):
+    require(local.cases.keys() == capsule.cases.keys(), 'Portable sensory cases changed')
+    for name, entry in local.cases.items():
+        # The existing source builder omits mapping NPZ bytes deliberately.
+        # Its immutable SHA and metadata still travel; actual local weights
+        # and feature arrays are reconstructed below. No other difference is
+        # allowed, including thresholds, TRAIN scale or model hashes.
+        expected = dict(entry, mapping_bytes_embedded=False)
+        require(capsule.cases[name] == expected, 'Portable kernel/linear metadata changed')
+
+
+def dense_temporal_transform(model, array):
+    mode = model.fit_manifest['drive_mode']
+    require(mode in ('instant', 'signed_integrated'), 'Unknown reference temporal drive')
+    x = np.asarray(array, dtype=float).reshape(len(array), 30, -1)
+    signed = np.einsum('ntf,tkf->ntk', x / model.rms, model.weights)
+    # Match the TRAIN-locked mode: integrate signed scores BEFORE clipping.
+    # K3's existing reference is integrated; K4's reference is instantaneous.
+    return np.maximum(np.cumsum(signed, axis=1) if mode == 'signed_integrated' else signed, 0.)
+
+
 def sensory_reconstruction(job, capsule):
     origin = Path(job['evidence_origin_manifest'])
     require(sha(origin) == job['evidence_origin_manifest_sha256'], 'Local immutable kernel bank changed')
     metadata = read(origin); task = job['tasks'][0]
     local = EvidenceCapsule(origin.parent, sha(origin), task, job['expected_checkpoint_sha256'][task])
-    require(local.cases == capsule.cases, 'Portable kernel/linear metadata changed')
+    verify_portable_cases(local, capsule)
     require(set(local.cases) == {'reference-global-temporal', 'causal-kernel'}, 'Wrong controlled sensory cases')
     proof = Path(metadata['activation_test_proof'])
     require(sha(proof) == metadata['activation_test_proof_sha256'], 'Actual frozen TEST feature proof changed')
@@ -92,9 +113,7 @@ def sensory_reconstruction(job, capsule):
                 actual = dense_kernel_transform(model, array)
                 require(np.allclose(actual, model.transform(array), rtol=1e-10, atol=1e-10), 'Dense/sparse kernel forward passes differ')
             else:
-                require(model.fit_manifest['drive_mode'] == 'instant', 'Unexpected reference rectification')
-                x = array.reshape(len(array), 30, -1).astype(float)
-                actual = np.maximum(np.einsum('ntf,tkf->ntk', x / model.rms, model.weights), 0.)
+                actual = dense_temporal_transform(model, array)
             require(np.allclose(actual, capsule.arrays[name][split], rtol=1e-10, atol=1e-10), 'Published sensory evidence differs from actual spikes')
             require(np.array_equal(local.arrays[name][split], capsule.arrays[name][split]), 'Transported evidence bytes changed')
             checked[name][split] = dict(images=len(array), max_absolute_error=float(np.max(np.abs(actual-capsule.arrays[name][split]))))

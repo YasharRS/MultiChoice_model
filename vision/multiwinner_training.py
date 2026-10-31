@@ -30,7 +30,7 @@ PARENT_SOURCE_SHA256='3479016ce501bb66b22175eabfa57865da5c4051087bee78bea69e990c
 
 def multiwinner_contract(job):
     settings=training_contract(job)
-    if (job['family']!='rstdp' or job['tasks']!=['3class'] or job.get('plasticity_variant')!='multiwinner_class_modulated' or job.get('kwta')!=8 or job.get('inhibition_radius')!=1 or type(job.get('use_stabilizer')) is not bool
+    if (job['family']!='rstdp' or job['tasks'] not in (['3class'],['4class']) or job.get('plasticity_variant')!='multiwinner_class_modulated' or job.get('kwta')!=8 or job.get('inhibition_radius')!=1 or type(job.get('use_stabilizer')) is not bool
             or job.get('threshold_sum_fraction')!=.5
             or job.get('parent_training_source_sha256')!=PARENT_SOURCE_SHA256):
         raise ValueError('Registered multiwinner teaching contract differs')

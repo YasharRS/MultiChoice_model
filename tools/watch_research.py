@@ -154,6 +154,7 @@ def linked_readout_progress(round_id,root=ROOT):
     except (OSError,ValueError,TypeError):return values
     links=[(task,path,label) for section,label in [('readout_revision','nested sustained-readout human comparison'),
         ('controlled_coupling','nested connector / input human comparison'),
+        ('kernel_human_comparison','nested kernel + full Wang human choice/time/confidence comparison'),
         ('causal_native_comparison','nested causal connector human comparison'),
         ('targeted_intrinsic','nested intrinsic Wang human comparison'),
         ('background_readout_reselection','nested readout comparison after background controls'),
