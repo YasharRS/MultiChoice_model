@@ -53,6 +53,22 @@ def control_key(batch):
         slots=[{key:i.get(key) for key in ('control','preferred','repeat')} for i in items]))
 
 
+def image_key(batch):
+    """Exact physical slot alignment matters even with the same bag of images."""
+    if batch['phase']!='intrinsic_r3_search' or len(batch['items'])!=20:
+        raise ValueError('Only actual internal R3 sensory batches supported')
+    slots=[]
+    for slot,item in enumerate(batch['items']):
+        if item is None:slots.append(None);continue
+        if ('control' in item or item.get('split')!='test_noisy' or item.get('expected_slot')!=slot):
+            raise ValueError('Actual noisy-image/replica alignment required')
+        slots.append({key:item[key] for key in ('source_id','label','split','index','noise_level','repeat','expected_slot')})
+    s=batch['setting']
+    return fingerprint(dict(circuit=ExtendedCircuit.from_dict(s['circuit']).to_dict(),phase=batch['phase'],
+        evidence_case=s['evidence_case'],mapping_sha256=s['mapping_sha256'],
+        gain=s['gain'],contrast=s['contrast'],window_ms=s['window_ms'],slots=slots))
+
+
 def preserved(jobs_path,state_path,proof_path):
     jobs_path,state_path,proof_path=map(lambda p:Path(p).resolve(),(jobs_path,state_path,proof_path))
     manifest,state,proof=map(read,(jobs_path,state_path,proof_path))
@@ -70,7 +86,7 @@ def preserved(jobs_path,state_path,proof_path):
         proof=str(proof_path),proof_sha256=sha(proof_path),inventory_sha256=sha(inv.path),ref=job['kernel_slug'],version=1)
 
 
-def audit(left_paths,right_paths,output):
+def audit(left_paths,right_paths,output,include_images=False):
     output=Path(output).resolve()
     if output.exists():raise FileExistsError('Keep each measured repeatability audit immutable')
     left,li,lb=preserved(*left_paths);right,ri,rb=preserved(*right_paths)
@@ -80,8 +96,9 @@ def audit(left_paths,right_paths,output):
     def controls(job):
         result={}
         for b in job['native_plan']['batches']:
-            if b['phase'] not in ('background_control','rotating_control'):continue
-            key=control_key(b)
+            if b['phase'] in ('background_control','rotating_control'):key=control_key(b)
+            elif include_images and b['phase']=='intrinsic_r3_search':key=image_key(b)
+            else:continue
             if key in result:raise ValueError('Control batch repeated within a submitted source job')
             result[key]=b
         return result
@@ -98,16 +115,21 @@ def audit(left_paths,right_paths,output):
         with np.load(af,allow_pickle=False) as aa,np.load(bf,allow_pickle=False) as bb:
             raw_comparison=array_comparison(aa,bb)
             comparison=array_comparison(canonical_events(aa),canonical_events(bb))
-        comparisons.append(dict(control_signature=key,circuit=a['setting']['circuit'],phase=a['phase'],
+        comparisons.append(dict(batch_signature=key,circuit=a['setting']['circuit'],phase=a['phase'],
+            actual_paths=sum(i is not None for i in a['items']),
             left_batch=a['index'],right_batch=b['index'],left_activity_sha256=sha(af),right_activity_sha256=sha(bf),
             raw_buffer_comparison=raw_comparison,**comparison))
     exact=all(c['exact'] for c in comparisons)
     result=dict(schema='native_control_repeatability_v2',status='exact_spike_event_reproduction' if exact else 'native_events_differ',
         task=left['tasks'][0],left=lb,right=rb,shared_source_bundle_sha256=left['bundle_sha256'],
-        comparisons=comparisons,control_batches=len(keys),compared_actual_paths=20*len(keys),
+        comparisons=comparisons,control_batches=sum(c['phase']!='intrinsic_r3_search' for c in comparisons),
+        image_batches=sum(c['phase']=='intrinsic_r3_search' for c in comparisons),
+        compared_actual_paths=sum(c['actual_paths'] for c in comparisons),
+        compared_image_paths=sum(c['actual_paths'] for c in comparisons if c['phase']=='intrinsic_r3_search'),
+        scope='matching_actual_R3_images_and_controls' if include_images else 'matching_controls_only',
         new_neural_trials=0,results_reused_for_new_human_fit=False,
         raster_tuple_order='Canonical sort by trial,time,neuron,pool; spike tuple columns remain aligned. Original array order and hashes retained separately. No temporal rounding/tolerance or pooling of distinct spikes.',
-        interpretation='Exact replay evidence is specific to these matched controls/source/seed/slots; it is not a human-fit score or proof of unmeasured sensory paths.')
+        interpretation='Exact replay evidence is specific to the matched saved batches/source/seed/slots; it is not a human-fit score or proof of unmeasured circuits/inputs.')
     write(output,result);return result
 
 
@@ -115,6 +137,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for side in ('left','right'):
         for key in ('jobs','state','proof'):p.add_argument('--'+side+'-'+key,type=Path,required=True)
-    p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    r=audit((a.left_jobs,a.left_state,a.left_proof),(a.right_jobs,a.right_state,a.right_proof),a.output)
-    print(json.dumps(dict(task=r['task'],status=r['status'],control_batches=r['control_batches'],actual_paths=r['compared_actual_paths'])))
+    p.add_argument('--output',type=Path,required=True);p.add_argument('--include-images',action='store_true');a=p.parse_args()
+    r=audit((a.left_jobs,a.left_state,a.left_proof),(a.right_jobs,a.right_state,a.right_proof),a.output,a.include_images)
+    print(json.dumps(dict(task=r['task'],status=r['status'],control_batches=r['control_batches'],image_paths=r['compared_image_paths'],actual_paths=r['compared_actual_paths'])))

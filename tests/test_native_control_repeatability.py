@@ -1,7 +1,7 @@
 from copy import deepcopy
 import numpy as np
 import pytest
-from tools.audit_native_control_repeatability import array_comparison,control_key,canonical_events
+from tools.audit_native_control_repeatability import array_comparison,control_key,canonical_events,image_key
 from decision.extended import ExtendedCircuit
 
 
@@ -37,3 +37,17 @@ def test_simultaneous_spike_tuple_buffer_order_is_not_a_different_neural_traject
     # Same marginal event times/indices are insufficient if their pairing changed.
     b['raster_indices']=b['raster_indices'][[0,2,1]]
     assert not array_comparison(canonical_events(a),canonical_events(b))['exact']
+
+
+def test_sensory_reuse_requires_same_source_time_and_physical_slot():
+    row=dict(phase='intrinsic_r3_search',setting=dict(circuit=ExtendedCircuit().to_dict(),evidence_case='frozen',
+        mapping_sha256='fixed',gain=8.,contrast=1.,window_ms=1000.),items=[None]*20)
+    row['items'][0]=dict(source_id='cow/1',label=0,split='test_noisy',index=2,noise_level=.68,repeat=0,expected_slot=0)
+    a=image_key(row);other=deepcopy(row);other['index']=100
+    assert image_key(other)==a
+    other['items'][0]['noise_level']=.92
+    assert image_key(other)!=a
+    other=deepcopy(row);other['items'][1]=other['items'][0];other['items'][0]=None
+    with pytest.raises(ValueError,match='alignment'):image_key(other)
+    other['items'][1]['expected_slot']=1
+    assert image_key(other)!=a
