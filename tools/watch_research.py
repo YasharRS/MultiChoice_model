@@ -153,13 +153,16 @@ def snapshot(round_id,root=ROOT,memory=None):
             except (OSError,ValueError):pass
     for entry in entries:
         if entry['job'].get('operation')!='qualified_intrinsic_screen_r3':continue
-        paths=(entry['state_path'].parent/'human_fit').glob('*/progress.json')
-        for path in sorted(paths,key=lambda p:p.stat().st_mtime,reverse=True):
-            try:
-                p=json.loads(path.read_text())
-                p.update(task=entry['job']['tasks'][0],stage='paired intrinsic Wang human fit / '+path.parent.name)
-                local.append(p);break
-            except (OSError,ValueError):pass
+        for folder,label in [('human_fit','paired intrinsic Wang human fit'),('predictive_profile','Wang predictive policy comparison')]:
+            base=entry['state_path'].parent/folder
+            paths=list(base.glob('*/progress.json'))
+            if (base/'progress.json').is_file():paths.append(base/'progress.json')
+            for path in sorted(paths,key=lambda p:p.stat().st_mtime,reverse=True):
+                try:
+                    p=json.loads(path.read_text())
+                    p.update(task=entry['job']['tasks'][0],stage=label+' / '+path.parent.name)
+                    local.append(p);break
+                except (OSError,ValueError):pass
     controller=None
     controllers=[]
     controller_paths=[p for rid in linked for p in (Path(root).parent/'work/iterative_human_fit'/rid).glob('*controller.json')]
