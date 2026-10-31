@@ -1,6 +1,6 @@
 """Combine verified conditional human comparisons and create a portable report."""
 from pathlib import Path
-import argparse,csv,html,json,sys,zipfile
+import argparse,csv,hashlib,html,json,sys,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 from behavioral.pilot.common import read,write,sha,NOISES
@@ -22,7 +22,7 @@ def combine(reports):
             coverage=r['coverage'],selections=r['selections'],promoted=False,review_proof=r['proof'])
     return dict(schema='complete_matched_coupling_human_comparison_v1',status='complete_verified',tasks=tasks,
         goal_complete=False,neural_repetitions_per_image=1,independent_final_test=False,snn_training=False,
-        original_recurrent_parameters_fixed=True,decision='Do not promote. Neither task meets human-fit acceptance; the small R1 comparison does not establish full-stimulus behavior.',
+        original_recurrent_parameters_fixed=True,decision='Conditional R1 results require review. Do not promote without full-stimulus repeated confirmation and all human-fit requirements.',
         caveats=['Matched30/40-source subset, not the full108/144-source benchmark.',
             'Model and human response denominators include ties/timeouts; behavioral times/confidence exist only for unique model responses.',
             'Nested selected models can differ between folds. No full-data deployment model has been selected from outer-held-out outcomes.',
@@ -90,15 +90,17 @@ def summarize(study,output):
         f"cow recall {100*three['reference']['recall'][0]:.1f}% → {100*three['selected']['recall'][0]:.1f}%. ")
     retained=sum(s['id']=='coupling-0__legacy-gate075::parametric' for s in four['selections'] if s['grouping']=='source')
     narrative+=f"Four choices retained the exact original physical/readout/confidence model in {retained}/5 source-held-out folds."
+    coverage='; '.join(task+': '+str(r['coverage']['physical_candidates'])+' physical candidates / '+
+        str(r['coverage']['readout_views'])+' readout views' for task,r in combined['tasks'].items())
     document='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Matched Vision–Wang human comparison</title>
 <style>body{font:16px/1.55 system-ui,sans-serif;background:#f4f6f8;color:#173249;max-width:1200px;margin:auto;padding:30px}h1{line-height:1.2}section,header{background:white;padding:24px;border-radius:12px;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}.warning{background:#fff0d6;padding:16px;border-left:5px solid #c67912}svg{width:100%;height:auto;margin:15px 0}.table{overflow:auto}li{margin:7px 0}</style>
 <header><h1>Frozen Vision → full Wang → human behavior</h1><p>Matched connector/input comparison | 2026-10-31 | 20 subjects/problem</p>
 <p class="warning"><strong>Human-fit criteria remain unmet.</strong> This is a conditional R1 pilot on 10 sources/class. The complete original R10 reference has a different sampling scope; its headline accuracy is not compared directly here.</p>
-<p>The SNN and original recurrent circuit remained fixed (2,000 neurons, 20 independent replicas/batch, 0.1 ms Euler, float64). Five physical candidates/problem and 13 readout views/candidate were examined. Views and 64 observation-integration points are not new neural repetitions.</p>
+<p>The SNN and original recurrent circuit remained fixed (2,000 neurons, 20 independent replicas/batch, 0.1 ms Euler, float64). '''+html.escape(coverage)+'''. Views and 64 observation-integration points are not new neural repetitions.</p>
 <p>Five source-grouped and five subject-grouped outer folds; inner threefold TRAIN-only screening and converged confirmation. Baseline observation parameters were refitted on exactly the same subset. Lower errors are better.</p></header>
 <section><h2>Validated comparison</h2><div class="table"><table><tr><th>Problem</th><th>Total ref → selected</th><th>Relative Δ</th><th>Choice error</th><th>Time error</th><th>Confidence error</th><th>Decision</th></tr>'''+''.join(rows)+'''</table></div>
 <p>'''+html.escape(narrative)+'''</p>
-<p>Image-specific confidence and chronometric patterns remain weak. Histogram matching does not by itself demonstrate human confidence prediction. Neural latency is not the experiment's DT/RT, and RT−DT is not interpreted as physiological nondecision time.</p></section>'''+''.join(blocks)+'<section><h2>Scope and limitations</h2><ul>'+''.join('<li>'+html.escape(s)+'</li>' for s in combined['caveats'])+'</ul></section></html>'
+<p>Assess image-specific confidence and chronometric relations in the held-out figures. Histogram matching does not by itself demonstrate human confidence prediction. Neural latency is not the experiment's DT/RT, and RT−DT is not interpreted as physiological nondecision time.</p></section>'''+''.join(blocks)+'<section><h2>Scope and limitations</h2><ul>'+''.join('<li>'+html.escape(s)+'</li>' for s in combined['caveats'])+'</ul></section></html>'
     (output/'report.html').write_text(document,encoding='utf-8');return combined
 
 
@@ -113,8 +115,14 @@ def archive(study):
         z.write(study/'delivery_manifest.json','delivery_manifest.json')
     with zipfile.ZipFile(path) as z:
         if z.testzip() is not None:raise ValueError('Delivery CRC failed')
+        if any(hashlib.sha256(z.read(name)).hexdigest()!=info['sha256'] for name,info in manifest.items()):
+            raise ValueError('Delivery payload SHA256 differs')
+    raw=[]
+    for task in ('3class','4class'):
+        protocol=read(study/f'fit_{task}/protocol.json');bank=read(protocol['bank'])
+        raw.append(str(Path(bank['source_inventory']).parent.parent/'artifact_backups'))
     receipt=dict(path=str(path),bytes=path.stat().st_size,sha256=sha(path),payload_files=len(files),crc_verified=True,
-        includes_raw_human_trials=False,raw_gpu_artifacts='Separately preserved under work/kaggle_parallel_vision/20261031t005400z-coupling-a3/artifact_backups',goal_complete=False)
+        payload_sha256_verified=True,includes_raw_human_trials=False,raw_gpu_artifacts=sorted(set(raw)),goal_complete=False)
     write(study/'delivery_receipt.json',receipt);return receipt
 
 

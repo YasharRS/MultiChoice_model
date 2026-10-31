@@ -23,3 +23,11 @@ def test_summary_requires_two_distinct_independently_reconstructed_tasks():
     with pytest.raises(ValueError):combine([report('3class'),report('3class')])
     broken=copy.deepcopy(report('4class'));broken['proof']['outer_scores_reconstructed']=19
     with pytest.raises(ValueError):combine([report('3class'),broken])
+
+
+def test_component_bands_cannot_turn_an_r1_subset_into_full_acceptance_or_a_predetermined_failure():
+    three,four=report('3class'),report('4class')
+    for r in (three,four):r['within_human_bounds']={k:True for k in r['within_human_bounds']}
+    result=combine([three,four])
+    assert not result['goal_complete'] and not any(r['promoted'] for r in result['tasks'].values())
+    assert 'Neither task meets' not in result['decision'] and 'repeated confirmation' in result['decision']
