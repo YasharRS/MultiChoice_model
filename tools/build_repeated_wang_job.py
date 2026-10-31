@@ -78,10 +78,13 @@ def carried_round_costs(round_id,base_round,account,rounds,already_counted=()):
     return result
 
 
-def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_index,shard_count,*,repeats=10,neural_seed=20261031,scope='full',component='selected',attempt_tag=None,carry_rounds=()):
+def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_index,shard_count,*,repeats=10,neural_seed=20261031,scope='full',component='selected',attempt_tag=None,carry_rounds=(),dual_gpu_proof=None,subset_pairing='packed_subset_v1'):
     if scope not in ('full','search_subset'):raise ValueError('Explicit full or search_subset scope required')
     subset=scope=='search_subset'
     if account not in ('yasharrs','yasharrshahir','yshahir','thisisyrs'):raise ValueError('Unknown isolated account')
+    if profile!=dict(yasharrs='yasharrs',yasharrshahir='personal',yshahir='yshahir',thisisyrs='thisisyrs')[account]:
+        raise ValueError('Account and isolated credential profile differ')
+    if not subset and subset_pairing!='packed_subset_v1':raise ValueError('Subset pairing cannot change a full plan')
     if not round_id or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789' for c in round_id):raise ValueError('Invalid confirmation round')
     if attempt_tag is not None and (not 1<=len(attempt_tag)<=8 or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789' for c in attempt_tag)):
         raise ValueError('Explicit short alphanumeric attempt tag required; existing versions remain immutable')
@@ -115,9 +118,15 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
             raise ValueError('The registered search subset needs all ten sources per class')
     def planned(capsule):
         options=dict(repeats=repeats,shard_index=shard_index,shard_count=shard_count,neural_seed=neural_seed)
-        return make_subset_plan(capsule,task,setting,source_ids,**options) if subset else make_repeated_plan(capsule,task,setting,**options)
-    plan=planned(local)
-    budget=min(3600,int(14400-used));forecast=len(plan['batches'])*32.+450.+300.
+        return make_subset_plan(capsule,task,setting,source_ids,pairing=subset_pairing,**options) if subset else make_repeated_plan(capsule,task,setting,**options)
+    plan=planned(local);adoption=None
+    if dual_gpu_proof is not None:
+        from behavioral.research.parallel_validation import adoption_receipt
+        adoption=adoption_receipt(dual_gpu_proof,ROOT)
+    budget=min(3600,int(14400-used))
+    # The dual-device path reserves a full 20 minutes for two compilations,
+    # both CUDA gates and an actual-image serial/concurrent replay.
+    forecast=(math.ceil(len(plan['batches'])/2)*34.+1200.+300.) if adoption else len(plan['batches'])*32.+450.+300.
     if forecast>budget:raise ValueError('Measured conservative batch/setup/save estimate exceeds remaining account/notebook budget')
     if sha(base['bundle_path'])!=base['bundle_sha256']:raise ValueError('Native source template changed')
     with zipfile.ZipFile(base['bundle_path']) as archive:
@@ -128,6 +137,10 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
     if not gate['passed'] or gate['source_hashes']!=source_hashes():raise ValueError('Full-size CPU validation no longer matches circuit source')
     for name in ('behavioral/research/intrinsic_gpu.py','behavioral/research/connector_gpu.py','behavioral/research/gated_readout.py','behavioral/research/repeated_plan.py','behavioral/research/repeated_subset_plan.py','behavioral/research/repeated_subset_validation.py'):
         files[name]=(ROOT/name).read_bytes()
+    if adoption:
+        for name in ('behavioral/research/parallel_gpu.py','behavioral/research/dual_gpu.py'):
+            files[name]=(ROOT/name).read_bytes()
+        files['validation_evidence/dual_gpu_adoption.json']=json.dumps(adoption,sort_keys=True).encode()
     tag='subset' if subset else 'full'
     model_tag='' if component=='selected' else '-reference'
     suffix='-'+attempt_tag if attempt_tag is not None else ''
@@ -140,7 +153,7 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
         for name,value in sorted(dict(files,**{'source_manifest.json':json.dumps(source,sort_keys=True).encode()}).items()):
             info=zipfile.ZipInfo(name,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;archive.writestr(info,value)
     raw=memory.getvalue();bundle=prepared/f'source_K{k}.zip';bundle.write_bytes(raw)
-    isolated=prepared/f'isolated_import_K{k}';isolated_import_check(raw,isolated,extra_modules=('bridge.evidence_capsule','behavioral.research.gated_readout','behavioral.research.repeated_plan'))
+    isolated=prepared/f'isolated_import_K{k}';isolated_import_check(raw,isolated,extra_modules=('bridge.evidence_capsule','behavioral.research.gated_readout','behavioral.research.repeated_plan')+(('behavioral.research.parallel_gpu',) if adoption else ()))
     capsule=EvidenceCapsule(isolated/'evidence_inputs',base['evidence_capsule']['manifest_sha256'],task,base['expected_checkpoint_sha256'][task])
     case=capsule.cases[setting['evidence_case']]
     if setting['mapping_sha256']!=case['mapping_sha256']:raise ValueError('Selected mapping differs from immutable sensory capsule')
@@ -151,6 +164,7 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
         native_repetitions=repeats,neural_seed=neural_seed,internal_selection=True,independent_final_test=False,all_human_fit_criteria_met=fitted['initial_criteria_met'],
         confirmation_is_new_parameter_search=False,repeated_scope=scope,source_component=component,
         full_stimulus_evaluation=not subset,subset_source_ids=source_ids,goal_complete=False)
+    if subset and subset_pairing!='packed_subset_v1':lock['native_pairing']=subset_pairing
     write(work/'evaluation_lock.json',lock);lock_sha=sha(work/'evaluation_lock.json')
     name=f'wang-{tag}{model_tag}-{k}c-s{shard_index}'+suffix;folder=prepared/name;folder.mkdir();slug=account+'/'+name+'-'+round_id
     job=copy.deepcopy(base)
@@ -164,6 +178,9 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
         recurrent_fitting=False,decision_readout=lock['readout'],locked_confidence_kind=chosen['confidence'],evaluation_lock_sha256=lock_sha,
         confirmation_forecast_seconds=forecast,stimulus_envelope_ms=50+setting['window_ms'])
     if attempt_tag is not None:job['confirmation_attempt_tag']=attempt_tag
+    if adoption:
+        from behavioral.research.parallel_gpu import BACKEND
+        job.update(native_execution=BACKEND,dual_gpu_adoption_receipt=adoption,requested_machine_shape='NvidiaTeslaT4')
     if carried:
         job['additional_previous_scientific_rounds']=carried
         job['recorded_prior_scientific_round_gpu_wall_seconds']=previous+sum(c['gpu_wall_seconds'] for c in carried.values())
@@ -177,6 +194,7 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
     header='import json,zlib,base64\nJOB=json.loads(zlib.decompress(base64.b64decode('+repr(compressed)+')))\n'
     header+='from pathlib import Path\nimport hashlib\n_sources=[p for p in Path("/kaggle/input").rglob(JOB["bundle_input"]["file_name"]) if hashlib.sha256(p.read_bytes()).hexdigest()==JOB["bundle_sha256"]]\nif len(_sources)!=1: raise ValueError("Expected one exact private source bundle")\nBUNDLE_BASE64=base64.b64encode(_sources[0].read_bytes()).decode()\n'
     boot,execute=notebook_code();execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"')
+    if adoption:execute=execute.replace('from behavioral.research.intrinsic_gpu import run_stage','from behavioral.research.parallel_gpu import run_stage')
     notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(f'# {tag.title()} {k}-choice Wang confirmation\nFrozen SNN, connector, recurrent parameters and decision readout. Full 20×2000 circuits. No human rows or parameter optimization in this worker. '+('Internal noisy search subset; this is not full image coverage.' if subset else 'Full clean/noisy image coverage.')),nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
     for cell in notebook.cells:
         if cell.cell_type=='code':ast.parse(cell.source)
@@ -184,7 +202,7 @@ def build(round_id,base_jobs,fit_result,bank_proof,task,account,profile,shard_in
     if path.stat().st_size>=950000:raise ValueError('Prepared notebook exceeds source limit')
     job['notebook_sha256']=sha(path);write(folder/'job-spec.json',job)
     write(folder/'kernel-metadata.json',dict(id=slug,title=slug.split('/')[1],code_file=path.name,language='python',kernel_type='notebook',is_private=True,
-        enable_gpu=True,enable_tpu=False,enable_internet=True,dataset_sources=[ref],competition_sources=[],kernel_sources=[],machine_shape='NvidiaTeslaP100',docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
+        enable_gpu=True,enable_tpu=False,enable_internet=True,dataset_sources=[ref],competition_sources=[],kernel_sources=[],machine_shape='NvidiaTeslaT4' if adoption else 'NvidiaTeslaP100',docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
     destination=prepared/'jobs_manifest.json';write(destination,dict(schema='parallel_vision_jobs_v1',stage=f'research_wang_{tag}_repeated',run_id=run_id,round_id=round_id,jobs=[job],source_manifests={str(k):source},human_outcomes_uploaded=False))
     return dict(jobs=str(destination.resolve()),state=str((work/'deployment.json').resolve()),evaluation_lock_sha256=lock_sha)
 
@@ -199,4 +217,6 @@ if __name__=='__main__':
     p.add_argument('--component',choices=('selected','original'),default='selected')
     p.add_argument('--attempt-tag',help='Distinct immutable preparation; needs a new manual scientific review and includes all prior same-round account costs')
     p.add_argument('--carry-round',dest='carry_rounds',action='append',default=[],help='Additional completed/preserved related phase whose costs remain recorded; repeat for each earlier phase')
-    a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.fit_result,a.bank_proof,a.task,a.account,a.profile,a.shard_index,a.shard_count,repeats=a.repeats,neural_seed=a.neural_seed,scope=a.scope,component=a.component,attempt_tag=a.attempt_tag,carry_rounds=a.carry_rounds)))
+    p.add_argument('--dual-gpu-proof',type=Path,help='Preserved independent full-neuron two-device proof; actual-image replay is still mandatory before executing batches')
+    p.add_argument('--subset-pairing',choices=('packed_subset_v1','full_reference_slots_v1'),default='packed_subset_v1')
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.fit_result,a.bank_proof,a.task,a.account,a.profile,a.shard_index,a.shard_count,repeats=a.repeats,neural_seed=a.neural_seed,scope=a.scope,component=a.component,attempt_tag=a.attempt_tag,carry_rounds=a.carry_rounds,dual_gpu_proof=a.dual_gpu_proof,subset_pairing=a.subset_pairing)))

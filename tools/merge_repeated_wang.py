@@ -23,6 +23,10 @@ def merge(proofs,bank,task,output):
         jobs_path=ROOT/'dist/kaggle_parallel_vision'/value['run_id']/'jobs_manifest.json'
         if sha(jobs_path)!=value['jobs_manifest_sha256']:raise ValueError('Verified submitted manifest changed')
         job=next(j for j in read(jobs_path)['jobs'] if j['kernel_slug']==entry['ref'])
+        if job.get('native_execution') is not None:
+            parallel=entry.get('parallel_native_verification',{})
+            if parallel.get('status')!='verified' or parallel.get('backend')!=job['native_execution'] or parallel.get('extra_replay_paths_used_as_data')!=0:
+                raise ValueError('Parallel actual-image replay has not been independently verified')
         inventory=ROOT.parent/'work/kaggle_parallel_vision'/value['run_id']/'artifact_inventory'/(job['job']+'.json')
         if sha(inventory)!=entry['inventory_sha256'] or sha(job['bundle_path'])!=entry['source_bundle_sha256']:raise ValueError('Verified source/inventory changed after native collection')
         if entry['status']!='verified' or not any(key in entry for key in ('full_repeated_coverage','subset_repeated_coverage')):raise ValueError('A search bank is not repeated confirmation')

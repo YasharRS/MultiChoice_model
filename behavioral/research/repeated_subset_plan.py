@@ -13,7 +13,9 @@ from .repeated_plan import make_repeated_plan
 
 
 def make_subset_plan(capsule,task,candidate,source_ids,*,repeats=10,
-                     shard_index=0,shard_count=1,neural_seed=20261101):
+                     shard_index=0,shard_count=1,neural_seed=20261101,pairing='packed_subset_v1'):
+    if pairing not in ('packed_subset_v1','full_reference_slots_v1'):
+        raise ValueError('Explicit registered native stream pairing required')
     source_ids=list(source_ids)
     if not source_ids or len(source_ids)!=len(set(source_ids)):
         raise ValueError('An explicit nonduplicated source subset is required')
@@ -40,12 +42,23 @@ def make_subset_plan(capsule,task,candidate,source_ids,*,repeats=10,
     # Restore full-plan identity ordering after its replica-slot representation.
     import hashlib
     selected.sort(key=lambda r:hashlib.sha256(('0|full-repeated|'+r['split']+'|'+r['source_id']+'|'+format(r['noise_level'],'.12g')).encode()).hexdigest())
+    groups=[list(enumerate(selected[start:start+20])) for start in range(0,len(selected),20)]
+    if pairing=='full_reference_slots_v1':
+        # Keep each image's full-evaluation base slot. Pack only images with
+        # different base slots together; grouping changes neither native RNG
+        # stream nor model input. This allows an honest paired comparison
+        # against the independently executed full reference, without running
+        # that reference again or treating its readout views as new trials.
+        buckets={s:[] for s in range(20)}
+        for item in selected:buckets[item['expected_slot']].append(item)
+        groups=[[(slot,items[j]) for slot,items in buckets.items() if j<len(items)]
+                for j in range(max(map(len,buckets.values())))]
     batches=deepcopy(full['batches'][:2]);global_index=0
     for repeat in range(repeats):
-        for start in range(0,len(selected),20):
+        for group in groups:
             if global_index%shard_count==shard_index:
                 values=[None]*20
-                for offset,item in enumerate(selected[start:start+20]):
+                for offset,item in group:
                     slot=(offset+repeat)%20
                     values[slot]=dict(item,repeat=repeat,expected_slot=slot,
                                       role='subset_repeated_evaluation')
@@ -64,5 +77,6 @@ def make_subset_plan(capsule,task,candidate,source_ids,*,repeats=10,
             shard_native_trials=sum(i is not None for b in batches[2:] for i in b['items'])),
         confirmation_scope='Sampling diagnostic on a predeclared search subset; not complete noisy/clean TEST coverage.',
         full_human_fit_acceptance_met=False)
+    if pairing!='packed_subset_v1':result['coverage']['native_pairing']=pairing
     result.pop('plan_sha256');result['plan_sha256']=fingerprint(result)
     return result

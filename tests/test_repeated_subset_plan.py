@@ -85,3 +85,40 @@ def test_subset_gpu_contract_requires_its_new_actual_seed():
     assert neural_seed_for_job(job)==20261101
     with pytest.raises(ValueError,match='explicit fresh'):
         neural_seed_for_job(dict(job,native_seed=1729))
+
+
+@pytest.mark.parametrize('k',[3,4])
+def test_full_slot_subset_pairs_every_image_repeat_to_the_full_reference(k):
+    from behavioral.research.repeated_plan import make_repeated_plan
+    from behavioral.research.repeated_scope import reconstruct_repeated_plan
+    capsule=Capsule(k);candidate=setting();sources=[f'{c}/{i}' for c in range(k) for i in range(10)]
+    full=make_repeated_plan(capsule,f'{k}class',candidate,neural_seed=20261101)
+    wanted={(i['index'],i['repeat']):slot for batch in full['batches'][2:] for slot,i in enumerate(batch['items'])
+            if i is not None and i['split']=='test_noisy' and i['source_id'] in sources}
+    seen={}
+    for shard in range(2):
+        plan=make_subset_plan(capsule,f'{k}class',candidate,sources,neural_seed=20261101,shard_index=shard,
+            shard_count=2,pairing='full_reference_slots_v1')
+        job=dict(tasks=[f'{k}class'],native_plan=plan,native_seed=20261101,recurrent_fitting=False,
+                 decision_readout=dict(threshold_hz=25.,gate_fraction=.75))
+        assert reconstruct_repeated_plan(job,capsule)==plan
+        for batch in plan['batches'][2:]:
+            for slot,item in enumerate(batch['items']):
+                if item is not None:
+                    key=item['index'],item['repeat'];assert key not in seen
+                    seen[key]=slot;assert item['expected_slot']==slot
+    assert seen==wanted
+
+
+def test_pairing_cannot_be_claimed_by_relabeling_a_packed_subset():
+    capsule=Capsule(3);candidate=setting();sources=[f'{c}/{i}' for c in range(3) for i in range(10)]
+    plan=make_subset_plan(capsule,'3class',candidate,sources)
+    coverage=dict(plan['coverage'],native_pairing='full_reference_slots_v1');fixed=plan['batches'][0]['setting']
+    rows=[]
+    for b in plan['batches'][2:]:
+        for slot,i in enumerate(b['items']):
+            if i is not None:rows.append(dict(i,phase=b['phase'],setting=fixed,candidate=fixed['id'],threshold_hz=25.,
+                readout_gate_fraction=.75,native_seed=20261101,batch=b['index'],slot=slot,
+                physical_native_path=dict(ref='owner/packed',version=1,batch=b['index'],slot=slot,seed=20261101)))
+    with pytest.raises(ValueError,match='full-reference native stream'):
+        validate_subset_rows(rows,capsule,fixed,dict(threshold_hz=25.,gate_fraction=.75),coverage,neural_seed=20261101)

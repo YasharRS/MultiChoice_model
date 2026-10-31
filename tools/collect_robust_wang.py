@@ -166,6 +166,11 @@ def verify(job,saved,root,output):
         require(summary['native_trials']==result['trial_count'],'Native trial count differs')
         eligibility={c:{h:n<=1 for h,n in values.items()} for c,values in background.items()}
         require(len(eligibility)==len(plan['candidates']) and all(len(v)==(1 if repeated else 7) for v in eligibility.values()),'Background gate incomplete')
+        if job.get('native_execution') is not None:
+            from behavioral.research.parallel_validation import verify_parallel
+            for name in ('behavioral/research/parallel_gpu.py','behavioral/research/dual_gpu.py'):
+                require(sha(ROOT/name)==source['files'][name],'Parallel native execution interpretation source changed')
+            summary['parallel_native_verification']=verify_parallel(inv,job,plan,cfg,cpu,code)
         destination=output/(task+'_endpoints.jsonl')
         with destination.open('x') as stream:
             for row in rows:stream.write(json.dumps(row,separators=(',',':'),allow_nan=False)+'\n')

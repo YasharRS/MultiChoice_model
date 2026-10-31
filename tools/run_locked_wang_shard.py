@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from behavioral.pilot.common import read, write, sha
 from tools.run_wang_intrinsic_search import Search
+from behavioral.research.repeated_scope import STAGES
 
 
 def main(args):
@@ -28,11 +29,15 @@ def main(args):
         raise ValueError('Explicit unchanged-criterion private confirmation review required')
     job = manifest['jobs'][0]
     if (manifest['round_id'] != args.round_id or job['recurrent_fitting'] is not False or
-            job['native_plan']['stage'] != 'robust_full_repeated' or
+            job['native_plan']['stage'] not in STAGES or
             job['evaluation_lock_sha256'] != sha(args.state.parent / 'evaluation_lock.json') or
             review['evaluation_lock_sha256'] != job['evaluation_lock_sha256'] or
             sha(job['bundle_path']) != job['bundle_sha256']):
         raise ValueError('The reviewed fixed native experiment changed')
+    if job['native_plan']['stage']=='robust_subset_repeated' and review.get('repeated_scope')!='internal_noisy_search_subset':
+        raise ValueError('An internal subset needs its explicit scientific review; it is not full coverage')
+    if job.get('native_execution') is not None and review.get('native_execution')!=job['native_execution']:
+        raise ValueError('The parallel execution backend needs explicit scientific review')
     lock = args.state.parent / 'confirmation_controller.lock'
     descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     os.write(descriptor, str(os.getpid()).encode())

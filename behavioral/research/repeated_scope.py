@@ -43,7 +43,7 @@ def reconstruct_repeated_plan(job, capsule):
             coverage.get('full_evaluation') is not False):
         raise ValueError('Internal subset scope must remain explicit')
     return make_subset_plan(capsule, job['tasks'][0], supplied['candidates'][0],
-                            coverage['source_ids'], **options)
+                            coverage['source_ids'],pairing=coverage.get('native_pairing','packed_subset_v1'), **options)
 
 
 def merge_coverage(entries, rows, capsule):
