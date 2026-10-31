@@ -27,6 +27,26 @@ def memory_pair(task, case='reference-global-temporal'):
                  circuit=alternate.to_dict(), **common)]
 
 
+def qualified_pair(task, case, setting):
+    """Carry an actual control-qualified circuit into a fixed-input comparison.
+
+    File provenance and technical qualification are checked by the builder.
+    This function prevents a nominee from also changing the sensory mapping,
+    gain, contrast or duration while claiming an intrinsic circuit effect.
+    """
+    common = dict(evidence_case=case, gain=8., contrast=1., window_ms=1000.)
+    if task not in ('3class', '4class') or any(setting.get(key) != value for key, value in common.items()):
+        raise ValueError('Qualified intrinsic screen must retain the exact reference sensory input')
+    circuit = ExtendedCircuit.from_dict(setting['circuit'])
+    if circuit == ExtendedCircuit():
+        raise ValueError('Control nominee must change a real intrinsic parameter')
+    values = np.array([getattr(circuit, key) for key in PARAMETER_ORDER])
+    if not np.isfinite(values).all() or np.any(values < BOUNDS[:, 0]) or np.any(values > BOUNDS[:, 1]):
+        raise ValueError('Qualified circuit outside the registered intrinsic search domain')
+    return [dict(id='paired-original', circuit=ExtendedCircuit().to_dict(), **common),
+            dict(id='qualified-' + setting['id'], circuit=circuit.to_dict(), **common)]
+
+
 def make_plan(capsule, task, candidates, sources_per_class=10):
     if len(candidates) != 2:
         raise ValueError('Exactly two paired circuits keep this screen within one notebook')

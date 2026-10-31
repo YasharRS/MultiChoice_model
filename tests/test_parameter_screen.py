@@ -2,7 +2,7 @@ from collections import Counter, defaultdict
 from copy import deepcopy
 import pytest
 from tests.test_repeated_wang_plan import Capsule
-from behavioral.research.parameter_screen import make_plan, memory_pair, STAGE
+from behavioral.research.parameter_screen import make_plan, memory_pair, qualified_pair, STAGE
 from behavioral.research.repeated_scope import STAGES
 from behavioral.pilot.gpu import validate_plan
 from decision.extended import ExtendedCircuit
@@ -67,3 +67,23 @@ def test_intrinsic_screen_cannot_hide_input_or_reference_changes():
     with pytest.raises(ValueError, match='actual intrinsic'): make_plan(capsule, '3class', bad)
     bad = deepcopy(candidates); bad[1]['circuit'] = ExtendedCircuit(tau_nmda_ms=200.).to_dict()
     with pytest.raises(ValueError, match='search domain'): make_plan(capsule, '3class', bad)
+
+
+def test_measured_joint_nominee_changes_intrinsics_without_changing_input_or_replica_pairing():
+    capsule=Capsule(4);capsule.cases['reference-global-temporal']=capsule.cases['locked']
+    setting=dict(id='balance-05',circuit=ExtendedCircuit(tau_nmda_ms=150.,inhibition_scale=1.1,
+                 background_scale=.95).to_dict(),evidence_case='reference-global-temporal',
+                 gain=8.,contrast=1.,window_ms=1000.)
+    pair=qualified_pair('4class','reference-global-temporal',setting)
+    plan=make_plan(capsule,'4class',pair)
+    actual={c['id']:[] for c in pair}
+    for batch in plan['batches']:
+        for slot,item in enumerate(batch['items']):
+            if item is not None and 'control' not in item:
+                actual[batch['setting']['id']].append((item['index'],item['repeat'],slot))
+    assert actual['paired-original']==actual['qualified-balance-05']
+    assert len(actual['paired-original'])==600
+    assert pair[1]['circuit']==setting['circuit']
+    for key,value in [('gain',16.),('contrast',2.),('window_ms',500.),('evidence_case','different')]:
+        bad=dict(setting,**{key:value})
+        with pytest.raises(ValueError,match='exact reference sensory'):qualified_pair('4class','reference-global-temporal',bad)
