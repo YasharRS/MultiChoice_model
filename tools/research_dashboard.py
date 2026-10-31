@@ -78,6 +78,8 @@ def reviewed_human_task(reviewed):
             task['heldout_patterns'][display]=dict(accuracy=sum(r['n']*r['accuracy'] for r in rows)/n)
         images=len(reviewed['source_heldout_predictions']['reference'])//10
         task['display_scope']=f'R10 / {images} noisy images / fixed pipelines'
+    elif reviewed.get('schema')=='verified_subset_R10_dwell_human_review_v1':
+        task['display_scope']=f"R10 / {reviewed['coverage']['noisy_images']} noisy images / fixed connector, nested readout"
     else:task['display_scope']='R1 / 10 sources per class / nested model selection'
     a=task['aggregate'];task['relative_total_error_increase']=a['selected']['total']/a['reference']['total']-1
     return task
@@ -106,7 +108,7 @@ def attach_context(value,root):
     # Keep its scope visible; do not label these as results of a running R10 job.
     report=dict(report,tasks=dict(report.get('tasks',{})))
     for key in ('targeted_intrinsic','balanced_memory_followup','background_readout_reselection',
-                'memory_timing_human_fit','fixed_R10_observer_recalibration'):
+                'memory_timing_human_fit','fixed_R10_observer_recalibration','subset_sustained_readout'):
         section=continuation.get(key,{});path=managed(section.get('human_review'),root)
         reviewed=read_json(path) if path else {}
         task=reviewed_human_task(reviewed)

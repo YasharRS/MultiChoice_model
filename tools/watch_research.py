@@ -140,7 +140,8 @@ def linked_readout_progress(round_id,root=ROOT):
         ('targeted_intrinsic','nested intrinsic Wang human comparison'),
         ('background_readout_reselection','nested readout comparison after background controls'),
         ('fixed_R10_observer_recalibration','nested R10 time/confidence recalibration'),
-        ('memory_timing_human_fit','nested input-duration/gain and readout comparison')]
+        ('memory_timing_human_fit','nested input-duration/gain and readout comparison'),
+        ('subset_sustained_readout','nested sustained readout on fixed-connector R10')]
         for task,path in continuation.get(section,{}).get('fits',{}).items()]
     for task,path,label in links:
         try:
@@ -154,7 +155,9 @@ def linked_readout_progress(round_id,root=ROOT):
                 complete=(r.get('status')=='complete' and len(folds)==10 and
                     {(f.get('grouping'),f.get('fold')) for f in folds}=={(kind,n) for kind in ('source','subject') for n in range(5)} and
                     all(f.get('status')=='converged' for f in folds))
-            p.update(stage=label,status='complete' if complete else 'progress_recorded',
+            recorded=p.get('status')
+            status='complete' if complete else recorded if recorded in ('failed','failed_or_incomplete','incomplete_or_nonconverged','no_eligible_sustained_rule') else 'progress_recorded'
+            p.update(stage=label,status=status,
                 progress_age_seconds=max(0,time.time()-progress.stat().st_mtime),process_liveness_verified=False)
             values.append(p)
         except (OSError,ValueError,TypeError):continue
