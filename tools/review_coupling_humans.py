@@ -147,12 +147,17 @@ def review(fit,output):
     result=read(fit/'result.json');binding=result['binding'];bank_path=Path(binding['bank'])
     human_root=ROOT.parent/'work/kaggle_human_pilot/20261029t205943z/human'
     require(result['schema']=='nested_matched_coupling_human_fit_v1' and result['status']=='complete','Complete nested fit required')
+    pipeline=binding.get('pipeline_tool','tools/fit_coupling_humans.py')
+    require(pipeline in ('tools/fit_coupling_humans.py','tools/fit_background_constrained_humans.py'),'Unknown nested fit producer')
+    if pipeline=='tools/fit_background_constrained_humans.py':
+        require(binding.get('selection_code_sha256')==sha(ROOT/'tools/fit_coupling_humans.py') and bool(binding.get('background_constraint')),'Constrained selection source/restriction changed')
     for key,path in [('bank_sha256',bank_path),('cohort_sha256',human_root/'cohort.json'),('trials_sha256',human_root/'trials.csv'),
-        ('code_sha256',ROOT/'tools/fit_coupling_humans.py'),('observation_sha256',ROOT/'behavioral/pilot/observation.py'),
+        ('code_sha256',ROOT/pipeline),('observation_sha256',ROOT/'behavioral/pilot/observation.py'),
         ('calibration_sha256',ROOT/'behavioral/research/calibration.py'),('exact_quantile_backend_sha256',ROOT/'behavioral/research/fast_observation.py')]:
         require(binding[key]==sha(path),'Bound source changed: '+key)
     m,human,native,controls,coverage=load_bank(bank_path,human_root);k=int(m['task'][0]);task=m['task']
-    require(binding['eligible_views']==[r['index'] for r in controls if r['controls_eligible']],'Technical control eligibility changed')
+    from tools.background_constraints import eligible_views
+    require(binding['eligible_views']==eligible_views(m,controls,binding.get('background_constraint')),'Technical control eligibility changed')
     baseline=m['views'][binding['reference_view']]
     require(baseline['physical_candidate']=='coupling-0' and baseline['readout_id']=='legacy-gate075' and binding['reference_confidence']=='parametric',
         'The paired original baseline was replaced')

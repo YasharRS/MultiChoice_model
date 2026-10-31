@@ -21,8 +21,9 @@ from tools.collect_kaggle_wang_results import Inventory
 
 
 def audit(jobs_path, state_path, proof_path, output):
-    jobs_path, state_path, proof_path, output = map(lambda p: Path(p).resolve(), (jobs_path, state_path, proof_path, output))
-    if output.exists():
+    jobs_path, state_path, proof_path = map(lambda p: Path(p).resolve(), (jobs_path, state_path, proof_path))
+    output = None if output is None else Path(output).resolve()
+    if output is not None and output.exists():
         raise FileExistsError('Keep each technical-control audit immutable')
     manifest, state, proof = read(jobs_path), read(state_path), read(proof_path)
     if proof['status'] != 'verified' or proof['jobs_manifest_sha256'] != sha(jobs_path):
@@ -64,7 +65,8 @@ def audit(jobs_path, state_path, proof_path, output):
         human_observations_loaded=False, stimulus_results_used=False, replacement_selected=False,
         new_neural_trials=0, repeated_controls_across_shards_are_not_extra_independent_trials=True,
         code_sha256=sha(__file__), goal_complete=False)
-    write(output, result); return result
+    if output is not None:write(output, result)
+    return result
 
 
 if __name__ == '__main__':

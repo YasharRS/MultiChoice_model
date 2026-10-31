@@ -39,7 +39,8 @@ def finalize(fit_path,review_path,human_root,output,seconds=2700):
     if sha(bank_path)!=binding['bank_sha256']:raise ValueError('Reviewed native bank changed')
     bank,human,native,controls,coverage=load_bank(bank_path,human_root);k=int(bank['task'][0])
     if sha(human_root/'trials.csv')!=binding['trials_sha256']:raise ValueError('Human observations changed')
-    eligible=[r['index'] for r in controls if r['controls_eligible']]
+    from tools.background_constraints import eligible_views
+    eligible=eligible_views(bank,controls,binding.get('background_constraint'))
     if eligible!=binding['eligible_views']:raise ValueError('Technical control eligibility changed')
     output.mkdir(parents=True);started=time.monotonic();deadline=started+seconds
     provenance={str(p):sha(p) for p in (fit_path,review_path,bank_path,human_root/'trials.csv',human_root/'cohort.json')}
@@ -79,7 +80,10 @@ def finalize(fit_path,review_path,human_root,output,seconds=2700):
             training_scores_are_acceptance_evidence=False,full_stimulus_evaluation=False,
             independent_final_test=False,all20_refit_on_covered_stimuli_only=True,
             required_next_step='Exact locked sustained/legacy readout on fresh neural repetitions; no silent threshold-gate substitution',
-            code_sha256=sha(__file__),fit_code_sha256=sha(ROOT/'tools/fit_coupling_humans.py'),goal_complete=False)
+            code_sha256=sha(__file__),fit_code_sha256=binding['code_sha256'],goal_complete=False)
+        if binding.get('background_constraint'):
+            result.update(background_constraint=binding['background_constraint'],fit_pipeline_tool=binding['pipeline_tool'],
+                technical_controls_are_development=True,independent_future_control_confirmation_required=True)
         write(output/'deployment_lock.json',result)
         stamp('complete',status='locked_for_independent_native_sampling');return result
     except Exception as exc:

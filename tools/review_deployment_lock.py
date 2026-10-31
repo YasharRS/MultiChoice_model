@@ -17,7 +17,9 @@ def review(lock_path,human_root):
     if output.exists():raise FileExistsError('Preserve each deployment verification')
     if sha(lock['selection'])!=lock['selection_sha256']:raise ValueError('Locked selection changed')
     bank,human,native,controls,coverage=load_bank(lock['bank'],human_root)
-    allowed={c['index']:native[c['index']] for c in controls if c['controls_eligible']};k=int(lock['task'][0])
+    from tools.background_constraints import eligible_views
+    eligible=eligible_views(bank,controls,lock.get('background_constraint'))
+    allowed={v:native[v] for v in eligible};k=int(lock['task'][0])
     checks=check_selection(root,read(root/'selection.json'),human,allowed,bank['views'],'source',k)
     if lock.get('nominated_alternative'):
         from tools.lock_nominated_alternative import nominee
