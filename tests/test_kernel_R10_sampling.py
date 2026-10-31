@@ -5,6 +5,7 @@ import pytest
 from behavioral.research.repeated_subset_plan import make_subset_plan
 from decision.extended import ExtendedCircuit
 from tools.collect_kernel_sampling import controlled_coupling_scope
+from tools.build_kernel_wang_sampling import qualified_account
 
 
 def test_replication_collector_cannot_accept_a_new_intrinsic_parameter_search():
@@ -15,6 +16,22 @@ def test_replication_collector_cannot_accept_a_new_intrinsic_parameter_search():
     changed=copy.deepcopy(job);changed['native_plan']['candidates'][0]['circuit']['w_plus']=1.8
     with pytest.raises(ValueError):controlled_coupling_scope(changed)
     with pytest.raises(ValueError):controlled_coupling_scope(dict(job,kernel_comparison=True))
+
+
+def test_prior_account_qualification_is_explicit_and_never_skips_a_fresh_worker_gate(tmp_path,monkeypatch):
+    import json
+    from tools import kaggle_parallel_vision,wang_account_qualification
+    monkeypatch.setattr(kaggle_parallel_vision,'registered_profiles',lambda:{'yshahir':{}})
+    seen=[]
+    def verify(root,account,phase,path):
+        seen.append((account,phase))
+        return dict(kind='verified_full_wang_cpu_cuda_parity')
+    monkeypatch.setattr(wang_account_qualification,'native_qualification',verify)
+    path=tmp_path/'prior.json';path.write_text(json.dumps(dict(run_id='20261031t005400z-repeat')))
+    evidence=qualified_account('yshahir','20261031t201300z',path)
+    assert seen==[('yshahir','20261031t005400z')]
+    assert evidence['current_phase']=='20261031t201300z'
+    assert evidence['requires_fresh_worker_CUDA_gate']
 
 
 def test_two_shards_supply_ten_distinct_slots_for_every_locked_image_and_never_duplicate_trials():

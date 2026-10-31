@@ -41,7 +41,10 @@ def qualified_account(account,phase,native_proof=None):
         from tools.wang_account_qualification import native_qualification
         profile='personal' if account=='yasharrshahir' else account
         if profile not in profiles:raise ValueError('Registered isolated account required')
-        return native_qualification(ROOT,account,phase,native_proof)
+        qualification_phase=read(native_proof)['run_id'].split('-',1)[0]
+        evidence=native_qualification(ROOT,account,qualification_phase,native_proof)
+        return dict(evidence,qualification_phase=qualification_phase,current_phase=phase,
+                    requires_fresh_worker_CUDA_gate=True)
     if account not in profiles or profiles[account].get('credential_store')!='os_keychain' or profiles[account].get('role')!='compute':
         raise ValueError('Explicitly authorized isolated compute account required')
     path=ROOT/'dist/kaggle_parallel_vision'/(phase+'-account-gpu-probes')/'jobs_manifest.json'
