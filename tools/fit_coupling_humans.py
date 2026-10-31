@@ -65,11 +65,14 @@ def physical_shortlist(records,count=2):
 
 def load_bank(bank_path,human_root):
     bank_path,human_root=map(Path,(bank_path,human_root));m=read(bank_path)
+    producer=m.get('producer_tool','tools/build_coupling_readout_bank.py')
+    if producer not in ('tools/build_coupling_readout_bank.py','tools/build_intrinsic_readout_bank.py'):
+        raise ValueError('Unknown native readout-bank producer')
     if (m['schema']!='verified_matched_coupling_views_v1' or m['status']!='derived'
             or m['cohort_sha256']!=sha(human_root/'cohort.json') or m['new_neural_trials']!=0
             or m['neural_repeats_per_noisy_image']!=1 or sha(m['source_proof'])!=m['source_proof_sha256']
             or sha(m['physical_rows'])!=m['physical_rows_sha256'] or sha(m['outcomes'])!=m['outcomes_sha256']
-            or m['code_sha256']!=sha(ROOT/'tools/build_coupling_readout_bank.py')
+            or m['code_sha256']!=sha(ROOT/producer)
             or m['sustained_algorithm_sha256']!=sha(ROOT/'behavioral/research/sustained_readout.py')):
         raise ValueError('Unchanged independently verified matched native bank required')
     rows=read(m['physical_rows']);assert_matched(rows)

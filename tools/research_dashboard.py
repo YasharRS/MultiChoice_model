@@ -80,8 +80,14 @@ def attach_context(value,root):
     current_path=managed(continuation.get('controlled_coupling',{}).get('complete_comparison'),root)
     current=read_json(current_path) if current_path else {}
     if current.get('status')=='complete_verified':report_path,report,report_kind=current_path,current,'coupling'
+    causal=continuation.get('causal_native_comparison',{})
+    causal_path=managed(causal.get('complete_comparison'),root)
+    causal_report=read_json(causal_path) if causal_path else {}
+    causal_reviewed=causal_report.get('status')=='complete_verified'
+    if causal_reviewed:report_path,report,report_kind=causal_path,causal_report,'coupling'
     context=dict(focus_run_id=focus,history=history,fit_report=report,fit_report_kind=report_kind,
         result_directory=str(report_path.parent) if report_path else None,backup_directory=None)
+    context['report_is_previous_stage']=bool(causal_reviewed and focus not in causal.get('run_ids',[]))
     followup=continuation.get('visual_evidence_followup',{})
     folder=managed(followup.get('path'),root)
     preparation=read_json(folder/'evidence_bank/preparation.json') if folder else {}
@@ -90,6 +96,8 @@ def attach_context(value,root):
         human_goal_complete=continuation.get('goal_complete') is True)
     for row in value['rows']:
         if report_kind=='coupling' and row.get('job_spec',{}).get('run_id')==continuation.get('controlled_coupling',{}).get('run_id'):
+            row['human_comparison_stage']='reviewed_not_promoted'
+        if causal_reviewed and row.get('job_spec',{}).get('run_id') in causal.get('run_ids',[]):
             row['human_comparison_stage']='reviewed_not_promoted'
         folder=managed(row.get('state_directory'),root)
         if not folder:continue
@@ -100,7 +108,8 @@ def attach_context(value,root):
             verified_files=verified,log_retained=bool(inventory.get('live_log_backup',{}).get('manifest_path')),
             errors=[safe_message(str(e)) for e in inventory.get('errors',[])][:2],
             categories=artifact_categories(inventory.get('files',[])))
-        proof=read_json(folder/'verified/comparison.json')
+        proof_folder='verified_intrinsic' if row.get('job_spec',{}).get('controlled_intrinsic') else 'verified_causal' if row.get('job_spec',{}).get('controlled_coupling_design')=='causal_train_v1' else 'verified'
+        proof=read_json(folder/proof_folder/'comparison.json')
         found=[e for e in proof.get('jobs',[]) if e.get('ref')==row['job_spec']['kernel_slug'] and e.get('version')==row.get('version')]
         row['native_validation']=found[0] if len(found)==1 else {}
         if row['job_spec'].get('run_id')==focus:context['backup_directory']=str(folder)
@@ -369,7 +378,10 @@ def fit_panel(value,compact=False):
     if not tasks:table.add_row(*(['--']*(len(headings)-1)), 'No validated human comparison yet')
     text=Text('20 subjects; matched noisy R1 subset, 10 sources/class. Source-held-out accuracy; lower fit errors are better.' if coupling else '20 subjects/problem; grouped internal validation. Accuracy is on noisy stimuli.',style='dim')
     note=Text(('R1 pilot verified; human-fit criteria unmet. Full coverage still required.' if compact else 'Pilot verified; human-fit criteria still unmet. Full coverage / repeated confirmation required.') if coupling else 'Previous readout comparison only; current-stage human fit pending.' if compact else 'These are the completed readout results. Human fitting of the current Kaggle stage is pending.',style='yellow')
-    return Panel(Group(table,text,note) if not compact else Group(table,note),title='HUMAN FIT / LOCAL CPU',border_style='blue',padding=(0,1))
+    previous=value.get('context',{}).get('report_is_previous_stage')
+    title='LAST VERIFIED HUMAN COMPARISON' if previous else 'HUMAN FIT / LOCAL CPU'
+    if previous:note.append(' New intrinsic experiment: human scores pending.')
+    return Panel(Group(table,text,note) if not compact else Group(table,note),title=title,border_style='blue',padding=(0,1))
 
 
 def log_panel(rows,height):

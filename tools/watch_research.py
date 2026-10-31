@@ -75,6 +75,8 @@ def enrich(row,entry,now):
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     if entry['job'].get('joint_search'):row['role']='Optimize 6 Wang parameters + input gain/contrast/duration; TRAIN connectors fixed'
     if entry['job'].get('controlled_coupling'):row['role']='Compare frozen connectors / input duration and strength; original full Wang fixed'
+    if entry['job'].get('controlled_coupling_design')=='causal_train_v1':row['role']='Compare causal connectors; gain8 / 1000ms; original full Wang fixed'
+    if entry['job'].get('controlled_intrinsic'):row['role']='Tune w_plus / inhibition / NMDA; frozen TRAIN connector and input; full Wang'
     repeated=entry['job'].get('native_plan',{})
     if repeated.get('stage') in ('robust_full_repeated','robust_subset_repeated'):
         coverage=repeated['coverage'];scope='full image set' if repeated['stage']=='robust_full_repeated' else 'internal image subset'
@@ -132,7 +134,9 @@ def linked_readout_progress(round_id,root=ROOT):
     try:continuation=json.loads((base/round_id/'continuation.json').read_text())
     except (OSError,ValueError,TypeError):return values
     links=[(task,path,label) for section,label in [('readout_revision','nested sustained-readout human comparison'),
-        ('controlled_coupling','nested connector / input human comparison')]
+        ('controlled_coupling','nested connector / input human comparison'),
+        ('causal_native_comparison','nested causal connector human comparison'),
+        ('targeted_intrinsic','nested intrinsic Wang human comparison')]
         for task,path in continuation.get(section,{}).get('fits',{}).items()]
     for task,path,label in links:
         try:

@@ -114,6 +114,22 @@ def test_current_coupling_errors_are_not_confused_with_the_old_readout_compariso
     assert 'human-fit criteria still unmet' in rendered and 'current-stage human fit pending' not in rendered
 
 
+def test_latest_verified_causal_comparison_takes_priority_and_links_actual_native_proof(tmp_path,monkeypatch):
+    import json
+    from tools import watch_research
+    root=tmp_path/'repo';root.mkdir();work=tmp_path/'work';phase=work/'iterative_human_fit/round';phase.mkdir(parents=True)
+    latest=work/'causal/comparison.json';latest.parent.mkdir()
+    latest.write_text(json.dumps(dict(status='complete_verified',tasks={'3class':{'promoted':False}})))
+    old=work/'old/comparison.json';old.parent.mkdir();old.write_text(json.dumps(dict(status='complete_verified',tasks={})))
+    (phase/'continuation.json').write_text(json.dumps(dict(controlled_coupling=dict(complete_comparison=str(old)),
+        causal_native_comparison=dict(complete_comparison=str(latest),run_ids=['current']))))
+    monkeypatch.setattr(watch_research,'submitted',lambda root:[])
+    v,_=fixture();updated=ui.attach_context(v,root)
+    assert updated['context']['result_directory']==str(latest.parent)
+    assert updated['context']['fit_report']['tasks']['3class']['promoted'] is False
+    assert updated['rows'][0]['human_comparison_stage']=='reviewed_not_promoted'
+
+
 def test_links_and_directory_actions_are_restricted_to_the_viewer_scope(tmp_path,monkeypatch):
     root=tmp_path/'repo';root.mkdir();v,_=fixture();opened=[]
     monkeypatch.setattr(ui.webbrowser,'open',lambda url:opened.append(url))
