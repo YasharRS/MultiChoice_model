@@ -11,6 +11,13 @@ from behavioral.pilot.common import read,write,sha
 from tools.run_wang_intrinsic_search import Search
 
 
+def derivation_flags(review):
+    thresholds=review.get('readout_thresholds_hz',[25.])
+    if thresholds==[25.]:return []
+    if thresholds==[10.,15.,20.,25.,30.,35.,40.]:return ['--threshold-sensitivity']
+    raise ValueError('Only the registered fixed25 or user-specified10..40Hz readouts are allowed')
+
+
 def main(a):
     manifest=read(a.jobs);state=read(a.state);review=read(a.review)
     if len(manifest['jobs'])!=1 or review['schema']!='reviewed_joint_intrinsic_constraint_grid_v1' or review['jobs_sha256']!=sha(a.jobs):raise ValueError('One explicitly reviewed submitted control study required')
@@ -33,7 +40,7 @@ def main(a):
         raw=a.state.parent/'verified'
         runner.command(a.cpu_python,'collect_robust_wang.py','--jobs',a.jobs,'--state',a.state,'--output',raw,log=logs/'native_verification.log',timeout=900)
         derived=a.state.parent/'dominance_controls'
-        runner.command(a.cpu_python,'build_parameter_dominance_bank.py','--jobs',a.jobs,'--state',a.state,'--proof',raw/'comparison.json','--output',derived,
+        runner.command(a.cpu_python,'build_parameter_dominance_bank.py','--jobs',a.jobs,'--state',a.state,'--proof',raw/'comparison.json','--output',derived,*derivation_flags(review),
                        log=logs/'control_derivation.log',timeout=300)
         runner.command(a.cpu_python,'review_intrinsic_control_grid.py','--bank',derived/'comparison.json','--output',a.state.parent/'constraint_review.json',
                        log=logs/'constraint_review.log',timeout=120)

@@ -14,6 +14,13 @@ def test_sparse_surrogate_cannot_renew_cap_or_omit_negative_native_controls():
         propose_points({'one':(np.zeros(6),True)},[],[np.zeros(6)]*15)
 
 
+def test_control_controller_keeps_registered_readout_family_and_default():
+    from tools.finish_intrinsic_control_stage import derivation_flags
+    assert derivation_flags({})==[]
+    assert derivation_flags({'readout_thresholds_hz':[10.,15.,20.,25.,30.,35.,40.]})==['--threshold-sensitivity']
+    with pytest.raises(ValueError,match='registered'):derivation_flags({'readout_thresholds_hz':[1.]})
+
+
 def test_joint_proposals_keep_actual_parameter_dimensions_and_full_control_paths():
     a=unit(ExtendedCircuit().to_dict());b=unit(ExtendedCircuit(tau_nmda_ms=150.,w_plus=1.5).to_dict())
     controls={'a':(a,True),'b':(b,True),'bad':(np.zeros(6),False)}
