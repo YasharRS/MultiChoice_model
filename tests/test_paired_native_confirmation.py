@@ -104,3 +104,59 @@ def test_choice_screen_does_not_need_or_fit_time_and_confidence_parameters():
     assert result['models']['candidate']['choice_jsd']==pytest.approx(1.)
     assert result['candidate_minus_reference']==pytest.approx(1.)
     assert result['time_and_confidence_not_yet_fitted'] and not result['goal_achieved']
+
+
+def prepared_fixture(tmp_path,monkeypatch):
+    """Exercise local packaging/scoring only; no synthetic row is research data."""
+    import numpy as np
+    from behavioral.pilot.common import write,read,sha
+    from decision.extended import ExtendedCircuit
+    reference,candidate,coverage=fixture();pairing,reference,candidate=paired_streams(reference,candidate,coverage,3)
+    root=tmp_path/'humans';write(root/'cohort.json',{'fixture':True});(root/'trials.csv').write_text('fixture')
+    a=dict(id='reference',gain=8.,contrast=1.,window_ms=1000.,mapping_sha256='fixed',readout_gate_fraction=.75,circuit=ExtendedCircuit().to_dict())
+    b=dict(a,id='candidate',circuit=ExtendedCircuit(w_plus=1.5).to_dict())
+    for role,values,setting in [('reference',reference,a),('candidate',candidate,b)]:
+        for row in values:row.update(candidate=role,setting=setting,choice=row['label'],tie=False,timeout=False,L_s=.5,gap_hz=20.,input_mean_hz=[40.,40.,40.])
+    human=[dict(source_id=source,subject_id=str(s),true_label_vision=int(source.split('/')[0]),
+        choice_vision=int(source.split('/')[0]),noise_level=noise,correct=True,decision_time_s=1.,reaction_time_s=2.,confidence_0_100=70.)
+        for source in coverage['source_ids'] for noise in (.68,.74,.8,.86,.92) for s in range(20)]
+    def entry(setting):return dict(locked_candidate=setting,decision_readout=dict(threshold_hz=25.,gate_fraction=.75),
+        allowed_confidence=['parametric'],threshold_eligibility={setting['id']:{'25.0':True}})
+    monkeypatch.setattr(fitting,'checked_pair',lambda *args:(dict(cohort_sha256=sha(root/'cohort.json')),entry(a),entry(b),pairing,human,reference,candidate))
+    rp,cp=tmp_path/'reference.json',tmp_path/'candidate.json';write(rp,{'fixture':'reference'});write(cp,{'fixture':'candidate'})
+    output=tmp_path/'prepared';fitting.prepare(root,rp,cp,'3class',output)
+    benchmark=tmp_path/'benchmark.json';write(benchmark,dict(thresholds_95=dict(choice_jsd=.02,time_quantile=.4,confidence_quantile=.15)))
+    calls=[]
+    def calibration(*args,**kwargs):
+        calls.append(kwargs)
+        return dict(status='converged',theta=[float(np.log(2)),0.,0.,0.,float(np.log(.7/.3)),0.,0.],confidence=dict(kind='parametric'))
+    monkeypatch.setattr(fitting.fast_observation,'fit',calibration)
+    return root,output/'comparison.json',benchmark,calls
+
+
+def test_complete_paired_scoring_preserves_locked_models_and_never_claims_full_human_success(tmp_path,monkeypatch):
+    import numpy as np
+    from behavioral.pilot.common import read
+    root,proof,benchmark,calls=prepared_fixture(tmp_path,monkeypatch)
+    result=fitting.fit(root,proof,'3class',tmp_path/'fit',benchmark)
+    assert result['status']=='complete' and len(calls)==22
+    assert result['full_stimulus_evaluation'] is False and result['goal_achieved'] is False
+    assert result['intrinsic_only_comparison']
+    assert all(abs(v)<1e-10 for v in result['candidate_minus_reference'].values())
+    for role in ('reference','candidate'):
+        model=result['models'][role]
+        assert model['coverage']['covered_human_trials']==3000 and model['coverage']['full_human_trials']==10800
+        assert model['initial_criteria_met'] is False and model['internal_subset_only']
+        cv=read(tmp_path/'fit'/role/'refined/comparison.json')
+        assert len(cv['cases'][0]['folds'])==10 and model['pooled_refit_status']=='converged'
+
+
+def test_rehashed_edited_derived_responses_still_fail_against_the_preserved_native_rows(tmp_path,monkeypatch):
+    import json
+    from behavioral.pilot.common import read,write,sha
+    root,proof,benchmark,_=prepared_fixture(tmp_path,monkeypatch);bank=read(proof);entry=bank['jobs'][0]
+    path=__import__('pathlib').Path(entry['endpoint_path']);lines=path.read_text().splitlines()
+    row=json.loads(lines[0]);row['choice']=(row['choice']+1)%3;lines[0]=json.dumps(row);path.write_text('\n'.join(lines)+'\n')
+    entry['endpoint_sha256']=sha(path);write(proof,bank)
+    with pytest.raises(ValueError,match='real verified shards'):
+        fitting.fit(root,proof,'3class',tmp_path/'fit',benchmark)
