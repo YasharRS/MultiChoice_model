@@ -68,10 +68,29 @@ def sensory_reconstruction(job,capsule):
         sensory_family=metadata.get('sensory_family','reference_preprocessing'))
 
 
+def controlled_coupling_scope(job):
+    """Infer scientific scope from the actual frozen candidate parameters.
+
+    Historical worker templates name all six runtime knobs in their reports
+    even when a controlled study never varies them. Preserve those published
+    labels, but never present them as evidence of intrinsic optimization.
+    """
+    if not job.get('controlled_coupling'):return None
+    require(job.get('recurrent_fitting') is False,'Controlled coupling may not declare recurrent fitting')
+    require(job.get('new_unique_intrinsic_parameter_points')==0,'Controlled coupling added an intrinsic point')
+    require(all(ExtendedCircuit.from_dict(c['circuit'])==ExtendedCircuit() for c in job['native_plan']['candidates']),
+            'A coupling candidate changed original recurrent dynamics')
+    return dict(intrinsic_optimization_performed=False,original_recurrent_parameters_fixed=True,
+        worker_scope_label='legacy runtime template lists available knobs; not evidence that they varied',
+        actual_varied_factors=['TRAIN-selected connector','sensory gain','sensory duration'])
+
+
 def verify(job,saved,root,output):
     task=job['tasks'][0];k=job['n_choices'];prefix='human_outputs/';rows=[]
     summary=dict(task=task,ref=job['kernel_slug'],version=1,status='invalid',errors=[],verified_batches=0,native_trials=0)
     try:
+        scope=controlled_coupling_scope(job)
+        if scope is not None:summary['controlled_coupling_scope']=scope
         require(saved.get('version_number')==1 and saved.get('status')=='COMPLETE','Completed exact v1 is required')
         inv=Inventory(root/'artifact_inventory'/(job['job']+'.json'),job,saved,root);require(inv.value['backup_complete'],'All published files must be preserved first')
         report=inv.json(prefix+'report.json');remote=inv.json('remote_job_manifest.json');expected=dict(job);expected.pop('notebook_sha256',None)
