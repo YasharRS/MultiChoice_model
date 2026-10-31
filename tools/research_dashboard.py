@@ -119,10 +119,12 @@ def attach_context(value,root):
             errors=[safe_message(str(e)) for e in inventory.get('errors',[])][:2],
             categories=artifact_categories(inventory.get('files',[])))
         found=[]
-        for proof_folder in ('verified_memory','verified_intrinsic','verified_causal','verified'):
+        for proof_folder in ('verified_native_absolute','verified_native','verified_memory','verified_intrinsic','verified_causal','verified'):
             proof=read_json(folder/proof_folder/'comparison.json')
             matches=[e for e in proof.get('jobs',[]) if e.get('ref')==row['job_spec']['kernel_slug'] and e.get('version')==row.get('version')]
-            if matches:found=matches;break
+            if matches:
+                if not found:found=matches
+                if proof.get('status')=='verified' and len(matches)==1 and matches[0].get('status')=='verified':found=matches;break
         row['native_validation']=found[0] if len(found)==1 else {}
         if row['job_spec'].get('run_id')==focus:context['backup_directory']=str(folder)
     value['context']=context
@@ -282,9 +284,22 @@ def eta(row):
     return max(0,p['total']-p['done'])*median
 
 
+def background_failure(row):
+    spec=row.get('job_spec',{});plan=spec.get('native_plan',{});proof=row.get('native_validation',{})
+    if (plan.get('stage') not in ('robust_subset_repeated','robust_full_repeated') or proof.get('status')!='verified'
+            or proof.get('ref')!=spec.get('kernel_slug') or proof.get('version')!=row.get('version')):return None
+    candidates=plan.get('candidates',[]);readout=spec.get('decision_readout',{})
+    if len(candidates)!=1 or 'threshold_hz' not in readout:return None
+    name=candidates[0]['id'];h=str(float(readout['threshold_hz']))
+    if proof.get('threshold_eligibility',{}).get(name,{}).get(h) is not False:return None
+    n=proof.get('background_crossings',{}).get(name,{}).get(h,'?')
+    return f'Background control FAILED: {n}/20 decisions; allowed1/20'
+
+
 def phase(row):
     status=row.get('status','UNKNOWN');p=progress(row);name=row.get('progress',{}).get('phase','')
     if status=='COMPLETE':
+        if background_failure(row):return 'Background control failed; human fit ineligible'
         if p and p['source']=='verified_raw':return 'Native verified; human comparison reviewed' if row.get('human_comparison_stage')=='reviewed_not_promoted' else 'Native coverage verified; human fit pending'
         return 'Execution ended; validate coverage'
     if status=='ERROR':return 'Kaggle run failed; inspect preserved log'
@@ -353,6 +368,7 @@ def card(row,now,width,height=36):
     validation=row.get('native_validation',{})
     if validation.get('status')=='verified':table.add_row(Text(f"Raw coverage VERIFIED: {validation.get('native_trials','?')} native paths",style='green'))
     elif status=='COMPLETE':table.add_row(Text('Scientific validation: pending',style='yellow'))
+    if background_failure(row):table.add_row(Text(background_failure(row),style='bold red'))
     if details.get('log_retained'):table.add_row(Text('Exact-version live log retained locally',style='dim'))
     if height>=42 and plan.get('candidates'):
         comparison=Table(box=box.SIMPLE,expand=True,padding=(0,1))

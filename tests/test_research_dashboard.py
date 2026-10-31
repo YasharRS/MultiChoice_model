@@ -74,6 +74,19 @@ def test_full_progress_requires_matching_verified_native_files_not_complete_stat
     assert ui.progress(r)['source']=='worker_log' and ui.progress(r)['done']==3
 
 
+def test_valid_raw_simulation_can_still_fail_the_registered_background_gate():
+    v,now=fixture();r=v['rows'][0];r['status']='COMPLETE'
+    r['job_spec']['native_plan'].update(stage='robust_subset_repeated')
+    r['job_spec']['decision_readout']=dict(threshold_hz=30.)
+    r['native_validation']=dict(status='verified',errors=[],ref=r['job_spec']['kernel_slug'],version=1,
+        verified_batches=10,native_trials=200,threshold_eligibility={'a':{'30.0':False}},background_crossings={'a':{'30.0':2}})
+    assert ui.progress(r)['source']=='verified_raw'
+    assert 'human fit ineligible' in ui.phase(r)
+    assert '2/20' in ui.background_failure(r)
+    r['native_validation']['version']=2
+    assert ui.background_failure(r) is None
+
+
 def test_eta_uses_only_advancing_observed_batch_intervals():
     v,now=fixture();r=v['rows'][0]
     r['progress_history']=[dict(phase='compiling',elapsed_seconds=9999)]
