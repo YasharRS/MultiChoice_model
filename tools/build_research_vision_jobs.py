@@ -8,6 +8,7 @@ if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 from behavioral.pilot.common import write,sha
 from tools.build_parallel_vision_jobs import vendor_bundle,DEFAULT_VENDOR_ROOT,INPUTS,EXPECTED_CHECKPOINTS
 from tools.prepare_t4_vision_retry import GPU_IMAGE
+from vision.training_settings import normalize_initial_settings
 
 ACCOUNTS=(("yasharrs","yasharrs","3class","wang_3class"),
           ("yasharrshahir","personal","4class","wang_4class"),
@@ -136,8 +137,10 @@ raise SystemExit(0 if result['status'] in ('complete','partial') else 2)
                   snn_training=JOB['operation']=='train',worker_sha256=digest(worker))
 '''
 
-def build(round_id,operation='smoke',task='3class',seed=0,only_account=None):
+def build(round_id,operation='smoke',task='3class',seed=0,only_account=None,initial_model_settings=None):
     if operation not in ('smoke','train','audit'):raise ValueError(operation)
+    initial_model_settings=normalize_initial_settings(initial_model_settings)
+    if initial_model_settings is not None and operation!='train':raise ValueError('Explicit training activation only applies to a new training branch')
     suffix='smoke' if operation=='smoke' else f'train-{task}-s{seed}' if operation=='train' else 'source-audit'
     run_id=round_id+'-'+suffix+('-'+only_account if only_account else '');prepared=ROOT/'dist/kaggle_parallel_vision'/run_id
     if prepared.exists():raise FileExistsError(prepared)
@@ -163,6 +166,7 @@ def build(round_id,operation='smoke',task='3class',seed=0,only_account=None):
                  bundle_path=str(bundle_path.resolve()),bundle_sha256=hashlib.sha256(bundle).hexdigest(),vendor_sha256=hashlib.sha256(vendor).hexdigest(),
                  requested_machine_shape='NvidiaTeslaP100',gpu_required=operation!='audit',wall_seconds=600 if operation=='smoke' else 3600,round_account_budget_seconds=14400,
                  human_data_uploaded=False,snn_training=operation=='train',operation=operation,family=role,seed=seed,preprocessing='gray_background',max_epochs=30,learning_rate=.004)
+        if initial_model_settings is not None:job['training_initial_model_settings']=dict(initial_model_settings)
         execution=SMOKE
         if operation in ('train','audit'):
             start=execution.index('    data,weights=resolve_roots()');end=execution.index('\nexcept Exception as exc:',start)
@@ -185,4 +189,5 @@ def build(round_id,operation='smoke',task='3class',seed=0,only_account=None):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--round-id',required=True);p.add_argument('--operation',choices=('smoke','train','audit'),default='smoke');p.add_argument('--task',choices=('3class','4class'),default='3class');p.add_argument('--seed',type=int,default=0);p.add_argument('--only-account')
-    a=p.parse_args();print(json.dumps(build(a.round_id,a.operation,a.task,a.seed,a.only_account)))
+    p.add_argument('--initial-model-settings',type=json.loads,help='Explicit JSON with positive conv1_t, conv2_t and conv3_t for a separate new training branch; defaults preserve the original training protocol')
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.operation,a.task,a.seed,a.only_account,a.initial_model_settings)))

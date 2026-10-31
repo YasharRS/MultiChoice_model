@@ -19,6 +19,7 @@ from .model import VisionModel
 from .preprocessing import S1Transform
 from .gray_noise import GrayNoise,corrupt,encode_jpeg
 from .reward import RewardLearning,assign_channels
+from .training_settings import configure_training_thresholds
 
 def save_json(path,value):
     path=Path(path);temporary=path.with_suffix(path.suffix+'.tmp');temporary.write_text(json.dumps(value,indent=2,allow_nan=False));temporary.replace(path)
@@ -116,10 +117,14 @@ def run(job,output,started=None):
     data,weights=resolve_roots();spec=get_task(job['tasks'][0]);all_rows=training_sources(data,spec)
     fit,validation=split_sources(all_rows,k,seed=0);probe=balanced_subset(fit,k,20,0);check=balanced_subset(validation,k,10,0)
     loader=Inputs(job['preprocessing'],42);model=VisionModel();origin=load_evaluation_checkpoint(model,spec,weights,'cuda')
+    initial_settings=configure_training_thresholds(model,job.get('training_initial_model_settings'))
+    frozen_settings={name:initial_settings[name] for name in ('conv1_t','conv2_t')}
     frozen={str(i):hashlib.sha256(getattr(model,f'conv{i}').weight.detach().cpu().numpy().tobytes()).hexdigest() for i in (1,2)}
     report=dict(schema='noise_learning_v1',status='starting',job=job,checkpoint_origin=origin,frozen_layers=frozen,training_count=len(fit),validation_count=len(validation),
         source_split_sha256=rank('|'.join(sorted(r['source_id'] for r in fit)),0),validation_sources=[r['source_id'] for r in check],
-        human_data_used=False,test_selection=False,epochs=[],snn_training=True,geometry=[30,400,15,15],seed=seed)
+        human_data_used=False,test_selection=False,epochs=[],snn_training=True,geometry=[30,400,15,15],seed=seed,
+        initial_model_settings=initial_settings,frozen_lower_layer_thresholds=frozen_settings,
+        initial_activation_explicit=job.get('training_initial_model_settings') is not None)
     def progress(**detail):
         p=dict(task=spec.task_id,family=job['family'],elapsed_seconds=time.monotonic()-started,remaining_seconds=max(0,deadline-time.monotonic()),**detail)
         save_json(output/'progress.json',p);print('VISION_TRAIN '+json.dumps(p,separators=(',',':')),flush=True)
@@ -174,6 +179,7 @@ def run(job,output,started=None):
             for i in (1,2):
                 digest=hashlib.sha256(getattr(model,f'conv{i}').weight.detach().cpu().numpy().tobytes()).hexdigest()
                 if digest!=frozen[str(i)]:raise ValueError('Frozen lower-layer weights changed')
+                if getattr(model,f'conv{i}_t')!=frozen_settings[f'conv{i}_t']:raise ValueError('Frozen lower-layer firing threshold changed')
             measure=diagnostic(model,loader,probe,check,deadline,progress)
             entry=dict(epoch=epoch,policy_counts=stats,diagnostic=measure,wall_seconds=time.monotonic()-tick,data_wait_seconds=waiting,conv3_threshold=model.conv3_t)
             report['epochs'].append(entry);save_json(output/'report.json',report)
