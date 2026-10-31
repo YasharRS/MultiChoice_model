@@ -1,0 +1,107 @@
+"""Prepare one bounded, paired intrinsic-parameter screen; never submit/retry."""
+from __future__ import annotations
+import argparse, ast, base64, copy, json, math, sys, zipfile, zlib
+from pathlib import Path
+import nbformat
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+from behavioral.pilot.common import read, write, sha
+from behavioral.research.parameter_screen import make_plan, memory_pair
+from bridge.evidence_capsule import EvidenceCapsule
+from decision.extended_validation import source_hashes
+from tools.build_human_pilot import notebook_code
+from tools.build_wang_intrinsic_jobs import previous_costs
+from tools.prepare_t4_vision_retry import GPU_IMAGE
+
+
+def screen_budget(used,batches):
+    if not math.isfinite(used) or used<0 or type(batches) is not int or batches<1:
+        raise ValueError('Finite already-used wall time and a positive complete native plan required')
+    budget=min(3600,math.floor(14400-used));forecast=450.+32.*batches+300.
+    if budget<forecast:raise ValueError('No room for complete native screen/setup/five-minute saving under existing account cap')
+    return budget,forecast
+
+
+def costs(round_id, account, base):
+    """Keep the current cap and every recorded related phase, including failures."""
+    used, attempts=previous_costs(round_id, account)
+    rounds={base['round_id'],base['source_round_id'],*base.get('additional_previous_scientific_rounds',{})}-{round_id}
+    history={}; identities={(a['ref'],a['version']) for a in attempts}
+    for previous in sorted(rounds):
+        elapsed, records=previous_costs(previous,account)
+        for r in records:
+            key=r['ref'],r['version']
+            if key in identities:raise ValueError('A native attempt appears in two budget phases')
+            identities.add(key)
+        history[previous]=dict(gpu_wall_seconds=elapsed,attempts=records,historical_round_within_four_hour_cap=elapsed<=14400)
+    return used, attempts, history
+
+
+def build(round_id,base_jobs,base_proof,task,account,profile):
+    if not round_id or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789' for c in round_id):raise ValueError('Explicit immutable phase required')
+    profiles=dict(yasharrs='yasharrs',yasharrshahir='personal',yshahir='yshahir',thisisyrs='thisisyrs')
+    if task not in ('3class','4class') or profiles.get(account)!=profile:
+        raise ValueError('Isolated account/profile identity differs')
+    base_jobs,base_proof=map(Path,(base_jobs,base_proof));parent=read(base_jobs);proof=read(base_proof)
+    if proof['status']!='verified' or proof['jobs_manifest_sha256']!=sha(base_jobs):raise ValueError('Independently verified native parent required')
+    base=next(j for j in parent['jobs'] if j['tasks']==[task]);entry=next(j for j in proof['jobs'] if j['task']==task)
+    if entry['status']!='verified' or entry['ref']!=base['kernel_slug'] or sha(base['bundle_path'])!=base['bundle_sha256']:
+        raise ValueError('Native model/source identity changed')
+    used,attempts,history=costs(round_id,account,base)
+    origin=Path(base['evidence_origin_manifest'])
+    if sha(origin)!=base['evidence_origin_manifest_sha256']:raise ValueError('Sensory evidence bank changed')
+    capsule=EvidenceCapsule(origin.parent,sha(origin),task,base['expected_checkpoint_sha256'][task])
+    plan=make_plan(capsule,task,memory_pair(task))
+    budget,forecast=screen_budget(used,len(plan['batches']))
+    with zipfile.ZipFile(base['bundle_path']) as z:
+        source=json.loads(z.read('source_manifest.json'));cpu=json.loads(z.read('validation_evidence/tunable/report.json'))
+        if not cpu['passed'] or cpu['source_hashes']!=source_hashes():raise ValueError('Unchanged full-size circuit parity proof required')
+        import hashlib
+        if any(hashlib.sha256(z.read(name)).hexdigest()!=digest for name,digest in source['files'].items()):raise ValueError('Native source payload changed')
+    k=int(task[0]);name=f'wang-mem-{k}c';run=round_id+f'-memory-{k}c'
+    prepared=ROOT/'dist/kaggle_parallel_vision'/run;work=ROOT.parent/'work/kaggle_parallel_vision'/run
+    if prepared.exists() or work.exists():raise FileExistsError('Never overwrite a prepared/submitted scientific experiment')
+    folder=prepared/name;folder.mkdir(parents=True);bundle=prepared/f'source_K{k}.zip'
+    bundle.write_bytes(Path(base['bundle_path']).read_bytes())
+    job=copy.deepcopy(base)
+    for key in ('evaluation_lock_sha256','decision_readout','locked_confidence_kind','dual_gpu_adoption_receipt','native_execution',
+                'confirmation_forecast_seconds','confirmation_attempt_tag','notebook_sha256','preflight','additional_previous_scientific_rounds'):
+        job.pop(key,None)
+    job.update(job=name,account=account,profile=profile,tasks=[task],run_id=run,round_id=round_id,
+        directory=str(folder.resolve()),kernel_slug=account+'/'+name+'-'+round_id,stage='research_robust_wang',
+        operation='paired_intrinsic_memory_screen_r3',family='Intrinsic Wang NMDA comparison / 3 native paths per image / original SNN',
+        pilot_stage=plan['stage'],comparison_stage=plan['stage'],native_plan=plan,native_seed=1729,
+        recurrent_fitting=True,bundle_path=str(bundle.resolve()),bundle_sha256=sha(bundle),
+        wall_seconds=budget,round_account_budget_seconds=14400,prior_gpu_wall_seconds=used,prior_gpu_attempts=attempts,
+        additional_previous_scientific_rounds=history,recorded_prior_scientific_round_gpu_wall_seconds=sum(r['gpu_wall_seconds'] for r in history.values()),
+        native_screen_forecast_seconds=forecast,stimulus_envelope_ms=1050,requested_machine_shape='NvidiaTeslaT4',
+        full_human_fit_acceptance_met=False,scientific_parent_jobs_sha256=sha(base_jobs),scientific_parent_proof_sha256=sha(base_proof),
+        varied_intrinsic_parameters=['tau_nmda_ms'],
+        new_round_reason='Within the already declared six-dimensional extended domain, isolate intrinsic NMDA memory at fixed connector/gain/contrast/duration. Three paths are a search fidelity, never replacement for R10/full-image acceptance. Existing phase caps and all prior costs retained.')
+    ref=account+f'/wang-source-{k}c-'+job['bundle_sha256'][:12]
+    job['bundle_input']=dict(ref=ref,file_name='wang_source.bin',version=1,sha256=job['bundle_sha256'],is_private=True)
+    job['expected_input_versions']={ref.split('/')[1]:dict(owner=account,version=1)}
+    compressed=base64.b64encode(zlib.compress(json.dumps(job).encode(),9)).decode()
+    header='import json,zlib,base64\nJOB=json.loads(zlib.decompress(base64.b64decode('+repr(compressed)+')))\n'
+    header+='from pathlib import Path\nimport hashlib\n_sources=[p for p in Path("/kaggle/input").rglob(JOB["bundle_input"]["file_name"]) if hashlib.sha256(p.read_bytes()).hexdigest()==JOB["bundle_sha256"]]\nif len(_sources)!=1: raise ValueError("Expected one exact private source bundle")\nBUNDLE_BASE64=base64.b64encode(_sources[0].read_bytes()).decode()\n'
+    boot,execute=notebook_code();execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"')
+    notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(f'# {k}-choice intrinsic Wang memory comparison\nTwo real 2000-neuron circuits settings, twenty isolated replicas/batch. Original vs changed NMDA; frozen SNN/connector and identical sensory schedules. Three actual native paths per noisy search image, not complete human-fit acceptance. No human rows uploaded.'),
+        nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
+    for cell in notebook.cells:
+        if cell.cell_type=='code':ast.parse(cell.source)
+    path=folder/'wang_memory.ipynb';nbformat.write(notebook,path)
+    if path.stat().st_size>=950000:raise ValueError('Source exceeds notebook cap')
+    job['notebook_sha256']=sha(path);write(folder/'job-spec.json',job)
+    write(folder/'kernel-metadata.json',dict(id=job['kernel_slug'],title=job['kernel_slug'].split('/')[1],code_file=path.name,
+        language='python',kernel_type='notebook',is_private=True,enable_gpu=True,enable_tpu=False,enable_internet=True,
+        dataset_sources=[ref],competition_sources=[],kernel_sources=[],machine_shape='NvidiaTeslaT4',docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
+    destination=prepared/'jobs_manifest.json'
+    write(destination,dict(schema='parallel_vision_jobs_v1',stage='research_robust_wang',run_id=run,round_id=round_id,jobs=[job],source_manifests={str(k):source},human_outcomes_uploaded=False))
+    return dict(jobs=str(destination.resolve()),state=str((work/'deployment.json').resolve()),forecast_seconds=forecast,budget_seconds=budget)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ('round-id','task','account','profile'):p.add_argument('--'+name,required=True)
+    for name in ('base-jobs','base-proof'):p.add_argument('--'+name,type=Path,required=True)
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.base_proof,a.task,a.account,a.profile)))

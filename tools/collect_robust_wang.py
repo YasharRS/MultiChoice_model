@@ -30,6 +30,9 @@ def require(value,message):
 def reconstruct_plan(job,capsule):
     supplied=job['native_plan']
     if supplied['stage'] in STAGES:return reconstruct_repeated_plan(job,capsule)
+    if supplied['stage']=='robust_intrinsic_screen_r3':
+        from behavioral.research.parameter_screen import make_plan as screen_plan
+        return screen_plan(capsule,job['tasks'][0],supplied['candidates'],supplied['sources_per_class'])
     require('repeated' not in supplied['stage'],'Unknown repeated scope cannot become a search plan')
     return make_plan(capsule,job['tasks'][0],supplied['candidates'],supplied['sources_per_class'])
 
@@ -176,6 +179,11 @@ def verify(job,saved,root,output):
             for row in rows:stream.write(json.dumps(row,separators=(',',':'),allow_nan=False)+'\n')
         summary.update(status='verified',threshold_eligibility=eligibility,background_crossings=background,endpoint_path=str(destination.resolve()),
             endpoint_sha256=sha(destination),inventory_sha256=sha(inv.path),source_bundle_sha256=job['bundle_sha256'],plan_sha256=plan['plan_sha256'])
+        if plan['stage']=='robust_intrinsic_screen_r3':
+            summary.update(parameter_screen_coverage=plan['coverage'],native_seed=cfg.seed,
+                full_evaluation=False,full_human_fit_acceptance_met=False,
+                available_intrinsic_dimensions=plan['parameter_order'],
+                screen_scope='Paired internal R3 intrinsic search; not R10 confirmation or full-image evaluation.')
         if repeated:
             require(report['fixed_circuit_parameters']==plan['batches'][0]['setting']['circuit'],'Fixed confirmation circuit differs')
             field,_=STAGES[plan['stage']]
