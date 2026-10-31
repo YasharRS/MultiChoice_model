@@ -35,7 +35,8 @@ def ready(state,manifest,folder):
 
 def run(jobs,state,weights,seconds=7200,interval=45):
     jobs,state,weights=map(Path,(jobs,state,weights));manifest=read(jobs)
-    if manifest.get('stage')!='research_matched_snn':raise ValueError('Only submitted matched SNN jobs')
+    if manifest.get('stage') not in ('research_matched_snn', 'research_plasticity_competition'):
+        raise ValueError('Only submitted matched SNN or registered competition jobs')
     initial=read(state)
     if any(initial.get('jobs',{}).get(j['job'],{}).get('version_number')!=1 for j in manifest['jobs']):
         raise ValueError('All jobs must already have exact version1; controller cannot submit')

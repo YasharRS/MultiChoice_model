@@ -78,6 +78,10 @@ def enrich(row,entry,now):
             rule='R-STDP' if entry['job']['family']=='rstdp' else 'STDP'
             row['role']=f"{entry['job']['tasks'][0]} {rule} Conv3 training; Conv1/2 fixed; human fit pending"
         else:row['role']='Frozen layer evidence audit on visual TRAIN; no human fit'
+    variant=entry['job'].get('plasticity_variant')
+    if variant in ('synaptic_normalization', 'winner_history'):
+        intervention='bounded synaptic normalization' if variant=='synaptic_normalization' else 'winner-history eligibility'
+        row['role']=f"{entry['job']['tasks'][0]} R-STDP + {intervention}; Conv1/2 fixed; human fit pending"
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     if entry['job'].get('joint_search'):row['role']='Optimize 6 Wang parameters + input gain/contrast/duration; TRAIN connectors fixed'
     if entry['job'].get('controlled_coupling'):row['role']='Compare frozen connectors / input duration and strength; original full Wang fixed'
@@ -111,6 +115,9 @@ def enrich(row,entry,now):
                 row['stage_line']=str(p.get('phase','source audit'))
                 if 'epoch' in p:row['stage_line']+=f" | epoch {p['epoch']}"
                 if 'done' in p:row['stage_line']+=f" | {p['done']}/{p.get('total')}"
+                if p.get('competition'):
+                    c=p['competition']
+                    row['stage_line']+=f" | learning winners {c.get('active_channels')}/{c.get('channels')}; top {100*c.get('dominant_channel_fraction',0):.1f}%"
                 if 'batches_total' in p:row['stage_line']+=f" | {p.get('batches_done',0)}/{p['batches_total']} batches"
                 if 'condition' in p:row['stage_line']+=' | '+str(p['condition'])
                 if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s left"
