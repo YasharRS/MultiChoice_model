@@ -7,6 +7,14 @@ from tools import watch_research as watch
 from tools import watch_kaggle_vision as integrated
 
 
+def test_full_image_reference_human_fits_are_visible_without_a_gpu_job(tmp_path):
+    root=tmp_path/'repo';root.mkdir()
+    p=root.parent/'work/iterative_human_fit/round/full_reference_fit/3class/progress.json'
+    p.parent.mkdir(parents=True);p.write_text(json.dumps(dict(phase='fixed_model_observation_cv',status='running',grouping='source',fold=2)))
+    state=watch.snapshot('round',root)
+    assert any(r['stage']=='full-image R10 reference human fit' and r['fold']==2 for r in state['local'])
+
+
 def fixture(root, run, account, *, status='RUNNING', version=1, stamp='2026-10-30T00:00:00Z'):
     job=dict(job=run,account=account,kernel_slug=account+'/'+run,family='stdp',gpu_required=True)
     path=root/'dist/kaggle_parallel_vision'/run/'jobs_manifest.json'

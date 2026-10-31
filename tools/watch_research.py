@@ -135,9 +135,11 @@ def snapshot(round_id,root=ROOT,memory=None):
     for task in ('3class','4class'):
         base=Path(root).parent/'work/iterative_human_fit'/round_id/'cpu'/task
         candidates=list(base.glob('*/progress.json'))+list(base.glob('*/*/progress.json'))
+        full_reference=base.parent.parent/'full_reference_fit'/task/'progress.json'
+        if full_reference.is_file():candidates.append(full_reference)
         for path in sorted((p for p in candidates if p.is_file()),key=lambda p:p.stat().st_mtime,reverse=True):
             try:
-                p=json.loads(path.read_text());p.update(task=task,stage=str(path.parent.relative_to(base)));local.append(p);break
+                p=json.loads(path.read_text());p.update(task=task,stage='full-image R10 reference human fit' if path==full_reference else str(path.parent.relative_to(base)));local.append(p);break
             except (OSError,ValueError):pass
         for folder,label in (('threshold_connectors','clean visual TRAIN threshold mappings'),
             ('augmented_connectors','noisy visual TRAIN mappings (not human fitting)'),
