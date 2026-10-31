@@ -35,7 +35,7 @@ def ready(state,manifest,folder):
 
 def run(jobs,state,weights,seconds=7200,interval=45):
     jobs,state,weights=map(Path,(jobs,state,weights));manifest=read(jobs)
-    if manifest.get('stage') not in ('research_matched_snn', 'research_plasticity_competition', 'research_homeostatic_snn'):
+    if manifest.get('stage') not in ('research_matched_snn', 'research_plasticity_competition', 'research_homeostatic_snn', 'research_multiwinner_snn'):
         raise ValueError('Only submitted matched SNN or registered competition jobs')
     initial=read(state)
     if any(initial.get('jobs',{}).get(j['job'],{}).get('version_number')!=1 for j in manifest['jobs']):

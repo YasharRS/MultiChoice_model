@@ -21,7 +21,7 @@ def collect(manifests,weights,output):
         visual_diagnostics='Worker-reported TRAIN-source nomination; independent extraction still required')
     for manifest_path in manifests:
         manifest=read(manifest_path)
-        if manifest['stage'] not in ('research_plasticity_competition','research_homeostatic_snn'):raise ValueError('Unregistered learning controls')
+        if manifest['stage'] not in ('research_plasticity_competition','research_homeostatic_snn','research_multiwinner_snn'):raise ValueError('Unregistered learning controls')
         state_path=ROOT.parent/'work/kaggle_parallel_vision'/manifest['run_id']/'deployment.json';state=read(state_path)
         for job in manifest['jobs']:
             inv_path=state_path.parent/'artifact_inventory'/(job['job']+'.json')
@@ -54,9 +54,10 @@ def collect(manifests,weights,output):
             if r['status'] not in ('complete','partial_budget'):raise ValueError('Unknown training outcome')
             fit=set(r['training_sources']);valid=set(r['validation_sources']);probe=set(r['probe_sources'])
             if fit&valid or not probe<=fit or len(fit|valid)!=(1122 if task=='3class' else 1496):raise ValueError('Wrong source coverage/separation')
-            original=VisionModel();load_evaluation_checkpoint(original,spec,weights,'cpu');reference=original.state_dict()
+            original=VisionModel();origin=load_evaluation_checkpoint(original,spec,weights,'cpu');reference=original.state_dict()
+            if origin['checkpoint_sha256']!=job['expected_checkpoint_sha256'][task]:raise ValueError('Local original checkpoint differs')
             thresholds=None
-            if job['plasticity_variant']=='incoming_mass_threshold':
+            if job['plasticity_variant'] in ('incoming_mass_threshold','multiwinner_class_modulated'):
                 v=original.conv3.weight.detach().double().flatten(1).sum(1)*.5
                 thresholds=torch.minimum(v,torch.full_like(v,r['activation_settings']['conv3_t'])).float()
                 tm=r['channel_thresholds']
