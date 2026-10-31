@@ -37,7 +37,7 @@ def costs(round_id, account, base):
     return used, attempts, history
 
 
-def build(round_id,base_jobs,base_proof,task,account,profile):
+def build(round_id,base_jobs,base_proof,task,account,profile,mode='memory'):
     if not round_id or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789' for c in round_id):raise ValueError('Explicit immutable phase required')
     profiles=dict(yasharrs='yasharrs',yasharrshahir='personal',yshahir='yshahir',thisisyrs='thisisyrs')
     if task not in ('3class','4class') or profiles.get(account)!=profile:
@@ -55,14 +55,22 @@ def build(round_id,base_jobs,base_proof,task,account,profile):
     # Retain that source identity instead of assuming the newer bank alias.
     locked=base['native_plan']['candidates']
     if len(locked)!=1:raise ValueError('One independently verified native reference required')
-    plan=make_plan(capsule,task,memory_pair(task,locked[0]['evidence_case']))
+    if mode=='memory':plan=make_plan(capsule,task,memory_pair(task,locked[0]['evidence_case']))
+    elif mode=='balance':
+        from behavioral.research.intrinsic_control_grid import make_plan as control_plan,candidates
+        plan=control_plan(capsule,task,candidates(task,locked[0]['evidence_case']))
+    else:raise ValueError('Explicit memory screen or balance-control mode required')
     budget,forecast=screen_budget(used,len(plan['batches']))
+    if mode=='balance':
+        budget=min(budget,2100)
+        if forecast>budget:raise ValueError('Control screen cannot fit its35minute including saving cap')
     with zipfile.ZipFile(base['bundle_path']) as z:
         source=json.loads(z.read('source_manifest.json'));cpu=json.loads(z.read('validation_evidence/tunable/report.json'))
         if not cpu['passed'] or cpu['source_hashes']!=source_hashes():raise ValueError('Unchanged full-size circuit parity proof required')
         import hashlib
         if any(hashlib.sha256(z.read(name)).hexdigest()!=digest for name,digest in source['files'].items()):raise ValueError('Native source payload changed')
-    k=int(task[0]);name=f'wang-mem-{k}c';run=round_id+f'-memory-{k}c'
+    k=int(task[0]);name=f'wang-mem-{k}c' if mode=='memory' else f'wang-balance-{k}c'
+    run=round_id+(f'-memory-{k}c' if mode=='memory' else f'-balance-{k}c')
     prepared=ROOT/'dist/kaggle_parallel_vision'/run;work=ROOT.parent/'work/kaggle_parallel_vision'/run
     if prepared.exists() or work.exists():raise FileExistsError('Never overwrite a prepared/submitted scientific experiment')
     folder=prepared/name;folder.mkdir(parents=True);bundle=prepared/f'source_K{k}.zip'
@@ -82,6 +90,11 @@ def build(round_id,base_jobs,base_proof,task,account,profile):
         full_human_fit_acceptance_met=False,scientific_parent_jobs_sha256=sha(base_jobs),scientific_parent_proof_sha256=sha(base_proof),
         varied_intrinsic_parameters=['tau_nmda_ms'],
         new_round_reason='Within the already declared six-dimensional extended domain, isolate intrinsic NMDA memory at fixed connector/gain/contrast/duration. Three paths are a search fidelity, never replacement for R10/full-image acceptance. Existing phase caps and all prior costs retained.')
+    if mode=='balance':
+        job.update(operation='intrinsic_balance_controls',family='Joint intrinsic Wang balance controls / no human-stimulus trials',
+            varied_intrinsic_parameters=['w_plus','inhibition_scale','background_scale','selective_recurrence_scale','excitatory_tau_ms'],
+            conditional_tau_nmda_ms=plan['candidates'][0]['circuit']['tau_nmda_ms'],
+            new_round_reason='Pure NMDA changes failed nominal controls:75ms had no preferred responses;150ms caused spontaneous choices. Explore the other five actual circuit parameters jointly at the corresponding fixed NMDA extreme. This is only a constraint screen, not a human fit or a new model-size change. All phase costs/caps retained.')
     ref=account+f'/wang-source-{k}c-'+job['bundle_sha256'][:12]
     job['bundle_input']=dict(ref=ref,file_name='wang_source.bin',version=1,sha256=job['bundle_sha256'],is_private=True)
     job['expected_input_versions']={ref.split('/')[1]:dict(owner=account,version=1)}
@@ -89,7 +102,9 @@ def build(round_id,base_jobs,base_proof,task,account,profile):
     header='import json,zlib,base64\nJOB=json.loads(zlib.decompress(base64.b64decode('+repr(compressed)+')))\n'
     header+='from pathlib import Path\nimport hashlib\n_sources=[p for p in Path("/kaggle/input").rglob(JOB["bundle_input"]["file_name"]) if hashlib.sha256(p.read_bytes()).hexdigest()==JOB["bundle_sha256"]]\nif len(_sources)!=1: raise ValueError("Expected one exact private source bundle")\nBUNDLE_BASE64=base64.b64encode(_sources[0].read_bytes()).decode()\n'
     boot,execute=notebook_code();execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"')
-    notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(f'# {k}-choice intrinsic Wang memory comparison\nTwo real 2000-neuron circuits settings, twenty isolated replicas/batch. Original vs changed NMDA; frozen SNN/connector and identical sensory schedules. Three actual native paths per noisy search image, not complete human-fit acceptance. No human rows uploaded.'),
+    description=(f'# {k}-choice intrinsic Wang memory comparison\nTwo real2000-neuron circuit settings. Three actual paths per noisy search image; not R10 acceptance.' if mode=='memory' else
+                 f'# {k}-choice joint intrinsic Wang balance constraints\nTwelve actual2000-neuron parameter configurations, twenty independent replicas per batch. Background/equal/preferred controls only. No human-stimulus evaluation or fitted human scores.')
+    notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(description+' Frozen SNN/connector. No human rows uploaded.'),
         nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
     for cell in notebook.cells:
         if cell.cell_type=='code':ast.parse(cell.source)
@@ -108,4 +123,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('round-id','task','account','profile'):p.add_argument('--'+name,required=True)
     for name in ('base-jobs','base-proof'):p.add_argument('--'+name,type=Path,required=True)
-    a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.base_proof,a.task,a.account,a.profile)))
+    p.add_argument('--mode',choices=('memory','balance'),default='memory')
+    a=p.parse_args();print(json.dumps(build(a.round_id,a.base_jobs,a.base_proof,a.task,a.account,a.profile,a.mode)))

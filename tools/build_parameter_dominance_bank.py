@@ -52,8 +52,10 @@ def build(jobs,state,proof,output):
     if bank['status']!='verified' or bank['jobs_manifest_sha256']!=sha(jobs) or len(manifest['jobs'])!=1:
         raise ValueError('One independently verified exact-version parameter-screen job required')
     job=manifest['jobs'][0];entry=bank['jobs'][0];task=job['tasks'][0]
-    if (job['native_plan']['stage']!=STAGE or entry['parameter_screen_coverage']['native_repeats_per_image']!=3
-            or entry['ref']!=job['kernel_slug'] or sha(entry['endpoint_path'])!=entry['endpoint_sha256']):
+    controls=job['native_plan']['stage']=='intrinsic_balance_controls'
+    scope_ok=(controls and entry['intrinsic_control_coverage']['image_trials']==0 and entry['native_trials']==480) or (
+        job['native_plan']['stage']==STAGE and entry['parameter_screen_coverage']['native_repeats_per_image']==3)
+    if (not scope_ok or entry['ref']!=job['kernel_slug'] or sha(entry['endpoint_path'])!=entry['endpoint_sha256']):
         raise ValueError('Explicit R3 scope and unchanged real native paths required')
     inv=Inventory(state.parent/'artifact_inventory'/(job['job']+'.json'),job,read(state)['jobs'][job['job']],state.parent)
     if not inv.value['backup_complete'] or sha(inv.path)!=entry['inventory_sha256']:raise ValueError('All source files must be preserved')
@@ -81,7 +83,8 @@ def build(jobs,state,proof,output):
                 for row in derived:stream.write(json.dumps(row,separators=(',',':'),allow_nan=False)+'\n');count+=1
     if len(seen)!=entry['native_trials'] or count!=3*len(seen):raise ValueError('Incomplete readout coverage')
     eligibility={name:{'25.0':numbers['25.0']<=1 and preferred[name]['25.0']['eligible']} for name,numbers in crossings.items()}
-    result=dict(schema='verified_intrinsic_R3_dominance_bank_v1',status='verified',cohort_sha256=bank['cohort_sha256'],
+    coverage_key='intrinsic_control_coverage' if controls else 'parameter_screen_coverage'
+    result=dict(schema='verified_intrinsic_control_dominance_bank_v1' if controls else 'verified_intrinsic_R3_dominance_bank_v1',status='verified',cohort_sha256=bank['cohort_sha256'],
         native_source_proof=str(proof.resolve()),native_source_proof_sha256=sha(proof),
         source_inventory_sha256=sha(inv.path),new_neural_simulations=0,registered_views=configs,
         full_human_fit_acceptance_met=False,views_are_not_independent_native_repetitions=True,
@@ -89,7 +92,8 @@ def build(jobs,state,proof,output):
         causal_readout_sha256=sha(ROOT/'behavioral/research/readout_grid.py'),tool_sha256=sha(__file__),
         jobs=[dict(task=task,status='verified',endpoint_path=str(destination.resolve()),endpoint_sha256=sha(destination),
             native_trials=len(seen),derived_endpoint_rows=count,threshold_eligibility=eligibility,
-            background_crossings=crossings,preferred_controls=preferred,parameter_screen_coverage=entry['parameter_screen_coverage'])])
+            background_crossings=crossings,preferred_controls=preferred,**{coverage_key:entry[coverage_key]})])
+    if controls:result.update(human_fitting_allowed=False,neural_image_trials=0)
     write(output/'comparison.json',result);return result
 
 

@@ -33,6 +33,9 @@ def reconstruct_plan(job,capsule):
     if supplied['stage']=='robust_intrinsic_screen_r3':
         from behavioral.research.parameter_screen import make_plan as screen_plan
         return screen_plan(capsule,job['tasks'][0],supplied['candidates'],supplied['sources_per_class'])
+    if supplied['stage']=='intrinsic_balance_controls':
+        from behavioral.research.intrinsic_control_grid import make_plan as control_plan
+        return control_plan(capsule,job['tasks'][0],supplied['candidates'])
     require('repeated' not in supplied['stage'],'Unknown repeated scope cannot become a search plan')
     return make_plan(capsule,job['tasks'][0],supplied['candidates'],supplied['sources_per_class'])
 
@@ -184,6 +187,10 @@ def verify(job,saved,root,output):
                 full_evaluation=False,full_human_fit_acceptance_met=False,
                 available_intrinsic_dimensions=plan['parameter_order'],
                 screen_scope='Paired internal R3 intrinsic search; not R10 confirmation or full-image evaluation.')
+        if plan['stage']=='intrinsic_balance_controls':
+            summary.update(intrinsic_control_coverage=plan['coverage'],native_seed=cfg.seed,
+                full_evaluation=False,full_human_fit_acceptance_met=False,human_fitting_allowed=False,
+                screen_scope='Actual full2000-neuron control constraints; no human-stimulus trials or human fit score.')
         if repeated:
             require(report['fixed_circuit_parameters']==plan['batches'][0]['setting']['circuit'],'Fixed confirmation circuit differs')
             field,_=STAGES[plan['stage']]
