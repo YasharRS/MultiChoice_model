@@ -188,3 +188,18 @@ def test_repeated_reference_and_actual_intrinsic_changes_have_distinct_roles(tmp
     assert 'original Wang' in row()['role'] and 'two-device backend' in row()['role']
     circuit['w_plus']=1.51
     assert 'tuned Wang' in row()['role']
+
+
+def test_intrinsic_parameter_human_cv_is_visible_after_remote_notebook_completion(tmp_path,monkeypatch):
+    root=tmp_path/'repo';job,state=fixture(root,'qualified','yasharrs',status='COMPLETE')
+    manifest=root/'dist/kaggle_parallel_vision/qualified/jobs_manifest.json'
+    value=json.loads(manifest.read_text());value['jobs'][0].update(operation='qualified_intrinsic_screen_r3',tasks=['3class'])
+    manifest.write_text(json.dumps(value))
+    path=state.parent/'human_fit/refined/progress.json';path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(dict(status='running',phase='human_cv',fold=1,grouping='source')))
+    (state.parent/'parameter_controller.json').write_text(json.dumps(dict(round_id='round',status='running',phase='local_all20_subject_and_source_validation')))
+    monkeypatch.setattr(watch,'poll_one',lambda job,saved,lines:dict(account=job['account'],job=job['job'],status=saved['status'],version=1,all_lines=[]))
+    value=watch.snapshot('round',root)
+    assert value['rows'][0]['status']=='COMPLETE' and not value['rows'][0]['gpu_fresh']
+    assert value['local'][0]['stage']=='paired intrinsic Wang human fit / refined'
+    assert value['local'][0]['fold']==1 and 'all20 humans locally' in watch.controller_label(value['controller'])

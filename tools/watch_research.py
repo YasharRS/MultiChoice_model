@@ -151,11 +151,21 @@ def snapshot(round_id,root=ROOT,memory=None):
             try:
                 p=json.loads(path.read_text());p.update(task=task,stage=label);local.append(p)
             except (OSError,ValueError):pass
+    for entry in entries:
+        if entry['job'].get('operation')!='qualified_intrinsic_screen_r3':continue
+        paths=(entry['state_path'].parent/'human_fit').glob('*/progress.json')
+        for path in sorted(paths,key=lambda p:p.stat().st_mtime,reverse=True):
+            try:
+                p=json.loads(path.read_text())
+                p.update(task=entry['job']['tasks'][0],stage='paired intrinsic Wang human fit / '+path.parent.name)
+                local.append(p);break
+            except (OSError,ValueError):pass
     controller=None
     controllers=[]
     controller_paths=[p for rid in linked for p in (Path(root).parent/'work/iterative_human_fit'/rid).glob('*controller.json')]
     controller_paths+=[e['state_path'].parent/'confirmation_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'control_controller.json' for e in entries]
+    controller_paths+=[e['state_path'].parent/'parameter_controller.json' for e in entries]
     for path in controller_paths:
         try:
             candidate=json.loads(path.read_text())
@@ -182,6 +192,11 @@ def controller_label(value):
         joint_stage_complete_requires_scientific_review='Wang parameter search finished; human fit needs review')
     phases.update(monitoring_exact_version_and_preserving_every_file='Running locked native confirmation; preserving published files',
         all_published_files_preserved_requires_raw_verification='All published files preserved; raw native replay still needs review')
+    phases.update(monitoring_exact_version_and_all_backups='Running paired intrinsic circuits; preserving all published files',
+        independent_actual_input_and_spike_verification='Verifying actual paired sensory inputs and native spikes',
+        local_all20_subject_and_source_validation='Comparing intrinsic Wang parameters against all20 humans locally',
+        no_common_technically_eligible_readout='Circuit controls failed; no human fit score was created',
+        paired_intrinsic_human_fit_finished_requires_review='Paired intrinsic human fit finished; scientific review required')
     phase=phases.get(value.get('phase'),str(value.get('phase','Unknown phase')))
     return phase+(' | '+value['part'] if value.get('part') else '')
 
