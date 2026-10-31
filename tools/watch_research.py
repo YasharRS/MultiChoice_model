@@ -155,6 +155,7 @@ def snapshot(round_id,root=ROOT,memory=None):
     controllers=[]
     controller_paths=[p for rid in linked for p in (Path(root).parent/'work/iterative_human_fit'/rid).glob('*controller.json')]
     controller_paths+=[e['state_path'].parent/'confirmation_controller.json' for e in entries]
+    controller_paths+=[e['state_path'].parent/'control_controller.json' for e in entries]
     for path in controller_paths:
         try:
             candidate=json.loads(path.read_text())
