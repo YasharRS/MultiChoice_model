@@ -66,6 +66,23 @@ def managed(path,root):
     except (ValueError,TypeError,OSError):return None
 
 
+def reviewed_human_task(reviewed):
+    """Normalize display labels without changing scientific report contents."""
+    if reviewed.get('status')!='verified' or reviewed.get('task') not in ('3class','4class'):return None
+    task=dict(reviewed,promoted=False)
+    if reviewed.get('schema')=='reviewed_fixed_r10_pipeline_observers_v1':
+        task['aggregate']={key:reviewed['aggregate'][source] for key,source in [('reference','reference'),('selected','candidate')]}
+        task['heldout_patterns']={}
+        for display,source in [('reference','reference'),('selected','candidate')]:
+            rows=reviewed['neural'][source];n=sum(r['n'] for r in rows)
+            task['heldout_patterns'][display]=dict(accuracy=sum(r['n']*r['accuracy'] for r in rows)/n)
+        images=len(reviewed['source_heldout_predictions']['reference'])//10
+        task['display_scope']=f'R10 / {images} noisy images / fixed pipelines'
+    else:task['display_scope']='R1 / 10 sources per class / nested model selection'
+    a=task['aggregate'];task['relative_total_error_increase']=a['selected']['total']/a['reference']['total']-1
+    return task
+
+
 def attach_context(value,root):
     """Read small local indexes; do not hash multi-GB payloads every refresh."""
     from tools.watch_research import submitted
@@ -88,12 +105,12 @@ def attach_context(value,root):
     # Each task may have a newer independently reviewed physical experiment.
     # Keep its scope visible; do not label these as results of a running R10 job.
     report=dict(report,tasks=dict(report.get('tasks',{})))
-    for key in ('targeted_intrinsic','balanced_memory_followup','background_readout_reselection'):
+    for key in ('targeted_intrinsic','balanced_memory_followup','background_readout_reselection',
+                'memory_timing_human_fit','fixed_R10_observer_recalibration'):
         section=continuation.get(key,{});path=managed(section.get('human_review'),root)
         reviewed=read_json(path) if path else {}
-        if reviewed.get('status')=='verified' and reviewed.get('task') in ('3class','4class'):
-            task=dict(reviewed,promoted=False)
-            a=task['aggregate'];task['relative_total_error_increase']=a['selected']['total']/a['reference']['total']-1
+        task=reviewed_human_task(reviewed)
+        if task:
             report['tasks'][reviewed['task']]=task;report_kind='coupling';report_path=path
     context=dict(focus_run_id=focus,history=history,fit_report=report,fit_report_kind=report_kind,
         result_directory=str(report_path.parent) if report_path else None,backup_directory=None)
@@ -404,7 +421,7 @@ def conditions(rows):
 def fit_panel(value,compact=False):
     report=value.get('context',{}).get('fit_report',{});tasks=report.get('tasks',{})
     coupling=value.get('context',{}).get('fit_report_kind')=='coupling'
-    headings=('Problem','Ref → alternative','Fit error / decision') if compact else ('Problem','Ref → selected accuracy','Choice error','Time error','C error','Total Δ','Decision') if coupling else ('Problem','Reference','Last alternative','Total fit error','Decision')
+    headings=('Problem','Ref → alternative','Fit error / decision') if compact else ('Problem','Ref → alternative accuracy','Choice error','Time error','C error','Total Δ','Decision') if coupling else ('Problem','Reference','Last alternative','Total fit error','Decision')
     table=Table(box=None,expand=True,padding=(0,1));[table.add_column(x) for x in headings]
     for task,t in tasks.items():
         old=t.get('heldout_patterns',{}).get('reference' if coupling else 'legacy',{});new=t.get('heldout_patterns',{}).get('selected' if coupling else 'sustained',{})
@@ -417,8 +434,9 @@ def fit_panel(value,compact=False):
             table.add_row(task,old_acc+' → '+new_acc,*pairs,error,Text(decision,style='yellow'))
         else:table.add_row(task,old_acc,new_acc,error,Text(decision,style='yellow'))
     if not tasks:table.add_row(*(['--']*(len(headings)-1)), 'No validated human comparison yet')
-    text=Text('20 subjects; matched noisy R1 subset, 10 sources/class. Source-held-out accuracy; lower fit errors are better.' if coupling else '20 subjects/problem; grouped internal validation. Accuracy is on noisy stimuli.',style='dim')
-    note=Text(('R1 pilot verified; good human fit not established. Full coverage still required.' if compact else 'Pilot verified; good human fit not established. Subset/R1 uncertainty differs from the full-data human benchmark; repeated/full confirmation required.') if coupling else 'Previous readout comparison only; current-stage human fit pending.' if compact else 'These are the completed readout results. Human fitting of the current Kaggle stage is pending.',style='yellow')
+    scopes='; '.join(task+': '+t.get('display_scope','R1 / 10 sources per class') for task,t in tasks.items())
+    text=Text(('20 subjects/task; internal validation on previously developed stimuli. Lower errors are better. '+scopes) if coupling else '20 subjects/problem; grouped internal validation. Accuracy is on noisy stimuli.',style='dim')
+    note=Text(('Internal comparisons verified; good human fit not established. Full coverage still required.' if compact else 'Internal comparisons verified; good human fit not established. Subset/sampling uncertainty differs from the full-data human benchmark; full confirmation required.') if coupling else 'Previous readout comparison only; current-stage human fit pending.' if compact else 'These are the completed readout results. Human fitting of the current Kaggle stage is pending.',style='yellow')
     previous=value.get('context',{}).get('report_is_previous_stage')
     title='LAST VERIFIED HUMAN COMPARISON' if previous else 'HUMAN FIT / LOCAL CPU'
     if previous:note.append(' Current execution has no reviewed human score yet.')

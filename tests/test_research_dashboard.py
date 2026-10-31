@@ -87,6 +87,17 @@ def test_valid_raw_simulation_can_still_fail_the_registered_background_gate():
     assert ui.background_failure(r) is None
 
 
+def test_r10_observer_comparison_is_not_labelled_as_an_r1_pilot_or_promoted():
+    reviewed=dict(schema='reviewed_fixed_r10_pipeline_observers_v1',status='verified',task='3class',
+        aggregate={'reference':{'total':.2},'candidate':{'total':.19}},
+        neural={'reference':[{'n':100,'accuracy':.4}],'candidate':[{'n':100,'accuracy':.5}]},
+        source_heldout_predictions={'reference':[{}]*1500})
+    task=ui.reviewed_human_task(reviewed)
+    assert task['heldout_patterns']['selected']['accuracy']==.5
+    assert task['display_scope']=='R10 / 150 noisy images / fixed pipelines'
+    assert not task['promoted'] and 'candidate' in reviewed['aggregate'] and 'selected' not in reviewed['aggregate']
+
+
 def test_eta_uses_only_advancing_observed_batch_intervals():
     v,now=fixture();r=v['rows'][0]
     r['progress_history']=[dict(phase='compiling',elapsed_seconds=9999)]
