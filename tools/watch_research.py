@@ -66,6 +66,7 @@ def retained_lines(entry):
 
 def enrich(row,entry,now):
     row['round_id']=entry.get('round_id')
+    row['state_directory']=str(entry['state_path'].parent.resolve())
     row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     if entry['job'].get('joint_search'):row['role']='Optimize 6 Wang parameters + input gain/contrast/duration; TRAIN connectors fixed'
@@ -81,7 +82,7 @@ def enrich(row,entry,now):
         row['role']=(f"{entry['job']['n_choices']}-choice {kind} Wang; {coverage['native_repeats_per_image']} paths/image; "
             f"shard {coverage['shard_index']+1}/{coverage['shard_count']} ({scope})")
         if entry['job'].get('native_execution')=='two_gpu_repeated_v1':row['role']+='; two-device backend'
-    row['gpu']=None;row['stage_line']='Waiting for progress logs'
+    row['gpu']=None;row['stage_line']='Waiting for progress logs';row['progress_history']=[]
     for line in retained_lines(entry)+row.get('all_lines',row.get('lines',[])):
         if line.startswith(('VISION_GPU ','WANG_GPU ')):
             try:
@@ -91,6 +92,8 @@ def enrich(row,entry,now):
         if line.startswith(('VISION_TRAIN ','RESEARCH_AUDIT ','WANG_PROGRESS ','WANG_STAGE ')):
             try:
                 p=json.loads(line.split(' ',1)[1])
+                if p.get('measured_at') and type(p.get('batches_done')) is int and type(p.get('batches_total')) is int:
+                    row['progress_history'].append(p)
                 if p.get('measured_at') and row.get('progress',{}).get('measured_at','')>p['measured_at']:continue
                 row['progress']=p
                 row['stage_line']=str(p.get('phase','source audit'))
@@ -164,7 +167,7 @@ def snapshot(round_id,root=ROOT,memory=None):
         if full_reference.is_file():candidates.append(full_reference)
         for path in sorted((p for p in candidates if p.is_file()),key=lambda p:p.stat().st_mtime,reverse=True):
             try:
-                p=json.loads(path.read_text());p.update(task=task,stage='full-image R10 reference human fit' if path==full_reference else str(path.parent.relative_to(base)));local.append(p);break
+                p=json.loads(path.read_text());p.update(task=task,stage='full-image R10 reference human fit' if path==full_reference else str(path.parent.relative_to(base)),progress_age_seconds=max(0,time.time()-path.stat().st_mtime),process_liveness_verified=False);local.append(p);break
             except (OSError,ValueError):pass
         for folder,label in (('threshold_connectors','clean visual TRAIN threshold mappings'),
             ('augmented_connectors','noisy visual TRAIN mappings (not human fitting)'),
@@ -174,7 +177,7 @@ def snapshot(round_id,root=ROOT,memory=None):
             ('activation_connectors','full visual TRAIN activation confirmation (not human fitting)')):
             path=Path(root).parent/'work/iterative_human_fit'/round_id/folder/task/'progress.json'
             try:
-                p=json.loads(path.read_text());p.update(task=task,stage=label);local.append(p)
+                p=json.loads(path.read_text());p.update(task=task,stage=label,progress_age_seconds=max(0,time.time()-path.stat().st_mtime),process_liveness_verified=False);local.append(p)
             except (OSError,ValueError):pass
     for entry in entries:
         if entry['job'].get('operation')!='qualified_intrinsic_screen_r3':continue
@@ -185,7 +188,7 @@ def snapshot(round_id,root=ROOT,memory=None):
             for path in sorted(paths,key=lambda p:p.stat().st_mtime,reverse=True):
                 try:
                     p=json.loads(path.read_text())
-                    p.update(task=entry['job']['tasks'][0],stage=label+' / '+path.parent.name)
+                    p.update(task=entry['job']['tasks'][0],stage=label+' / '+path.parent.name,progress_age_seconds=max(0,time.time()-path.stat().st_mtime),process_liveness_verified=False)
                     local.append(p);break
                 except (OSError,ValueError):pass
     local.extend(linked_readout_progress(round_id,root))
@@ -262,26 +265,17 @@ def render(value,plain=False):
         for p in value['local']:print(f"LOCAL {p['task']} | {p['stage']} | {p['status']} | {local_label(p)}")
         return
     from rich.console import Console
-    from rich.table import Table
-    from rich.panel import Panel
-    from rich.text import Text
+    from tools.research_dashboard import build_dashboard,attach_context
     console=Console(highlight=False,safe_box=True)
-    if console.is_terminal:console.clear()
-    console.print(Panel(f"Iterative human fitting — {value['round_id']}\nPooled 20 subjects/task · internal validation · every account below",border_style='cyan'))
-    if len(value.get('related_rounds',[]))>1:console.print('Linked phases: '+', '.join(value['related_rounds']),style='dim')
-    if value.get('controller'):console.print('Search: '+controller_label(value['controller']),style='cyan')
-    table=Table(expand=True)
-    for label in ('Account','Work / progress','Status','GPU','Preservation'):table.add_column(label)
-    for row in value['rows']:
-        backup=row.get('backup',{});url=row.get('url','')
-        account=Text(row['account'],style='link '+url if url else '')
-        table.add_row(account,row['role']+'\n'+row['stage_line'],row['status'],gpu_label(row),
-            f"{backup.get('downloaded_files',0)}/{backup.get('available_files',0)} published files")
-    console.print(table)
-    for p in value['local']:console.print(f"Local fit: {p['task']} / {p['stage']} — {p['status']}, {local_label(p)}")
+    console.print(build_dashboard(attach_context(value,ROOT),width=console.width,height=max(console.height,36)))
 
 def loop(round_id,args,root=ROOT):
     memory=SnapshotMemory()
+    if not args.plain and not args.once:
+        try:
+            from tools.research_dashboard import live_loop,attach_context
+            return live_loop(lambda:attach_context(snapshot(round_id,root,memory),root),args,root)
+        except ImportError:pass
     while True:
         started=time.monotonic();value=snapshot(round_id,root,memory)
         try:render(value,args.plain)

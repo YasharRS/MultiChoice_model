@@ -1,0 +1,366 @@
+"""Read-only, full-screen project dashboard with explicit provenance and clocks.
+
+Only the existing exact-version reader talks to Kaggle. This viewer never
+submits, cancels, resets or trains anything; its keyboard actions only open
+the user's own notebook links or local result directories.
+"""
+from __future__ import annotations
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime,timezone
+from pathlib import Path
+from urllib.parse import urlparse
+import json,math,os,time,webbrowser
+from rich import box
+from rich.console import Console,Group
+from rich.layout import Layout
+from rich.live import Live
+from rich.panel import Panel
+from rich.table import Table
+from rich.text import Text
+from rich.bar import Bar
+from rich.columns import Columns
+from tools.watch_kaggle_vision import monitor_timezone,safe_message
+
+ACTIVE={'RUNNING','QUEUED'}
+COLORS={'RUNNING':'bright_cyan','QUEUED':'yellow','COMPLETE':'green','ERROR':'red','READ_ERROR':'yellow','IDLE':'dim'}
+
+
+def timestamp(value):
+    try:
+        result=datetime.fromisoformat(str(value).replace('Z','+00:00'))
+        return result if result.tzinfo else None
+    except (ValueError,TypeError):return None
+
+
+def age(value,now):
+    t=timestamp(value)
+    return max(0.,(now-t).total_seconds()) if t is not None and (now-t).total_seconds()>=-1 else None
+
+
+def duration(seconds):
+    try:seconds=float(seconds)
+    except (ValueError,TypeError):return '--'
+    if not math.isfinite(seconds):return '--'
+    seconds=max(0,int(seconds));h,rem=divmod(seconds,3600);m,s=divmod(rem,60)
+    return f'{h}h {m:02d}m' if h else f'{m}m {s:02d}s'
+
+
+def size(value):
+    try:value=float(value or 0)
+    except (ValueError,TypeError):return '--'
+    for unit in ('B','KiB','MiB','GiB'):
+        if value<1024 or unit=='GiB':return f'{value:.1f} {unit}'
+        value/=1024
+
+
+def read_json(path):
+    try:return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    except (OSError,ValueError,TypeError):return {}
+
+
+def managed(path,root):
+    try:
+        p=Path(path).resolve()
+        return p if p.is_relative_to((Path(root).parent/'work').resolve()) else None
+    except (ValueError,TypeError,OSError):return None
+
+
+def attach_context(value,root):
+    """Read small local indexes; do not hash multi-GB payloads every refresh."""
+    from tools.watch_research import submitted
+    value=dict(value);continuation=read_json(Path(root).parent/'work/iterative_human_fit'/value['round_id']/'continuation.json')
+    entries=[e for e in submitted(root) if e['round_id'] in value.get('related_rounds',[value['round_id']])]
+    focus=max(entries,key=lambda e:e['stamp'])['job'].get('run_id',entries[-1]['state_path'].parent.name) if entries else None
+    history=[dict(account=e['job']['account'],ref=e['job']['kernel_slug'],version=e['saved']['version_number'],
+        status=e['saved'].get('status','UNKNOWN'),submitted_at=e['stamp']) for e in sorted(entries,key=lambda e:e['stamp'],reverse=True)[:16]]
+    fits=continuation.get('readout_revision',{});report_path=managed(fits.get('complete_comparison'),root)
+    report=read_json(report_path) if report_path else {}
+    context=dict(focus_run_id=focus,history=history,fit_report=report,
+        result_directory=str(report_path.parent) if report_path else None,backup_directory=None)
+    for row in value['rows']:
+        folder=managed(row.get('state_directory'),root)
+        if not folder:continue
+        inventory=read_json(folder/'artifact_inventory'/(row.get('job','')+'.json'))
+        if inventory.get('ref')!=row.get('job_spec',{}).get('kernel_slug') or inventory.get('version_number')!=row.get('version'):continue
+        verified=sum(f.get('backup_status') in ('downloaded','verified') for f in inventory.get('files',[]))
+        row['artifact_details']=dict(bytes=inventory.get('downloaded_bytes',sum(f.get('downloaded_bytes',0) for f in inventory.get('files',[]))),
+            verified_files=verified,log_retained=bool(inventory.get('live_log_backup',{}).get('manifest_path')),
+            errors=[safe_message(str(e)) for e in inventory.get('errors',[])][:2])
+        proof=read_json(folder/'verified/comparison.json')
+        found=[e for e in proof.get('jobs',[]) if e.get('ref')==row['job_spec']['kernel_slug'] and e.get('version')==row.get('version')]
+        row['native_validation']=found[0] if len(found)==1 else {}
+        if row['job_spec'].get('run_id')==focus:context['backup_directory']=str(folder)
+    value['context']=context
+    return value
+
+
+def current_rows(value):
+    focus=value.get('context',{}).get('focus_run_id')
+    return [r for r in value['rows'] if r.get('status') in ACTIVE or
+            focus is not None and r.get('job_spec',{}).get('run_id')==focus]
+
+
+def progress(row):
+    plan=row.get('job_spec',{}).get('native_plan',{});batches=plan.get('batches',[]);p=row.get('progress',{})
+    total=len(batches) or p.get('batches_total');done=p.get('batches_done')
+    planned=sum(sum(item is not None for item in b.get('items',[])) for b in batches)
+    proof=row.get('native_validation',{});spec=row.get('job_spec',{})
+    if (batches and proof.get('status')=='verified' and proof.get('errors')==[] and
+        proof.get('ref')==spec.get('kernel_slug') and proof.get('version')==row.get('version') and
+        proof.get('verified_batches')==len(batches) and proof.get('native_trials')==planned):
+        return dict(done=len(batches),total=len(batches),paths=planned,planned_paths=planned,percent=100.,source='verified_raw')
+    if type(total) is not int or total<1 or type(done) is not int or not 0<=done<=total:return None
+    if p.get('batches_total',total)!=total:return None
+    paths=sum(sum(item is not None for item in b.get('items',[])) for b in batches[:done])
+    return dict(done=done,total=total,paths=paths,planned_paths=planned,percent=100*done/total,source='worker_log')
+
+
+def eta(row):
+    """Estimate only from advancing batch reports, excluding compile/setup."""
+    samples={}
+    for p in row.get('progress_history',[]):
+        t=timestamp(p.get('measured_at'));n=p.get('batches_done');total=p.get('batches_total')
+        if t and type(n) is int and type(total) is int and total>0 and 0<=n<=total:
+            samples[n]=max(samples.get(n,t),t)
+    pairs=sorted(samples.items());slopes=[]
+    for (a,ta),(b,tb) in zip(pairs,pairs[1:]):
+        if b>a and tb>ta:slopes.append((tb-ta).total_seconds()/(b-a))
+    p=progress(row)
+    if p is None or len(slopes)<2 or row.get('status')!='RUNNING':return None
+    slopes=sorted(slopes[-6:]);median=slopes[len(slopes)//2]
+    return max(0,p['total']-p['done'])*median
+
+
+def phase(row):
+    status=row.get('status','UNKNOWN');p=progress(row);name=row.get('progress',{}).get('phase','')
+    if status=='COMPLETE':return 'Native coverage verified; human fit pending' if p and p['source']=='verified_raw' else 'Execution ended; validate coverage'
+    if status=='ERROR':return 'Kaggle run failed; inspect preserved log'
+    if status=='QUEUED':return 'Waiting for a Kaggle worker'
+    if status=='READ_ERROR':return 'Connection read failed; last data retained'
+    if p and p['done']==p['total']:return 'Saving / publishing results'
+    if name in ('intrinsic_search','background_control','rotating_control'):return 'Simulating full Wang circuits'
+    return {'gpu_validation':'Checking CPU / CUDA agreement','compiling':'Compiling CUDA kernels',
+            'training':'Training vision','starting':'Starting worker','complete':'Saving / publishing results'}.get(name,name.replace('_',' ').capitalize() or 'Waiting for worker progress')
+
+
+def safe_url(url):
+    p=urlparse(url or '')
+    return p.scheme=='https' and p.netloc=='www.kaggle.com' and p.path.startswith('/code/') and not any(ord(c)<32 for c in url)
+
+
+def gpu_rows(row,now):
+    sample=row.get('gpu') or {};spec=row.get('job_spec',{})
+    # Independently bind every displayed sample to this exact notebook/version.
+    if sample.get('ref')!=spec.get('kernel_slug') or sample.get('version_number')!=row.get('version'):return []
+    elapsed=age(sample.get('measured_at'),now);fresh=row.get('status')=='RUNNING' and elapsed is not None and elapsed<=90
+    return [dict(device=d,age=elapsed,fresh=fresh) for d in sample.get('gpus',[])]
+
+
+def card(row,now,width,height=36):
+    spec=row.get('job_spec',{});k=spec.get('n_choices','?');status=row.get('status','UNKNOWN');p=progress(row)
+    table=Table.grid(expand=True);table.add_column(ratio=1)
+    status_line=Text(f'Kaggle {status}',style=COLORS.get(status,'white'));status_line.append(f"  |  v{row.get('version','?')}",style='dim')
+    table.add_row(status_line);table.add_row(Text(phase(row),style='bold'))
+    failure=row.get('failure_message') or row.get('error') or row.get('log_error')
+    if failure and status in ('ERROR','READ_ERROR'):table.add_row(Text(safe_message(str(failure))[:160],style='red' if status=='ERROR' else 'yellow'))
+    if p:
+        line=Table.grid(expand=True);line.add_column(ratio=1);line.add_column(justify='right')
+        line.add_row(Bar(p['total'],0,p['done'],color='green' if p['source']=='verified_raw' else 'cyan',bgcolor='grey23'),Text(f" {p['done']}/{p['total']}  {p['percent']:.0f}%"))
+        count_label='Raw verified trials' if p['source']=='verified_raw' else 'Last batch log; trials' if status=='COMPLETE' else 'Worker-reported trials'
+        table.add_row(line);table.add_row(Text(f"{count_label}: {p['paths']}/{p['planned_paths']}",style='dim'))
+    else:table.add_row(Text('Batch progress not yet reported',style='yellow'))
+    plan=spec.get('native_plan',{});condition=str(row.get('progress',{}).get('condition','')).split('/')[0]
+    selected=next((c for c in plan.get('candidates',[]) if c.get('id')==condition),None)
+    if selected:
+        batch_setting=next((b.get('setting',{}) for b in plan.get('batches',[]) if b.get('setting',{}).get('id')==condition),{})
+        selected=dict(selected,**batch_setting)
+        name=selected.get('evidence_case','').replace('reference-global-temporal','Global / temporal').replace('regional-shared','Regional / shared').replace('regional-temporal','Regional / temporal')
+        table.add_row(Text(f"{name} | gain {selected.get('gain','--')} | {selected.get('window_ms','--')} ms",style='bright_white'))
+    else:table.add_row(Text(f"{len(plan.get('candidates',[]))} conditions | frozen SNN + full Wang",style='dim'))
+    devices=gpu_rows(row,now)
+    if not spec.get('gpu_required',True):table.add_row(Text('CPU-only notebook; no GPU requested',style='dim'));devices=[]
+    elif not devices:table.add_row(Text('GPU use: no exact-version measurement',style='yellow'))
+    for item in devices:
+        d=item['device'];fresh=item['fresh'];pct=d.get('utilization_percent');label='LIVE' if fresh else 'LAST'
+        value='?' if pct is None else f'{pct:g}%'
+        measured='unknown age' if item['age'] is None else duration(item['age'])+' ago'
+        table.add_row(Text(f"GPU{d.get('index','?')} {d.get('name','')}  {value}  {size(d.get('memory_used_bytes'))}  {label} {measured}",style='green' if fresh and pct else 'white' if fresh else 'yellow'))
+    report=row.get('progress',{});remaining=report.get('remaining_work_seconds',report.get('remaining_seconds'))
+    estimate=eta(row);line=f"Work budget left: {duration(remaining)}"
+    if estimate is not None:line+=f" | ETA ~{duration(estimate)}"
+    if status not in ACTIVE:line='Last work time: '+duration(report.get('elapsed_seconds'))+' | run ended'
+    table.add_row(Text(line,style='dim'))
+    old=age(report.get('measured_at'),now)
+    if old is not None and status in ACTIVE:table.add_row(Text('Worker event: '+duration(old)+' ago'+(' | progress unverified' if old>300 and status=='RUNNING' else ''),style='yellow' if old>300 and status=='RUNNING' else 'dim'))
+    backup=row.get('backup',{});available=backup.get('available_files',0);downloaded=backup.get('downloaded_files',0);details=row.get('artifact_details',{})
+    if not available:preservation='Outputs: awaiting Kaggle publication'
+    else:preservation=f"Backup: {downloaded}/{available} files | {size(details.get('bytes'))}"
+    table.add_row(Text(preservation,style='green' if available and backup.get('backup_complete') else 'yellow'))
+    if details.get('errors'):table.add_row(Text(details['errors'][0][:130],style='yellow'))
+    validation=row.get('native_validation',{})
+    if validation.get('status')=='verified':table.add_row(Text(f"Raw coverage VERIFIED: {validation.get('native_trials','?')} native paths",style='green'))
+    elif status=='COMPLETE':table.add_row(Text('Scientific validation: pending',style='yellow'))
+    if details.get('log_retained'):table.add_row(Text('Exact-version live log retained locally',style='dim'))
+    if height>=42 and plan.get('candidates'):
+        comparison=Table(box=box.SIMPLE,expand=True,padding=(0,1))
+        raw=bool(p and p['source']=='verified_raw')
+        for label in ('Input condition','Gain','ms','Verified' if raw else 'Batch log'):comparison.add_column(label)
+        for candidate in plan['candidates']:
+            cid=candidate['id'];matching=[(n,b) for n,b in enumerate(plan.get('batches',[])) if b.get('setting',{}).get('id')==cid]
+            done=sum(n<p['done'] for n,_ in matching) if p else 0
+            name=candidate.get('evidence_case',cid).replace('reference-global-temporal','Global temporal').replace('regional-shared','Regional shared').replace('regional-temporal','Regional temporal')
+            comparison.add_row(name,str(candidate.get('gain','--')),str(int(candidate.get('window_ms',0))),f'{done}/{len(matching)}')
+        table.add_row(comparison)
+        table.add_row(Text('Coverage reconstructed from downloaded native activity.' if raw else 'Batch log is the last reported checkpoint; raw coverage is checked separately.',style='dim'))
+    title=Text(f"[{row.get('display_index','?')}] {k} CHOICES  /  {row['account']}",style='bold bright_cyan')
+    if safe_url(row.get('url')):title.stylize('link '+row['url'])
+    return Panel(table,title=title,border_style=COLORS.get(status,'grey50'),padding=(0,1))
+
+
+def conditions(rows):
+    panels=[]
+    for row in rows:
+        table=Table(box=box.SIMPLE,expand=True);[table.add_column(x) for x in ('Condition','Connector','Gain','Window')]
+        for c in row.get('job_spec',{}).get('native_plan',{}).get('candidates',[]):
+            table.add_row(c['id'],c.get('evidence_case',''),str(c.get('gain','--')),str(c.get('window_ms','--'))+' ms')
+        spec=row.get('job_spec',{});checkpoint=next(iter(spec.get('expected_checkpoint_sha256',{}).values()),'unknown')
+        body=Group(table,Text('SNN checkpoint: '+checkpoint[:16]+'…',style='dim'),
+            Text('20 isolated circuits × 2,000 neurons; 0.1 ms; float64. No SNN retraining.',style='dim'))
+        panels.append(Panel(body,title=str(spec.get('n_choices','?'))+' choices / planned comparisons',border_style='cyan'))
+    return Columns(panels,equal=True,expand=True)
+
+
+def fit_panel(value,compact=False):
+    report=value.get('context',{}).get('fit_report',{});tasks=report.get('tasks',{})
+    headings=('Problem','Ref → alternative','Fit error / decision') if compact else ('Problem','Reference','Last alternative','Total fit error','Decision')
+    table=Table(box=None,expand=True,padding=(0,1));[table.add_column(x) for x in headings]
+    for task,t in tasks.items():
+        old=t.get('heldout_patterns',{}).get('legacy',{});new=t.get('heldout_patterns',{}).get('sustained',{})
+        old_acc=f"{100*old.get('accuracy',0):.1f}%";new_acc=f"{100*new.get('accuracy',0):.1f}%"
+        error=f"{100*t.get('relative_total_error_increase',0):+.1f}%"
+        decision='Not promoted' if not t.get('promoted') else 'See validation'
+        table.add_row(task,old_acc+' → '+new_acc,error+' / '+decision) if compact else table.add_row(task,old_acc,new_acc,error,Text(decision,style='yellow'))
+    if not tasks:table.add_row(*(['--']*(len(headings)-1)), 'No validated human comparison yet')
+    text=Text('20 subjects/problem; grouped internal validation. Accuracy is on noisy stimuli.',style='dim')
+    note=Text('Previous readout comparison only; current-stage human fit pending.' if compact else 'These are the completed readout results. Human fitting of the current Kaggle stage is pending.',style='yellow')
+    return Panel(Group(table,text,note) if not compact else Group(table,note),title='HUMAN FIT / LOCAL CPU',border_style='blue',padding=(0,1))
+
+
+def log_panel(rows,height):
+    """Show useful events as plain text; never interpret remote Rich markup."""
+    panels=[]
+    for row in rows:
+        events=[]
+        for line in row.get('all_lines',row.get('lines',[])):
+            if line.startswith(('WANG_GPU ','VISION_GPU ')):continue
+            if line.startswith(('WANG_PROGRESS ','WANG_STAGE ')):
+                try:
+                    p=json.loads(line.split(' ',1)[1]);line=str(p.get('measured_at',''))[11:19]+' '+str(p.get('phase','event'))
+                    if 'batches_total' in p:line+=f" {p.get('batches_done',0)}/{p['batches_total']} batches"
+                    if p.get('condition'):line+=' '+str(p['condition'])
+                except (ValueError,TypeError):pass
+            if line.strip():events.append(safe_message(str(line)))
+        lines=events[-max(3,height-21):]
+        panels.append(Panel(Text('\n'.join(lines) or 'No recent messages available. Exact-version saved logs are in the backup folder.'),
+            title=row['account']+' / recent worker messages',border_style='cyan'))
+    return Columns(panels,equal=True,expand=True)
+
+
+def cpu_panel(value,height):
+    from tools.watch_research import local_label
+    table=Table(box=box.SIMPLE,expand=True)
+    for label in ('Task','Local stage','Recorded status / progress'):table.add_column(label)
+    records=sorted(value.get('local',[]),key=lambda p:p.get('progress_age_seconds',float('inf')))
+    for p in records[:max(2,height-23)]:
+        table.add_row(p.get('task','--'),p.get('stage','--'),str(p.get('status','--'))+' | '+local_label(p))
+    if not records:table.add_row('--','No local fitting records in this linked round','--')
+    return Panel(Group(table,Text('Saved progress is not proof that a CPU process is still running.',style='yellow')),
+        title='LOCAL CPU / saved progress',border_style='blue')
+
+
+def build_dashboard(value,*,width=150,height=42,now=None,details=False,history=False,logs=False,cpu=False,refreshing=False,error=None,selected_task=0):
+    now=now or datetime.now(timezone.utc);local=now.astimezone(monitor_timezone('Asia/Tehran'));active=current_rows(value)
+    layout=Layout();header=Table.grid(expand=True);header.add_column(ratio=1);header.add_column(justify='right')
+    header.add_row(Text('VISION → WANG → HUMAN BEHAVIOR',style='bold bright_cyan'),Text(local.strftime('%H:%M:%S Tehran'),style='bold'))
+    n=sum(r.get('status') in ACTIVE for r in active)
+    header.add_row(Text(f"Round {value['round_id']}  |  {n} {'active' if width<105 else 'tracked active notebooks'}",style='white'),Text('Refreshing…' if refreshing else 'Human fit: NOT ACCEPTED',style='cyan' if refreshing else 'yellow'))
+    if error:header.add_row(Text(safe_message(str(error)),style='yellow'),Text('Last snapshot retained',style='yellow'))
+    accounts=Table.grid(expand=True,padding=(0,1))
+    for _ in value['rows']:accounts.add_column(ratio=1)
+    account_cells=[]
+    for r in value['rows']:
+        is_current=r in active;label=r.get('status','UNKNOWN') if is_current else 'No active tracked job' if width>=120 else 'No active job'
+        account_cells.append(Text(r['account']+'\n'+label,style=COLORS.get(r.get('status')) if is_current else 'dim'))
+    accounts.add_row(*account_cells)
+    pagesize=2 if width>=105 else 1
+    offset=pagesize*(selected_task%math.ceil(len(active)/pagesize)) if active else 0
+    visible=[dict(r,display_index=i+1) for i,r in enumerate(active) if offset<=i<offset+pagesize]
+    if cpu:main=cpu_panel(value,height)
+    elif details:main=conditions(visible)
+    elif history:
+        table=Table(box=box.SIMPLE,expand=True);[table.add_column(x) for x in ('Account','Notebook / exact version','Saved status')]
+        for r in value.get('context',{}).get('history',[])[:max(3,height-25)]:table.add_row(r['account'],Text(r['ref']+f" / v{r['version']}",no_wrap=True,overflow='ellipsis'),r['status'])
+        main=Panel(table,title='HISTORY / saved state, not a new account failure',border_style='grey50')
+    elif logs:main=log_panel(visible,height)
+    elif active:
+        panels=[card(r,now,width//max(1,len(visible)),height) for r in visible[:2]]
+        main=Layout()
+        main.split_row(*[Layout(p) for p in panels])
+    else:main=Panel('No tracked active jobs in this research round. Saved results and history remain available.',title='KAGGLE',border_style='blue')
+    last=age(value.get('updated_at').isoformat() if isinstance(value.get('updated_at'),datetime) else value.get('updated_at'),now)
+    footer=Text(f"Q quit  1-4 notebook  Tab next ({offset+1 if active else 0}-{offset+len(visible)}/{len(active)})  D setup  L logs  H history\n",style='bold')
+    footer.append('C CPU  B backup  F results  R refresh · snapshot '+duration(last)+' ago\n',style='dim')
+    footer.append('Closing this viewer does not stop Kaggle. GPU LIVE only if fresh.',style='dim')
+    fit_height=7 if height>=40 else 6
+    layout.split_column(Layout(Panel(header,border_style='cyan',padding=(0,1)),size=5 if error else 4),
+        Layout(Panel(accounts,border_style='grey35',padding=(0,1)),size=4),Layout(main,ratio=1,minimum_size=12),
+        Layout(fit_panel(value,compact=height<40 or width<110),size=fit_height),Layout(footer,size=3))
+    return layout
+
+
+def open_action(key,value,root):
+    rows=current_rows(value)
+    if key in ('1','2','3','4'):
+        index=int(key)-1
+        if index<len(rows) and safe_url(rows[index].get('url')):webbrowser.open(rows[index]['url'])
+    elif key in ('b','f'):
+        path=value.get('context',{}).get('backup_directory' if key=='b' else 'result_directory')
+        directory=managed(path,root)
+        if directory is not None and directory.is_dir() and os.name=='nt':os.startfile(str(directory))
+
+
+def live_loop(fetch,args,root):
+    """Network reads run in one background poll; the terminal never freezes."""
+    console=Console(highlight=False,safe_box=True);pool=ThreadPoolExecutor(max_workers=1)
+    value=None;future=pool.submit(fetch);last_started=time.monotonic();error=None;details=False;history=False;logs=False;cpu=False;selected_task=0
+    placeholder=Panel('Connecting to the tracked Kaggle notebooks…',title='KAGGLE / LIVE RESEARCH',border_style='cyan')
+    try:
+        with Live(placeholder,console=console,screen=True,auto_refresh=False,vertical_overflow='crop') as live:
+            while True:
+                if future is not None and future.done():
+                    try:value=future.result();error=None
+                    except Exception as exc:error=safe_message(str(exc))
+                    future=None
+                if future is None and time.monotonic()-last_started>=args.interval:
+                    future=pool.submit(fetch);last_started=time.monotonic()
+                key=None
+                if os.name=='nt':
+                    import msvcrt
+                    if msvcrt.kbhit():key=msvcrt.getwch().lower()
+                if key=='q':break
+                if key=='d':details=not details;history=False;logs=False;cpu=False
+                if key=='h':history=not history;details=False;logs=False;cpu=False
+                if key=='l':logs=not logs;details=False;history=False;cpu=False
+                if key=='c':cpu=not cpu;details=False;history=False;logs=False
+                if key=='\t':selected_task+=1
+                if key=='r' and future is None:future=pool.submit(fetch);last_started=time.monotonic()
+                if value is not None:
+                    if key in ('1','2','3','4','b','f'):open_action(key,value,root)
+                    live.update(build_dashboard(value,width=console.width,height=console.height,details=details,history=history,logs=logs,cpu=cpu,
+                        refreshing=future is not None,error=error,selected_task=selected_task),refresh=True)
+                elif error:live.update(Panel('Waiting for a successful read. '+error,title='Connection issue',border_style='yellow'),refresh=True)
+                time.sleep(.5)
+    except KeyboardInterrupt:pass
+    finally:pool.shutdown(wait=False,cancel_futures=True)
+    console.print('Viewer closed. Closing this dashboard never stops or changes Kaggle jobs.',style='cyan')
+    return 0

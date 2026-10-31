@@ -71,6 +71,21 @@ that has the Kaggle SDK and the locally configured isolated account profiles:
 python tools/watch_kaggle_vision.py
 ```
 
+On the configured Windows workstation, `tools/start_kaggle_dashboard.ps1` opens
+the full-screen viewer with the existing isolated credentials. It refreshes every
+30 seconds without blocking keyboard input during network reads. The account
+strip always includes all four accounts; `Tab` switches task pages on smaller
+terminals. `1`–`4` open the displayed notebook links, `D` shows input conditions,
+`L` worker messages, `H` saved history, `C` recorded local CPU progress, `B` the
+backup folder and `F` the latest validated human comparison. `R` refreshes and
+`Q` closes only the viewer.
+
+Kaggle status, last reported batch, backup completeness and independent raw
+verification remain separate. GPU utilization is labeled `LIVE` only for an
+authenticated sample of the exact notebook/version, at most 90 seconds old,
+while its run is active. A completed notebook's last sample is historical.
+The full-screen renderer requires `rich==15.0.0`; `--plain` retains the text view.
+
 Prepared jobs and generated results are excluded from Git. Submitted notebooks
 retain their own source hashes; later source commits do not alter running jobs.
 
