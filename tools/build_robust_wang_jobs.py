@@ -106,8 +106,14 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
     if joint and not isinstance(proposed.get('input_search'),dict):
         raise ValueError('Joint/coupling preparation needs an explicit input-search specification')
     if proposed is not None and proposed.get('controlled_coupling'):
-        from tools.prepare_coupling_ablation import candidates as coupling_candidates
-        if proposed.get('candidates_by_task')!={task:coupling_candidates(task) for task in ('3class','4class')}:
+        if proposed.get('controlled_coupling_design')=='causal_train_v1':
+            from tools.prepare_causal_coupling import candidates as causal_candidates
+            expected={task:causal_candidates(EvidenceCapsule(bank,sha(bank/'manifest.json'),task,bank_manifest['tasks'][task]['checkpoint_sha256']),task) for task in ('3class','4class')}
+        elif proposed.get('controlled_coupling_design') is None:
+            from tools.prepare_coupling_ablation import candidates as coupling_candidates
+            expected={task:coupling_candidates(task) for task in ('3class','4class')}
+        else:raise ValueError('Unknown registered controlled-coupling design')
+        if proposed.get('candidates_by_task')!=expected:
             raise ValueError('Controlled coupling differs from its registered matched contrast table')
     if proposed is not None:
         if proposed['schema'] not in ('capsule_intrinsic_candidates_v1','joint_wang_candidates_v1') or proposed['round_id']!=round_id or proposed['part']!=part or proposed['circuit_variant']!='extended_runtime_v2':raise ValueError('Intrinsic proposal identity differs')
@@ -118,10 +124,15 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
     if prepared.exists():raise FileExistsError('Inspect an existing preparation instead of rebuilding')
     prepared.mkdir(parents=True);work=ROOT.parent/'work/kaggle_parallel_vision'/run_id;jobs=[];sources={}
     boot,execute=notebook_code();execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"')
+    offline_files={};offline_environment=None
+    if proposed is not None and proposed.get('offline_wheelhouse'):
+        from tools.prepare_causal_coupling import wheel_files,offline_execute
+        offline_files,offline_environment=wheel_files(proposed);execute=offline_execute(execute)
     for k,account,profile in assignments:
         used,attempts=current[account];budget=min(3600,int(14400-used))
         if budget<900:raise ValueError('Insufficient remaining four-hour account budget')
         task=f'{k}class';files=capsule_files(bank,task);raw,source=source_bundle(k)
+        files.update(offline_files)
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
             files.update({name:archive.read(name) for name in archive.namelist() if name!='source_manifest.json' and not name.startswith('validation_evidence/timed/')})
         for name in ('behavioral/research/__init__.py','behavioral/research/intrinsic_gpu.py','behavioral/research/intrinsic_plan.py',
@@ -208,6 +219,11 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
             job.update(recurrent_fitting=False,controlled_coupling=True,new_unique_intrinsic_parameter_points=0,
                 family='Matched frozen connector / input timing and strength; original Wang dynamics fixed',
                 new_round_reason='Controlled coupling ablation inside the existing phase and remaining four-hour account budget; no new intrinsic parameter points')
+            if proposed.get('controlled_coupling_design'):
+                job.update(controlled_coupling_design=proposed['controlled_coupling_design'],
+                    family='TRAIN-derived class gains / causal connector memory; full original Wang fixed',
+                    new_round_reason='Verified new visual-TRAIN-only causal mappings inside the existing account budgets; original circuit and all previously incurred costs preserved')
+        if offline_environment is not None:job['offline_environment']=offline_environment
         if private_bundle_inputs:
             slug_name=f'wang-source-{k}c-'+job['bundle_sha256'][:12]
             job['bundle_input']=dict(ref=account+'/'+slug_name,file_name='wang_source.bin',version=1,sha256=job['bundle_sha256'],is_private=True)
@@ -220,6 +236,8 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
         description='Separate original/prior Wang parameter controls' if proposed is None else 'Six intrinsic Wang parameters vary; connector, gain, contrast and window stay fixed. The reference is original Wang dynamics with this same connector'
         if joint:description='Six actual Wang parameters and input gain/contrast/window vary jointly; TRAIN-selected connector hypotheses are frozen. Full 2,000 neurons per replica; no SNN retraining.'
         if job.get('controlled_coupling'):description='Matched TRAIN-derived connector and input duration/strength contrasts. Original recurrent parameters fixed; full2,000 neurons per replica. Existing account costs and phase cap retained.'
+        if job.get('controlled_coupling_design')=='causal_train_v1':
+            description='Two independently reviewed visual-TRAIN causal connectors versus the preserved reference. Global gain8, contrast1 and1000ms evidence window fixed; original recurrent parameters fixed. Full2,000 neurons per replica. Dependencies are pinned offline; actual GPU and nvcc are required.'
         notebook=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(f'# Robust spike evidence / full Wang / {k} choices\nOriginal frozen SNN. TRAIN-only learned sensory mappings. Full 20×2000 spiking circuits. {description}. Human rows remain local.'),
             nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
         for cell in notebook.cells:
@@ -228,7 +246,7 @@ def build(round_id,source_round,bank,intrinsic_comparison,human_root,cpu_gate,pr
         if path.stat().st_size>=950000:raise ValueError('Source exceeds notebook cap; preserve preparation and use a separate private capsule input')
         job['notebook_sha256']=sha(path);write(folder/'job-spec.json',job)
         write(folder/'kernel-metadata.json',dict(id=slug,title=slug.split('/')[1],code_file=path.name,language='python',kernel_type='notebook',is_private=True,
-            enable_gpu=True,enable_tpu=False,enable_internet=True,dataset_sources=[job['bundle_input']['ref']] if private_bundle_inputs else [],competition_sources=[],kernel_sources=[],machine_shape='NvidiaTeslaP100',
+            enable_gpu=True,enable_tpu=False,enable_internet=offline_environment is None,dataset_sources=[job['bundle_input']['ref']] if private_bundle_inputs else [],competition_sources=[],kernel_sources=[],machine_shape='NvidiaTeslaP100',
             docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
         jobs.append(job)
     manifest=prepared/'jobs_manifest.json';write(manifest,dict(schema='parallel_vision_jobs_v1',stage='research_joint_wang' if joint else 'research_robust_wang',run_id=run_id,round_id=round_id,

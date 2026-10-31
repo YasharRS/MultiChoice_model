@@ -27,6 +27,17 @@ def test_epsilon_ties_do_not_select_a_larger_gain_on_numerical_noise():
     assert best_record([low,high])==high
 
 
+def test_frozen_causal_mapping_suffixes_and_global_shared_keep_feature_complexity_order():
+    a=candidate('regional',.1);b=candidate('global',.1)
+    a['view_spec']['setting']['evidence_case']='regional-temporal__instant__b1__p0'
+    b['view_spec']['setting']['evidence_case']='global-shared__signed_integrated__b0__p2'
+    assert best_record([a,b])==b
+    b['view_spec']['setting']['evidence_case']='reference-global-temporal__signed_integrated__b0.5__p2'
+    assert best_record([a,b])==b
+    b['view_spec']['setting']['evidence_case']='unknown-new-architecture'
+    with pytest.raises(KeyError):best_record([b])
+
+
 def test_inner_confirmation_is_invariant_to_outer_heldout_human_changes(monkeypatch):
     human=[];native=[]
     for label in range(3):

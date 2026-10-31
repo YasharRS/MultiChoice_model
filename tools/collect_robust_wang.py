@@ -82,6 +82,13 @@ def controlled_coupling_scope(job):
     require(job.get('new_unique_intrinsic_parameter_points')==0,'Controlled coupling added an intrinsic point')
     require(all(ExtendedCircuit.from_dict(c['circuit'])==ExtendedCircuit() for c in job['native_plan']['candidates']),
             'A coupling candidate changed original recurrent dynamics')
+    if job.get('controlled_coupling_design')=='causal_train_v1':
+        require(all(c['gain']==8. and c['contrast']==1. and c['window_ms']==1000. for c in job['native_plan']['candidates']),
+            'Causal TRAIN comparison changed fixed global gain/contrast/window')
+        return dict(intrinsic_optimization_performed=False,original_recurrent_parameters_fixed=True,
+            controlled_design='causal_train_v1',actual_varied_factors=['visual-TRAIN class gains','causal connector memory/time envelope'],
+            global_gain_contrast_duration_fixed=True,
+            worker_scope_label='legacy runtime template lists available knobs; actual fixed circuit and schedules control interpretation')
     return dict(intrinsic_optimization_performed=False,original_recurrent_parameters_fixed=True,
         worker_scope_label='legacy runtime template lists available knobs; not evidence that they varied',
         actual_varied_factors=['TRAIN-selected connector','sensory gain','sensory duration'])

@@ -36,7 +36,12 @@ def mean_scores(scores):
 
 def complexity(record):
     v=record['view_spec'];s=v['setting'];case=s['evidence_case']
-    parameters={'reference-global-temporal':12000,'regional-shared':3600,'regional-temporal':108000}[case]
+    # Causal calibration is frozen by visual TRAIN before this human study.
+    # The suffix does not introduce an extra human-fitted parameter. Keep the
+    # original feature-weight complexity ordering, including global/shared.
+    base=case.split('__',1)[0]
+    parameters={'reference-global-temporal':12000,'global-shared':400,
+                'regional-shared':3600,'regional-temporal':108000}[base]
     # All choices are specified before any outer-fold score is read.
     return (s['gain'],s['window_ms'],parameters,v['dwell_ms'],v['margin_hz'] or 0.,
             v['threshold_hz'],CONFIDENCE.index(record['confidence']),record['id'])
