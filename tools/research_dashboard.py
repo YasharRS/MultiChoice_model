@@ -418,7 +418,7 @@ def fit_panel(value,compact=False):
         else:table.add_row(task,old_acc,new_acc,error,Text(decision,style='yellow'))
     if not tasks:table.add_row(*(['--']*(len(headings)-1)), 'No validated human comparison yet')
     text=Text('20 subjects; matched noisy R1 subset, 10 sources/class. Source-held-out accuracy; lower fit errors are better.' if coupling else '20 subjects/problem; grouped internal validation. Accuracy is on noisy stimuli.',style='dim')
-    note=Text(('R1 pilot verified; human-fit criteria unmet. Full coverage still required.' if compact else 'Pilot verified; human-fit criteria still unmet. Full coverage / repeated confirmation required.') if coupling else 'Previous readout comparison only; current-stage human fit pending.' if compact else 'These are the completed readout results. Human fitting of the current Kaggle stage is pending.',style='yellow')
+    note=Text(('R1 pilot verified; good human fit not established. Full coverage still required.' if compact else 'Pilot verified; good human fit not established. Subset/R1 uncertainty differs from the full-data human benchmark; repeated/full confirmation required.') if coupling else 'Previous readout comparison only; current-stage human fit pending.' if compact else 'These are the completed readout results. Human fitting of the current Kaggle stage is pending.',style='yellow')
     previous=value.get('context',{}).get('report_is_previous_stage')
     title='LAST VERIFIED HUMAN COMPARISON' if previous else 'HUMAN FIT / LOCAL CPU'
     if previous:note.append(' Current execution has no reviewed human score yet.')

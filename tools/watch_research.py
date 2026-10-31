@@ -138,7 +138,9 @@ def linked_readout_progress(round_id,root=ROOT):
         ('controlled_coupling','nested connector / input human comparison'),
         ('causal_native_comparison','nested causal connector human comparison'),
         ('targeted_intrinsic','nested intrinsic Wang human comparison'),
-        ('background_readout_reselection','nested readout comparison after background controls')]
+        ('background_readout_reselection','nested readout comparison after background controls'),
+        ('fixed_R10_observer_recalibration','nested R10 time/confidence recalibration'),
+        ('memory_timing_human_fit','nested input-duration/gain and readout comparison')]
         for task,path in continuation.get(section,{}).get('fits',{}).items()]
     for task,path,label in links:
         try:

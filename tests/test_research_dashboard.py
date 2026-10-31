@@ -135,7 +135,7 @@ def test_current_coupling_errors_are_not_confused_with_the_old_readout_compariso
         aggregate=dict(reference=scores,selected=scores),relative_total_error_increase=-.01,promoted=False)}))
     rendered=text(v,now)
     assert 'Choice error' in rendered and '40.0% → 50.0%' in rendered
-    assert 'human-fit criteria still unmet' in rendered and 'current-stage human fit pending' not in rendered
+    assert 'good human fit not established' in rendered and 'current-stage human fit pending' not in rendered
 
 
 def test_latest_verified_causal_comparison_takes_priority_and_links_actual_native_proof(tmp_path,monkeypatch):
