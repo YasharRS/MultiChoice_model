@@ -52,6 +52,11 @@ def qualified_nominee(review_path, bank_path, task, nominee_id, case, mapping_sh
             or sha(bank['native_source_proof']) != bank['native_source_proof_sha256']):
         raise ValueError('Independently verified actual control bank required')
     entry = bank['jobs'][0]
+    native=read(bank['native_source_proof'])
+    if (native.get('schema')!='robust_wang_verified_bank_v1' or native.get('status')!='verified'
+            or len(native['jobs'])!=1 or native['jobs'][0]['task']!=task
+            or native['jobs'][0]['status']!='verified' or native['jobs'][0]['native_trials']!=480):
+        raise ValueError('Independent raw-spike reconstruction did not verify the complete control study')
     if (entry['task'] != task or entry['native_trials'] != 480
             or sha(entry['endpoint_path']) != entry['endpoint_sha256']):
         raise ValueError('Complete unchanged 480-path control outcomes required')
@@ -60,7 +65,7 @@ def qualified_nominee(review_path, bank_path, task, nominee_id, case, mapping_sh
         raise ValueError('Choose an explicitly nominated measured circuit')
     nominee = choices[0]
     setting = nominee['setting']
-    if (not nominee['eligible_gates'] or setting['evidence_case'] != case
+    if (setting['id']!=nominee_id or not nominee['eligible_gates'] or setting['evidence_case'] != case
             or setting['mapping_sha256'] != mapping_sha256):
         raise ValueError('Nominee must qualify and use the identical frozen connector')
     measured = [r for r in read_endpoints(entry['endpoint_path'])

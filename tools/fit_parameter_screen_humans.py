@@ -103,6 +103,9 @@ if __name__=='__main__':
     p.add_argument('--seconds',type=float,default=2700);a=p.parse_args()
     if not 0<a.seconds<=2700:raise ValueError('At most45minutes per task')
     from tools.cpu_fit_slots import reserve
+    started=time.monotonic()
     with reserve(ROOT.parent/'work/cpu_fit_slots',timeout=a.seconds):
-        v=fit_task(a.human_root,a.bank_proof,a.task,a.output,a.benchmark,a.seconds)
+        remaining=a.seconds-(time.monotonic()-started)
+        if remaining<=0:raise TimeoutError('Local fit budget was consumed waiting for a free one-thread worker')
+        v=fit_task(a.human_root,a.bank_proof,a.task,a.output,a.benchmark,remaining)
     print(json.dumps(dict(status=v['status'],full_human_fit_acceptance_met=False)))

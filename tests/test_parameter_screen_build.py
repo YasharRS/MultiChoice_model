@@ -30,7 +30,8 @@ def qualified_fixture(tmp_path):
     rows=tmp_path/'controls.jsonl'
     import json
     rows.write_text(''.join(json.dumps(dict(setting=dict(setting,physical_candidate_id='balance-05'))) + '\n' for _ in range(120)))
-    raw=tmp_path/'raw.json';write(raw,dict(status='verified'))
+    raw=tmp_path/'raw.json';write(raw,dict(schema='robust_wang_verified_bank_v1',status='verified',
+                                        jobs=[dict(task='4class',status='verified',native_trials=480)]))
     bank=tmp_path/'bank.json'
     write(bank,dict(schema='verified_intrinsic_control_dominance_bank_v1',status='verified',human_fitting_allowed=False,
         native_source_proof=str(raw),native_source_proof_sha256=sha(raw),
