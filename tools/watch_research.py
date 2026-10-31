@@ -125,9 +125,12 @@ def enrich(row,entry,now):
 def linked_readout_progress(round_id,root=ROOT):
     """Show explicitly linked local studies without inferring process liveness."""
     base=Path(root).parent/'work/iterative_human_fit';values=[]
-    try:links=json.loads((base/round_id/'continuation.json').read_text()).get('readout_revision',{}).get('fits',{})
+    try:continuation=json.loads((base/round_id/'continuation.json').read_text())
     except (OSError,ValueError,TypeError):return values
-    for task,path in links.items():
+    links=[(task,path,label) for section,label in [('readout_revision','nested sustained-readout human comparison'),
+        ('controlled_coupling','nested connector / input human comparison')]
+        for task,path in continuation.get(section,{}).get('fits',{}).items()]
+    for task,path,label in links:
         try:
             folder=Path(path).resolve()
             if task not in ('3class','4class') or not folder.is_relative_to(base.resolve()):continue
@@ -139,7 +142,7 @@ def linked_readout_progress(round_id,root=ROOT):
                 complete=(r.get('status')=='complete' and len(folds)==10 and
                     {(f.get('grouping'),f.get('fold')) for f in folds}=={(kind,n) for kind in ('source','subject') for n in range(5)} and
                     all(f.get('status')=='converged' for f in folds))
-            p.update(stage='nested sustained-readout human comparison',status='complete' if complete else 'progress_recorded',
+            p.update(stage=label,status='complete' if complete else 'progress_recorded',
                 progress_age_seconds=max(0,time.time()-progress.stat().st_mtime),process_liveness_verified=False)
             values.append(p)
         except (OSError,ValueError,TypeError):continue

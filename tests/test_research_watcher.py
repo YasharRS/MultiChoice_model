@@ -34,6 +34,16 @@ def test_linked_readout_paths_cannot_read_unrelated_folders(tmp_path):
     assert watch.linked_readout_progress('round',root)==[]
 
 
+def test_linked_coupling_fit_keeps_its_own_stage_and_does_not_replace_readout_history(tmp_path):
+    root=tmp_path/'repo';root.mkdir();base=root.parent/'work/iterative_human_fit'
+    fit=base/'coupling/fit_3class';fit.mkdir(parents=True)
+    (fit/'progress.json').write_text(json.dumps(dict(task='3class',status='running',phase='inner_refined_confirmation',fold=2)))
+    parent=base/'round';parent.mkdir();(parent/'continuation.json').write_text(json.dumps(dict(controlled_coupling=dict(fits={'3class':str(fit)}))))
+    item=watch.linked_readout_progress('round',root)[0]
+    assert item['stage']=='nested connector / input human comparison' and item['fold']==2
+    assert item['status']=='progress_recorded' and item['process_liveness_verified'] is False
+
+
 def fixture(root, run, account, *, status='RUNNING', version=1, stamp='2026-10-30T00:00:00Z'):
     job=dict(job=run,account=account,kernel_slug=account+'/'+run,family='stdp',gpu_required=True)
     path=root/'dist/kaggle_parallel_vision'/run/'jobs_manifest.json'
