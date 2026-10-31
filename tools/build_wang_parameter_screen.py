@@ -70,7 +70,11 @@ def qualified_nominee(review_path, bank_path, task, nominee_id, case, mapping_sh
         raise ValueError('Nominee must qualify and use the identical frozen connector')
     measured = [r for r in read_endpoints(entry['endpoint_path'])
                 if r['setting']['physical_candidate_id'] == nominee_id]
-    if len(measured) != 120 or any(r['setting']['circuit'] != setting['circuit'] for r in measured):
+    from collections import Counter
+    multiplicity=Counter((r['batch'],r['slot']) for r in measured)
+    if (len(measured) != 40*len(bank['registered_views']) or len(multiplicity)!=40
+            or set(multiplicity.values())!={len(bank['registered_views'])}
+            or any(r['setting']['circuit'] != setting['circuit'] for r in measured)):
         raise ValueError('Nominated parameter values differ from actual simulated controls')
     gates = []
     for view in bank['registered_views']:

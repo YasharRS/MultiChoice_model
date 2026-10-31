@@ -29,7 +29,7 @@ def qualified_fixture(tmp_path):
                  evidence_case='locked',mapping_sha256='frozen',gain=8.,contrast=1.,window_ms=1000.)
     rows=tmp_path/'controls.jsonl'
     import json
-    rows.write_text(''.join(json.dumps(dict(setting=dict(setting,physical_candidate_id='balance-05'))) + '\n' for _ in range(120)))
+    rows.write_text(''.join(json.dumps(dict(batch=i//20,slot=i%20,setting=dict(setting,physical_candidate_id='balance-05'))) + '\n' for i in range(40)))
     raw=tmp_path/'raw.json';write(raw,dict(schema='robust_wang_verified_bank_v1',status='verified',
                                         jobs=[dict(task='4class',status='verified',native_trials=480)]))
     bank=tmp_path/'bank.json'
