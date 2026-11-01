@@ -1,0 +1,40 @@
+{
+  "schema": "current_R10_native_precision_registration_v1",
+  "registered_at": "2026-11-01T22:01:46.063253+00:00",
+  "stage": "Descriptive analysis method fixed before published currentR10 endpoints are available",
+  "native_registration_sha256": "f70299e3fc3e05d251e3286d229b10eb08d7066c1163caffe76085f0fe11acc3",
+  "scope": "Conditional neural sampling precision on the fixed complete stimulus set; no model/human parameter selection",
+  "bootstrap": {
+    "iterations": 200,
+    "seed": 0,
+    "cluster": "Actual shared(seed,replica-slot)",
+    "within_image": "Normalize sampled stream mass to one for each fixed image",
+    "shared_across_images_and_shards": true,
+    "missing_response": "No fabricated time/gap. Undefined intervals remain null.",
+    "human_resampling": false,
+    "observation_refitting": false
+  },
+  "repeat_depths": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "repeat_diagnostic_scope": "Same prespecified initial repeat order, descriptive only, no selection of repeat count or model by score",
+  "interpretation": "A native precision interval conditional on the observed stream clusters; not the uncertainty of a refitted human observer or generalization to fresh independent seeds.",
+  "code_sha256": {
+    "behavioral/research/native_stream_precision.py": "d19d20c3ffb5941c42715ceca5f537e298089e460b8e16b6b54cf8113f307924",
+    "tools/review_current_R10_sampling.py": "2b66e80107385eec012dc44ff83ed104ed734e5865e595ca58778151549e8679",
+    "tests/test_native_stream_precision.py": "3022d7aee511b54143bd284086d2ef46a94d243fa12846c4fc924b5ba21bea46"
+  },
+  "tests": "Both tests passed: shared-stream/source-noise weighting, distinct stream guards, exact path counts, and missing-response JSON null handling.",
+  "new_model_selection": false,
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "goal_complete": false,
+  "descriptive_stage_comparator": {
+    "path": "tools/compare_pooled_R10_stages.py",
+    "sha256": "ca972135766332dca31e411c1beea48b30476072795c853f5dc261b2b5ec0288",
+    "scope": "Same full human protocol, paired original folds, both confidence families and common no-image controls. Historical/current pipelines distinct; R1→R10 is sampling only."
+  }
+}
