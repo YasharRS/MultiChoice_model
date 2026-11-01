@@ -335,6 +335,23 @@ def test_measured_batch_eta_needs_recent_actual_native_progress():
     assert watch.measured_batch_eta([dict(p,batches_done=10) for p in history],now) is None
 
 
+def test_current_R10_calibrations_are_distinct_and_do_not_claim_human_acceptance(tmp_path):
+    workspace=tmp_path/'work';base=workspace/'pooled_human_fit_20261101/current_R10_fit'
+    folder=base/'3class';folder.mkdir(parents=True)
+    (base/'plan.json').write_text(json.dumps(dict(schema='current_reference_R10_local_fit_plan_v1')))
+    result=dict(status='complete',outer_folds=[dict(grouping=g,fold=i,calibrations=[dict(confidence=c,status='converged') for c in ('histogram','parametric')])
+        for g in ('source','subject') for i in range(5)])
+    (folder/'result.json').write_text(json.dumps(result))
+    section=dict(current_reference_R10=dict(fit_output=str(base),comparison_output=str(base.parent/'comparison')))
+    first=watch.current_R10_progress(section,workspace)[0]
+    assert first['calibrations_complete']==20 and first['fit_complete'] and 'full noisyR10' in first['stage']
+    assert not first['independent_review_verified'] and not first['human_fit_accepted']
+    result['outer_folds'][0]['calibrations'][0]['status']='failed'
+    (folder/'result.json').write_text(json.dumps(result))
+    second=watch.current_R10_progress(section,workspace)[0]
+    assert not second['fit_complete'] and second['status']=='failed_or_incomplete'
+
+
 def test_repeated_reference_and_actual_intrinsic_changes_have_distinct_roles(tmp_path):
     root=tmp_path/'repo';job,state=fixture(root,'repeat','yasharrs')
     circuit=dict(w_plus=1.6,inhibition_scale=1.,tau_nmda_ms=100.,background_scale=1.,selective_recurrence_scale=1.,excitatory_tau_ms=20.)

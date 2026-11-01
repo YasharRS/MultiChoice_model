@@ -408,6 +408,59 @@ def staged_pooled_progress(section,workspace):
     return values
 
 
+def current_R10_progress(section,workspace):
+    """Separate current full-native R10 calibration from older subset/R1 fits."""
+    allowed=(Path(workspace)/'pooled_human_fit_20261101').resolve();values=[]
+    try:
+        config=section['current_reference_R10'];base=Path(config['fit_output']).resolve()
+        if not base.is_relative_to(allowed):return []
+        plan=json.loads((base/'plan.json').read_text())
+        if plan.get('schema')!='current_reference_R10_local_fit_plan_v1':return []
+    except (OSError,ValueError,KeyError,TypeError):return []
+    review=None;ledger={}
+    try:
+        cp=(Path(config['comparison_output'])/'comparison.json').resolve()
+        if cp.is_relative_to(allowed):
+            candidate=json.loads(cp.read_text());lp=base/'outer_ledger.json'
+            if (candidate.get('schema')=='current_reference_R10_human_comparison_v1' and candidate.get('status')=='complete'
+                    and candidate['independent_arithmetic_review']['status']=='verified'
+                    and candidate['independent_arithmetic_review']['calibrations_replayed']==40
+                    and Path(candidate['binding']['ledger_path']).resolve()==lp.resolve()
+                    and hashlib.sha256(lp.read_bytes()).hexdigest()==candidate['binding']['ledger_sha256']):
+                ledger=json.loads(lp.read_text());review=candidate
+    except (OSError,ValueError,KeyError,TypeError):pass
+    for task in ('3class','4class'):
+        try:
+            folder=base/task;rp=folder/'result.json';pp=folder/'progress.json'
+            result=json.loads(rp.read_text()) if rp.is_file() else {}
+            p=json.loads(pp.read_text()) if pp.is_file() else {}
+            folds=result.get('outer_folds',[]);keys=[(f.get('grouping'),f.get('fold')) for f in folds]
+            expected={(g,i) for g in ('source','subject') for i in range(5)}
+            def valid(f):
+                fits=f.get('calibrations',[]);families=[c.get('confidence') for c in fits]
+                return len(fits)==2 and set(families)=={'histogram','parametric'} and all(c.get('status')=='converged' for c in fits)
+            complete=(result.get('status')=='complete' and len(keys)==10 and set(keys)==expected and all(valid(f) for f in folds))
+            checked=False
+            if review is not None:
+                a=next(a for a in ledger['attempts'] if a['task']==task)
+                checked=(complete and Path(a['result_path']).resolve()==rp.resolve()
+                    and hashlib.sha256(rp.read_bytes()).hexdigest()==a['result_sha256'])
+            terminal=result.get('status') in ('complete','failed_calibrations','failed_or_incomplete')
+            p.update(task=task,stage='Pooled20 human means / current trained full noisyR10',
+                status='complete' if complete else 'failed_or_incomplete' if terminal else 'progress_recorded',
+                phase=p.get('stage','Awaiting local calibration'),outer_folds_complete=sum(valid(f) for f in folds),outer_folds_total=10,
+                calibrations_complete=sum(c.get('status')=='converged' for f in folds for c in f.get('calibrations',[])),calibrations_total=20,
+                fit_complete=complete,independent_review_verified=checked,process_liveness_verified=False,human_fit_accepted=False)
+            if terminal:
+                for n in ('candidate','confidence','grouping','fold'):p.pop(n,None)
+                p['phase']='Independent arithmetic review complete; endpoint acceptance separate' if checked else 'Fits complete; review pending' if complete else result.get('error','Calibration incomplete')
+            stamp=pp if pp.is_file() else rp
+            if stamp.is_file():p['progress_age_seconds']=max(0,time.time()-stamp.stat().st_mtime)
+            values.append(p)
+        except (OSError,ValueError,KeyError,TypeError,StopIteration):continue
+    return values
+
+
 def linked_readout_progress(round_id,root=ROOT):
     """Show explicitly linked local studies without inferring process liveness."""
     base=Path(root).parent/'work/iterative_human_fit';values=[]
@@ -499,6 +552,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(matched_case_human_progress(continuation.get('paired_learning_human_comparison',{}),base,family='paired_learning'))
     values.extend(pooled_mean_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(staged_pooled_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(current_R10_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values
 
 
