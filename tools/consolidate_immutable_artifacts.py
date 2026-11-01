@@ -1,0 +1,97 @@
+"""Share storage of SHA-identical terminal backups; retain every logical file.
+
+Only completed, hash-recorded immutable files inside artifact_backups are
+eligible. No source data, working model or directory is removed. Replacements
+are atomic hardlinks after verifying both complete byte streams.
+"""
+from __future__ import annotations
+import argparse,hashlib,json,os,shutil,sys,uuid
+from collections import defaultdict
+from datetime import datetime,timezone
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+from tools.kaggle_parallel_vision import write_json
+
+
+def digest(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
+    return h.hexdigest()
+
+
+def candidates(workspace,minimum_bytes):
+    groups=defaultdict(set);inventories=[]
+    for inventory in workspace.glob('**/artifact_inventory/*.json'):
+        try:
+            data=json.loads(inventory.read_text(encoding='utf-8-sig'))
+            if (data.get('schema')!='vision_artifact_inventory_v1' or data.get('status')!='backed_up'
+                    or not data.get('backup_complete') or data.get('session_status') not in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED')):continue
+            allowed=(inventory.parent.parent/'artifact_backups').resolve()
+            if not allowed.is_relative_to(workspace):continue
+            inventories.append(dict(path=str(inventory.resolve()),sha256=digest(inventory)))
+            for item in data['files']:
+                if item.get('backup_status') not in ('downloaded','verified'):continue
+                p=Path(item['local_path']).resolve();value=item.get('sha256','')
+                size=item.get('downloaded_bytes')
+                if (not p.is_relative_to(allowed) or not p.is_relative_to(workspace) or not p.is_file()
+                        or type(size) is not int or size<minimum_bytes or p.stat().st_size!=size
+                        or len(value)!=64 or any(c not in '0123456789abcdef' for c in value)):continue
+                groups[value,size].add(p)
+        except (OSError,ValueError,KeyError,TypeError):continue
+    return groups,inventories
+
+
+def consolidate(workspace,output,*,apply=False,minimum_bytes=1024*1024,target_free_bytes=3*1024**3):
+    workspace,output=Path(workspace).resolve(),Path(output).resolve()
+    if not workspace.is_dir() or not output.is_relative_to(workspace):raise ValueError('Explicit workspace and an in-workspace receipt required')
+    if output.exists():raise FileExistsError('Keep each storage-preservation receipt')
+    if minimum_bytes<1:raise ValueError('Positive minimum size required')
+    before=shutil.disk_usage(workspace).free;groups,inventories=candidates(workspace,minimum_bytes)
+    records=[];potential=0;changed=0;verified={}
+    ordered=sorted(groups.items(),key=lambda row:row[0][1]*(len(row[1])-1),reverse=True)
+    for (expected,size),paths in ordered:
+        if len(paths)<2:continue
+        paths=sorted(paths,key=lambda p:(-p.stat().st_nlink,str(p)))
+        canonical=None
+        for p in paths:
+            if digest(p)==expected:canonical=p;break
+            records.append(dict(path=str(p),status='skipped_changed_bytes',expected_sha256=expected))
+        if canonical is None:continue
+        for p in paths:
+            if p==canonical or os.path.samefile(canonical,p):continue
+            potential+=size
+            record=dict(path=str(p),canonical=str(canonical),bytes=size,sha256=expected,status='proposed')
+            if not apply:records.append(record);continue
+            if shutil.disk_usage(workspace).free>=target_free_bytes:break
+            temporary=p.with_name(p.name+'.storage-link-'+uuid.uuid4().hex);created=False
+            try:
+                if not p.is_relative_to(workspace) or not canonical.is_relative_to(workspace):raise ValueError('Resolved path escaped workspace')
+                if digest(p)!=expected or digest(canonical)!=expected:raise ValueError('Immutable bytes changed before consolidation')
+                os.link(canonical,temporary);created=True
+                if digest(temporary)!=expected:raise ValueError('Hardlink bytes differ')
+                old_links=p.stat().st_nlink
+                os.replace(temporary,p);created=False
+                if not os.path.samefile(p,canonical) or digest(p)!=expected:raise ValueError('Final identity/hash verification failed')
+                record.update(status='linked_and_hash_verified',prior_link_count=old_links);changed+=1
+            except (OSError,ValueError) as exc:record.update(status='skipped_error',error=str(exc))
+            finally:
+                if created:temporary.unlink()
+            records.append(record)
+        if apply and shutil.disk_usage(workspace).free>=target_free_bytes:break
+    after=shutil.disk_usage(workspace).free
+    result=dict(schema='immutable_backup_storage_preservation_v1',created_at=datetime.now(timezone.utc).isoformat(),
+        mode='applied' if apply else 'preview',workspace=str(workspace),inventories=inventories,records=records,
+        replaced_logical_files=changed,proposed_logical_duplicate_bytes=potential,free_bytes_before=before,free_bytes_after=after,
+        measured_free_byte_change=after-before,logical_paths_removed=0,unique_payloads_removed=0,
+        scope='Only SHA-identical completed artifact_backups; each retained path has the same bytes. Future edits must create a new version, not mutate immutable backups.',
+        code_sha256=digest(__file__))
+    write_json(output,result);return result
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--workspace',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--apply',action='store_true');p.add_argument('--minimum-bytes',type=int,default=1024*1024);p.add_argument('--target-free-bytes',type=int,default=3*1024**3)
+    a=p.parse_args();r=consolidate(a.workspace,a.output,apply=a.apply,minimum_bytes=a.minimum_bytes,target_free_bytes=a.target_free_bytes)
+    print(json.dumps({n:r[n] for n in ('mode','replaced_logical_files','proposed_logical_duplicate_bytes','free_bytes_before','free_bytes_after','logical_paths_removed','unique_payloads_removed')}))
