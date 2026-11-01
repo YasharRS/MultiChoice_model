@@ -112,6 +112,26 @@ def test_failed_notebook_bootstrap_is_not_waiting_for_progress(tmp_path):
     assert not row['gpu_fresh']
 
 
+def test_nested_subset_progress_never_claims_liveness_or_final_fit(tmp_path):
+    base=tmp_path/'pooled_human_fit_20261101/new_fit';(base/'3class').mkdir(parents=True)
+    (base/'plan.json').write_text(json.dumps({'schema':'staged_pooled_fit_execution_plan_v1'}))
+    (base/'3class/progress.json').write_text(json.dumps({'stage':'observation_calibration','candidate':'staged-tau80','fold':1}))
+    config={'staged_intrinsic':{'local_fitting_output':str(base)}}
+    row=watch.staged_pooled_progress(config,tmp_path)[0]
+    assert row['candidate']=='staged-tau80' and not row['process_liveness_verified'] and not row['human_fit_accepted']
+    (base/'3class/result.json').write_text(json.dumps(dict(status='complete',outer_folds=[
+        dict(grouping=g,fold=f,status='complete',calibrations=[{'status':'converged'}])
+        for g in ('source','subject') for f in range(5)])))
+    row=watch.staged_pooled_progress(config,tmp_path)[0]
+    assert not row['fit_complete']
+    (base/'3class/result.json').write_text(json.dumps(dict(status='complete',outer_folds=[
+        dict(grouping=g,fold=f,status='complete',calibrations=[dict(status='converged',confidence=k,roles=['selected','reference'])
+            for k in ('histogram','parametric')]) for g in ('source','subject') for f in range(5)])))
+    row=watch.staged_pooled_progress(config,tmp_path)[0]
+    assert row['status']=='complete' and row['fit_complete'] and not row['independent_review_verified']
+    assert not row['human_fit_accepted'] and 'candidate' not in row
+
+
 def test_gpu_requires_fresh_measurement_of_exact_notebook_and_version(tmp_path):
     root=tmp_path/'repo';job,state=fixture(root,'active','yshahir')
     entry=dict(job=job,state_path=state)

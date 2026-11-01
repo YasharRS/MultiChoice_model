@@ -294,6 +294,59 @@ def pooled_mean_progress(section,workspace):
     except (OSError,ValueError,KeyError,TypeError):return []
 
 
+def staged_pooled_progress(section,workspace):
+    """Show the nested subset comparison without treating it as final human fit."""
+    allowed=(Path(workspace)/'pooled_human_fit_20261101').resolve();values=[]
+    try:
+        config=section['staged_intrinsic'];base=Path(config['local_fitting_output']).resolve()
+        if not base.is_relative_to(allowed):return []
+        plan=json.loads((base/'plan.json').read_text())
+        if plan.get('schema')!='staged_pooled_fit_execution_plan_v1':return []
+    except (OSError,ValueError,KeyError,TypeError):return []
+    reviewed=False
+    try:
+        proof=config['local_fit_comparison'];path=Path(proof['path']).resolve()
+        if path.is_relative_to(allowed) and hashlib.sha256(path.read_bytes()).hexdigest()==proof['sha256']:
+            summary=json.loads(path.read_text());binding=summary['binding'];review=summary['independent_arithmetic_review']
+            reviewed=(summary['schema']=='staged_pooled_human_comparison_v1' and summary['status']=='complete'
+                and review['status']=='verified' and review['all_required_views_verified'] is True
+                and review['role_views_verified']==80 and Path(binding['ledger_path']).resolve()==(base/'outer_ledger.json').resolve()
+                and hashlib.sha256((base/'outer_ledger.json').read_bytes()).hexdigest()==binding['ledger_sha256'])
+    except (OSError,ValueError,KeyError,TypeError):pass
+    for task in ('3class','4class'):
+        try:
+            folder=base/task;result_path=folder/'result.json';progress_path=folder/'progress.json'
+            result=json.loads(result_path.read_text()) if result_path.is_file() else {}
+            p=json.loads(progress_path.read_text()) if progress_path.is_file() else {}
+            p['phase']=p.get('stage',p.get('phase','Awaiting local fit'))
+            if p.get('confidence'):p['phase']+=' | '+str(p['confidence'])
+            folds=result.get('outer_folds',[]);expected={(g,f) for g in ('source','subject') for f in range(5)}
+            def valid_fold(f):
+                fits=f.get('calibrations',[])
+                views=[(role,c.get('confidence')) for c in fits for role in c.get('roles',[])]
+                return (f.get('status')=='complete' and all(c.get('status')=='converged' for c in fits)
+                    and len(views)==4 and set(views)=={(r,k) for r in ('selected','reference') for k in ('histogram','parametric')})
+            complete=(result.get('status')=='complete' and {(f.get('grouping'),f.get('fold')) for f in folds}==expected
+                and len(folds)==10 and all(valid_fold(f) for f in folds))
+            calibrations=[c for f in folds for c in f.get('calibrations',[])]
+            terminal=result.get('status') in ('complete','failed_or_incomplete','failed_calibrations')
+            p.update(task=task,stage='Nested Wang points / pooled human means (R1 subset)',
+                status='complete' if complete else 'failed_or_incomplete' if terminal else 'progress_recorded',
+                outer_folds_complete=len(folds),outer_folds_total=10,
+                calibrations_complete=sum(c.get('status')=='converged' for c in calibrations),fit_complete=complete,
+                independent_review_verified=complete and reviewed,process_liveness_verified=False,
+                human_fit_accepted=False,full_human_fit_acceptance_met=False)
+            if terminal:
+                for n in ('candidate','confidence','grouping','fold','inner_fold'):p.pop(n,None)
+                p.update(phase='Independent review complete' if reviewed else 'Fit ended; review pending' if complete else result.get('error','Fit incomplete'))
+                p['calibrations_total']=len(calibrations)
+            stamp=progress_path if progress_path.is_file() else result_path
+            if stamp.is_file():p['progress_age_seconds']=max(0,time.time()-stamp.stat().st_mtime)
+            values.append(p)
+        except (OSError,ValueError,KeyError,TypeError):continue
+    return values
+
+
 def linked_readout_progress(round_id,root=ROOT):
     """Show explicitly linked local studies without inferring process liveness."""
     base=Path(root).parent/'work/iterative_human_fit';values=[]
@@ -384,6 +437,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(matched_case_human_progress(continuation.get('control_image_human_comparison',{}),base,family='control_images'))
     values.extend(matched_case_human_progress(continuation.get('paired_learning_human_comparison',{}),base,family='paired_learning'))
     values.extend(pooled_mean_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(staged_pooled_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values
 
 
