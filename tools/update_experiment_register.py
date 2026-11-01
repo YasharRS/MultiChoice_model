@@ -203,8 +203,8 @@ def collect():
     if adapter.exists():
         entries.append(dict(id='matched-case-human-adapter',stage='Local nested human fitting preparation',
             method='Historical linear reference plus3SNNcases x5physical Wang settings;496registered readout views; same7parameter observer and losses',
-            status='unit_checks_passed_real_bank_pending',results=read(adapter),evidence=[evidence(adapter)],
-            limitations=['Unit tests and historical outcome replay do not prove new-bank integration.',
+            status='historical_preparation_snapshot',results=read(adapter),evidence=[evidence(adapter)],
+            limitations=['This records preparation-stage checks; later real-bank fit and review statuses are separate entries.',
                          'R1 screening cannot establish full human acceptance; full coverage and genuine native repetitions remain required.']))
     sampling=root/'native_sampling_acceptance_audit/summary.json'
     if sampling.exists():
@@ -262,7 +262,7 @@ def publish(directory):
             for task,metric in result.items():
                 lines.append('  Human '+task+' response frequencies: '+', '.join(c+' '+format(100*f,'.2f')+'%' for c,f in zip(metric['classes'],metric['all_noisy']['response_frequencies'])))
         elif entry['stage']=='Matched SNN / physical Wang controls':
-            lines.append('  Result: PENDING independently verified native output and human calibration; '+result['account']+' / '+result['ref'])
+            lines.append('  Execution status: '+entry['status']+'; scientific verification and human results are separate entries; '+result['account']+' / '+result['ref'])
         elif entry['stage']=='Wang technical feasibility controls':
             lines.append('  Result: PENDING independent control verification; '+result['account']+' / '+result['ref'])
             lines.append('  Plan: '+str(result['planned_candidates'])+'settings, '+str(result['coverage']['native_control_paths'])+'control executions, zero image trials; no human-fit result')

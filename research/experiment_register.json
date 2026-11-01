@@ -1,14 +1,14 @@
 {
   "schema": "research_experiment_register_v1",
   "phase": "20261031t201300z",
-  "snapshot_at": "2026-11-01T08:26:21.169267+00:00",
+  "snapshot_at": "2026-11-01T08:26:47.985196+00:00",
   "scope": "Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.",
   "goal_complete": false,
   "human_fit_accepted": false,
   "loss_direction": "Lower behavioral loss is better; visual classification accuracy is a separate diagnostic.",
   "storage": "Code and compact non-identifying result/provenance snapshots in Git; large checkpoints, caches, logs and human trial tables in hash-indexed local work archives.",
   "code": {
-    "repository_HEAD_before_snapshot_commit": "e3edcfc",
+    "repository_HEAD_before_snapshot_commit": "9f9792e",
     "source_files": [
       {
         "workspace_path": "Multichoice_model/tools/build_frozen_case_wang.py",
@@ -64,6 +64,11 @@
       }
     ],
     "recent_changes": [
+      {
+        "commit": "9f9792e",
+        "date": "2026-11-01T11:56:31+03:30",
+        "description": "Record verified matched K3 human fit and approved intrinsic control runs"
+      },
       {
         "commit": "e3edcfc",
         "date": "2026-11-01T11:51:45+03:30",
@@ -133,11 +138,6 @@
         "commit": "04cef05",
         "date": "2026-11-01T02:23:56+03:30",
         "description": "Cache learned SNN cases with matched pixels and a shared frozen prefix"
-      },
-      {
-        "commit": "a61a661",
-        "date": "2026-11-01T01:47:48+03:30",
-        "description": "Allow verified prior CUDA qualification with fresh replication gates"
       }
     ]
   },
@@ -5288,7 +5288,7 @@
         "task": "4class",
         "ref": "yasharrshahir/wang-controls-feasible-4c-v2-20261031t201300z",
         "version": 1,
-        "state_checked_at": "2026-11-01T08:25:38.530025+00:00",
+        "state_checked_at": "2026-11-01T08:26:46.964332+00:00",
         "source_bundle_sha256": "a6de00fd99bd2a1eae26a7e51fd4ba6fd0ebf92142144cded5a7f7de99d49eb3",
         "native_plan_sha256": "751663f145271b7e2ba427ada8334f88d79e28f93528d3dd583fb839f3316c11",
         "planned_batches": 32,
@@ -5377,7 +5377,7 @@
         },
         {
           "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/deployment.json",
-          "sha256": "d0e321c7b397ab8df7cec3eb7742d83fe394b061a18226570fc6acc50f5c5147"
+          "sha256": "63e481319650fbc48fb97f14e0591faa29aedae67f43562e90d6459c43ad4f09"
         }
       ],
       "limitations": [
@@ -7233,7 +7233,7 @@
       "id": "matched-case-human-adapter",
       "stage": "Local nested human fitting preparation",
       "method": "Historical linear reference plus3SNNcases x5physical Wang settings;496registered readout views; same7parameter observer and losses",
-      "status": "unit_checks_passed_real_bank_pending",
+      "status": "historical_preparation_snapshot",
       "results": {
         "status": "unit_and_historical_reference_checks_passed_real_bank_pending",
         "source_files": {
@@ -7272,7 +7272,7 @@
         }
       ],
       "limitations": [
-        "Unit tests and historical outcome replay do not prove new-bank integration.",
+        "This records preparation-stage checks; later real-bank fit and review statuses are separate entries.",
         "R1 screening cannot establish full human acceptance; full coverage and genuine native repetitions remain required."
       ]
     },
