@@ -1,0 +1,543 @@
+{
+  "schema": "prioritized_pooled_fit_execution_v1",
+  "created_utc": "2026-11-01T18:20:02.192959+00:00",
+  "goal_revision": 6,
+  "goal_complete": false,
+  "active_gpu_jobs": 0,
+  "new_gpu_submissions": 0,
+  "primary": "Full-cohort pooled arithmetic-mean protocol; older quantile results remain unchanged",
+  "evidence": {
+    "protocol": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+      "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+    },
+    "comparison": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\comparison_01\\comparison.json",
+      "sha256": "25317ae33b0549ace9d366d218f75bc5cd9c0ae5528de89a9613c571ff4d919c"
+    },
+    "locked_choice_audit": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_locked_choice_audit_01.json",
+      "sha256": "b1e975cadacce0c51455fdbe36457a2b4841f47bbdf40fee26abc15d9d227c04"
+    },
+    "preprocessing": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\phase1_data_02\\manifest.json",
+      "sha256": "b3fe018f9df9e29d54007ec3605900d38e2cb4343ecfc7951c3ee89be475da3a"
+    }
+  },
+  "tests": {
+    "passed": 32,
+    "note": "28 preprocessing/protocol/observer/summary tests and4 locked-choice audit tests; Windows default temp permission issue resolved using a fresh workspace test directory"
+  },
+  "historical_baseline": {
+    "identity": "Historical frozen activation/linear-temporal Vision–Wang control; not the newer trained/kernel model",
+    "fits_converged": 40,
+    "selection": "Two predeclared calibration arms reported separately; no final winner selected",
+    "tasks": {
+      "3class": {
+        "human_rows": 10800,
+        "source": {
+          "histogram": {
+            "metrics": {
+              "choice_jsd": 0.14931604701697063,
+              "accuracy_mae": 0.1969444444444443,
+              "DT_mean_mae_s": 0.06556407991102899,
+              "RT_mean_mae_s": 0.10318897396462609,
+              "C_mean_mae": 12.833664662647204
+            },
+            "ratios": {
+              "choice_jsd": 10.014665804661082,
+              "accuracy_mae": 2.204288074255545,
+              "DT_mean_mae_s": 0.4209297231163971,
+              "RT_mean_mae_s": 0.41214415082548433,
+              "C_mean_mae": 1.236320164468544
+            },
+            "within_human_variation": {
+              "choice_jsd": false,
+              "accuracy_mae": false,
+              "DT_mean_mae_s": true,
+              "RT_mean_mae_s": true,
+              "C_mean_mae": false
+            },
+            "model_minus_noimage": {
+              "choice_jsd": 0.09087189236269319,
+              "accuracy_mae": -0.04981481481482389,
+              "DT_mean_mae_s": 0.028512764377372164,
+              "RT_mean_mae_s": 0.039725021252439,
+              "C_mean_mae": 9.101885060309158
+            }
+          },
+          "parametric": {
+            "metrics": {
+              "choice_jsd": 0.14931604701697063,
+              "accuracy_mae": 0.1969444444444443,
+              "DT_mean_mae_s": 0.06556407991102899,
+              "RT_mean_mae_s": 0.10318897396462609,
+              "C_mean_mae": 10.08218224031777
+            },
+            "ratios": {
+              "choice_jsd": 10.014665804661082,
+              "accuracy_mae": 2.204288074255545,
+              "DT_mean_mae_s": 0.4209297231163971,
+              "RT_mean_mae_s": 0.41214415082548433,
+              "C_mean_mae": 0.9731836156211362
+            },
+            "within_human_variation": {
+              "choice_jsd": false,
+              "accuracy_mae": false,
+              "DT_mean_mae_s": true,
+              "RT_mean_mae_s": true,
+              "C_mean_mae": true
+            },
+            "model_minus_noimage": {
+              "choice_jsd": 0.09087189236269319,
+              "accuracy_mae": -0.04981481481482389,
+              "DT_mean_mae_s": 0.028512764377372164,
+              "RT_mean_mae_s": 0.039725021252439,
+              "C_mean_mae": 6.350402637979725
+            }
+          }
+        },
+        "fit_costs": {
+          "charged_wall_seconds": 42.095000000001164,
+          "missing_cost_records": 0,
+          "retained_seconds_before_run": 341.046999999995,
+          "note": "Includes successful and failed result records; launcher/import buffers are charged separately by the root execution ledger. No allowance is reset here.",
+          "outer_process_charged_seconds": 73.70833490004588,
+          "retained_after_outer_process_charges": 267.33866509994914
+        }
+      },
+      "4class": {
+        "human_rows": 14400,
+        "source": {
+          "histogram": {
+            "metrics": {
+              "choice_jsd": 0.12318428378990985,
+              "accuracy_mae": 0.17,
+              "DT_mean_mae_s": 0.09539902916735002,
+              "RT_mean_mae_s": 0.14276405160511052,
+              "C_mean_mae": 8.668141287596185
+            },
+            "ratios": {
+              "choice_jsd": 5.626627635830057,
+              "accuracy_mae": 2.310077276022077,
+              "DT_mean_mae_s": 0.7304740928520058,
+              "RT_mean_mae_s": 0.6070624218803048,
+              "C_mean_mae": 0.8490251302181252
+            },
+            "within_human_variation": {
+              "choice_jsd": false,
+              "accuracy_mae": false,
+              "DT_mean_mae_s": true,
+              "RT_mean_mae_s": true,
+              "C_mean_mae": true
+            },
+            "model_minus_noimage": {
+              "choice_jsd": -0.18516470733756735,
+              "accuracy_mae": -0.41694444444444845,
+              "DT_mean_mae_s": 0.04231475035719356,
+              "RT_mean_mae_s": 0.05575717084316499,
+              "C_mean_mae": 3.7361608845755443
+            }
+          },
+          "parametric": {
+            "metrics": {
+              "choice_jsd": 0.12318428378990985,
+              "accuracy_mae": 0.17,
+              "DT_mean_mae_s": 0.09539902916735002,
+              "RT_mean_mae_s": 0.14276405160511052,
+              "C_mean_mae": 7.106611491671761
+            },
+            "ratios": {
+              "choice_jsd": 5.626627635830057,
+              "accuracy_mae": 2.310077276022077,
+              "DT_mean_mae_s": 0.7304740928520058,
+              "RT_mean_mae_s": 0.6070624218803048,
+              "C_mean_mae": 0.6938451054058428
+            },
+            "within_human_variation": {
+              "choice_jsd": false,
+              "accuracy_mae": false,
+              "DT_mean_mae_s": true,
+              "RT_mean_mae_s": true,
+              "C_mean_mae": true
+            },
+            "model_minus_noimage": {
+              "choice_jsd": -0.18516470733756735,
+              "accuracy_mae": -0.41694444444444845,
+              "DT_mean_mae_s": 0.04231475035719356,
+              "RT_mean_mae_s": 0.05575717084316499,
+              "C_mean_mae": 2.17463108865112
+            }
+          }
+        },
+        "fit_costs": {
+          "charged_wall_seconds": 112.92199999999139,
+          "missing_cost_records": 0,
+          "retained_seconds_before_run": 441.1570000000065,
+          "note": "Includes successful and failed result records; launcher/import buffers are charged separately by the root execution ledger. No allowance is reset here.",
+          "outer_process_charged_seconds": 142.09046729998954,
+          "retained_after_outer_process_charges": 299.066532700017
+        }
+      }
+    }
+  },
+  "current_locked_model": {
+    "scope": "Whole-model descriptive matched-image audit,150/200noisyR1; not full-cohort behavioral CV or an isolated SNN-learning effect",
+    "tasks": {
+      "3class": {
+        "selected_id": "trained__case-gain__g0.25-h20-d50::histogram",
+        "images": 150,
+        "human_accuracy": 0.5723333333333334,
+        "human_response_frequencies": [
+          0.29100000000000004,
+          0.3353333333333333,
+          0.37366666666666665,
+          0.0,
+          0.0
+        ],
+        "comparisons": {
+          "current_locked_trained_R1": {
+            "raw_choice_jsd_bits": 0.0782822929738264,
+            "choice_jsd_by_class_noise": [
+              0.022002958714950144,
+              0.0719432822073793,
+              0.08718826938433696,
+              0.002462180588561928,
+              0.042791844436560714,
+              0.11101875040107563,
+              0.0011580166245059482,
+              0.05103812570278553,
+              0.08807602324627553,
+              0.03569780264829166,
+              0.024485851511960678,
+              0.17165070078518688,
+              0.17516156559117263,
+              0.1310946430427313,
+              0.158464379721621
+            ],
+            "pooled_accuracy_difference": 0.07433333333333336,
+            "accuracy_mae_class_noise": 0.1503333333333333,
+            "response_frequency_residual_model_minus_human": [
+              -0.031000000000000028,
+              -0.11533333333333329,
+              0.13300000000000006,
+              0.0,
+              0.013333333333333334
+            ],
+            "total_variation_pooled_response": 0.14633333333333334,
+            "excessive_class_response": {
+              "0": -0.031000000000000028,
+              "1": -0.11533333333333329,
+              "2": 0.13300000000000006
+            }
+          },
+          "historical_repeat0_R1": {
+            "raw_choice_jsd_bits": 0.12987635835106748,
+            "choice_jsd_by_class_noise": [
+              0.35355200109794405,
+              0.17839257402882638,
+              0.014241903041869957,
+              0.022833009713464178,
+              0.20464637906879007,
+              0.012557663583016666,
+              0.1446477621386717,
+              0.24786004307527526,
+              0.005629276817107813,
+              0.1519493874530765,
+              0.146306975391981,
+              0.09719303957218842,
+              0.12412379623016959,
+              0.12028482244537725,
+              0.12392674160825334
+            ],
+            "pooled_accuracy_difference": -0.15233333333333332,
+            "accuracy_mae_class_noise": 0.21033333333333334,
+            "response_frequency_residual_model_minus_human": [
+              -0.07766666666666669,
+              -0.1753333333333333,
+              0.19966666666666671,
+              0.04000000000000001,
+              0.013333333333333334
+            ],
+            "total_variation_pooled_response": 0.253,
+            "excessive_class_response": {
+              "0": -0.07766666666666669,
+              "1": -0.1753333333333333,
+              "2": 0.19966666666666671
+            }
+          },
+          "historical_full_R10_on_same_images": {
+            "raw_choice_jsd_bits": 0.14222871715190916,
+            "choice_jsd_by_class_noise": [
+              0.329943590483446,
+              0.1783925740288264,
+              0.09457954711877599,
+              0.052847557687435855,
+              0.1875181052679309,
+              0.012557663583016385,
+              0.12975634581677314,
+              0.2924478409146926,
+              0.010052449389034181,
+              0.15941696862842725,
+              0.14792891363360772,
+              0.2229690464638402,
+              0.12133387873185947,
+              0.06503754182441705,
+              0.128648733706554
+            ],
+            "pooled_accuracy_difference": -0.15033333333333337,
+            "accuracy_mae_class_noise": 0.2150000000000001,
+            "response_frequency_residual_model_minus_human": [
+              -0.0890000000000001,
+              -0.18333333333333335,
+              0.20166666666666683,
+              0.03333333333333333,
+              0.03733333333333333
+            ],
+            "total_variation_pooled_response": 0.2723333333333335,
+            "excessive_class_response": {
+              "0": -0.0890000000000001,
+              "1": -0.18333333333333335,
+              "2": 0.20166666666666683
+            }
+          }
+        },
+        "models": {
+          "current_locked_trained_R1": {
+            "accuracy": 0.6466666666666667,
+            "response_frequencies": [
+              0.26,
+              0.22000000000000003,
+              0.5066666666666667,
+              0.0,
+              0.013333333333333334
+            ],
+            "unique_fraction": 0.9866666666666668,
+            "tie_fraction": 0.0,
+            "timeout_fraction": 0.013333333333333334
+          },
+          "historical_repeat0_R1": {
+            "accuracy": 0.42000000000000004,
+            "response_frequencies": [
+              0.21333333333333335,
+              0.16,
+              0.5733333333333334,
+              0.04000000000000001,
+              0.013333333333333334
+            ],
+            "unique_fraction": 0.9466666666666668,
+            "tie_fraction": 0.04000000000000001,
+            "timeout_fraction": 0.013333333333333334
+          },
+          "historical_full_R10_on_same_images": {
+            "accuracy": 0.422,
+            "response_frequencies": [
+              0.20199999999999993,
+              0.15199999999999997,
+              0.5753333333333335,
+              0.03333333333333333,
+              0.03733333333333333
+            ],
+            "unique_fraction": 0.9293333333333333,
+            "tie_fraction": 0.03333333333333333,
+            "timeout_fraction": 0.03733333333333333
+          }
+        }
+      },
+      "4class": {
+        "selected_id": "trained__case-baseline__g0-h20-d50::parametric",
+        "images": 200,
+        "human_accuracy": 0.83925,
+        "human_response_frequencies": [
+          0.261,
+          0.22674999999999995,
+          0.27875,
+          0.23349999999999999,
+          0.0,
+          0.0
+        ],
+        "comparisons": {
+          "current_locked_trained_R1": {
+            "raw_choice_jsd_bits": 0.07546358373504597,
+            "choice_jsd_by_class_noise": [
+              0.010072864625000923,
+              0.02029444800061325,
+              0.028061019832747655,
+              0.09750499548783215,
+              0.0541650320586998,
+              0.07289896050338966,
+              0.03066939825433812,
+              0.08220211862586992,
+              0.043739446063274776,
+              0.10220681824533448,
+              0.04386121370916525,
+              0.09622202026750343,
+              0.09640440634913727,
+              0.08081080922188588,
+              0.06770690050999073,
+              0.09931296050538276,
+              0.13816040027649323,
+              0.0005577553553787885,
+              0.20535013086412568,
+              0.13906997594475573
+            ],
+            "pooled_accuracy_difference": 0.055749999999999966,
+            "accuracy_mae_class_noise": 0.10924999999999999,
+            "response_frequency_residual_model_minus_human": [
+              -0.05099999999999999,
+              0.043250000000000066,
+              -0.00874999999999998,
+              0.011500000000000038,
+              0.0,
+              0.005
+            ],
+            "total_variation_pooled_response": 0.05975000000000004,
+            "excessive_class_response": {
+              "0": -0.05099999999999999,
+              "1": 0.043250000000000066,
+              "2": -0.00874999999999998,
+              "3": 0.011500000000000038
+            }
+          },
+          "historical_repeat0_R1": {
+            "raw_choice_jsd_bits": 0.09652157604047065,
+            "choice_jsd_by_class_noise": [
+              0.0996200370266856,
+              0.04652586508335624,
+              0.07789590070209515,
+              0.05752047536295728,
+              0.1369833819167412,
+              0.05731038077849559,
+              0.03066939825433812,
+              0.14597016420386605,
+              0.10506560136063914,
+              0.10220681824533448,
+              0.04386121370916525,
+              0.1321418445423681,
+              0.10367834552904377,
+              0.1349619205788068,
+              0.08220211862586975,
+              0.017113159220402685,
+              0.24337555876142017,
+              0.11666006436119584,
+              0.0651069858100355,
+              0.13156228673659617
+            ],
+            "pooled_accuracy_difference": -0.09425000000000006,
+            "accuracy_mae_class_noise": 0.16674999999999998,
+            "response_frequency_residual_model_minus_human": [
+              -0.07600000000000001,
+              0.0782500000000001,
+              0.02124999999999999,
+              -0.06849999999999998,
+              0.005,
+              0.04
+            ],
+            "total_variation_pooled_response": 0.14450000000000005,
+            "excessive_class_response": {
+              "0": -0.07600000000000001,
+              "1": 0.0782500000000001,
+              "2": 0.02124999999999999,
+              "3": -0.06849999999999998
+            }
+          },
+          "historical_full_R10_on_same_images": {
+            "raw_choice_jsd_bits": 0.09905412281882352,
+            "choice_jsd_by_class_noise": [
+              0.11144126200997861,
+              0.058608287909209814,
+              0.046317718823718136,
+              0.10722635536970877,
+              0.11901513312878706,
+              0.05731038077849559,
+              0.03481006755895176,
+              0.14848327209706247,
+              0.11722924347667645,
+              0.10077481088242352,
+              0.04386121370916525,
+              0.11416435693537091,
+              0.13547144419584162,
+              0.11144516752026593,
+              0.07755923068665195,
+              0.08650428371471619,
+              0.19111883054549983,
+              0.12398490877466428,
+              0.07174922602821046,
+              0.12400726223107177
+            ],
+            "pooled_accuracy_difference": -0.10675000000000001,
+            "accuracy_mae_class_noise": 0.16924999999999996,
+            "response_frequency_residual_model_minus_human": [
+              -0.07450000000000001,
+              0.09075000000000005,
+              0.012249999999999983,
+              -0.07899999999999996,
+              0.002999999999999998,
+              0.04749999999999997
+            ],
+            "total_variation_pooled_response": 0.1535,
+            "excessive_class_response": {
+              "0": -0.07450000000000001,
+              "1": 0.09075000000000005,
+              "2": 0.012249999999999983,
+              "3": -0.07899999999999996
+            }
+          }
+        },
+        "models": {
+          "current_locked_trained_R1": {
+            "accuracy": 0.895,
+            "response_frequencies": [
+              0.21000000000000002,
+              0.27,
+              0.27,
+              0.24500000000000002,
+              0.0,
+              0.005
+            ],
+            "unique_fraction": 0.9950000000000001,
+            "tie_fraction": 0.0,
+            "timeout_fraction": 0.005
+          },
+          "historical_repeat0_R1": {
+            "accuracy": 0.745,
+            "response_frequencies": [
+              0.185,
+              0.30500000000000005,
+              0.3,
+              0.165,
+              0.005,
+              0.04
+            ],
+            "unique_fraction": 0.9550000000000001,
+            "tie_fraction": 0.005,
+            "timeout_fraction": 0.04
+          },
+          "historical_full_R10_on_same_images": {
+            "accuracy": 0.7325,
+            "response_frequencies": [
+              0.1865,
+              0.3175,
+              0.291,
+              0.15450000000000003,
+              0.002999999999999998,
+              0.04749999999999997
+            ],
+            "unique_fraction": 0.9495,
+            "tie_fraction": 0.002999999999999998,
+            "timeout_fraction": 0.04749999999999997
+          }
+        }
+      }
+    }
+  },
+  "next_action": "Close current trained-model coverage gap before adding another model family: preserve locked task identities, forecast a full540/720 image pilot using existing frozen feature/evidence caches, then calibrate with the registered protocol. Do not retrain SNN or change recurrence merely because the older reference fails.",
+  "later_action": "If full-current comparison still fails, nominate one endpoint-specific intervention with a matched control; no factorial search.",
+  "application_goal_state": "paused; latest user authorized manual project execution, but API cannot resume automatic continuation",
+  "reviewed_findings": [
+    "Historical reference choice distribution and accuracy fail both tasks. Mean-time margins can pass despite incorrect noise dependence; no-image control predicts time/confidence better.",
+    "Current locked trained models improve matched-image choice distributions versus historical controls, but coverage and repeat count differ from the full historical bank.",
+    "Excess horse responses persist in current3class. Four-class pear response frequency is close to this human subset; trained accuracy is above human accuracy in both subsets.",
+    "No pooled-fit percentage is inferred from classification accuracy, calibration convergence or mean-only acceptance."
+  ]
+}
