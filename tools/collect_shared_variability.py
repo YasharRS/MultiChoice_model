@@ -213,10 +213,12 @@ def collect(jobs,state,output):
     if output.exists():raise FileExistsError('Preserve each actual verification attempt')
     manifest=read(jobs);deployment=read(state)
     require(manifest['run_id']==deployment['run_id'] and len(manifest['jobs'])==5,'Exact five-job controlled pilot required')
+    cohort={j['cohort_sha256'] for j in manifest['jobs']}
+    require(len(cohort)==1,'Original human cohort identity differs')
     output.mkdir(parents=True);entries=[verify(j,deployment['jobs'][j['job']],state.parent,output) for j in manifest['jobs']]
     result=dict(schema='shared_variability_noisy_R1_bank_v1',run_id=manifest['run_id'],jobs_manifest=str(jobs),
         jobs_manifest_sha256=sha(jobs),deployment_sha256=sha(state),collector_sha256=sha(__file__),
-        parallel_verifier_sha256=sha(ROOT/'behavioral/research/shared_variability_validation.py'),
+        parallel_verifier_sha256=sha(ROOT/'behavioral/research/shared_variability_validation.py'),cohort_sha256=next(iter(cohort)),
         jobs=entries,candidates=[],status='incomplete_or_invalid',goal_complete=False,independent_final_test=False)
     if not all(e['status']=='verified' for e in entries):write(output/'comparison.json',result);return result
     for task in ('3class','4class'):

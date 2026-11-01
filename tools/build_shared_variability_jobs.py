@@ -12,6 +12,8 @@ if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 import nbformat
 from behavioral.pilot.common import read,write,sha
 from behavioral.research.shared_variability_plan import make_plan,reconstruct_plan,NATIVE_SEED,BACKEND,SENSORY_SEED
+from bridge.shared_variability_capsule import batch_input
+from decision.config import WangConfig
 from tools.build_current_noisy_r10 import read_zip_manifest,checked_parent
 from tools.build_locked_full_pilot import isolated_check
 from tools.build_human_pilot import notebook_code
@@ -106,11 +108,17 @@ def build(stamp,quota_path):
     costpath=base/'account_costs_after_current_R10_01.json';cost=read(costpath)
     authpath=ROOT/'research/EXECUTION_TIME_AUTHORIZATION_20261101.json'
     if read(authpath)['software_gpu_account_cap_seconds'] is not None or cost['account_cap_seconds'] is not None:raise ValueError('Latest execution authorization required')
-    parents={t:checked_reference(t) for t in ('3class','4class')};plans=[]
+    parents={t:checked_reference(t) for t in ('3class','4class')};plans=[];domains=[]
     for task,conditions,account,profile in ASSIGNMENTS:
         p=parents[task];specs=[dict(condition=c,relative_sigma=1.,seed=SENSORY_SEED) for c in conditions]
         plan=make_plan(p[1],task,p[2],specs)
         if plan['batches'][2]['items']!=p[0]['native_plan']['batches'][2]['items']:raise ValueError('Old anchor image slots changed')
+        cfg=WangConfig(int(task[0]),batch_size=20,seed=NATIVE_SEED,stim_on_ms=50,stim_off_ms=1050)
+        maximum=0.
+        for batch in plan['batches']:
+            *_,schedule,audit=batch_input(p[1],batch,cfg)
+            maximum=max(maximum,float(schedule.max()))
+        domains.append(dict(task=task,account=account,all_planned_inputs_valid=True,max_rate_hz=maximum))
         plans.append(plan)
     published=sum(parents[t][5]['fixed']+math.ceil(2.5*len(p['batches'])*parents[t][5]['max_batch'])+10*1024**2 for (t,*_),p in zip(ASSIGNMENTS,plans))
     preparation=sum(Path(p[0]['bundle_path']).stat().st_size+32*1024**2 for p in parents.values())
@@ -123,7 +131,7 @@ def build(stamp,quota_path):
         baseline_reference='Same actual repeat0 seed and physical replica slot for every image; R10 averaged outcomes are not the R1 pilot control',
         zero_extra_neurons=True,neurons_per_replica=2000,replicas_per_GPU=20,physical_GPUs_per_notebook=2,
         unchanged=['SNN checkpoint','causal-kernel connector','visual-TRAIN q95','gain16/8','1000ms input','readout','recurrent dynamics','0.1ms Euler float64'],
-        direct_controls_bypass_visual_variability=True,raw_human_uploaded=False,goal_complete=False)
+        input_domain_preflight=domains,direct_controls_bypass_visual_variability=True,raw_human_uploaded=False,goal_complete=False)
     write(work/'design.json',design);write(work/'cpu_fitting_reservation.json',dict(reservation,budget_source=str(budget_path),budget_source_sha256=sha(budget_path)))
     registration=work/'registration.json'
     registration.write_bytes((ROOT/'research/INPUT_VARIABILITY_OPTIMIZATION_20261101.json').read_bytes())

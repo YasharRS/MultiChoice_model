@@ -173,6 +173,10 @@ def enrich(row,entry,now):
         c=repeated['coverage']
         row['role']=(f"{entry['job']['n_choices']}-choice fixed current model | full{c['noisy_images']} noisy images | plannedR10 "
             f"shard{c['shard_index']+1}/{c['shard_count']} | two GPUs | no SNN training")
+    if entry['job'].get('current_variability_R1'):
+        c=repeated['coverage'];conditions=', '.join(s['sensory_variability']['condition'] for s in repeated['candidates'])
+        row['role']=(f"{entry['job']['n_choices']}-choice shared-input variability | {conditions} | "
+            f"all{c['noisy_images']} noisy images | pairedR1 | full2000-neuron Wang | two GPUs")
     if entry['job'].get('stage')=='research_paired_learning_wang':
         row['role']='3class '+str(entry['job'].get('snn_case'))+' evidence -> full Wang; two GPUs; R1 screen; human fit follows locally'
     row['gpu']=None;row['stage_line']='Waiting for progress logs';row['progress_history']=[]
@@ -210,15 +214,15 @@ def enrich(row,entry,now):
                 if 'condition' in p:row['stage_line']+=' | '+str(p['condition'])
                 if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s left"
                 elif 'remaining_work_seconds' in p:
-                    label='platform budget' if entry['job'].get('current_trained_R10') else 'left'
+                    label='platform budget' if entry['job'].get('current_trained_R10') or entry['job'].get('current_variability_R1') else 'left'
                     row['stage_line']+=f" | {int(p['remaining_work_seconds'])}s {label}"
                 if paired and row.get('paired_training'):
                     arms=row['paired_training']['arms']
                     row['stage_line']+=f" | matched pairs {row['paired_training']['matched_completed_pairs']} | SG {arms['sg']['updates']} / class-STDP {arms['stdp']['updates']} updates"
             except (ValueError,TypeError):pass
     row.pop('batch_eta',None)
-    if (entry['job'].get('current_trained_R10') and row.get('status')=='RUNNING'
-            and row.get('progress',{}).get('phase')=='full_repeated_evaluation'):
+    if ((entry['job'].get('current_trained_R10') or entry['job'].get('current_variability_R1')) and row.get('status')=='RUNNING'
+            and row.get('progress',{}).get('phase') in ('full_repeated_evaluation','shared_variability_noisy_R1')):
         eta=measured_batch_eta(row['progress_history'],now)
         if eta:
             row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
@@ -226,6 +230,7 @@ def enrich(row,entry,now):
     if row.get('status')=='COMPLETE':
         row['stage_line']='GPU circuit bank finished; human fitting is separate' if entry['job'].get('operation')=='wang_intrinsic_search' else 'Finished; published results available'
         if entry['job'].get('current_trained_R10'):row['stage_line']='Native shard finished; complete R10 union and local human-fit validation still required'
+        if entry['job'].get('current_variability_R1'):row['stage_line']='Paired input pilot finished; verify spikes and fit TRAIN observer locally; not R10 or accepted human fit'
     elif row.get('status')=='ERROR':
         exceptions=[safe_message(line.strip()) for line in captured
                     if re.match(r'^(?:[A-Za-z_][\w.]*Error|[A-Za-z_][\w.]*Exception):',line.strip())]

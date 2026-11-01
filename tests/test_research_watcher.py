@@ -102,6 +102,16 @@ def test_matched_training_role_never_implies_human_fit_is_complete(tmp_path):
     assert 'no human fit' in watch.enrich(dict(status='RUNNING',all_lines=[]),dict(job=job,state_path=state),datetime.now(timezone.utc))['role']
 
 
+def test_variability_pilot_is_not_mislabeled_as_training_or_R10(tmp_path):
+    root=tmp_path/'repo';job,state=fixture(root,'variability','yasharrs')
+    job.update(current_variability_R1=True,n_choices=3,native_plan=dict(stage='shared_sensory_variability',
+        coverage=dict(noisy_images=540),candidates=[dict(sensory_variability=dict(condition='mean_matched'))]))
+    row=watch.enrich(dict(status='RUNNING',all_lines=[]),dict(job=job,state_path=state),datetime.now(timezone.utc))
+    assert 'shared-input variability' in row['role'] and 'pairedR1' in row['role'] and 'full2000-neuron' in row['role']
+    row=watch.enrich(dict(status='COMPLETE',all_lines=[]),dict(job=job,state_path=state),datetime.now(timezone.utc))
+    assert 'not R10 or accepted human fit' in row['stage_line']
+
+
 def test_failed_notebook_bootstrap_is_not_waiting_for_progress(tmp_path):
     root=tmp_path/'repo';job,state=fixture(root,'failed','yasharrs',status='ERROR')
     job['staged_intrinsic']=True
