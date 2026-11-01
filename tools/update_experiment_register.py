@@ -440,6 +440,65 @@ def paired_learning_cache_entries():
     return entries
 
 
+def paired_learning_local_entries(root):
+    entries=[]
+    diagnosis=root/'paired_diagnostic_solver_diagnosis_02.json'
+    if diagnosis.exists():
+        value=read(diagnosis)
+        if (value.get('status')!='diagnostic_complete_not_a_nomination'
+                or value.get('checkpoint_nomination_changed') is not False
+                or value.get('TEST_or_human_data_used') is not False or value.get('new_Wang_trials')!=0):
+            raise ValueError('Reported-score sensitivity audit changed scientific scope')
+        cases={c:{k:v for k,v in r.items() if k in ('records','exact_solver_records','source_counts',
+            'lsqr_status','normal_equation_residual','all_TRAIN_argmax_disagreements',
+            'local_sklearn_max_weight_difference','declared_records','class_correct_count_differences',
+            'declared_scores_reproduced')} for c,r in value['cases'].items()}
+        entries.append(dict(id='paired-learning-diagnostic-sensitivity',stage='Paired learning / reported-score replay',
+            method='Recompute fixed clean-TRAIN150source probe Ridge and225validation sources x6conditions; direct SciPy LSQR versus exact normal equations',
+            status='reported_training_scores_not_fully_reproduced',results=dict(cases=cases,
+                checkpoint_nomination_changed=False,TEST_or_human_data_used=False,human_fit_accepted=False),
+            evidence=[evidence(diagnosis)],limitations=[
+                'Physical-initial records reproduce. SG has a one-image class-count swap at0.86; class-STDP one image at0.68.',
+                'Local direct LSQR weights equal local sklearn. The cause of differences from the original worker is not proved.',
+                'Exact versus approximate Ridge prediction sensitivity is observed; this does not prove a SNN/GPU error.',
+                'Frozen weights/features remain independently verified. New kernel comparisons use exact normal-equation residual checks.']))
+    folder=root/'paired_learning_analysis_01';protocol=folder/'protocol.json'
+    if protocol.exists():
+        p=read(protocol);cases={};recorded={}
+        if (p.get('schema')!='paired_learning_conditional_TRAIN_comparison_v1'
+                or p.get('cases')!=['original','physical_initial','sg','class_stdp']
+                or p.get('human_data_used') is not False or p.get('no_TEST_selection') is not True):
+            raise ValueError('Four-case TRAIN-only comparison scope changed')
+        files=[evidence(protocol)]
+        for case in p['cases']:
+            marker=folder/(case+'_stage.json')
+            if marker.exists():recorded[case]=read(marker)['phase']
+            review=folder/(case+'_review/comparison.json');report=folder/case/'comparison.json'
+            if not review.exists():continue
+            r=read(review)
+            if (r.get('schema')!='independently_verified_paired_learning_kernel_TRAIN_v1'
+                    or r.get('status')!='verified' or r.get('case')!=case
+                    or r.get('comparison_sha256')!=evidence(report)['sha256']
+                    or r.get('contexts_replayed')!=41 or r.get('normal_equation_fits_checked')!=369):
+                raise ValueError('Paired connector review binding changed')
+            cases[case]=dict(metrics=r['nested_metrics'],model_sha256=r['model_sha256'],
+                case_identity=r['case_identity'],max_relative_residual=r['max_relative_residual'])
+            files.append(evidence(review))
+        complete=folder/'comparison.json'
+        done=complete.exists() and read(complete).get('status')=='complete' and len(cases)==4
+        entries.append(dict(id='paired-learning-four-case-TRAIN',stage='Paired learning / conditional TRAIN connector CV',
+            method='Same source/noise folds;5outer x3inner grouped CV per fixed SNN,global/regional cumulative anchored kernel; two single-thread chains',
+            status='independently_verified_conditional_TRAIN' if done else 'progress_recorded',
+            results=dict(task='3class',cases=cases,recorded_phases=recorded,completed_cases=len(cases),total_cases=4,
+                budget_seconds=p['budget_seconds'],process_liveness_verified=False,
+                TEST_or_human_data_used=False,wang_simulated=False,human_fit_accepted=False),
+            evidence=files+([evidence(complete)] if complete.exists() else []),limitations=[
+                'CV is conditional on frozen SNN checkpoints previously nominated with visual TRAIN; SNN learning is not nested again.',
+                'No TEST result or human improvement is established by these visual-TRAIN scores.',
+                'Recorded progress alone does not establish current process liveness.']))
+    return entries
+
+
 def component_and_variability_entries(root):
     entries=[];path=root/'component_diagnostic_3class_01/comparison.json'
     if path.exists():
@@ -614,6 +673,7 @@ def collect():
     entries.extend(prospective_entries())
     entries.extend(paired_sg_entries())
     entries.extend(paired_learning_cache_entries())
+    entries.extend(paired_learning_local_entries(root))
     approval_path=root/'account_budget_approval_v2.json'
     if approval_path.exists():
         approval=read(approval_path)
@@ -731,6 +791,13 @@ def publish(directory):
                 lines.append('  Human '+task+' response frequencies: '+', '.join(c+' '+format(100*f,'.2f')+'%' for c,f in zip(metric['classes'],metric['all_noisy']['response_frequencies'])))
         elif entry['stage']=='Matched SNN / physical Wang controls':
             lines.append('  Execution status: '+entry['status']+'; scientific verification and human results are separate entries; '+result['account']+' / '+result['ref'])
+        elif entry['stage']=='Paired learning / reported-score replay':
+            for case,r in result['cases'].items():
+                lines.append('  '+case+': local clean/noisy BA '+format(100*r['records'][0]['balanced_accuracy'],'.2f')+'/'+format(100*sum(v['balanced_accuracy'] for v in r['records'][1:])/5,'.2f')+'%; reported counts reproduced '+str(r.get('declared_scores_reproduced','new control')))
+        elif entry['stage']=='Paired learning / conditional TRAIN connector CV':
+            lines.append('  Independently reviewed cases: '+str(result['completed_cases'])+'/4; no Wang/human fit')
+            for case,r in result['cases'].items():
+                lines.append('  '+case+': noisy TRAIN BA '+format(100*r['metrics']['noisy_balanced_accuracy'],'.2f')+'%; recalls '+', '.join(format(100*v,'.2f')+'%' for v in r['metrics']['noisy_recall']))
         elif entry['stage']=='Paired learning / common frozen features':
             lines.append('  Exact execution: '+result['account']+' / '+result['ref']+' v'+str(result['version']))
             lines.append('  Four frozen SNN cases;7380shared image rows; no learning, Wang or human fitting')

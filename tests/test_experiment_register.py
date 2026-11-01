@@ -288,3 +288,26 @@ def test_four_case_feature_execution_is_not_training_or_a_verified_human_result(
     saved['version_number']=True;write_state()
     with pytest.raises(ValueError,match='exact-version'):
         register.paired_learning_cache_entries()
+
+
+def test_paired_connector_register_retains_partial_cases_without_a_human_claim(tmp_path,monkeypatch):
+    monkeypatch.setattr(register,'WORKSPACE',tmp_path)
+    root=tmp_path/'work/iterative_human_fit'/register.PHASE
+    folder=root/'paired_learning_analysis_01';folder.mkdir(parents=True)
+    (folder/'protocol.json').write_text(json.dumps(dict(schema='paired_learning_conditional_TRAIN_comparison_v1',
+        cases=['original','physical_initial','sg','class_stdp'],human_data_used=False,no_TEST_selection=True,budget_seconds=2100)))
+    (folder/'sg_stage.json').write_text(json.dumps(dict(phase='nested_visual_TRAIN_fit')))
+    row=register.paired_learning_local_entries(root)[0]
+    assert row['status']=='progress_recorded' and row['results']['completed_cases']==0
+    assert not row['results']['human_fit_accepted'] and not row['results']['process_liveness_verified']
+    case=folder/'sg';case.mkdir();report=case/'comparison.json';report.write_text('{"status":"complete"}')
+    review=folder/'sg_review';review.mkdir()
+    (review/'comparison.json').write_text(json.dumps(dict(schema='independently_verified_paired_learning_kernel_TRAIN_v1',
+        status='verified',case='sg',comparison_sha256=hashlib.sha256(report.read_bytes()).hexdigest(),
+        contexts_replayed=41,normal_equation_fits_checked=369,nested_metrics={},model_sha256='model',
+        case_identity={},max_relative_residual=1e-13)))
+    row=register.paired_learning_local_entries(root)[0]
+    assert row['results']['completed_cases']==1 and row['status']=='progress_recorded'
+    report.write_text('{}')
+    with pytest.raises(ValueError,match='binding'):
+        register.paired_learning_local_entries(root)
