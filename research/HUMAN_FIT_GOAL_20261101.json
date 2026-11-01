@@ -1,19 +1,23 @@
 {
-  "schema": "pooled_human_fit_goal_v1",
+  "schema": "pooled_human_fit_goal_v2",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
-  "status": "active",
+  "status": "paused",
   "goal_api": {
     "requested": true,
     "created": true,
-    "status": "active",
+    "status": "paused",
     "thread_id": "01a177c0-efe4-76a0-aa2f-f7774f47c17d",
     "created_at_unix": 1793549890,
     "initial_attempt": "Rejected while previous unfinished Goal was paused; user then explicitly cleared the old Goal and the new Goal was created successfully.",
-    "objective_file_authoritative": true
+    "objective_file_authoritative": true,
+    "objective_text_updated_this_revision": false,
+    "objective_text_edit_supported": false,
+    "definition_revision_requested_by_user": true,
+    "display_note": "Application Goal remains paused with its existing objective. This is the revised detailed protocol at the same referenced project path, not a claim that the application objective text was edited."
   },
-  "objective": "دستیابی به مدل متصل SNN–Wang برای بازتولید رفتار تجمیعی همان ۲۰ نفر در هر مسئله، با پوشش کامل محرک‌های انسانی و پذیرش جداگانهٔ انتخاب‌ها، decisionTimes، reactionTimes و اطمینان. ابتدا اتصال و خوانش با SNN و مدار کامل ثابت اصلاح شوند؛ تغییر بینایی یا مدار فقط براساس محل شکست انجام شود.",
+  "objective": "برازش مدل متصل SNN–Wang سه‌کلاسه و چهارکلاسه به رفتار pooled همان ۲۰ نفر در هر مسئله، روی تمام محرک‌های انسانی، با پذیرش جداگانهٔ انتخاب‌ها، میانگین DT، میانگین RT و میانگین اطمینان. Histogram matching روش مرجعِ کالیبراسیون اطمینان و نگاشت پارامتری رقیب آن باشد؛ انتخاب میان آن‌ها با اعتبارسنجی انجام شود. ابتدا SNN و مدار کامل ثابت بمانند و اتصال، ورودی و خوانش اصلاح شوند؛ تغییر بینایی یا مدار فقط بر اساس محل شکست باشد.",
   "scope": {
     "tasks": {
       "3class": {
@@ -77,14 +81,14 @@
     "old_failure_preservation": "Retain all cancelled runs, failed packaging/setup attempts, backups and previously charged costs. Never rerun completed studies unchanged."
   },
   "success": {
-    "primary": "Pooled psychometric accuracy/response frequencies, mean DT, mean RT and mean confidence by class and five noise levels. Time and confidence also reported separately for correct/error responses where data exist.",
-    "endpoint_acceptance": "Before new model search, register each endpoint discrepancy and human-human equivalence margin from balanced subject/source resampling. Every required endpoint must pass separately; an improved total cannot hide a failed component.",
+    "primary": "Held-out pooled psychometric accuracy/response frequencies, mean DT, mean RT and mean confidence by class and the five noise levels. Pooled mean confidence remains primary after either calibration; global histogram agreement is only descriptive. Correct/error strata are reported where available.",
+    "endpoint_acceptance": "Register separate primary discrepancies and human-human equivalence margins before new candidate search. Every required endpoint must pass independently; confidence-calibration improvements cannot hide failed choices or times. Preserve previously reported strict-criterion failures and label the new evaluation protocol explicitly.",
     "comparison": "Use the same frozen historical reference, current best comparable family/control and TRAIN-calibrated noise-only no-image predictor on identical folds. The no-image predictor must not receive true image class or held-out responses.",
     "validation": "Five source-grouped plus five subject-grouped internal folds; keep all noisy derivatives of a source together. Fit scales, connector parameters, thresholds and observation mappings only within the appropriate training split.",
     "uncertainty": "At least 200 balanced subject/source resamples for human uncertainty. Obtain neural uncertainty from actual independent circuit repetitions; keep it separate.",
     "registration": "Primary margins, treatment of ties/timeouts/missing endpoints and model selection rules must be frozen before candidate evaluation. Human-only descriptive full-cohort uncertainty must not tune held-out prediction.",
     "secondary": "DT/RT quantiles, full response matrices, imagewise agreement, class bias, C-DT/C-RT relations, confidence on errors, ties/no-decisions, and repeat variability remain explicit diagnostics.",
-    "scope_labels": "Report pooled-fit acceptance and image-level/mechanistic adequacy separately. If pooled criteria pass but secondary diagnostics fail, say so; do not relabel historical strict-criterion failures as successful.",
+    "scope_labels": "Report pooled-curve fit acceptance separately from image-level/mechanistic adequacy and legacy quantile-based acceptance. Do not retrospectively relabel historical failures or declare validation success from a histogram matched on its training observations.",
     "invalid_claims": [
       "Classification accuracy is not a percentage of human fit.",
       "Nonsignificance or histogram matching alone is not equivalence.",
@@ -103,7 +107,8 @@
         "Reconcile the full 10800+14400 trial table, selected cohorts, class orders, sources, noise/JPEG history, timer definitions, missing fields and source hashes.",
         "Freeze primary pooled metrics/equivalence margins and retain legacy quantile/image diagnostics. Register folds and no-image control before candidate selection.",
         "Inventory all prior completed work, cache/trajectory coverage, exact SNN/connector identities, code versions and remaining GPU/local fitting budgets; reuse verified work.",
-        "Report historical reference and current best on identical available data; distinguish restricted R1 screens from future full-coverage confirmation."
+        "Report historical reference and current best on identical available data; distinguish restricted R1 screens from future full-coverage confirmation.",
+        "Register the confidence score, common task-level map, deterministic weighted CDF rules, same-path parametric comparator and calibration-aware validation before new search."
       ],
       "exit": "Auditable protocol, source/subject folds, endpoint definitions, reference/control identities and cost ledger are frozen."
     },
@@ -135,7 +140,10 @@
         "Select physical/readout/observation candidates inside the registered grouped folds; use converged non-regressing bounded optimizations, recorded starts, wall limits and fixed deterministic observation quadrature.",
         "Keep ties and no-decisions explicit; do not manufacture a response, time or confidence to hide them.",
         "Compare candidate versus reference/best/no-image controls on the same data and display psychometric, chronometric, confidence and confusion plots with appropriate axes.",
-        "If pooled variability is deficient, distinguish between-subject heterogeneity from within-circuit trial variability before attributing all pooled variation to sensory noise."
+        "If pooled variability is deficient, distinguish between-subject heterogeneity from within-circuit trial variability before attributing all pooled variation to sensory noise.",
+        "Make histogram matching an explicit reference confidence arm and compare it with the parametric arm on identical neural paths/readouts; both source and target CDFs use training-fold data only.",
+        "Evaluate mean confidence by class/noise and the joint endpoint criteria on held-out predictions; keep marginal histogram agreement, correct/error patterns and confidence-time relations visible.",
+        "After model/map selection, refit the selected calibration on the full cohort for pooled reconstruction; never merge those fitted predictions with the cross-validation report."
       ],
       "exit": "Each task has a validated selected configuration, or a clear endpoint-specific failure with evidence guiding stage4."
     },
@@ -217,7 +225,7 @@
     "snapshot_policy": "Recompute from actual common ledgers before scheduling. Definition of a new Goal, family, timestamp or account role does not reset costs.",
     "exhaustion": "Preserve an explicit incomplete result; any budget extension requires the user's authorization.",
     "submissions_this_turn": 0,
-    "execution_status": "Goal active; no new training, fitting or GPU submission occurred while defining it.",
+    "execution_status": "Paused at user request. This revision changes only Goal/protocol records; no fitting, training, GPU submission or budget reset.",
     "retained_cost_ledger_sha256": "c572afe9495e9a5ae229feb9a86851779b813e7d52f9ee83142dfce5875a2c4e"
   },
   "provenance_and_records": {
@@ -227,6 +235,40 @@
     "logs": "Log progress/timeouts/convergence and save after each candidate/fold/batch. Retain failed/incomplete attempts; no silent selection by TEST.",
     "restart": "After interruption validate exact source/version and resume hashes before reusing outputs."
   },
-  "next_action": "Stage1: verify full cohort/stimulus coverage, register primary pooled endpoint margins/folds and current budgets; then build the matched temporal-bridge controls before any new GPU submission."
+  "next_action": "When the user resumes: stage1 full-cohort coverage, pooled endpoint margins, grouped folds, confidence-calibration protocol and current budget validation; then matched temporal-bridge controls with existing frozen data.",
+  "revision": 2,
+  "revision_date": "2026-11-01",
+  "supersedes": {
+    "revision": 1,
+    "sha256": "ac64d911a206c7e07affeec0583afa345c651d0cccc41fa55a1419fcbb612e80",
+    "archive": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\goal_definition_history\\HUMAN_FIT_GOAL_20261101_v1.json",
+    "old_results_relabelled": false
+  },
+  "confidence_calibration": {
+    "role": "Histogram matching is an explicit reference calibration arm, not an automatically promoted winner or an intervention that directly changes choices/times.",
+    "arms": [
+      "TRAIN-fitted weighted empirical histogram matching",
+      "TRAIN-fitted registered parametric monotone map"
+    ],
+    "score": "Use the same registered neural confidence score, neural paths, decision policy and observation time for the two maps. Initial versus post-decision scores are separately registered physical/readout candidates.",
+    "mapping": "For raw neural score s: C(s)=F_human_TRAIN_inverse(F_model_TRAIN(s)); both CDFs are learned solely from the training subjects and sources permitted in that fold.",
+    "shared_scope": "One common map per task and training fold; share across classes and noise. Do not separately match each evaluation class/noise histogram.",
+    "weights": "Balance subjects, source images, classes and noise identically in source/target CDF construction. Additional neural repeats must not increase an image weight.",
+    "validation": "Fit mapping/normalizers inside inner TRAIN; choose map and model inside inner validation; report outer source/subject predictions. Never refit either CDF on held-out scores or human outcomes.",
+    "determinism": "Predeclare deterministic weighted midrank ties, monotone interpolation and endpoint behavior. Equal scores must map to equal confidence; no jitter or random histogram draws manufacture image-specific variability.",
+    "degenerate_scores": "If neural scores are constant or nearly constant, report the unchanged information limitation. A calibrated marginal histogram cannot create a meaningful ordering of images.",
+    "ties_timeouts": "No fabricated confidence for a tie or no-decision. Retain missing-decision mass and report coverage alongside confidence on valid decisions.",
+    "selection": "Select by preregistered held-out pooled confidence curves and registered joint endpoint comparison. A matching TRAIN histogram alone is not fit success; protect choice/DT/RT against material regression.",
+    "secondary_checks": "Evaluate confidence on correct/error responses and its relationships with DT, RT and image identity on held-out observations. Histogram matching is not an independent explanation of the confidence mechanism.",
+    "uncertainty": "For full-pipeline uncertainty, resampling must include calibration refitting. Label frozen-map prediction uncertainty separately.",
+    "control_fairness": "Give historical/current-best and no-image controls comparable fold-restricted calibration where appropriate. A composition of histogram and parametric maps is a separate candidate, not a silent extra transform.",
+    "final_refit": "Only after selecting and freezing the model/map family, refit its map on all20 selected subjects for pooled reconstruction. Keep validation predictions and refit results distinct.",
+    "existing_work": "Histogram and parametric maps have already been tested; reuse reviewed results as controls and do not imply histogram matching is a new proven fix."
+  },
+  "revision_summary": [
+    "Make histogram matching an explicit baseline versus parametric calibration.",
+    "Use a common map per task with fold-restricted weighted source/target CDFs and deterministic ties.",
+    "Keep pooled mean confidence primary and marginal histogram agreement descriptive.",
+    "Preserve all other stages, all25200 observations, five GPU accounts, prior cost ledgers and the paused state."
+  ]
 }
-
