@@ -151,6 +151,119 @@
       "project_use": "Consider whether class-confusability structure and competition are represented appropriately, rather than merely increasing the number of homogeneous choice pools.",
       "important_limits": "Its continuous motion-choice representation is not automatically the right architecture for categorical objects.",
       "project_status": "Reference for conditional multi-choice circuit/representation diagnosis; not the exact circuit currently implemented."
+    },
+    {
+      "id": "shekhar2025",
+      "authors": "Shekhar, Fung, Saxena, Rafiei, Rahnev",
+      "year": 2025,
+      "published": "2025-12-29",
+      "title": "Using artificial neural networks to reveal the human confidence computation",
+      "doi": "10.1371/journal.pcbi.1013827",
+      "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1013827",
+      "publication_status": "peer_reviewed",
+      "verified_finding": "In an eight-choice noisy-digit task with60 people, a raw top-two activation difference explained confidence well. The trained RTNet choice/noise/bound parameters were fitted before individual confidence criteria.",
+      "project_use": "Keep the existing rival-sensitive gap as a control. Compare staged choice/time fitting followed by confidence calibration with current joint observation optimization, while retaining joint held-out endpoint acceptance.",
+      "limits": "RTNet activity is not proven equivalent to Wang rate gaps; four confidence categories differ from our0–100 scale. This supports an algorithmic comparison, not guaranteed fit improvement.",
+      "project_status": "Proposal only. The current7-parameter observation loss has separate time and confidence blocks for a fixed neural candidate; block fitting may reduce numerical cost but cannot itself repair fixed wrong choices."
+    },
+    {
+      "id": "boundysinger2023",
+      "authors": "Boundy-Singer, Ziemba, Goris",
+      "year": 2023,
+      "published_online": "2022-11-07",
+      "title": "Confidence reflects a noisy decision reliability estimate",
+      "doi": "10.1038/s41562-022-01464-x",
+      "url": "https://www.nature.com/articles/s41562-022-01464-x",
+      "author_full_text": "https://gorislab.github.io/BoundySingerEtAl2022NatHB.pdf",
+      "publication_status": "peer_reviewed",
+      "verified_finding": "CASANDRE derives confidence from decision evidence relative to estimated sensory uncertainty, with meta-uncertainty in that estimate.",
+      "project_hypothesis": "Compare raw Wang gap with a TRAIN-calibrated reliability-normalized gap, followed by the SAME histogram/parametric calibration. This can alter confidence ordering across difficulty rather than only its marginal scale.",
+      "limits": "Binary signal-detection model, not a Wang orRT model. Native gap variance is not automatically the human uncertainty estimate. Any score normalization is a confidence-readout intervention, not imagewise normalization of sensory input.",
+      "project_status": "Not yet tested. Additional observer noise already exists; the distinct proposal is uncertainty normalization."
+    },
+    {
+      "id": "vloeberghs2025",
+      "authors": "Vloeberghs, Urai, Desender, Linderman",
+      "year": 2025,
+      "title": "A Bayesian hierarchical model of trial-to-trial fluctuations in decision criterion",
+      "doi": "10.1371/journal.pcbi.1013291",
+      "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1013291",
+      "publication_status": "peer_reviewed",
+      "verified_finding": "hMFC models per-subject response-bias drift as an AR(1) intercept in binary log-odds. Ignoring drift can distort sensitivity and apparent history effects.",
+      "project_use": "First audit per-person/block and chronological trial variation before attributing pooled human/model variability entirely to sensory noise.",
+      "limits": "Criterion drift is not the firing-rate decision-bound height. Binary-to-K-class extension needs registration/identifiability and preservation of actual trial order. Do not smooth validation states using future held-out choices.",
+      "project_status": "Descriptive pooled bias exists; dynamic hierarchical criterion intervention not adopted. Any neural prior/background/state extension must preserve zero additional sensory drive for zeroConv3."
+    },
+    {
+      "id": "vloeberghs2026",
+      "authors": "Vloeberghs, Navarrete Orejudo, Urai, Desender",
+      "year": 2026,
+      "published": "2026-08-24",
+      "title": "Trial-by-trial fluctuations in decision criterion shape confidence",
+      "doi": "10.1038/s41562-026-02544-y",
+      "url": "https://www.nature.com/articles/s41562-026-02544-y",
+      "publication_status": "peer_reviewed",
+      "access_scope": "Final publisher abstract/metadata accessed; full final methods not accessible. Underlying detailed hMFC model reviewed in the2025paper.",
+      "verified_finding": "The abstract reports criterion-state associations with confidence in14of15datasets, with relatedRT and physiological measures.",
+      "project_use": "Distinguish between-person/state variation from sensory variability; do not equate a pooled human sample with repeated trials of one homogeneous circuit.",
+      "limits": "This does not prove the K3horse bias is an acceptable human bias or justify unrestricted class offsets.",
+      "project_status": "Proposal/audit motivation only."
+    },
+    {
+      "id": "vivarlazo2025",
+      "authors": "Vivar-Lazo and Fetsch",
+      "year": 2026,
+      "published_online": "2025-11-18",
+      "title": "Neural basis of concurrent deliberation toward a choice and confidence judgment",
+      "doi": "10.1038/s41593-025-02116-9",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41254284/",
+      "full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12779572/",
+      "publication_status": "peer_reviewed",
+      "verified_finding": "In two monkeys reporting motion choice and confidence together by a single eye movement, concurrent accumulation explained behavior andLIP dynamics better than a strictly serial model.",
+      "project_use": "Treat concurrent, short-delay and continued-process confidence readouts as competing task-dependent mechanisms. Base the comparison on actual task reporting order.",
+      "limits": "Binary motion/monkey wagering differs from our categorical mouse task. HumanRT-DT is not established as confidence accumulation duration.",
+      "project_status": "Qualifies the earlier delayed-confidence proposal; no new readout adopted."
+    },
+    {
+      "id": "grogan2026",
+      "authors": "Grogan, Vermeylen, Mannion, McCabe, Monakhovych, Desender, OConnell",
+      "year": 2026,
+      "published": "2026-08-17",
+      "title": "A single evidence accumulation process informs perceptual choices and subsequent confidence reports",
+      "doi": "10.7554/eLife.112343.1",
+      "url": "https://elifesciences.org/reviewed-preprints/112343",
+      "publication_status": "reviewed_preprint_v1_not_revised_at_review",
+      "verified_finding": "Fits choice/RT first and fixes those estimates before comparing confidence models; simulation found better recovery than fitting all parameters together. Collapsing confidence boundaries outperformed fixed-duration stopping in their task.",
+      "project_use": "Compare staged fitting. A separately registered time-dependent confidence/readout stopping boundary is a new control beyond fixedthreshold/dwell/gate/gap-integral variants.",
+      "limits": "eLifeassessment found stronger support for boundary-based stopping than for the single-process claim. DDM task evidence is not proof forK3/K4Wang. Check empirical time-pressure/conditional-accuracy patterns and no-stimulus false crossings first.",
+      "project_status": "Proposal only; retain full spiking Wang. Existing saved trajectories must cover the required clocks before a no-resimulation claim."
+    },
+    {
+      "id": "wang2023confidence",
+      "authors": "Siyu Wang, Falcone, Richmond, Averbeck",
+      "year": 2023,
+      "title": "Attractor dynamics reflect decision confidence in macaque prefrontal cortex",
+      "doi": "10.1038/s41593-023-01445-x",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11795318/",
+      "publication_status": "peer_reviewed",
+      "verified_finding": "In two monkeys performing value-based accept/reject decisions, choice consistency related to attractor landscape steepness and fixed-point locations.",
+      "project_use": "Diagnose decision-state stability and perturbation/return dynamics, not only instantaneous rate gaps.",
+      "limits": "Confidence inferred from choice consistency, not direct human ratings. Correlational value-based evidence does not supply an object-task confidence formula.",
+      "project_status": "Supports prospective early/late locking controls; does not rebrand completed dwell/gap-integral tests as a new experiment."
+    },
+    {
+      "id": "xue2024preprint",
+      "authors": "Xue, Shekhar, Rahnev",
+      "year": 2024,
+      "published": "2024-12-11",
+      "title": "A novel behavioral paradigm reveals the nature of confidence computation in multi-alternative perceptual decision making",
+      "doi": "10.21203/rs.3.rs-5510856/v1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11661388/",
+      "publication_status": "research_square_preprint_version_reviewed_not_peer_reviewed",
+      "verified_finding": "Two three-choice experiments favored top-two-difference confidence; decision parameters were fitted before confidence criteria. A later decision model included identifiable response-preference multipliers.",
+      "project_use": "Additional motivation for staged fitting and rival-sensitive controls.",
+      "limits": "Top2gap is already used. Human-fitted class biases would relax the current shared-across-class protocol and need a distinct registered comparison; not equivalent to the completed visualTRAIN classRMS audit.",
+      "project_status": "Reference only; no new model modification adopted."
     }
   ],
   "preservation": "Store citations, findings, hypotheses, tested state and negative results in version-controlled project records. Do not download another copy of every PDF when source links/local originals suffice.",
@@ -161,5 +274,60 @@
     "validation": "Both CDFs TRAIN-fold-only; common across classes/noise; compare held-out pooled means and relations.",
     "previous_trials": "Already tested. Existing outcomes/failure labels preserved.",
     "goal_state": "paused"
+  },
+  "latest_review": {
+    "schema": "human_fit_literature_review_v2",
+    "date": "2026-11-01",
+    "timezone": "Asia/Tehran",
+    "goal_state": "paused",
+    "review_scope": "User-requested literature review and source/code inspection only; no fitting/training/neural execution.",
+    "new_sources": [
+      "shekhar2025",
+      "boundysinger2023",
+      "vloeberghs2025",
+      "vloeberghs2026",
+      "vivarlazo2025",
+      "grogan2026",
+      "wang2023confidence",
+      "xue2024preprint"
+    ],
+    "proposed_next_actions": [
+      "Audit subject/block/chronological bias variation before interpreting pooled variation as missing sensorynoise.",
+      "Compare staged numerical fitting while preserving joint held-out acceptance.",
+      "Compare uncertainty-normalized versusrawconfidence score with identical histogram/parametric calibration.",
+      "Keep temporal bridge controls upstream; treat simultaneous/postdecision timing and time-varying readout boundaries as registered competing hypotheses."
+    ],
+    "not_new": [
+      "Raw winner-runner-up gap",
+      "Histogram matching",
+      "Parametric gap confidence",
+      "Simplegap+time andincomingmargin+time",
+      "Existingconstantthreshold/dwell/gate/gap-integral tests"
+    ],
+    "implementation_check": {
+      "source": "behavioral/pilot/observation.py",
+      "current_parameters": 7,
+      "time_parameters": 4,
+      "confidence_parameters": 3,
+      "note": "For a fixed native candidate the current base observation time/confidence blocks are separate. Staged optimization is an efficiency/recovery hypothesis, not proof it will fix choices or change the global optimum."
+    },
+    "protocol_changes_adopted": false,
+    "new_fits": 0,
+    "new_training": 0,
+    "new_gpu_jobs": 0,
+    "cautions": [
+      "Binary and multi-alternative papers need task-specific validation.",
+      "Criterion drift is response bias, notboundHz.",
+      "Histmatching cannot repair confidence ordering.",
+      "A shared and a delayed confidence mechanism can both be supported in different reporting tasks.",
+      "Pooled humans include person differences; native homogeneous-circuit repeats are not the same population experiment."
+    ],
+    "sources_limited_access": [
+      "vloeberghs2026 final full methods not accessed"
+    ],
+    "preprints_explicit": [
+      "grogan2026 reviewedpreprint",
+      "xue2024preprint notpeerreviewed in observedversion"
+    ]
   }
 }

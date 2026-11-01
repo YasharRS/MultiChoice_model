@@ -1,0 +1,55 @@
+{
+  "schema": "human_fit_literature_review_v2",
+  "date": "2026-11-01",
+  "timezone": "Asia/Tehran",
+  "goal_state": "paused",
+  "review_scope": "User-requested literature review and source/code inspection only; no fitting/training/neural execution.",
+  "new_sources": [
+    "shekhar2025",
+    "boundysinger2023",
+    "vloeberghs2025",
+    "vloeberghs2026",
+    "vivarlazo2025",
+    "grogan2026",
+    "wang2023confidence",
+    "xue2024preprint"
+  ],
+  "proposed_next_actions": [
+    "Audit subject/block/chronological bias variation before interpreting pooled variation as missing sensorynoise.",
+    "Compare staged numerical fitting while preserving joint held-out acceptance.",
+    "Compare uncertainty-normalized versusrawconfidence score with identical histogram/parametric calibration.",
+    "Keep temporal bridge controls upstream; treat simultaneous/postdecision timing and time-varying readout boundaries as registered competing hypotheses."
+  ],
+  "not_new": [
+    "Raw winner-runner-up gap",
+    "Histogram matching",
+    "Parametric gap confidence",
+    "Simplegap+time andincomingmargin+time",
+    "Existingconstantthreshold/dwell/gate/gap-integral tests"
+  ],
+  "implementation_check": {
+    "source": "behavioral/pilot/observation.py",
+    "current_parameters": 7,
+    "time_parameters": 4,
+    "confidence_parameters": 3,
+    "note": "For a fixed native candidate the current base observation time/confidence blocks are separate. Staged optimization is an efficiency/recovery hypothesis, not proof it will fix choices or change the global optimum."
+  },
+  "protocol_changes_adopted": false,
+  "new_fits": 0,
+  "new_training": 0,
+  "new_gpu_jobs": 0,
+  "cautions": [
+    "Binary and multi-alternative papers need task-specific validation.",
+    "Criterion drift is response bias, notboundHz.",
+    "Histmatching cannot repair confidence ordering.",
+    "A shared and a delayed confidence mechanism can both be supported in different reporting tasks.",
+    "Pooled humans include person differences; native homogeneous-circuit repeats are not the same population experiment."
+  ],
+  "sources_limited_access": [
+    "vloeberghs2026 final full methods not accessed"
+  ],
+  "preprints_explicit": [
+    "grogan2026 reviewedpreprint",
+    "xue2024preprint notpeerreviewed in observedversion"
+  ]
+}
