@@ -246,3 +246,21 @@ def test_actual_paired_submission_replaces_prospective_status_and_uses_exact_fre
         events=[dict(data='VISION_GPU '+json.dumps(sample))]))
     rejected=register.paired_sg_entries()[0]['results']['captured_worker_signals']
     assert rejected['gpu'] is None and not rejected['gpu_is_fresh']
+    reviewer=repo/'tools/review_paired_sg_stdp.py';reviewer.parent.mkdir(parents=True,exist_ok=True);reviewer.write_text('artifact audit source')
+    saved=save(state,dict(jobs={'paired':dict(status='COMPLETE',version_number=1,ref=ref,machine_shape='NvidiaTeslaT4')}))
+    inventory=base/'artifact_inventory/paired.json'
+    manifest=repo/'dist/kaggle_parallel_vision'/run/'jobs_manifest.json'
+    review=dict(schema='verified_paired_conv3_training_artifacts_v1',status='verified_artifacts_and_physical_inference',
+        ref=ref,version=1,jobs_manifest_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest(),
+        deployment_sha256=hashlib.sha256(state.read_bytes()).hexdigest(),inventory_sha256=hashlib.sha256(inventory.read_bytes()).hexdigest(),
+        code_sha256=hashlib.sha256(reviewer.read_bytes()).hexdigest(),completed_pairs=1794,full_epochs=2,human_fit_accepted=False,
+        training_diagnostic_scores_independently_recomputed=False,baseline_diagnostic={'records':[]},arms={},
+        recorded_Torch_version='2.11',audit_Torch_version='2.6')
+    review_path=save(base/'learning_review_01/comparison.json',review)
+    audited=register.paired_sg_entries()[0]
+    assert audited['status']=='verified_artifacts_and_physical_inference' and audited['results']['training_artifacts_verified']
+    assert not audited['results']['training_outcomes_verified'] and not audited['results']['training_diagnostic_scores_independently_recomputed']
+    assert not audited['results']['actual_GPU_resume_parity_tested'] and not audited['results']['human_fit_accepted']
+    review['code_sha256']='changed';save(review_path,review)
+    import pytest
+    with pytest.raises(ValueError):register.paired_sg_entries()

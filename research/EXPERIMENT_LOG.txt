@@ -1,5 +1,5 @@
 RESEARCH EXPERIMENT LOG
-Snapshot: 2026-11-01T09:32:25.646104+00:00
+Snapshot: 2026-11-01T10:13:10.882938+00:00
 Phase: 20261031t201300z
 Human-fit acceptance: NOT ACHIEVED
 Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.
@@ -282,6 +282,26 @@ gap-integral-human-CV/4class
   Limitation: A terminal complete fit still needs independent raw-spike and calibration/selection replay before scientific comparison.
   Limitation: Earlier consumed fitting time remains charged; no hidden budget reset by restarting a local process.
 
+control-intrinsic-human-CV-pending/3class
+  Stage: Local nested human fit progress
+  Method: Actual1336-view human calibration;5source+5subject outer folds,3innerfolds; review required
+  Status: running
+  CPU fit snapshot: running; 0outerfolds; independent review pending
+  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_3class/protocol.json | SHA256 c57181944be2173ac16e5f84ff26b692b6a0ed93eb2718111b6304d4dd76224e
+  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_3class/progress.json | SHA256 577ba5075d4d73dc1f0c9b274308385953a8b6058c8830db72176f261efbe83b
+  Limitation: A completed optimizer run is not an independently verified human-fit result.
+  Limitation: Terminal result.json takes precedence over stale progress. No accepted full human fit is implied.
+
+control-intrinsic-human-CV-pending/4class
+  Stage: Local nested human fit progress
+  Method: Actual1336-view human calibration;5source+5subject outer folds,3innerfolds; review required
+  Status: running
+  CPU fit snapshot: running; 0outerfolds; independent review pending
+  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_4class/protocol.json | SHA256 2608ccee37617acd598e7f82058eaea52feb30a175d4875f3f4f842ac7ab05c5
+  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_4class/progress.json | SHA256 3c98741f5ac0b503098c1ea9ffd2db266bc599a531a76039111aa36a8677e381
+  Limitation: A completed optimizer run is not an independently verified human-fit result.
+  Limitation: Terminal result.json takes precedence over stale progress. No accepted full human fit is implied.
+
 K3-component-contrasts
   Stage: Descriptive component contrasts
   Method: Six fixed registered views on the same150noisy native paths plus saved nested source-CV outcome; no new fitting or nomination
@@ -338,56 +358,60 @@ historical-K4-R10-choice-variability
 20261031t201300z-intrimg-3o-v1
   Stage: Control-qualified Wang intrinsic image screen
   Method: Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits
-  Status: RUNNING
-  Execution: RUNNING; yasharrs / yasharrs/wang-intrinsic-images-3c-original-intrimg-3o-v1; native verification/human fitting pending
+  Status: native_verified_human_fit_pending
+  Execution: native_verified_human_fit_pending; yasharrs / yasharrs/wang-intrinsic-images-3c-original-intrimg-3o-v1; native verification complete, local human comparison pending
   Coverage planned: 4settings, 600image paths; R1, not R10
-  Captured progress: 32/48batches; intrinsic_search at 2026-11-01T09:31:55.799500+00:00
-  Fresh measured GPU snapshot: GPU0 0%, GPU1 0% at 2026-11-01T09:31:51.659469+00:00
+  Captured progress: 47/48batches; intrinsic_search at 2026-11-01T09:39:46.145239+00:00
+  Fresh exact-version GPU utilization unavailable; assignment or RUNNING is not utilization evidence
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-intrimg-3o-v1/jobs_manifest.json | SHA256 04d73a712abbeb77ca1a3a510abc8f82c1f72aa5b4edb1deb103ff7cf90aa8da
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3o-v1/deployment.json | SHA256 238db492d162eb069ef641aac48b7b87d9ec9c47b8141e1d98a5179d1203819f
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3o-v1/artifact_backups/wang-intrinsic-images-3c-original/820d93ca48d7/v1/live-log.json | SHA256 438f26863a8cabee45d9569db99ad355f7c990fec417be4e00caa4758911264f
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3o-v1/deployment.json | SHA256 269911b0679b7eca6eab0ed7cec86972bb225ca3228c53932930c9e05350c941
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3o-v1/artifact_backups/wang-intrinsic-images-3c-original/820d93ca48d7/v1/live-log.json | SHA256 0eae6d582fbfd920f1063b71b99596edfaf637a31d3098a364bdb42134fe17e2
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3o-v1/verified_01/comparison.json | SHA256 57518fb7cbaf6b60a0ae031f934992b534e608408d6b4afbb7600ec248d0af18
   Limitation: RUNNING/COMPLETE denotes execution only; native verification and local human fitting remain separate.
   Limitation: R1 subset screening, no newly trained SNN or R10 confirmation. No human observations are uploaded.
 
 20261031t201300z-intrimg-3t-v1
   Stage: Control-qualified Wang intrinsic image screen
   Method: Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits
-  Status: RUNNING
-  Execution: RUNNING; yshahir / yshahir/wang-intrinsic-images-3c-trained-intrimg-3t-v1; native verification/human fitting pending
+  Status: native_verified_human_fit_pending
+  Execution: native_verified_human_fit_pending; yshahir / yshahir/wang-intrinsic-images-3c-trained-intrimg-3t-v1; native verification complete, local human comparison pending
   Coverage planned: 4settings, 600image paths; R1, not R10
-  Captured progress: 31/48batches; intrinsic_search at 2026-11-01T09:31:55.645297+00:00
-  Fresh measured GPU snapshot: GPU0 84%, GPU1 0% at 2026-11-01T09:31:52.216451+00:00
+  Captured progress: 47/48batches; intrinsic_search at 2026-11-01T09:40:26.097234+00:00
+  Fresh exact-version GPU utilization unavailable; assignment or RUNNING is not utilization evidence
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-intrimg-3t-v1/jobs_manifest.json | SHA256 46b9f9182f60123104b2b4f715b5424bebaa9d0955b8acd34f0996ab1838fa4d
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3t-v1/deployment.json | SHA256 43e73995ce04b0da2f06ca4f1712a2adc3c093fdf63bbfe35075b61d19cf6494
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3t-v1/artifact_backups/wang-intrinsic-images-3c-trained/53f31441013f/v1/live-log.json | SHA256 b47bf6e8fe4af4e968d5d92c3c9542ff4ac3db4ff2a440a1acb24c3b1dd30cbe
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3t-v1/deployment.json | SHA256 acd14fb6c2851d12fa15d8c34b5ba38ef41ed23834c86b889cf794287fa7e180
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3t-v1/artifact_backups/wang-intrinsic-images-3c-trained/53f31441013f/v1/live-log.json | SHA256 772a5d8c739789bcc9a39e91613f0850cbd506c1ce015fd401d698820c9a5333
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3t-v1/verified_01/comparison.json | SHA256 5e2fc4462510fee5efdcfb3b324382c486f34e16568b8e68f9f0b6941100ab9c
   Limitation: RUNNING/COMPLETE denotes execution only; native verification and local human fitting remain separate.
   Limitation: R1 subset screening, no newly trained SNN or R10 confirmation. No human observations are uploaded.
 
 20261031t201300z-intrimg-4o-v1
   Stage: Control-qualified Wang intrinsic image screen
   Method: Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits
-  Status: RUNNING
-  Execution: RUNNING; yasharrshahir / yasharrshahir/wang-intrinsic-images-4c-original-intrimg-4o-v1; native verification/human fitting pending
+  Status: native_verified_human_fit_pending
+  Execution: native_verified_human_fit_pending; yasharrshahir / yasharrshahir/wang-intrinsic-images-4c-original-intrimg-4o-v1; native verification complete, local human comparison pending
   Coverage planned: 4settings, 800image paths; R1, not R10
-  Captured progress: 29/48batches; intrinsic_search at 2026-11-01T09:31:23.512048+00:00
-  Fresh measured GPU snapshot: GPU0 85%, GPU1 0% at 2026-11-01T09:31:27.170881+00:00
+  Captured progress: 47/48batches; intrinsic_search at 2026-11-01T09:40:33.888643+00:00
+  Fresh exact-version GPU utilization unavailable; assignment or RUNNING is not utilization evidence
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-intrimg-4o-v1/jobs_manifest.json | SHA256 c3e13a5633d577ba30590bdeb473c6449b40edd2d1ee2f26c82db8650b12a000
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4o-v1/deployment.json | SHA256 b93a03158087f26c43f49edbf01e3894863c5e2b5268e20dd3ca78c2e5a95d81
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4o-v1/artifact_backups/wang-intrinsic-images-4c-original/65685b486ea2/v1/live-log.json | SHA256 58b1b61037876394f45196271b90aeb13e3a18e412ab631281ec7e0f07f14d2e
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4o-v1/deployment.json | SHA256 0e28e517318a157d1c0ed24364dfe0ee6a56ce6b69b781a7d4c1e55b0541402d
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4o-v1/artifact_backups/wang-intrinsic-images-4c-original/65685b486ea2/v1/live-log.json | SHA256 9f5ae9f7bc95e43c4912d7567279253106a56d96795f196359411525f6611cea
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4o-v1/verified_01/comparison.json | SHA256 499aea85a8cc102d2e8006ee98768c3325f9bd499150cf8958f0eaafda351b03
   Limitation: RUNNING/COMPLETE denotes execution only; native verification and local human fitting remain separate.
   Limitation: R1 subset screening, no newly trained SNN or R10 confirmation. No human observations are uploaded.
 
 20261031t201300z-intrimg-4t-v1
   Stage: Control-qualified Wang intrinsic image screen
   Method: Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits
-  Status: RUNNING
-  Execution: RUNNING; aahm18766 / aahm18766/wang-intrinsic-images-4c-trained-intrimg-4t-v1; native verification/human fitting pending
+  Status: native_verified_human_fit_pending
+  Execution: native_verified_human_fit_pending; aahm18766 / aahm18766/wang-intrinsic-images-4c-trained-intrimg-4t-v1; native verification complete, local human comparison pending
   Coverage planned: 4settings, 800image paths; R1, not R10
-  Captured progress: 32/48batches; intrinsic_search at 2026-11-01T09:32:09.494575+00:00
-  Fresh measured GPU snapshot: GPU0 85%, GPU1 0% at 2026-11-01T09:32:12.390550+00:00
+  Captured progress: 47/48batches; intrinsic_search at 2026-11-01T09:40:09.888275+00:00
+  Fresh exact-version GPU utilization unavailable; assignment or RUNNING is not utilization evidence
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-intrimg-4t-v1/jobs_manifest.json | SHA256 45ff3da4ef6774b4f4d00efe4ae07b1ca556d6b3fc459377c24e7931d68fb7fe
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4t-v1/deployment.json | SHA256 737f502333dfc261f868645f69c66279c9d4dbba40351a8a1fd1dab103489aa6
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4t-v1/artifact_backups/wang-intrinsic-images-4c-trained/a0b02d64b59e/v1/live-log.json | SHA256 90aa208409bab359cd2acf8329171b3ee8fae65e3385da835feaeb0571faf02a
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4t-v1/deployment.json | SHA256 1b426d6375cf47f9b9888d98b4781f6fb81c7272f471cdcb21722f3d8d66eed6
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4t-v1/artifact_backups/wang-intrinsic-images-4c-trained/a0b02d64b59e/v1/live-log.json | SHA256 5ddea21552572c52a636bd7cd4a00696dc17ef2ae53f69236355a3e24c1c2a4b
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4t-v1/verified_01/comparison.json | SHA256 8cc3f099f7421dfaee6bee976458e1c9803af89e3c6348520e8dd18ac22a9d56
   Limitation: RUNNING/COMPLETE denotes execution only; native verification and local human fitting remain separate.
   Limitation: R1 subset screening, no newly trained SNN or R10 confirmation. No human observations are uploaded.
 
@@ -403,14 +427,18 @@ prospective-empirical-response-clock-offset
 20261031t201300z-sg-stdp-3c-v1
   Stage: Matched Conv3 SG / class-modulated STDP pilot
   Method: Same original physical K3 parent, fixed Conv1/2, thresholds, masks and presentations; global surrogate backprop versus existing class-modulated k8 STDP
-  Status: RUNNING
-  Execution: RUNNING; ibrainbytes / ibrainbytes/snn-paired-sg-stdp-3c-sg-stdp-3c-v1; training outcomes not yet verified; human fit pending
-  Captured matched progress: training_diagnostic; pairs 0 at 2026-11-01T09:32:17.725984+00:00
-  Fresh measured GPU snapshot: GPU0 31%, GPU1 0% at 2026-11-01T09:32:17.388875+00:00
+  Status: verified_artifacts_and_physical_inference
+  Execution: verified_artifacts_and_physical_inference; ibrainbytes / ibrainbytes/snn-paired-sg-stdp-3c-sg-stdp-3c-v1; training outcomes not yet verified; human fit pending
+  Captured matched progress: training_diagnostic; pairs 1794 at 2026-11-01T09:45:11.417134+00:00
+  Fresh exact-version GPU utilization unavailable
+  Physical checkpoints/order/counters verified:1794paired inputs,2epochs; visual diagnostic scores still require independent recomputation
+  Reported TRAIN-only sg nomination: epoch 1; noisy balanced accuracy 45.51%; no connected/human fit claim
+  Reported TRAIN-only stdp nomination: epoch 1; noisy balanced accuracy 48.80%; no connected/human fit claim
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-sg-stdp-3c-v1/jobs_manifest.json | SHA256 4887d8e5fc38fb2cadb011b66dce6dd0abd82a3fa903384c2c0a1ee5cbfac4f1
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-sg-stdp-3c-v1/deployment.json | SHA256 09d3d9c2d9d0234941959db968c98217826013a3fc4a24096c3d5e80fc4423a8
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-sg-stdp-3c-v1/artifact_backups/snn-paired-sg-stdp-3c/865cca4fb653/v1/live-log.json | SHA256 6319db6f31b7626df601da05b358702d8f55e7a86125670bbfede9499ea2b0c6
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-sg-stdp-3c-v1/deployment.json | SHA256 483cdff17a843d6f88a753bf56a6e7614358a6b3439394e5370c03616cb5f455
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-sg-stdp-3c-v1/artifact_backups/snn-paired-sg-stdp-3c/865cca4fb653/v1/live-log.json | SHA256 c1199f2042ab0d3a40d8dd55a11be88ba99a50b9262ec1b962352b00a3a0dd2e
   Evidence: work/kaggle_project_access_20261031/paired_sg_stdp_01/summary_notebooks.json | SHA256 dd17420a247a06eb66fa81c524ffe0592ff3a2485f18bb59e6040e2538f0ae6c
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-sg-stdp-3c-v1/learning_review_01/comparison.json | SHA256 d021520e3cbba6920623dab567b3844bfda24bfd18808703b7a42fec3023c21f
   Limitation: Submitted/RUNNING is an execution state, not a completed training result or improved human fit.
   Limitation: Only fresh <=90s exact-version nvidia-smi samples represent measured current GPU utilization; assignment alone does not.
   Limitation: Diagnostic teacher head is not Wang input. Visual-TRAIN checkpoint nomination still requires downstream neural/human validation.

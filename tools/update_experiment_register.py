@@ -74,7 +74,8 @@ def matched_human_entries(root):
     """Only independently reviewed results, bound to their completed fit/bank."""
     entries=[]
     families=(('matched_case_human','verified_nested_matched_frozen_SNN_Wang_human_review_v1','matched-case-human-CV/',496),
-              ('gap_integral_readout','verified_nested_gap_integral_matched_human_review_v1','gap-integral-human-CV-verified/',880))
+              ('gap_integral_readout','verified_nested_gap_integral_matched_human_review_v1','gap-integral-human-CV-verified/',880),
+              ('control_image_human_comparison','verified_nested_control_qualified_intrinsic_human_review_v1','control-intrinsic-human-CV-verified/',1336))
     for family,schema,prefix,view_count in families:
       base=root/family
       for task in ('3class','4class'):
@@ -99,7 +100,8 @@ def matched_human_entries(root):
             results['selected_case_outer_fold_counts']=dict(Counter(s['snn_case'] for s in value['selections']))
             results['task']=task;results['figures']=value.get('figures',{})
             entries.append(dict(id=prefix+task,stage='Full Wang / human comparison',
-                method=f'Historical linear reference versus3frozen SNN cases x5physical Wang settings;{view_count}registered policies;5source+5subject outer folds,3inner folds',
+                method=(f'Historical880-policy parent plus8actual control-qualified intrinsic/gain cases;{view_count}policies;5source+5subject outer folds,3inner folds' if view_count==1336 else
+                        f'Historical linear reference versus3frozen SNN cases x5physical Wang settings;{view_count}registered policies;5source+5subject outer folds,3inner folds'),
                 status='independently_verified_internal_R1',results=results,
                 evidence=[evidence(path),evidence(fit_path),evidence(bank)],
                 limitations=['R1 and150/200noisy images are screening coverage, not full-stimulus or new-population acceptance.',
@@ -255,22 +257,26 @@ def gap_integral_entries(root):
 
 def current_local_fit_entries(root):
     """Expose completed-but-unreviewed fits instead of stale running records."""
-    entries=[];base=root/'matched_case_human'
-    for task in ('3class','4class'):
+    entries=[]
+    for family,count,prefix,schema in [
+        ('matched_case_human',496,'matched-case-human-CV-pending/','verified_nested_matched_frozen_SNN_Wang_human_review_v1'),
+        ('control_image_human_comparison',1336,'control-intrinsic-human-CV-pending/','verified_nested_control_qualified_intrinsic_human_review_v1')]:
+      base=root/family
+      for task in ('3class','4class'):
         folder=base/('fit_'+task);result=folder/'result.json';progress=folder/'progress.json';protocol=folder/'protocol.json'
         if not protocol.exists():continue
-        reviewed=result.exists() and any(read(p).get('status')=='verified' and
+        reviewed=result.exists() and any(read(p).get('status')=='verified' and read(p).get('schema')==schema and
             read(p).get('proof',{}).get('fit_result_sha256')==evidence(result)['sha256'] for p in base.glob('review_'+task+'*/comparison.json'))
         if reviewed:continue
         value=read(result) if result.exists() else read(progress) if progress.exists() else {}
         files=[evidence(protocol)]+([evidence(result)] if result.exists() else [evidence(progress)] if progress.exists() else [])
         complete=value.get('status')=='complete';folds=value.get('folds',[])
-        entries.append(dict(id='matched-case-human-CV-pending/'+task,stage='Local nested human fit progress',
-            method='Existing496-view matched-case human calibration;5source+5subject outer folds,3innerfolds; review required',
+        entries.append(dict(id=prefix+task,stage='Local nested human fit progress',
+            method=f'Actual{count}-view human calibration;5source+5subject outer folds,3innerfolds; review required',
             status='fit_complete_review_pending' if complete else value.get('status','not_recorded'),
             results=dict(task=task,fit_complete=complete,completed_outer_folds=len(folds),actual_current_fit_wall_seconds=value.get('wall_seconds'),
                 independent_review_pending=True,process_liveness_verified=False,full_human_fit_acceptance_met=False,
-                progress={k:value[k] for k in ('status','phase','grouping','fold') if k in value}),
+                progress={k:value[k] for k in ('status','phase','grouping','fold','elapsed_seconds','remaining_seconds') if k in value}),
             evidence=files,limitations=['A completed optimizer run is not an independently verified human-fit result.',
                 'Terminal result.json takes precedence over stale progress. No accepted full human fit is implied.']))
     return entries
@@ -289,6 +295,15 @@ def intrinsic_image_entries(root):
         status=saved.get('status','prepared_not_submitted')
         if status=='COMPLETE':status='complete_pending_independent_native_verification'
         signals,signal_files=captured_worker_signals(job,state_path,saved)
+        proof_path=state_path.parent/'verified_01/comparison.json';native_proof=None
+        if proof_path.exists():
+            native_proof=read(proof_path)
+            if (native_proof.get('schema')!='case_control_feasible_images_verified_bank_v1' or native_proof.get('status')!='verified'
+                    or native_proof.get('jobs_manifest_sha256')!=evidence(path)['sha256']
+                    or native_proof.get('deployment_sha256')!=evidence(state_path)['sha256']
+                    or native_proof.get('collector_sha256')!=evidence(ROOT/'tools/collect_case_control_images.py')['sha256']):
+                raise ValueError('Intrinsic image native verification binding changed')
+            status='native_verified_human_fit_pending'
         entries.append(dict(id=manifest['run_id'],stage='Control-qualified Wang intrinsic image screen',
             method='Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits',
             status=status,results=dict(task=item['task'],snn_case=job['snn_case'],account=job['account'],ref=job['kernel_slug'],
@@ -297,8 +312,9 @@ def intrinsic_image_entries(root):
                 varied_intrinsic_dimensions=job['varied_intrinsic_dimensions'],varied_sensory_dimensions=job['varied_sensory_dimensions'],
                 snn_identity=job['snn_case_identity'],source_bundle_sha256=job['bundle_sha256'],native_plan_sha256=plan['plan_sha256'],
                 per_notebook_cap_seconds=job['wall_seconds'],phase_cap_seconds=job['round_account_budget_seconds'],
-                captured_worker_signals=signals,full_human_fit_acceptance_met=False,scientific_results_pending=True),
-            evidence=[evidence(path)]+([evidence(state_path)] if state_path.exists() else [])+signal_files,
+                captured_worker_signals=signals,full_human_fit_acceptance_met=False,scientific_results_pending=True,
+                native_results_verified=native_proof is not None),
+            evidence=[evidence(path)]+([evidence(state_path)] if state_path.exists() else [])+signal_files+([evidence(proof_path)] if native_proof else []),
             limitations=['RUNNING/COMPLETE denotes execution only; native verification and local human fitting remain separate.',
                 'R1 subset screening, no newly trained SNN or R10 confirmation. No human observations are uploaded.']))
     return entries
@@ -340,6 +356,27 @@ def paired_sg_entries():
                 files.append(evidence(access))
             status=saved.get('status','prepared_not_submitted')
             if status=='COMPLETE':status='complete_pending_independent_learning_verification'
+            review_path=state_path.parent/'learning_review_01/comparison.json'
+            if review_path.exists():
+                review=read(review_path);inventory=state_path.parent/'artifact_inventory'/(job['job']+'.json')
+                if (review.get('schema')!='verified_paired_conv3_training_artifacts_v1'
+                        or review.get('status')!='verified_artifacts_and_physical_inference'
+                        or review.get('ref')!=job['kernel_slug'] or review.get('version')!=1
+                        or review.get('jobs_manifest_sha256')!=evidence(path)['sha256']
+                        or review.get('deployment_sha256')!=evidence(state_path)['sha256']
+                        or review.get('inventory_sha256')!=evidence(inventory)['sha256']
+                        or review.get('code_sha256')!=evidence(ROOT/'tools/review_paired_sg_stdp.py')['sha256']
+                        or review.get('completed_pairs')!=1794 or review.get('full_epochs')!=2
+                        or review.get('human_fit_accepted') is not False):
+                    raise ValueError('Paired Conv3 artifact/physical inference review changed')
+                status=review['status'];results.update(training_artifacts_verified=True,
+                    training_diagnostic_scores_independently_recomputed=review['training_diagnostic_scores_independently_recomputed'],
+                    completed_pairs=review['completed_pairs'],full_epochs=2,weights_were_trained=True,
+                    reported_baseline_diagnostic=review['baseline_diagnostic'],
+                    nominated_arms={a:{k:v for k,v in arm.items() if k not in ('checkpoint_path','metadata_path')} for a,arm in review['arms'].items()},
+                    recorded_Torch_version=review['recorded_Torch_version'],audit_Torch_version=review['audit_Torch_version'],
+                    actual_GPU_resume_parity_tested=False)
+                files.append(evidence(review_path))
             entries.append(dict(id=manifest['run_id'],stage='Matched Conv3 SG / class-modulated STDP pilot',
                 method='Same original physical K3 parent, fixed Conv1/2, thresholds, masks and presentations; global surrogate backprop versus existing class-modulated k8 STDP',
                 status=status,results=results,evidence=files,
@@ -663,7 +700,8 @@ def publish(directory):
                 allowance=result['recorded_attempt_allowance_seconds'];allowance_text='unknown' if allowance is None else format(allowance,'g')+'s'
                 lines.append('  Recorded attempt allowance '+allowance_text+'; actual current fit '+str(result.get('actual_current_fit_wall_seconds'))+'s + retained previous fit '+format(result['retained_previous_fit_wall_seconds'],'.3f')+'s; registered cap '+format(result['registered_local_fit_seconds'],'g')+'s')
         elif entry['stage']=='Control-qualified Wang intrinsic image screen':
-            lines.append('  Execution: '+entry['status']+'; '+result['account']+' / '+result['ref']+'; native verification/human fitting pending')
+            lines.append('  Execution: '+entry['status']+'; '+result['account']+' / '+result['ref']+
+                ('; native verification complete, local human comparison pending' if result.get('native_results_verified') else '; native verification/human fitting pending'))
             lines.append('  Coverage planned: '+str(result['coverage']['settings'])+'settings, '+str(result['coverage']['image_trials'])+'image paths; R1, not R10')
             signals=result.get('captured_worker_signals',{});progress=signals.get('progress') or {}
             if 'batches_done' in progress:lines.append('  Captured progress: '+str(progress['batches_done'])+'/'+str(progress.get('batches_total'))+'batches; '+progress.get('phase','unknown')+' at '+str(progress.get('measured_at')))
@@ -678,6 +716,10 @@ def publish(directory):
             if signals.get('gpu_is_fresh'):
                 lines.append('  Fresh measured GPU snapshot: '+', '.join('GPU'+str(g['index'])+' '+str(g['utilization_percent'])+'%' for g in signals['gpu']['gpus'])+' at '+signals['gpu']['measured_at'])
             else:lines.append('  Fresh exact-version GPU utilization unavailable')
+            if result.get('training_artifacts_verified'):
+                lines.append('  Physical checkpoints/order/counters verified:1794paired inputs,2epochs; visual diagnostic scores still require independent recomputation')
+                for arm,v in result['nominated_arms'].items():
+                    lines.append('  Reported TRAIN-only '+arm+' nomination: epoch '+str(v['epoch'])+'; noisy balanced accuracy '+format(100*v['noisy_diagnostic_key'][0],'.2f')+'%; no connected/human fit claim')
         elif entry['id']=='K3-component-contrasts':
             for v in result['fixed_views']:
                 lines.append('  Diagnostic '+v['id']+': '+str(v['metrics']['correct'])+'/150 ='+format(100*v['metrics']['accuracy'],'.2f')+'%; physical total mean input '+format(v['mean_physical_input_total_hz'],'.3f')+'Hz')
