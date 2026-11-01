@@ -1,5 +1,5 @@
 {
-  "schema": "pooled_human_fit_goal_v3",
+  "schema": "pooled_human_fit_goal_v4",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
@@ -17,7 +17,7 @@
     "definition_revision_requested_by_user": true,
     "display_note": "Detailed project Goal revised at the referenced path. Application Goal remains paused with its existing objective text; no text-edit capability is available in the Goal API."
   },
-  "objective": "برازش و اعتبارسنجی مدل متصل SNN–Wang سه‌کلاسه و چهارکلاسه به رفتار pooled همان۲۰ نفر در هر مسئله، با پوشش تمام۲۵٬۲۰۰ مشاهده و پذیرش جداگانهٔ انتخاب، میانگینDT، میانگینRT و میانگین اطمینان؛ تعیین نقش اتصال، عدم‌قطعیت شواهد، دینامیک تصمیم و گزارش حرکتی در این برازش و تهیهٔ بستهٔ مقالهٔ قابل‌ارسال به ژورنال معتبر. Histogram matching با نگاشت پارامتری مقایسه شود؛ SNN و ونگ کامل ابتدا ثابت بمانند و تغییر آن‌ها فقط براساس محل شکست باشد.",
+  "objective": "برازش و اعتبارسنجی مدل متصل SNN–Wang سه‌کلاسه و چهارکلاسه به رفتار pooled همان۲۰ نفر در هر مسئله، با ردیابی تمام۲۵٬۲۰۰ مشاهده و پذیرش جداگانهٔ انتخاب، میانگینDT، میانگینRT و میانگین اطمینان. پیش‌پردازش مستند و معتبر دادهٔ سابجکت‌ها برای بهبود برازش مجاز است. ابتدا اتصال،ورودی،خوانش و گزارش حرکتی با SNN و مدار کامل ثابت اصلاح شوند؛ تغییر بینایی یا مدار براساس محل شکست باشد. Histogram matching با نگاشت پارامتری مقایسه شود. هدف شامل آماده‌سازی مقاله نیست.",
   "scope": {
     "tasks": {
       "3class": {
@@ -49,9 +49,10 @@
     "clean_images": "Vision quality and numerical controls, not substitutes for presented human stimuli.",
     "population_claim": "Final all-20 refit reconstructs this cohort. Do not describe it as prediction in a new independent population.",
     "per_task_parameters": "Separate task parameters; within each task shared across classes and noise unless a separately registered subject-heterogeneity control is justified.",
-    "missing_data": "Flag invalid/missing observations and report usable counts per endpoint; do not impute responses or silently delete conventional RT outliers.",
+    "missing_data": "Track all raw rows with endpoint-specific validity flags and explicit usable/excluded counts. No fabricated missing choices, times or confidence; missing trajectory/confidence does not automatically invalidate other valid outcomes.",
     "clocks": "Audit timer origins and historical provenance. Neural time is not directly human DT/RT; RT-DT and empirical offsets are not identified physiological nondecision time.",
-    "bias_target": "Reproduce supported human response biases, rather than forcing equal class response frequencies. Excess model bias must be distinguished from real cohort bias."
+    "bias_target": "Reproduce supported human response biases, rather than forcing equal class response frequencies. Excess model bias must be distinguished from real cohort bias.",
+    "human_preprocessing_authorization": "User explicitly permits preprocessing subject data to improve fit insofar as scientific validity is preserved. This permits justified data-quality pipelines, not modifying target behavior to force agreement with the model."
   },
   "persistent_context": {
     "literature": "research/LITERATURE_HUMAN_FIT.json",
@@ -96,14 +97,14 @@
       "Readout views, Sobol samples and replay/parity paths are not independent neural repetitions.",
       "Different three/four-class training histories prevent attributing score differences solely to number of choices."
     ],
-    "final_completion": "Both tasks cover all usable observations/presented stimuli and pass each preregistered pooled primary endpoint with adequate actual neural-repeat confirmation and fair control comparisons. Deliver verified artifacts plus the manuscript-ready scientific package, and explicitly report secondary/mechanistic failures. Do not claim journal acceptance or new-population validation.",
+    "final_completion": "Both tasks cover all valid observations/presented stimuli from the retained25200-row cohort and pass each preregistered pooled primary endpoint with adequate actual neural-repeat confirmation and fair control comparisons. Deliver a verified reproducible fitting/data-preprocessing package, report excluded records and secondary/mechanistic failures explicitly. No manuscript preparation is required.",
     "if_unmet": "Preserve the best valid result and identify the limiting mechanism. Record incomplete or failed acceptance; never declare the research Goal achieved because a run completed or budget expired.",
-    "publication_readiness": "Scientific completion includes a reproducible manuscript-ready package and appropriately bounded claims. Journal acceptance/submission is a later external action, not a guaranteed completion condition."
+    "preprocessing_validity": "Document every raw-to-derived correction, endpoint mask and training-only learned rule; show minimal-cleaning versus proposed-pipeline sensitivity. A better fit caused solely by unexplained outcome deletion/target manipulation is not success."
   },
   "stages": [
     {
       "id": 1,
-      "name": "تثبیت داده معیار و مرجع",
+      "name": "تثبیت داده و پیش‌پردازش معتبر معیار و مرجع",
       "status": "planned",
       "actions": [
         "Reconcile the full 10800+14400 trial table, selected cohorts, class orders, sources, noise/JPEG history, timer definitions, missing fields and source hashes.",
@@ -112,7 +113,9 @@
         "Report historical reference and current best on identical available data; distinguish restricted R1 screens from future full-coverage confirmation.",
         "Register the confidence score, common task-level map, deterministic weighted CDF rules, same-path parametric comparator and calibration-aware validation before new search.",
         "Audit human trajectory fields, chronology and compatible historical timer/click/confidence semantics before introducing movement-level interpretations.",
-        "Preregister the publication-facing hypotheses, primary pooled acceptance, ablations and behavioral-noise holdout labels; retain all previous adaptive-use limitations."
+        "Preregister the scientific hypotheses, primary pooled acceptance, ablations and behavioral-noise holdout labels; retain all previous adaptive-use limitations.",
+        "Build documented minimal-cleaning and scientifically justified optional preprocessing pipelines with immutable raw files and endpoint-specific reasons; retain genuine errors/bias and report all25200rows.",
+        "Select any data-estimated preprocessing thresholds/pipeline inside training/inner validation only, preserving arithmetic time/confidence targets and cohort/source groups."
       ],
       "exit": "Auditable protocol, source/subject folds, endpoint definitions, reference/control identities and cost ledger are frozen."
     },
@@ -153,7 +156,8 @@
         "Compare staged choice/time optimization thenconfidence calibration against the existing method within the same total local budget; final acceptance still requires all four outputs.",
         "If trajectory quality/provenance supports it, compare decision-fixed-before-movement against continuing competition plus a low-parameter report layer; no observed held-out response/trajectory enters predictions.",
         "Audit subject/block and original chronological response bias; treat partial-pooling/criterion-state controls as separately registered and distinct from sensory noise.",
-        "Perform registered behavioral leave-one-noise-level-out checks with independent source groups; do not claim unseen visual corruption or a fresh final test from reused stimuli."
+        "Perform registered behavioral leave-one-noise-level-out checks with independent source groups; do not claim unseen visual corruption or a fresh final test from reused stimuli.",
+        "Report fit changes from data-quality correction separately from model changes; compare all candidate/control models on identical valid outcomes and show minimal-cleaning sensitivity."
       ],
       "exit": "Each task has a validated selected configuration, or a clear endpoint-specific failure with evidence guiding stage4."
     },
@@ -173,7 +177,7 @@
     },
     {
       "id": 5,
-      "name": "تأیید مدل منتخب تحویل و گزارش محدودیت ها",
+      "name": "تأیید مدل منتخب و تحویل نتایج برازش",
       "status": "planned",
       "actions": [
         "Freeze one final SNN/connector/circuit/readout specification per task before confirmation. Refit its group observation layer on all selected20 subjects only after validation/selection.",
@@ -182,11 +186,10 @@
         "Report pooled acceptance separately from source/subject validation, image-level adequacy and mechanistic identification. Full-cohort refit is descriptive pooled reconstruction.",
         "Deliver primary/secondary plots, confusion matrices, correct/error time-confidence results, uncertainty, all Conv1-3 and resume/optimizer/RNG states, mappings, fitting parameters, predictions, activities, caches, code, protocol and logs.",
         "Download every available published output, hash verify it and list explicit inaccessible/unpublished limitations. Preserve poor or partial results without automatic budget resets or retries.",
-        "Deliver a manuscript-ready comparison that identifies which interventions improve each endpoint, includes matched decision comparators/ablations and preserves unsuccessful results.",
         "Recommend an optional small prospective duration/mask experiment only as a separately agreed next study; do not silently require fresh subjects for the current pooled-cohort Goal.",
-        "Keep manuscript readiness, accepted pooled fit, image-level/mechanistic adequacy and eventual journal publication as separate report statuses."
+        "Deliver the original-to-preprocessed row/endpoint audit, pipeline settings, hashes, before/after curves and sensitivity results; manuscript drafting/submission is outside this Goal."
       ],
-      "exit": "Full coverage, separately accepted primary endpoints, confirmed selected models, complete preserved artifacts and a candid final report."
+      "exit": "Full valid-data coverage, separately accepted primary endpoints, confirmed selected models and preserved reproducible fitting/preprocessing outputs; no article preparation."
     }
   ],
   "parallel_execution": {
@@ -238,7 +241,7 @@
     "snapshot_policy": "Recompute from actual common ledgers before scheduling. Definition of a new Goal, family, timestamp or account role does not reset costs.",
     "exhaustion": "Preserve an explicit incomplete result; any budget extension requires the user's authorization.",
     "submissions_this_turn": 0,
-    "execution_status": "Paused. Goal/document revision only; no new fitting/training/GPU submission, no budget reset and no new-data collection.",
+    "execution_status": "Paused. Goal/document revision only; no data preprocessing/fitting/training/GPU submission or budget reset.",
     "retained_cost_ledger_sha256": "c572afe9495e9a5ae229feb9a86851779b813e7d52f9ee83142dfce5875a2c4e"
   },
   "provenance_and_records": {
@@ -246,15 +249,16 @@
     "literature_use": "Keep paper findings separate from project hypotheses and actual tested outcomes. The added-noise benefit and serial-accumulation failure are unproven hypotheses.",
     "checkpoint_warning": "The latest matched paired STDP improved selected vision/Wang diagnostics, but its expanded human-fit family did not beat the retained best. SG is not a proven winner.",
     "logs": "Log progress/timeouts/convergence and save after each candidate/fold/batch. Retain failed/incomplete attempts; no silent selection by TEST.",
-    "restart": "After interruption validate exact source/version and resume hashes before reusing outputs."
+    "restart": "After interruption validate exact source/version and resume hashes before reusing outputs.",
+    "preprocessing": "Preserve immutable originals and per-row/per-endpoint correction/exclusion reasons, pipeline version, train-only learned rules, hashes and sensitivity comparisons."
   },
-  "next_action": "On user resume: validate full human cohort/trajectories/provenance and remaining budgets, freeze pooled acceptance/calibration and new matched controls, then prioritize inexpensive existing-data checks and temporal-bridge experiments.",
-  "revision": 3,
+  "next_action": "On user resume: audit complete cohort/task clocks and trajectory quality; prepare minimum-cleaning plus justified preprocessing alternatives, freeze endpoint margins/folds/calibration rules and revalidate current budgets before temporal-bridge/model fitting.",
+  "revision": 4,
   "revision_date": "2026-11-01",
   "supersedes": {
-    "revision": 2,
-    "sha256": "ce604a0871fb5c36107ae06bdcf452e5632a4939ba0f0d7ec73fb781df4ae494",
-    "archive": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\goal_definition_history\\HUMAN_FIT_GOAL_20261101_v2.json",
+    "revision": 3,
+    "sha256": "cc45301cad0cfbbe37bffc6f4313bdc0b0896cf2f367d09273e593b7d6235b65",
+    "archive": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\goal_definition_history\\HUMAN_FIT_GOAL_20261101_v3.json",
     "old_results_relabelled": false
   },
   "confidence_calibration": {
@@ -285,11 +289,10 @@
     "timing_hypotheses": "Concurrent, short-delay and continued post-decision readouts are task-dependent competitors; do not assume confidence is always strictly serial orRT-DT is its accumulation interval."
   },
   "revision_summary": [
-    "Add movement/report dynamics and strict held-out leakage guards.",
-    "Add fair same-evidence decision comparators and staged fitting with joint acceptance.",
-    "Add reliability-normalized confidence and task-dependent readout timing.",
-    "Add behavioral-noise holdout and separately authorized optional prospective tests.",
-    "Add publication-ready hypotheses, ablations, reproducibility and bounded claims; preserve all25200 observations, five GPU accounts, historical costs and pause."
+    "Remove all manuscript-preparation deliverables and publication-readiness completion requirements.",
+    "Authorize auditable scientifically valid subject-data preprocessing with immutable raw rows and endpoint-specific masks.",
+    "Permit training-only selection among justified pipelines and require minimal-cleaning sensitivity.",
+    "Preserve all other model/validation/histogram/motor/comparator tasks, full cohort, fiveGPU resources, existing costs and pause."
   ],
   "research_questions": [
     "Does the temporal form of spike evidence, rather than only image classification accuracy, account for choice/time differences?",
@@ -345,37 +348,35 @@
     "optional_future_experiment": "After explicit user agreement on design/data collection/budget, preregister predictions for a small new image-duration/mask or response-pressure manipulation. A pure option-count experiment needs the same/nested object classes and controlled training history.",
     "not_scope_creep": "New participant recruitment or task data collection is optional and separately authorized, not a mandatory condition silently added to the existing25200-observation target."
   },
-  "publication_readiness": {
-    "aim": "Prepare a reproducible manuscript package suitable for a reputable computational/neural-modeling journal, with claims matched to evidence. Journal acceptance is not guaranteed or under model execution control.",
-    "central_question": "Which temporal/reliability properties of sensory spike evidence and decision/report dynamics are needed to reproduce pooled multi-alternative human choice,time andconfidence?",
-    "registered_comparisons": [
-      "Temporal bridge instantaneous/leaky/cumulative",
-      "Raw versus reliability-normalized confidence with identical calibration",
-      "Decision fixed before movement versus continuing competition",
-      "FullWang versus simpler decision comparator with matched evidence/calibration"
-    ],
-    "minimum_evidence": [
-      "Separate pooled endpoint acceptance and image-level/mechanistic adequacy.",
-      "Same reference/currentbest/no-image controls and grouped validation.",
-      "One final locked model/task and actual neural repetitions with separate human/neural uncertainty.",
-      "Ablations with paired contrasts/effect estimates and parameter/model recovery where identifying a mechanism.",
-      "Transparent parameter counts, cost/speed and failure/negative-result history.",
-      "Data/task provenance and existing participant/ethics information reported only from real documentation.",
-      "Explicit limitations: different class sets/training histories, historical task uncertainty, adaptive prior TEST use, finite native samples and optional future data."
-    ],
-    "deliverables": [
-      "Manuscript draft with methods/results/discussion and supported abstract",
-      "Main/supplementary figures and captions with clean/noisy and validation/refit distinctions",
-      "Reproducible configurations, code/version hashes, fitting and simulation records, checkpoints and artifact inventories",
-      "Scope-appropriate data/code availability statement and release-ready materials respecting private raw human data"
-    ],
-    "claim_limits": [
-      "Biological inspiration of SNN/Wang does not establish biological learning plausibility of supervised kernel bridges or empirical observation maps.",
-      "Good calibration or highclassification accuracy does not establish a neural mechanism.",
-      "A weak Wang result is reported even if a flexible comparator/calibration fits better."
-    ],
-    "external_actions": "Do not submit manuscripts, publish private data or contact journals/collaborators without explicit instructions. Manuscript readiness and actual journal acceptance are separate statuses."
-  },
   "readable_definition": "research/HUMAN_FIT_GOAL_FINAL_FA.txt",
-  "readable_definition_sha256": "4082350ffb3db7eded05ffc142851e745a406898b89bdfc7199d59918ab03dc6"
+  "readable_definition_sha256": "4108f94f4731aba38cf328192aed54bf0ccb212b21685737834687550ee4481f",
+  "out_of_scope": [
+    "Manuscript drafting, journal selection, submission preparation and article formatting.",
+    "Automatic external publication, sharing private raw human data or contacting journals/collaborators.",
+    "New participant/task data collection without separate user authorization."
+  ],
+  "human_preprocessing": {
+    "authorization": "Allowed by the user; retain scientific validity and auditable raw data.",
+    "raw_preservation": "Original files remain unchanged and hash-verified. Derivative trial tables carry original subject/session/block/trial/source identifiers, reason codes, pipeline version and source hashes.",
+    "cohort": "Retain the selected20subjects/task and trace all25200raw observations. Do not choose/replace people because their behavior fits better. Report each endpoint valid/excluded counts and reasons.",
+    "allowed_corrections": [
+      "Documented seconds/milliseconds and confidence-scale conversions.",
+      "Audited class/noise/source aliases and categorical ordering corrections.",
+      "Confirmed recording/parsing faults and exact accidental duplicate records/files; retain intentional repeated trials.",
+      "Task-grounded validity masks for missing, corrupt, impossible or protocol-violating records.",
+      "Justified robust or trimming alternatives as separately labelled sensitivity pipelines with thresholds/selection learned inside TRAIN.",
+      "Balanced pooling weights and valid trajectory quality/resampling summaries with recorded temporal resolution."
+    ],
+    "timing": "Respect actual timer origins and historical task differences. Do not blindly discard sub150ms times when timing starts after the mask; auditRT<DT against clocks before declaring it invalid. Do not subtract arbitrary delays from observed times to match a neural clock.",
+    "validity_by_endpoint": "Mask invalidDT,RT,C orchoice separately. A missing movement trace is not an invalid validchoice/RT; retain all valid outcomes supported by the source.",
+    "confidence": "Zero and100are valid reports unless source evidence proves a recording error. Do not force human confidence distributions to a target or normalize away genuine person/class/noise differences.",
+    "real_errors": "Incorrect choices, class bias and genuine slow responses are behavior to explain, not automatic exclusion criteria.",
+    "folds": "Externally documented deterministic corrections can be applied consistently. Data-estimated thresholds/scales and selection among scientifically justified pipelines use innerTRAIN only; held-out model residuals never determine exclusions.",
+    "primary_estimands": "Preserve arithmetic meanDT/RT in seconds and meanC on the original0–100scale as primary. Log transformations, medians, trimmed/winsorized means are labelled alternatives and do not silently replace the target.",
+    "pipeline_selection": "Eligible preprocessing pipelines must have task/data-quality justification before fit comparison. Their practical benefit may be assessed inside registered training/inner validation; final performance is assessed on held-out observations.",
+    "sensitivity": "Compare minimal-cleaning baseline with each proposed pipeline: counts, accuracy, means, spread, class/noise curves and fit changes. Use the same pipeline and retained outcomes for all candidate/control models in a comparison.",
+    "model_not_data": "Investigate reporting-style differences with the observation layer/partial-pooling controls before treating genuine behavior as a data defect. No per-evaluation-class/noise warping to improve fit.",
+    "audit_deliverables": "A reproducible preprocessing configuration, row/endpoint reason table, before/after summaries and hashes; distinguish quality correction effects from model improvements.",
+    "this_revision": "Definition only; no human records changed or preprocessing executed while Goal is paused."
+  }
 }
