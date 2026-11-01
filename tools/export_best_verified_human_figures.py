@@ -159,13 +159,13 @@ def export(phase,human_root,output):
             writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
     captions=('Figures 1–2. Best verified internal human–model comparison for each task, defined by the lowest registered mean normalized choice/time/confidence loss among comparable reviewed search families. '
         'Curves are held-out-source predictions pooled across five outer folds; parameter and SNN/readout selections can differ between folds. The fitting comparison also includes five subject-held-out folds. '
-        'The sample contains all20 selected participants on ten source images per class at all five gray-pixel noise levels (3choice:3,000 observations;4choice:4,000). '
-        'Human bands are95% percentile intervals from200 two-way cluster bootstraps of participants and class-balanced source images; all noise versions of a source are sampled together. '
-        'Model curves have one actual full2000-neuron Wang trajectory per image and no neural Monte Carlo uncertainty band. Time and confidence means use unique neural decisions only; ties/no choice remain accuracy errors. '
+        'The sample contains all 20 selected participants on ten source images per class at all five gray-pixel noise levels (three choices: 3,000 observations; four choices: 4,000 observations). '
+        'Human bands are pointwise 95% percentile intervals from 200 two-way cluster bootstraps of participants and class-balanced source images; all noise versions of a source are sampled together. '
+        'Model curves have one actual full 2000-neuron Wang trajectory per image and no neural Monte Carlo uncertainty band. Time and confidence means use unique neural decisions only; ties/no choice remain accuracy errors. '
         'DT/RT are outputs of an empirical report mapping, not direct neural latencies or a physiological decomposition.\n\n'
-        'Figure3. Row-normalized confusion matrices from the same held-out-source predictions; human and model sample sizes differ. Ties/no-choice are explicit columns. '
+        'Figure 3. Row-normalized confusion matrices from the same held-out-source predictions; human and model sample sizes differ. Ties/no-choice are explicit columns. '
         'These are adaptive internal developmental comparisons, not a single locked final model, an independent final population test, or successful joint human-fit acceptance. '
-        'K3 andK4 SNN checkpoints have different training histories; score differences do not isolate the number of choices. '
+        'K3 and K4 SNN checkpoints have different training histories; score differences do not isolate the number of choices. '
         'The family ranking uses the same cohort, folds, observer, loss scales and reproduced historical baseline. Earlier studies with different validation or observation protocols are not ranked by their totals.\n')
     (output/'CAPTIONS.txt').write_text(captions,encoding='utf-8')
     (output/'export_source.py').write_bytes(Path(__file__).read_bytes())

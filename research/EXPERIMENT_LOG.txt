@@ -1,5 +1,5 @@
 RESEARCH EXPERIMENT LOG
-Snapshot: 2026-11-01T13:34:50.899608+00:00
+Snapshot: 2026-11-01T14:08:19.832695+00:00
 Phase: 20261031t201300z
 Human-fit acceptance: NOT ACHIEVED
 Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.
@@ -237,6 +237,24 @@ control-intrinsic-human-CV-verified/4class
   Limitation: Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.
   Limitation: Selected settings may vary by outer fold. Full human-fit acceptance remains false.
 
+paired-learning-human-CV-verified/3class
+  Stage: Full Wang / human comparison
+  Method: Historical1336-policy parent plus SG/class-modulated-STDP x3actual full-Wang settings;1678policies;5source+5subject outer folds,3inner folds
+  Status: independently_verified_internal_R1
+  Human-CV reference: total=0.214746, choice_jsd=0.238861, time_quantile=0.273796, confidence_quantile=0.131580
+  Human-CV selected: total=0.210271, choice_jsd=0.181470, time_quantile=0.293167, confidence_quantile=0.156175
+  Human-human acceptance: {"choice_jsd": false, "confidence_quantile": false, "time_quantile": true}
+  No-image null: total=0.151471, choice_jsd=0.072156, time_quantile=0.271499, confidence_quantile=0.110759
+  Selected minus reference (negative is lower error): total=-0.004475, choice_jsd=-0.057391, time_quantile=0.019370, confidence_quantile=0.024596
+  Selected minus no-image null: total=0.058799, choice_jsd=0.109314, time_quantile=0.021668, confidence_quantile=0.045416
+  Full human-fit acceptance: FALSE; a better choice score or total does not establish acceptance.
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_human_comparison/review_3class_01/comparison.json | SHA256 0f04d9da59da872b41b28bdf2df561f3d6cfb39664ea0260770f0096dcfddf5c
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_human_comparison/fit_3class_02/result.json | SHA256 5c2b52b6b20ba9e41ecc7a4a9d250d07ae1e4bc6a3cf33229227a8d4b999d7de
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_human_comparison/bank_3class/manifest.json | SHA256 75ad288e8388de0245d22c23951f82c9bb74931709692fce23650d72d2e6fa96
+  Limitation: R1 and150/200noisy images are screening coverage, not full-stimulus or new-population acceptance.
+  Limitation: Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.
+  Limitation: Selected settings may vary by outer fold. Full human-fit acceptance remains false.
+
 experimental-and-modeled-timing
   Stage: Experimental timing / model semantics
   Method: Source-bound frame/refresh and actual pertrial onset audit; selected cohort coverage checked separately from all available subjects
@@ -317,16 +335,6 @@ gap-integral-human-CV/4class
   Limitation: Partial fit objectives and progress are not independently verified final heldout scores.
   Limitation: A terminal complete fit still needs independent raw-spike and calibration/selection replay before scientific comparison.
   Limitation: Earlier consumed fitting time remains charged; no hidden budget reset by restarting a local process.
-
-paired-learning-human-CV-pending/3class
-  Stage: Local nested human fit progress
-  Method: Actual1678-view human calibration;5source+5subject outer folds,3innerfolds; review required
-  Status: fit_complete_review_pending
-  CPU fit snapshot: fit_complete_review_pending; 10outerfolds; independent review pending
-  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_human_comparison/fit_3class_02/protocol.json | SHA256 ab6c018e8fbb73011721abdb7e6e19a3126c8ad56f6122a888ca869aa36908a6
-  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_human_comparison/fit_3class_02/result.json | SHA256 5c2b52b6b20ba9e41ecc7a4a9d250d07ae1e4bc6a3cf33229227a8d4b999d7de
-  Limitation: A completed optimizer run is not an independently verified human-fit result.
-  Limitation: Terminal result.json takes precedence over stale progress. No accepted full human fit is implied.
 
 K3-component-contrasts
   Stage: Descriptive component contrasts
