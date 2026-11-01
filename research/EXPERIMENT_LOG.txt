@@ -1,5 +1,5 @@
 RESEARCH EXPERIMENT LOG
-Snapshot: 2026-11-01T08:45:03.319692+00:00
+Snapshot: 2026-11-01T09:17:00.251742+00:00
 Phase: 20261031t201300z
 Human-fit acceptance: NOT ACHIEVED
 Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.
@@ -147,6 +147,24 @@ matched-case-human-CV/3class
   Limitation: Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.
   Limitation: Selected settings may vary by outer fold. Full human-fit acceptance remains false.
 
+gap-integral-human-CV-verified/3class
+  Stage: Full Wang / human comparison
+  Method: Historical linear reference versus3frozen SNN cases x5physical Wang settings;880registered policies;5source+5subject outer folds,3inner folds
+  Status: independently_verified_internal_R1
+  Human-CV reference: total=0.214746, choice_jsd=0.238861, time_quantile=0.273796, confidence_quantile=0.131580
+  Human-CV selected: total=0.202092, choice_jsd=0.179714, time_quantile=0.288269, confidence_quantile=0.138293
+  Human-human acceptance: {"choice_jsd": false, "confidence_quantile": true, "time_quantile": true}
+  No-image null: total=0.151471, choice_jsd=0.072156, time_quantile=0.271499, confidence_quantile=0.110759
+  Selected minus reference (negative is lower error): total=-0.012654, choice_jsd=-0.059147, time_quantile=0.014472, confidence_quantile=0.006713
+  Selected minus no-image null: total=0.050620, choice_jsd=0.107558, time_quantile=0.016770, confidence_quantile=0.027534
+  Full human-fit acceptance: FALSE; a better choice score or total does not establish acceptance.
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/review_3class_01/comparison.json | SHA256 2e0a0b107bcd2f429db49868969d8557b0c97c47c75acf0fe714b8d55c2de5b4
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/fit_3class/result.json | SHA256 c0f2c491e166a2cab71cbd7dc9cdd341ec57524a9e6f418560e1899f69c21f96
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/bank_3class/manifest.json | SHA256 9067222985553414212b8ba966b0c1c32c7a24ba223b0afb934657eda7194986
+  Limitation: R1 and150/200noisy images are screening coverage, not full-stimulus or new-population acceptance.
+  Limitation: Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.
+  Limitation: Selected settings may vary by outer fold. Full human-fit acceptance remains false.
+
 experimental-and-modeled-timing
   Stage: Experimental timing / model semantics
   Method: Source-bound frame/refresh and actual pertrial onset audit; selected cohort coverage checked separately from all available subjects
@@ -195,15 +213,165 @@ gap-integral-bank/3class
 gap-integral-human-CV/3class
   Stage: Local nested human fit progress
   Method: Same5source+5subject outer folds and3inner folds, training-only7parameter observer calibration; candidate selection over eligible old+area views
-  Status: progress_running
-  CPU fit snapshot: progress_running; phase inner_moment_screen; independent review pending
-  Recorded attempt allowance 2250s + retained previous fit 407.672s; registered cap 2700s
+  Status: fit_complete_independent_review_verified
+  CPU fit snapshot: fit_complete_independent_review_verified; 10outerfolds; independent review verified
+  Recorded attempt allowance 2250s; actual current fit 490.359000000004s + retained previous fit 407.672s; registered cap 2700s
   Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/fit_3class/protocol.json | SHA256 c1db1c6c774509cfa3dc3d14219e9689b2a04c8c59ea327006aefe2c790df630
-  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/fit_3class/progress.json | SHA256 0bccafebaf24fc6f7628098ea25e87f3f9aaf933a324ac3ec90f3345d4dd344d
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/fit_3class/result.json | SHA256 c0f2c491e166a2cab71cbd7dc9cdd341ec57524a9e6f418560e1899f69c21f96
   Evidence: work/iterative_human_fit/20261031t201300z/matched_case_human/fit_3class/result.json | SHA256 cc5fc045e8ee35cd34d64bcc0474441552192cd4e89422c0a2db04aacf6e087d
   Limitation: Partial fit objectives and progress are not independently verified final heldout scores.
   Limitation: A terminal complete fit still needs independent raw-spike and calibration/selection replay before scientific comparison.
   Limitation: Earlier consumed fitting time remains charged; no hidden budget reset by restarting a local process.
+
+gap-integral-bank/4class
+  Stage: Raw-spike bank extension / integration
+  Method: Numerically replay all496old views, preserve their dtype/values, derive384new area policies from the same16physical candidates
+  Status: actual_bank_integration_passed
+  Integration passed: 187eligible views, including 84new area views; old496 preserved; not a human-fit score
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/bank_4class/manifest.json | SHA256 83c06cc9561b1b15a69de2fcdf3938f57f4c9d542828d503b7781c16a17f590c
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/bank_4class/integration_validation.json | SHA256 e99e1ffd00e6406d56ba6634755eef548ace3cde0ad2ced3c6fe48613ba51249
+  Limitation: Passing technical controls makes a view eligible; it does not establish a behavioral improvement.
+  Limitation: R1 and subset image coverage remain screening limitations. No independent human-fit acceptance is inferred.
+
+gap-integral-human-CV/4class
+  Stage: Local nested human fit progress
+  Method: Same5source+5subject outer folds and3inner folds, training-only7parameter observer calibration; candidate selection over eligible old+area views
+  Status: fit_complete
+  CPU fit snapshot: fit_complete; 10outerfolds; independent review pending
+  Recorded attempt allowance 1500s; actual current fit 657.0309999999954s + retained previous fit 806.937s; registered cap 2700s
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/fit_4class/protocol.json | SHA256 1d7514cb4011cd7295aff6f2586a1ab060ae24c21dd68c8dcfe091090fdc3b8b
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/fit_4class/result.json | SHA256 b52a688d2275b5cbae57ca810451311f5594a3d43245e8c41a58d5d7e8b2d3d4
+  Evidence: work/iterative_human_fit/20261031t201300z/matched_case_human/fit_4class/result.json | SHA256 0c773a43945b9cc53ce75c205bac8aac6c641ab35675fd692ad93d77a09ab6be
+  Limitation: Partial fit objectives and progress are not independently verified final heldout scores.
+  Limitation: A terminal complete fit still needs independent raw-spike and calibration/selection replay before scientific comparison.
+  Limitation: Earlier consumed fitting time remains charged; no hidden budget reset by restarting a local process.
+
+matched-case-human-CV-pending/4class
+  Stage: Local nested human fit progress
+  Method: Existing496-view matched-case human calibration;5source+5subject outer folds,3innerfolds; review required
+  Status: fit_complete_review_pending
+  CPU fit snapshot: fit_complete_review_pending; 10outerfolds; independent review pending
+  Evidence: work/iterative_human_fit/20261031t201300z/matched_case_human/fit_4class/protocol.json | SHA256 c49b791dd5ab94d3826911bcae91c39dae73c79efd34b8b2521ecf5b6ac28ef5
+  Evidence: work/iterative_human_fit/20261031t201300z/matched_case_human/fit_4class/result.json | SHA256 0c773a43945b9cc53ce75c205bac8aac6c641ab35675fd692ad93d77a09ab6be
+  Limitation: A completed optimizer run is not an independently verified human-fit result.
+  Limitation: Terminal result.json takes precedence over stale progress. No accepted full human fit is implied.
+
+K3-component-contrasts
+  Stage: Descriptive component contrasts
+  Method: Six fixed registered views on the same150noisy native paths plus saved nested source-CV outcome; no new fitting or nomination
+  Status: verified_descriptive_no_nomination
+  Diagnostic reference__legacy-gate075: 62/150 =41.33%; physical total mean input 182.927Hz
+  Diagnostic original__case-baseline__legacy-gate075: 79/150 =52.67%; physical total mean input 128.121Hz
+  Diagnostic original__case-gain__legacy-gate075: 75/150 =50.00%; physical total mean input 256.242Hz
+  Diagnostic original__case-gain__g0.75-h10-d50: 82/150 =54.67%; physical total mean input 256.242Hz
+  Diagnostic physical_initial__case-gain__g0.75-h10-d50: 100/150 =66.67%; physical total mean input 284.510Hz
+  Diagnostic trained__case-gain__g0.75-h10-d50: 103/150 =68.67%; physical total mean input 283.346Hz
+  Primary nested source-CV:84/150=56%; varying models/readouts selected within TRAIN folds, not one final fixed model
+  Evidence: work/iterative_human_fit/20261031t201300z/component_diagnostic_3class_01/comparison.json | SHA256 2db432b98e8bdf4aa98076244e8fcca5d4a53b70c69f10b37d503ce2e58f4dca
+  Limitation: All fixed-view results are descriptive on previously used noisy stimuli. None is a new TEST nomination or a final fitted model.
+  Limitation: The historical reference and current original-case kernel differ in learned mapping, training recipe and spatial representation.
+  Limitation: Nominal gain multiplies connector-scaled evidence; compare saved physical input rates. Different mappings/scales do not imply exact physical rate doubling.
+  Limitation: All six displayed conditions keep wp1.6,inhibition1,1000ms modeledwindow; this particular accuracy gain is not an improvement from changing recurrentWangparameters.
+  Limitation: R1 and150images are insufficient for precise per-image probabilities or full-stimulus acceptance. Accuracy alone is not human choice/time/confidence fit.
+  Limitation: Physical and trained SNN cases use separately refit connectors; these comparisons do not isolate a pure SNN-weight causal effect.
+
+kernel-TRAIN-class-RMS
+  Stage: TRAIN-only fixed class-gain control
+  Method: Reuse20converged outerfold models, class/noise-balanced outerTRAIN RMS gains beta0/.5/1; geometricmean1; no new Ridge fit
+  Status: budget_limited_partial
+  3class/trained: beta0.0 clean/noisy BA 58.645/61.925%, beta0.5 clean/noisy BA 60.071/61.747%, beta1.0 clean/noisy BA 61.052/61.658%
+  4class/trained: beta0.0 clean/noisy BA 88.904/88.463%, beta0.5 clean/noisy BA 88.971/88.703%, beta1.0 clean/noisy BA 88.703/88.944%
+  3class/original: beta0.0 clean/noisy BA 56.595/57.219%, beta0.5 clean/noisy BA 57.219/57.291%, beta1.0 clean/noisy BA 57.398/57.219%
+  4class/original: beta0.0 clean/noisy BA 87.968/88.476%, beta0.5 clean/noisy BA 88.369/88.623%, beta1.0 clean/noisy BA 89.104/88.663%
+  K3 TRAIN-RMS boosts horse and improves clean recall while worsening high-noise horse bias; no calibration nominated
+  Evidence: work/iterative_human_fit/20261031t201300z/kernel_class_gain_TRAIN_audit_01/findings.json | SHA256 a93e568cfc7847519fd6fd78d2cd2b94aa76482e0258485f40beccab885be8d2
+  Limitation: The standard frozen-data reader validates shared chunk metadata; only train_augmented numeric feature rows and labels are used. No TEST arrays are transformed or scored and no raw human observations are loaded.
+  Limitation: Conditional on previously selected SNN checkpoints, preprocessing and kernel hyperparameters; this is not a fresh fully nested training comparison.
+  Limitation: Strength and winner-runner gap are pre-Wang evidence diagnostics, not calibrated human confidence, neural rates or human-fit percentages.
+  Limitation: Two threshold-only cases were not completed within the five-minute budget; no retry performed.
+
+historical-K4-R10-choice-variability
+  Stage: Native versus pooled-human choice variability
+  Method: 200fixednoisyimages;10actualWangpaths versus20humans/image; exacthuman10of20 entropy control, marginalWilson and explicitJeffreys intervals
+  Status: descriptive_complete_no_fit_or_neural_runs
+  reference_locked: native entropy 0.2502bits vs matched human-n10 0.5420bits; unanimous R10 72.5%
+  kernel_locked: native entropy 0.0666bits vs matched human-n10 0.5420bits; unanimous R10 92.0%
+  source_heldout_previously_selected: native entropy 0.1838bits vs matched human-n10 0.5420bits; unanimous R10 79.5%
+  Roshan comparison: Gaussian rate sigma4 before Poisson; empirical500ms input, nondecision318ms, wp1.65, strength51Hz; no extra Gaussian adopted here
+  Evidence: work/iterative_human_fit/20261031t201300z/R10_choice_variability_audit_20261101/summary.json | SHA256 a6bcf9a887b148aeaf7a0579f49e8d0d5b53f5a6ad8a3a832b6122ad9cc54776
+  Evidence: work/iterative_human_fit/20261031t201300z/R10_choice_variability_audit_20261101/verification.json | SHA256 56741e8c2d8d74a4d211206de6bd0469054260120cff998b8266d16c2344d30f
+  Evidence: work/iterative_human_fit/20261031t201300z/R10_choice_variability_audit_20261101/matched_n10_unanimity.json | SHA256 9e86ad9f91f714ab54c2d265258d27adcbf00e6cff992a9802c7a711c7102ed7
+  Limitation: Historical frozenSNN R10 only. No R10 results exist here for the newly trained SNN cases.
+  Limitation: Human entropy pools different people and their heterogeneity, not20within-person repetitions. Excess pooledhuman entropy does not uniquely identify sensory or circuit noise.
+  Limitation: Same exact noisy image is held fixed across neural repeats; this is not resampling grey pixel masks.
+  Limitation: Reference and kernel differ in connector/input/readout settings, so their difference is not a clean intrinsic-noise manipulation.
+  Limitation: Source-heldout selected-policy outcomes are reused conditional internal predictions; this audit does not choose a new policy.
+  Limitation: Native Poisson streams are shared across differentimages/conditions. Views and posterior/bootstrap samples are not new independent neural repetitions.
+  Limitation: Adding independent per-neuron noise, shared sensory rate noise, background fluctuations or between-person parameter heterogeneity are distinct hypotheses; these data alone cannot choose their cause.
+
+20261031t201300z-intrimg-3o-v1
+  Stage: Control-qualified Wang intrinsic image screen
+  Method: Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits
+  Status: RUNNING
+  Execution: RUNNING; yasharrs / yasharrs/wang-intrinsic-images-3c-original-intrimg-3o-v1; native verification/human fitting pending
+  Coverage planned: 4settings, 600image paths; R1, not R10
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-intrimg-3o-v1/jobs_manifest.json | SHA256 04d73a712abbeb77ca1a3a510abc8f82c1f72aa5b4edb1deb103ff7cf90aa8da
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3o-v1/deployment.json | SHA256 546ccb73f2a656ebe6265bf9f82e08aa5938d0ddf34d192c95f749b9fb280a46
+  Limitation: RUNNING/COMPLETE denotes execution only; native verification and local human fitting remain separate.
+  Limitation: R1 subset screening, no newly trained SNN or R10 confirmation. No human observations are uploaded.
+
+20261031t201300z-intrimg-3t-v1
+  Stage: Control-qualified Wang intrinsic image screen
+  Method: Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits
+  Status: RUNNING
+  Execution: RUNNING; yshahir / yshahir/wang-intrinsic-images-3c-trained-intrimg-3t-v1; native verification/human fitting pending
+  Coverage planned: 4settings, 600image paths; R1, not R10
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-intrimg-3t-v1/jobs_manifest.json | SHA256 46b9f9182f60123104b2b4f715b5424bebaa9d0955b8acd34f0996ab1838fa4d
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-3t-v1/deployment.json | SHA256 6667d4c3a04850f197ee6e0866dfc0e17bc256ba0b5311058a679be260262432
+  Limitation: RUNNING/COMPLETE denotes execution only; native verification and local human fitting remain separate.
+  Limitation: R1 subset screening, no newly trained SNN or R10 confirmation. No human observations are uploaded.
+
+20261031t201300z-intrimg-4o-v1
+  Stage: Control-qualified Wang intrinsic image screen
+  Method: Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits
+  Status: RUNNING
+  Execution: RUNNING; yasharrshahir / yasharrshahir/wang-intrinsic-images-4c-original-intrimg-4o-v1; native verification/human fitting pending
+  Coverage planned: 4settings, 800image paths; R1, not R10
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-intrimg-4o-v1/jobs_manifest.json | SHA256 c3e13a5633d577ba30590bdeb473c6449b40edd2d1ee2f26c82db8650b12a000
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4o-v1/deployment.json | SHA256 caa547f095ddf2d33e01d13c9cdd129ecc0e47ade9ff5c0ae8ec979f08758481
+  Limitation: RUNNING/COMPLETE denotes execution only; native verification and local human fitting remain separate.
+  Limitation: R1 subset screening, no newly trained SNN or R10 confirmation. No human observations are uploaded.
+
+20261031t201300z-intrimg-4t-v1
+  Stage: Control-qualified Wang intrinsic image screen
+  Method: Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits
+  Status: RUNNING
+  Execution: RUNNING; aahm18766 / aahm18766/wang-intrinsic-images-4c-trained-intrimg-4t-v1; native verification/human fitting pending
+  Coverage planned: 4settings, 800image paths; R1, not R10
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-intrimg-4t-v1/jobs_manifest.json | SHA256 45ff3da4ef6774b4f4d00efe4ae07b1ca556d6b3fc459377c24e7931d68fb7fe
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-intrimg-4t-v1/deployment.json | SHA256 c5eeec970390ef8a12e217e31f9c7472275665ac9a75eeaeba0886d03850f667
+  Limitation: RUNNING/COMPLETE denotes execution only; native verification and local human fitting remain separate.
+  Limitation: R1 subset screening, no newly trained SNN or R10 confirmation. No human observations are uploaded.
+
+prospective-K3-Conv3-SG-matched-control
+  Stage: Prospective SNN learning control
+  Method: Matched original physical K3 parent; Conv3-only global surrogate backprop versus existing k8 class-modulated STDP; diagnostic bias-free teacher
+  Status: prospective_code_only_not_run
+  Prospective source only; no new real-data training, fitting or remote execution result
+  Evidence: Multichoice_model/vision/surrogate_conv3.py | SHA256 98661e873aabf6261150d5e6ebea0e3124ab96cc1d5af37a280d469bd43303de
+  Evidence: Multichoice_model/vision/paired_sg_stdp_training.py | SHA256 d87d5fb76b5d894975e9539ad42616c03088a963b999ec1bd0d2afabf70c635d
+  Evidence: Multichoice_model/tools/prepare_paired_sg_stdp_pilot.py | SHA256 54f01cbe68c186b826554e505efb6daee0d117d4fc904f63fa8b051222cff7cb
+  Limitation: Prospective code and synthetic acceptance checks are not new SNN training results.
+  Limitation: No claim of higher visual accuracy or improved human fitting. Job preparation/submission requires its own explicit recorded transition.
+
+prospective-empirical-response-clock-offset
+  Stage: Prospective observation calibration
+  Method: Separate8parameter observer with empirical t0 plus audited cue-delay correction after latency rescaling; preserved legacy7parameter family unchanged
+  Status: prospective_code_only_not_fitted
+  Prospective source only; no new real-data training, fitting or remote execution result
+  Evidence: Multichoice_model/behavioral/research/offset_observation.py | SHA256 08ea08b4ba2fd53801bd0ae50470f368ea7dfb63ee076b57f8d4ef970ae02e51
+  Limitation: t0, latency scale and assumed evidence window can trade off; synthetic recovery does not establish human parameter identifiability.
+  Limitation: No real-data offset fitting has occurred. Existing fit scores still use the original seven-parameter observer.
 
 account-budget-approval-v2
   Stage: Budget authorization
@@ -286,12 +454,13 @@ human-response-balance
 20261031t201300z-controls-feasible-3c-v2
   Stage: Wang technical feasibility controls
   Method: 16paired w_plus/inhibition settings;20background+20rotating controls each; full2000-neuron circuits; no image/human fitting
-  Status: RUNNING
-  Result: PENDING independent control verification; yasharrs / yasharrs/wang-controls-feasible-3c-v2-20261031t201300z
+  Status: independently_verified_controls_only
+  Result: INDEPENDENTLY VERIFIED controls only; yasharrs / yasharrs/wang-controls-feasible-3c-v2-20261031t201300z
   Plan: 16settings, 640control executions, zero image trials; no human-fit result
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-controls-feasible-3c-v2/jobs_manifest.json | SHA256 b677b5fde3bdfaff77789fbb104bbf4c485180a0b6e6bfd9e2e3917f6efb606c
   Evidence: work/iterative_human_fit/20261031t201300z/account_budget_approval_v2.json | SHA256 519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-3c-v2/deployment.json | SHA256 e997a13cf45e82425c525010d12988e3c7797510ddd7bf0cf9c1e26b725f8882
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-3c-v2/deployment.json | SHA256 641d55b7a959292bdd533971b26050df38f25c513b9e41a6950adf133666ba5b
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-3c-v2/verified_01/comparison.json | SHA256 a6c7d7ed8a000ae6ed72250cd89511f8208fd457d2d888bdaefdb6b958e5e0b9
   Limitation: Prepared/QUEUED/RUNNING/COMPLETE execution status is not a verified physiological result or a human-fit score.
   Limitation: No human-stimulus images are simulated here. Feasible controls only nominate circuits for later image evaluation.
   Limitation: Paired streams and fidelity rechecks are not extra independent neural repetitions.
@@ -299,12 +468,13 @@ human-response-balance
 20261031t201300z-controls-feasible-4c-v2
   Stage: Wang technical feasibility controls
   Method: 16paired w_plus/inhibition settings;20background+20rotating controls each; full2000-neuron circuits; no image/human fitting
-  Status: RUNNING
-  Result: PENDING independent control verification; yasharrshahir / yasharrshahir/wang-controls-feasible-4c-v2-20261031t201300z
+  Status: independently_verified_controls_only
+  Result: INDEPENDENTLY VERIFIED controls only; yasharrshahir / yasharrshahir/wang-controls-feasible-4c-v2-20261031t201300z
   Plan: 16settings, 640control executions, zero image trials; no human-fit result
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/jobs_manifest.json | SHA256 cffb9cbe96656d9217765ebc3e53500adfa7d17d8d8b17469c799e9ebc749c7c
   Evidence: work/iterative_human_fit/20261031t201300z/account_budget_approval_v2.json | SHA256 519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/deployment.json | SHA256 4d65cf9cec9b85a7ab786920a557a9ac626caa1c1651be764b9726d911719d7d
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/deployment.json | SHA256 76c83162f915c82dd205d2ab2c2cfba8da3c2afdd0350c69d43e33f92efbe3b8
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/verified_01/comparison.json | SHA256 36d8d89554c8fa7b51eb8714428345e6cdc8d9d40fac3c31e373b8e56022ba0c
   Limitation: Prepared/QUEUED/RUNNING/COMPLETE execution status is not a verified physiological result or a human-fit score.
   Limitation: No human-stimulus images are simulated here. Feasible controls only nominate circuits for later image evaluation.
   Limitation: Paired streams and fidelity rechecks are not extra independent neural repetitions.

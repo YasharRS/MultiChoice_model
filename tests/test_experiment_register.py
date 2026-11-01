@@ -79,6 +79,15 @@ def test_verified_human_comparison_and_approved_pending_controls_remain_distinct
     assert 'DO_NOT_PUBLISH' not in (repo/'research/experiment_register.json').read_text()
     save(state,dict(jobs={'controls':dict(status='COMPLETE',version_number=1)}))
     assert next(e for e in register.collect()['entries'] if e['id']==run)['status']=='complete_pending_independent_control_verification'
+    endpoint=save(state.parent/'verified_01/controls.json',{'control_counts_only':True})
+    save(state.parent/'verified_01/comparison.json',dict(schema='case_intrinsic_controls_verified_bank_v1',status='verified',
+        jobs_manifest_sha256=digest(repo/'dist/kaggle_parallel_vision'/run/'jobs_manifest.json'),jobs=[dict(ref='yasharrs/controls',
+            status='verified',version=1,source_bundle_sha256='bundle',image_trials=0,endpoint_path=str(endpoint),endpoint_sha256=digest(endpoint),
+            verified_batches=32,native_trials=640,background_crossings={},preferred_controls={},threshold_eligibility={},
+            control_coverage={},interpretation='Technical controls only')]))
+    verified=next(e for e in register.collect()['entries'] if e['id']==run)
+    assert verified['status']=='independently_verified_controls_only'
+    assert not verified['results']['scientific_results_pending'] and verified['results']['verified_controls']['native_trials']==640
 
 
 def test_timing_and_floor_publish_correct_cohort_aggregates_without_capture_identities(tmp_path,monkeypatch):
@@ -156,3 +165,39 @@ def test_registered_area_bank_and_fit_progress_are_not_scientific_acceptance(tmp
     terminal=register.gap_integral_entries(root)[-1]
     assert terminal['status']=='fit_complete' and terminal['results']['fit_complete']
     assert terminal['results']['completed_outer_folds']==10 and terminal['results']['independent_review_pending']
+
+
+def test_current_intrinsic_jobs_and_prospective_code_are_separate_from_fitted_results(tmp_path,monkeypatch):
+    repo=tmp_path/'repo';repo.mkdir();root=tmp_path/'work/iterative_human_fit'/register.PHASE
+    monkeypatch.setattr(register,'ROOT',repo);monkeypatch.setattr(register,'WORKSPACE',tmp_path)
+    def save(path,value):
+        path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value));return path
+    for relative in ('vision/surrogate_conv3.py','vision/paired_sg_stdp_training.py','tools/prepare_paired_sg_stdp_pilot.py',
+                     'behavioral/research/offset_observation.py'):
+        path=repo/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('prospective_source_only')
+    prospective=register.prospective_entries()
+    assert len(prospective)==2 and all(e['status'].startswith('prospective_code_only') for e in prospective)
+    assert prospective[0]['results']['new_training_jobs']==0 and prospective[1]['results']['new_fits']==0
+    folder=root/'matched_case_human/fit_4class'
+    save(folder/'protocol.json',{})
+    save(folder/'progress.json',dict(status='running',phase='stale_stage',subject='DO_NOT_PUBLISH_SUBJECT'))
+    save(folder/'result.json',dict(status='complete',folds=[dict(private_subject='DO_NOT_PUBLISH_SUBJECT')]*10,wall_seconds=807.))
+    fit=register.current_local_fit_entries(root)[0]
+    assert fit['status']=='fit_complete_review_pending' and fit['results']['completed_outer_folds']==10
+    assert fit['results']['actual_current_fit_wall_seconds']==807. and fit['results']['independent_review_pending']
+    run=register.PHASE+'-intrimg-4t-v1';manifest_path=repo/'dist/kaggle_parallel_vision'/run/'jobs_manifest.json'
+    state_path=tmp_path/'work/kaggle_parallel_vision'/run/'deployment.json'
+    job=dict(job='intrinsic',case_control_feasible_image_search=True,snn_training=False,human_data_uploaded=False,
+        full_human_fit_acceptance_met=False,snn_case='trained',account='account',kernel_slug='account/intrinsic',
+        snn_case_identity={'checkpoint_sha256':'checkpoint'},bundle_sha256='bundle',wall_seconds=3600,round_account_budget_seconds=18000,
+        varied_intrinsic_dimensions=['w_plus','inhibition_scale'],varied_sensory_dimensions=['gain'],
+        native_plan=dict(candidates=[{}]*4,human_outcomes_included=False,coverage={'settings':4,'image_trials':800},
+            coordinate_selection={'source':'controls_only'},plan_sha256='plan'),raw_human_rows='DO_NOT_PUBLISH_ROWS')
+    save(manifest_path,dict(run_id=run,jobs=[job]));save(state_path,dict(jobs={'intrinsic':dict(status='RUNNING',version_number=1)}))
+    save(root/'intrinsic_images_preparation_01.json',dict(jobs=[dict(jobs=str(manifest_path),state=str(state_path),task='4class')]))
+    entries=register.intrinsic_image_entries(root)
+    assert entries[0]['status']=='RUNNING' and entries[0]['results']['scientific_results_pending']
+    assert entries[0]['results']['coverage']['image_trials']==800
+    save(state_path,dict(jobs={'intrinsic':dict(status='COMPLETE',version_number=1)}))
+    assert register.intrinsic_image_entries(root)[0]['status']=='complete_pending_independent_native_verification'
+    assert 'DO_NOT_PUBLISH' not in json.dumps([*prospective,fit,*entries])

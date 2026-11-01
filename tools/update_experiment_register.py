@@ -29,12 +29,16 @@ def evidence(path):
 
 def matched_human_entries(root):
     """Only independently reviewed results, bound to their completed fit/bank."""
-    entries=[];base=root/'matched_case_human'
-    for task in ('3class','4class'):
+    entries=[]
+    families=(('matched_case_human','verified_nested_matched_frozen_SNN_Wang_human_review_v1','matched-case-human-CV/',496),
+              ('gap_integral_readout','verified_nested_gap_integral_matched_human_review_v1','gap-integral-human-CV-verified/',880))
+    for family,schema,prefix,view_count in families:
+      base=root/family
+      for task in ('3class','4class'):
         paths=sorted(base.glob('review_'+task+'*/comparison.json'),key=lambda p:p.stat().st_mtime,reverse=True)
         for path in paths:
             value=read(path)
-            if (value.get('schema')!='verified_nested_matched_frozen_SNN_Wang_human_review_v1'
+            if (value.get('schema')!=schema
                     or value.get('status')!='verified' or value.get('task')!=task):continue
             fit_paths=[p for p in base.glob('fit_'+task+'*/result.json')
                        if evidence(p)['sha256']==value['proof']['fit_result_sha256']]
@@ -51,8 +55,8 @@ def matched_human_entries(root):
             results['selected_minus_null']={key:value['aggregate']['selected'][key]-value['noise_only_null'][key] for key in metrics}
             results['selected_case_outer_fold_counts']=dict(Counter(s['snn_case'] for s in value['selections']))
             results['task']=task;results['figures']=value.get('figures',{})
-            entries.append(dict(id='matched-case-human-CV/'+task,stage='Full Wang / human comparison',
-                method='Historical linear reference versus3frozen SNN cases x5physical Wang settings;496registered policies;5source+5subject outer folds,3inner folds',
+            entries.append(dict(id=prefix+task,stage='Full Wang / human comparison',
+                method=f'Historical linear reference versus3frozen SNN cases x5physical Wang settings;{view_count}registered policies;5source+5subject outer folds,3inner folds',
                 status='independently_verified_internal_R1',results=results,
                 evidence=[evidence(path),evidence(fit_path),evidence(bank)],
                 limitations=['R1 and150/200noisy images are screening coverage, not full-stimulus or new-population acceptance.',
@@ -175,26 +179,149 @@ def gap_integral_entries(root):
         if not result_path.exists() and partial_path.exists():
             partial=read(partial_path);folds=sum(f.get('status')=='converged' for f in partial.get('folds',[]))
         safe_progress={key:progress[key] for key in ('status','phase','grouping','fold','candidate','inner_fold','attempt','elapsed_seconds','remaining_seconds') if key in progress}
-        allowance=progress.get('elapsed_seconds',0)+progress.get('remaining_seconds',0)
+        allowance=progress['elapsed_seconds']+progress['remaining_seconds'] if all(k in progress for k in ('elapsed_seconds','remaining_seconds')) else None
         prior_path=root/'matched_case_human'/('fit_'+task)/'result.json';prior_seconds=0.
         if prior_path.exists():
             prior=read(prior_path)
             if prior.get('status')!='complete' or prior.get('task')!=task or prior.get('wall_seconds',-1)<0:
                 raise ValueError('Retained previous local fitting charge changed')
             prior_seconds=prior['wall_seconds'];files.append(evidence(prior_path))
-        if allowance+prior_seconds>protocol['budgets']['local_fit_seconds_per_task']+1e-6:
+        current_wall=final.get('wall_seconds') if result_path.exists() else progress.get('elapsed_seconds')
+        if result_path.exists():safe_progress=dict(status=final.get('status'),phase='terminal_fit',actual_wall_seconds=current_wall)
+        charged=allowance if allowance is not None else current_wall or 0.
+        if charged+prior_seconds>protocol['budgets']['local_fit_seconds_per_task']+1e-6:
             raise ValueError('Current plus previous local fitting exceeds retained registered cap')
+        reviewed=False
+        if result_path.exists():
+            reviewed=any(read(p).get('status')=='verified' and read(p).get('proof',{}).get('fit_result_sha256')==evidence(result_path)['sha256']
+                for p in base.glob('review_'+task+'*/comparison.json'))
+            if reviewed:status='fit_complete_independent_review_verified'
         entries.append(dict(id='gap-integral-human-CV/'+task,stage='Local nested human fit progress',
             method='Same5source+5subject outer folds and3inner folds, training-only7parameter observer calibration; candidate selection over eligible old+area views',
             status=status,results=dict(task=task,coverage=checked['coverage'],eligible_views=len(binding['eligible_views']),
-                fit_complete=fit_complete,completed_outer_folds=folds,independent_review_pending=True,
+                fit_complete=fit_complete,completed_outer_folds=folds,independent_review_pending=not reviewed,
                 process_liveness_verified=False,progress=safe_progress,recorded_attempt_allowance_seconds=allowance,
-                registered_local_fit_seconds=protocol['budgets']['local_fit_seconds_per_task'],
+                actual_current_fit_wall_seconds=current_wall,registered_local_fit_seconds=protocol['budgets']['local_fit_seconds_per_task'],
                 retained_previous_fit_wall_seconds=prior_seconds,earlier_attempts_remain_charged=True,
                 new_neural_trials=0,full_human_fit_acceptance_met=False),
             evidence=files,limitations=['Partial fit objectives and progress are not independently verified final heldout scores.',
                 'A terminal complete fit still needs independent raw-spike and calibration/selection replay before scientific comparison.',
                 'Earlier consumed fitting time remains charged; no hidden budget reset by restarting a local process.']))
+    return entries
+
+
+def current_local_fit_entries(root):
+    """Expose completed-but-unreviewed fits instead of stale running records."""
+    entries=[];base=root/'matched_case_human'
+    for task in ('3class','4class'):
+        folder=base/('fit_'+task);result=folder/'result.json';progress=folder/'progress.json';protocol=folder/'protocol.json'
+        if not protocol.exists():continue
+        reviewed=result.exists() and any(read(p).get('status')=='verified' and
+            read(p).get('proof',{}).get('fit_result_sha256')==evidence(result)['sha256'] for p in base.glob('review_'+task+'*/comparison.json'))
+        if reviewed:continue
+        value=read(result) if result.exists() else read(progress) if progress.exists() else {}
+        files=[evidence(protocol)]+([evidence(result)] if result.exists() else [evidence(progress)] if progress.exists() else [])
+        complete=value.get('status')=='complete';folds=value.get('folds',[])
+        entries.append(dict(id='matched-case-human-CV-pending/'+task,stage='Local nested human fit progress',
+            method='Existing496-view matched-case human calibration;5source+5subject outer folds,3innerfolds; review required',
+            status='fit_complete_review_pending' if complete else value.get('status','not_recorded'),
+            results=dict(task=task,fit_complete=complete,completed_outer_folds=len(folds),actual_current_fit_wall_seconds=value.get('wall_seconds'),
+                independent_review_pending=True,process_liveness_verified=False,full_human_fit_acceptance_met=False,
+                progress={k:value[k] for k in ('status','phase','grouping','fold') if k in value}),
+            evidence=files,limitations=['A completed optimizer run is not an independently verified human-fit result.',
+                'Terminal result.json takes precedence over stale progress. No accepted full human fit is implied.']))
+    return entries
+
+
+def intrinsic_image_entries(root):
+    entries=[];preparation=root/'intrinsic_images_preparation_01.json'
+    if not preparation.exists():return entries
+    for item in read(preparation)['jobs']:
+        path=Path(item['jobs']);manifest=read(path);job=manifest['jobs'][0];plan=job['native_plan'];state_path=Path(item['state'])
+        saved=read(state_path)['jobs'].get(job['job'],{}) if state_path.exists() else {}
+        if (job.get('case_control_feasible_image_search') is not True or len(plan['candidates'])!=4
+                or plan['human_outcomes_included'] is not False or job['snn_training'] is not False
+                or job['human_data_uploaded'] is not False or job['full_human_fit_acceptance_met'] is not False):
+            raise ValueError('Control-qualified intrinsic image screen changed its scope')
+        status=saved.get('status','prepared_not_submitted')
+        if status=='COMPLETE':status='complete_pending_independent_native_verification'
+        entries.append(dict(id=manifest['run_id'],stage='Control-qualified Wang intrinsic image screen',
+            method='Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits',
+            status=status,results=dict(task=item['task'],snn_case=job['snn_case'],account=job['account'],ref=job['kernel_slug'],
+                version=saved.get('version_number'),state_checked_at=saved.get('checked_at'),coverage=plan['coverage'],
+                candidates=plan['candidates'],coordinate_selection=plan['coordinate_selection'],
+                varied_intrinsic_dimensions=job['varied_intrinsic_dimensions'],varied_sensory_dimensions=job['varied_sensory_dimensions'],
+                snn_identity=job['snn_case_identity'],source_bundle_sha256=job['bundle_sha256'],native_plan_sha256=plan['plan_sha256'],
+                per_notebook_cap_seconds=job['wall_seconds'],phase_cap_seconds=job['round_account_budget_seconds'],
+                full_human_fit_acceptance_met=False,scientific_results_pending=True),
+            evidence=[evidence(path)]+([evidence(state_path)] if state_path.exists() else []),
+            limitations=['RUNNING/COMPLETE denotes execution only; native verification and local human fitting remain separate.',
+                'R1 subset screening, no newly trained SNN or R10 confirmation. No human observations are uploaded.']))
+    return entries
+
+
+def component_and_variability_entries(root):
+    entries=[];path=root/'component_diagnostic_3class_01/comparison.json'
+    if path.exists():
+        value=read(path)
+        if (value.get('status')!='verified_descriptive_no_nomination' or value['new_fits']!=0
+                or value['new_neural_trials']!=0 or value['new_selection'] is not False or value['raw_human_rows_in_output'] is not False):
+            raise ValueError('Descriptive component audit changed its scope')
+        entries.append(dict(id='K3-component-contrasts',stage='Descriptive component contrasts',
+            method='Six fixed registered views on the same150noisy native paths plus saved nested source-CV outcome; no new fitting or nomination',
+            status=value['status'],results={k:value[k] for k in ('classes','scope','fixed_views','verified_primary_source_CV','component_contrasts',
+                'new_fits','new_neural_trials','new_selection','human_fit_accepted')},evidence=[evidence(path)],limitations=value['limitations']))
+    path=root/'kernel_class_gain_TRAIN_audit_01/findings.json'
+    if path.exists():
+        value=read(path)
+        if value['new_Ridge_fits']!=0 or value['new_neural_runs']!=0 or value['candidate_nomination'] is not False:
+            raise ValueError('Fixed-gain TRAIN audit scope changed')
+        entries.append(dict(id='kernel-TRAIN-class-RMS',stage='TRAIN-only fixed class-gain control',
+            method='Reuse20converged outerfold models, class/noise-balanced outerTRAIN RMS gains beta0/.5/1; geometricmean1; no new Ridge fit',
+            status=value['status'],results={k:value[k] for k in ('completed_cases','incomplete_cases','wall_seconds','completed_outer_folds',
+                'archived_baseline_confusion_replayed','archived_baseline_prefix_scores_checked','new_Ridge_fits','new_neural_runs',
+                'candidate_nomination','cases','findings')},evidence=[evidence(path)],limitations=value['limitations']))
+    path=root/'R10_choice_variability_audit_20261101/summary.json';verification=path.with_name('verification.json')
+    if path.exists() and verification.exists():
+        value=read(path);checked=read(verification);matched=path.with_name('matched_n10_unanimity.json')
+        if (checked['status']!='passed' or checked['summary_sha256']!=evidence(path)['sha256']
+                or checked['native_models_share_original_checkpoint'] is not True or value['new_fits']!=0 or value['new_neural_runs']!=0):
+            raise ValueError('Historical R10 variability evidence changed')
+        results={k:value[k] for k in ('coverage','classes','neural_repeats','humans_per_image','physical_models','models','paper_text_sha256',
+            'probability_interval','entropy_interval','sample_size_control','aggregate_interval','literature',
+            'new_fits','new_neural_runs','new_model_selection','full_human_fit_acceptance_met')}
+        files=[evidence(path),evidence(verification)]
+        if matched.exists():
+            extra=read(matched);results['exact_human_n10_unanimity']={k:extra[k] for k in ('method','exact_human_n10_unanimous_fraction','by_noise')};files.append(evidence(matched))
+        entries.append(dict(id='historical-K4-R10-choice-variability',stage='Native versus pooled-human choice variability',
+            method='200fixednoisyimages;10actualWangpaths versus20humans/image; exacthuman10of20 entropy control, marginalWilson and explicitJeffreys intervals',
+            status=value['status'],results=results,evidence=files,limitations=value['limitations']))
+    return entries
+
+
+def prospective_entries():
+    entries=[]
+    sg=[ROOT/name for name in ('vision/surrogate_conv3.py','vision/paired_sg_stdp_training.py','tools/prepare_paired_sg_stdp_pilot.py')]
+    if all(p.exists() for p in sg):
+        entries.append(dict(id='prospective-K3-Conv3-SG-matched-control',stage='Prospective SNN learning control',
+            method='Matched original physical K3 parent; Conv3-only global surrogate backprop versus existing k8 class-modulated STDP; diagnostic bias-free teacher',
+            status='prospective_code_only_not_run',results=dict(task='3class',preprocessing='gray_background',geometry=[30,400,15,15],
+                frozen_layers=[1,2],physical_thresholds_frozen=True,maximum_epochs=2,common_source_groups_and_presentations=True,
+                clean_plus_five_noisy_visual_TRAIN_only=True,hard_forward='exact physical latched first-crossing events',
+                backward_only_surrogate='arctan first-event hazard/survival',teacher_used_for_Wang=False,
+                new_training_jobs=0,human_fit_accepted=False,biological_claim='Global supervised surrogate backprop is not local STDP/RSTDP.'),
+            evidence=[evidence(p) for p in sg],limitations=['Prospective code and synthetic acceptance checks are not new SNN training results.',
+                'No claim of higher visual accuracy or improved human fitting. Job preparation/submission requires its own explicit recorded transition.']))
+    offset=ROOT/'behavioral/research/offset_observation.py'
+    if offset.exists():
+        entries.append(dict(id='prospective-empirical-response-clock-offset',stage='Prospective observation calibration',
+            method='Separate8parameter observer with empirical t0 plus audited cue-delay correction after latency rescaling; preserved legacy7parameter family unchanged',
+            status='prospective_code_only_not_fitted',results=dict(t0_bounds_s=[0,2],cue_delay_fitted=False,
+                correction='DT=t0+max(exp(old_log_DT)-fixed_cue_delay,0.0001); RT=DT+completion',confidence_unchanged=True,
+                physiological_nondecision_time_claim=False,threeclass_delay_inferred_from_fourclass=False,
+                currently_adopted_by_fits=False,new_fits=0,human_fit_accepted=False),evidence=[evidence(offset)],
+            limitations=['t0, latency scale and assumed evidence window can trade off; synthetic recovery does not establish human parameter identifiability.',
+                'No real-data offset fitting has occurred. Existing fit scores still use the original seven-parameter observer.']))
     return entries
 
 
@@ -216,6 +343,18 @@ def control_search_entries():
             if state_path.exists():files.append(evidence(state_path))
             status=saved.get('status','prepared_not_submitted')
             if status=='COMPLETE':status='complete_pending_independent_control_verification'
+            verified_results=None;proof_path=state_path.parent/'verified_01/comparison.json'
+            if proof_path.exists():
+                proof=read(proof_path);actual=next((e for e in proof['jobs'] if e['ref']==job['kernel_slug']),None)
+                if (proof.get('schema')!='case_intrinsic_controls_verified_bank_v1' or proof.get('status')!='verified'
+                        or proof['jobs_manifest_sha256']!=evidence(path)['sha256'] or actual is None
+                        or actual['status']!='verified' or actual['version']!=saved.get('version_number')
+                        or actual['source_bundle_sha256']!=job['bundle_sha256'] or actual['image_trials']!=0
+                        or evidence(actual['endpoint_path'])['sha256']!=actual['endpoint_sha256']):
+                    raise ValueError('Independent technical-control verification changed')
+                status='independently_verified_controls_only';files.append(evidence(proof_path))
+                verified_results={key:actual[key] for key in ('verified_batches','native_trials','background_crossings',
+                    'preferred_controls','threshold_eligibility','control_coverage','interpretation')}
             entries.append(dict(id=manifest['run_id'],stage='Wang technical feasibility controls',
                 method='16paired w_plus/inhibition settings;20background+20rotating controls each; full2000-neuron circuits; no image/human fitting',
                 status=status,results=dict(account=job['account'],task=job['tasks'][0],ref=job['kernel_slug'],
@@ -226,7 +365,8 @@ def control_search_entries():
                     intrinsic_point_accounting=plan['point_accounting'],
                     per_notebook_cap_seconds=job['wall_seconds'],phase_cap_seconds=job['round_account_budget_seconds'],
                     phase_prior_seconds=job['prior_gpu_wall_seconds'],human_fitting_allowed=False,
-                    human_fit_accepted=False,scientific_results_pending=True),evidence=files,
+                    human_fit_accepted=False,scientific_results_pending=verified_results is None,
+                    verified_controls=verified_results),evidence=files,
                 limitations=['Prepared/QUEUED/RUNNING/COMPLETE execution status is not a verified physiological result or a human-fit score.',
                     'No human-stimulus images are simulated here. Feasible controls only nominate circuits for later image evaluation.',
                     'Paired streams and fidelity rechecks are not extra independent neural repetitions.']))
@@ -288,6 +428,10 @@ def collect():
     entries.extend(matched_human_entries(root))
     entries.extend(timing_and_floor_entries(root))
     entries.extend(gap_integral_entries(root))
+    entries.extend(current_local_fit_entries(root))
+    entries.extend(component_and_variability_entries(root))
+    entries.extend(intrinsic_image_entries(root))
+    entries.extend(prospective_entries())
     approval_path=root/'account_budget_approval_v2.json'
     if approval_path.exists():
         approval=read(approval_path)
@@ -360,7 +504,9 @@ def collect():
                   'tools/frozen_case_human_bank_data.py','tools/prepare_case_intrinsic_controls.py',
                   'behavioral/research/case_intrinsic_control_grid.py','behavioral/research/gap_integral_readout.py',
                   'tools/build_gap_integral_human_bank.py','tools/gap_integral_human_bank_data.py',
-                  'tools/fit_gap_integral_humans.py','tools/review_gap_integral_humans.py']
+                  'tools/fit_gap_integral_humans.py','tools/review_gap_integral_humans.py',
+                  'vision/surrogate_conv3.py','vision/paired_sg_stdp_training.py','tools/prepare_paired_sg_stdp_pilot.py',
+                  'behavioral/research/offset_observation.py','tools/audit_kernel_class_gains.py']
     code=dict(repository_HEAD_before_snapshot_commit=code_changes[0]['commit'],
               source_files=[evidence(ROOT/p) for p in source_paths if (ROOT/p).exists()],recent_changes=code_changes)
     return dict(schema='research_experiment_register_v1',phase=PHASE,snapshot_at=datetime.now(timezone.utc).isoformat(),
@@ -404,7 +550,7 @@ def publish(directory):
         elif entry['stage']=='Matched SNN / physical Wang controls':
             lines.append('  Execution status: '+entry['status']+'; scientific verification and human results are separate entries; '+result['account']+' / '+result['ref'])
         elif entry['stage']=='Wang technical feasibility controls':
-            lines.append('  Result: PENDING independent control verification; '+result['account']+' / '+result['ref'])
+            lines.append('  Result: '+('INDEPENDENTLY VERIFIED controls only' if result.get('verified_controls') is not None else 'PENDING independent control verification')+'; '+result['account']+' / '+result['ref'])
             lines.append('  Plan: '+str(result['planned_candidates'])+'settings, '+str(result['coverage']['native_control_paths'])+'control executions, zero image trials; no human-fit result')
         elif entry['stage']=='Budget authorization':
             lines.append('  Approved account cap: '+format(result['account_cap_seconds']/3600,'g')+'h; notebook cap '+format(result['per_notebook_cap_seconds']/3600,'g')+'h; previous attempts remain charged')
@@ -422,8 +568,27 @@ def publish(directory):
         elif entry['stage']=='Raw-spike bank extension / integration':
             lines.append('  Integration passed: '+str(result['eligible_views'])+'eligible views, including '+str(result['eligible_new_area_views'])+'new area views; old496 preserved; not a human-fit score')
         elif entry['stage']=='Local nested human fit progress':
-            lines.append('  CPU fit snapshot: '+entry['status']+'; phase '+result['progress'].get('phase','unknown')+'; independent review pending')
-            lines.append('  Recorded attempt allowance '+format(result['recorded_attempt_allowance_seconds'],'g')+'s + retained previous fit '+format(result['retained_previous_fit_wall_seconds'],'.3f')+'s; registered cap '+format(result['registered_local_fit_seconds'],'g')+'s')
+            lines.append('  CPU fit snapshot: '+entry['status']+'; '+str(result['completed_outer_folds'])+'outerfolds; independent review '+('pending' if result['independent_review_pending'] else 'verified'))
+            if 'registered_local_fit_seconds' in result:
+                allowance=result['recorded_attempt_allowance_seconds'];allowance_text='unknown' if allowance is None else format(allowance,'g')+'s'
+                lines.append('  Recorded attempt allowance '+allowance_text+'; actual current fit '+str(result.get('actual_current_fit_wall_seconds'))+'s + retained previous fit '+format(result['retained_previous_fit_wall_seconds'],'.3f')+'s; registered cap '+format(result['registered_local_fit_seconds'],'g')+'s')
+        elif entry['stage']=='Control-qualified Wang intrinsic image screen':
+            lines.append('  Execution: '+entry['status']+'; '+result['account']+' / '+result['ref']+'; native verification/human fitting pending')
+            lines.append('  Coverage planned: '+str(result['coverage']['settings'])+'settings, '+str(result['coverage']['image_trials'])+'image paths; R1, not R10')
+        elif entry['id']=='K3-component-contrasts':
+            for v in result['fixed_views']:
+                lines.append('  Diagnostic '+v['id']+': '+str(v['metrics']['correct'])+'/150 ='+format(100*v['metrics']['accuracy'],'.2f')+'%; physical total mean input '+format(v['mean_physical_input_total_hz'],'.3f')+'Hz')
+            lines.append('  Primary nested source-CV:84/150=56%; varying models/readouts selected within TRAIN folds, not one final fixed model')
+        elif entry['id']=='kernel-TRAIN-class-RMS':
+            for case,v in result['cases'].items():
+                lines.append('  '+case+': '+', '.join('beta'+b+' clean/noisy BA '+format(100*m['clean_balanced_accuracy'],'.3f')+'/'+format(100*m['mean_noisy_balanced_accuracy'],'.3f')+'%' for b,m in v['beta_metrics'].items()))
+            lines.append('  K3 TRAIN-RMS boosts horse and improves clean recall while worsening high-noise horse bias; no calibration nominated')
+        elif entry['id']=='historical-K4-R10-choice-variability':
+            for name,v in result['models'].items():
+                lines.append('  '+name+': native entropy '+format(v['mean_native_entropy_bits'],'.4f')+'bits vs matched human-n10 '+format(v['mean_exact_human_n10_expected_entropy_bits'],'.4f')+'bits; unanimous R10 '+format(100*v['fraction_native_unanimous_any_outcome'],'.1f')+'%')
+            lines.append('  Roshan comparison: Gaussian rate sigma4 before Poisson; empirical500ms input, nondecision318ms, wp1.65, strength51Hz; no extra Gaussian adopted here')
+        elif entry['stage'].startswith('Prospective '):
+            lines.append('  Prospective source only; no new real-data training, fitting or remote execution result')
         elif entry['id']=='locked-TEST-evidence':
             for case,v in result.items():
                 lines.append('  Diagnostic '+case+': evidence accuracy '+format(100*v['noisy_evidence_accuracy'],'.2f')+'%, N='+str(v['images'])+'; not Wang/human fit')
