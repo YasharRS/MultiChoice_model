@@ -1,5 +1,5 @@
 RESEARCH EXPERIMENT LOG
-Snapshot: 2026-11-01T07:49:21.366978+00:00
+Snapshot: 2026-11-01T08:26:21.169267+00:00
 Phase: 20261031t201300z
 Human-fit acceptance: NOT ACHIEVED
 Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.
@@ -124,9 +124,37 @@ kernel-R10-gated-human-CV
   Human-CV reference: total=0.271543, choice_jsd=0.145277, time_quantile=0.506296, confidence_quantile=0.163055
   Human-CV selected: total=0.279286, choice_jsd=0.136149, time_quantile=0.534232, confidence_quantile=0.167477
   Human-human acceptance: {"choice_jsd": false, "confidence_quantile": false, "time_quantile": false}
+  Selected minus reference (negative is lower error): total=0.007743, choice_jsd=-0.009128, time_quantile=0.027935, confidence_quantile=0.004422
   Evidence: work/iterative_human_fit/20261031t201300z/kernel_R10/gated_human_review/comparison.json | SHA256 f36e0f37bef05dfdc2b51f5e1b112ad3de0eeaf98dfb3c8beafe6f6c13e8b5f3
   Limitation: 5 source plus5subject outer folds,3inner folds; previously used subset, conditional internal validation
   Limitation: Different observer/validation protocols have different loss scales; do not directly rank their total scores.
+
+matched-case-human-CV/3class
+  Stage: Full Wang / human comparison
+  Method: Historical linear reference versus3frozen SNN cases x5physical Wang settings;496registered policies;5source+5subject outer folds,3inner folds
+  Status: independently_verified_internal_R1
+  Human-CV reference: total=0.214746, choice_jsd=0.238861, time_quantile=0.273796, confidence_quantile=0.131580
+  Human-CV selected: total=0.201729, choice_jsd=0.179290, time_quantile=0.288897, confidence_quantile=0.137002
+  Human-human acceptance: {"choice_jsd": false, "confidence_quantile": true, "time_quantile": true}
+  No-image null: total=0.151471, choice_jsd=0.072156, time_quantile=0.271499, confidence_quantile=0.110759
+  Selected minus reference (negative is lower error): total=-0.013016, choice_jsd=-0.059571, time_quantile=0.015100, confidence_quantile=0.005422
+  Selected minus no-image null: total=0.050258, choice_jsd=0.107134, time_quantile=0.017398, confidence_quantile=0.026243
+  Full human-fit acceptance: FALSE; a better choice score or total does not establish acceptance.
+  Evidence: work/iterative_human_fit/20261031t201300z/matched_case_human/review_3class_01/comparison.json | SHA256 1d582fa3621390805661db0edbbd8a718041c19b7c6610551ce8313aaca5f943
+  Evidence: work/iterative_human_fit/20261031t201300z/matched_case_human/fit_3class/result.json | SHA256 cc5fc045e8ee35cd34d64bcc0474441552192cd4e89422c0a2db04aacf6e087d
+  Evidence: work/iterative_human_fit/20261031t201300z/matched_case_human/bank_3class/manifest.json | SHA256 4226216958d1a277c346bacafa0e2f7c6f5ebadbc330dcc224bb97fd9c954140
+  Limitation: R1 and150/200noisy images are screening coverage, not full-stimulus or new-population acceptance.
+  Limitation: Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.
+  Limitation: Selected settings may vary by outer fold. Full human-fit acceptance remains false.
+
+account-budget-approval-v2
+  Stage: Budget authorization
+  Method: Explicit user-authorized extension from4h to5h/account within the same retained research phase
+  Status: user_approved
+  Approved account cap: 5h; notebook cap 1h; previous attempts remain charged
+  Evidence: work/iterative_human_fit/20261031t201300z/account_budget_approval_v2.json | SHA256 519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def
+  Limitation: Earlier successes and failures remain charged. No budget reset by a new timestamp.
+  Limitation: This authorization does not imply a new simulation or successful human fit.
 
 human-response-balance
   Stage: Human descriptive audit
@@ -140,52 +168,88 @@ human-response-balance
 20261031t201300z-cases-3o-r1
   Stage: Matched SNN / physical Wang controls
   Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
-  Status: RUNNING
+  Status: COMPLETE
   Result: PENDING independently verified native output and human calibration; yasharrs / yasharrs/wang-case-3c-original-cases-3o-r1
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3o-r1/jobs_manifest.json | SHA256 900a807559acf4125e9a8babec6d5fae19a524f0bdc0bf2614a8c04a46c29244
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3o-r1/deployment.json | SHA256 cb136262c50b59740b4fb62b1d9facaf83f44d4cac39a974301ac648e6af0dec
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3o-r1/deployment.json | SHA256 c6eb07e15d5e499392b1ec2533d0a1a5ca1ca390a2e7b5a4f5a3b3ee8dbc4737
   Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
   Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
 
 20261031t201300z-cases-3p-r1
   Stage: Matched SNN / physical Wang controls
   Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
-  Status: RUNNING
+  Status: COMPLETE
   Result: PENDING independently verified native output and human calibration; yasharrshahir / yasharrshahir/wang-case-3c-physical-initial-cases-3p-r1
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3p-r1/jobs_manifest.json | SHA256 e89cefb86a9f286ee8a84f989d6a5fc6a32bbdcfda047802eb8b2eb090baab63
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3p-r1/deployment.json | SHA256 f686c0456641899b9153b499791e6503c51908b1a6b3804c14f17f80f77f8596
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3p-r1/deployment.json | SHA256 82e016630a74f907575d1db490eb5704c87c25360bc2680183724626dd2da57b
   Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
   Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
 
 20261031t201300z-cases-3t-r1
   Stage: Matched SNN / physical Wang controls
   Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
-  Status: RUNNING
+  Status: COMPLETE
   Result: PENDING independently verified native output and human calibration; yshahir / yshahir/wang-case-3c-trained-cases-3t-r1
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3t-r1/jobs_manifest.json | SHA256 c740f261502184902a51b80748e5c733829a23d42aecc0b6691f4ce70f6be990
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3t-r1/deployment.json | SHA256 faec7663b2096414e1acf3f226d55ca2020987b979bf5ce55991bac2852a2f76
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3t-r1/deployment.json | SHA256 a78de93244718c6a3b7e5f43dd78a34412588085325015d286d54e96a29b6ac6
   Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
   Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
 
 20261031t201300z-cases-4o-r1
   Stage: Matched SNN / physical Wang controls
   Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
-  Status: RUNNING
+  Status: COMPLETE
   Result: PENDING independently verified native output and human calibration; aahm18766 / aahm18766/wang-case-4c-original-cases-4o-r1
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-4o-r1/jobs_manifest.json | SHA256 709790de874bab22e9e6362e1d3fd6124b2dc63a3c034d81241d54584bf5f5ee
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4o-r1/deployment.json | SHA256 bae2a42ebf8687eb5028da8cabaa9e65f773e927b901bef2dfd0d523415182a3
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4o-r1/deployment.json | SHA256 f41940f003a490376b78c2cb19945d7bbef5230d87c855eb259516f0d22b78db
   Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
   Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
 
 20261031t201300z-cases-4p-r1
   Stage: Matched SNN / physical Wang controls
   Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
-  Status: RUNNING
+  Status: COMPLETE
   Result: PENDING independently verified native output and human calibration; ibrainbytes / ibrainbytes/wang-case-4c-physical-initial-cases-4p-r1
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-4p-r1/jobs_manifest.json | SHA256 69866d52dd8edd76be08683a546386356551035d6ab36a723a220249c1533d5c
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4p-r1/deployment.json | SHA256 c80f5e495f0e772e47cd36651980231075712ece5f904c4707ac3580c38085e7
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4p-r1/deployment.json | SHA256 5cf9703404b59db7ade605de84c218b8a8eba2c003470188cbf5c1e3f24bf6eb
   Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
   Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
+
+20261031t201300z-cases-4t-r1
+  Stage: Matched SNN / physical Wang controls
+  Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
+  Status: RUNNING
+  Result: PENDING independently verified native output and human calibration; yshahir / yshahir/wang-case-4c-trained-cases-4t-r1
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-4t-r1/jobs_manifest.json | SHA256 63505c19a373cb8c9815bc8ecf2ac86116fc64ab63f2b516b80f4ea513f24cdb
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4t-r1/deployment.json | SHA256 ecbc2f86e42c68f37d15eba40627aedf19153ae055cf1a550584b8320729092d
+  Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
+  Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
+
+20261031t201300z-controls-feasible-3c-v2
+  Stage: Wang technical feasibility controls
+  Method: 16paired w_plus/inhibition settings;20background+20rotating controls each; full2000-neuron circuits; no image/human fitting
+  Status: RUNNING
+  Result: PENDING independent control verification; yasharrs / yasharrs/wang-controls-feasible-3c-v2-20261031t201300z
+  Plan: 16settings, 640control executions, zero image trials; no human-fit result
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-controls-feasible-3c-v2/jobs_manifest.json | SHA256 b677b5fde3bdfaff77789fbb104bbf4c485180a0b6e6bfd9e2e3917f6efb606c
+  Evidence: work/iterative_human_fit/20261031t201300z/account_budget_approval_v2.json | SHA256 519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-3c-v2/deployment.json | SHA256 ecb80ad381e37df4fcf7cb24ee33376bdf92b0a2403451aea036787367845bdc
+  Limitation: Prepared/QUEUED/RUNNING/COMPLETE execution status is not a verified physiological result or a human-fit score.
+  Limitation: No human-stimulus images are simulated here. Feasible controls only nominate circuits for later image evaluation.
+  Limitation: Paired streams and fidelity rechecks are not extra independent neural repetitions.
+
+20261031t201300z-controls-feasible-4c-v2
+  Stage: Wang technical feasibility controls
+  Method: 16paired w_plus/inhibition settings;20background+20rotating controls each; full2000-neuron circuits; no image/human fitting
+  Status: RUNNING
+  Result: PENDING independent control verification; yasharrshahir / yasharrshahir/wang-controls-feasible-4c-v2-20261031t201300z
+  Plan: 16settings, 640control executions, zero image trials; no human-fit result
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/jobs_manifest.json | SHA256 cffb9cbe96656d9217765ebc3e53500adfa7d17d8d8b17469c799e9ebc749c7c
+  Evidence: work/iterative_human_fit/20261031t201300z/account_budget_approval_v2.json | SHA256 519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/deployment.json | SHA256 d0e321c7b397ab8df7cec3eb7742d83fe394b061a18226570fc6acc50f5c5147
+  Limitation: Prepared/QUEUED/RUNNING/COMPLETE execution status is not a verified physiological result or a human-fit score.
+  Limitation: No human-stimulus images are simulated here. Feasible controls only nominate circuits for later image evaluation.
+  Limitation: Paired streams and fidelity rechecks are not extra independent neural repetitions.
 
 locked-TEST-evidence
   Stage: Evidence before Wang

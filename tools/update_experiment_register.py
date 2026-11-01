@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+from collections import Counter
 from datetime import datetime,timezone
 from pathlib import Path
 
@@ -24,6 +25,76 @@ def evidence(path):
     path=Path(path).resolve()
     return dict(workspace_path=path.relative_to(WORKSPACE).as_posix(),
                 sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+
+
+def matched_human_entries(root):
+    """Only independently reviewed results, bound to their completed fit/bank."""
+    entries=[];base=root/'matched_case_human'
+    for task in ('3class','4class'):
+        paths=sorted(base.glob('review_'+task+'*/comparison.json'),key=lambda p:p.stat().st_mtime,reverse=True)
+        for path in paths:
+            value=read(path)
+            if (value.get('schema')!='verified_nested_matched_frozen_SNN_Wang_human_review_v1'
+                    or value.get('status')!='verified' or value.get('task')!=task):continue
+            fit_paths=[p for p in base.glob('fit_'+task+'*/result.json')
+                       if evidence(p)['sha256']==value['proof']['fit_result_sha256']]
+            if not fit_paths:raise ValueError('Reviewed matched human fit is missing or changed')
+            fit_path=fit_paths[0];fit=read(fit_path);bank=Path(fit['binding']['bank'])
+            if (fit.get('status')!='complete' or fit.get('task')!=task or
+                    evidence(bank)['sha256']!=value['proof']['bank_sha256'] or
+                    value['native_repeats_per_image']!=1 or value['full_human_fit_acceptance_met'] is not False):
+                raise ValueError('Reviewed human screen binding or R1 acceptance scope changed')
+            results={key:value[key] for key in ('aggregate','noise_only_null','within_human_bounds',
+                'registered_human_bounds','selected_minus_reference','coverage','heldout_patterns',
+                'confusion_counts','curves','native_repeats_per_image','full_human_fit_acceptance_met','interpretation')}
+            metrics=('total','choice_jsd','time_quantile','confidence_quantile')
+            results['selected_minus_null']={key:value['aggregate']['selected'][key]-value['noise_only_null'][key] for key in metrics}
+            results['selected_case_outer_fold_counts']=dict(Counter(s['snn_case'] for s in value['selections']))
+            results['task']=task;results['figures']=value.get('figures',{})
+            entries.append(dict(id='matched-case-human-CV/'+task,stage='Full Wang / human comparison',
+                method='Historical linear reference versus3frozen SNN cases x5physical Wang settings;496registered policies;5source+5subject outer folds,3inner folds',
+                status='independently_verified_internal_R1',results=results,
+                evidence=[evidence(path),evidence(fit_path),evidence(bank)],
+                limitations=['R1 and150/200noisy images are screening coverage, not full-stimulus or new-population acceptance.',
+                    'Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.',
+                    'Selected settings may vary by outer fold. Full human-fit acceptance remains false.']))
+            break
+    return entries
+
+
+def control_search_entries():
+    entries=[]
+    for path in sorted((ROOT/'dist/kaggle_parallel_vision').glob(PHASE+'-controls-feasible-*-v2/jobs_manifest.json')):
+        manifest=read(path);state_path=WORKSPACE/'work/kaggle_parallel_vision'/manifest['run_id']/'deployment.json'
+        state=read(state_path) if state_path.exists() else {'jobs':{}}
+        for job in manifest['jobs']:
+            plan=job['native_plan'];coverage=plan['coverage'];approval=job['phase_budget_authorization']
+            authorization=read(approval['path'])
+            if (job.get('case_intrinsic_controls') is not True or plan.get('human_fitting_allowed') is not False
+                    or coverage['image_trials']!=0 or evidence(approval['path'])['sha256']!=approval['sha256']
+                    or authorization.get('user_approved') is not True
+                    or job['round_account_budget_seconds']!=authorization['account_cap_seconds']
+                    or job['wall_seconds']>authorization['per_notebook_cap_seconds']):
+                raise ValueError('Technical controls or authorized budget scope changed')
+            saved=state['jobs'].get(job['job'],{});files=[evidence(path),evidence(approval['path'])]
+            if state_path.exists():files.append(evidence(state_path))
+            status=saved.get('status','prepared_not_submitted')
+            if status=='COMPLETE':status='complete_pending_independent_control_verification'
+            entries.append(dict(id=manifest['run_id'],stage='Wang technical feasibility controls',
+                method='16paired w_plus/inhibition settings;20background+20rotating controls each; full2000-neuron circuits; no image/human fitting',
+                status=status,results=dict(account=job['account'],task=job['tasks'][0],ref=job['kernel_slug'],
+                    version=saved.get('version_number'),state_checked_at=saved.get('checked_at'),
+                    source_bundle_sha256=job['bundle_sha256'],native_plan_sha256=plan['plan_sha256'],
+                    planned_batches=len(plan['batches']),planned_candidates=len(plan['candidates']),coverage=coverage,
+                    parameter_order=plan['parameter_order'],search_bounds=plan['search_bounds'],
+                    intrinsic_point_accounting=plan['point_accounting'],
+                    per_notebook_cap_seconds=job['wall_seconds'],phase_cap_seconds=job['round_account_budget_seconds'],
+                    phase_prior_seconds=job['prior_gpu_wall_seconds'],human_fitting_allowed=False,
+                    human_fit_accepted=False,scientific_results_pending=True),evidence=files,
+                limitations=['Prepared/QUEUED/RUNNING/COMPLETE execution status is not a verified physiological result or a human-fit score.',
+                    'No human-stimulus images are simulated here. Feasible controls only nominate circuits for later image evaluation.',
+                    'Paired streams and fidelity rechecks are not extra independent neural repetitions.']))
+    return entries
 
 
 def collect():
@@ -78,6 +149,21 @@ def collect():
         entries.append(dict(id=name,stage='Full Wang / human comparison',method=scope,
             status=value.get('status','reviewed'),results={k:value[k] for k in keys if k in value},
             evidence=[evidence(path)],limitations=[scope,'Different observer/validation protocols have different loss scales; do not directly rank their total scores.']))
+    entries.extend(matched_human_entries(root))
+    approval_path=root/'account_budget_approval_v2.json'
+    if approval_path.exists():
+        approval=read(approval_path)
+        if (approval.get('schema')!='research_phase_budget_authorization_v1' or approval.get('phase')!=PHASE
+                or approval.get('user_approved') is not True or approval.get('account_cap_seconds')!=18000
+                or approval.get('earlier_attempts_remain_charged') is not True):
+            raise ValueError('Explicit five-hour retained-phase authorization changed')
+        entries.append(dict(id='account-budget-approval-v2',stage='Budget authorization',
+            method='Explicit user-authorized extension from4h to5h/account within the same retained research phase',
+            status='user_approved',results={key:approval[key] for key in ('user_approved','previous_account_cap_seconds',
+                'account_cap_seconds','accounts','per_notebook_cap_seconds','reserved_save_seconds','related_budget_rounds',
+                'earlier_attempts_remain_charged','existing_submitted_jobs_unchanged','scope')},
+            evidence=[evidence(approval_path)],limitations=['Earlier successes and failures remain charged. No budget reset by a new timestamp.',
+                'This authorization does not imply a new simulation or successful human fit.']))
     bias=root/'human_class_bias_audit_20261101/summary.json'
     if bias.exists():
         value=read(bias)
@@ -101,6 +187,7 @@ def collect():
                     per_notebook_cap_seconds=job['wall_seconds'],phase_prior_seconds=job['prior_gpu_wall_seconds']),
                 evidence=files,limitations=['One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.',
                                           'RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.']))
+    entries.extend(control_search_entries())
     diagnostic=root/'locked_case_TEST_diagnostic_02/comparison.json'
     verification=diagnostic.parent/'verification.json'
     if diagnostic.exists() and verification.exists():
@@ -130,7 +217,10 @@ def collect():
     code_changes=[dict(zip(('commit','date','description'),line.split('|',2))) for line in log.stdout.splitlines()]
     source_paths=['tools/build_frozen_case_wang.py','tools/collect_frozen_case_wang.py',
                   'bridge/frozen_case_capsule.py','vision/multiwinner_learning.py',
-                  'vision/multiwinner_training.py','decision/extended.py','decision/tunable.py']
+                  'vision/multiwinner_training.py','decision/extended.py','decision/tunable.py',
+                  'tools/build_frozen_case_human_bank.py','tools/fit_frozen_case_humans.py','tools/review_frozen_case_humans.py',
+                  'tools/frozen_case_human_bank_data.py','tools/prepare_case_intrinsic_controls.py',
+                  'behavioral/research/case_intrinsic_control_grid.py']
     code=dict(repository_HEAD_before_snapshot_commit=code_changes[0]['commit'],
               source_files=[evidence(ROOT/p) for p in source_paths if (ROOT/p).exists()],recent_changes=code_changes)
     return dict(schema='research_experiment_register_v1',phase=PHASE,snapshot_at=datetime.now(timezone.utc).isoformat(),
@@ -161,11 +251,23 @@ def publish(directory):
             for name,metric in result['aggregate'].items():
                 lines.append('  Human-CV '+name+': '+', '.join(k+'='+format(metric[k],'.6f') for k in ('total','choice_jsd','time_quantile','confidence_quantile')))
             lines.append('  Human-human acceptance: '+json.dumps(result.get('within_human_bounds',{}),sort_keys=True))
+            if 'noise_only_null' in result:
+                lines.append('  No-image null: '+', '.join(k+'='+format(result['noise_only_null'][k],'.6f') for k in ('total','choice_jsd','time_quantile','confidence_quantile')))
+            if 'selected_minus_reference' in result:
+                lines.append('  Selected minus reference (negative is lower error): '+', '.join(k+'='+format(result['selected_minus_reference'][k],'.6f') for k in ('total','choice_jsd','time_quantile','confidence_quantile')))
+            if 'selected_minus_null' in result:
+                lines.append('  Selected minus no-image null: '+', '.join(k+'='+format(result['selected_minus_null'][k],'.6f') for k in ('total','choice_jsd','time_quantile','confidence_quantile')))
+                lines.append('  Full human-fit acceptance: FALSE; a better choice score or total does not establish acceptance.')
         elif entry['id']=='human-response-balance':
             for task,metric in result.items():
                 lines.append('  Human '+task+' response frequencies: '+', '.join(c+' '+format(100*f,'.2f')+'%' for c,f in zip(metric['classes'],metric['all_noisy']['response_frequencies'])))
         elif entry['stage']=='Matched SNN / physical Wang controls':
             lines.append('  Result: PENDING independently verified native output and human calibration; '+result['account']+' / '+result['ref'])
+        elif entry['stage']=='Wang technical feasibility controls':
+            lines.append('  Result: PENDING independent control verification; '+result['account']+' / '+result['ref'])
+            lines.append('  Plan: '+str(result['planned_candidates'])+'settings, '+str(result['coverage']['native_control_paths'])+'control executions, zero image trials; no human-fit result')
+        elif entry['stage']=='Budget authorization':
+            lines.append('  Approved account cap: '+format(result['account_cap_seconds']/3600,'g')+'h; notebook cap '+format(result['per_notebook_cap_seconds']/3600,'g')+'h; previous attempts remain charged')
         elif entry['id']=='locked-TEST-evidence':
             for case,v in result.items():
                 lines.append('  Diagnostic '+case+': evidence accuracy '+format(100*v['noisy_evidence_accuracy'],'.2f')+'%, N='+str(v['images'])+'; not Wang/human fit')

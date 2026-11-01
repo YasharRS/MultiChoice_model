@@ -1,14 +1,14 @@
 {
   "schema": "research_experiment_register_v1",
   "phase": "20261031t201300z",
-  "snapshot_at": "2026-11-01T07:49:21.366978+00:00",
+  "snapshot_at": "2026-11-01T08:26:21.169267+00:00",
   "scope": "Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.",
   "goal_complete": false,
   "human_fit_accepted": false,
   "loss_direction": "Lower behavioral loss is better; visual classification accuracy is a separate diagnostic.",
   "storage": "Code and compact non-identifying result/provenance snapshots in Git; large checkpoints, caches, logs and human trial tables in hash-indexed local work archives.",
   "code": {
-    "repository_HEAD_before_snapshot_commit": "0ef2cfd",
+    "repository_HEAD_before_snapshot_commit": "e3edcfc",
     "source_files": [
       {
         "workspace_path": "Multichoice_model/tools/build_frozen_case_wang.py",
@@ -37,9 +37,48 @@
       {
         "workspace_path": "Multichoice_model/decision/tunable.py",
         "sha256": "5b672c5ebf8f51f33b3ee0db40a859c8523aa6a685db3238e6a5e2ede896d8c3"
+      },
+      {
+        "workspace_path": "Multichoice_model/tools/build_frozen_case_human_bank.py",
+        "sha256": "33e363421efad5fd0235c52fb679d9d0db85b0c318e683dc722fe8580230889b"
+      },
+      {
+        "workspace_path": "Multichoice_model/tools/fit_frozen_case_humans.py",
+        "sha256": "a991858f563560c4af70032a6859b5f1784e1beaba39f4054cf3163bffb0fa56"
+      },
+      {
+        "workspace_path": "Multichoice_model/tools/review_frozen_case_humans.py",
+        "sha256": "5db7c298ecf2f09cc86b9e74c7cd114bda57cce3533707ef89e47a4f281475f1"
+      },
+      {
+        "workspace_path": "Multichoice_model/tools/frozen_case_human_bank_data.py",
+        "sha256": "9c0cdf51533d2482ef07b80a57076905ddd4f8f115cc69e3d095363db77d859e"
+      },
+      {
+        "workspace_path": "Multichoice_model/tools/prepare_case_intrinsic_controls.py",
+        "sha256": "948d1cf46cef85cd42597793244780c55583b22551bf9b7aa289726eb371342d"
+      },
+      {
+        "workspace_path": "Multichoice_model/behavioral/research/case_intrinsic_control_grid.py",
+        "sha256": "4988824af0e016b0acd7ad93b14bd5ff862a015f426891bcd386d655404de4b2"
       }
     ],
     "recent_changes": [
+      {
+        "commit": "e3edcfc",
+        "date": "2026-11-01T11:51:45+03:30",
+        "description": "Prepare approved intrinsic Wang feasibility searches and show matched human fit status"
+      },
+      {
+        "commit": "9d94512",
+        "date": "2026-11-01T11:23:32+03:30",
+        "description": "Prepare exact causal readout dispatch for future native confirmation"
+      },
+      {
+        "commit": "52da46a",
+        "date": "2026-11-01T11:19:21+03:30",
+        "description": "Record pre-Wang evidence gains and finite-sampling limitations"
+      },
       {
         "commit": "0ef2cfd",
         "date": "2026-11-01T11:17:12+03:30",
@@ -99,21 +138,6 @@
         "commit": "a61a661",
         "date": "2026-11-01T01:47:48+03:30",
         "description": "Allow verified prior CUDA qualification with fresh replication gates"
-      },
-      {
-        "commit": "3fdfcc2",
-        "date": "2026-11-01T01:42:54+03:30",
-        "description": "Prepare locked kernel R10 confirmation and exact learned SNN restoration"
-      },
-      {
-        "commit": "aa9e299",
-        "date": "2026-11-01T01:24:52+03:30",
-        "description": "Verify locked temporal modes and add four-class multiwinner control"
-      },
-      {
-        "commit": "38c8a54",
-        "date": "2026-11-01T01:16:54+03:30",
-        "description": "Add isolated native and human validation for causal kernel bridge"
       }
     ]
   },
@@ -2709,6 +2733,953 @@
       ]
     },
     {
+      "id": "matched-case-human-CV/3class",
+      "stage": "Full Wang / human comparison",
+      "method": "Historical linear reference versus3frozen SNN cases x5physical Wang settings;496registered policies;5source+5subject outer folds,3inner folds",
+      "status": "independently_verified_internal_R1",
+      "results": {
+        "aggregate": {
+          "reference": {
+            "total": 0.21474571393159544,
+            "choice_jsd": 0.23886073586329798,
+            "DT_quantile": 0.3234157895047589,
+            "RT_quantile": 0.22417719606610778,
+            "time_quantile": 0.2737964927854334,
+            "confidence_quantile": 0.13157991314605502
+          },
+          "selected": {
+            "total": 0.20172947712781006,
+            "choice_jsd": 0.17928980527879512,
+            "DT_quantile": 0.34352601927961246,
+            "RT_quantile": 0.23426708454284703,
+            "time_quantile": 0.28889655191122976,
+            "confidence_quantile": 0.13700207419340535
+          }
+        },
+        "noise_only_null": {
+          "total": 0.15147137985493697,
+          "choice_jsd": 0.07215618304337142,
+          "DT_quantile": 0.32153316356237804,
+          "RT_quantile": 0.22146469421996504,
+          "time_quantile": 0.27149892889117155,
+          "confidence_quantile": 0.11075902763026794
+        },
+        "within_human_bounds": {
+          "choice_jsd": false,
+          "time_quantile": true,
+          "confidence_quantile": true
+        },
+        "registered_human_bounds": {
+          "total": 0.1868784301509155,
+          "choice_jsd": 0.019808330606205845,
+          "DT_quantile": 0.5038333220304844,
+          "RT_quantile": 0.36018904608875,
+          "time_quantile": 0.42505461948853723,
+          "confidence_quantile": 0.1516076927992492
+        },
+        "selected_minus_reference": {
+          "total": -0.013016236803785386,
+          "choice_jsd": -0.05957093058450286,
+          "DT_quantile": 0.02011022977485355,
+          "RT_quantile": 0.01008988847673925,
+          "time_quantile": 0.015100059125796372,
+          "confidence_quantile": 0.005422161047350327
+        },
+        "coverage": {
+          "subjects": 20,
+          "covered_human_trials": 3000,
+          "full_human_trials": 10800,
+          "sources": 30,
+          "sources_per_class": 10,
+          "noisy_images": 150,
+          "native_repeats_per_image": 1,
+          "physical_candidates": 16,
+          "readout_views": 496,
+          "noisy_paths_per_candidate": 150,
+          "full_stimulus_evaluation": false,
+          "views_are_not_neural_repetitions": true,
+          "note": "Conditional internal R1 screen on previously used stimuli; historical linear reference plus3frozen SNN cases x5physical settings. Readout views and Sobol points are not neural repeats; R10 confirmation and full-stimulus evaluation still required."
+        },
+        "heldout_patterns": {
+          "reference": {
+            "accuracy": 0.41333333333333333,
+            "unique_fraction": 0.9333333333333333,
+            "recall": [
+              0.34,
+              0.28,
+              0.62
+            ],
+            "response_frequencies": [
+              0.20666666666666667,
+              0.16666666666666666,
+              0.56,
+              0.04,
+              0.02666666666666667
+            ],
+            "image_relationships": {
+              "accuracy": {
+                "status": "estimated",
+                "n": 140,
+                "rho": 0.10334504278084344
+              },
+              "DT": {
+                "status": "estimated",
+                "n": 140,
+                "rho": -0.08179558123077568
+              },
+              "RT": {
+                "status": "estimated",
+                "n": 140,
+                "rho": -0.10049844607331458
+              },
+              "C": {
+                "status": "estimated",
+                "n": 140,
+                "rho": 0.06769587369617984
+              },
+              "C_within_class_noise": {
+                "status": "estimated",
+                "n": 140,
+                "rho": -0.049349456604928836
+              },
+              "confidence_time": {
+                "human": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 140,
+                    "rho": -0.6872143622488028
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 140,
+                    "rho": -0.5697710524589448
+                  }
+                },
+                "model": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 140,
+                    "rho": -0.06816298435897974
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 140,
+                    "rho": -0.1962022547012576
+                  }
+                }
+              }
+            }
+          },
+          "selected": {
+            "accuracy": 0.56,
+            "unique_fraction": 0.9866666666666667,
+            "recall": [
+              0.32,
+              0.56,
+              0.8
+            ],
+            "response_frequencies": [
+              0.16666666666666666,
+              0.3,
+              0.52,
+              0.0,
+              0.013333333333333334
+            ],
+            "image_relationships": {
+              "accuracy": {
+                "status": "estimated",
+                "n": 148,
+                "rho": 0.21489205388820312
+              },
+              "DT": {
+                "status": "estimated",
+                "n": 148,
+                "rho": -0.07799375956579337
+              },
+              "RT": {
+                "status": "estimated",
+                "n": 148,
+                "rho": -0.021845557121858275
+              },
+              "C": {
+                "status": "estimated",
+                "n": 148,
+                "rho": 0.2998145385489585
+              },
+              "C_within_class_noise": {
+                "status": "estimated",
+                "n": 148,
+                "rho": 0.159234018294421
+              },
+              "confidence_time": {
+                "human": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 148,
+                    "rho": -0.6817651784094738
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 148,
+                    "rho": -0.5883125969415519
+                  }
+                },
+                "model": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 148,
+                    "rho": -0.14993876223460892
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 148,
+                    "rho": -0.24929801885107186
+                  }
+                }
+              }
+            }
+          }
+        },
+        "confusion_counts": {
+          "human": [
+            [
+              511,
+              227,
+              262,
+              0,
+              0
+            ],
+            [
+              183,
+              582,
+              235,
+              0,
+              0
+            ],
+            [
+              179,
+              197,
+              624,
+              0,
+              0
+            ]
+          ],
+          "reference": [
+            [
+              17,
+              3,
+              29,
+              1,
+              0
+            ],
+            [
+              7,
+              14,
+              24,
+              3,
+              2
+            ],
+            [
+              7,
+              8,
+              31,
+              2,
+              2
+            ]
+          ],
+          "selected": [
+            [
+              16,
+              13,
+              20,
+              0,
+              1
+            ],
+            [
+              3,
+              28,
+              18,
+              0,
+              1
+            ],
+            [
+              6,
+              4,
+              40,
+              0,
+              0
+            ]
+          ]
+        },
+        "curves": {
+          "reference": [
+            {
+              "noise_level": 0.68,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 27,
+              "human": {
+                "accuracy": 0.7016666666666667,
+                "DT": 0.6088359758323109,
+                "RT": 1.5113111340017136,
+                "C": 77.57540214971594
+              },
+              "model": {
+                "accuracy": 0.36666666666666664,
+                "DT": 0.691378609406094,
+                "RT": 1.6423425912206258,
+                "C": 68.76937788563909
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": false,
+              "human_n": 179,
+              "native_n": 19,
+              "unique_n": 16,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7145677999999509,
+                "RT": 1.7192292765369852,
+                "C": 65.49065685648239
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.7090075748168592,
+                "RT": 1.6606771309187192,
+                "C": 67.30658942909099
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": true,
+              "human_n": 421,
+              "native_n": 11,
+              "unique_n": 11,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5638811147254046,
+                "RT": 1.422908883375078,
+                "C": 82.71357176370361
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6657364778995268,
+                "RT": 1.6156741698415813,
+                "C": 70.89707018607271
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 28,
+              "human": {
+                "accuracy": 0.6483333333333333,
+                "DT": 0.6452653030013589,
+                "RT": 1.565359217000753,
+                "C": 75.43136040222971
+              },
+              "model": {
+                "accuracy": 0.4666666666666667,
+                "DT": 0.6667264624022068,
+                "RT": 1.618854682206464,
+                "C": 66.22562113384664
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": false,
+              "human_n": 211,
+              "native_n": 16,
+              "unique_n": 14,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7981473000020683,
+                "RT": 1.848609419430558,
+                "C": 65.92502964059369
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6731643610476098,
+                "RT": 1.615467321534911,
+                "C": 64.42450573612062
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": true,
+              "human_n": 389,
+              "native_n": 14,
+              "unique_n": 14,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5623395925459611,
+                "RT": 1.411719647045255,
+                "C": 80.5877506096981
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.660288563756804,
+                "RT": 1.6222420428780173,
+                "C": 68.02673653157268
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 28,
+              "human": {
+                "accuracy": 0.605,
+                "DT": 0.6611292270003176,
+                "RT": 1.5639913020015672,
+                "C": 71.1742552977895
+              },
+              "model": {
+                "accuracy": 0.43333333333333335,
+                "DT": 0.664300304551982,
+                "RT": 1.6167695905919157,
+                "C": 67.41591250585823
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": false,
+              "human_n": 237,
+              "native_n": 17,
+              "unique_n": 15,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7684549540107973,
+                "RT": 1.748030934178565,
+                "C": 61.36934825506716
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6593875403495181,
+                "RT": 1.60947866528492,
+                "C": 66.65310740617666
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": true,
+              "human_n": 363,
+              "native_n": 13,
+              "unique_n": 13,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5910570581257069,
+                "RT": 1.4438331950430316,
+                "C": 77.57580617692226
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6699688786317484,
+                "RT": 1.6251821967153717,
+                "C": 68.29607223626004
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 28,
+              "human": {
+                "accuracy": 0.4683333333333333,
+                "DT": 0.6887174529995086,
+                "RT": 1.6310965511660944,
+                "C": 61.460771957087864
+              },
+              "model": {
+                "accuracy": 0.5,
+                "DT": 0.6677741100512572,
+                "RT": 1.6230612135861116,
+                "C": 63.24354746618483
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": false,
+              "human_n": 319,
+              "native_n": 15,
+              "unique_n": 13,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7255879978032238,
+                "RT": 1.6875113222556606,
+                "C": 53.78216496750616
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6748607386905239,
+                "RT": 1.6263062692765118,
+                "C": 58.95126387338851
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": true,
+              "human_n": 281,
+              "native_n": 15,
+              "unique_n": 15,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.6468608558735829,
+                "RT": 1.5670527362992914,
+                "C": 70.177767080492
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6616323652305597,
+                "RT": 1.6202488319877648,
+                "C": 66.96352657994164
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 29,
+              "human": {
+                "accuracy": 0.43833333333333335,
+                "DT": 0.7501779569992305,
+                "RT": 1.7027985336653146,
+                "C": 47.08036091455169
+              },
+              "model": {
+                "accuracy": 0.3,
+                "DT": 0.6634557019127756,
+                "RT": 1.6157791803436916,
+                "C": 65.60141799013873
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": false,
+              "human_n": 337,
+              "native_n": 21,
+              "unique_n": 20,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7779223664660149,
+                "RT": 1.7517898949530386,
+                "C": 42.27448169237143
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6622193272832668,
+                "RT": 1.6133450917711638,
+                "C": 66.05678229831503
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": true,
+              "human_n": 263,
+              "native_n": 9,
+              "unique_n": 9,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.714627135743313,
+                "RT": 1.640022530798535,
+                "C": 53.23846470875223
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6662032010894625,
+                "RT": 1.62118826606042,
+                "C": 64.5894973053025
+              }
+            }
+          ],
+          "selected": [
+            {
+              "noise_level": 0.68,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 30,
+              "human": {
+                "accuracy": 0.7016666666666667,
+                "DT": 0.6088359758323109,
+                "RT": 1.5113111340017136,
+                "C": 77.57540214971594
+              },
+              "model": {
+                "accuracy": 0.5,
+                "DT": 0.6801586146559354,
+                "RT": 1.5735050756033726,
+                "C": 66.6188655358335
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": false,
+              "human_n": 179,
+              "native_n": 15,
+              "unique_n": 15,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7145677999999509,
+                "RT": 1.7192292765369852,
+                "C": 65.49065685648239
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.681215048156507,
+                "RT": 1.5753597671307764,
+                "C": 57.12099648744865
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": true,
+              "human_n": 421,
+              "native_n": 15,
+              "unique_n": 15,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5638811147254046,
+                "RT": 1.422908883375078,
+                "C": 82.71357176370361
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6791021811553628,
+                "RT": 1.57165038407597,
+                "C": 76.11673458421834
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 30,
+              "human": {
+                "accuracy": 0.6483333333333333,
+                "DT": 0.6452653030013589,
+                "RT": 1.565359217000753,
+                "C": 75.43136040222971
+              },
+              "model": {
+                "accuracy": 0.6666666666666666,
+                "DT": 0.6849735049068776,
+                "RT": 1.578319965854315,
+                "C": 69.4719420225536
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": false,
+              "human_n": 211,
+              "native_n": 10,
+              "unique_n": 10,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7981473000020683,
+                "RT": 1.848609419430558,
+                "C": 65.92502964059369
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6756359613268389,
+                "RT": 1.5737329154141952,
+                "C": 65.3506428230208
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": true,
+              "human_n": 389,
+              "native_n": 20,
+              "unique_n": 20,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5623395925459611,
+                "RT": 1.411719647045255,
+                "C": 80.5877506096981
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6896422766968966,
+                "RT": 1.5806134910743754,
+                "C": 71.53259162232001
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 30,
+              "human": {
+                "accuracy": 0.605,
+                "DT": 0.6611292270003176,
+                "RT": 1.5639913020015672,
+                "C": 71.1742552977895
+              },
+              "model": {
+                "accuracy": 0.5333333333333333,
+                "DT": 0.6827704369650323,
+                "RT": 1.5761168979124698,
+                "C": 65.62733511629992
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": false,
+              "human_n": 237,
+              "native_n": 14,
+              "unique_n": 14,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7684549540107973,
+                "RT": 1.748030934178565,
+                "C": 61.36934825506716
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6852979572999786,
+                "RT": 1.5794535245596937,
+                "C": 58.26009261446324
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": true,
+              "human_n": 363,
+              "native_n": 16,
+              "unique_n": 16,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5910570581257069,
+                "RT": 1.4438331950430316,
+                "C": 77.57580617692226
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6805588566719537,
+                "RT": 1.5731973495961489,
+                "C": 72.073672305407
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 29,
+              "human": {
+                "accuracy": 0.4683333333333333,
+                "DT": 0.6887174529995086,
+                "RT": 1.6310965511660944,
+                "C": 61.460771957087864
+              },
+              "model": {
+                "accuracy": 0.5333333333333333,
+                "DT": 0.6929003405980647,
+                "RT": 1.5861932264529006,
+                "C": 66.85928555914424
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": false,
+              "human_n": 319,
+              "native_n": 14,
+              "unique_n": 13,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7255879978032238,
+                "RT": 1.6875113222556606,
+                "C": 53.78216496750616
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6883359473301441,
+                "RT": 1.5828621819386002,
+                "C": 62.688276984098856
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": true,
+              "human_n": 281,
+              "native_n": 16,
+              "unique_n": 16,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.6468608558735829,
+                "RT": 1.5670527362992914,
+                "C": 70.177767080492
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6966089101282494,
+                "RT": 1.5888997001207705,
+                "C": 70.24823002636859
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 29,
+              "human": {
+                "accuracy": 0.43833333333333335,
+                "DT": 0.7501779569992305,
+                "RT": 1.7027985336653146,
+                "C": 47.08036091455169
+              },
+              "model": {
+                "accuracy": 0.5666666666666667,
+                "DT": 0.6886908027788509,
+                "RT": 1.5823173387822898,
+                "C": 62.1725600620234
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": false,
+              "human_n": 337,
+              "native_n": 13,
+              "unique_n": 12,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7779223664660149,
+                "RT": 1.7517898949530386,
+                "C": 42.27448169237143
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6792410413201847,
+                "RT": 1.5733100524574268,
+                "C": 61.44931942584304
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": true,
+              "human_n": 263,
+              "native_n": 17,
+              "unique_n": 17,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.714627135743313,
+                "RT": 1.640022530798535,
+                "C": 53.23846470875223
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6953612226320268,
+                "RT": 1.5886754232468991,
+                "C": 62.68308286403306
+              }
+            }
+          ]
+        },
+        "native_repeats_per_image": 1,
+        "full_human_fit_acceptance_met": false,
+        "interpretation": "Conditional nested R1 internal screen, all20 subjects on matched noisy stimuli; all3frozen SNN cases and5physical Wang settings per case against the historical linear reference. SNN/mapping nomination used visual TRAIN. Timing hypotheses used earlier subset diagnostics. Selected SNN/input/circuit/readout/confidence models can vary by outer fold. One native path/image and subset coverage cannot establish full human-fit acceptance. Neural time is not human DT/RT.",
+        "selected_minus_null": {
+          "total": 0.05025809727287309,
+          "choice_jsd": 0.1071336222354237,
+          "time_quantile": 0.017397623020058206,
+          "confidence_quantile": 0.026243046563137404
+        },
+        "selected_case_outer_fold_counts": {
+          "original": 3,
+          "trained": 7
+        },
+        "task": "3class",
+        "figures": {
+          "confusion.png": {
+            "sha256": "e977c3745e87450f00899daf7b90a0ad3cc3bb2b9ac3ad3b4405c1baaf5263c7",
+            "bytes": 90093
+          },
+          "confusion.svg": {
+            "sha256": "cbc25c840d6ecef503d0cecdb54de81899aa9657dac5451a8150c455489e86dc",
+            "bytes": 38374
+          },
+          "human_comparison.png": {
+            "sha256": "fc0cddb2cb56dcc0f1afe7a374f4617d11439d6306e8bc2f043384fcfb3bb162",
+            "bytes": 198268
+          },
+          "human_comparison.svg": {
+            "sha256": "a1f44e8d29929bf137ffdb44191716613aef5b90ba53c2566f2f762368d93803",
+            "bytes": 55617
+          }
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/matched_case_human/review_3class_01/comparison.json",
+          "sha256": "1d582fa3621390805661db0edbbd8a718041c19b7c6610551ce8313aaca5f943"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/matched_case_human/fit_3class/result.json",
+          "sha256": "cc5fc045e8ee35cd34d64bcc0474441552192cd4e89422c0a2db04aacf6e087d"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/matched_case_human/bank_3class/manifest.json",
+          "sha256": "4226216958d1a277c346bacafa0e2f7c6f5ebadbc330dcc224bb97fd9c954140"
+        }
+      ],
+      "limitations": [
+        "R1 and150/200noisy images are screening coverage, not full-stimulus or new-population acceptance.",
+        "Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.",
+        "Selected settings may vary by outer fold. Full human-fit acceptance remains false."
+      ]
+    },
+    {
+      "id": "account-budget-approval-v2",
+      "stage": "Budget authorization",
+      "method": "Explicit user-authorized extension from4h to5h/account within the same retained research phase",
+      "status": "user_approved",
+      "results": {
+        "user_approved": true,
+        "previous_account_cap_seconds": 14400,
+        "account_cap_seconds": 18000,
+        "accounts": [
+          "yasharrs",
+          "yasharrshahir",
+          "yshahir",
+          "aahm18766",
+          "ibrainbytes"
+        ],
+        "per_notebook_cap_seconds": 3600,
+        "reserved_save_seconds": 300,
+        "related_budget_rounds": [
+          "20261031t185643z",
+          "20261031t195413z",
+          "20261031t195654z",
+          "20261031t201300z"
+        ],
+        "earlier_attempts_remain_charged": true,
+        "existing_submitted_jobs_unchanged": true,
+        "scope": "Two new full-Wang technical control searches and subsequent genuine R10 confirmations within this extended retained phase; no reset by timestamp."
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/account_budget_approval_v2.json",
+          "sha256": "519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def"
+        }
+      ],
+      "limitations": [
+        "Earlier successes and failures remain charged. No budget reset by a new timestamp.",
+        "This authorization does not imply a new simulation or successful human fit."
+      ]
+    },
+    {
       "id": "human-response-balance",
       "stage": "Human descriptive audit",
       "method": "Observed response-frequency imbalance on equally frequent true classes; not an estimate of pure response criterion separated from unequal image discriminability. All 20 selected subjects; noisy presented images only. Descriptive pooled audit, not a held-out model-selection score.",
@@ -3320,7 +4291,7 @@
       "id": "20261031t201300z-cases-3o-r1",
       "stage": "Matched SNN / physical Wang controls",
       "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "results": {
         "account": "yasharrs",
         "ref": "yasharrs/wang-case-3c-original-cases-3o-r1",
@@ -3454,7 +4425,7 @@
         },
         {
           "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-cases-3o-r1/deployment.json",
-          "sha256": "cb136262c50b59740b4fb62b1d9facaf83f44d4cac39a974301ac648e6af0dec"
+          "sha256": "c6eb07e15d5e499392b1ec2533d0a1a5ca1ca390a2e7b5a4f5a3b3ee8dbc4737"
         }
       ],
       "limitations": [
@@ -3466,7 +4437,7 @@
       "id": "20261031t201300z-cases-3p-r1",
       "stage": "Matched SNN / physical Wang controls",
       "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "results": {
         "account": "yasharrshahir",
         "ref": "yasharrshahir/wang-case-3c-physical-initial-cases-3p-r1",
@@ -3600,7 +4571,7 @@
         },
         {
           "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-cases-3p-r1/deployment.json",
-          "sha256": "f686c0456641899b9153b499791e6503c51908b1a6b3804c14f17f80f77f8596"
+          "sha256": "82e016630a74f907575d1db490eb5704c87c25360bc2680183724626dd2da57b"
         }
       ],
       "limitations": [
@@ -3612,7 +4583,7 @@
       "id": "20261031t201300z-cases-3t-r1",
       "stage": "Matched SNN / physical Wang controls",
       "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "results": {
         "account": "yshahir",
         "ref": "yshahir/wang-case-3c-trained-cases-3t-r1",
@@ -3748,7 +4719,7 @@
         },
         {
           "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-cases-3t-r1/deployment.json",
-          "sha256": "faec7663b2096414e1acf3f226d55ca2020987b979bf5ce55991bac2852a2f76"
+          "sha256": "a78de93244718c6a3b7e5f43dd78a34412588085325015d286d54e96a29b6ac6"
         }
       ],
       "limitations": [
@@ -3760,7 +4731,7 @@
       "id": "20261031t201300z-cases-4o-r1",
       "stage": "Matched SNN / physical Wang controls",
       "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "results": {
         "account": "aahm18766",
         "ref": "aahm18766/wang-case-4c-original-cases-4o-r1",
@@ -3895,7 +4866,7 @@
         },
         {
           "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-cases-4o-r1/deployment.json",
-          "sha256": "bae2a42ebf8687eb5028da8cabaa9e65f773e927b901bef2dfd0d523415182a3"
+          "sha256": "f41940f003a490376b78c2cb19945d7bbef5230d87c855eb259516f0d22b78db"
         }
       ],
       "limitations": [
@@ -3907,7 +4878,7 @@
       "id": "20261031t201300z-cases-4p-r1",
       "stage": "Matched SNN / physical Wang controls",
       "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "results": {
         "account": "ibrainbytes",
         "ref": "ibrainbytes/wang-case-4c-physical-initial-cases-4p-r1",
@@ -4042,12 +5013,377 @@
         },
         {
           "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-cases-4p-r1/deployment.json",
-          "sha256": "c80f5e495f0e772e47cd36651980231075712ece5f904c4707ac3580c38085e7"
+          "sha256": "5cf9703404b59db7ade605de84c218b8a8eba2c003470188cbf5c1e3f24bf6eb"
         }
       ],
       "limitations": [
         "One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.",
         "RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit."
+      ]
+    },
+    {
+      "id": "20261031t201300z-cases-4t-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "RUNNING",
+      "results": {
+        "account": "yshahir",
+        "ref": "yshahir/wang-case-4c-trained-cases-4t-r1",
+        "version": 1,
+        "task": "4class",
+        "snn_case": "trained",
+        "snn_identity": {
+          "task": "4class",
+          "classes": [
+            "car",
+            "cow",
+            "cup",
+            "pear"
+          ],
+          "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+          "checkpoint_metadata_sha256": "cd709aa28454255c89f0d98d3398ba3ea30de870204e3de05bc95a051da97d6c",
+          "parameter_sha256": "df8096ac5974d5ee28740a47d879b0a25129a8e6526819ffbdc592f1600c2b1b",
+          "profile": "gray_background",
+          "model_settings": {
+            "conv1_t": 5.0,
+            "conv2_t": 5.0,
+            "conv3_t": 2.0
+          },
+          "channel_threshold_sha256": "28df293fdd3fae95fcbc226fb882db6e533bc8b272446409626db0c0a7e6c210",
+          "activation_sha256": "d143fcb9806fe7d400f166c154051544cf743bd691fdc700c640167f5c4666e2"
+        },
+        "native_candidates": [
+          {
+            "id": "case-baseline",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-gain",
+            "evidence_case": "causal-kernel",
+            "gain": 16.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-duration",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 500.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-recurrence",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.4,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.9294117647058824,
+              "effective_w_plus": 1.4,
+              "effective_w_minus": 0.9294117647058824
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-inhibition",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.2,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          }
+        ],
+        "planned_batches": 60,
+        "source_bundle_sha256": "caaf65a76b9de82fde695b81814190f16ef0bea884447d1ec84d97eb0c08b5b2",
+        "evidence_manifest_sha256": "8886b21926b73ea1868c22f4dfdcc9501a3025f82f243f1f204bd6f26e2705e6",
+        "per_notebook_cap_seconds": 3600,
+        "phase_prior_seconds": 8032.646529173
+      },
+      "evidence": [
+        {
+          "workspace_path": "Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-4t-r1/jobs_manifest.json",
+          "sha256": "63505c19a373cb8c9815bc8ecf2ac86116fc64ab63f2b516b80f4ea513f24cdb"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-cases-4t-r1/deployment.json",
+          "sha256": "ecbc2f86e42c68f37d15eba40627aedf19153ae055cf1a550584b8320729092d"
+        }
+      ],
+      "limitations": [
+        "One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.",
+        "RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit."
+      ]
+    },
+    {
+      "id": "20261031t201300z-controls-feasible-3c-v2",
+      "stage": "Wang technical feasibility controls",
+      "method": "16paired w_plus/inhibition settings;20background+20rotating controls each; full2000-neuron circuits; no image/human fitting",
+      "status": "RUNNING",
+      "results": {
+        "account": "yasharrs",
+        "task": "3class",
+        "ref": "yasharrs/wang-controls-feasible-3c-v2-20261031t201300z",
+        "version": 1,
+        "state_checked_at": "2026-11-01T08:25:40.878136+00:00",
+        "source_bundle_sha256": "d78f7ab080fbce463878b86e39e65914ade253d28e82fdf1715e01ff749610df",
+        "native_plan_sha256": "74c286c23e7a3ce5e2d8db398a1b5f10032b3ad911e956ef664756d8eebe18ea",
+        "planned_batches": 32,
+        "planned_candidates": 16,
+        "coverage": {
+          "scope": "intrinsic_control_constraints",
+          "image_trials": 0,
+          "full_evaluation": false,
+          "candidates": 16,
+          "background_paths_per_candidate": 20,
+          "rotating_control_paths_per_candidate": 20,
+          "native_control_paths": 640
+        },
+        "parameter_order": [
+          "w_plus",
+          "inhibition_scale"
+        ],
+        "search_bounds": [
+          [
+            1.5,
+            1.8
+          ],
+          [
+            0.9,
+            1.2
+          ]
+        ],
+        "intrinsic_point_accounting": {
+          "previous_distinct": 3,
+          "registered_grid_points": 16,
+          "rechecked_points": 2,
+          "new_unique_intrinsic_parameter_points": 14,
+          "total_current_case_intrinsic_points": 17,
+          "maximum_current_case_intrinsic_points": 24,
+          "previous_points": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.4,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.9294117647058824,
+              "effective_w_plus": 1.4,
+              "effective_w_minus": 0.9294117647058824
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.2,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ]
+        },
+        "per_notebook_cap_seconds": 3600,
+        "phase_cap_seconds": 18000,
+        "phase_prior_seconds": 10083.26358563,
+        "human_fitting_allowed": false,
+        "human_fit_accepted": false,
+        "scientific_results_pending": true
+      },
+      "evidence": [
+        {
+          "workspace_path": "Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-controls-feasible-3c-v2/jobs_manifest.json",
+          "sha256": "b677b5fde3bdfaff77789fbb104bbf4c485180a0b6e6bfd9e2e3917f6efb606c"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/account_budget_approval_v2.json",
+          "sha256": "519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-controls-feasible-3c-v2/deployment.json",
+          "sha256": "ecb80ad381e37df4fcf7cb24ee33376bdf92b0a2403451aea036787367845bdc"
+        }
+      ],
+      "limitations": [
+        "Prepared/QUEUED/RUNNING/COMPLETE execution status is not a verified physiological result or a human-fit score.",
+        "No human-stimulus images are simulated here. Feasible controls only nominate circuits for later image evaluation.",
+        "Paired streams and fidelity rechecks are not extra independent neural repetitions."
+      ]
+    },
+    {
+      "id": "20261031t201300z-controls-feasible-4c-v2",
+      "stage": "Wang technical feasibility controls",
+      "method": "16paired w_plus/inhibition settings;20background+20rotating controls each; full2000-neuron circuits; no image/human fitting",
+      "status": "RUNNING",
+      "results": {
+        "account": "yasharrshahir",
+        "task": "4class",
+        "ref": "yasharrshahir/wang-controls-feasible-4c-v2-20261031t201300z",
+        "version": 1,
+        "state_checked_at": "2026-11-01T08:25:38.530025+00:00",
+        "source_bundle_sha256": "a6de00fd99bd2a1eae26a7e51fd4ba6fd0ebf92142144cded5a7f7de99d49eb3",
+        "native_plan_sha256": "751663f145271b7e2ba427ada8334f88d79e28f93528d3dd583fb839f3316c11",
+        "planned_batches": 32,
+        "planned_candidates": 16,
+        "coverage": {
+          "scope": "intrinsic_control_constraints",
+          "image_trials": 0,
+          "full_evaluation": false,
+          "candidates": 16,
+          "background_paths_per_candidate": 20,
+          "rotating_control_paths_per_candidate": 20,
+          "native_control_paths": 640
+        },
+        "parameter_order": [
+          "w_plus",
+          "inhibition_scale"
+        ],
+        "search_bounds": [
+          [
+            1.5,
+            1.8
+          ],
+          [
+            0.9,
+            1.2
+          ]
+        ],
+        "intrinsic_point_accounting": {
+          "previous_distinct": 3,
+          "registered_grid_points": 16,
+          "rechecked_points": 2,
+          "new_unique_intrinsic_parameter_points": 14,
+          "total_current_case_intrinsic_points": 17,
+          "maximum_current_case_intrinsic_points": 24,
+          "previous_points": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.4,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.9294117647058824,
+              "effective_w_plus": 1.4,
+              "effective_w_minus": 0.9294117647058824
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.2,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ]
+        },
+        "per_notebook_cap_seconds": 3600,
+        "phase_cap_seconds": 18000,
+        "phase_prior_seconds": 9675.05160691,
+        "human_fitting_allowed": false,
+        "human_fit_accepted": false,
+        "scientific_results_pending": true
+      },
+      "evidence": [
+        {
+          "workspace_path": "Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/jobs_manifest.json",
+          "sha256": "cffb9cbe96656d9217765ebc3e53500adfa7d17d8d8b17469c799e9ebc749c7c"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/account_budget_approval_v2.json",
+          "sha256": "519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/deployment.json",
+          "sha256": "d0e321c7b397ab8df7cec3eb7742d83fe394b061a18226570fc6acc50f5c5147"
+        }
+      ],
+      "limitations": [
+        "Prepared/QUEUED/RUNNING/COMPLETE execution status is not a verified physiological result or a human-fit score.",
+        "No human-stimulus images are simulated here. Feasible controls only nominate circuits for later image evaluation.",
+        "Paired streams and fidelity rechecks are not extra independent neural repetitions."
       ]
     },
     {
