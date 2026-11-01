@@ -23,6 +23,26 @@ BINDING=('cohort_sha256','trials_sha256','benchmark_sha256','folds','observation
          'calibration_sha256','exact_quantile_backend_sha256')
 
 
+def display_limits(curves,subjects):
+    """Shared task limits contain every curve and human interval, with padding."""
+    limits={'accuracy':[0.,1.]}
+    grids={'DT':.05,'RT':.1,'C':5.}
+    for key,grid in grids.items():
+        column=KEYS.index(key)
+        values=[r[key] for r in curves if r[key] is not None]
+        for task in subjects.values():
+            values.extend(np.asarray(task['human_interval95'])[:,:,column].ravel().tolist())
+        a=np.asarray(values,dtype=float)
+        if not len(a) or not np.isfinite(a).all():raise ValueError('Finite plotted range required')
+        pad=.08*max(float(np.ptp(a)),grid)
+        lower=max(0.,float(np.floor((a.min()-pad)/grid)*grid))
+        upper=float(np.ceil((a.max()+pad)/grid)*grid)
+        if key=='C':upper=min(100.,upper)
+        if not lower<=a.min()<=a.max()<=upper:raise ValueError('Never clip a curve or uncertainty band')
+        limits[key]=[round(lower,8),round(upper,8)]
+    return limits
+
+
 def comparable_reviews(phase,task):
     records=[]
     for family in FAMILIES:
@@ -114,6 +134,9 @@ def export(phase,human_root,output):
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':9.5,'svg.fonttype':'none',
         'axes.spines.top':False,'axes.spines.right':False,'axes.titleweight':'bold'})
     colors=dict(human='#202c35',reference='#bd785a',selected='#007e91');x=np.array(NOISES)*100
+    from matplotlib.ticker import MultipleLocator
+    axis_limits=display_limits(curves,subjects)
+    tick_steps={'accuracy':.2,'DT':.1,'RT':.2,'C':10.}
     titles=('Choice accuracy','Decision-time report','Reaction-time report','Confidence report')
     labels=('Accuracy (fraction)','DT (s)','RT (s)','Confidence (0–100)')
     for task,best in selected.items():
@@ -126,14 +149,14 @@ def export(phase,human_root,output):
                 y=[next(v for v in curves if v['task']==task and v['noise']==noise and v['model']==name)[key] for noise in NOISES]
                 ax.plot(x,y,marker+'--',color=colors[name],lw=1.5,ms=4,label=label)
             ax.set(title='ABCD'[j]+'  '+titles[j],xticks=x,xlabel='Gray-pixel noise (%)',ylabel=labels[j]);ax.grid(alpha=.17)
-            ax.set_ylim(0,1 if j==0 else 100 if j==3 else None)
+            ax.set_ylim(*axis_limits[key]);ax.yaxis.set_major_locator(MultipleLocator(tick_steps[key]))
         axes[0,0].legend(frameon=False,fontsize=8,loc='best')
         fig.suptitle(f"{task[0]} choices | best verified internal comparison",fontsize=14,y=.975)
         fig.text(.5,.925,f"20 participants · {subjects[task]['noisy_images']} noisy images · source-held-out predictions",ha='center',fontsize=9.5)
         fig.text(.10,.115,'Human bands: 95% intervals from 200 subject × source cluster bootstraps.',fontsize=8.5)
         fig.text(.10,.083,'Nested internal CV; settings vary by fold. One native trajectory per image; no model uncertainty band.',fontsize=8)
         fig.text(.10,.052,'DT / RT / confidence condition on unique model decisions. Ties and no-choice count as accuracy errors.',fontsize=8)
-        fig.text(.10,.021,'Developmental result; full-stimulus / repeated / final fixed-model validation is incomplete.',fontsize=8,color='#724e40')
+        fig.text(.10,.021,'Focused y-ranges shared across tasks; all curves / bands shown. Internal development; final validation incomplete.',fontsize=7.5,color='#724e40')
         for ext in ('png','svg'):fig.savefig(output/(task+'_psychometric_chronometric.'+ext),dpi=300)
         plt.close(fig)
     fig,axes=plt.subplots(2,3,figsize=(9.1,7.2));fig.subplots_adjust(left=.08,right=.93,top=.88,bottom=.25,wspace=.43,hspace=.90)
@@ -163,6 +186,7 @@ def export(phase,human_root,output):
         'Human bands are pointwise 95% percentile intervals from 200 two-way cluster bootstraps of participants and class-balanced source images; all noise versions of a source are sampled together. '
         'Model curves have one actual full 2000-neuron Wang trajectory per image and no neural Monte Carlo uncertainty band. Time and confidence means use unique neural decisions only; ties/no choice remain accuracy errors. '
         'DT/RT are outputs of an empirical report mapping, not direct neural latencies or a physiological decomposition.\n\n'
+        'DT, RT and confidence axes use the joint plotted range across both tasks, including every human interval and model curve, with eight percent padding and rounded limits. The accuracy axis spans zero to one. These display changes do not alter any observations, predictions, scores or uncertainty estimates.\n\n'
         'Figure 3. Row-normalized confusion matrices from the same held-out-source predictions; human and model sample sizes differ. Ties/no-choice are explicit columns. '
         'These are adaptive internal developmental comparisons, not a single locked final model, an independent final population test, or successful joint human-fit acceptance. '
         'K3 and K4 SNN checkpoints have different training histories; score differences do not isolate the number of choices. '
@@ -173,6 +197,8 @@ def export(phase,human_root,output):
         code_sha256=sha(__file__),source_tool='tools/export_best_verified_human_figures.py',frozen_source='export_source.py',
         cohort_sha256=sha(human_root/'cohort.json'),trials_sha256=sha(human_root/'trials.csv'),
         bootstrap=dict(draws=200,seed=0,clusters=['subject','source_within_class'],noise_versions_grouped=True,model_refitting=False),
+        y_axis_limits=axis_limits,y_axis_limits_shared_across_tasks=True,
+        y_axis_policy='All model curves and human95% intervals;8%padding; rounded physical-unit limits; accuracy0to1',
         selection_is_adaptive_internal=True,single_locked_model=False,new_neural_runs=0,new_optimized_fits=0,
         full_human_fit_accepted=False,goal_complete=False,
         files={p.name:dict(bytes=p.stat().st_size,sha256=sha(p)) for p in output.iterdir()})
