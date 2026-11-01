@@ -124,6 +124,8 @@ def enrich(row,entry,now):
         row['role']=entry['job']['tasks'][0]+' k8 class-modulated additive STDP; fixed physical channel thresholds; human fit pending'
     if entry['job'].get('stage')=='research_frozen_case_cache':
         row['role']=entry['job']['tasks'][0]+' frozen Conv3: original / threshold-only / trained; no learning'
+    if entry['job'].get('stage')=='research_paired_learning_cache':
+        row['role']='3class four frozen SNN cases: initial / physical / SG / class-STDP; two source shards; no training or Wang simulation'
     if entry['job'].get('parameter_order') and entry['job'].get('proposal_sha256') and entry['job'].get('sensory_kind')=='prepared_evidence_capsule':row['role']='Optimize 6 Wang circuit parameters; SNN/connector/input fixed'
     if entry['job'].get('joint_search'):row['role']='Optimize 6 Wang parameters + input gain/contrast/duration; TRAIN connectors fixed'
     if entry['job'].get('controlled_coupling'):row['role']='Compare frozen connectors / input duration and strength; original full Wang fixed'

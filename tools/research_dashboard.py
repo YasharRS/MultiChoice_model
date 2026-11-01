@@ -258,11 +258,12 @@ def overview_panel(value,now,width,height=42):
         pipeline=Table(box=box.SIMPLE,expand=True,padding=(0,1))
         for heading in ('Research step','Status','Meaning'):pipeline.add_column(heading)
         has_paired=any(r.get('job_spec',{}).get('family')=='paired_sg_stdp' for r in value['rows'])
+        has_cache=any(r.get('job_spec',{}).get('family')=='paired_learning_cache' for r in value['rows'])
         pipeline.add_row('1. SNN / Conv1-3','Conv3 pilot' if has_paired else 'Frozen',
             'Paired SG / class-modulated STDP trains Conv3; Conv1/2 stay fixed.' if has_paired else 'Saved vision weights are reused; no new SNN training.')
-        visual_label='Verified' if stage.get('visual_status')=='complete_verified' else 'See CPU records'
+        visual_label='New cache pending' if has_cache and active else 'Verified' if stage.get('visual_status')=='complete_verified' else 'See CPU records'
         pipeline.add_row('2. Connector / TRAIN',visual_label,'Visual evidence review; separate from human-fit results.')
-        wang_active=any(r.get('status') in ACTIVE and r.get('job_spec',{}).get('native_plan') for r in value['rows']) if has_paired else active
+        wang_active=any(r.get('status') in ACTIVE and r.get('job_spec',{}).get('native_plan') for r in value['rows']) if has_paired or has_cache else active
         pipeline.add_row('3. Wang simulation','ACTIVE' if wang_active else 'Awaiting next submission' if stage.get('evidence_status')=='prepared_not_submitted' and not causal_submitted else 'See exact versions above','Full spiking circuits; progress and GPU use come from worker logs.')
         pipeline.add_row('4. Human fit','Not accepted' if not stage.get('human_goal_complete') else 'See reviewed report','Last verified comparison below; it is not a score for an unrun model.')
         body.append(pipeline)
@@ -281,7 +282,9 @@ def artifacts_panel(value,height):
             categories or 'No inventory available',Text('Backup complete' if b.get('backup_complete') else 'Backup pending',
             style='green' if b.get('backup_complete') else 'yellow'))
     paired=any(r.get('job_spec',{}).get('family')=='paired_sg_stdp' for r in value['rows'])
+    cache=any(r.get('job_spec',{}).get('family')=='paired_learning_cache' for r in value['rows'])
     note=('SG / class-STDP pilot trains Conv3 only; Wang notebooks reuse frozen SNN checkpoints.' if paired else
+        'Four separately pinned SNN checkpoints are frozen inputs; no training or Wang simulation.' if cache else
         'Frozen SNN checkpoints are inputs; these Wang runs do not retrain convolution weights.')
     return Panel(Group(table,Text('Published files only. B opens the latest backup folder; F opens reviewed results.\n'+note,style='dim')),
         title='OUTPUTS / downloaded inventories',border_style='green')
@@ -298,6 +301,13 @@ def progress(row):
     total=len(batches) or p.get('batches_total');done=p.get('batches_done')
     planned=sum(sum(item is not None for item in b.get('items',[])) for b in batches)
     proof=row.get('native_validation',{});spec=row.get('job_spec',{})
+    if spec.get('family')=='paired_learning_cache':
+        done,total=p.get('done'),p.get('total')
+        if (type(row.get('version')) is int and row['version']==1 and spec.get('expected_rows')==7380
+                and total==7380 and type(done) is int and 0<=done<=total):
+            return dict(done=done,total=total,paths=done,planned_paths=total,percent=100*done/total,
+                source='four_case_cache_worker_log',unit='image rows')
+        return None
     if spec.get('family')=='paired_sg_stdp':
         if type(row.get('version')) is not int or row['version']!=1:return None
         paired=row.get('paired_training',{})
@@ -348,6 +358,7 @@ def phase(row):
     status=row.get('status','UNKNOWN');p=progress(row);name=row.get('progress',{}).get('phase','')
     if status=='COMPLETE':
         if row.get('job_spec',{}).get('family')=='paired_sg_stdp':return 'Training execution ended; validate paired coverage and nominated weights'
+        if row.get('job_spec',{}).get('family')=='paired_learning_cache':return 'Frozen extraction ended; verify all four cases and original TEST reproduction'
         if background_failure(row):return 'Background control failed; human fit ineligible'
         if p and p['source']=='verified_raw':return 'Native verified; human comparison reviewed' if row.get('human_comparison_stage')=='reviewed_not_promoted' else 'Native coverage verified; human fit pending'
         return 'Execution ended; validate coverage'
@@ -392,7 +403,7 @@ def card(row,now,width,height=36):
     if p:
         line=Table.grid(expand=True);line.add_column(ratio=1);line.add_column(justify='right')
         line.add_row(Bar(p['total'],0,p['done'],color='green' if p['source']=='verified_raw' else 'cyan',bgcolor='grey23'),Text(f" {p['done']}/{p['total']}  {p['percent']:.0f}%"))
-        count_label='Last reported matched input pairs' if paired else 'Raw verified trials' if p['source']=='verified_raw' else 'Last batch log; trials' if status=='COMPLETE' else 'Worker-reported trials'
+        count_label='Last reported matched input pairs' if paired else 'Worker-reported image rows across four frozen cases' if spec.get('family')=='paired_learning_cache' else 'Raw verified trials' if p['source']=='verified_raw' else 'Last batch log; trials' if status=='COMPLETE' else 'Worker-reported trials'
         table.add_row(line);table.add_row(Text(f"{count_label}: {p['paths']}/{p['planned_paths']}",style='dim'))
     else:table.add_row(Text('Paired updates not yet reported' if paired else 'Batch progress not yet reported',style='yellow'))
     plan=spec.get('native_plan',{});condition=str(row.get('progress',{}).get('condition','')).split('/')[0]
@@ -412,6 +423,9 @@ def card(row,now,width,height=36):
                 if arm=='sg' and isinstance(metrics.get('conv3_gradient_norm_before_clip'),(int,float)):
                     line+=f" | last Conv3 gradient {metrics['conv3_gradient_norm_before_clip']:.3g}"
                 table.add_row(Text(line,style='dim'))
+    elif spec.get('family')=='paired_learning_cache':
+        table.add_row(Text('Initial / physical / SG / class-STDP | shared Conv1/2 | two GPU source shards',style='dim'))
+        table.add_row(Text('Frozen feature extraction only; independent pixel/geometry/identity review follows.',style='dim'))
     else:table.add_row(Text(f"{len(plan.get('candidates',[]))} conditions | frozen SNN + full Wang",style='dim'))
     devices=gpu_rows(row,now)
     if not spec.get('gpu_required',True):table.add_row(Text('CPU-only notebook; no GPU requested',style='dim'));devices=[]
