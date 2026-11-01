@@ -236,6 +236,88 @@ def linked_readout_progress(round_id,root=ROOT):
                 if detail.is_file():p['case_progress']=json.loads(detail.read_text())
             values.append(p)
         except (OSError,ValueError,KeyError,TypeError):continue
+    values.extend(matched_case_human_progress(continuation.get('matched_case_human_comparison',{}),base))
+    return values
+
+
+def matched_case_human_progress(section,base):
+    """Read a stored local fit/review state; it does not prove process liveness.
+
+    Terminal result metadata supersedes a stale progress file. A completed
+    numerical fit, a bound independent review and human-fit acceptance remain
+    separate facts. This R1 screen cannot establish full human acceptance.
+    """
+    values=[];base=Path(base).resolve()
+    if not isinstance(section,dict) or not isinstance(section.get('fits',{}),dict):return values
+    reviews=section.get('reviews',{})
+    if not isinstance(reviews,dict):reviews={}
+    for task,path in section.get('fits',{}).items():
+        try:
+            if task not in ('3class','4class'):continue
+            folder=Path(path).resolve()
+            if not folder.is_relative_to(base):continue
+            progress=folder/'progress.json';result_path=folder/'result.json';p={}
+            if progress.is_file():
+                recorded=json.loads(progress.read_text())
+                if isinstance(recorded,dict) and recorded.get('task')==task:p=recorded
+            result=None
+            if result_path.is_file():result=json.loads(result_path.read_text())
+            complete=False;terminal=None;folds=[]
+            if result is not None:
+                valid=(isinstance(result,dict) and result.get('schema')=='nested_matched_frozen_SNN_Wang_human_fit_v1'
+                    and result.get('task')==task and result.get('native_repeats_per_image')==1
+                    and result.get('full_human_fit_acceptance_met') is False)
+                if not valid:terminal='needs_review'
+                else:
+                    folds=result.get('folds',[])
+                    complete=(result.get('status')=='complete' and isinstance(folds,list) and len(folds)==10 and
+                        {(f.get('grouping'),f.get('fold')) for f in folds if isinstance(f,dict)}==
+                            {(kind,n) for kind in ('source','subject') for n in range(5)} and
+                        all(isinstance(f,dict) and f.get('status')=='converged' and isinstance(f.get('models'),dict) and
+                            set(f['models'])=={'reference','selected'} and
+                            all(isinstance(m,dict) and m.get('status')=='converged' for m in f['models'].values()) for f in folds))
+                    terminal='review_pending' if complete else result.get('status','needs_review')
+                    if terminal=='complete':terminal='needs_review'
+            verified=False;review_path=None
+            if task in reviews:
+                candidate=Path(reviews[task]).resolve()
+                if candidate.is_relative_to(base):
+                    review_path=candidate if candidate.suffix.lower()=='.json' else candidate/'comparison.json'
+                    if complete and review_path.is_file():
+                        try:review=json.loads(review_path.read_text())
+                        except (OSError,ValueError):review={}
+                        if not isinstance(review,dict):review={}
+                        proof=review.get('proof',{})
+                        if not isinstance(proof,dict):proof={}
+                        with result_path.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+                        verified=(review.get('schema')=='verified_nested_matched_frozen_SNN_Wang_human_review_v1'
+                            and review.get('status')=='verified' and review.get('task')==task
+                            and review.get('native_repeats_per_image')==1
+                            and review.get('full_human_fit_acceptance_met') is False
+                            and proof.get('fit_result_sha256')==digest
+                            and proof.get('outer_selections_checked')==10 and proof.get('outer_scores_reconstructed')==20)
+            if verified:terminal='complete'
+            status=terminal or (p.get('status') if p.get('status') in
+                ('failed','failed_or_incomplete','incomplete_or_nonconverged','needs_review') else
+                'progress_recorded' if p else 'not_started')
+            p.update(task=task,stage='Matched SNN cases + physical Wang parameters / nested human choice, time and confidence',
+                status=status,fit_directory=str(folder),fit_complete=complete,fit_status=result.get('status') if isinstance(result,dict) else None,
+                independent_review_verified=verified,human_fit_accepted=False,full_human_fit_acceptance_met=False,
+                native_repeats_per_image=1,outer_folds_complete=sum(isinstance(f,dict) and f.get('status')=='converged' for f in folds) if isinstance(folds,list) else 0,
+                outer_folds_total=10,process_liveness_verified=False,
+                scope='Internal R1 screen; completed fits/reviews are not full human-fit acceptance')
+            saved=result_path if result_path.is_file() else progress
+            if saved.is_file():p['progress_age_seconds']=max(0,time.time()-saved.stat().st_mtime)
+            else:p.pop('progress_age_seconds',None)
+            if review_path is not None:p['independent_review_path']=str(review_path)
+            if complete:p['phase']='independent_review_complete' if verified else 'fit_complete_review_pending'
+            elif result is not None:p['phase']='terminal_fit_requires_review'
+            elif not p.get('phase'):p['phase']='awaiting_local_fit'
+            if result is not None:
+                for field in ('grouping','fold','candidate','selected','view','readout_id','inner_fold','inner_candidates_done','remaining_seconds'):
+                    p.pop(field,None)
+            values.append(p)
+        except (OSError,ValueError,KeyError,TypeError,AttributeError):continue
     return values
 
 
@@ -345,11 +427,15 @@ def gpu_label(row):
 
 def local_label(progress):
     detail=progress.get('phase',str(progress.get('cases_done',progress.get('candidates_done',0)))+' cases')
-    for field,label in (('candidate','candidate'),('selected','selected'),('threshold','Conv3 threshold'),('threshold_hz','decision Hz'),('alpha','Ridge alpha'),('grouping','groups'),('family','mapping'),('mode','drive')):
+    for field,label in (('candidate','candidate'),('selected','selected'),('readout_id','readout'),('view','view'),('inner_candidates_done','screened'),('threshold','Conv3 threshold'),('threshold_hz','decision Hz'),('alpha','Ridge alpha'),('grouping','groups'),('family','mapping'),('mode','drive')):
         if field in progress:detail+=' | '+label+' '+str(progress[field])
     if 'fold' in progress:detail+=f" | fold {progress['fold']+1}/5"
+    if 'inner_fold' in progress:detail+=f" | inner fold {progress['inner_fold']+1}/3"
+    if 'outer_folds_total' in progress:detail+=f" | outer folds {progress.get('outer_folds_complete',0)}/{progress['outer_folds_total']}"
     if 'remaining_seconds' in progress:detail+=f" | {int(progress['remaining_seconds'])}s left"
     if 'progress_age_seconds' in progress:detail+=f" | saved {int(progress['progress_age_seconds'])}s ago"
+    if progress.get('fit_complete'):detail+=' | fit complete; independent review '+('verified' if progress.get('independent_review_verified') else 'pending')
+    if progress.get('full_human_fit_acceptance_met') is False:detail+=' | human fit not accepted'
     return detail
 
 def render(value,plain=False):
