@@ -1,5 +1,5 @@
 RESEARCH EXPERIMENT LOG
-Snapshot: 2026-11-01T08:26:47.985196+00:00
+Snapshot: 2026-11-01T08:45:03.319692+00:00
 Phase: 20261031t201300z
 Human-fit acceptance: NOT ACHIEVED
 Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.
@@ -147,6 +147,64 @@ matched-case-human-CV/3class
   Limitation: Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.
   Limitation: Selected settings may vary by outer fold. Full human-fit acceptance remains false.
 
+experimental-and-modeled-timing
+  Stage: Experimental timing / model semantics
+  Method: Source-bound frame/refresh and actual pertrial onset audit; selected cohort coverage checked separately from all available subjects
+  Status: aggregate_timing_verified
+  Fourclass selected: 18of20subjects / 12960trials with actual display timestamps;2subjects /1440trials configured frames+refresh only
+  Image+ISI+mask: configured1+1+6frames at75Hz =106.67ms; selected actual median 106.752ms
+  Threeclass: 0blocks with actual display timing. Model500/1000ms evidence embedding is an assumption; independent observer t0 absent
+  Evidence: work/iterative_human_fit/20261031t201300z/experimental_timing_audit_20261101.json | SHA256 e25568abb6f724ace6a5fdce26d014d93014ed3b26040e24f81297561657cc40
+  Evidence: work/iterative_human_fit/20261031t201300z/temporal_semantics_audit_20261101.json | SHA256 f18683223be63ac0fab8015c05c4b429febed910b8ecf5cce1a053bcf6d399d0
+  Limitation: Only18of20selected fourclass subjects have actual display timestamps;2subjects/1440trials have configured frames/refresh only.
+  Limitation: Threeclass result files have no recorded display timing. Historical acquisition commits remain unknown.
+  Limitation: 500/1000ms model evidence windows are assumed neural embeddings, not the image+ISI+mask duration.
+  Limitation: The current seven-parameter observer has no independent additive nondecision t0; RT minus DT is not identified as physiological nondecision time.
+
+matched-K3-timing-floor-diagnosis
+  Stage: Readout / human timing diagnostic
+  Method: Read-only replay of independently reviewed source-heldout predictions; compare neural floor and ungated versions of the same actual paths
+  Status: diagnostic_complete_no_policy_selection
+  K3 selected unique paths at gate+dwell floor: 139/148 =93.92%
+  Source-heldout selected minus reference total loss: 0.006209; positive means worse
+  Evidence: work/iterative_human_fit/20261031t201300z/matched_case_human/diagnosis_3class_01/summary.json | SHA256 0bbfb812a997d572114499a0b15f548549bbf4987deeaae187c14fc6fe93c8e5
+  Limitation: 93.9percent at a gate+dwell floor describes selected unique R1 paths, not a percentage human fit.
+  Limitation: Selected source-heldout total, DT, RT and confidence losses are worse than reference despite improved choice loss.
+  Limitation: Ungated latency diversity alone does not recover human timing; the counterfactual is descriptive, not a validated alternative.
+
+gap-integral-registered-hypothesis
+  Stage: Causal decision readout hypothesis
+  Method: Causal same-winner rate-gap area; h10/20/30/40Hz x area0.5/1/2/4/8/16Hz*s; minimum50ms dwell and no hard availability gate
+  Status: registered_adaptive_internal_hypothesis
+  Registered:24new causal policies/model,384new+496preserved=880views across16physical models; zero new neural executions
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/protocol_01.json | SHA256 7193daaed97d4cd3fcdbedd7bcc98eb20efc236ebd5b1d550afee1af5e362538
+  Limitation: Motivated by prior human timing diagnostics; reused research data, not independent final validation.
+  Limitation: The384new policy views use existing full Wang spike paths; they are not new neural repetitions.
+  Limitation: SNN, connector, neuronal dynamics, seven observation parameters and original human acceptance criteria remain unchanged.
+
+gap-integral-bank/3class
+  Stage: Raw-spike bank extension / integration
+  Method: Numerically replay all496old views, preserve their dtype/values, derive384new area policies from the same16physical candidates
+  Status: actual_bank_integration_passed
+  Integration passed: 225eligible views, including 98new area views; old496 preserved; not a human-fit score
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/bank_3class/manifest.json | SHA256 9067222985553414212b8ba966b0c1c32c7a24ba223b0afb934657eda7194986
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/bank_3class/integration_validation.json | SHA256 9c0716809df60cdc53b173a7d860191a0badedc71c19491f699a7679268f9c4c
+  Limitation: Passing technical controls makes a view eligible; it does not establish a behavioral improvement.
+  Limitation: R1 and subset image coverage remain screening limitations. No independent human-fit acceptance is inferred.
+
+gap-integral-human-CV/3class
+  Stage: Local nested human fit progress
+  Method: Same5source+5subject outer folds and3inner folds, training-only7parameter observer calibration; candidate selection over eligible old+area views
+  Status: progress_running
+  CPU fit snapshot: progress_running; phase inner_moment_screen; independent review pending
+  Recorded attempt allowance 2250s + retained previous fit 407.672s; registered cap 2700s
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/fit_3class/protocol.json | SHA256 c1db1c6c774509cfa3dc3d14219e9689b2a04c8c59ea327006aefe2c790df630
+  Evidence: work/iterative_human_fit/20261031t201300z/gap_integral_readout/fit_3class/progress.json | SHA256 0bccafebaf24fc6f7628098ea25e87f3f9aaf933a324ac3ec90f3345d4dd344d
+  Evidence: work/iterative_human_fit/20261031t201300z/matched_case_human/fit_3class/result.json | SHA256 cc5fc045e8ee35cd34d64bcc0474441552192cd4e89422c0a2db04aacf6e087d
+  Limitation: Partial fit objectives and progress are not independently verified final heldout scores.
+  Limitation: A terminal complete fit still needs independent raw-spike and calibration/selection replay before scientific comparison.
+  Limitation: Earlier consumed fitting time remains charged; no hidden budget reset by restarting a local process.
+
 account-budget-approval-v2
   Stage: Budget authorization
   Method: Explicit user-authorized extension from4h to5h/account within the same retained research phase
@@ -218,10 +276,10 @@ human-response-balance
 20261031t201300z-cases-4t-r1
   Stage: Matched SNN / physical Wang controls
   Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
-  Status: RUNNING
-  Execution status: RUNNING; scientific verification and human results are separate entries; yshahir / yshahir/wang-case-4c-trained-cases-4t-r1
+  Status: COMPLETE
+  Execution status: COMPLETE; scientific verification and human results are separate entries; yshahir / yshahir/wang-case-4c-trained-cases-4t-r1
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-4t-r1/jobs_manifest.json | SHA256 63505c19a373cb8c9815bc8ecf2ac86116fc64ab63f2b516b80f4ea513f24cdb
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4t-r1/deployment.json | SHA256 ecbc2f86e42c68f37d15eba40627aedf19153ae055cf1a550584b8320729092d
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4t-r1/deployment.json | SHA256 7ae661dd77ba67e618ac1c21908cbdd4e7a4e58768bc9de5838fccc86e4c2290
   Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
   Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
 
@@ -233,7 +291,7 @@ human-response-balance
   Plan: 16settings, 640control executions, zero image trials; no human-fit result
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-controls-feasible-3c-v2/jobs_manifest.json | SHA256 b677b5fde3bdfaff77789fbb104bbf4c485180a0b6e6bfd9e2e3917f6efb606c
   Evidence: work/iterative_human_fit/20261031t201300z/account_budget_approval_v2.json | SHA256 519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-3c-v2/deployment.json | SHA256 ecb80ad381e37df4fcf7cb24ee33376bdf92b0a2403451aea036787367845bdc
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-3c-v2/deployment.json | SHA256 e997a13cf45e82425c525010d12988e3c7797510ddd7bf0cf9c1e26b725f8882
   Limitation: Prepared/QUEUED/RUNNING/COMPLETE execution status is not a verified physiological result or a human-fit score.
   Limitation: No human-stimulus images are simulated here. Feasible controls only nominate circuits for later image evaluation.
   Limitation: Paired streams and fidelity rechecks are not extra independent neural repetitions.
@@ -246,7 +304,7 @@ human-response-balance
   Plan: 16settings, 640control executions, zero image trials; no human-fit result
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/jobs_manifest.json | SHA256 cffb9cbe96656d9217765ebc3e53500adfa7d17d8d8b17469c799e9ebc749c7c
   Evidence: work/iterative_human_fit/20261031t201300z/account_budget_approval_v2.json | SHA256 519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/deployment.json | SHA256 63e481319650fbc48fb97f14e0591faa29aedae67f43562e90d6459c43ad4f09
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-controls-feasible-4c-v2/deployment.json | SHA256 4d65cf9cec9b85a7ab786920a557a9ac626caa1c1651be764b9726d911719d7d
   Limitation: Prepared/QUEUED/RUNNING/COMPLETE execution status is not a verified physiological result or a human-fit score.
   Limitation: No human-stimulus images are simulated here. Feasible controls only nominate circuits for later image evaluation.
   Limitation: Paired streams and fidelity rechecks are not extra independent neural repetitions.

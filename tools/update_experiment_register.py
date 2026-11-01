@@ -62,6 +62,142 @@ def matched_human_entries(root):
     return entries
 
 
+def timing_and_floor_entries(root):
+    """Publish aggregate timing evidence without individual capture identities."""
+    entries=[];path=root/'experimental_timing_audit_20261101.json'
+    if path.exists():
+        value=read(path);selected=value['actual_four_class_selected_cohort'];three=value['actual_three_class_selected_cohort']
+        if (value.get('schema')!='experimental_display_and_modeled_embedding_timing_audit_v1'
+                or value.get('status')!='verified_read_only_no_fit_changes' or selected['subjects']!=20
+                or selected['timed_subjects']!=18 or selected['recorded']['trials']!=12960
+                or selected['trials_without_display_timestamps']!=1440 or three['timed_block_files']!=0):
+            raise ValueError('Selected-cohort timing coverage changed; inspect before publication')
+        code=value['pinned_code']
+        results=dict(source_commit=value['source_commit'],cohort_sha256=value['cohort']['sha256'],
+            trials_sha256=value['cohort']['trials_sha256'],historical_acquisition_commit_known=False,
+            experiment_code_sha256=code['canonical_sha256'],target_refresh_hz=code['target_refresh_hz'],
+            configured_frames_at75hz=code['configured_frames_at75hz'],nominal_sequence_ms=code['nominal_total_sequence_ms'],
+            preimage_fixation_dwell_seconds=code['fixation_dwell_seconds'],
+            selected_four_class={key:selected[key] for key in ('subjects','block_files','trials','frame_and_refresh_records',
+                'frame_configs','refresh_hz_min_median_max','timed_subjects','timed_block_files','recorded','trials_without_display_timestamps')},
+            selected_four_class_configured_only_subjects=selected['subjects']-selected['timed_subjects'],
+            selected_three_class={key:three[key] for key in ('subjects','block_files','trials','timed_block_files','frame_and_refresh_records')},
+            modeled_window_ms=500.,modeled_window_is_assumption=True,
+            independent_additive_nondecision_t0_present=False,
+            reaction_minus_decision_is_physiological_nondecision_time=False)
+        files=[evidence(path)];semantics=root/'temporal_semantics_audit_20261101.json'
+        if semantics.exists():
+            temporal=read(semantics)
+            if temporal['observation_model']['independent_additive_nondecision_t0_present'] is not False:
+                raise ValueError('Published observer time semantics changed')
+            results['selected_evidence_windows_ms']=temporal['selected_evidence_windows_ms']
+            results['evidence_windows_are_not_added_to_neural_latency']=temporal['full_window_is_not_added_to_neural_latency'] is True
+            files.append(evidence(semantics))
+        entries.append(dict(id='experimental-and-modeled-timing',stage='Experimental timing / model semantics',
+            method='Source-bound frame/refresh and actual pertrial onset audit; selected cohort coverage checked separately from all available subjects',
+            status='aggregate_timing_verified',results=results,evidence=files,
+            limitations=['Only18of20selected fourclass subjects have actual display timestamps;2subjects/1440trials have configured frames/refresh only.',
+                'Threeclass result files have no recorded display timing. Historical acquisition commits remain unknown.',
+                '500/1000ms model evidence windows are assumed neural embeddings, not the image+ISI+mask duration.',
+                'The current seven-parameter observer has no independent additive nondecision t0; RT minus DT is not identified as physiological nondecision time.']))
+    path=root/'matched_case_human/diagnosis_3class_01/summary.json'
+    if path.exists():
+        value=read(path);selected=value['source_heldout_predictions']['selected'];grouped=value['grouped_losses']
+        if (value.get('schema')!='read_only_K3_neural_observation_diagnosis_v1'
+                or value.get('verified_review') is not True or value.get('no_fitting') is not True
+                or value.get('no_model_selection') is not True or value.get('new_neural_trials')!=0):
+            raise ValueError('Read-only timing-floor diagnosis scope changed')
+        results=dict(task='3class',coverage=value['scope'],new_neural_trials=0,
+            selected_unique_paths=selected['valid'],selected_paths_at_gate_plus_dwell={key:selected['exactly_at_gate_plus_dwell'][key] for key in ('count','fraction')},
+            grouped_losses=grouped,
+            source_selected_minus_reference={key:grouped['source']['selected'][key]-grouped['source']['reference'][key] for key in grouped['source']['selected']},
+            ungated_same_path=dict(valid=selected['ungated_same_physical_path_diagnostic']['valid'],
+                neural_latency_unique=selected['ungated_same_physical_path_diagnostic']['latency_s']['unique'],
+                neural_L_vs_human_DT=selected['ungated_same_physical_path_diagnostic']['L_vs_human_DT']),
+            full_human_fit_acceptance_met=False)
+        entries.append(dict(id='matched-K3-timing-floor-diagnosis',stage='Readout / human timing diagnostic',
+            method='Read-only replay of independently reviewed source-heldout predictions; compare neural floor and ungated versions of the same actual paths',
+            status='diagnostic_complete_no_policy_selection',results=results,evidence=[evidence(path)],
+            limitations=['93.9percent at a gate+dwell floor describes selected unique R1 paths, not a percentage human fit.',
+                'Selected source-heldout total, DT, RT and confidence losses are worse than reference despite improved choice loss.',
+                'Ungated latency diversity alone does not recover human timing; the counterfactual is descriptive, not a validated alternative.']))
+    return entries
+
+
+def gap_integral_entries(root):
+    """Registered adaptive readout extension; fit progress is never a fit result."""
+    entries=[];base=root/'gap_integral_readout';path=base/'protocol_01.json'
+    if not path.exists():return entries
+    protocol=read(path)
+    if (protocol.get('schema')!='registered_gap_integral_readout_hypothesis_v1'
+            or len(protocol['configs'])!=24 or protocol['human_outcomes_used_for_config_values'] is not False
+            or protocol['independent_final_test'] is not False or protocol['scope']['new_neural_trials']!=0
+            or protocol['scope']['total_views']!=880 or protocol['fixed']['independent_nondecision_t0'] is not False
+            or evidence(ROOT/'behavioral/research/gap_integral_readout.py')['sha256']!=protocol['code_sha256']):
+        raise ValueError('Registered gap-integral family or immutable numerical rule changed')
+    entries.append(dict(id='gap-integral-registered-hypothesis',stage='Causal decision readout hypothesis',
+        method='Causal same-winner rate-gap area; h10/20/30/40Hz x area0.5/1/2/4/8/16Hz*s; minimum50ms dwell and no hard availability gate',
+        status='registered_adaptive_internal_hypothesis',results={key:protocol[key] for key in ('created_at','configs','code_sha256',
+            'human_outcomes_used_for_config_values','independent_final_test','hypothesis_motivated_by_prior_human_results',
+            'minimum_dwell_ms','area_units','integration','tie_rule','scope','fixed','budgets','acceptance')},
+        evidence=[evidence(path)],limitations=['Motivated by prior human timing diagnostics; reused research data, not independent final validation.',
+            'The384new policy views use existing full Wang spike paths; they are not new neural repetitions.',
+            'SNN, connector, neuronal dynamics, seven observation parameters and original human acceptance criteria remain unchanged.']))
+    for task in ('3class','4class'):
+        bank=base/('bank_'+task)/'manifest.json';integration=bank.with_name('integration_validation.json')
+        if not bank.exists() or not integration.exists():continue
+        m=read(bank);checked=read(integration)
+        if (checked.get('status')!='passed' or checked['task']!=task or checked['bank_sha256']!=evidence(bank)['sha256']
+                or checked['old_496_exactly_preserved'] is not True or m['hypothesis_sha256']!=evidence(path)['sha256']
+                or m['base_view_count']!=496 or m['added_view_count']!=384 or len(m['views'])!=880
+                or checked['new_neural_trials']!=0 or checked['native_repeats_per_image']!=1):
+            raise ValueError('Actual gap-integral bank integration or source binding changed')
+        entries.append(dict(id='gap-integral-bank/'+task,stage='Raw-spike bank extension / integration',
+            method='Numerically replay all496old views, preserve their dtype/values, derive384new area policies from the same16physical candidates',
+            status='actual_bank_integration_passed',results={key:checked[key] for key in ('task','coverage','eligible_views',
+                'eligible_new_area_views','old_496_exactly_preserved','human_trials','physical_models','native_repeats_per_image','new_neural_trials')},
+            evidence=[evidence(bank),evidence(integration)],limitations=['Passing technical controls makes a view eligible; it does not establish a behavioral improvement.',
+                'R1 and subset image coverage remain screening limitations. No independent human-fit acceptance is inferred.']))
+        folder=base/('fit_'+task);fit_protocol=folder/'protocol.json';progress_path=folder/'progress.json';result_path=folder/'result.json'
+        if not fit_protocol.exists():continue
+        binding=read(fit_protocol)
+        if (binding.get('pipeline_tool')!='tools/fit_gap_integral_humans.py' or binding['bank_sha256']!=evidence(bank)['sha256']
+                or binding['independent_final_test'] is not False or binding['new_neural_trials']!=0):
+            raise ValueError('Current gap-integral fit uses another bank or validation scope')
+        files=[evidence(fit_protocol)];progress=read(progress_path) if progress_path.exists() else {}
+        # Local progress is an observation, not proof that a process is alive.
+        status='progress_'+progress.get('status','not_recorded');fit_complete=False;folds=0
+        if result_path.exists():
+            final=read(result_path);files.append(evidence(result_path));status='fit_'+final.get('status','unknown')
+            fit_complete=final.get('status')=='complete';folds=len(final.get('folds',[]))
+        elif progress_path.exists():files.append(evidence(progress_path))
+        partial_path=folder/'partial.json'
+        if not result_path.exists() and partial_path.exists():
+            partial=read(partial_path);folds=sum(f.get('status')=='converged' for f in partial.get('folds',[]))
+        safe_progress={key:progress[key] for key in ('status','phase','grouping','fold','candidate','inner_fold','attempt','elapsed_seconds','remaining_seconds') if key in progress}
+        allowance=progress.get('elapsed_seconds',0)+progress.get('remaining_seconds',0)
+        prior_path=root/'matched_case_human'/('fit_'+task)/'result.json';prior_seconds=0.
+        if prior_path.exists():
+            prior=read(prior_path)
+            if prior.get('status')!='complete' or prior.get('task')!=task or prior.get('wall_seconds',-1)<0:
+                raise ValueError('Retained previous local fitting charge changed')
+            prior_seconds=prior['wall_seconds'];files.append(evidence(prior_path))
+        if allowance+prior_seconds>protocol['budgets']['local_fit_seconds_per_task']+1e-6:
+            raise ValueError('Current plus previous local fitting exceeds retained registered cap')
+        entries.append(dict(id='gap-integral-human-CV/'+task,stage='Local nested human fit progress',
+            method='Same5source+5subject outer folds and3inner folds, training-only7parameter observer calibration; candidate selection over eligible old+area views',
+            status=status,results=dict(task=task,coverage=checked['coverage'],eligible_views=len(binding['eligible_views']),
+                fit_complete=fit_complete,completed_outer_folds=folds,independent_review_pending=True,
+                process_liveness_verified=False,progress=safe_progress,recorded_attempt_allowance_seconds=allowance,
+                registered_local_fit_seconds=protocol['budgets']['local_fit_seconds_per_task'],
+                retained_previous_fit_wall_seconds=prior_seconds,earlier_attempts_remain_charged=True,
+                new_neural_trials=0,full_human_fit_acceptance_met=False),
+            evidence=files,limitations=['Partial fit objectives and progress are not independently verified final heldout scores.',
+                'A terminal complete fit still needs independent raw-spike and calibration/selection replay before scientific comparison.',
+                'Earlier consumed fitting time remains charged; no hidden budget reset by restarting a local process.']))
+    return entries
+
+
 def control_search_entries():
     entries=[]
     for path in sorted((ROOT/'dist/kaggle_parallel_vision').glob(PHASE+'-controls-feasible-*-v2/jobs_manifest.json')):
@@ -150,6 +286,8 @@ def collect():
             status=value.get('status','reviewed'),results={k:value[k] for k in keys if k in value},
             evidence=[evidence(path)],limitations=[scope,'Different observer/validation protocols have different loss scales; do not directly rank their total scores.']))
     entries.extend(matched_human_entries(root))
+    entries.extend(timing_and_floor_entries(root))
+    entries.extend(gap_integral_entries(root))
     approval_path=root/'account_budget_approval_v2.json'
     if approval_path.exists():
         approval=read(approval_path)
@@ -220,7 +358,9 @@ def collect():
                   'vision/multiwinner_training.py','decision/extended.py','decision/tunable.py',
                   'tools/build_frozen_case_human_bank.py','tools/fit_frozen_case_humans.py','tools/review_frozen_case_humans.py',
                   'tools/frozen_case_human_bank_data.py','tools/prepare_case_intrinsic_controls.py',
-                  'behavioral/research/case_intrinsic_control_grid.py']
+                  'behavioral/research/case_intrinsic_control_grid.py','behavioral/research/gap_integral_readout.py',
+                  'tools/build_gap_integral_human_bank.py','tools/gap_integral_human_bank_data.py',
+                  'tools/fit_gap_integral_humans.py','tools/review_gap_integral_humans.py']
     code=dict(repository_HEAD_before_snapshot_commit=code_changes[0]['commit'],
               source_files=[evidence(ROOT/p) for p in source_paths if (ROOT/p).exists()],recent_changes=code_changes)
     return dict(schema='research_experiment_register_v1',phase=PHASE,snapshot_at=datetime.now(timezone.utc).isoformat(),
@@ -268,6 +408,22 @@ def publish(directory):
             lines.append('  Plan: '+str(result['planned_candidates'])+'settings, '+str(result['coverage']['native_control_paths'])+'control executions, zero image trials; no human-fit result')
         elif entry['stage']=='Budget authorization':
             lines.append('  Approved account cap: '+format(result['account_cap_seconds']/3600,'g')+'h; notebook cap '+format(result['per_notebook_cap_seconds']/3600,'g')+'h; previous attempts remain charged')
+        elif entry['id']=='experimental-and-modeled-timing':
+            four=result['selected_four_class'];three=result['selected_three_class']
+            lines.append('  Fourclass selected: '+str(four['timed_subjects'])+'of20subjects / '+str(four['recorded']['trials'])+'trials with actual display timestamps;2subjects /1440trials configured frames+refresh only')
+            lines.append('  Image+ISI+mask: configured1+1+6frames at75Hz =106.67ms; selected actual median '+format(four['recorded']['sequence_percentiles_ms'][2],'.3f')+'ms')
+            lines.append('  Threeclass: '+str(three['timed_block_files'])+'blocks with actual display timing. Model500/1000ms evidence embedding is an assumption; independent observer t0 absent')
+        elif entry['id']=='matched-K3-timing-floor-diagnosis':
+            floor=result['selected_paths_at_gate_plus_dwell']
+            lines.append('  K3 selected unique paths at gate+dwell floor: '+str(floor['count'])+'/'+str(result['selected_unique_paths'])+' ='+format(100*floor['fraction'],'.2f')+'%')
+            lines.append('  Source-heldout selected minus reference total loss: '+format(result['source_selected_minus_reference']['total'],'.6f')+'; positive means worse')
+        elif entry['id']=='gap-integral-registered-hypothesis':
+            lines.append('  Registered:24new causal policies/model,384new+496preserved=880views across16physical models; zero new neural executions')
+        elif entry['stage']=='Raw-spike bank extension / integration':
+            lines.append('  Integration passed: '+str(result['eligible_views'])+'eligible views, including '+str(result['eligible_new_area_views'])+'new area views; old496 preserved; not a human-fit score')
+        elif entry['stage']=='Local nested human fit progress':
+            lines.append('  CPU fit snapshot: '+entry['status']+'; phase '+result['progress'].get('phase','unknown')+'; independent review pending')
+            lines.append('  Recorded attempt allowance '+format(result['recorded_attempt_allowance_seconds'],'g')+'s + retained previous fit '+format(result['retained_previous_fit_wall_seconds'],'.3f')+'s; registered cap '+format(result['registered_local_fit_seconds'],'g')+'s')
         elif entry['id']=='locked-TEST-evidence':
             for case,v in result.items():
                 lines.append('  Diagnostic '+case+': evidence accuracy '+format(100*v['noisy_evidence_accuracy'],'.2f')+'%, N='+str(v['images'])+'; not Wang/human fit')

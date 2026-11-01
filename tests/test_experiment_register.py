@@ -79,3 +79,80 @@ def test_verified_human_comparison_and_approved_pending_controls_remain_distinct
     assert 'DO_NOT_PUBLISH' not in (repo/'research/experiment_register.json').read_text()
     save(state,dict(jobs={'controls':dict(status='COMPLETE',version_number=1)}))
     assert next(e for e in register.collect()['entries'] if e['id']==run)['status']=='complete_pending_independent_control_verification'
+
+
+def test_timing_and_floor_publish_correct_cohort_aggregates_without_capture_identities(tmp_path,monkeypatch):
+    monkeypatch.setattr(register,'WORKSPACE',tmp_path)
+    root=tmp_path/'work/iterative_human_fit'/register.PHASE;root.mkdir(parents=True)
+    def save(relative,value):
+        path=root/relative;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value));return path
+    selected=dict(subjects=20,block_files=60,trials=14400,frame_and_refresh_records=60,
+        frame_configs=[[1,1,6]],refresh_hz_min_median_max=[75]*3,timed_subjects=18,timed_block_files=54,
+        recorded={'trials':12960,'sequence_percentiles_ms':[88,90,106.75,108,228]},trials_without_display_timestamps=1440,
+        subjects_without_display_timestamps=['DO_NOT_PUBLISH_SUBJECT'])
+    save('experimental_timing_audit_20261101.json',dict(schema='experimental_display_and_modeled_embedding_timing_audit_v1',
+        status='verified_read_only_no_fit_changes',source_commit='pinned',cohort={'sha256':'cohort','trials_sha256':'trials'},
+        pinned_code=dict(canonical_sha256='code',target_refresh_hz=75,configured_frames_at75hz={'image':1,'isi':1,'mask':6},
+            nominal_total_sequence_ms=8/75*1000,fixation_dwell_seconds=.5),actual_four_class_selected_cohort=selected,
+        actual_three_class_selected_cohort=dict(subjects=20,block_files=60,trials=10800,timed_block_files=0,frame_and_refresh_records=0),
+        selected_four_class_sources=[{'path':'DO_NOT_PUBLISH_RAW_MAT'}]))
+    save('temporal_semantics_audit_20261101.json',dict(observation_model={'independent_additive_nondecision_t0_present':False},
+        selected_evidence_windows_ms=[1000],full_window_is_not_added_to_neural_latency=True,raw_rows='DO_NOT_PUBLISH_ROWS'))
+    loss={'total':.21,'choice_jsd':.32,'DT_quantile':.20,'RT_quantile':.17,'confidence_quantile':.11}
+    worse=dict(loss,total=.22,choice_jsd=.26,DT_quantile=.25,RT_quantile=.21,confidence_quantile=.15)
+    save('matched_case_human/diagnosis_3class_01/summary.json',dict(schema='read_only_K3_neural_observation_diagnosis_v1',
+        verified_review=True,no_fitting=True,no_model_selection=True,new_neural_trials=0,scope={'native_repeats_per_image':1},
+        source_heldout_predictions={'selected':dict(valid=148,exactly_at_gate_plus_dwell={'count':139,'fraction':139/148},
+            ungated_same_physical_path_diagnostic=dict(valid=149,latency_s={'unique':148},L_vs_human_DT={'n':149,'rho':.045}))},
+        grouped_losses={'source':{'reference':loss,'selected':worse}},human_image_means='DO_NOT_PUBLISH_IMAGE_ROWS'))
+    entries=register.timing_and_floor_entries(root);text=json.dumps(entries)
+    timing,diagnosis=entries
+    assert timing['results']['selected_four_class']['timed_subjects']==18
+    assert timing['results']['selected_four_class']['recorded']['trials']==12960
+    assert timing['results']['selected_four_class_configured_only_subjects']==2
+    assert timing['results']['evidence_windows_are_not_added_to_neural_latency']
+    assert not timing['results']['independent_additive_nondecision_t0_present']
+    assert diagnosis['results']['selected_paths_at_gate_plus_dwell']['count']==139
+    assert diagnosis['results']['source_selected_minus_reference']['total']>0
+    assert 'DO_NOT_PUBLISH' not in text
+
+
+def test_registered_area_bank_and_fit_progress_are_not_scientific_acceptance(tmp_path,monkeypatch):
+    repo=tmp_path/'repo';repo.mkdir();root=tmp_path/'work/iterative_human_fit'/register.PHASE
+    monkeypatch.setattr(register,'ROOT',repo);monkeypatch.setattr(register,'WORKSPACE',tmp_path)
+    def save(path,value):
+        path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value));return path
+    def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+    code=repo/'behavioral/research/gap_integral_readout.py';code.parent.mkdir(parents=True);code.write_text('unchanged')
+    base=root/'gap_integral_readout';registered=save(base/'protocol_01.json',dict(
+        schema='registered_gap_integral_readout_hypothesis_v1',created_at='before_fit',configs=[{}]*24,
+        code_sha256=digest(code),human_outcomes_used_for_config_values=False,independent_final_test=False,
+        hypothesis_motivated_by_prior_human_results=True,minimum_dwell_ms=50,area_units='Hz*s',integration='causal',tie_rule='terminal',
+        scope={'new_neural_trials':0,'total_views':880},fixed={'independent_nondecision_t0':False},
+        budgets={'local_fit_seconds_per_task':2700},acceptance={'full_human_fit_acceptance_met':False}))
+    bank=save(base/'bank_3class/manifest.json',dict(hypothesis_sha256=digest(registered),base_view_count=496,added_view_count=384,
+        views=[{}]*880,raw_rows='DO_NOT_PUBLISH_ROWS'))
+    coverage={'subjects':20,'covered_human_trials':3000,'native_repeats_per_image':1}
+    save(bank.with_name('integration_validation.json'),dict(status='passed',task='3class',bank_sha256=digest(bank),
+        old_496_exactly_preserved=True,new_neural_trials=0,native_repeats_per_image=1,coverage=coverage,
+        eligible_views=225,eligible_new_area_views=98,human_trials=3000,physical_models=16))
+    folder=base/'fit_3class'
+    save(folder/'protocol.json',dict(pipeline_tool='tools/fit_gap_integral_humans.py',bank_sha256=digest(bank),
+        independent_final_test=False,new_neural_trials=0,eligible_views=list(range(225)),folds={'subject':{'DO_NOT_PUBLISH_SUBJECT':0}}))
+    save(folder/'progress.json',dict(status='running',phase='inner_refined_confirmation',fold=1,elapsed_seconds=100,remaining_seconds=2150,
+        raw_rows='DO_NOT_PUBLISH_PROGRESS'))
+    save(folder/'partial.json',dict(folds=[{'status':'converged'},{'status':'failed'}]))
+    save(root/'matched_case_human/fit_3class/result.json',dict(status='complete',task='3class',wall_seconds=407.672))
+    entries=register.gap_integral_entries(root);registered_entry,bank_entry,fit=entries
+    assert registered_entry['status']=='registered_adaptive_internal_hypothesis'
+    assert bank_entry['results']['eligible_new_area_views']==98
+    assert fit['status']=='progress_running' and not fit['results']['fit_complete']
+    assert fit['results']['completed_outer_folds']==1 and fit['results']['independent_review_pending']
+    assert fit['results']['recorded_attempt_allowance_seconds']==2250
+    assert fit['results']['retained_previous_fit_wall_seconds']==407.672
+    assert not fit['results']['process_liveness_verified'] and not fit['results']['full_human_fit_acceptance_met']
+    assert 'DO_NOT_PUBLISH' not in json.dumps(entries)
+    save(folder/'result.json',dict(status='complete',folds=[{}]*10))
+    terminal=register.gap_integral_entries(root)[-1]
+    assert terminal['status']=='fit_complete' and terminal['results']['fit_complete']
+    assert terminal['results']['completed_outer_folds']==10 and terminal['results']['independent_review_pending']
