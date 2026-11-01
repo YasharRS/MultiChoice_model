@@ -1,0 +1,191 @@
+RESEARCH EXPERIMENT LOG
+Snapshot: 2026-11-01T07:24:56.946733+00:00
+Phase: 20261031t201300z
+Human-fit acceptance: NOT ACHIEVED
+Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.
+Code and compact non-identifying result/provenance snapshots in Git; large checkpoints, caches, logs and human trial tables in hash-indexed local work archives.
+
+learning/3class/multiwinner_class_modulated
+  Stage: SNN learning
+  Method: multiwinner_class_modulated
+  Status: weight_sources_verified
+  Result: 7 epochs; TRAIN-selected checkpoint epoch 2
+  Diagnostic noisy visual TRAIN BA: 48.09% (not human fit)
+  Evidence: work/iterative_human_fit/20261031t201300z/learning_review_K8_3class/comparison.json | SHA256 db9a1e993fcabe97b95fb4f173bc2a93fbd73a13c0ec568a103d824cf7d346d9
+  Limitation: Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.
+  Limitation: Failed publications stay excluded; saved resume payloads alone do not prove successful continuation.
+
+learning/4class/multiwinner_class_modulated
+  Stage: SNN learning
+  Method: multiwinner_class_modulated
+  Status: weight_sources_verified
+  Result: 8 epochs; TRAIN-selected checkpoint epoch 3
+  Diagnostic noisy visual TRAIN BA: 53.67% (not human fit)
+  Evidence: work/iterative_human_fit/20261031t201300z/learning_review_K8_4class/comparison.json | SHA256 0d7a46f217fe5db91a8cca941225374bdfbff7b245b8f6f8123f9859e12e212d
+  Limitation: Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.
+  Limitation: Failed publications stay excluded; saved resume payloads alone do not prove successful continuation.
+
+learning/3class/synaptic_normalization
+  Stage: SNN learning
+  Method: synaptic_normalization
+  Status: failed_preserved_excluded
+  Evidence: work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json | SHA256 2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc
+  Limitation: Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.
+  Limitation: Failed publications stay excluded; saved resume payloads alone do not prove successful continuation.
+
+learning/3class/winner_history
+  Stage: SNN learning
+  Method: winner_history
+  Status: weight_sources_verified
+  Result: 10 epochs; TRAIN-selected checkpoint epoch 5
+  Diagnostic noisy visual TRAIN BA: 44.18% (not human fit)
+  Evidence: work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json | SHA256 2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc
+  Limitation: Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.
+  Limitation: Failed publications stay excluded; saved resume payloads alone do not prove successful continuation.
+
+learning/4class/synaptic_normalization
+  Stage: SNN learning
+  Method: synaptic_normalization
+  Status: failed_preserved_excluded
+  Evidence: work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json | SHA256 2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc
+  Limitation: Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.
+  Limitation: Failed publications stay excluded; saved resume payloads alone do not prove successful continuation.
+
+learning/4class/winner_history
+  Stage: SNN learning
+  Method: winner_history
+  Status: weight_sources_verified
+  Result: 6 epochs; TRAIN-selected checkpoint epoch 1
+  Diagnostic noisy visual TRAIN BA: 46.67% (not human fit)
+  Evidence: work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json | SHA256 2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc
+  Limitation: Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.
+  Limitation: Failed publications stay excluded; saved resume payloads alone do not prove successful continuation.
+
+learning/3class/incoming_mass_threshold
+  Stage: SNN learning
+  Method: incoming_mass_threshold
+  Status: weight_sources_verified
+  Result: 12 epochs; TRAIN-selected checkpoint epoch 7
+  Diagnostic noisy visual TRAIN BA: 44.09% (not human fit)
+  Evidence: work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json | SHA256 2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc
+  Limitation: Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.
+  Limitation: Failed publications stay excluded; saved resume payloads alone do not prove successful continuation.
+
+learning/4class/synaptic_budget
+  Stage: SNN learning
+  Method: synaptic_budget
+  Status: weight_sources_verified
+  Result: 9 epochs; TRAIN-selected checkpoint epoch 4
+  Diagnostic noisy visual TRAIN BA: 45.87% (not human fit)
+  Evidence: work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json | SHA256 2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc
+  Limitation: Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.
+  Limitation: Failed publications stay excluded; saved resume payloads alone do not prove successful continuation.
+
+matched-visual/3class
+  Stage: Visual evidence / conditional nested CV
+  Method: Same pixels and first-spike summaries; original vs threshold-only vs trained; source-grouped kernel readouts
+  Status: complete
+  Result original: mean noisy visual TRAIN BA 57.22%; class recalls 55.78%, 50.37%, 65.51%
+  Result physical_initial: mean noisy visual TRAIN BA 62.66%; class recalls 62.03%, 58.02%, 67.91%
+  Result trained: mean noisy visual TRAIN BA 61.93%; class recalls 63.21%, 59.09%, 63.48%
+  Evidence: work/iterative_human_fit/20261031t201300z/frozen_case_analysis_3class_02/comparison.json | SHA256 370ba67380ee60d32664cb0a95afa661fc4c0a3c775810519e72a61d2211fc4b
+  Evidence: work/iterative_human_fit/20261031t201300z/frozen_case_analysis_3class/original_review/comparison.json | SHA256 d74d9774a30d8618ddcb7af53cd1a5ad64eb242c223e39f8f45bfd5425643786
+  Evidence: work/iterative_human_fit/20261031t201300z/frozen_case_analysis_3class/physical_initial_streamed_review/comparison.json | SHA256 eef174022bc6279c0074d7a326738d3c38e0cc6a3bff2c10e423881bfbc75b1f
+  Evidence: work/iterative_human_fit/20261031t201300z/frozen_case_analysis_3class_02/trained_review/comparison.json | SHA256 2edead897309a068ed22d869a1e8d1dd8a10d584be6dc7f8787003d1fa982d90
+  Limitation: Conditional on frozen SNN checkpoint nomination; not nested validation of the SNN training process.
+  Limitation: Mean class recalls can hide opposing noise-specific biases. Not a Wang or human fit.
+
+matched-visual/4class
+  Stage: Visual evidence / conditional nested CV
+  Method: Same pixels and first-spike summaries; original vs threshold-only vs trained; source-grouped kernel readouts
+  Status: complete
+  Result original: mean noisy visual TRAIN BA 88.48%; class recalls 84.76%, 77.86%, 97.70%, 93.58%
+  Result physical_initial: mean noisy visual TRAIN BA 88.37%; class recalls 84.39%, 78.02%, 97.17%, 93.90%
+  Result trained: mean noisy visual TRAIN BA 88.46%; class recalls 83.69%, 79.09%, 97.11%, 93.96%
+  Evidence: work/iterative_human_fit/20261031t201300z/frozen_case_analysis_4class_02/comparison.json | SHA256 61b76acc5bf5b2ed9f0787be9f29b6440fca8a45e6a7d8378ab8ad03705b23ee
+  Evidence: work/iterative_human_fit/20261031t201300z/frozen_case_analysis_4class_02/original_review/comparison.json | SHA256 c8d7db67869a0e773aef02bab2c1520d93af3d214d1b68c203a0de78f47bec1a
+  Evidence: work/iterative_human_fit/20261031t201300z/frozen_case_analysis_4class_02/physical_initial_review/comparison.json | SHA256 e34e3b825aff1d1ef5897e746625a054e20a269d44382373199413b832a0603b
+  Evidence: work/iterative_human_fit/20261031t201300z/frozen_case_analysis_4class_02/trained_review/comparison.json | SHA256 1dcefaa913bf912a482593129a6d965e3bb41206f70b00d515bbdefe074c376e
+  Limitation: Conditional on frozen SNN checkpoint nomination; not nested validation of the SNN training process.
+  Limitation: Mean class recalls can hide opposing noise-specific biases. Not a Wang or human fit.
+
+kernel-R10-frozen
+  Stage: Full Wang / human comparison
+  Method: Fixed existing pooled observation mapping; native resampling diagnostic, not fresh human predictive validation
+  Status: complete
+  Evidence: work/iterative_human_fit/20261031t201300z/kernel_R10/paired_comparison/comparison.json | SHA256 64bd6f7df0effe52f633018b452c8a8edc93ba8f53e02afb698a61428a9dbd15
+  Limitation: Fixed existing pooled observation mapping; native resampling diagnostic, not fresh human predictive validation
+  Limitation: Different observer/validation protocols have different loss scales; do not directly rank their total scores.
+
+kernel-R10-gated-human-CV
+  Stage: Full Wang / human comparison
+  Method: 5 source plus5subject outer folds,3inner folds; previously used subset, conditional internal validation
+  Status: verified
+  Human-CV reference: total=0.271543, choice_jsd=0.145277, time_quantile=0.506296, confidence_quantile=0.163055
+  Human-CV selected: total=0.279286, choice_jsd=0.136149, time_quantile=0.534232, confidence_quantile=0.167477
+  Human-human acceptance: {"choice_jsd": false, "confidence_quantile": false, "time_quantile": false}
+  Evidence: work/iterative_human_fit/20261031t201300z/kernel_R10/gated_human_review/comparison.json | SHA256 f36e0f37bef05dfdc2b51f5e1b112ad3de0eeaf98dfb3c8beafe6f6c13e8b5f3
+  Limitation: 5 source plus5subject outer folds,3inner folds; previously used subset, conditional internal validation
+  Limitation: Different observer/validation protocols have different loss scales; do not directly rank their total scores.
+
+human-response-balance
+  Stage: Human descriptive audit
+  Method: Observed response-frequency imbalance on equally frequent true classes; not an estimate of pure response criterion separated from unequal image discriminability. All 20 selected subjects; noisy presented images only. Descriptive pooled audit, not a held-out model-selection score.
+  Status: descriptive_complete
+  Human 3class response frequencies: cow 30.25%, dog 33.39%, horse 36.36%
+  Human 4class response frequencies: car 26.40%, cow 22.55%, cup 27.01%, pear 24.04%
+  Evidence: work/iterative_human_fit/20261031t201300z/human_class_bias_audit_20261101/summary.json | SHA256 5f43309a87b7674211c7dc8421b6c68931f25bac16e9e8f6477dc7f5ccd522d4
+  Limitation: Response frequency imbalance does not identify pure decision criterion separately from unequal image discriminability.
+
+20261031t201300z-cases-3o-r1
+  Stage: Matched SNN / physical Wang controls
+  Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
+  Status: RUNNING
+  Result: PENDING independently verified native output and human calibration; yasharrs / yasharrs/wang-case-3c-original-cases-3o-r1
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3o-r1/jobs_manifest.json | SHA256 900a807559acf4125e9a8babec6d5fae19a524f0bdc0bf2614a8c04a46c29244
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3o-r1/deployment.json | SHA256 c904a84cabe100ea6fc963d63045f8b2c0d7eff1fb81dbda14a5a4d878f423cf
+  Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
+  Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
+
+20261031t201300z-cases-3p-r1
+  Stage: Matched SNN / physical Wang controls
+  Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
+  Status: RUNNING
+  Result: PENDING independently verified native output and human calibration; yasharrshahir / yasharrshahir/wang-case-3c-physical-initial-cases-3p-r1
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3p-r1/jobs_manifest.json | SHA256 e89cefb86a9f286ee8a84f989d6a5fc6a32bbdcfda047802eb8b2eb090baab63
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3p-r1/deployment.json | SHA256 7e4d8a4d6ca7fc1bc07b8424e682d72ee9cb79629a94a6f90ab3962b49f94fba
+  Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
+  Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
+
+20261031t201300z-cases-3t-r1
+  Stage: Matched SNN / physical Wang controls
+  Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
+  Status: RUNNING
+  Result: PENDING independently verified native output and human calibration; yshahir / yshahir/wang-case-3c-trained-cases-3t-r1
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3t-r1/jobs_manifest.json | SHA256 c740f261502184902a51b80748e5c733829a23d42aecc0b6691f4ce70f6be990
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3t-r1/deployment.json | SHA256 981fa391e1516863c049e8c948d702a872dc0d40f10a2be43f2ef6f53a6769db
+  Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
+  Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
+
+20261031t201300z-cases-4o-r1
+  Stage: Matched SNN / physical Wang controls
+  Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
+  Status: RUNNING
+  Result: PENDING independently verified native output and human calibration; aahm18766 / aahm18766/wang-case-4c-original-cases-4o-r1
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-4o-r1/jobs_manifest.json | SHA256 709790de874bab22e9e6362e1d3fd6124b2dc63a3c034d81241d54584bf5f5ee
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4o-r1/deployment.json | SHA256 922ec6d039ed23ca28ac89d274ee7048b656a5415e91471f74aaae23c28376a9
+  Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
+  Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
+
+20261031t201300z-cases-4p-r1
+  Stage: Matched SNN / physical Wang controls
+  Method: Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits
+  Status: RUNNING
+  Result: PENDING independently verified native output and human calibration; ibrainbytes / ibrainbytes/wang-case-4c-physical-initial-cases-4p-r1
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-4p-r1/jobs_manifest.json | SHA256 69866d52dd8edd76be08683a546386356551035d6ab36a723a220249c1533d5c
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4p-r1/deployment.json | SHA256 da7d14f4c060d1f1bdbd9f69a0b4ae276dd0ecee8644bf21ef27b7e4a5b2eddd
+  Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
+  Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
+
+Numerical results, settings, weight identities and source hashes: experiment_register.json
+This is a stored snapshot; use the terminal dashboard for freshly polled exact-version state.

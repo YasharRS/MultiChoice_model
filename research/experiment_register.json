@@ -1,0 +1,4054 @@
+{
+  "schema": "research_experiment_register_v1",
+  "phase": "20261031t201300z",
+  "snapshot_at": "2026-11-01T07:24:56.946733+00:00",
+  "scope": "Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.",
+  "goal_complete": false,
+  "human_fit_accepted": false,
+  "loss_direction": "Lower behavioral loss is better; visual classification accuracy is a separate diagnostic.",
+  "storage": "Code and compact non-identifying result/provenance snapshots in Git; large checkpoints, caches, logs and human trial tables in hash-indexed local work archives.",
+  "code": {
+    "repository_HEAD_before_snapshot_commit": "fc70aab",
+    "source_files": [
+      {
+        "workspace_path": "Multichoice_model/tools/build_frozen_case_wang.py",
+        "sha256": "ffb53c92ac245cba9ebb2dad0214ce168adb5dc1fabae1d8afb7007cb644232a"
+      },
+      {
+        "workspace_path": "Multichoice_model/tools/collect_frozen_case_wang.py",
+        "sha256": "160e59013a96c6b41a7a3df38dbfb313144f49bb2084e81e1056bb3db866dac7"
+      },
+      {
+        "workspace_path": "Multichoice_model/bridge/frozen_case_capsule.py",
+        "sha256": "9b8000522aa6a02ae004032a92ec9074d1eef0c0e87bcad92566ff75096d5ed2"
+      },
+      {
+        "workspace_path": "Multichoice_model/vision/multiwinner_learning.py",
+        "sha256": "f1b2644fc4f45e254cafa50f859ec3463bfa40787d627c0a9dd39ae476565e30"
+      },
+      {
+        "workspace_path": "Multichoice_model/vision/multiwinner_training.py",
+        "sha256": "e8b72165b5ad72fa648bfb55455cdc2be0bfda415a9800add833e10c9aa64448"
+      },
+      {
+        "workspace_path": "Multichoice_model/decision/extended.py",
+        "sha256": "1a5b98ae00e827b117c21b1ff7f52d89716d3bce055dbaf16eaca63f783039a3"
+      },
+      {
+        "workspace_path": "Multichoice_model/decision/tunable.py",
+        "sha256": "5b672c5ebf8f51f33b3ee0db40a859c8523aa6a685db3238e6a5e2ede896d8c3"
+      }
+    ],
+    "recent_changes": [
+      {
+        "commit": "fc70aab",
+        "date": "2026-11-01T10:52:41+03:30",
+        "description": "Compare frozen SNN cases with physical Wang controls and record reviewed experiments"
+      },
+      {
+        "commit": "bcdc93b",
+        "date": "2026-11-01T10:25:23+03:30",
+        "description": "Package exact frozen SNN cases for full Wang input comparisons"
+      },
+      {
+        "commit": "ecb4859",
+        "date": "2026-11-01T10:01:41+03:30",
+        "description": "Serialize visual recovery and reuse preserved completed case fits"
+      },
+      {
+        "commit": "a94efb8",
+        "date": "2026-11-01T09:59:30+03:30",
+        "description": "Compare causal gated R10 decisions and stream independent SNN replay"
+      },
+      {
+        "commit": "a2bfed3",
+        "date": "2026-11-01T02:55:32+03:30",
+        "description": "Diagnose premature Wang decisions and add causal gated dwell hypothesis"
+      },
+      {
+        "commit": "9be1caf",
+        "date": "2026-11-01T02:45:06+03:30",
+        "description": "Verify matched SNN case caches and compare frozen R10 behavior"
+      },
+      {
+        "commit": "04cef05",
+        "date": "2026-11-01T02:23:56+03:30",
+        "description": "Cache learned SNN cases with matched pixels and a shared frozen prefix"
+      },
+      {
+        "commit": "a61a661",
+        "date": "2026-11-01T01:47:48+03:30",
+        "description": "Allow verified prior CUDA qualification with fresh replication gates"
+      },
+      {
+        "commit": "3fdfcc2",
+        "date": "2026-11-01T01:42:54+03:30",
+        "description": "Prepare locked kernel R10 confirmation and exact learned SNN restoration"
+      },
+      {
+        "commit": "aa9e299",
+        "date": "2026-11-01T01:24:52+03:30",
+        "description": "Verify locked temporal modes and add four-class multiwinner control"
+      },
+      {
+        "commit": "38c8a54",
+        "date": "2026-11-01T01:16:54+03:30",
+        "description": "Add isolated native and human validation for causal kernel bridge"
+      },
+      {
+        "commit": "1d7de10",
+        "date": "2026-11-01T00:59:10+03:30",
+        "description": "Add additive class-modulated k8 STDP control with actual-winner accounting"
+      },
+      {
+        "commit": "393b430",
+        "date": "2026-11-01T00:29:42+03:30",
+        "description": "Prepare full Wang kernel controls with immutable neuronal runtime and shared round budgets"
+      },
+      {
+        "commit": "1442e05",
+        "date": "2026-11-01T00:18:55+03:30",
+        "description": "Verify causal kernel TRAIN fits and prepare immutable Wang evidence capsules"
+      },
+      {
+        "commit": "81d03ab",
+        "date": "2026-10-31T23:44:24+03:30",
+        "description": "Add mass-aware physical thresholds and shrink-only synaptic budget controls"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": "learning/3class/multiwinner_class_modulated",
+      "stage": "SNN learning",
+      "method": "multiwinner_class_modulated",
+      "status": "weight_sources_verified",
+      "results": {
+        "task": "3class",
+        "variant": "multiwinner_class_modulated",
+        "ref": "ibrainbytes/snn-3c-k8teach-20261031t201300z",
+        "version": 1,
+        "worker_status": "complete",
+        "completed_epochs": 7,
+        "best_epoch": 2,
+        "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+        "parameter_sha256": "66957485e25c1fa64fd783add9a826420401f26b9a024242b695ee7876ea08e3",
+        "changed_layers": {
+          "1": {
+            "changed_values": 0,
+            "values": 200,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 0.0
+          },
+          "2": {
+            "changed_values": 0,
+            "values": 409600,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 1.9531249563442543e-05
+          },
+          "3": {
+            "changed_values": 2519978,
+            "values": 4000000,
+            "changed_fraction": 0.6299945,
+            "mean_absolute_change": 0.0007335387053899467,
+            "exact_boundary_fraction": 0.17053624987602234
+          }
+        },
+        "visual_TRAIN_diagnostic": {
+          "score": 0.4955555555555556,
+          "records": [
+            {
+              "noise": 0.0,
+              "balanced_accuracy": 0.5688888888888889,
+              "recall": [
+                0.56,
+                0.6,
+                0.5466666666666666
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.68,
+              "balanced_accuracy": 0.5244444444444444,
+              "recall": [
+                0.41333333333333333,
+                0.64,
+                0.52
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.74,
+              "balanced_accuracy": 0.5377777777777778,
+              "recall": [
+                0.4266666666666667,
+                0.6266666666666667,
+                0.56
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.8,
+              "balanced_accuracy": 0.48888888888888893,
+              "recall": [
+                0.49333333333333335,
+                0.5066666666666667,
+                0.4666666666666667
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.86,
+              "balanced_accuracy": 0.4177777777777778,
+              "recall": [
+                0.4666666666666667,
+                0.3466666666666667,
+                0.44
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.92,
+              "balanced_accuracy": 0.43555555555555564,
+              "recall": [
+                0.6266666666666667,
+                0.25333333333333335,
+                0.4266666666666667
+              ],
+              "zero_activity": 1,
+              "n": 225
+            }
+          ],
+          "scope": "TRAIN-source validation; diagnostic sum-event Ridge, not the Wang connector; no TEST selection"
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/learning_review_K8_3class/comparison.json",
+          "sha256": "db9a1e993fcabe97b95fb4f173bc2a93fbd73a13c0ec568a103d824cf7d346d9"
+        }
+      ],
+      "limitations": [
+        "Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.",
+        "Failed publications stay excluded; saved resume payloads alone do not prove successful continuation."
+      ]
+    },
+    {
+      "id": "learning/4class/multiwinner_class_modulated",
+      "stage": "SNN learning",
+      "method": "multiwinner_class_modulated",
+      "status": "weight_sources_verified",
+      "results": {
+        "task": "4class",
+        "variant": "multiwinner_class_modulated",
+        "ref": "aahm18766/snn-4c-k8teach-20261031t201300z",
+        "version": 1,
+        "worker_status": "complete",
+        "completed_epochs": 8,
+        "best_epoch": 3,
+        "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+        "parameter_sha256": "df8096ac5974d5ee28740a47d879b0a25129a8e6526819ffbdc592f1600c2b1b",
+        "changed_layers": {
+          "1": {
+            "changed_values": 0,
+            "values": 200,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 0.0
+          },
+          "2": {
+            "changed_values": 0,
+            "values": 409600,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 2.441406286379788e-05
+          },
+          "3": {
+            "changed_values": 3499981,
+            "values": 4000000,
+            "changed_fraction": 0.87499525,
+            "mean_absolute_change": 0.0020825646352022886,
+            "exact_boundary_fraction": 0.13966375589370728
+          }
+        },
+        "visual_TRAIN_diagnostic": {
+          "score": 0.5933333333333333,
+          "records": [
+            {
+              "noise": 0.0,
+              "balanced_accuracy": 0.8766666666666667,
+              "recall": [
+                0.9866666666666667,
+                0.88,
+                0.84,
+                0.8
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.68,
+              "balanced_accuracy": 0.5866666666666667,
+              "recall": [
+                0.8933333333333333,
+                0.7733333333333333,
+                0.6,
+                0.08
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.74,
+              "balanced_accuracy": 0.5833333333333333,
+              "recall": [
+                0.8933333333333333,
+                0.7066666666666667,
+                0.5866666666666667,
+                0.14666666666666667
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.8,
+              "balanced_accuracy": 0.5733333333333334,
+              "recall": [
+                0.8,
+                0.76,
+                0.56,
+                0.17333333333333334
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.86,
+              "balanced_accuracy": 0.5266666666666666,
+              "recall": [
+                0.5466666666666666,
+                0.8266666666666667,
+                0.5866666666666667,
+                0.14666666666666667
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.92,
+              "balanced_accuracy": 0.41333333333333333,
+              "recall": [
+                0.29333333333333333,
+                0.6666666666666666,
+                0.5466666666666666,
+                0.14666666666666667
+              ],
+              "zero_activity": 0,
+              "n": 300
+            }
+          ],
+          "scope": "TRAIN-source validation; diagnostic sum-event Ridge, not the Wang connector; no TEST selection"
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/learning_review_K8_4class/comparison.json",
+          "sha256": "0d7a46f217fe5db91a8cca941225374bdfbff7b245b8f6f8123f9859e12e212d"
+        }
+      ],
+      "limitations": [
+        "Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.",
+        "Failed publications stay excluded; saved resume payloads alone do not prove successful continuation."
+      ]
+    },
+    {
+      "id": "learning/3class/synaptic_normalization",
+      "stage": "SNN learning",
+      "method": "synaptic_normalization",
+      "status": "failed_preserved_excluded",
+      "results": {
+        "task": "3class",
+        "variant": "synaptic_normalization",
+        "ref": "yshahir/snn-3c-rnorm-20261031t195413z",
+        "version": 1,
+        "worker_status": "failed",
+        "completed_epochs": null
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json",
+          "sha256": "2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc"
+        }
+      ],
+      "limitations": [
+        "Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.",
+        "Failed publications stay excluded; saved resume payloads alone do not prove successful continuation."
+      ]
+    },
+    {
+      "id": "learning/3class/winner_history",
+      "stage": "SNN learning",
+      "method": "winner_history",
+      "status": "weight_sources_verified",
+      "results": {
+        "task": "3class",
+        "variant": "winner_history",
+        "ref": "ibrainbytes/snn-3c-rhist-20261031t195413z",
+        "version": 1,
+        "worker_status": "complete",
+        "completed_epochs": 10,
+        "best_epoch": 5,
+        "checkpoint_sha256": "1ef89596c05eb0528245855c6c2cf58b9b20530ad87653085d6fdda5f9bc6ba9",
+        "parameter_sha256": "721940a93788ef6acc5759db5426eac40f6de99c53a2ae8183d8c5333258e701",
+        "changed_layers": {
+          "1": {
+            "changed_values": 0,
+            "values": 200,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 0.0
+          },
+          "2": {
+            "changed_values": 0,
+            "values": 409600,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 1.9531249563442543e-05
+          },
+          "3": {
+            "changed_values": 429713,
+            "values": 4000000,
+            "changed_fraction": 0.10742825,
+            "mean_absolute_change": 5.968189270788571e-06,
+            "exact_boundary_fraction": 2.8500000553322025e-05
+          }
+        },
+        "visual_TRAIN_diagnostic": {
+          "score": 0.4496296296296296,
+          "records": [
+            {
+              "noise": 0.0,
+              "balanced_accuracy": 0.4888888888888889,
+              "recall": [
+                0.48,
+                0.37333333333333335,
+                0.6133333333333333
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.68,
+              "balanced_accuracy": 0.5022222222222222,
+              "recall": [
+                0.5066666666666667,
+                0.4266666666666667,
+                0.5733333333333334
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.74,
+              "balanced_accuracy": 0.48,
+              "recall": [
+                0.4666666666666667,
+                0.38666666666666666,
+                0.5866666666666667
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.8,
+              "balanced_accuracy": 0.4488888888888889,
+              "recall": [
+                0.4,
+                0.29333333333333333,
+                0.6533333333333333
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.86,
+              "balanced_accuracy": 0.39111111111111113,
+              "recall": [
+                0.4,
+                0.25333333333333335,
+                0.52
+              ],
+              "zero_activity": 1,
+              "n": 225
+            },
+            {
+              "noise": 0.92,
+              "balanced_accuracy": 0.3866666666666667,
+              "recall": [
+                0.5333333333333333,
+                0.22666666666666666,
+                0.4
+              ],
+              "zero_activity": 1,
+              "n": 225
+            }
+          ],
+          "scope": "TRAIN-source validation; diagnostic sum-event Ridge, not the Wang connector; no TEST selection"
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json",
+          "sha256": "2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc"
+        }
+      ],
+      "limitations": [
+        "Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.",
+        "Failed publications stay excluded; saved resume payloads alone do not prove successful continuation."
+      ]
+    },
+    {
+      "id": "learning/4class/synaptic_normalization",
+      "stage": "SNN learning",
+      "method": "synaptic_normalization",
+      "status": "failed_preserved_excluded",
+      "results": {
+        "task": "4class",
+        "variant": "synaptic_normalization",
+        "ref": "aahm18766/snn-4c-rnorm-20261031t195413z",
+        "version": 1,
+        "worker_status": "failed",
+        "completed_epochs": null
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json",
+          "sha256": "2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc"
+        }
+      ],
+      "limitations": [
+        "Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.",
+        "Failed publications stay excluded; saved resume payloads alone do not prove successful continuation."
+      ]
+    },
+    {
+      "id": "learning/4class/winner_history",
+      "stage": "SNN learning",
+      "method": "winner_history",
+      "status": "weight_sources_verified",
+      "results": {
+        "task": "4class",
+        "variant": "winner_history",
+        "ref": "yasharrs/snn-4c-rhist-20261031t195654z",
+        "version": 1,
+        "worker_status": "complete",
+        "completed_epochs": 6,
+        "best_epoch": 1,
+        "checkpoint_sha256": "04ef4d53b1c082fe866099ea21b397c738dd14203626dd6b2689a0e8cae7f9f2",
+        "parameter_sha256": "e0f7b985bfc5cef2eb69c737938d4d0a6f0d9e1808cc8f2177c661cdb89b78ac",
+        "changed_layers": {
+          "1": {
+            "changed_values": 0,
+            "values": 200,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 0.0
+          },
+          "2": {
+            "changed_values": 0,
+            "values": 409600,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 2.441406286379788e-05
+          },
+          "3": {
+            "changed_values": 1429083,
+            "values": 4000000,
+            "changed_fraction": 0.35727075,
+            "mean_absolute_change": 2.0525036234175786e-05,
+            "exact_boundary_fraction": 3.35000004270114e-05
+          }
+        },
+        "visual_TRAIN_diagnostic": {
+          "score": 0.5272222222222221,
+          "records": [
+            {
+              "noise": 0.0,
+              "balanced_accuracy": 0.83,
+              "recall": [
+                0.9866666666666667,
+                0.7333333333333333,
+                0.8133333333333334,
+                0.7866666666666666
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.68,
+              "balanced_accuracy": 0.56,
+              "recall": [
+                0.9066666666666666,
+                0.7733333333333333,
+                0.48,
+                0.08
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.74,
+              "balanced_accuracy": 0.5233333333333333,
+              "recall": [
+                0.8666666666666667,
+                0.68,
+                0.44,
+                0.10666666666666667
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.8,
+              "balanced_accuracy": 0.49,
+              "recall": [
+                0.68,
+                0.8133333333333334,
+                0.3466666666666667,
+                0.12
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.86,
+              "balanced_accuracy": 0.44000000000000006,
+              "recall": [
+                0.5066666666666667,
+                0.8266666666666667,
+                0.30666666666666664,
+                0.12
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.92,
+              "balanced_accuracy": 0.31999999999999995,
+              "recall": [
+                0.24,
+                0.6933333333333334,
+                0.29333333333333333,
+                0.05333333333333334
+              ],
+              "zero_activity": 0,
+              "n": 300
+            }
+          ],
+          "scope": "TRAIN-source validation; diagnostic sum-event Ridge, not the Wang connector; no TEST selection"
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json",
+          "sha256": "2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc"
+        }
+      ],
+      "limitations": [
+        "Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.",
+        "Failed publications stay excluded; saved resume payloads alone do not prove successful continuation."
+      ]
+    },
+    {
+      "id": "learning/3class/incoming_mass_threshold",
+      "stage": "SNN learning",
+      "method": "incoming_mass_threshold",
+      "status": "weight_sources_verified",
+      "results": {
+        "task": "3class",
+        "variant": "incoming_mass_threshold",
+        "ref": "yshahir/snn-3c-rtheta-20261031t201300z",
+        "version": 1,
+        "worker_status": "complete",
+        "completed_epochs": 12,
+        "best_epoch": 7,
+        "checkpoint_sha256": "fdd53d541a37485e796f1ac9fa9820493cb73dfac71cccb0ad5be93373e60e85",
+        "parameter_sha256": "a371b7b8d66bb3600520e35bd63bb061fa963672298c92e66bf90d3f03126ff9",
+        "changed_layers": {
+          "1": {
+            "changed_values": 0,
+            "values": 200,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 0.0
+          },
+          "2": {
+            "changed_values": 0,
+            "values": 409600,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 1.9531249563442543e-05
+          },
+          "3": {
+            "changed_values": 1179609,
+            "values": 4000000,
+            "changed_fraction": 0.29490225,
+            "mean_absolute_change": 2.8400520022842102e-05,
+            "exact_boundary_fraction": 2.8500000553322025e-05
+          }
+        },
+        "visual_TRAIN_diagnostic": {
+          "score": 0.45555555555555555,
+          "records": [
+            {
+              "noise": 0.0,
+              "balanced_accuracy": 0.528888888888889,
+              "recall": [
+                0.4666666666666667,
+                0.6133333333333333,
+                0.5066666666666667
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.68,
+              "balanced_accuracy": 0.5066666666666667,
+              "recall": [
+                0.4266666666666667,
+                0.6,
+                0.49333333333333335
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.74,
+              "balanced_accuracy": 0.48888888888888893,
+              "recall": [
+                0.4266666666666667,
+                0.5333333333333333,
+                0.5066666666666667
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.8,
+              "balanced_accuracy": 0.4177777777777778,
+              "recall": [
+                0.37333333333333335,
+                0.48,
+                0.4
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.86,
+              "balanced_accuracy": 0.39111111111111113,
+              "recall": [
+                0.44,
+                0.3333333333333333,
+                0.4
+              ],
+              "zero_activity": 0,
+              "n": 225
+            },
+            {
+              "noise": 0.92,
+              "balanced_accuracy": 0.39999999999999997,
+              "recall": [
+                0.5866666666666667,
+                0.22666666666666666,
+                0.38666666666666666
+              ],
+              "zero_activity": 1,
+              "n": 225
+            }
+          ],
+          "scope": "TRAIN-source validation; diagnostic sum-event Ridge, not the Wang connector; no TEST selection"
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json",
+          "sha256": "2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc"
+        }
+      ],
+      "limitations": [
+        "Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.",
+        "Failed publications stay excluded; saved resume payloads alone do not prove successful continuation."
+      ]
+    },
+    {
+      "id": "learning/4class/synaptic_budget",
+      "stage": "SNN learning",
+      "method": "synaptic_budget",
+      "status": "weight_sources_verified",
+      "results": {
+        "task": "4class",
+        "variant": "synaptic_budget",
+        "ref": "aahm18766/snn-4c-rbudget-20261031t201300z",
+        "version": 1,
+        "worker_status": "complete",
+        "completed_epochs": 9,
+        "best_epoch": 4,
+        "checkpoint_sha256": "8b027e6ca271c0cd4418dc58201c52b70d04746f84cf81cd25d23a8e0aaa95b4",
+        "parameter_sha256": "a599692f737baed099f68f859a3896fec87ade478393d3472228b469ddf44627",
+        "changed_layers": {
+          "1": {
+            "changed_values": 0,
+            "values": 200,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 0.0
+          },
+          "2": {
+            "changed_values": 0,
+            "values": 409600,
+            "changed_fraction": 0.0,
+            "mean_absolute_change": 0.0,
+            "exact_boundary_fraction": 2.441406286379788e-05
+          },
+          "3": {
+            "changed_values": 599696,
+            "values": 4000000,
+            "changed_fraction": 0.149924,
+            "mean_absolute_change": 0.0026138806715607643,
+            "exact_boundary_fraction": 3.199999991920777e-05
+          }
+        },
+        "visual_TRAIN_diagnostic": {
+          "score": 0.5161111111111112,
+          "records": [
+            {
+              "noise": 0.0,
+              "balanced_accuracy": 0.8033333333333333,
+              "recall": [
+                0.9866666666666667,
+                0.7066666666666667,
+                0.7866666666666666,
+                0.7333333333333333
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.68,
+              "balanced_accuracy": 0.5266666666666666,
+              "recall": [
+                0.9066666666666666,
+                0.76,
+                0.4,
+                0.04
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.74,
+              "balanced_accuracy": 0.54,
+              "recall": [
+                0.8666666666666667,
+                0.7333333333333333,
+                0.44,
+                0.12
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.8,
+              "balanced_accuracy": 0.49000000000000005,
+              "recall": [
+                0.7066666666666667,
+                0.8133333333333334,
+                0.29333333333333333,
+                0.14666666666666667
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.86,
+              "balanced_accuracy": 0.42333333333333334,
+              "recall": [
+                0.49333333333333335,
+                0.8666666666666667,
+                0.22666666666666666,
+                0.10666666666666667
+              ],
+              "zero_activity": 0,
+              "n": 300
+            },
+            {
+              "noise": 0.92,
+              "balanced_accuracy": 0.3133333333333333,
+              "recall": [
+                0.24,
+                0.72,
+                0.24,
+                0.05333333333333334
+              ],
+              "zero_activity": 0,
+              "n": 300
+            }
+          ],
+          "scope": "TRAIN-source validation; diagnostic sum-event Ridge, not the Wang connector; no TEST selection"
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/learning_review_02/comparison.json",
+          "sha256": "2419b89b88b2282f1891c60480d2321e35eb85402dfdcfe7818da4b0e66fa3dc"
+        }
+      ],
+      "limitations": [
+        "Not a human fit. Worker readout/checkpoint scores are conditional visual TRAIN diagnostics.",
+        "Failed publications stay excluded; saved resume payloads alone do not prove successful continuation."
+      ]
+    },
+    {
+      "id": "matched-visual/3class",
+      "stage": "Visual evidence / conditional nested CV",
+      "method": "Same pixels and first-spike summaries; original vs threshold-only vs trained; source-grouped kernel readouts",
+      "status": "complete",
+      "results": {
+        "original": {
+          "mean_noisy_balanced_accuracy": 0.5721925133689839,
+          "mean_noisy_recall": [
+            0.5577540106951872,
+            0.5037433155080213,
+            0.6550802139037433
+          ],
+          "by_noise_final_bin": {
+            "0.0": {
+              "n": 1122,
+              "accuracy": 0.5659536541889483,
+              "balanced_accuracy": 0.5659536541889484,
+              "recall": [
+                0.6363636363636364,
+                0.7112299465240641,
+                0.3502673796791444
+              ],
+              "confusion_matrix": [
+                [
+                  238,
+                  95,
+                  41,
+                  0
+                ],
+                [
+                  65,
+                  266,
+                  43,
+                  0
+                ],
+                [
+                  105,
+                  138,
+                  131,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.68": {
+              "n": 1122,
+              "accuracy": 0.5846702317290553,
+              "balanced_accuracy": 0.5846702317290553,
+              "recall": [
+                0.606951871657754,
+                0.6390374331550802,
+                0.5080213903743316
+              ],
+              "confusion_matrix": [
+                [
+                  227,
+                  71,
+                  76,
+                  0
+                ],
+                [
+                  48,
+                  239,
+                  87,
+                  0
+                ],
+                [
+                  97,
+                  87,
+                  190,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.74": {
+              "n": 1122,
+              "accuracy": 0.5962566844919787,
+              "balanced_accuracy": 0.5962566844919787,
+              "recall": [
+                0.6122994652406417,
+                0.5935828877005348,
+                0.5828877005347594
+              ],
+              "confusion_matrix": [
+                [
+                  229,
+                  54,
+                  91,
+                  0
+                ],
+                [
+                  45,
+                  222,
+                  107,
+                  0
+                ],
+                [
+                  82,
+                  74,
+                  218,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.8": {
+              "n": 1122,
+              "accuracy": 0.5926916221033868,
+              "balanced_accuracy": 0.5926916221033868,
+              "recall": [
+                0.5989304812834224,
+                0.5187165775401069,
+                0.660427807486631
+              ],
+              "confusion_matrix": [
+                [
+                  224,
+                  51,
+                  99,
+                  0
+                ],
+                [
+                  53,
+                  194,
+                  127,
+                  0
+                ],
+                [
+                  66,
+                  61,
+                  247,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.86": {
+              "n": 1122,
+              "accuracy": 0.571301247771836,
+              "balanced_accuracy": 0.571301247771836,
+              "recall": [
+                0.5401069518716578,
+                0.4358288770053476,
+                0.7379679144385026
+              ],
+              "confusion_matrix": [
+                [
+                  202,
+                  32,
+                  140,
+                  0
+                ],
+                [
+                  58,
+                  163,
+                  153,
+                  0
+                ],
+                [
+                  46,
+                  51,
+                  276,
+                  1
+                ]
+              ],
+              "unresolved": 1
+            },
+            "0.92": {
+              "n": 1122,
+              "accuracy": 0.516042780748663,
+              "balanced_accuracy": 0.516042780748663,
+              "recall": [
+                0.4304812834224599,
+                0.3315508021390374,
+                0.786096256684492
+              ],
+              "confusion_matrix": [
+                [
+                  161,
+                  19,
+                  194,
+                  0
+                ],
+                [
+                  68,
+                  124,
+                  181,
+                  1
+                ],
+                [
+                  35,
+                  42,
+                  294,
+                  3
+                ]
+              ],
+              "unresolved": 4
+            }
+          },
+          "identity": {
+            "task": "3class",
+            "classes": [
+              "cow",
+              "dog",
+              "horse"
+            ],
+            "parameter_sha256": "aef568bba026bd4c364ac287dcb1554d76cf1af1cbf8c5d8bae250e68ca89deb",
+            "checkpoint_sha256": "464435a46972290e7a4692b1c23d99f43355c738846de4192ea80ddcdd5eb19e",
+            "profile": "gray_background",
+            "model_settings": {
+              "conv1_t": 5.0,
+              "conv2_t": 5.0,
+              "conv3_t": 10.0
+            },
+            "channel_threshold_sha256": null
+          },
+          "mapping_sha256": "f7654d4f3cf6044af605e6dff1759270911c6299d2753a1ccdcd5e1727112c5d"
+        },
+        "physical_initial": {
+          "mean_noisy_balanced_accuracy": 0.6265597147950089,
+          "mean_noisy_recall": [
+            0.6203208556149733,
+            0.5802139037433155,
+            0.6791443850267379
+          ],
+          "by_noise_final_bin": {
+            "0.0": {
+              "n": 1122,
+              "accuracy": 0.5837789661319073,
+              "balanced_accuracy": 0.5837789661319074,
+              "recall": [
+                0.6497326203208557,
+                0.7459893048128342,
+                0.35561497326203206
+              ],
+              "confusion_matrix": [
+                [
+                  243,
+                  81,
+                  50,
+                  0
+                ],
+                [
+                  48,
+                  279,
+                  47,
+                  0
+                ],
+                [
+                  98,
+                  143,
+                  133,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.68": {
+              "n": 1122,
+              "accuracy": 0.6497326203208557,
+              "balanced_accuracy": 0.6497326203208557,
+              "recall": [
+                0.6443850267379679,
+                0.7165775401069518,
+                0.5882352941176471
+              ],
+              "confusion_matrix": [
+                [
+                  241,
+                  64,
+                  69,
+                  0
+                ],
+                [
+                  31,
+                  268,
+                  75,
+                  0
+                ],
+                [
+                  72,
+                  82,
+                  220,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.74": {
+              "n": 1122,
+              "accuracy": 0.6452762923351159,
+              "balanced_accuracy": 0.645276292335116,
+              "recall": [
+                0.6283422459893048,
+                0.6684491978609626,
+                0.6390374331550802
+              ],
+              "confusion_matrix": [
+                [
+                  235,
+                  59,
+                  80,
+                  0
+                ],
+                [
+                  36,
+                  250,
+                  88,
+                  0
+                ],
+                [
+                  70,
+                  65,
+                  239,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.8": {
+              "n": 1122,
+              "accuracy": 0.6327985739750446,
+              "balanced_accuracy": 0.6327985739750445,
+              "recall": [
+                0.6363636363636364,
+                0.606951871657754,
+                0.6550802139037433
+              ],
+              "confusion_matrix": [
+                [
+                  238,
+                  47,
+                  89,
+                  0
+                ],
+                [
+                  42,
+                  227,
+                  105,
+                  0
+                ],
+                [
+                  68,
+                  61,
+                  245,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.86": {
+              "n": 1122,
+              "accuracy": 0.6274509803921569,
+              "balanced_accuracy": 0.6274509803921569,
+              "recall": [
+                0.6390374331550802,
+                0.5187165775401069,
+                0.7245989304812834
+              ],
+              "confusion_matrix": [
+                [
+                  239,
+                  30,
+                  105,
+                  0
+                ],
+                [
+                  47,
+                  194,
+                  133,
+                  0
+                ],
+                [
+                  58,
+                  45,
+                  271,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.92": {
+              "n": 1122,
+              "accuracy": 0.5775401069518716,
+              "balanced_accuracy": 0.5775401069518716,
+              "recall": [
+                0.553475935828877,
+                0.39037433155080214,
+                0.7887700534759359
+              ],
+              "confusion_matrix": [
+                [
+                  207,
+                  20,
+                  147,
+                  0
+                ],
+                [
+                  65,
+                  146,
+                  163,
+                  0
+                ],
+                [
+                  49,
+                  28,
+                  295,
+                  2
+                ]
+              ],
+              "unresolved": 2
+            }
+          },
+          "identity": {
+            "task": "3class",
+            "classes": [
+              "cow",
+              "dog",
+              "horse"
+            ],
+            "parameter_sha256": "aef568bba026bd4c364ac287dcb1554d76cf1af1cbf8c5d8bae250e68ca89deb",
+            "checkpoint_sha256": "464435a46972290e7a4692b1c23d99f43355c738846de4192ea80ddcdd5eb19e",
+            "profile": "gray_background",
+            "model_settings": {
+              "conv1_t": 5.0,
+              "conv2_t": 5.0,
+              "conv3_t": 10.0
+            },
+            "channel_threshold_sha256": "c5b035b856e8c3bf5bb830cac82ddc539fd831909a9a212fd2bfc0c29bd302a1"
+          },
+          "mapping_sha256": "a41ad55c490e8411b600b663baf60f056be69ef3031d24c5e936f71b0a3ded56"
+        },
+        "trained": {
+          "mean_noisy_balanced_accuracy": 0.6192513368983957,
+          "mean_noisy_recall": [
+            0.6320855614973262,
+            0.5909090909090909,
+            0.6347593582887701
+          ],
+          "by_noise_final_bin": {
+            "0.0": {
+              "n": 1122,
+              "accuracy": 0.5864527629233511,
+              "balanced_accuracy": 0.5864527629233511,
+              "recall": [
+                0.6657754010695187,
+                0.7513368983957219,
+                0.3422459893048128
+              ],
+              "confusion_matrix": [
+                [
+                  249,
+                  78,
+                  47,
+                  0
+                ],
+                [
+                  46,
+                  281,
+                  47,
+                  0
+                ],
+                [
+                  99,
+                  147,
+                  128,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.68": {
+              "n": 1122,
+              "accuracy": 0.6399286987522281,
+              "balanced_accuracy": 0.6399286987522282,
+              "recall": [
+                0.6470588235294118,
+                0.7272727272727273,
+                0.5454545454545454
+              ],
+              "confusion_matrix": [
+                [
+                  242,
+                  59,
+                  73,
+                  0
+                ],
+                [
+                  35,
+                  272,
+                  67,
+                  0
+                ],
+                [
+                  84,
+                  86,
+                  204,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.74": {
+              "n": 1122,
+              "accuracy": 0.6292335115864528,
+              "balanced_accuracy": 0.6292335115864528,
+              "recall": [
+                0.6363636363636364,
+                0.6631016042780749,
+                0.5882352941176471
+              ],
+              "confusion_matrix": [
+                [
+                  238,
+                  58,
+                  78,
+                  0
+                ],
+                [
+                  37,
+                  248,
+                  89,
+                  0
+                ],
+                [
+                  78,
+                  76,
+                  220,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.8": {
+              "n": 1122,
+              "accuracy": 0.6319073083778967,
+              "balanced_accuracy": 0.6319073083778965,
+              "recall": [
+                0.6417112299465241,
+                0.6256684491978609,
+                0.6283422459893048
+              ],
+              "confusion_matrix": [
+                [
+                  240,
+                  48,
+                  86,
+                  0
+                ],
+                [
+                  42,
+                  234,
+                  98,
+                  0
+                ],
+                [
+                  80,
+                  59,
+                  235,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.86": {
+              "n": 1122,
+              "accuracy": 0.6122994652406417,
+              "balanced_accuracy": 0.6122994652406417,
+              "recall": [
+                0.6417112299465241,
+                0.5080213903743316,
+                0.6871657754010695
+              ],
+              "confusion_matrix": [
+                [
+                  240,
+                  33,
+                  101,
+                  0
+                ],
+                [
+                  58,
+                  190,
+                  126,
+                  0
+                ],
+                [
+                  73,
+                  44,
+                  257,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.92": {
+              "n": 1122,
+              "accuracy": 0.5828877005347594,
+              "balanced_accuracy": 0.5828877005347594,
+              "recall": [
+                0.5935828877005348,
+                0.4304812834224599,
+                0.7245989304812834
+              ],
+              "confusion_matrix": [
+                [
+                  222,
+                  24,
+                  128,
+                  0
+                ],
+                [
+                  75,
+                  161,
+                  138,
+                  0
+                ],
+                [
+                  62,
+                  39,
+                  271,
+                  2
+                ]
+              ],
+              "unresolved": 2
+            }
+          },
+          "identity": {
+            "task": "3class",
+            "classes": [
+              "cow",
+              "dog",
+              "horse"
+            ],
+            "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+            "checkpoint_metadata_sha256": "4f0fe9f1615a41775a1a61f6c07f0ae68341fbd62742b53b5b721d4d4750441c",
+            "parameter_sha256": "66957485e25c1fa64fd783add9a826420401f26b9a024242b695ee7876ea08e3",
+            "profile": "gray_background",
+            "model_settings": {
+              "conv1_t": 5.0,
+              "conv2_t": 5.0,
+              "conv3_t": 10.0
+            },
+            "channel_threshold_sha256": "c5b035b856e8c3bf5bb830cac82ddc539fd831909a9a212fd2bfc0c29bd302a1",
+            "activation_sha256": "3405730d44f26ec33a0edc971d63feb8180fed7b5bcc9eb6a13b0cc1c120bbf7"
+          },
+          "mapping_sha256": "5ffa78db6547a7ff901ca5dfc5dcf4091ecf6da2a2b2f945a61b69ef8ea50d67"
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/frozen_case_analysis_3class_02/comparison.json",
+          "sha256": "370ba67380ee60d32664cb0a95afa661fc4c0a3c775810519e72a61d2211fc4b"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/frozen_case_analysis_3class/original_review/comparison.json",
+          "sha256": "d74d9774a30d8618ddcb7af53cd1a5ad64eb242c223e39f8f45bfd5425643786"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/frozen_case_analysis_3class/physical_initial_streamed_review/comparison.json",
+          "sha256": "eef174022bc6279c0074d7a326738d3c38e0cc6a3bff2c10e423881bfbc75b1f"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/frozen_case_analysis_3class_02/trained_review/comparison.json",
+          "sha256": "2edead897309a068ed22d869a1e8d1dd8a10d584be6dc7f8787003d1fa982d90"
+        }
+      ],
+      "limitations": [
+        "Conditional on frozen SNN checkpoint nomination; not nested validation of the SNN training process.",
+        "Mean class recalls can hide opposing noise-specific biases. Not a Wang or human fit."
+      ]
+    },
+    {
+      "id": "matched-visual/4class",
+      "stage": "Visual evidence / conditional nested CV",
+      "method": "Same pixels and first-spike summaries; original vs threshold-only vs trained; source-grouped kernel readouts",
+      "status": "complete",
+      "results": {
+        "original": {
+          "mean_noisy_balanced_accuracy": 0.8847593582887701,
+          "mean_noisy_recall": [
+            0.8475935828877006,
+            0.7786096256684492,
+            0.9770053475935828,
+            0.9358288770053477
+          ],
+          "by_noise_final_bin": {
+            "0.0": {
+              "n": 1496,
+              "accuracy": 0.8796791443850267,
+              "balanced_accuracy": 0.8796791443850268,
+              "recall": [
+                0.8689839572192514,
+                0.7647058823529411,
+                0.9812834224598931,
+                0.9037433155080213
+              ],
+              "confusion_matrix": [
+                [
+                  325,
+                  3,
+                  21,
+                  25,
+                  0
+                ],
+                [
+                  38,
+                  286,
+                  11,
+                  39,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  367,
+                  5,
+                  0
+                ],
+                [
+                  2,
+                  25,
+                  9,
+                  338,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.68": {
+              "n": 1496,
+              "accuracy": 0.9004010695187166,
+              "balanced_accuracy": 0.9004010695187166,
+              "recall": [
+                0.9037433155080213,
+                0.7566844919786097,
+                0.9893048128342246,
+                0.9518716577540107
+              ],
+              "confusion_matrix": [
+                [
+                  338,
+                  7,
+                  6,
+                  23,
+                  0
+                ],
+                [
+                  53,
+                  283,
+                  4,
+                  34,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  370,
+                  1,
+                  0
+                ],
+                [
+                  12,
+                  3,
+                  3,
+                  356,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.74": {
+              "n": 1496,
+              "accuracy": 0.9017379679144385,
+              "balanced_accuracy": 0.9017379679144384,
+              "recall": [
+                0.9010695187165776,
+                0.7727272727272727,
+                0.9866310160427807,
+                0.946524064171123
+              ],
+              "confusion_matrix": [
+                [
+                  337,
+                  12,
+                  5,
+                  20,
+                  0
+                ],
+                [
+                  49,
+                  289,
+                  4,
+                  32,
+                  0
+                ],
+                [
+                  2,
+                  3,
+                  369,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  4,
+                  2,
+                  354,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.8": {
+              "n": 1496,
+              "accuracy": 0.8977272727272727,
+              "balanced_accuracy": 0.8977272727272727,
+              "recall": [
+                0.8796791443850267,
+                0.7941176470588235,
+                0.9732620320855615,
+                0.9438502673796791
+              ],
+              "confusion_matrix": [
+                [
+                  329,
+                  21,
+                  3,
+                  21,
+                  0
+                ],
+                [
+                  39,
+                  297,
+                  6,
+                  32,
+                  0
+                ],
+                [
+                  3,
+                  7,
+                  364,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  5,
+                  2,
+                  353,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.86": {
+              "n": 1496,
+              "accuracy": 0.8783422459893048,
+              "balanced_accuracy": 0.8783422459893049,
+              "recall": [
+                0.8181818181818182,
+                0.7914438502673797,
+                0.9732620320855615,
+                0.93048128342246
+              ],
+              "confusion_matrix": [
+                [
+                  306,
+                  37,
+                  0,
+                  31,
+                  0
+                ],
+                [
+                  37,
+                  296,
+                  7,
+                  34,
+                  0
+                ],
+                [
+                  3,
+                  7,
+                  364,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  11,
+                  1,
+                  348,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.92": {
+              "n": 1496,
+              "accuracy": 0.8455882352941176,
+              "balanced_accuracy": 0.8455882352941176,
+              "recall": [
+                0.7352941176470589,
+                0.7780748663101604,
+                0.9625668449197861,
+                0.9064171122994652
+              ],
+              "confusion_matrix": [
+                [
+                  275,
+                  71,
+                  0,
+                  28,
+                  0
+                ],
+                [
+                  35,
+                  291,
+                  13,
+                  35,
+                  0
+                ],
+                [
+                  5,
+                  7,
+                  360,
+                  2,
+                  0
+                ],
+                [
+                  11,
+                  24,
+                  0,
+                  339,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            }
+          },
+          "identity": {
+            "task": "4class",
+            "classes": [
+              "car",
+              "cow",
+              "cup",
+              "pear"
+            ],
+            "parameter_sha256": "e10b1dcb690c85eff0574346b9341fc3ffa36e67669652036ebbb96226986549",
+            "checkpoint_sha256": "62d5b9ba66ed2aeee618247a32ed1d31f5d2fa3d7eb3e0b3a2e897d987178be7",
+            "profile": "gray_background",
+            "model_settings": {
+              "conv1_t": 5.0,
+              "conv2_t": 5.0,
+              "conv3_t": 2.0
+            },
+            "channel_threshold_sha256": null
+          },
+          "mapping_sha256": "5fb857cae5ff6e7cfad6c3ba4ee453541cb36319b40db6fd4989c10959889650"
+        },
+        "physical_initial": {
+          "mean_noisy_balanced_accuracy": 0.8836898395721924,
+          "mean_noisy_recall": [
+            0.8438502673796793,
+            0.7802139037433156,
+            0.9716577540106952,
+            0.9390374331550803
+          ],
+          "by_noise_final_bin": {
+            "0.0": {
+              "n": 1496,
+              "accuracy": 0.8776737967914439,
+              "balanced_accuracy": 0.8776737967914439,
+              "recall": [
+                0.8556149732620321,
+                0.7700534759358288,
+                0.9812834224598931,
+                0.9037433155080213
+              ],
+              "confusion_matrix": [
+                [
+                  320,
+                  3,
+                  24,
+                  27,
+                  0
+                ],
+                [
+                  36,
+                  288,
+                  9,
+                  41,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  367,
+                  5,
+                  0
+                ],
+                [
+                  1,
+                  24,
+                  11,
+                  338,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.68": {
+              "n": 1496,
+              "accuracy": 0.9004010695187166,
+              "balanced_accuracy": 0.9004010695187166,
+              "recall": [
+                0.8983957219251337,
+                0.7620320855614974,
+                0.9893048128342246,
+                0.9518716577540107
+              ],
+              "confusion_matrix": [
+                [
+                  336,
+                  7,
+                  6,
+                  25,
+                  0
+                ],
+                [
+                  54,
+                  285,
+                  3,
+                  32,
+                  0
+                ],
+                [
+                  0,
+                  3,
+                  370,
+                  1,
+                  0
+                ],
+                [
+                  13,
+                  2,
+                  3,
+                  356,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.74": {
+              "n": 1496,
+              "accuracy": 0.9024064171122995,
+              "balanced_accuracy": 0.9024064171122995,
+              "recall": [
+                0.9010695187165776,
+                0.7780748663101604,
+                0.9812834224598931,
+                0.9491978609625669
+              ],
+              "confusion_matrix": [
+                [
+                  337,
+                  12,
+                  5,
+                  20,
+                  0
+                ],
+                [
+                  52,
+                  291,
+                  3,
+                  28,
+                  0
+                ],
+                [
+                  2,
+                  5,
+                  367,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  4,
+                  1,
+                  355,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.8": {
+              "n": 1496,
+              "accuracy": 0.8937165775401069,
+              "balanced_accuracy": 0.8937165775401069,
+              "recall": [
+                0.8716577540106952,
+                0.7914438502673797,
+                0.9679144385026738,
+                0.9438502673796791
+              ],
+              "confusion_matrix": [
+                [
+                  326,
+                  20,
+                  3,
+                  25,
+                  0
+                ],
+                [
+                  42,
+                  296,
+                  6,
+                  30,
+                  0
+                ],
+                [
+                  4,
+                  8,
+                  362,
+                  0,
+                  0
+                ],
+                [
+                  14,
+                  5,
+                  2,
+                  353,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.86": {
+              "n": 1496,
+              "accuracy": 0.8783422459893048,
+              "balanced_accuracy": 0.8783422459893048,
+              "recall": [
+                0.8101604278074866,
+                0.7941176470588235,
+                0.9705882352941176,
+                0.9385026737967914
+              ],
+              "confusion_matrix": [
+                [
+                  303,
+                  39,
+                  1,
+                  31,
+                  0
+                ],
+                [
+                  37,
+                  297,
+                  8,
+                  32,
+                  0
+                ],
+                [
+                  3,
+                  7,
+                  363,
+                  1,
+                  0
+                ],
+                [
+                  13,
+                  10,
+                  0,
+                  351,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.92": {
+              "n": 1496,
+              "accuracy": 0.8435828877005348,
+              "balanced_accuracy": 0.8435828877005347,
+              "recall": [
+                0.7379679144385026,
+                0.7754010695187166,
+                0.9491978609625669,
+                0.9117647058823529
+              ],
+              "confusion_matrix": [
+                [
+                  276,
+                  69,
+                  0,
+                  29,
+                  0
+                ],
+                [
+                  37,
+                  290,
+                  13,
+                  34,
+                  0
+                ],
+                [
+                  9,
+                  8,
+                  355,
+                  2,
+                  0
+                ],
+                [
+                  10,
+                  23,
+                  0,
+                  341,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            }
+          },
+          "identity": {
+            "task": "4class",
+            "classes": [
+              "car",
+              "cow",
+              "cup",
+              "pear"
+            ],
+            "parameter_sha256": "e10b1dcb690c85eff0574346b9341fc3ffa36e67669652036ebbb96226986549",
+            "checkpoint_sha256": "62d5b9ba66ed2aeee618247a32ed1d31f5d2fa3d7eb3e0b3a2e897d987178be7",
+            "profile": "gray_background",
+            "model_settings": {
+              "conv1_t": 5.0,
+              "conv2_t": 5.0,
+              "conv3_t": 2.0
+            },
+            "channel_threshold_sha256": "28df293fdd3fae95fcbc226fb882db6e533bc8b272446409626db0c0a7e6c210"
+          },
+          "mapping_sha256": "48fb2ea9159032c6cef9c17c1509695ed92d7310eca50d0444ec91b1767ecee1"
+        },
+        "trained": {
+          "mean_noisy_balanced_accuracy": 0.8846256684491978,
+          "mean_noisy_recall": [
+            0.8368983957219251,
+            0.7909090909090909,
+            0.9711229946524064,
+            0.9395721925133691
+          ],
+          "by_noise_final_bin": {
+            "0.0": {
+              "n": 1496,
+              "accuracy": 0.8890374331550802,
+              "balanced_accuracy": 0.8890374331550801,
+              "recall": [
+                0.8796791443850267,
+                0.7967914438502673,
+                0.9732620320855615,
+                0.9064171122994652
+              ],
+              "confusion_matrix": [
+                [
+                  329,
+                  5,
+                  20,
+                  20,
+                  0
+                ],
+                [
+                  32,
+                  298,
+                  10,
+                  34,
+                  0
+                ],
+                [
+                  1,
+                  5,
+                  364,
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  20,
+                  11,
+                  339,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.68": {
+              "n": 1496,
+              "accuracy": 0.9010695187165776,
+              "balanced_accuracy": 0.9010695187165776,
+              "recall": [
+                0.8903743315508021,
+                0.7834224598930482,
+                0.983957219251337,
+                0.946524064171123
+              ],
+              "confusion_matrix": [
+                [
+                  333,
+                  4,
+                  9,
+                  28,
+                  0
+                ],
+                [
+                  52,
+                  293,
+                  5,
+                  24,
+                  0
+                ],
+                [
+                  2,
+                  3,
+                  368,
+                  1,
+                  0
+                ],
+                [
+                  16,
+                  2,
+                  2,
+                  354,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.74": {
+              "n": 1496,
+              "accuracy": 0.9024064171122995,
+              "balanced_accuracy": 0.9024064171122994,
+              "recall": [
+                0.893048128342246,
+                0.7834224598930482,
+                0.9759358288770054,
+                0.9572192513368984
+              ],
+              "confusion_matrix": [
+                [
+                  334,
+                  10,
+                  6,
+                  24,
+                  0
+                ],
+                [
+                  49,
+                  293,
+                  2,
+                  30,
+                  0
+                ],
+                [
+                  4,
+                  4,
+                  365,
+                  1,
+                  0
+                ],
+                [
+                  12,
+                  4,
+                  0,
+                  358,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.8": {
+              "n": 1496,
+              "accuracy": 0.8890374331550802,
+              "balanced_accuracy": 0.8890374331550802,
+              "recall": [
+                0.8609625668449198,
+                0.786096256684492,
+                0.9652406417112299,
+                0.9438502673796791
+              ],
+              "confusion_matrix": [
+                [
+                  322,
+                  18,
+                  5,
+                  29,
+                  0
+                ],
+                [
+                  44,
+                  294,
+                  7,
+                  29,
+                  0
+                ],
+                [
+                  4,
+                  8,
+                  361,
+                  1,
+                  0
+                ],
+                [
+                  15,
+                  6,
+                  0,
+                  353,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.86": {
+              "n": 1496,
+              "accuracy": 0.8776737967914439,
+              "balanced_accuracy": 0.8776737967914439,
+              "recall": [
+                0.8181818181818182,
+                0.7914438502673797,
+                0.9652406417112299,
+                0.9358288770053476
+              ],
+              "confusion_matrix": [
+                [
+                  306,
+                  36,
+                  2,
+                  30,
+                  0
+                ],
+                [
+                  40,
+                  296,
+                  8,
+                  30,
+                  0
+                ],
+                [
+                  3,
+                  9,
+                  361,
+                  1,
+                  0
+                ],
+                [
+                  14,
+                  10,
+                  0,
+                  350,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            },
+            "0.92": {
+              "n": 1496,
+              "accuracy": 0.8529411764705882,
+              "balanced_accuracy": 0.8529411764705883,
+              "recall": [
+                0.7219251336898396,
+                0.8101604278074866,
+                0.9652406417112299,
+                0.9144385026737968
+              ],
+              "confusion_matrix": [
+                [
+                  270,
+                  71,
+                  0,
+                  33,
+                  0
+                ],
+                [
+                  34,
+                  303,
+                  11,
+                  26,
+                  0
+                ],
+                [
+                  2,
+                  8,
+                  361,
+                  3,
+                  0
+                ],
+                [
+                  13,
+                  19,
+                  0,
+                  342,
+                  0
+                ]
+              ],
+              "unresolved": 0
+            }
+          },
+          "identity": {
+            "task": "4class",
+            "classes": [
+              "car",
+              "cow",
+              "cup",
+              "pear"
+            ],
+            "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+            "checkpoint_metadata_sha256": "cd709aa28454255c89f0d98d3398ba3ea30de870204e3de05bc95a051da97d6c",
+            "parameter_sha256": "df8096ac5974d5ee28740a47d879b0a25129a8e6526819ffbdc592f1600c2b1b",
+            "profile": "gray_background",
+            "model_settings": {
+              "conv1_t": 5.0,
+              "conv2_t": 5.0,
+              "conv3_t": 2.0
+            },
+            "channel_threshold_sha256": "28df293fdd3fae95fcbc226fb882db6e533bc8b272446409626db0c0a7e6c210",
+            "activation_sha256": "d143fcb9806fe7d400f166c154051544cf743bd691fdc700c640167f5c4666e2"
+          },
+          "mapping_sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/frozen_case_analysis_4class_02/comparison.json",
+          "sha256": "61b76acc5bf5b2ed9f0787be9f29b6440fca8a45e6a7d8378ab8ad03705b23ee"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/frozen_case_analysis_4class_02/original_review/comparison.json",
+          "sha256": "c8d7db67869a0e773aef02bab2c1520d93af3d214d1b68c203a0de78f47bec1a"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/frozen_case_analysis_4class_02/physical_initial_review/comparison.json",
+          "sha256": "e34e3b825aff1d1ef5897e746625a054e20a269d44382373199413b832a0603b"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/frozen_case_analysis_4class_02/trained_review/comparison.json",
+          "sha256": "1dcefaa913bf912a482593129a6d965e3bb41206f70b00d515bbdefe074c376e"
+        }
+      ],
+      "limitations": [
+        "Conditional on frozen SNN checkpoint nomination; not nested validation of the SNN training process.",
+        "Mean class recalls can hide opposing noise-specific biases. Not a Wang or human fit."
+      ]
+    },
+    {
+      "id": "kernel-R10-frozen",
+      "stage": "Full Wang / human comparison",
+      "method": "Fixed existing pooled observation mapping; native resampling diagnostic, not fresh human predictive validation",
+      "status": "complete",
+      "results": {
+        "central": {
+          "reference": {
+            "total": 0.2193015255751772,
+            "choice_jsd": 0.09673501567674593,
+            "DT_quantile": 0.3886912047506843,
+            "RT_quantile": 0.421042856988207,
+            "time_quantile": 0.40486703086944564,
+            "confidence_quantile": 0.1563025301793401
+          },
+          "candidate": {
+            "total": 0.21669335696368305,
+            "choice_jsd": 0.1054719432537169,
+            "DT_quantile": 0.44303917210150895,
+            "RT_quantile": 0.4558006958833388,
+            "time_quantile": 0.44941993399242386,
+            "confidence_quantile": 0.09518819364490838
+          }
+        },
+        "candidate_minus_reference": {
+          "total": -0.002608168611494155,
+          "choice_jsd": 0.008736927576970963,
+          "DT_quantile": 0.054347967350824644,
+          "RT_quantile": 0.03475783889513184,
+          "time_quantile": 0.044552903122978216,
+          "confidence_quantile": -0.06111433653443171
+        },
+        "conditional_difference_intervals": {
+          "human_subjects": {
+            "total": {
+              "median": -0.0050463392411772,
+              "q025": -0.017724634386585638,
+              "q975": 0.002464705109231337
+            },
+            "choice_jsd": {
+              "median": 0.00882515225472906,
+              "q025": 0.0007906210134248801,
+              "q975": 0.016809439727821535
+            },
+            "DT_quantile": {
+              "median": 0.035771075697231536,
+              "q025": -0.02402732794179622,
+              "q975": 0.0758055970595037
+            },
+            "RT_quantile": {
+              "median": 0.03338793012474556,
+              "q025": 0.02100026171189122,
+              "q975": 0.04093068060282606
+            },
+            "time_quantile": {
+              "median": 0.03385486103730884,
+              "q025": 0.0035393432699319834,
+              "q975": 0.05529032457939831
+            },
+            "confidence_quantile": {
+              "median": -0.05806271659722192,
+              "q025": -0.08029483156466159,
+              "q975": -0.03812493229600189
+            }
+          },
+          "stimulus_sources": {
+            "total": {
+              "median": -0.003353196328950342,
+              "q025": -0.03694190695179146,
+              "q975": 0.027926369360466108
+            },
+            "choice_jsd": {
+              "median": 0.004540788928295424,
+              "q025": -0.032884189531666844,
+              "q975": 0.04645311559080941
+            },
+            "DT_quantile": {
+              "median": 0.047484354065031376,
+              "q025": -0.03612849582284909,
+              "q975": 0.14340598712334107
+            },
+            "RT_quantile": {
+              "median": 0.03512835182754803,
+              "q025": -0.013356316177572075,
+              "q975": 0.08069597385172002
+            },
+            "time_quantile": {
+              "median": 0.039207998775260405,
+              "q025": -0.02566654802080457,
+              "q975": 0.10720660073390803
+            },
+            "confidence_quantile": {
+              "median": -0.0575373953205592,
+              "q025": -0.09452217099220277,
+              "q975": -0.027549865405332483
+            }
+          },
+          "native_streams": {
+            "total": {
+              "median": -0.003359452663767498,
+              "q025": -0.012285560244691528,
+              "q975": 0.0034945846855294585
+            },
+            "choice_jsd": {
+              "median": 0.00729725352256403,
+              "q025": -0.0018328842221229055,
+              "q975": 0.015261881808212231
+            },
+            "DT_quantile": {
+              "median": 0.05149686207010071,
+              "q025": 0.02730838733956543,
+              "q975": 0.06735485671891718
+            },
+            "RT_quantile": {
+              "median": 0.03698009554575618,
+              "q025": 0.020273734068996577,
+              "q975": 0.054579432653649854
+            },
+            "time_quantile": {
+              "median": 0.0440050265856462,
+              "q025": 0.024851202779069763,
+              "q975": 0.0588641823379333
+            },
+            "confidence_quantile": {
+              "median": -0.06104664291822425,
+              "q025": -0.06846907470992938,
+              "q975": -0.05317409721409578
+            }
+          },
+          "joint_subject_source_stream": {
+            "total": {
+              "median": -0.0036439512671821994,
+              "q025": -0.035275325562941204,
+              "q975": 0.030732789548068944
+            },
+            "choice_jsd": {
+              "median": 0.005429558914132049,
+              "q025": -0.03420285449248293,
+              "q975": 0.03902948396588207
+            },
+            "DT_quantile": {
+              "median": 0.03605010044658219,
+              "q025": -0.06864127330195932,
+              "q975": 0.15716793785789013
+            },
+            "RT_quantile": {
+              "median": 0.03376402341169821,
+              "q025": -0.02558389910561127,
+              "q975": 0.08967803861858799
+            },
+            "time_quantile": {
+              "median": 0.033123085045912715,
+              "q025": -0.04269705738275596,
+              "q975": 0.11452197471800449
+            },
+            "confidence_quantile": {
+              "median": -0.050712828594127846,
+              "q025": -0.08297330162953286,
+              "q975": 0.00810029752306415
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/kernel_R10/paired_comparison/comparison.json",
+          "sha256": "64bd6f7df0effe52f633018b452c8a8edc93ba8f53e02afb698a61428a9dbd15"
+        }
+      ],
+      "limitations": [
+        "Fixed existing pooled observation mapping; native resampling diagnostic, not fresh human predictive validation",
+        "Different observer/validation protocols have different loss scales; do not directly rank their total scores."
+      ]
+    },
+    {
+      "id": "kernel-R10-gated-human-CV",
+      "stage": "Full Wang / human comparison",
+      "method": "5 source plus5subject outer folds,3inner folds; previously used subset, conditional internal validation",
+      "status": "verified",
+      "results": {
+        "aggregate": {
+          "reference": {
+            "total": 0.27154263985243915,
+            "choice_jsd": 0.14527656746522008,
+            "DT_quantile": 0.49940659291205025,
+            "RT_quantile": 0.5131862622591736,
+            "time_quantile": 0.5062964275856119,
+            "confidence_quantile": 0.16305492450648532
+          },
+          "selected": {
+            "total": 0.2792858782278122,
+            "choice_jsd": 0.13614869388695258,
+            "DT_quantile": 0.524025410706926,
+            "RT_quantile": 0.5444381169600538,
+            "time_quantile": 0.5342317638334898,
+            "confidence_quantile": 0.16747717696299408
+          }
+        },
+        "selected_minus_reference": {
+          "total": 0.007743238375373052,
+          "choice_jsd": -0.009127873578267498,
+          "DT_quantile": 0.024618817794875736,
+          "RT_quantile": 0.03125185470088021,
+          "time_quantile": 0.027935336247877918,
+          "confidence_quantile": 0.004422252456508763
+        },
+        "within_human_bounds": {
+          "choice_jsd": false,
+          "time_quantile": false,
+          "confidence_quantile": false
+        },
+        "full_human_fit_acceptance_met": false,
+        "coverage": {
+          "subjects": 20,
+          "covered_human_trials": 4000,
+          "full_human_trials": 14400,
+          "sources": 40,
+          "sources_per_class": 10,
+          "noisy_images": 200,
+          "native_repeats_per_image": 10,
+          "physical_candidates": 2,
+          "readout_views": 33,
+          "noisy_paths_per_candidate": 2000,
+          "full_stimulus_evaluation": false,
+          "views_are_not_neural_repetitions": true,
+          "note": "Conditional internal validation on previously used stimuli; timing hypothesis motivated by prior whole-subset diagnostics; not a fresh independent final test."
+        },
+        "interpretation": "Conditional nested internal pilot, all20 subjects on a matched stimulus subset. R10 on this subset cannot establish full-stimulus acceptance. The timing hypothesis used earlier whole-subset diagnostics; this is conditional internal validation. Selected physical/readout/confidence models may vary by outer fold. Neural time is not human DT/RT."
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/kernel_R10/gated_human_review/comparison.json",
+          "sha256": "f36e0f37bef05dfdc2b51f5e1b112ad3de0eeaf98dfb3c8beafe6f6c13e8b5f3"
+        }
+      ],
+      "limitations": [
+        "5 source plus5subject outer folds,3inner folds; previously used subset, conditional internal validation",
+        "Different observer/validation protocols have different loss scales; do not directly rank their total scores."
+      ]
+    },
+    {
+      "id": "human-response-balance",
+      "stage": "Human descriptive audit",
+      "method": "Observed response-frequency imbalance on equally frequent true classes; not an estimate of pure response criterion separated from unequal image discriminability. All 20 selected subjects; noisy presented images only. Descriptive pooled audit, not a held-out model-selection score.",
+      "status": "descriptive_complete",
+      "results": {
+        "3class": {
+          "classes": [
+            "cow",
+            "dog",
+            "horse"
+          ],
+          "subjects": 20,
+          "all_noisy": {
+            "n": 10800,
+            "presented_counts": [
+              3600,
+              3600,
+              3600
+            ],
+            "response_counts": [
+              3267,
+              3606,
+              3927
+            ],
+            "response_frequencies": [
+              0.3025,
+              0.3338888888888889,
+              0.3636111111111111
+            ],
+            "recall": [
+              0.5216666666666666,
+              0.5861111111111111,
+              0.6325
+            ],
+            "accuracy": 0.5800925925925926,
+            "confusion_matrix": [
+              [
+                1878,
+                838,
+                884
+              ],
+              [
+                724,
+                2110,
+                766
+              ],
+              [
+                665,
+                658,
+                2277
+              ]
+            ]
+          },
+          "by_noise": {
+            "0.68": {
+              "n": 2160,
+              "presented_counts": [
+                720,
+                720,
+                720
+              ],
+              "response_counts": [
+                651,
+                756,
+                753
+              ],
+              "response_frequencies": [
+                0.3013888888888889,
+                0.35,
+                0.3486111111111111
+              ],
+              "recall": [
+                0.6263888888888889,
+                0.7347222222222223,
+                0.7305555555555555
+              ],
+              "accuracy": 0.6972222222222222,
+              "confusion_matrix": [
+                [
+                  451,
+                  136,
+                  133
+                ],
+                [
+                  97,
+                  529,
+                  94
+                ],
+                [
+                  103,
+                  91,
+                  526
+                ]
+              ]
+            },
+            "0.74": {
+              "n": 2160,
+              "presented_counts": [
+                720,
+                720,
+                720
+              ],
+              "response_counts": [
+                615,
+                798,
+                747
+              ],
+              "response_frequencies": [
+                0.2847222222222222,
+                0.36944444444444446,
+                0.3458333333333333
+              ],
+              "recall": [
+                0.5763888888888888,
+                0.725,
+                0.6777777777777778
+              ],
+              "accuracy": 0.6597222222222222,
+              "confusion_matrix": [
+                [
+                  415,
+                  150,
+                  155
+                ],
+                [
+                  94,
+                  522,
+                  104
+                ],
+                [
+                  106,
+                  126,
+                  488
+                ]
+              ]
+            },
+            "0.8": {
+              "n": 2160,
+              "presented_counts": [
+                720,
+                720,
+                720
+              ],
+              "response_counts": [
+                634,
+                709,
+                817
+              ],
+              "response_frequencies": [
+                0.2935185185185185,
+                0.3282407407407407,
+                0.37824074074074077
+              ],
+              "recall": [
+                0.5097222222222222,
+                0.6041666666666666,
+                0.6625
+              ],
+              "accuracy": 0.5921296296296297,
+              "confusion_matrix": [
+                [
+                  367,
+                  162,
+                  191
+                ],
+                [
+                  136,
+                  435,
+                  149
+                ],
+                [
+                  131,
+                  112,
+                  477
+                ]
+              ]
+            },
+            "0.86": {
+              "n": 2160,
+              "presented_counts": [
+                720,
+                720,
+                720
+              ],
+              "response_counts": [
+                664,
+                678,
+                818
+              ],
+              "response_frequencies": [
+                0.3074074074074074,
+                0.3138888888888889,
+                0.3787037037037037
+              ],
+              "recall": [
+                0.4791666666666667,
+                0.49027777777777776,
+                0.5930555555555556
+              ],
+              "accuracy": 0.5208333333333334,
+              "confusion_matrix": [
+                [
+                  345,
+                  179,
+                  196
+                ],
+                [
+                  172,
+                  353,
+                  195
+                ],
+                [
+                  147,
+                  146,
+                  427
+                ]
+              ]
+            },
+            "0.92": {
+              "n": 2160,
+              "presented_counts": [
+                720,
+                720,
+                720
+              ],
+              "response_counts": [
+                703,
+                665,
+                792
+              ],
+              "response_frequencies": [
+                0.32546296296296295,
+                0.30787037037037035,
+                0.36666666666666664
+              ],
+              "recall": [
+                0.4166666666666667,
+                0.3763888888888889,
+                0.4986111111111111
+              ],
+              "accuracy": 0.4305555555555556,
+              "confusion_matrix": [
+                [
+                  300,
+                  211,
+                  209
+                ],
+                [
+                  225,
+                  271,
+                  224
+                ],
+                [
+                  178,
+                  183,
+                  359
+                ]
+              ]
+            }
+          }
+        },
+        "4class": {
+          "classes": [
+            "car",
+            "cow",
+            "cup",
+            "pear"
+          ],
+          "subjects": 20,
+          "all_noisy": {
+            "n": 14400,
+            "presented_counts": [
+              3600,
+              3600,
+              3600,
+              3600
+            ],
+            "response_counts": [
+              3801,
+              3247,
+              3890,
+              3462
+            ],
+            "response_frequencies": [
+              0.26395833333333335,
+              0.2254861111111111,
+              0.2701388888888889,
+              0.24041666666666667
+            ],
+            "recall": [
+              0.9027777777777778,
+              0.7802777777777777,
+              0.8469444444444445,
+              0.8177777777777778
+            ],
+            "accuracy": 0.8369444444444445,
+            "confusion_matrix": [
+              [
+                3250,
+                141,
+                133,
+                76
+              ],
+              [
+                248,
+                2809,
+                308,
+                235
+              ],
+              [
+                195,
+                149,
+                3049,
+                207
+              ],
+              [
+                108,
+                148,
+                400,
+                2944
+              ]
+            ]
+          },
+          "by_noise": {
+            "0.68": {
+              "n": 2880,
+              "presented_counts": [
+                720,
+                720,
+                720,
+                720
+              ],
+              "response_counts": [
+                752,
+                677,
+                755,
+                696
+              ],
+              "response_frequencies": [
+                0.2611111111111111,
+                0.23506944444444444,
+                0.2621527777777778,
+                0.24166666666666667
+              ],
+              "recall": [
+                0.9861111111111112,
+                0.9069444444444444,
+                0.9347222222222222,
+                0.9069444444444444
+              ],
+              "accuracy": 0.9336805555555555,
+              "confusion_matrix": [
+                [
+                  710,
+                  4,
+                  4,
+                  2
+                ],
+                [
+                  21,
+                  653,
+                  22,
+                  24
+                ],
+                [
+                  18,
+                  12,
+                  673,
+                  17
+                ],
+                [
+                  3,
+                  8,
+                  56,
+                  653
+                ]
+              ]
+            },
+            "0.74": {
+              "n": 2880,
+              "presented_counts": [
+                720,
+                720,
+                720,
+                720
+              ],
+              "response_counts": [
+                761,
+                654,
+                768,
+                697
+              ],
+              "response_frequencies": [
+                0.2642361111111111,
+                0.22708333333333333,
+                0.26666666666666666,
+                0.2420138888888889
+              ],
+              "recall": [
+                0.9625,
+                0.8666666666666667,
+                0.9125,
+                0.8875
+              ],
+              "accuracy": 0.9072916666666667,
+              "confusion_matrix": [
+                [
+                  693,
+                  9,
+                  13,
+                  5
+                ],
+                [
+                  37,
+                  624,
+                  33,
+                  26
+                ],
+                [
+                  22,
+                  14,
+                  657,
+                  27
+                ],
+                [
+                  9,
+                  7,
+                  65,
+                  639
+                ]
+              ]
+            },
+            "0.8": {
+              "n": 2880,
+              "presented_counts": [
+                720,
+                720,
+                720,
+                720
+              ],
+              "response_counts": [
+                748,
+                643,
+                779,
+                710
+              ],
+              "response_frequencies": [
+                0.25972222222222224,
+                0.2232638888888889,
+                0.2704861111111111,
+                0.2465277777777778
+              ],
+              "recall": [
+                0.9458333333333333,
+                0.8263888888888888,
+                0.8861111111111111,
+                0.8611111111111112
+              ],
+              "accuracy": 0.8798611111111111,
+              "confusion_matrix": [
+                [
+                  681,
+                  12,
+                  19,
+                  8
+                ],
+                [
+                  31,
+                  595,
+                  48,
+                  46
+                ],
+                [
+                  24,
+                  22,
+                  638,
+                  36
+                ],
+                [
+                  12,
+                  14,
+                  74,
+                  620
+                ]
+              ]
+            },
+            "0.86": {
+              "n": 2880,
+              "presented_counts": [
+                720,
+                720,
+                720,
+                720
+              ],
+              "response_counts": [
+                768,
+                602,
+                796,
+                714
+              ],
+              "response_frequencies": [
+                0.26666666666666666,
+                0.20902777777777778,
+                0.2763888888888889,
+                0.24791666666666667
+              ],
+              "recall": [
+                0.8833333333333333,
+                0.7319444444444444,
+                0.8347222222222223,
+                0.8152777777777778
+              ],
+              "accuracy": 0.8163194444444445,
+              "confusion_matrix": [
+                [
+                  636,
+                  30,
+                  34,
+                  20
+                ],
+                [
+                  64,
+                  527,
+                  72,
+                  57
+                ],
+                [
+                  46,
+                  23,
+                  601,
+                  50
+                ],
+                [
+                  22,
+                  22,
+                  89,
+                  587
+                ]
+              ]
+            },
+            "0.92": {
+              "n": 2880,
+              "presented_counts": [
+                720,
+                720,
+                720,
+                720
+              ],
+              "response_counts": [
+                772,
+                671,
+                792,
+                645
+              ],
+              "response_frequencies": [
+                0.26805555555555555,
+                0.23298611111111112,
+                0.275,
+                0.22395833333333334
+              ],
+              "recall": [
+                0.7361111111111112,
+                0.5694444444444444,
+                0.6666666666666666,
+                0.6180555555555556
+              ],
+              "accuracy": 0.6475694444444444,
+              "confusion_matrix": [
+                [
+                  530,
+                  86,
+                  63,
+                  41
+                ],
+                [
+                  95,
+                  410,
+                  133,
+                  82
+                ],
+                [
+                  85,
+                  78,
+                  480,
+                  77
+                ],
+                [
+                  62,
+                  97,
+                  116,
+                  445
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/human_class_bias_audit_20261101/summary.json",
+          "sha256": "5f43309a87b7674211c7dc8421b6c68931f25bac16e9e8f6477dc7f5ccd522d4"
+        }
+      ],
+      "limitations": [
+        "Response frequency imbalance does not identify pure decision criterion separately from unequal image discriminability."
+      ]
+    },
+    {
+      "id": "20261031t201300z-cases-3o-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "RUNNING",
+      "results": {
+        "account": "yasharrs",
+        "ref": "yasharrs/wang-case-3c-original-cases-3o-r1",
+        "version": 1,
+        "task": "3class",
+        "snn_case": "original",
+        "snn_identity": {
+          "task": "3class",
+          "classes": [
+            "cow",
+            "dog",
+            "horse"
+          ],
+          "parameter_sha256": "aef568bba026bd4c364ac287dcb1554d76cf1af1cbf8c5d8bae250e68ca89deb",
+          "checkpoint_sha256": "464435a46972290e7a4692b1c23d99f43355c738846de4192ea80ddcdd5eb19e",
+          "profile": "gray_background",
+          "model_settings": {
+            "conv1_t": 5.0,
+            "conv2_t": 5.0,
+            "conv3_t": 10.0
+          },
+          "channel_threshold_sha256": null
+        },
+        "native_candidates": [
+          {
+            "id": "case-baseline",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-gain",
+            "evidence_case": "causal-kernel",
+            "gain": 16.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-duration",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 500.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-recurrence",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.4,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.9294117647058824,
+              "effective_w_plus": 1.4,
+              "effective_w_minus": 0.9294117647058824
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-inhibition",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.2,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          }
+        ],
+        "planned_batches": 60,
+        "source_bundle_sha256": "1a955e600db770357a2f61f2f3f9f1150317778242568d3a12a7346a4a089d4c",
+        "evidence_manifest_sha256": "c0debe77675bd2712e6a1182c215d68c054601bc9d73c3db2495214340aa980f",
+        "per_notebook_cap_seconds": 3600,
+        "phase_prior_seconds": 7787.252237242999
+      },
+      "evidence": [
+        {
+          "workspace_path": "Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3o-r1/jobs_manifest.json",
+          "sha256": "900a807559acf4125e9a8babec6d5fae19a524f0bdc0bf2614a8c04a46c29244"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-cases-3o-r1/deployment.json",
+          "sha256": "c904a84cabe100ea6fc963d63045f8b2c0d7eff1fb81dbda14a5a4d878f423cf"
+        }
+      ],
+      "limitations": [
+        "One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.",
+        "RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit."
+      ]
+    },
+    {
+      "id": "20261031t201300z-cases-3p-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "RUNNING",
+      "results": {
+        "account": "yasharrshahir",
+        "ref": "yasharrshahir/wang-case-3c-physical-initial-cases-3p-r1",
+        "version": 1,
+        "task": "3class",
+        "snn_case": "physical_initial",
+        "snn_identity": {
+          "task": "3class",
+          "classes": [
+            "cow",
+            "dog",
+            "horse"
+          ],
+          "parameter_sha256": "aef568bba026bd4c364ac287dcb1554d76cf1af1cbf8c5d8bae250e68ca89deb",
+          "checkpoint_sha256": "464435a46972290e7a4692b1c23d99f43355c738846de4192ea80ddcdd5eb19e",
+          "profile": "gray_background",
+          "model_settings": {
+            "conv1_t": 5.0,
+            "conv2_t": 5.0,
+            "conv3_t": 10.0
+          },
+          "channel_threshold_sha256": "c5b035b856e8c3bf5bb830cac82ddc539fd831909a9a212fd2bfc0c29bd302a1"
+        },
+        "native_candidates": [
+          {
+            "id": "case-baseline",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-gain",
+            "evidence_case": "causal-kernel",
+            "gain": 16.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-duration",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 500.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-recurrence",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.4,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.9294117647058824,
+              "effective_w_plus": 1.4,
+              "effective_w_minus": 0.9294117647058824
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-inhibition",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.2,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          }
+        ],
+        "planned_batches": 60,
+        "source_bundle_sha256": "40a9548ea03603d5b1ec11af3b676be3ff0ce80d9e8f70e79c90bc11e6810789",
+        "evidence_manifest_sha256": "ab4297765b31a2b69d5ce92694f55bb39a6e2897c233416f06d6ac804f3aff46",
+        "per_notebook_cap_seconds": 3600,
+        "phase_prior_seconds": 7364.481874130999
+      },
+      "evidence": [
+        {
+          "workspace_path": "Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3p-r1/jobs_manifest.json",
+          "sha256": "e89cefb86a9f286ee8a84f989d6a5fc6a32bbdcfda047802eb8b2eb090baab63"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-cases-3p-r1/deployment.json",
+          "sha256": "7e4d8a4d6ca7fc1bc07b8424e682d72ee9cb79629a94a6f90ab3962b49f94fba"
+        }
+      ],
+      "limitations": [
+        "One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.",
+        "RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit."
+      ]
+    },
+    {
+      "id": "20261031t201300z-cases-3t-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "RUNNING",
+      "results": {
+        "account": "yshahir",
+        "ref": "yshahir/wang-case-3c-trained-cases-3t-r1",
+        "version": 1,
+        "task": "3class",
+        "snn_case": "trained",
+        "snn_identity": {
+          "task": "3class",
+          "classes": [
+            "cow",
+            "dog",
+            "horse"
+          ],
+          "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+          "checkpoint_metadata_sha256": "4f0fe9f1615a41775a1a61f6c07f0ae68341fbd62742b53b5b721d4d4750441c",
+          "parameter_sha256": "66957485e25c1fa64fd783add9a826420401f26b9a024242b695ee7876ea08e3",
+          "profile": "gray_background",
+          "model_settings": {
+            "conv1_t": 5.0,
+            "conv2_t": 5.0,
+            "conv3_t": 10.0
+          },
+          "channel_threshold_sha256": "c5b035b856e8c3bf5bb830cac82ddc539fd831909a9a212fd2bfc0c29bd302a1",
+          "activation_sha256": "3405730d44f26ec33a0edc971d63feb8180fed7b5bcc9eb6a13b0cc1c120bbf7"
+        },
+        "native_candidates": [
+          {
+            "id": "case-baseline",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-gain",
+            "evidence_case": "causal-kernel",
+            "gain": 16.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-duration",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 500.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-recurrence",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.4,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.9294117647058824,
+              "effective_w_plus": 1.4,
+              "effective_w_minus": 0.9294117647058824
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-inhibition",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.2,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          }
+        ],
+        "planned_batches": 60,
+        "source_bundle_sha256": "b352ed8784137eb0a9b7a7d2bc99d363a871c0e92f1efcf947d379e8ee2e559c",
+        "evidence_manifest_sha256": "be02c57bd27a2f9f3378eb87af0adcb633c6b5b95a87a8e7d0f8da7ff9453e56",
+        "per_notebook_cap_seconds": 3600,
+        "phase_prior_seconds": 5744.698181302
+      },
+      "evidence": [
+        {
+          "workspace_path": "Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3t-r1/jobs_manifest.json",
+          "sha256": "c740f261502184902a51b80748e5c733829a23d42aecc0b6691f4ce70f6be990"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-cases-3t-r1/deployment.json",
+          "sha256": "981fa391e1516863c049e8c948d702a872dc0d40f10a2be43f2ef6f53a6769db"
+        }
+      ],
+      "limitations": [
+        "One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.",
+        "RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit."
+      ]
+    },
+    {
+      "id": "20261031t201300z-cases-4o-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "RUNNING",
+      "results": {
+        "account": "aahm18766",
+        "ref": "aahm18766/wang-case-4c-original-cases-4o-r1",
+        "version": 1,
+        "task": "4class",
+        "snn_case": "original",
+        "snn_identity": {
+          "task": "4class",
+          "classes": [
+            "car",
+            "cow",
+            "cup",
+            "pear"
+          ],
+          "parameter_sha256": "e10b1dcb690c85eff0574346b9341fc3ffa36e67669652036ebbb96226986549",
+          "checkpoint_sha256": "62d5b9ba66ed2aeee618247a32ed1d31f5d2fa3d7eb3e0b3a2e897d987178be7",
+          "profile": "gray_background",
+          "model_settings": {
+            "conv1_t": 5.0,
+            "conv2_t": 5.0,
+            "conv3_t": 2.0
+          },
+          "channel_threshold_sha256": null
+        },
+        "native_candidates": [
+          {
+            "id": "case-baseline",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-gain",
+            "evidence_case": "causal-kernel",
+            "gain": 16.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-duration",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 500.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-recurrence",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.4,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.9294117647058824,
+              "effective_w_plus": 1.4,
+              "effective_w_minus": 0.9294117647058824
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-inhibition",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.2,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          }
+        ],
+        "planned_batches": 60,
+        "source_bundle_sha256": "b82269f45c974ff98fe0845f0e2d92017de71293b0988b426b21e396163341dd",
+        "evidence_manifest_sha256": "a9f50ff75141b78fb692f8b6270e9075a1524b532249693d399c8dfbe34fc6ec",
+        "per_notebook_cap_seconds": 3600,
+        "phase_prior_seconds": 7631.125358455
+      },
+      "evidence": [
+        {
+          "workspace_path": "Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-4o-r1/jobs_manifest.json",
+          "sha256": "709790de874bab22e9e6362e1d3fd6124b2dc63a3c034d81241d54584bf5f5ee"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-cases-4o-r1/deployment.json",
+          "sha256": "922ec6d039ed23ca28ac89d274ee7048b656a5415e91471f74aaae23c28376a9"
+        }
+      ],
+      "limitations": [
+        "One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.",
+        "RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit."
+      ]
+    },
+    {
+      "id": "20261031t201300z-cases-4p-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "RUNNING",
+      "results": {
+        "account": "ibrainbytes",
+        "ref": "ibrainbytes/wang-case-4c-physical-initial-cases-4p-r1",
+        "version": 1,
+        "task": "4class",
+        "snn_case": "physical_initial",
+        "snn_identity": {
+          "task": "4class",
+          "classes": [
+            "car",
+            "cow",
+            "cup",
+            "pear"
+          ],
+          "parameter_sha256": "e10b1dcb690c85eff0574346b9341fc3ffa36e67669652036ebbb96226986549",
+          "checkpoint_sha256": "62d5b9ba66ed2aeee618247a32ed1d31f5d2fa3d7eb3e0b3a2e897d987178be7",
+          "profile": "gray_background",
+          "model_settings": {
+            "conv1_t": 5.0,
+            "conv2_t": 5.0,
+            "conv3_t": 2.0
+          },
+          "channel_threshold_sha256": "28df293fdd3fae95fcbc226fb882db6e533bc8b272446409626db0c0a7e6c210"
+        },
+        "native_candidates": [
+          {
+            "id": "case-baseline",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-gain",
+            "evidence_case": "causal-kernel",
+            "gain": 16.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-duration",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 500.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-recurrence",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.4,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.9294117647058824,
+              "effective_w_plus": 1.4,
+              "effective_w_minus": 0.9294117647058824
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          },
+          {
+            "id": "case-inhibition",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.2,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prespecified matched SNN-case input/circuit control; no human or TEST outcome selection"
+          }
+        ],
+        "planned_batches": 60,
+        "source_bundle_sha256": "88b384eaa3879195c3a586738d65b402d39f095c2f3a1d354caadba5fe8bc421",
+        "evidence_manifest_sha256": "d63caefade5ce3530a762e91c9eb0cd40103ac40a10bc3893f46b82c008e0af6",
+        "per_notebook_cap_seconds": 3600,
+        "phase_prior_seconds": 6257.134654126
+      },
+      "evidence": [
+        {
+          "workspace_path": "Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-4p-r1/jobs_manifest.json",
+          "sha256": "69866d52dd8edd76be08683a546386356551035d6ab36a723a220249c1533d5c"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-cases-4p-r1/deployment.json",
+          "sha256": "da7d14f4c060d1f1bdbd9f69a0b4ae276dd0ecee8644bf21ef27b7e4a5b2eddd"
+        }
+      ],
+      "limitations": [
+        "One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.",
+        "RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit."
+      ]
+    }
+  ]
+}
