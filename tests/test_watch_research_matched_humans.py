@@ -110,3 +110,28 @@ def test_links_cannot_read_fits_or_reviews_outside_the_research_archive(tmp_path
     rows=linked_readout_progress('round',repo)
     assert len(rows)==1 and rows[0]['task']=='3class'
     assert rows[0]['status']=='review_pending' and 'independent_review_path' not in rows[0]
+
+
+def test_gap_integral_progress_is_separate_and_cannot_use_original_family_review(tmp_path):
+    repo,base,fit,section=setup(tmp_path)
+    gap=base/'gap_integral_readout/fit_3class';review=base/'gap_integral_readout/review_3class'
+    result=complete_result();result['schema']='nested_gap_integral_matched_human_fit_v1'
+    save(gap/'result.json',result)
+    proof=dict(schema='verified_nested_matched_frozen_SNN_Wang_human_review_v1',status='verified',task='3class',
+        native_repeats_per_image=1,full_human_fit_acceptance_met=False,
+        proof=dict(fit_result_sha256=hashlib.sha256((gap/'result.json').read_bytes()).hexdigest(),
+                   outer_selections_checked=10,outer_scores_reconstructed=20))
+    save(review/'comparison.json',proof)
+    save(base/'continuation.json',dict(matched_case_human_comparison=section,
+        gap_integral_human_comparison=dict(fits={'3class':str(gap)},reviews={'3class':str(review)})))
+    rows=linked_readout_progress('round',repo)
+    assert len(rows)==2
+    original,integral=rows
+    assert original['comparison_family']=='matched' and original['status']=='not_started'
+    assert integral['comparison_family']=='gap_integral' and integral['status']=='review_pending'
+    assert integral['fit_complete'] and not integral['independent_review_verified']
+    assert 'gap-integral' in integral['stage'] and not integral['human_fit_accepted']
+    proof['schema']='verified_nested_gap_integral_matched_human_review_v1';save(review/'comparison.json',proof)
+    integral=linked_readout_progress('round',repo)[1]
+    assert integral['status']=='complete' and integral['independent_review_verified']
+    assert not integral['full_human_fit_acceptance_met']

@@ -237,16 +237,25 @@ def linked_readout_progress(round_id,root=ROOT):
             values.append(p)
         except (OSError,ValueError,KeyError,TypeError):continue
     values.extend(matched_case_human_progress(continuation.get('matched_case_human_comparison',{}),base))
+    values.extend(matched_case_human_progress(continuation.get('gap_integral_human_comparison',{}),base,family='gap_integral'))
     return values
 
 
-def matched_case_human_progress(section,base):
+def matched_case_human_progress(section,base,*,family='matched'):
     """Read a stored local fit/review state; it does not prove process liveness.
 
     Terminal result metadata supersedes a stale progress file. A completed
     numerical fit, a bound independent review and human-fit acceptance remain
     separate facts. This R1 screen cannot establish full human acceptance.
     """
+    schemas={
+        'matched':('nested_matched_frozen_SNN_Wang_human_fit_v1','verified_nested_matched_frozen_SNN_Wang_human_review_v1'),
+        'gap_integral':('nested_gap_integral_matched_human_fit_v1','verified_nested_gap_integral_matched_human_review_v1'),
+    }
+    if family not in schemas:raise ValueError('Unknown registered local human comparison')
+    fit_schema,review_schema=schemas[family]
+    stage=('Causal gap-integral readout / nested human choice, time and confidence' if family=='gap_integral' else
+           'Matched SNN cases + physical Wang parameters / nested human choice, time and confidence')
     values=[];base=Path(base).resolve()
     if not isinstance(section,dict) or not isinstance(section.get('fits',{}),dict):return values
     reviews=section.get('reviews',{})
@@ -264,7 +273,7 @@ def matched_case_human_progress(section,base):
             if result_path.is_file():result=json.loads(result_path.read_text())
             complete=False;terminal=None;folds=[]
             if result is not None:
-                valid=(isinstance(result,dict) and result.get('schema')=='nested_matched_frozen_SNN_Wang_human_fit_v1'
+                valid=(isinstance(result,dict) and result.get('schema')==fit_schema
                     and result.get('task')==task and result.get('native_repeats_per_image')==1
                     and result.get('full_human_fit_acceptance_met') is False)
                 if not valid:terminal='needs_review'
@@ -290,7 +299,7 @@ def matched_case_human_progress(section,base):
                         proof=review.get('proof',{})
                         if not isinstance(proof,dict):proof={}
                         with result_path.open('rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
-                        verified=(review.get('schema')=='verified_nested_matched_frozen_SNN_Wang_human_review_v1'
+                        verified=(review.get('schema')==review_schema
                             and review.get('status')=='verified' and review.get('task')==task
                             and review.get('native_repeats_per_image')==1
                             and review.get('full_human_fit_acceptance_met') is False
@@ -300,7 +309,7 @@ def matched_case_human_progress(section,base):
             status=terminal or (p.get('status') if p.get('status') in
                 ('failed','failed_or_incomplete','incomplete_or_nonconverged','needs_review') else
                 'progress_recorded' if p else 'not_started')
-            p.update(task=task,stage='Matched SNN cases + physical Wang parameters / nested human choice, time and confidence',
+            p.update(task=task,stage=stage,comparison_family=family,
                 status=status,fit_directory=str(folder),fit_complete=complete,fit_status=result.get('status') if isinstance(result,dict) else None,
                 independent_review_verified=verified,human_fit_accepted=False,full_human_fit_acceptance_met=False,
                 native_repeats_per_image=1,outer_folds_complete=sum(isinstance(f,dict) and f.get('status')=='converged' for f in folds) if isinstance(folds,list) else 0,
