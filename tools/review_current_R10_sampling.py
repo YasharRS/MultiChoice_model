@@ -51,7 +51,11 @@ def review(protocol_path,bank_path,output):
     for task in ('3class','4class'):
         k=int(task[0]);entry=next(e for e in bank['jobs'] if e['task']==task)
         if sha(entry['endpoint_path'])!=entry['endpoint_sha256']:raise ValueError('Native paths changed')
-        rows=read_native(entry['endpoint_path']);h=[r for r in human if r['task']==task];target=make_target(h,k)
+        rows=read_native(entry['endpoint_path']);h=[r for r in human if r['task']==task]
+        # Reuse registered scales for the target container; this descriptive
+        # native report uses its choice matrix only, never an acceptance scale.
+        norms=protocol['tasks'][task]['folds']['source'][0]['norms']
+        target=make_target(h,k,norms=norms)
         if len(rows)!=1800*k:raise ValueError('Full current actual R10 required')
         data=precision(rows,k,human_matrix=target.matrix,iterations=200,seed=0)
         if data['conditions']!=[list(g) for g in target.groups]:raise ValueError('Human/native condition order differs')

@@ -24,7 +24,7 @@
   "interpretation": "A native precision interval conditional on the observed stream clusters; not the uncertainty of a refitted human observer or generalization to fresh independent seeds.",
   "code_sha256": {
     "behavioral/research/native_stream_precision.py": "d19d20c3ffb5941c42715ceca5f537e298089e460b8e16b6b54cf8113f307924",
-    "tools/review_current_R10_sampling.py": "2b66e80107385eec012dc44ff83ed104ed734e5865e595ca58778151549e8679",
+    "tools/review_current_R10_sampling.py": "a679f27dc1d9a7fca26a035b3dc034538262c87bd22b915362cfb368af444f4a",
     "tests/test_native_stream_precision.py": "3022d7aee511b54143bd284086d2ef46a94d243fa12846c4fc924b5ba21bea46"
   },
   "tests": "Both tests passed: shared-stream/source-noise weighting, distinct stream guards, exact path counts, and missing-response JSON null handling.",
@@ -36,5 +36,7 @@
     "path": "tools/compare_pooled_R10_stages.py",
     "sha256": "ca972135766332dca31e411c1beea48b30476072795c853f5dc261b2b5ec0288",
     "scope": "Same full human protocol, paired original folds, both confidence families and common no-image controls. Historical/current pipelines distinct; R1→R10 is sampling only."
-  }
+  },
+  "last_pre_endpoint_review_at": "2026-11-01T22:13:45.134906+00:00",
+  "readiness_note": "Choice target containers verified on all10800/14400actual human rows using original registered scales; descriptive sampler uses only choice matrix, not those scales."
 }
