@@ -146,7 +146,7 @@ def attach_context(value,root):
             errors=[safe_message(str(e)) for e in inventory.get('errors',[])][:2],
             categories=artifact_categories(inventory.get('files',[])))
         found=[]
-        for proof_folder in ('verified_native_absolute','verified_native','verified_memory','verified_intrinsic','verified_causal','verified'):
+        for proof_folder in ('paired_verified_01','verified_native_absolute','verified_native','verified_memory','verified_intrinsic','verified_causal','verified'):
             proof=read_json(folder/proof_folder/'comparison.json')
             matches=[e for e in proof.get('jobs',[]) if e.get('ref')==row['job_spec']['kernel_slug'] and e.get('version')==row.get('version')]
             if matches:
@@ -426,7 +426,10 @@ def card(row,now,width,height=36):
     elif spec.get('family')=='paired_learning_cache':
         table.add_row(Text('Initial / physical / SG / class-STDP | shared Conv1/2 | two GPU source shards',style='dim'))
         table.add_row(Text('Frozen feature extraction only; independent pixel/geometry/identity review follows.',style='dim'))
-    else:table.add_row(Text(f"{len(plan.get('candidates',[]))} conditions | frozen SNN + full Wang",style='dim'))
+    else:
+        table.add_row(Text(f"{len(plan.get('candidates',[]))} conditions | frozen SNN + full Wang",style='dim'))
+        if spec.get('stage')=='research_paired_learning_wang':
+            table.add_row(Text('Two physical GPU workers; CPU/CUDA and serial/concurrent replay must pass before batches.',style='dim'))
     devices=gpu_rows(row,now)
     if not spec.get('gpu_required',True):table.add_row(Text('CPU-only notebook; no GPU requested',style='dim'));devices=[]
     elif not devices:table.add_row(Text('GPU use: no exact-version measurement',style='yellow'))

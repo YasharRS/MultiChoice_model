@@ -146,6 +146,8 @@ def enrich(row,entry,now):
         if entry['job'].get('kernel_repeated_comparison'):
             setting=repeated['candidates'][0]
             row['role']+=' | '+entry['job']['component']+' '+setting['evidence_case']+f" gain{setting['gain']:g}"
+    if entry['job'].get('stage')=='research_paired_learning_wang':
+        row['role']='3class '+str(entry['job'].get('snn_case'))+' evidence -> full Wang; two GPUs; R1 screen; human fit follows locally'
     row['gpu']=None;row['stage_line']='Waiting for progress logs';row['progress_history']=[]
     if paired:
         row.pop('paired_training',None)
