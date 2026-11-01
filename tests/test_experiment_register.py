@@ -1,5 +1,6 @@
 import json
 import hashlib
+import pytest
 from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from tools import update_experiment_register as register
@@ -264,3 +265,26 @@ def test_actual_paired_submission_replaces_prospective_status_and_uses_exact_fre
     review['code_sha256']='changed';save(review_path,review)
     import pytest
     with pytest.raises(ValueError):register.paired_sg_entries()
+def test_four_case_feature_execution_is_not_training_or_a_verified_human_result(tmp_path,monkeypatch):
+    repo=tmp_path/'repo';repo.mkdir()
+    monkeypatch.setattr(register,'ROOT',repo);monkeypatch.setattr(register,'WORKSPACE',tmp_path)
+    run=register.PHASE+'-paired-learning-cache-v1'
+    folder=repo/'dist/kaggle_parallel_vision'/run;folder.mkdir(parents=True)
+    job=dict(job='cache',family='paired_learning_cache',stage='research_paired_learning_cache',
+        cases=['original','physical_initial','sg','class_stdp'],required_GPU_workers=2,expected_rows=7380,
+        snn_training=False,human_data_uploaded=False,teacher_head_used_for_inference=False,
+        account='ibrainbytes',kernel_slug='ibrainbytes/cache',bundle_sha256='bundle',
+        trained_cases={'sg':{'parameter_sha256':'sg'},'class_stdp':{'parameter_sha256':'stdp'}})
+    (folder/'jobs_manifest.json').write_text(json.dumps(dict(run_id=run,jobs=[job])))
+    state=tmp_path/'work/kaggle_parallel_vision'/run/'deployment.json';state.parent.mkdir(parents=True)
+    saved=dict(ref=job['kernel_slug'],version_number=1,status='RUNNING')
+    def write_state():state.write_text(json.dumps({'jobs':{'cache':saved}}))
+    write_state();entry=register.paired_learning_cache_entries()[0]
+    assert entry['status']=='RUNNING'
+    assert entry['results']['submitted'] and not entry['results']['scientific_features_verified']
+    assert not entry['results']['human_fit_accepted'] and not entry['results']['snn_training']
+    saved['status']='COMPLETE';write_state()
+    assert register.paired_learning_cache_entries()[0]['status']=='complete_pending_independent_feature_verification'
+    saved['version_number']=True;write_state()
+    with pytest.raises(ValueError,match='exact-version'):
+        register.paired_learning_cache_entries()

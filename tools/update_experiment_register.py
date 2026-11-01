@@ -44,7 +44,7 @@ def captured_worker_signals(job,state_path,saved):
                 or log.get('ref')!=job['kernel_slug'] or type(log.get('version_number')) is not int or log['version_number']!=1):return result,files
         for event in log.get('events',[]):
             for line in event.get('data','').splitlines():
-                if line.startswith(('WANG_PROGRESS ','WANG_STAGE ','VISION_TRAIN ')):
+                if line.startswith(('WANG_PROGRESS ','WANG_STAGE ','VISION_TRAIN ','VISION_CACHE ')):
                     try:
                         p=json.loads(line.split(' ',1)[1]);result['progress']={k:p[k] for k in ('schema','task','family','phase','measured_at',
                             'condition','pooling','gain_multiplier','batches_done','batches_total','remaining_work_seconds',
@@ -386,6 +386,60 @@ def paired_sg_entries():
     return entries
 
 
+def paired_learning_cache_entries():
+    """Execution observations remain separate from independently checked features."""
+    entries=[]
+    for path in sorted((ROOT/'dist/kaggle_parallel_vision').glob(PHASE+'-paired-learning-cache-*/jobs_manifest.json')):
+        manifest=read(path)
+        state_path=WORKSPACE/'work/kaggle_parallel_vision'/manifest['run_id']/'deployment.json'
+        state=read(state_path) if state_path.exists() else {'jobs':{}}
+        for job in manifest['jobs']:
+            if (job.get('family')!='paired_learning_cache' or job.get('stage')!='research_paired_learning_cache'
+                    or job.get('cases')!=['original','physical_initial','sg','class_stdp']
+                    or job.get('required_GPU_workers')!=2 or job.get('expected_rows')!=7380
+                    or job.get('snn_training') is not False or job.get('human_data_uploaded') is not False
+                    or job.get('teacher_head_used_for_inference') is not False):
+                raise ValueError('Four-case frozen extraction scientific scope changed')
+            saved=state['jobs'].get(job['job'],{})
+            exact=(type(saved.get('version_number')) is int and saved['version_number']==1
+                and saved.get('ref')==job['kernel_slug'])
+            if saved.get('version_number') is not None and not exact:
+                raise ValueError('Paired feature exact-version identity changed')
+            signals,signal_files=captured_worker_signals(job,state_path,saved)
+            result=dict(account=job['account'],ref=job['kernel_slug'],version=saved.get('version_number'),
+                submitted=exact,source_bundle_sha256=job['bundle_sha256'],cases=job['cases'],
+                expected_image_rows=7380,required_GPU_workers=2,captured_worker_signals=signals,
+                trained_parameter_sha256={c:v['parameter_sha256'] for c,v in job['trained_cases'].items()},
+                scientific_features_verified=False,snn_training=False,teacher_head_used_for_inference=False,
+                wang_simulated=False,human_data_used=False,human_fit_accepted=False)
+            files=[evidence(path)]+([evidence(state_path)] if state_path.exists() else [])+signal_files
+            status=saved.get('status','prepared_not_submitted')
+            if status=='COMPLETE':status='complete_pending_independent_feature_verification'
+            proof_path=state_path.parent/'verified_01/comparison.json'
+            if proof_path.exists():
+                proof=read(proof_path);inventory=state_path.parent/'artifact_inventory'/(job['job']+'.json')
+                if (proof.get('schema')!='verified_paired_learning_SNN_cases_v1' or proof.get('status')!='verified'
+                        or proof.get('ref')!=job['kernel_slug'] or proof.get('version')!=1
+                        or proof.get('jobs_manifest_sha256')!=evidence(path)['sha256']
+                        or proof.get('inventory_sha256')!=evidence(inventory)['sha256']
+                        or proof.get('verifier_sha256')!=evidence(ROOT/'tools/collect_paired_learning_cache.py')['sha256']
+                        or proof.get('extracted_rows')!=7380 or proof.get('case_feature_rows')!=29520
+                        or proof.get('both_GPU_activity_measured') is not True
+                        or proof.get('human_fit_accepted') is not False):
+                    raise ValueError('Paired feature proof scope, source or full coverage changed')
+                result.update(scientific_features_verified=True,extracted_rows=proof['extracted_rows'],
+                    case_feature_rows=proof['case_feature_rows'],both_GPU_activity_measured=True,
+                    original_TEST_pixels_and_features_reproduced=True)
+                status='independently_verified_frozen_features';files.append(evidence(proof_path))
+            entries.append(dict(id=manifest['run_id'],stage='Paired learning / common frozen features',
+                method='Same7380inputs, fixed Conv1/2 and30bins; separately identified original,physical-initial,SG,class-STDP Conv3; two source shards',
+                status=status,results=result,evidence=files,
+                limitations=['Feature extraction does not retrain SNNs or fit a connector, Wang circuit or human observations.',
+                    'RUNNING/COMPLETE alone does not establish coverage or useful class information.',
+                    'Only fresh exact-version telemetry is live; original TEST reproduction is a technical control, not model selection.']))
+    return entries
+
+
 def component_and_variability_entries(root):
     entries=[];path=root/'component_diagnostic_3class_01/comparison.json'
     if path.exists():
@@ -559,6 +613,7 @@ def collect():
     entries.extend(intrinsic_image_entries(root))
     entries.extend(prospective_entries())
     entries.extend(paired_sg_entries())
+    entries.extend(paired_learning_cache_entries())
     approval_path=root/'account_budget_approval_v2.json'
     if approval_path.exists():
         approval=read(approval_path)
@@ -676,6 +731,12 @@ def publish(directory):
                 lines.append('  Human '+task+' response frequencies: '+', '.join(c+' '+format(100*f,'.2f')+'%' for c,f in zip(metric['classes'],metric['all_noisy']['response_frequencies'])))
         elif entry['stage']=='Matched SNN / physical Wang controls':
             lines.append('  Execution status: '+entry['status']+'; scientific verification and human results are separate entries; '+result['account']+' / '+result['ref'])
+        elif entry['stage']=='Paired learning / common frozen features':
+            lines.append('  Exact execution: '+result['account']+' / '+result['ref']+' v'+str(result['version']))
+            lines.append('  Four frozen SNN cases;7380shared image rows; no learning, Wang or human fitting')
+            lines.append('  Independent feature verification: '+str(result['scientific_features_verified']))
+            if result['captured_worker_signals'].get('progress'):
+                lines.append('  Last captured extraction progress: '+json.dumps(result['captured_worker_signals']['progress'],sort_keys=True))
         elif entry['stage']=='Wang technical feasibility controls':
             lines.append('  Result: '+('INDEPENDENTLY VERIFIED controls only' if result.get('verified_controls') is not None else 'PENDING independent control verification')+'; '+result['account']+' / '+result['ref'])
             lines.append('  Plan: '+str(result['planned_candidates'])+'settings, '+str(result['coverage']['native_control_paths'])+'control executions, zero image trials; no human-fit result')
