@@ -202,6 +202,40 @@ def enrich(row,entry,now):
     except (OSError,ValueError):pass
     return row
 
+def paired_learning_progress(config,base):
+    """Display each registered fit/review without inferring worker liveness."""
+    values=[]
+    for task,path in config.get('fits',{}).items():
+        folder=Path(path).resolve()
+        if task!='3class' or not folder.is_relative_to(Path(base).resolve()):continue
+        for case in ('original','physical_initial','sg','class_stdp'):
+            try:
+                stage=json.loads((folder/(case+'_stage.json')).read_text())
+                progress=folder/case/'progress.json'
+                p=json.loads(progress.read_text()) if progress.is_file() else {}
+                report=folder/case/'comparison.json';result=json.loads(report.read_text()) if report.is_file() else {}
+                checked=False;review=folder/(case+'_review')/'comparison.json'
+                if result.get('status')=='complete' and review.is_file():
+                    proof=json.loads(review.read_text())
+                    digest=hashlib.sha256(report.read_bytes()).hexdigest()
+                    checked=(proof.get('schema')=='independently_verified_paired_learning_kernel_TRAIN_v1'
+                        and proof.get('status')=='verified' and proof.get('case')==case
+                        and proof.get('comparison_sha256')==digest and proof.get('contexts_replayed')==41
+                        and proof.get('normal_equation_fits_checked')==369)
+                stamp=progress if progress.is_file() else folder/(case+'_stage.json')
+                p.update(task=task,case=case,stage='Paired SG / class-STDP TRAIN connector: '+case,
+                    status='complete' if checked else 'needs_review' if stage.get('phase')=='stopped_without_retry' else 'progress_recorded',
+                    phase=stage.get('phase','pending'),outer_folds_total=5,
+                    outer_folds_complete=len(result.get('outer_folds',[])) if result else p.get('outer',0),
+                    independent_review_verified=checked,process_liveness_verified=False,
+                    remaining_seconds_scope='case fit',
+                    human_fit_accepted=False,wang_simulated=False,
+                    progress_age_seconds=max(0,time.time()-stamp.stat().st_mtime))
+                values.append(p)
+            except (OSError,ValueError,TypeError):continue
+    return values
+
+
 def linked_readout_progress(round_id,root=ROOT):
     """Show explicitly linked local studies without inferring process liveness."""
     base=Path(root).parent/'work/iterative_human_fit';values=[]
@@ -286,6 +320,7 @@ def linked_readout_progress(round_id,root=ROOT):
                 if detail.is_file():p['case_progress']=json.loads(detail.read_text())
             values.append(p)
         except (OSError,ValueError,KeyError,TypeError):continue
+    values.extend(paired_learning_progress(continuation.get('paired_learning_connector_analysis',{}),base))
     values.extend(matched_case_human_progress(continuation.get('matched_case_human_comparison',{}),base))
     values.extend(matched_case_human_progress(continuation.get('gap_integral_human_comparison',{}),base,family='gap_integral'))
     values.extend(matched_case_human_progress(continuation.get('control_image_human_comparison',{}),base,family='control_images'))
@@ -494,7 +529,7 @@ def local_label(progress):
     if 'fold' in progress:detail+=f" | fold {progress['fold']+1}/5"
     if 'inner_fold' in progress:detail+=f" | inner fold {progress['inner_fold']+1}/3"
     if 'outer_folds_total' in progress:detail+=f" | outer folds {progress.get('outer_folds_complete',0)}/{progress['outer_folds_total']}"
-    if 'remaining_seconds' in progress:detail+=f" | {int(progress['remaining_seconds'])}s left"
+    if 'remaining_seconds' in progress:detail+=f" | {progress.get('remaining_seconds_scope','')} {int(progress['remaining_seconds'])}s left".replace('|  ','| ')
     if 'progress_age_seconds' in progress:detail+=f" | saved {int(progress['progress_age_seconds'])}s ago"
     if progress.get('fit_complete'):detail+=' | fit complete; independent review '+('verified' if progress.get('independent_review_verified') else 'pending')
     if progress.get('full_human_fit_acceptance_met') is False:detail+=' | human fit not accepted'
