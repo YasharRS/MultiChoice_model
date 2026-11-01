@@ -98,6 +98,7 @@ def test_sparse_reader_rejects_changed_published_arrays(tmp_path):
 def test_matched_case_nested_fit_and_independent_replay_use_only_train_rows(tmp_path):
     from tools.fit_frozen_case_connectors import run
     from tools.review_frozen_case_connectors import review
+    from tools.review_frozen_case_streamed import review as streamed_review
     from threadpoolctl import threadpool_limits
     proof = make_proof(tmp_path); p = json.loads(proof.read_text())
     rows = [dict(split='train_augmented', row_index=i*6+j, source_id=f'{c}/source{s}', label=label,
@@ -122,10 +123,13 @@ def test_matched_case_nested_fit_and_independent_replay_use_only_train_rows(tmp_
     with threadpool_limits(limits=1):
         result = run(proof, 'trained', tmp_path/'study', seconds=120)
         checked = review(tmp_path/'study', tmp_path/'review')
+        streamed = streamed_review(tmp_path/'study', tmp_path/'streamed')
     assert result['status'] == 'complete' and checked['status'] == 'verified'
     assert checked['contexts_replayed'] == 41 and checked['normal_equation_fits_checked'] == 369
     assert result['row_count'] == 180 and result['source_count'] == 30
     assert checked['case'] == 'trained' and not checked['human_fit_accepted']
+    assert streamed['memory_bounded_replay'] and streamed['replay_block_images'] == 64
+    assert streamed['nested_metrics'] == checked['nested_metrics']
     for path in (tmp_path/'study').rglob('context.npz'):
         with np.load(path, allow_pickle=False) as a:
             assert not np.any(a['training_indices'] >= len(rows))
