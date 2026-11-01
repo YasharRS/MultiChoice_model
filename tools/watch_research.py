@@ -152,7 +152,8 @@ def enrich(row,entry,now):
     if paired:
         row.pop('paired_training',None)
         row.pop('progress',None)
-    for line in retained_lines(entry)+row.get('all_lines',row.get('lines',[])):
+    captured=retained_lines(entry)+row.get('all_lines',row.get('lines',[]))
+    for line in captured:
         if line.startswith(('VISION_GPU ','WANG_GPU ')):
             try:
                 sample=json.loads(line.split(' ',1)[1])
@@ -189,6 +190,16 @@ def enrich(row,entry,now):
     if entry['job'].get('operation')=='audit' and row['stage_line']=='Waiting for progress logs':row['stage_line']='CPU source/mask audit; detailed log published at completion'
     if row.get('status')=='COMPLETE':
         row['stage_line']='GPU circuit bank finished; human fitting is separate' if entry['job'].get('operation')=='wang_intrinsic_search' else 'Finished; published results available'
+    elif row.get('status')=='ERROR':
+        exceptions=[safe_message(line.strip()) for line in captured
+                    if re.match(r'^(?:[A-Za-z_][\w.]*Error|[A-Za-z_][\w.]*Exception):',line.strip())]
+        if exceptions and not row.get('failure_message'):row['failure_message']=exceptions[-1][:180]
+        if row['stage_line']=='Waiting for progress logs':
+            row['stage_line']='Run failed before any worker progress was reported'
+        if (entry['job'].get('staged_intrinsic') and any(
+                line in ("NameError: name 'zipfile' is not defined", "NameError: name 'io' is not defined")
+                for line in exceptions)):
+            row['stage_line']='Source package assembly failed before native simulation'
     gpu=row.get('gpu');fresh=False
     if gpu and row.get('status')=='RUNNING':
         try:fresh=0<=(now-datetime.fromisoformat(gpu['measured_at'].replace('Z','+00:00'))).total_seconds()<=90

@@ -1,0 +1,57 @@
+{
+  "schema": "staged_wang_notebook_startup_fix_v1",
+  "status": "corrected_headers_verified_locally_not_resubmitted",
+  "recorded_at": "2026-11-01T20:08:03.204651+00:00",
+  "failed_attempts": [
+    {
+      "task": "3class",
+      "ref": "yasharrs/wang-time-3c-20261101t195557z",
+      "version": 1,
+      "status": "ERROR",
+      "phase": "source_package_assembly",
+      "native_simulation_started": false,
+      "published_files": 0,
+      "published_log": {
+        "local_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-timescale-20261101t195557z\\artifact_backups\\wang-time-3c\\09a5d3c54ac3\\v1\\published-kernel.log",
+        "bytes": 6166,
+        "sha256": "21cd35f512578a665b9e6fa526442952924efd50ec1fc3ef6d1015865bcb8041",
+        "source": "published_log"
+      },
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-timescale-20261101t195557z\\artifact_inventory\\wang-time-3c.json",
+        "sha256": "738ad2389eeff14be2342eecafcab4f5aae9cdb13ca9a2ad41f212ca46e1b1d2"
+      }
+    },
+    {
+      "task": "4class",
+      "ref": "yasharrshahir/wang-time-4c-20261101t195557z",
+      "version": 1,
+      "status": "ERROR",
+      "phase": "source_package_assembly",
+      "native_simulation_started": false,
+      "published_files": 0,
+      "published_log": {
+        "local_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-timescale-20261101t195557z\\artifact_backups\\wang-time-4c\\539db0d8ecf7\\v1\\published-kernel.log",
+        "bytes": 6173,
+        "sha256": "b63151b822c8345c610014ac66afe321a8e4ca3427ca157a239470890b2e3d4d",
+        "source": "published_log"
+      },
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-timescale-20261101t195557z\\artifact_inventory\\wang-time-4c.json",
+        "sha256": "a52c5249adde9f35b407a87f914251deacf1c3315c64e2253b0b7ae2a37221b4"
+      }
+    }
+  ],
+  "cause": "Literal assembler was inserted without io and zipfile imports in notebook global scope",
+  "fix": "Self-contained import header plus subprocess execution of the actual header against each unchanged authorized private source package",
+  "independent_real_package_check": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\corrected_bootstrap_real_packages_01\\review.json",
+    "sha256": "1bc29361c03bfa65e5e6d9c3712316212ef798f76c59d86ad25ebd22ee7b7e93"
+  },
+  "scoped_tests_passed": 55,
+  "remote_retry_sent": false,
+  "snn_weights_changed": false,
+  "circuit_equations_changed": false,
+  "source_bundles_changed": false,
+  "cost_accounting": "Retain both failures; exact duration is unavailable in public SDK metadata. Do not assume zero or reset budgets. Corrected deployment must carry a conservative failure charge before preparation."
+}

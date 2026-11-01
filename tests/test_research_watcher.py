@@ -102,6 +102,16 @@ def test_matched_training_role_never_implies_human_fit_is_complete(tmp_path):
     assert 'no human fit' in watch.enrich(dict(status='RUNNING',all_lines=[]),dict(job=job,state_path=state),datetime.now(timezone.utc))['role']
 
 
+def test_failed_notebook_bootstrap_is_not_waiting_for_progress(tmp_path):
+    root=tmp_path/'repo';job,state=fixture(root,'failed','yasharrs',status='ERROR')
+    job['staged_intrinsic']=True
+    row=watch.enrich(dict(status='ERROR',all_lines=["NameError: name 'zipfile' is not defined"]),
+                     dict(job=job,state_path=state),datetime.now(timezone.utc))
+    assert row['stage_line']=='Source package assembly failed before native simulation'
+    assert row['failure_message']=="NameError: name 'zipfile' is not defined"
+    assert not row['gpu_fresh']
+
+
 def test_gpu_requires_fresh_measurement_of_exact_notebook_and_version(tmp_path):
     root=tmp_path/'repo';job,state=fixture(root,'active','yshahir')
     entry=dict(job=job,state_path=state)

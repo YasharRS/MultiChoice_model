@@ -52,6 +52,40 @@ print('ISOLATED_STAGED_PLAN_PASS')
     if result.returncode or 'ISOLATED_STAGED_PLAN_PASS' not in result.stdout:raise RuntimeError('Isolated staged plan failed: '+result.stderr)
 
 
+def assembly_header(job,overlay,input_root='/kaggle/input'):
+    """Include every dependency of the literal assembler in notebook globals."""
+    header='import base64, hashlib, io, json, zipfile\nfrom pathlib import Path\nJOB='+repr(job)+'\nOVERLAY='+repr(overlay)+'\n'
+    header+=inspect.getsource(assemble)+'\n'
+    header+="_inputs=[p for p in Path("+repr(str(input_root))+").rglob('wang_source.bin') if hashlib.sha256(p.read_bytes()).hexdigest()==JOB['bundle_assembly']['base_sha256']]\n"
+    header+="if len(_inputs)!=1:raise ValueError('Expected one exact authorized private source v1')\n_assembled=assemble(_inputs[0].read_bytes(),JOB['bundle_assembly']['base_sha256'],OVERLAY)\nif hashlib.sha256(_assembled).hexdigest()!=JOB['bundle_sha256']:raise ValueError('Assembled source differs')\nBUNDLE_BASE64=base64.b64encode(_assembled).decode()\n"
+    return header
+
+
+def isolated_assembly_check(header,base_path,directory):
+    """Execute the actual header in a fresh interpreter, without repository globals.
+
+    Only the Kaggle input mount path is substituted with a local test fixture.
+    The offline Linux dependency installation is deliberately outside this check.
+    """
+    directory=Path(directory);inputs=directory/'bootstrap_input';inputs.mkdir()
+    (inputs/'wang_source.bin').hardlink_to(Path(base_path).resolve())
+    marker="Path('/kaggle/input')"
+    if header.count(marker)!=1:raise ValueError('Exactly one input mount substitution required')
+    tested=header.replace(marker,'Path('+repr(str(inputs.resolve()))+')')
+    tested+="\nassert hashlib.sha256(base64.b64decode(BUNDLE_BASE64,validate=True)).hexdigest()==JOB['bundle_sha256']\nprint('ISOLATED_NOTEBOOK_ASSEMBLY_PASS',JOB['bundle_sha256'])\n"
+    result=subprocess.run([sys.executable,'-I','-'],input=tested,text=True,capture_output=True,
+                          timeout=120,cwd=directory)
+    log=directory/'bootstrap_check.log';log.write_text(result.stdout+result.stderr,encoding='utf-8')
+    report=dict(status='passed' if result.returncode==0 and 'ISOLATED_NOTEBOOK_ASSEMBLY_PASS' in result.stdout else 'failed',
+        notebook_header_sha256=hashlib.sha256(header.encode()).hexdigest(),
+        tested_header_sha256=hashlib.sha256(tested.encode()).hexdigest(),
+        substitution='Kaggle input mount only; no inherited Python globals or repository imports',
+        base_sha256=sha(base_path),log_path=str(log.resolve()),log_sha256=sha(log))
+    write(directory/'bootstrap_check.json',report)
+    if report['status']!='passed':raise RuntimeError('Isolated notebook assembly failed: '+result.stderr[-1500:])
+    return report
+
+
 def parent_overlay(job):
     path=Path(job['directory'])/'locked_full_pilot.ipynb'
     if sha(path)!=job['notebook_sha256']:raise ValueError('Parent notebook changed')
@@ -159,10 +193,8 @@ def build(stamp,design_path):
                 final_sha256=hashlib.sha256(raw).hexdigest(),overlay_sha256=hashlib.sha256(json.dumps(overlay,sort_keys=True).encode()).hexdigest(),assembler_sha256=sha(ROOT/'tools/wang_source_overlay.py')),
             no_automatic_retry=True,no_automatic_next_stage=True)
         isolated_plan_check(scratch,job)
-        header='import base64, hashlib, json\nfrom pathlib import Path\nJOB='+repr(job)+'\nOVERLAY='+repr(overlay)+'\n'
-        header+=inspect.getsource(assemble)+'\n'
-        header+="_inputs=[p for p in Path('/kaggle/input').rglob('wang_source.bin') if hashlib.sha256(p.read_bytes()).hexdigest()==JOB['bundle_assembly']['base_sha256']]\n"
-        header+="if len(_inputs)!=1:raise ValueError('Expected one exact authorized private source v1')\n_assembled=assemble(_inputs[0].read_bytes(),JOB['bundle_assembly']['base_sha256'],OVERLAY)\nif hashlib.sha256(_assembled).hexdigest()!=JOB['bundle_sha256']:raise ValueError('Assembled source differs')\nBUNDLE_BASE64=base64.b64encode(_assembled).decode()\n"
+        header=assembly_header(job,overlay)
+        bootstrap_check=isolated_assembly_check(header,base,scratch)
         boot,execute=notebook_code()
         execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"');execute=offline_execute(execute)
         nb=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell('# Full Wang temporal-integration sensitivity\nFive registered recurrence/NMDA settings; frozen trained Conv3 and connector, fixed input/readout.20independent2000-neuron circuits;0.1ms Euler float64. Balanced10sources/class across original5folds; all5noise levels. No raw human observations or SNN retraining; R1screen is not finalR10.'),nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':dict(display_name='Python 3',language='python',name='python3')})
@@ -175,7 +207,8 @@ def build(stamp,design_path):
             dataset_sources=[dataset['ref']],kernel_sources=[],competition_sources=[],machine_shape='NvidiaTeslaT4',docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
         jobs.append(job);checks.append(dict(task=task,account=old['account'],forecast_seconds=forecast,wall_cap_seconds=budget,
             prior_charged_seconds=used,batches=len(plan['batches']),native_data_paths=plan['coverage']['native_data_paths'],
-            source_fold_class_counts=2,isolated_imports=True,neuronal_equations_unchanged=True,evidence_unchanged=True))
+            source_fold_class_counts=2,isolated_imports=True,notebook_bootstrap=bootstrap_check,
+            neuronal_equations_unchanged=True,evidence_unchanged=True))
     path=target/'jobs_manifest.json';write(path,dict(schema='parallel_vision_jobs_v1',run_id=run,round_id=PHASE,stage='research_staged_intrinsic',jobs=jobs,source_manifests=manifests))
     report=dict(status='prepared_not_submitted',jobs=str(path),state=str(work/'deployment.json'),checks=checks,
         disk_free_before_bytes=free,required_disk_bytes=required,new_source_uploads=0,new_human_fits=0,no_automatic_retry=True,goal_complete=False)

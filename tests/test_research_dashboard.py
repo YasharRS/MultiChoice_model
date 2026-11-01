@@ -63,6 +63,15 @@ def test_kaggle_complete_never_fabricates_full_coverage():
     r['progress']['batches_total']=11;assert ui.progress(r) is None
 
 
+def test_error_card_shows_the_captured_pre_simulation_failure():
+    v,now=fixture();r=v['rows'][0]
+    r.update(status='ERROR',stage_line='Source package assembly failed before native simulation',
+             failure_message="NameError: name 'zipfile' is not defined")
+    assert ui.phase(r)=='Source package assembly failed before native simulation'
+    rendered=text(v,now)
+    assert 'zipfile' in rendered
+
+
 def test_full_progress_requires_matching_verified_native_files_not_complete_status():
     v,now=fixture();r=v['rows'][0];r['status']='COMPLETE'
     r['native_validation']=dict(status='verified',errors=[],ref=r['job_spec']['kernel_slug'],version=1,verified_batches=10,native_trials=200)

@@ -362,7 +362,8 @@ def phase(row):
         if background_failure(row):return 'Background control failed; human fit ineligible'
         if p and p['source']=='verified_raw':return 'Native verified; human comparison reviewed' if row.get('human_comparison_stage')=='reviewed_not_promoted' else 'Native coverage verified; human fit pending'
         return 'Execution ended; validate coverage'
-    if status=='ERROR':return 'Kaggle run failed; inspect preserved log'
+    if status=='ERROR':
+        return row.get('stage_line') if row.get('stage_line') and row['stage_line']!='Waiting for progress logs' else 'Kaggle run failed; inspect preserved log'
     if status=='QUEUED':return 'Waiting for a Kaggle worker'
     if status=='READ_ERROR':return 'Connection read failed; last data retained'
     if row.get('job_spec',{}).get('family')=='paired_sg_stdp':
