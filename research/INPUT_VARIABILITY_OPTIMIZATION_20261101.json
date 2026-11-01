@@ -1,0 +1,138 @@
+{
+  "schema": "controlled_sensory_variability_optimization_v1",
+  "registered_at": "2026-11-01T22:55:19.416115+00:00",
+  "status": "input_adapter_implemented_CPU_checked_GPU_builder_and_fitter_pending",
+  "trigger_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_REFERENCE_R10_REVIEW_20261101.json",
+    "sha256": "e29be7d6c35c5ca994d4d1d03cd42ffc46c14574b0a098d64df5cc2eba12852f"
+  },
+  "objective": "Improve joint pooled human choice/meanDT/meanRT/meanC prediction; response dispersion alone is not acceptance.",
+  "fixed": {
+    "reference_jobs_sha256": "b299fcf57e347c100d36c15f80c196f08e54544875152b960bfb02de430b70e7",
+    "source_bundle_sha256": {
+      "3class": "7904825319e3fcf7f93ac00e36377c9c083146ac4bc46e0c958eed0d8662285e",
+      "4class": "83fb9e4cc867312a14ffa6a16f635e1c936d619ef17adbb5b69504f0c54cbb8c"
+    },
+    "checkpoint_sha256": {
+      "3class": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+      "4class": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b"
+    },
+    "neurons_per_replica": 2000,
+    "replicas_per_device": 20,
+    "devices_per_notebook": 2,
+    "dt_ms": 0.1,
+    "numerics": "Euler,float64,no fast-math",
+    "gain": {
+      "3class": 16.0,
+      "4class": 8.0
+    },
+    "window_ms": 1000.0,
+    "simulation_ms": 3000.0,
+    "onset_ms": 50.0,
+    "circuit": "Same original runtime six-parameter vectors",
+    "readout": {
+      "3class": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.25
+      },
+      "4class": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.0
+      }
+    },
+    "connector": "Existing frozen causal-kernel; globally locked visual-TRAIN scale unchanged; no image/noise-specific total normalization"
+  },
+  "hypothesis": {
+    "amplitude": "sigma_t = relative_sigma * current-bin mean class evidence; shared across sensory-input neurons of each class pool",
+    "distribution": "Conditioned N(0,1),abs(Z)<=3,not clipped/restandardized; rectify negative rates explicitly",
+    "controls": [
+      "unchanged",
+      "deterministic analytic mean after rectification",
+      "class-pool draws independent by bin",
+      "class-pool draw shared across30bins"
+    ],
+    "mean_control_scope": "Matches the noisy condition expected rectified input, not necessarily the original reference mean",
+    "interpretation": "A prospective phenomenological input-noise hypothesis, not an identified physiological cause or exact Roshan sigma4 replication",
+    "sensory_seed": 20261102,
+    "native_seed": 2026110201
+  },
+  "initial_native_bank": {
+    "all_noisy_images": {
+      "3class": 540,
+      "4class": 720
+    },
+    "native_repeats": 1,
+    "relative_sigma": 1.0,
+    "cached_reference": "Use only actual reference repeat0 for matched pilot fidelity and identical seed/physical-slot pairing; do not compare R1pilot to fullR10as though depths were equal",
+    "new_conditions": [
+      "mean_matched",
+      "bounded_normal_per_bin",
+      "bounded_normal_per_trial"
+    ],
+    "direct_controls": "Explicit known deterministic background/equal/preferred circuit interventions bypass the visual-uncertainty wrapper; record this, and retain native controls/anchors separately"
+  },
+  "optimization": {
+    "kind": "Limited local Gaussian-process expected-improvement proposals; not Bayesian posterior inference/MCMC",
+    "amplitude_domain": [
+      0.0,
+      1.5
+    ],
+    "scope": "One shared amplitude/task plus a discrete temporal-sharing family; no class/noise-specific parameters",
+    "outer_folds": "Original5source+5subject contexts; every candidate calibration and GP proposal sees only its own outerTRAIN human observations",
+    "objective": "Original mean of normalized choiceJSD,(DTmeanMAE+RTmeanMAE)/2,CmeanMAE,after same-TRAIN converged staged observer calibration; parametricC primary,histogram comparator",
+    "guard": "Do not worsen TRAIN choiceJSD or human-accuracy MAE by more than0.001; ties prefer lower amplitude then deterministic/simpler model",
+    "second_wave": "At most one new GP amplitude per outer context; native-run proposed stochastic input and its paired deterministic mean control. A context may select only initial points and its OWN adaptive proposals, never another context proposal derived from its held observations.",
+    "max_distinct_settings_per_task_per_round": 24,
+    "surrogate_use": "Propose only; every reported model score requires the full native2000-neuron circuit",
+    "stopping": "Preserve negative results; do not keep repeating an unchanged failed branch. Stop after no valid improvement or two rounds below5percent relative validation improvement."
+  },
+  "resources": {
+    "accounts": [
+      "yasharrs",
+      "yshahir",
+      "yasharrshahir",
+      "aahm18766",
+      "ibrainbytes"
+    ],
+    "private": true,
+    "raw_human_uploaded": false,
+    "human_data_policy": "GPU receives only code,frozen features and input programs,never raw human observations",
+    "no_notebook_retry": true,
+    "contractual_gpu_cap": null,
+    "platform_limit_and_save_reserve_retained": true,
+    "budget_source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_reference_R10_comparison_01\\comparison.json",
+      "sha256": "5bbb29c1c1d7c21583c481b2ffb52de41c9781121de7c7f13dc57a29da8f351b"
+    },
+    "retained_local_fit_seconds": {
+      "3class": 192.82866509999803,
+      "4class": 195.81753270003537
+    },
+    "max_local_fit_processes": 2,
+    "threads_per_process": 1,
+    "before_submission": [
+      "Actual current account quotas and retained costs",
+      "Full source preservation and literal isolated notebook assembly",
+      "Per-device CUDA/nvcc and CPU/CUDA fixtures",
+      "Source-aligned baseline anchors and exact20-slot schedules",
+      "Spike-rate domain for all planned inputs",
+      "Sufficient disk and checkpointed per-batch outputs",
+      "Bounded CPU fitting plan within retained budget"
+    ]
+  },
+  "adapter": {
+    "path": "bridge/shared_variability_capsule.py",
+    "sha256": "aac8ef5a95beaa739ee7de81dff2b571f0db9f5a51d8d3943137a94edd7c9b6c",
+    "prospective_source_adopted_without_edits": "behavioral/research/sensory_variability.py",
+    "prospective_source_sha256": "9c57cb1555098c5999e9f84401e54081911ed1bfb26e0e8b39ffc3cea2fff188",
+    "CPU_checks": "42tests passed; focused2tests also verify exact old schedules,padding,window,control semantics,common draws and task/gain guards. No GPU qualification claimed."
+  },
+  "new_neural_jobs_submitted": 0,
+  "goal_complete": false
+}
