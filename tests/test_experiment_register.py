@@ -6,6 +6,22 @@ from pathlib import Path
 from tools import update_experiment_register as register
 
 
+def test_corrected_prefit_path_has_a_separate_visible_human_fit_attempt(tmp_path):
+    root=tmp_path/'phase';base=root/'paired_learning_human_comparison'
+    def save(path,value):
+        path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value));return path
+    save(base/'fit_3class/progress.json',dict(status='failed_or_incomplete',error='pre-optimization path error'))
+    folder=base/'fit_3class_02'
+    save(folder/'protocol.json',{'actual':'corrected input binding'})
+    save(folder/'progress.json',dict(status='running',phase='inner_moment_screen',grouping='source',fold=0,
+        private_row='DO_NOT_PUBLISH'))
+    rows=register.current_local_fit_entries(root)
+    assert len(rows)==1 and rows[0]['id']=='paired-learning-human-CV-pending/3class'
+    assert rows[0]['status']=='running' and not rows[0]['results']['fit_complete']
+    assert any(e['workspace_path'].endswith('fit_3class_02/protocol.json') for e in rows[0]['evidence'])
+    assert 'DO_NOT_PUBLISH' not in json.dumps(rows)
+
+
 def test_paired_Wang_running_complete_and_verified_scopes_are_distinct(tmp_path,monkeypatch):
     repo=tmp_path/'repo';repo.mkdir();monkeypatch.setattr(register,'ROOT',repo);monkeypatch.setattr(register,'WORKSPACE',tmp_path)
     def save(path,value):

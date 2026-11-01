@@ -1,6 +1,7 @@
 """Synthetic corruption/lineage tests; no simulated or fitted human result."""
 import ast,inspect
 from copy import deepcopy
+from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
 import pytest
@@ -130,6 +131,41 @@ def test_all_three_historical_fit_costs_remain_charged(tmp_path):
     result=budget.checked_budget(path,'3class',banks[-1],out,1000.)
     assert result['charged_prior_seconds']==1559.5
     assert result['remaining_after_full_allowance_seconds']==140.5
+
+
+def setup_failure_fixture(tmp_path):
+    before=tmp_path/'prelaunch.json';write(before,{'prelaunch':'record'})
+    folder=tmp_path/'failed_setup';folder.mkdir()
+    error='FileNotFoundError: missing registered benchmark'
+    write(folder/'progress.json',dict(status='failed_or_incomplete',error=error))
+    write(folder/'controls.json',{'controls':'recorded before binding'})
+    log=tmp_path/'failed.log';log.write_text('benchmark_sha256=sha(benchmark)\nFileNotFoundError: missing benchmark')
+    def bound(p):return dict(path=str(p),sha256=sha(p),mtime_ns=p.stat().st_mtime_ns)
+    bounds=dict(before=bound(before),after=bound(log));delta=bounds['after']['mtime_ns']-bounds['before']['mtime_ns']
+    return dict(status='failed_before_optimization',output=str(folder),human_optimization_started=False,
+        log=str(log),log_sha256=sha(log),progress_sha256=sha(folder/'progress.json'),controls_sha256=sha(folder/'controls.json'),
+        fitter_sha256=sha(budget.ROOT/'tools/fit_paired_learning_humans.py'),error=error,interval_bounds=bounds,
+        charged_seconds=(delta+999999999)//1000000000+2)
+
+
+def test_preoptimization_path_failure_is_charged_without_resetting_the_cap(tmp_path):
+    banks,results,reviews,out,path=budget_fixture(tmp_path);record=setup_failure_fixture(tmp_path)
+    new=tmp_path/'corrected_budget.json'
+    checked=budget.prepare(banks[-1],results,reviews,out,1000.,new,setup_failures=[record])
+    assert checked['charged_prior_seconds']==1559.5+record['charged_seconds']
+    assert checked['charged_setup_seconds']==record['charged_seconds']
+    assert checked['budget_code_sha256']==sha(budget.__file__)
+
+
+@pytest.mark.parametrize('fault',['amount','optimization','source','log','unbounded-end'])
+def test_path_correction_cannot_hide_an_optimizer_attempt_or_its_cost(tmp_path,fault):
+    record=setup_failure_fixture(tmp_path)
+    if fault=='amount':record['charged_seconds']=0
+    elif fault=='optimization':write(Path(record['output'])/'protocol.json',{'optimizer':'may have started'})
+    elif fault=='source':record['fitter_sha256']='changed'
+    elif fault=='log':record['log_sha256']='changed'
+    else:record['interval_bounds']['after']=record['interval_bounds']['before']
+    with pytest.raises(ValueError):budget.checked_setup_charge(record,tmp_path/'actual_new_fit')
 
 
 @pytest.mark.parametrize('fault',['missing','duplicate','duration','review','bank','cap','output','schema','excess'])

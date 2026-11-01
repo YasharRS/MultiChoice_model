@@ -266,8 +266,10 @@ def current_local_fit_entries(root):
         ('paired_learning_human_comparison',1678,'paired-learning-human-CV-pending/','verified_nested_paired_learning_human_review_v1')]:
       base=root/family
       for task in ('3class','4class'):
-        folder=base/('fit_'+task);result=folder/'result.json';progress=folder/'progress.json';protocol=folder/'protocol.json'
-        if not protocol.exists():continue
+        folders=sorted((p for p in base.glob('fit_'+task+'*') if p.is_dir() and (p/'protocol.json').is_file()),
+                       key=lambda p:(p/'protocol.json').stat().st_mtime)
+        if not folders:continue
+        folder=folders[-1];result=folder/'result.json';progress=folder/'progress.json';protocol=folder/'protocol.json'
         reviewed=result.exists() and any(read(p).get('status')=='verified' and read(p).get('schema')==schema and
             read(p).get('proof',{}).get('fit_result_sha256')==evidence(result)['sha256'] for p in base.glob('review_'+task+'*/comparison.json'))
         if reviewed:continue
@@ -498,10 +500,12 @@ def paired_learning_wang_entries(root):
                     'GPU allocation or Running/Complete status alone establishes neither native progress nor parity.',
                     'Serial/concurrent replay paths are fidelity checks, not extra independent observations.',
                     'R1 on150 noisy images is an adaptive development screen; human choice/time/confidence fitting is separate.']))
-    adapter=root/'paired_learning_human_adapter_validation_01.json'
-    if adapter.exists():
+    adapters=sorted(root.glob('paired_learning_human_adapter_validation_*.json'))
+    if adapters:
+        adapter=adapters[-1]
         a=read(adapter)
-        if (a.get('status')!='validated_source_waiting_for_native_banks' or a.get('prior_views_preserved')!=1336
+        if (a.get('status') not in ('validated_source_waiting_for_native_banks','validated_source_not_a_human_fit')
+                or a.get('prior_views_preserved')!=1336
                 or a.get('new_views_planned')!=342 or a.get('human_fit_started') is not False):
             raise ValueError('Paired human adapter preparation scope changed')
         entries.append(dict(id='paired-learning-human-adapter',stage='Paired learning / human comparison preparation',

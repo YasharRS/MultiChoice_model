@@ -2,7 +2,8 @@
 
 The new family/timestamp does not create a new45-minute allowance. All three
 actual earlier fitting durations and independently reviewed identities remain
-charged. An incomplete new attempt is retained, never automatically retried.
+charged. An incomplete optimization is retained, never automatically retried.
+A single proven pre-optimization path correction also retains its time cost.
 """
 import argparse,json,math,sys
 from pathlib import Path
@@ -11,6 +12,35 @@ if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 from behavioral.pilot.common import read,write,sha
 
 SCHEMA='retained_paired_learning_fit_budget_v1'
+
+
+def checked_setup_charge(record,output):
+    """Account for one path/setup failure that never entered optimization."""
+    folder=Path(record['output']).resolve();log=Path(record['log'])
+    if (record.get('status')!='failed_before_optimization' or record.get('human_optimization_started') is not False
+            or folder==Path(output).resolve() or {p.name for p in folder.iterdir()}!={'controls.json','progress.json'}
+            or sha(log)!=record['log_sha256'] or sha(folder/'progress.json')!=record['progress_sha256']
+            or sha(folder/'controls.json')!=record['controls_sha256']
+            or sha(ROOT/'tools/fit_paired_learning_humans.py')!=record['fitter_sha256']):
+        raise ValueError('Setup failure evidence changed or optimization may have started')
+    progress=read(folder/'progress.json');text=log.read_text(encoding='utf-8-sig')
+    if (progress.get('status')!='failed_or_incomplete' or progress.get('error')!=record['error']
+            or not record['error'].startswith('FileNotFoundError:')
+            or 'benchmark_sha256=sha(benchmark)' not in text or 'FileNotFoundError' not in text):
+        raise ValueError('Only a proven benchmark-path pre-optimization failure is chargeable here')
+    bounds=record['interval_bounds'];times=[]
+    if Path(bounds['after']['path']).resolve()!=log.resolve():
+        raise ValueError('The actual failure log must bound the setup end')
+    for name in ('before','after'):
+        entry=bounds[name];path=Path(entry['path'])
+        if sha(path)!=entry['sha256'] or path.stat().st_mtime_ns!=entry['mtime_ns']:
+            raise ValueError('Recorded setup time bound changed')
+        times.append(entry['mtime_ns'])
+    delta=times[1]-times[0]
+    charge=(delta+999999999)//1000000000+2
+    if not 0<=delta<=120000000000 or record.get('charged_seconds')!=charge:
+        raise ValueError('Conservative measured setup charge required')
+    return charge
 
 
 def checked_budget(path,task,bank_path,output,seconds):
@@ -52,15 +82,21 @@ def checked_budget(path,task,bank_path,output,seconds):
                 or record['wall_seconds']!=wall):
             raise ValueError('Actual earlier fitting durations required')
         cost+=wall
+    failures=value.get('setup_failures',[])
+    if not isinstance(failures,list) or len(failures)>1:
+        raise ValueError('At most one explicitly recorded pre-optimization path correction')
+    setup_cost=sum(checked_setup_charge(record,output) for record in failures)
+    cost+=setup_cost
     if (found!=expected or len(found)!=3 or type(seconds) not in (int,float)
             or not math.isfinite(seconds) or not 0<seconds<=2700-cost
             or abs(value['charged_prior_seconds']-cost)>1e-8):
         raise ValueError('Missing prior fit or cumulative human fitting budget exceeded')
     return dict(path=str(path),sha256=sha(path),charged_prior_seconds=cost,allowance_seconds=seconds,
+                charged_setup_seconds=setup_cost,budget_code_sha256=sha(__file__),
                 cap_seconds=2700,remaining_after_full_allowance_seconds=2700-cost-seconds)
 
 
-def prepare(bank_path,results,reviews,output,seconds,budget_path):
+def prepare(bank_path,results,reviews,output,seconds,budget_path,*,setup_failures=()):
     bank_path,output,budget_path=map(lambda p:Path(p).resolve(),(bank_path,output,budget_path))
     if budget_path.exists() or output.exists():raise FileExistsError('Preserve each paired fitting allowance/attempt')
     if len(results)!=3 or len(reviews)!=3:raise ValueError('All three earlier result/review pairs required')
@@ -69,9 +105,11 @@ def prepare(bank_path,results,reviews,output,seconds,budget_path):
         result,review=Path(result).resolve(),Path(review).resolve()
         prior.append(dict(result=str(result),result_sha256=sha(result),review=str(review),
             review_sha256=sha(review),wall_seconds=read(result)['wall_seconds']))
+    setup_cost=sum(checked_setup_charge(record,output) for record in setup_failures)
     value=dict(schema=SCHEMA,task='3class',cap_seconds=2700,planned_output=str(output),
         bank_sha256=sha(bank_path),allowance_seconds=seconds,prior=prior,
-        charged_prior_seconds=sum(r['wall_seconds'] for r in prior),automatic_retry=False)
+        charged_prior_seconds=sum(r['wall_seconds'] for r in prior)+setup_cost,
+        setup_failures=list(setup_failures),automatic_retry=False)
     write(budget_path,value)
     return checked_budget(budget_path,'3class',bank_path,output,seconds)
 
