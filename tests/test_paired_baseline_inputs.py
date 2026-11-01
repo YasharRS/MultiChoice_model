@@ -1,8 +1,7 @@
-import copy
 import numpy as np
 import pytest
 from decision.extended import ExtendedCircuit
-from tools.verify_paired_baseline_inputs import exact,compare_plan_inputs
+from tools.verify_paired_baseline_inputs import exact,compare_plan_inputs,input_function_identity
 
 
 class Capsule:
@@ -27,3 +26,12 @@ def test_original_slot_and_time_schedule_equality_is_exact_and_covers_padding():
 def test_numeric_equality_with_different_dtype_is_not_byte_equality():
     with pytest.raises(ValueError,match='Byte-identical'):
         exact(np.zeros(3,np.float32),np.zeros(3,np.float64),'dtype')
+
+
+def test_input_function_cannot_change_but_unexecuted_serializer_is_outside_scope():
+    import inspect
+    from behavioral.research.connector_gpu import batch_input
+    source=inspect.getsource(batch_input)+'\ndef child_evaluate(payload):\n    return "old R10 serializer"\n'
+    assert input_function_identity(source.encode())['exact_input_function_equal']
+    with pytest.raises(ValueError,match='numeric interpretation'):
+        input_function_identity(source.replace('gain<=0','gain<0').encode())

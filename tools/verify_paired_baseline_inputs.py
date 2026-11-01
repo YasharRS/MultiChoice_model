@@ -4,7 +4,7 @@ No neuron simulation, fitting, relabelling or copying of native outcomes.
 Arrays and actual per-batch sensory schedules must match byte for byte.
 """
 from __future__ import annotations
-import argparse,hashlib,json,sys,zipfile
+import argparse,ast,hashlib,json,sys,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
@@ -21,6 +21,19 @@ def exact(a,b,label):
     if a.dtype!=b.dtype or a.shape!=b.shape or a.tobytes()!=b.tobytes():
         raise ValueError('Byte-identical baseline requirement failed: '+label)
     return hashlib.sha256(a.tobytes()).hexdigest()
+
+
+def input_function_identity(old_source):
+    """An unrelated R10 serializer edit cannot change this R1 input function."""
+    current=(ROOT/'behavioral/research/connector_gpu.py').read_bytes()
+    def body(raw):
+        node=next(n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef) and n.name=='batch_input')
+        return ast.dump(node,include_attributes=False)
+    a,b=body(old_source),body(current)
+    if a!=b:raise ValueError('Original batch_input numeric interpretation changed')
+    return dict(old_module_sha256=hashlib.sha256(old_source).hexdigest(),
+        current_module_sha256=hashlib.sha256(current).hexdigest(),batch_input_AST_sha256=hashlib.sha256(a.encode()).hexdigest(),
+        exact_input_function_equal=True,noninput_module_bytes_are_not_claimed_equal=True)
 
 
 def compare_plan_inputs(old,new,job):
@@ -49,6 +62,8 @@ def verify(new_root,jobs_paths,output):
         job=manifest['jobs'][0];case=job.get('snn_case')
         if case not in ('original','physical_initial') or case in results or job['tasks']!=['3class']:
             raise ValueError('Distinct original and physical-initial K3 controls required')
+        if job['native_plan']['stage']!='robust_connector_search':
+            raise ValueError('Only the original R1 screen input plan is covered; no R10 readout transfer')
         old_root=Path(job['evidence_origin_manifest']).parent
         a,b=read(old_root/'manifest.json'),read(new_root/case/'manifest.json')
         if a['identity']!=b['identity'] or a['classes']!=b['classes']:
@@ -62,8 +77,9 @@ def verify(new_root,jobs_paths,output):
         if sha(job['bundle_path'])!=job['bundle_sha256']:raise ValueError('Original native source changed')
         with zipfile.ZipFile(job['bundle_path']) as z:
             files=json.loads(z.read('source_manifest.json'))['files']
-        protected=('behavioral/research/connector_gpu.py','bridge/schedule.py','behavioral/pilot/protocol.py',
-            'decision/inputs.py','decision/config.py','decision/extended.py')
+            function_proof=input_function_identity(z.read('behavioral/research/connector_gpu.py'))
+        protected=('bridge/schedule.py','behavioral/pilot/protocol.py','behavioral/research/intrinsic_plan.py',
+            'decision/inputs.py','decision/config.py','decision/model.py','decision/tunable.py','decision/extended.py')
         if any(files.get(name)!=sha(ROOT/name) for name in protected):
             raise ValueError('Original input/schedule/config interpretation changed')
         batches=compare_plan_inputs(old,new,job)
@@ -71,6 +87,7 @@ def verify(new_root,jobs_paths,output):
             native_plan_sha256=job['native_plan']['plan_sha256'],
             old_capsule_sha256=sha(old_root/'manifest.json'),new_capsule_sha256=sha(new_root/case/'manifest.json'),
             protected_interpretation_sha256={name:files[name] for name in protected},
+            original_input_function_identity=function_proof,
             full_split_evidence_sha256=arrays,batches=batches,all_native_inputs_byte_equal=True)
     if set(results)!={'original','physical_initial'}:raise ValueError('Both baseline controls must be audited')
     value=dict(schema='paired_refrozen_baseline_exact_native_inputs_v1',status='verified_inputs_for_same_original_plan',
