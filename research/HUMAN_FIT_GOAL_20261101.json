@@ -1,5 +1,5 @@
 {
-  "schema": "pooled_human_fit_goal_v4",
+  "schema": "pooled_human_fit_goal_v5",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
@@ -131,7 +131,8 @@
         "Retain previously tested gap+time and incoming-evidence+time maps as completed controls; do not rerun unchanged or call them new.",
         "Audit the parameter operating regime using input strength, rate saturation, winner-rival trajectories and decision timing. CPU-CUDA agreement establishes numerical correctness, not appropriate behavior.",
         "Build a simple race/LCA diagnostic comparator on the exact same frozen evidence, matched folds and comparable observation freedom; keep fullWang as the main circuit.",
-        "Compare raw and TRAIN-derived uncertainty-normalized confidence scores with identical histogram/parametric maps. Control score construction separately from marginal calibration."
+        "Compare raw and TRAIN-derived uncertainty-normalized confidence scores with identical histogram/parametric maps. Control score construction separately from marginal calibration.",
+        "Include an explicit existing-data image/ISI/mask-constrained temporal input control when provenance permits; do not confuse this with collecting new human data or equating neural duration to exposure."
       ],
       "fixed": [
         "SNN checkpoint/preprocessing and physical threshold identity within each controlled comparison",
@@ -157,7 +158,9 @@
         "If trajectory quality/provenance supports it, compare decision-fixed-before-movement against continuing competition plus a low-parameter report layer; no observed held-out response/trajectory enters predictions.",
         "Audit subject/block and original chronological response bias; treat partial-pooling/criterion-state controls as separately registered and distinct from sensory noise.",
         "Perform registered behavioral leave-one-noise-level-out checks with independent source groups; do not claim unseen visual corruption or a fresh final test from reused stimuli.",
-        "Report fit changes from data-quality correction separately from model changes; compare all candidate/control models on identical valid outcomes and show minimal-cleaning sensitivity."
+        "Report fit changes from data-quality correction separately from model changes; compare all candidate/control models on identical valid outcomes and show minimal-cleaning sensitivity.",
+        "Include a separately registered empirical t0=0 versus t0 in[0,2]s observation control with matched native paths/confidence and identifiability checks; it has not yet been fitted/adopted.",
+        "Retain a conditional time-dependent readout-bound/urgency comparison, distinct from tested constantthreshold/dwell rules, with no-stimulation false-crossing controls."
       ],
       "exit": "Each task has a validated selected configuration, or a clear endpoint-specific failure with evidence guiding stage4."
     },
@@ -171,7 +174,9 @@
         "If visual evidence is inadequate, compare unchanged weights, noisy STDP, class-modulated/reward STDP and surrogate-gradient training under matched initial weights, stimuli/masks, source order, data volume and compute. Conv3 first; lower layers only if the audit locates their bottleneck.",
         "Maintain independent and cumulative noise-generation protocols with stable source seeds/masks/JPEG settings; never alter already presented human images or train using visual TEST labels.",
         "If clear class evidence still gives poor decisions, vary a small registered recurrent/reading parameter set with full CPU-CUDA controls. Use Bayesian search only after cheaper identifiable controls; surrogate proposals require full spiking verification.",
-        "Consider moreConv1 channels or larger neuron populations only after reproducible evidence of that structural limitation and stagnation of simpler corrections; no fourth convolutional layer by default."
+        "Consider moreConv1 channels or larger neuron populations only after reproducible evidence of that structural limitation and stagnation of simpler corrections; no fourth convolutional layer by default.",
+        "Explicit pending SNN cases: four-classSG and lower/all-layer training only if warranted; matched clean/noisy TRAIN, independent/cumulative noise and source-balanced data-volume comparisons with bounded designs.",
+        "Explicit deferred structural cases: Conv1width4→16;4000-total-neuron fullWang with audited E/I/conductance scaling;1000/selective-population as a separate design with correct nonselective/inhibitory accounting."
       ],
       "exit": "A changed component has a matched controlled benefit in behavioral validation; increased visual accuracy alone does not nominate the winner."
     },
@@ -253,12 +258,12 @@
     "preprocessing": "Preserve immutable originals and per-row/per-endpoint correction/exclusion reasons, pipeline version, train-only learned rules, hashes and sensitivity comparisons."
   },
   "next_action": "On user resume: audit complete cohort/task clocks and trajectory quality; prepare minimum-cleaning plus justified preprocessing alternatives, freeze endpoint margins/folds/calibration rules and revalidate current budgets before temporal-bridge/model fitting.",
-  "revision": 4,
+  "revision": 5,
   "revision_date": "2026-11-01",
   "supersedes": {
-    "revision": 3,
-    "sha256": "cc45301cad0cfbbe37bffc6f4313bdc0b0896cf2f367d09273e593b7d6235b65",
-    "archive": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\goal_definition_history\\HUMAN_FIT_GOAL_20261101_v3.json",
+    "revision": 4,
+    "sha256": "c630c4dc73495afe03b00e3951c6074fa37ebe9ebb8ce6450736f6579555df5b",
+    "archive": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\goal_definition_history\\HUMAN_FIT_GOAL_20261101_v4.json",
     "old_results_relabelled": false
   },
   "confidence_calibration": {
@@ -289,10 +294,10 @@
     "timing_hypotheses": "Concurrent, short-delay and continued post-decision readouts are task-dependent competitors; do not assume confidence is always strictly serial orRT-DT is its accumulation interval."
   },
   "revision_summary": [
-    "Remove all manuscript-preparation deliverables and publication-readiness completion requirements.",
-    "Authorize auditable scientifically valid subject-data preprocessing with immutable raw rows and endpoint-specific masks.",
-    "Permit training-only selection among justified pipelines and require minimal-cleaning sensitivity.",
-    "Preserve all other model/validation/histogram/motor/comparator tasks, full cohort, fiveGPU resources, existing costs and pause."
+    "Audit old remaining cases and add an explicit status/coverage register.",
+    "Name independentt0, existing-task temporal embedding and dynamic readout-bound controls.",
+    "Name four-class/lower-layerSG, clean/noisy/volume comparisons and4→16/4000/deferred1000population variants.",
+    "Preserve all prior methods, preprocessing permission, no-manuscript scope, budgets and paused state."
   ],
   "research_questions": [
     "Does the temporal form of spike evidence, rather than only image classification accuracy, account for choice/time differences?",
@@ -349,7 +354,7 @@
     "not_scope_creep": "New participant recruitment or task data collection is optional and separately authorized, not a mandatory condition silently added to the existing25200-observation target."
   },
   "readable_definition": "research/HUMAN_FIT_GOAL_FINAL_FA.txt",
-  "readable_definition_sha256": "4108f94f4731aba38cf328192aed54bf0ccb212b21685737834687550ee4481f",
+  "readable_definition_sha256": "3293ec9bda7bcc5a53c63aa40f635a9c508ed2e8227bccc84412d211533fa6eb",
   "out_of_scope": [
     "Manuscript drafting, journal selection, submission preparation and article formatting.",
     "Automatic external publication, sharing private raw human data or contacting journals/collaborators.",
@@ -378,5 +383,12 @@
     "model_not_data": "Investigate reporting-style differences with the observation layer/partial-pooling controls before treating genuine behavior as a data defect. No per-evaluation-class/noise warping to improve fit.",
     "audit_deliverables": "A reproducible preprocessing configuration, row/endpoint reason table, before/after summaries and hashes; distinguish quality correction effects from model improvements.",
     "this_revision": "Definition only; no human records changed or preprocessing executed while Goal is paused."
+  },
+  "approach_coverage": {
+    "register": "research/GOAL_APPROACH_COVERAGE_20261101.json",
+    "sha256": "80d9783cd192821d19b2a10ddf81246951302ad31c7bd055d9ca56f4fd9873e8",
+    "cases": 10,
+    "states": "planned / conditional / deferred; all execution paused",
+    "rule": "Inclusion is a coverage/backlog commitment, not a statement that each method is untested or must be launched immediately. Conditional/deferred cases require their evidence trigger and retained budget. Do not repeat completed methods unchanged."
   }
 }

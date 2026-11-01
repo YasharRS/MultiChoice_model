@@ -1,0 +1,121 @@
+{
+  "schema": "remaining_goal_approach_coverage_v1",
+  "date": "2026-11-01",
+  "goal_state": "paused",
+  "source_goal_revision": 4,
+  "source_goal_sha256": "c630c4dc73495afe03b00e3951c6074fa37ebe9ebb8ce6450736f6579555df5b",
+  "result": "Most prior approaches retained; generic/missing cases now named explicitly.",
+  "cases": [
+    {
+      "id": "sensory_shared_variability",
+      "status": "planned",
+      "previous_coverage": "explicit",
+      "scope": "Shared sensory-rate fluctuations beforePoisson, deterministic mean-matched control, within/between-pool covariance.",
+      "history": "Source and unit tests exist; no adopted native human-fit experiment.",
+      "stage": 2
+    },
+    {
+      "id": "independent_t0",
+      "status": "planned_registered_control",
+      "previous_coverage": "missing_explicit_case",
+      "scope": "Empirical independent additive t0 versus t0=0 control on identical frozen native paths; retain matched confidence mapping.",
+      "history": "offset_observation.py exists and26tests were reported; not fitted/adopted in the current human comparisons.",
+      "bounds_s": [
+        0,
+        2
+      ],
+      "conditions": "TRAIN-only nested fitting, identifiability with sD/evidence duration, same clocks/observation convention in both arms; no silent historical cue-time correction. Not identified physiological nondecision time.",
+      "stage": 3
+    },
+    {
+      "id": "existing_task_sequence_embedding",
+      "status": "planned_provenance_conditional",
+      "previous_coverage": "timing_audit_only_not_named_input_control",
+      "scope": "Compare current assumed neural evidence embedding with a registered time-varying schedule constrained by available actual image/ISI/mask records.",
+      "conditions": "Use documented version/timing per session; no invented missing mask or historical traces. Neural processing may outlast visual exposure; do not equate30bins or500/1000ms directly to monitor duration. Different from a future new-data mask experiment.",
+      "stage": 2
+    },
+    {
+      "id": "time_varying_readout_bound",
+      "status": "conditional",
+      "previous_coverage": "missing_explicit_case",
+      "scope": "Registered constant versus time-dependent readout bound/urgency, using the same neural trajectories if their sampling/clock coverage suffices.",
+      "conditions": "Require a timing/conditional-accuracy motivation, specify decision rules before validation, control late false crossings without sensory stimulation, and account for censoring/ties. Different from previously tested fixedthreshold/dwell/gate/gap-integral variants.",
+      "stage": 3
+    },
+    {
+      "id": "sg_four_class_and_lower_layers",
+      "status": "conditional_on_visual_bottleneck",
+      "previous_coverage": "generic_SG_only",
+      "scope": "Explicitly include SG for four classes; compare Conv3-only versus lower/all-layer training if a TRAIN-layer audit supports it.",
+      "history": "The matched SG experiment was only three-classConv3; do not label four-class or all-layer SG completed.",
+      "conditions": "Matched initialization/data/order/physical thresholds and compute; visualTRAIN-only and independent checkpoint nomination.",
+      "stage": 4
+    },
+    {
+      "id": "clean_noisy_and_train_volume",
+      "status": "conditional_controlled_study",
+      "previous_coverage": "generic_matched_data_volume_not_factorial",
+      "scope": "Registered clean-versus-noisy training and class-balanced TRAIN-size subsets under comparable source selection and compute; include unchanged-weight controls.",
+      "conditions": "Predeclare subsets/compute convention and prevent source leakage; schedule a bounded informative design rather than an unbudgeted full Cartesian grid. Previous noisy-training runs are controls, not proof this matched comparison is complete.",
+      "stage": 4
+    },
+    {
+      "id": "independent_cumulative_training_noise",
+      "status": "conditional_controlled_study",
+      "previous_coverage": "protocols_present_comparison_generic",
+      "scope": "Matched independent versus cumulative gray-pixel-noise TRAIN generation, with clean control and stable source seeds/masks/JPEG settings.",
+      "conditions": "Do not change the actual historical human stimuli. Distinguish new-noise robustness from behavioral calibration on already-seen corruption.",
+      "stage": 4
+    },
+    {
+      "id": "conv1_width_4_to_16",
+      "status": "deferred_conditional",
+      "previous_coverage": "generic_more_channels",
+      "scope": "Explicit Conv1 channel count4→16 within the same three-layer architecture.",
+      "conditions": "Only after evidence that lower-layer capacity limits information and simpler corrections stagnate; independent matched control/checkpoint validation, no fourth convolutional layer.",
+      "stage": 4
+    },
+    {
+      "id": "larger_wang_circuits",
+      "status": "deferred_conditional",
+      "previous_coverage": "generic_larger_population",
+      "scope": "Explicit4000-total-neuron comparison with preserved E/I ratio and audited conductance scaling; separately retain the user-deferred1000-neuron/selective-population idea.",
+      "conditions": "Only after clear inputs still show a circuit limitation. Define selective/nonselective/inhibitory totals first:1000selective neurons per option is NOT a full3000/4000-neuron Wang network when other populations are retained. Require new CPU-CUDA/control verification and existing-budget feasibility; no automatic scope or cost increase.",
+      "stage": 4
+    },
+    {
+      "id": "full_native_repeat_confirmation",
+      "status": "planned_validation",
+      "previous_coverage": "explicit",
+      "scope": "Full presented540/720noisy stimuli and retained clean controls; target>=10actual independent native repeats per final human stimulus, with exact coverage/streams/slots.",
+      "history": "OldR10audit was restricted/historical and does not establish full selected-trained-model confirmation for bothtasks.",
+      "conditions": "Preflight cost forecast; report incomplete coverage explicitly, do not replace neural repetitions with views/Sobol/replay.",
+      "stage": 5
+    }
+  ],
+  "already_explicit_newer_cases": [
+    "instantaneous/leaky/cumulative temporalbridge",
+    "global/presence/regional3x3/full15x15Conv3 pooling",
+    "raw/reliability-normalized confidence",
+    "histogram/parametric calibration",
+    "concurrent/delayed confidence",
+    "staged numerical fitting with joint acceptance",
+    "motor-report layer",
+    "same-evidenceWang-versus-race/LCA",
+    "subject/state variability",
+    "behavioral noise holdout",
+    "valid subject preprocessing"
+  ],
+  "previously_tested_controls": [
+    "Historical frozen weights and completed noisySTDP/class-rewardSTDP variants",
+    "Three-classConv3SG matched pilot",
+    "Existing gain/window/recurrent/fixedthreshold/dwell/gate/gap-integral comparisons",
+    "Histogram/parametric maps and simple gap+time/incomingmargin+time extensions"
+  ],
+  "scheduling": "Inclusion is a coverage/backlog commitment, not a statement that each method is untested or must be launched immediately. Conditional/deferred cases require their evidence trigger and retained budget. Do not repeat completed methods unchanged.",
+  "new_model_runs": 0,
+  "new_fits": 0,
+  "raw_human_data_modified": 0,
+  "manuscript_preparation": false
+}
