@@ -554,6 +554,8 @@ def build_dashboard(value,*,width=150,height=42,now=None,details=False,history=F
     header.add_row(Text('VISION → WANG → HUMAN BEHAVIOR',style='bold bright_cyan'),Text(local.strftime('%H:%M:%S Tehran'),style='bold'))
     n=sum(r.get('status') in ACTIVE for r in active)
     header.add_row(Text(f"Round {value['round_id']}  |  {n} {'active' if width<105 else 'tracked active notebooks'}",style='white'),Text('Refreshing…' if refreshing else 'Human fit: NOT ACCEPTED',style='cyan' if refreshing else 'yellow'))
+    if value.get('active_goal_stage'):
+        header.add_row(Text(value['active_goal_stage'],style='bright_cyan',no_wrap=True,overflow='ellipsis'),Text(''))
     if error:header.add_row(Text(safe_message(str(error)),style='yellow'),Text('Last snapshot retained',style='yellow'))
     accounts=Table.grid(expand=True,padding=(0,1))
     for _ in account_rows(value):accounts.add_column(ratio=1)
@@ -585,7 +587,7 @@ def build_dashboard(value,*,width=150,height=42,now=None,details=False,history=F
     footer.append(f'1-{len(account_rows(value))} open  Tab next'+paging+'  B backup  F results  R refresh  Q quit\n',style='dim')
     footer.append('Snapshot '+duration(last)+' ago · Closing this viewer does not stop Kaggle.',style='dim')
     fit_height=7 if height>=40 else 6
-    sections=[Layout(Panel(header,border_style='cyan',padding=(0,1)),size=5 if error else 4)]
+    sections=[Layout(Panel(header,border_style='cyan',padding=(0,1)),size=4+bool(error)+bool(value.get('active_goal_stage')))]
     if not overview and not artifacts:sections.append(Layout(Panel(accounts,border_style='grey35',padding=(0,1)),size=4))
     sections.append(Layout(main,ratio=1,minimum_size=12))
     if not artifacts and not (overview and len(account_rows(value))>4 and height<44):

@@ -289,8 +289,8 @@ def run(protocol_path, fits_root, output, *, allow_partial=False):
             check(ledger['budget_source_path'],ledger['budget_source_sha256'])
             prior=read(ledger['budget_source_path'])
             for task,value in ledger['retained_before_run'].items():
-                expected=prior['observed_fit_costs'][task]['retained_after_outer_process_charges']
-                if value!=expected or task in budget_before:
+                prior_remaining=prior['observed_fit_costs'][task]['retained_after_outer_process_charges']
+                if value!=prior_remaining or task in budget_before:
                     raise ValueError('Prior local fitting charges were reset or duplicated')
                 budget_before[task]=float(value)
         for relative,expected_sha in ledger["code_sha256"].items():check(ROOT/relative,expected_sha)

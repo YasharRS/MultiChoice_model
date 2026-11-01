@@ -1,0 +1,207 @@
+{
+  "schema": "current_full_pooled_mean_review_v1",
+  "updated_at": "2026-11-01T19:25:16.593273+00:00",
+  "status": "independently_verified_fit_not_accepted",
+  "binding": {
+    "comparison": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_full_comparison_01\\comparison.json",
+      "sha256": "4d1e3991afd4df3e665916c3a3f6992bbbb3229b2a4033d815e0ec2fdf64e274"
+    },
+    "native_bank": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-pool-full-20261101t183114z\\verified_01\\comparison.json",
+      "sha256": "892e9645589cf5861f3c50360049f387147fef2ccbafac24c64e4da1d498fa18"
+    },
+    "independent_mean_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_full_comparison_01\\independent_review_01.json",
+      "sha256": "2a0b4fe15c4d4e226d4056b0ec3a27b03322d6a5067b66aaac1d2495809c2eee"
+    },
+    "sensory_transfer_audit": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_full_evidence_audit_01.json",
+      "sha256": "389b8409da8e31c4bf863d46c71632849e203effde8fa110377d1f70b89e2f53"
+    },
+    "TRAIN_only_sampling_forecast": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_sampling_forecast_01.json",
+      "sha256": "6b542a9d7e0685f8b533f759153c8c968a52dd482b1259cce133ae0d18fa8a93"
+    }
+  },
+  "tasks": {
+    "3class": {
+      "primary_source_current_parametric": {
+        "choice_jsd": 0.11090453518469308,
+        "accuracy_mae": 0.17231481481481495,
+        "DT_mean_mae_s": 0.06770075661676012,
+        "RT_mean_mae_s": 0.08464471749003899,
+        "C_mean_mae": 9.707824510063263
+      },
+      "primary_source_historical_parametric": {
+        "choice_jsd": 0.14931604701697063,
+        "accuracy_mae": 0.1969444444444443,
+        "DT_mean_mae_s": 0.06556407991102899,
+        "RT_mean_mae_s": 0.10318897396462609,
+        "C_mean_mae": 10.08218224031777
+      },
+      "relative_choice_jsd_reduction": 0.2572497236543628,
+      "human_margin_acceptance_only": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "source_noimage_metrics": {
+        "choice_jsd": 0.05844415465427744,
+        "accuracy_mae": 0.2467592592592682,
+        "DT_mean_mae_s": 0.03705131553365682,
+        "RT_mean_mae_s": 0.06346395271218709,
+        "C_mean_mae": 3.7317796023380456
+      },
+      "subject_current_parametric": {
+        "choice_jsd": 0.05870997288204289,
+        "accuracy_mae": 0.13953703703703707,
+        "DT_mean_mae_s": 0.1061479450699678,
+        "RT_mean_mae_s": 0.15436749938075178,
+        "C_mean_mae": 13.41392091197973
+      },
+      "human_accuracy": 0.5800925925925922,
+      "native_accuracy": 0.6222222222222222,
+      "human_response_fractions": [
+        0.3024999999999996,
+        0.3338888888888885,
+        0.36361111111111066,
+        0.0,
+        0.0
+      ],
+      "native_response_fractions": [
+        0.26296296296296295,
+        0.2111111111111111,
+        0.5185185185185185,
+        0.0,
+        0.007407407407407408
+      ],
+      "image_correlations": {
+        "human_C_neural_gap": {
+          "n": 536,
+          "spearman": 0.2354266832310499
+        },
+        "human_C_sensory_margin": {
+          "n": 540,
+          "spearman": 0.24588462618565604
+        },
+        "human_DT_neural_latency": {
+          "n": 536,
+          "spearman": 0.1334142412040722
+        }
+      },
+      "ideal_source_grouped_choice_jsd_planning": {
+        "1": 0.06334379274483218,
+        "3": 0.01725505867110507,
+        "10": 0.0047877364196894055
+      }
+    },
+    "4class": {
+      "primary_source_current_parametric": {
+        "choice_jsd": 0.082292107066569,
+        "accuracy_mae": 0.12180555555555496,
+        "DT_mean_mae_s": 0.08591515585476199,
+        "RT_mean_mae_s": 0.11347361788400848,
+        "C_mean_mae": 7.343940444378016
+      },
+      "primary_source_historical_parametric": {
+        "choice_jsd": 0.12318428378990985,
+        "accuracy_mae": 0.17,
+        "DT_mean_mae_s": 0.09539902916735002,
+        "RT_mean_mae_s": 0.14276405160511052,
+        "C_mean_mae": 7.106611491671761
+      },
+      "relative_choice_jsd_reduction": 0.3319593657993112,
+      "human_margin_acceptance_only": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "source_noimage_metrics": {
+        "choice_jsd": 0.3083489911274772,
+        "accuracy_mae": 0.5869444444444485,
+        "DT_mean_mae_s": 0.05308427881015646,
+        "RT_mean_mae_s": 0.08700688076194553,
+        "C_mean_mae": 4.931980403020641
+      },
+      "subject_current_parametric": {
+        "choice_jsd": 0.06420088263170914,
+        "accuracy_mae": 0.10361111111111096,
+        "DT_mean_mae_s": 0.17495441130718076,
+        "RT_mean_mae_s": 0.2876700791053922,
+        "C_mean_mae": 9.330295655006736
+      },
+      "human_accuracy": 0.8369444444444452,
+      "native_accuracy": 0.9222222222222223,
+      "human_response_fractions": [
+        0.26395833333333346,
+        0.22548611111111136,
+        0.27013888888888915,
+        0.2404166666666669,
+        0.0,
+        0.0
+      ],
+      "native_response_fractions": [
+        0.22777777777777777,
+        0.2791666666666667,
+        0.24583333333333332,
+        0.24583333333333332,
+        0.0,
+        0.001388888888888889
+      ],
+      "image_correlations": {
+        "human_C_neural_gap": {
+          "n": 719,
+          "spearman": 0.2948699621986003
+        },
+        "human_C_sensory_margin": {
+          "n": 720,
+          "spearman": 0.3470125971179214
+        },
+        "human_DT_neural_latency": {
+          "n": 719,
+          "spearman": 0.36239300177039
+        }
+      },
+      "ideal_source_grouped_choice_jsd_planning": {
+        "1": 0.05880587574950964,
+        "3": 0.02465465233317272,
+        "10": 0.0075021391869566035
+      }
+    }
+  },
+  "native_R": 1,
+  "full_noisy_image_counts": {
+    "3class": 540,
+    "4class": 720
+  },
+  "fits": 40,
+  "converged_fits": 40,
+  "published_files_preserved": 582,
+  "local_budget_remaining_seconds": {
+    "3class": 218.98466509998616,
+    "4class": 240.58253270002024
+  },
+  "interpretation": [
+    "Choice distributions and accuracy-by-condition still exceed registered human margins in both tasks.",
+    "MeanDT,meanRT and parametric meanC meet human variability margins but remain worse than the noise-only no-image control; this is not mechanistic acceptance.",
+    "Three-class integrated sensory argmax selects horse44.44percent, native Wang51.85percent; early evidence is more biased. Temporal competition may contribute but a unique cause is not identified.",
+    "Four-class high-noise sensory accuracy88.89percent and Wang85.42percent exceed human performance. Higher image recognition is not behavioral fit.",
+    "The TRAIN-only ideal sampling forecast explains part of R1 choice JSD, changes no acceptance threshold, and cannot replace actual neural R10.",
+    "Historical R10 and current trained R1 differ in whole-pipeline identity and repetition depth; changes are descriptive, not an isolated SNN training effect."
+  ],
+  "next_step": "Staged native Wang optimization with frozen SNN/connector. Start a small w_plus/inhibition block with paired reference/controls and repeated confirmation. Keep input/readout factors explicit and all prior CPU/GPU charges.",
+  "SNN_retraining_now": false,
+  "goal_complete": false,
+  "independent_final_test": false,
+  "checks": [
+    "All raw native paths independently verified",
+    "40fold means independently replayed, maxerror2.85e-13",
+    "20TRAIN histogram CDFs independently reconstructed",
+    "34scoped reporting/progress/transfer/replay/sampling tests passed"
+  ]
+}

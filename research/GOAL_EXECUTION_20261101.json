@@ -1,6 +1,6 @@
 {
   "schema": "active_pooled_goal_execution_v1",
-  "updated_at": "2026-11-01T18:46:14.905478+00:00",
+  "updated_at": "2026-11-01T19:25:16.593273+00:00",
   "goal_api_status": "active",
   "goal_created_at": 1793557479,
   "run_id": "20261031t201300z-pool-full-20261101t183114z",
@@ -21,7 +21,7 @@
       "account": "yasharrs",
       "ref": "yasharrs/wang-pool-3c-r1-20261101t183114z",
       "version": 1,
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "checkpoint_sha256": {
         "3class": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966"
       },
@@ -45,18 +45,13 @@
       },
       "maximum_notebook_seconds": 2700,
       "prior_account_seconds": 13420.602457884,
-      "hardware_usage": "Actual TeslaT4 telemetry captured; phase and measurement timestamp govern interpretation, not RUNNING status.",
+      "hardware_usage": "Completed job: archived actual GPU telemetry is historical, not live utilization.",
       "last_progress": {
-        "schema": "connected_bridge_progress_v1",
-        "phase": "locked_noisy_evaluation",
-        "measured_at": "2026-11-01T18:45:41.806644+00:00",
-        "condition": "case-gain/batch9",
-        "pooling": "regional_sum",
-        "gain_multiplier": 16.0,
-        "batches_done": 9,
+        "phase": "all_native_batches_independently_verified",
+        "batches_done": 29,
         "batches_total": 29,
-        "remaining_work_seconds": 1628.411933386,
-        "elapsed_seconds": 741.64823007
+        "native_R": 1,
+        "noisy_images": 540
       },
       "last_recorded_gpu": {
         "schema": "wang_gpu_telemetry_v1",
@@ -84,14 +79,15 @@
       "retained_log_manifest": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-pool-full-20261101t183114z\\artifact_backups\\wang-pool-3c\\ec4bb02423f8\\v1\\live-log.json",
         "sha256": "853b1809750ce00d5ba7b8246ea12cd62854925b5c65d9a4d52e58ae9c2064ca"
-      }
+      },
+      "backup_complete": true
     },
     {
       "task": "4class",
       "account": "yasharrshahir",
       "ref": "yasharrshahir/wang-pool-4c-r1-20261101t183114z",
       "version": 1,
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "checkpoint_sha256": {
         "4class": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b"
       },
@@ -115,18 +111,13 @@
       },
       "maximum_notebook_seconds": 2700,
       "prior_account_seconds": 13075.455963346,
-      "hardware_usage": "Actual TeslaT4 telemetry captured; phase and measurement timestamp govern interpretation, not RUNNING status.",
+      "hardware_usage": "Completed job: archived actual GPU telemetry is historical, not live utilization.",
       "last_progress": {
-        "schema": "connected_bridge_progress_v1",
-        "phase": "locked_noisy_evaluation",
-        "measured_at": "2026-11-01T18:45:38.792795+00:00",
-        "condition": "case-baseline/batch10",
-        "pooling": "regional_sum",
-        "gain_multiplier": 8.0,
-        "batches_done": 10,
+        "phase": "all_native_batches_independently_verified",
+        "batches_done": 38,
         "batches_total": 38,
-        "remaining_work_seconds": 1629.0836766120003,
-        "elapsed_seconds": 744.0968856019999
+        "native_R": 1,
+        "noisy_images": 720
       },
       "last_recorded_gpu": {
         "schema": "wang_gpu_telemetry_v1",
@@ -154,9 +145,25 @@
       "retained_log_manifest": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-pool-full-20261101t183114z\\artifact_backups\\wang-pool-4c\\1c79fa69059a\\v1\\live-log.json",
         "sha256": "184569578c0c780b15382b2b41165cb8009eced1b30d5070017d105f9caeb204"
-      }
+      },
+      "backup_complete": true
     }
   ],
   "next_action": "Monitor exact two current trained full-stimulus R1 pilots, preserve all published files and independently verify neuronal/evidence/readout/coverage identity. Then calibrate the current-model full bank under protocol_01 within retained local allowances. No further remote retry or model change before reviewing these results.",
-  "goal_revision": 7
+  "goal_revision": 7,
+  "status": "native_full_R1_verified_and40pooled_fits_independently_replayed",
+  "current_full_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_POOLED_FIT_20261101.json",
+    "sha256": "09cb7cdbe3683f8e1330a03359df00dfe16f87bb8dc5ffa314ed17872761ea9b"
+  },
+  "new_pooled_fits_completed": 40,
+  "all_current_native_outputs_preserved": true,
+  "retained_gpu_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_current_full_01.json",
+    "sha256": "fe39a8a1f13dbc98be0ccd084b408d5f1657563083dd25c7cc618d5300a64fe0"
+  },
+  "remaining_local_fit_seconds": {
+    "3class": 218.98466509998616,
+    "4class": 240.58253270002024
+  }
 }

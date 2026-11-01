@@ -73,3 +73,63 @@ def test_missing_model_group_blocks_acceptance_even_when_ratios_small():
     assert result["all_required_folds_valid"]
     assert not result["all_observed_groups_predicted"]
     assert not any(result["separate_acceptance"].values())
+
+
+def test_current_bank_budget_carry_keeps_registered_attempt_set(tmp_path,monkeypatch):
+    """Carried numeric seconds must not overwrite the expected fit identities."""
+    import json
+    from tools import summarize_pooled_human_fit as summary
+    from behavioral.research.pooled_protocol import training_signature
+    from behavioral.pilot.common import sha
+    def save(path,value):
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(json.dumps(value))
+        return str(path)
+    rows=[dict(human(f'p{i}',0,f's{j}',0,1.),task='3class') for i in range(5) for j in range(5)]
+    dataset={}
+    for name in ('trials','cohort','preprocessing_manifest'):
+        p=tmp_path/(name+'.json');save(p,{})
+        dataset[name+'_path']=str(p);dataset[name+'_sha256']=sha(p)
+    folds={}
+    for grouping,field,prefix in (('source','source_id','p'),('subject','subject_id','s')):
+        folds[grouping]=[]
+        for i in range(5):
+            train=[r for r in rows if r[field]!=prefix+str(i)]
+            folds[grouping].append(dict(fold=i,train_ids=[prefix+str(j) for j in range(5) if j!=i],
+                validation_ids=[prefix+str(i)],train_signature=training_signature(train),
+                norms={'choice_jsd':1.,'DT':1.,'RT':1.,'C':1.},accuracy_margin=1.,
+                human_human_margins={},bootstrap={}))
+    protocol=tmp_path/'protocol.json'
+    save(protocol,dict(schema='pooled_human_fit_protocol_v1',dataset=dataset,
+                       tasks={'3class':dict(classes=['a'],folds=folds)}))
+    monkeypatch.setattr(summary,'read_rows',lambda p:rows)
+    def figure(task,result,output,**kwargs):
+        p=output/(task+'.png');p.write_bytes(b'unit-test-plot');return p
+    monkeypatch.setattr(summary,'render_task',figure)
+    fits=tmp_path/'fits';attempts=[]
+    native=tmp_path/'native.json';save(native,[])
+    proof=tmp_path/'bank.json';save(proof,dict(schema='locked_trained_full_noisy_pilot_bank_v1'))
+    allowance=tmp_path/'allowance.json';save(allowance,{})
+    for grouping in summary.GROUPINGS:
+        for i in range(5):
+            for arm in summary.ARMS:
+                p=fits/f'{grouping}_{i}_{arm}'/'result.json'
+                binding=dict(task='3class',grouping=grouping,fold=i,confidence=arm,
+                             protocol_sha256=sha(protocol),dataset=dataset)
+                for name,path in (('native',native),('native_proof',proof),('allowance',allowance)):
+                    binding[name+'_path']=str(path);binding[name+'_sha256']=sha(path)
+                save(p,dict(schema='pooled_mean_observation_fold_v1',status='failed',binding=binding,
+                            error='Synthetic failed fit; no valid model scores',charged_wall_seconds=.25))
+                log=p.with_suffix('.log');log.write_text('failed')
+                attempts.append(dict(task='3class',process_wall_seconds=.25,result_path=str(p),
+                                     result_sha256=sha(p),log_path=str(log),log_sha256=sha(log)))
+    prior=tmp_path/'prior.json';save(prior,{'observed_fit_costs':{'3class':{'retained_after_outer_process_charges':100.}}})
+    plan=tmp_path/'plan.json';save(plan,{})
+    save(fits/'outer_ledger.json',dict(status='complete',protocol_sha256=sha(protocol),
+        plan_path=str(plan),plan_sha256=sha(plan),budget_source_path=str(prior),budget_source_sha256=sha(prior),
+        retained_before_run={'3class':100.},code_sha256={},attempts=attempts,
+        total_process_wall_seconds={'3class':5.}))
+    result=summary.run(protocol,fits,tmp_path/'out')
+    assert result['expected_attempts']==20 and result['attempts_present']==20
+    assert result['observed_fit_costs']['3class']['retained_after_outer_process_charges']==95.
+    assert not result['all_40_fits_converged']

@@ -6,7 +6,7 @@ import hashlib,json,re,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
-from tools.watch_kaggle_vision import poll_one,SnapshotMemory
+from tools.watch_kaggle_vision import poll_one,SnapshotMemory,safe_message
 
 ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
@@ -238,6 +238,51 @@ def paired_learning_progress(config,base):
     return values
 
 
+def pooled_mean_progress(section,workspace):
+    """Display recorded calibrations, without inferring worker or model success."""
+    allowed=(Path(workspace)/'pooled_human_fit_20261101').resolve()
+    try:
+        path=Path(section['current_pooled_fit_ledger']).resolve()
+        if not path.is_relative_to(allowed):return []
+        ledger=json.loads(path.read_text())
+        if ledger.get('schema')!='locked_full_pooled_fit_outer_ledger_v1':return []
+        reviewed=False
+        try:
+            link=section['current_pooled_fit_review'];rp=Path(link['path']).resolve()
+            if rp.is_relative_to(allowed) and hashlib.sha256(rp.read_bytes()).hexdigest()==link['sha256']:
+                proof=json.loads(rp.read_text());cp=Path(proof['binding']['comparison']['path']).resolve()
+                recorded={str(Path(a['result_path']).resolve()):a['result_sha256'] for a in ledger['attempts']}
+                replayed={str(Path(a['path']).resolve()):a['sha256'] for a in proof['checked']}
+                reviewed=(proof.get('schema')=='independently_replayed_full_pooled_mean_fit_v1'
+                    and proof.get('status')=='verified' and proof.get('folds_replayed')==40
+                    and cp.is_relative_to(allowed) and hashlib.sha256(cp.read_bytes()).hexdigest()==proof['binding']['comparison']['sha256']
+                    and recorded==replayed and len(recorded)==40
+                    and all(Path(p).is_relative_to(allowed) and hashlib.sha256(Path(p).read_bytes()).hexdigest()==s for p,s in recorded.items()))
+        except (OSError,ValueError,KeyError,TypeError):pass
+        expected={(g,f,c) for g in ('source','subject') for f in range(5)
+                  for c in ('histogram','parametric')}
+        values=[]
+        for task in ('3class','4class'):
+            attempts=[a for a in ledger['attempts'] if a.get('task')==task]
+            keys=[(a.get('grouping'),a.get('fold'),a.get('confidence')) for a in attempts]
+            if len(keys)!=len(set(keys)) or any(k not in expected for k in keys):return []
+            valid={k for k,a in zip(keys,attempts) if a.get('status')=='converged'}
+            complete=ledger.get('status')=='complete' and valid==expected
+            terminal=ledger.get('status')=='complete'
+            values.append(dict(task=task,stage='Pooled20 human means / current trained fullR1',
+                status='complete' if complete else 'failed_or_incomplete' if terminal else 'progress_recorded',
+                phase='Fixed neural choices; TRAIN-only time/confidence calibration',
+                calibrations_complete=len(valid),calibrations_total=20,
+                outer_folds_complete=sum(all((g,f,c) in valid for c in ('histogram','parametric'))
+                    for g in ('source','subject') for f in range(5)),outer_folds_total=10,
+                remaining_seconds=ledger['retained_before_run'][task]-ledger['total_process_wall_seconds'][task],
+                progress_age_seconds=max(0,time.time()-path.stat().st_mtime),
+                process_liveness_verified=False,fit_complete=complete,
+                independent_review_verified=complete and reviewed,human_fit_accepted=False))
+        return values
+    except (OSError,ValueError,KeyError,TypeError):return []
+
+
 def linked_readout_progress(round_id,root=ROOT):
     """Show explicitly linked local studies without inferring process liveness."""
     base=Path(root).parent/'work/iterative_human_fit';values=[]
@@ -327,6 +372,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(matched_case_human_progress(continuation.get('gap_integral_human_comparison',{}),base,family='gap_integral'))
     values.extend(matched_case_human_progress(continuation.get('control_image_human_comparison',{}),base,family='control_images'))
     values.extend(matched_case_human_progress(continuation.get('paired_learning_human_comparison',{}),base,family='paired_learning'))
+    values.extend(pooled_mean_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values
 
 
@@ -487,7 +533,12 @@ def snapshot(round_id,root=ROOT,memory=None):
             if candidate.get('round_id') in linked:controllers.append((candidate.get('status')=='running',path.stat().st_mtime,candidate))
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
-    return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller)
+    try:
+        continuation=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/'continuation.json').read_text())
+        active_goal_stage=safe_message(str(continuation.get('current_pooled_human_fit_goal_20261101',{}).get('active_stage','')))[:800]
+    except (OSError,ValueError,TypeError):active_goal_stage=''
+    return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller,
+                active_goal_stage=active_goal_stage)
 
 
 def controller_label(value):
@@ -534,6 +585,7 @@ def local_label(progress):
     if 'fold' in progress:detail+=f" | fold {progress['fold']+1}/5"
     if 'inner_fold' in progress:detail+=f" | inner fold {progress['inner_fold']+1}/3"
     if 'outer_folds_total' in progress:detail+=f" | outer folds {progress.get('outer_folds_complete',0)}/{progress['outer_folds_total']}"
+    if 'calibrations_total' in progress:detail+=f" | calibrations {progress.get('calibrations_complete',0)}/{progress['calibrations_total']}"
     if 'remaining_seconds' in progress:detail+=f" | {progress.get('remaining_seconds_scope','')} {int(progress['remaining_seconds'])}s left".replace('|  ','| ')
     if 'progress_age_seconds' in progress:detail+=f" | saved {int(progress['progress_age_seconds'])}s ago"
     if progress.get('fit_complete'):detail+=' | fit complete; independent review '+('verified' if progress.get('independent_review_verified') else 'pending')
@@ -545,7 +597,8 @@ def render(value,plain=False):
         print(f"\nITERATIVE HUMAN FIT | {value['round_id']} | {value['updated_at']:%H:%M:%S UTC}")
         print('Pooled 20 subjects/task; internal validation; no independent final test')
         if len(value.get('related_rounds',[]))>1:print('Linked phases: '+', '.join(value['related_rounds']))
-        if value.get('controller'):print('SEARCH: '+controller_label(value['controller']))
+        if value.get('active_goal_stage'):print('CURRENT GOAL: '+value['active_goal_stage'])
+        if value.get('controller'):print(('EARLIER SEARCH: ' if value.get('active_goal_stage') else 'SEARCH: ')+controller_label(value['controller']))
         for row in value['rows']:
             backup=row.get('backup',{});version='v'+str(row['version']) if row.get('version') else '—';print(f"\n{row['account']} | {row['role']} | {version} | {row['status']}\n  {row['stage_line']}\n  {gpu_label(row)}")
             print(f"  Backup {backup.get('downloaded_files',0)}/{backup.get('available_files',0)} published files | {row.get('url','')}")

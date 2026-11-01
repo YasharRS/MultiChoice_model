@@ -1,12 +1,13 @@
 {
   "schema": "staged_native_Wang_optimization_v1",
-  "status": "registered_after_full_current_baseline",
+  "status": "full_current_baseline_reviewed_staged_native_optimization_next",
   "objective": "Optimize native Wang input/dynamics/readout against pooled human choice,meanDT,meanRT,meanC. Observation calibration alone is not native Wang optimization.",
-  "current_jobs": "The two submitted full-current R1 notebooks remain byte-immutable fixed baselines; no change to their ongoing parameters.",
+  "current_jobs": "Both fixed full-current R1 scientific notebooks are COMPLETE;582published files are preserved; all40pooled fits passed independent replay.",
   "stages": [
     {
       "id": 1,
-      "action": "Use the completed full-current baseline and existing validated controls to measure endpoint sensitivity before scheduling more settings."
+      "action": "Use the completed full-current baseline and existing validated controls to measure endpoint sensitivity before scheduling more settings.",
+      "status": "completed"
     },
     {
       "id": 2,
@@ -61,5 +62,14 @@
     "scope": "Five previously verified trained-SNN settings at the exact fixed current decision policy; contrasts are anchored at gain8, not all at3class modal gain16.",
     "finding": "At gain8, lowering w_plus1.6→1.4 increased neural latency but reduced unique decisions3class93.33→58.67% and4class99.50→87.50%, with worse choiceJSD in both. This is not a useful RT/confidence improvement by itself.",
     "constraint": "Do not promote larger latency or reduced gap while hiding missing decisions or poorer choices. Current fullR1 result review still precedes another GPU candidate."
-  }
+  },
+  "current_full_baseline_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_POOLED_FIT_20261101.json",
+    "sha256": "09cb7cdbe3683f8e1330a03359df00dfe16f87bb8dc5ffa314ed17872761ea9b"
+  },
+  "finite_repeat_planning": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_sampling_forecast_01.json",
+    "sha256": "6b542a9d7e0685f8b533f759153c8c968a52dd482b1259cce133ae0d18fa8a93"
+  },
+  "native_repetition_rule": "R1 is screening only; use paired streams and repeated confirmation. Acceptance thresholds are unchanged; the final selected identity still requires actual R10."
 }
