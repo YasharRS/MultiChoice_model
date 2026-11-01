@@ -1,5 +1,5 @@
 RESEARCH EXPERIMENT LOG
-Snapshot: 2026-11-01T10:53:47.716159+00:00
+Snapshot: 2026-11-01T11:53:49.242363+00:00
 Phase: 20261031t201300z
 Human-fit acceptance: NOT ACHIEVED
 Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.
@@ -458,6 +458,55 @@ prospective-empirical-response-clock-offset
   Limitation: Submitted/RUNNING is an execution state, not a completed training result or improved human fit.
   Limitation: Only fresh <=90s exact-version nvidia-smi samples represent measured current GPU utilization; assignment alone does not.
   Limitation: Diagnostic teacher head is not Wang input. Visual-TRAIN checkpoint nomination still requires downstream neural/human validation.
+
+20261031t201300z-paired-learning-cache-v1
+  Stage: Paired learning / common frozen features
+  Method: Same7380inputs, fixed Conv1/2 and30bins; separately identified original,physical-initial,SG,class-STDP Conv3; two source shards
+  Status: independently_verified_frozen_features
+  Exact execution: ibrainbytes / ibrainbytes/vision-paired-3c-paired-learning-cache-v1 v1
+  Four frozen SNN cases;7380shared image rows; no learning, Wang or human fitting
+  Independent feature verification: True
+  Last captured extraction progress: {"done": 7380, "phase": "frozen_case_extraction_finished", "task": "3class", "total": 7380}
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-paired-learning-cache-v1/jobs_manifest.json | SHA256 12860b130135e426e3450b7c4ba280e212480df529b0695efa976f5d95838c99
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-paired-learning-cache-v1/deployment.json | SHA256 95794053da78b70f61295b496f240fee3664a2c56856183732a22cced4935012
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-paired-learning-cache-v1/artifact_backups/vision-paired-3c/6a03e21fa66c/v1/live-log.json | SHA256 290003e9101ef979bf0ccd51b8bea8d0b6f5db48559d062476787e0eda6410e7
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-paired-learning-cache-v1/verified_01/comparison.json | SHA256 45eb41b3bee7a1d0540d78f01287eaafff3634228ed5ad927bf14ec774eef0ed
+  Limitation: Feature extraction does not retrain SNNs or fit a connector, Wang circuit or human observations.
+  Limitation: RUNNING/COMPLETE alone does not establish coverage or useful class information.
+  Limitation: Only fresh exact-version telemetry is live; original TEST reproduction is a technical control, not model selection.
+
+paired-learning-diagnostic-sensitivity
+  Stage: Paired learning / reported-score replay
+  Method: Recompute fixed clean-TRAIN150source probe Ridge and225validation sources x6conditions; direct SciPy LSQR versus exact normal equations
+  Status: reported_training_scores_not_fully_reproduced
+  original: local clean/noisy BA 47.11/43.11%; reported counts reproduced new control
+  physical_initial: local clean/noisy BA 53.33/43.82%; reported counts reproduced True
+  sg: local clean/noisy BA 49.78/45.51%; reported counts reproduced False
+  class_stdp: local clean/noisy BA 57.33/48.71%; reported counts reproduced False
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_diagnostic_solver_diagnosis_02.json | SHA256 4e6c5f964a8ab61ba171652819cf87d62a6e060615c678e8c541d6bb6948eefa
+  Limitation: Physical-initial records reproduce. SG has a one-image class-count swap at0.86; class-STDP one image at0.68.
+  Limitation: Local direct LSQR weights equal local sklearn. The cause of differences from the original worker is not proved.
+  Limitation: Exact versus approximate Ridge prediction sensitivity is observed; this does not prove a SNN/GPU error.
+  Limitation: Frozen weights/features remain independently verified. New kernel comparisons use exact normal-equation residual checks.
+
+paired-learning-four-case-TRAIN
+  Stage: Paired learning / conditional TRAIN connector CV
+  Method: Same source/noise folds;5outer x3inner grouped CV per fixed SNN,global/regional cumulative anchored kernel; two single-thread chains
+  Status: independently_verified_conditional_TRAIN
+  Independently reviewed cases: 4/4; no Wang/human fit
+  original: noisy TRAIN BA 57.22%; recalls 55.78%, 50.37%, 65.51%
+  physical_initial: noisy TRAIN BA 62.66%; recalls 62.03%, 58.02%, 67.91%
+  sg: noisy TRAIN BA 57.93%; recalls 58.40%, 54.65%, 60.75%
+  class_stdp: noisy TRAIN BA 61.98%; recalls 63.16%, 58.98%, 63.80%
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_analysis_01/protocol.json | SHA256 dd6a3ca36552631734c10c26dff483e3226fb7523a2f6c949027a1c4bc531ca3
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_analysis_01/original_review/comparison.json | SHA256 0e42db6537683f0f161d71855ce4341661c4faa5c76b448ccb72982dc6b8ab99
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_analysis_01/physical_initial_review/comparison.json | SHA256 6953d44fd027918dc2ec29c907046eb12c32d7aa01bf09ae845872b2b090c71d
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_analysis_01/sg_review/comparison.json | SHA256 22fc3bf15c12ea7c9ba2b23f590c3566fe8935ab758b66f29af4033945a30fa0
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_analysis_01/class_stdp_review/comparison.json | SHA256 4349ee2ea93d7b008a70cfd4d205eb69e39939338dd92b3882fd2ad08342a80f
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_analysis_01/comparison.json | SHA256 93534574997b355eba91bfbbdf62f6879463ee09fe3c86598641dc5e41b44e20
+  Limitation: CV is conditional on frozen SNN checkpoints previously nominated with visual TRAIN; SNN learning is not nested again.
+  Limitation: No TEST result or human improvement is established by these visual-TRAIN scores.
+  Limitation: Recorded progress alone does not establish current process liveness.
 
 account-budget-approval-v2
   Stage: Budget authorization
