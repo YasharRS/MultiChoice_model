@@ -135,3 +135,22 @@ def test_gap_integral_progress_is_separate_and_cannot_use_original_family_review
     integral=linked_readout_progress('round',repo)[1]
     assert integral['status']=='complete' and integral['independent_review_verified']
     assert not integral['full_human_fit_acceptance_met']
+
+
+def test_intrinsic_image_fit_cannot_borrow_a_gap_family_review(tmp_path):
+    repo,base,fit,section=setup(tmp_path)
+    folder=base/'control_image_human_comparison/fit_3class';review=base/'control_image_human_comparison/review_3class_01'
+    result=complete_result();result['schema']='nested_control_qualified_intrinsic_human_fit_v1'
+    save(folder/'result.json',result)
+    proof=dict(schema='verified_nested_gap_integral_matched_human_review_v1',status='verified',task='3class',
+        native_repeats_per_image=1,full_human_fit_acceptance_met=False,
+        proof=dict(fit_result_sha256=hashlib.sha256((folder/'result.json').read_bytes()).hexdigest(),
+                   outer_selections_checked=10,outer_scores_reconstructed=20))
+    save(review/'comparison.json',proof)
+    save(base/'continuation.json',dict(control_image_human_comparison=dict(fits={'3class':str(folder)},reviews={'3class':str(review)})))
+    row=linked_readout_progress('round',repo)[0]
+    assert row['comparison_family']=='control_images' and row['fit_complete'] and row['status']=='review_pending'
+    assert 'excitation/inhibition' in row['stage'] and not row['human_fit_accepted']
+    proof['schema']='verified_nested_control_qualified_intrinsic_human_review_v1';save(review/'comparison.json',proof)
+    row=linked_readout_progress('round',repo)[0]
+    assert row['independent_review_verified'] and not row['full_human_fit_acceptance_met']

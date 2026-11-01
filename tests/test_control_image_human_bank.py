@@ -47,6 +47,35 @@ def test_policies_keep_all_three_registered_families(task):
     assert all(p['physical_candidate']=='c' and p['snn_case']=='original' for p in policies)
 
 
+def setting_job(tmp_path):
+    path=tmp_path/'capsule.json';path.write_text(json.dumps({'cases':{'causal-kernel':{'mapping_sha256':'mapping'}}}))
+    candidate=dict(id='joint',evidence_case='causal-kernel',gain=8.,contrast=1.,window_ms=1000.,circuit={'w_plus':1.8},
+        proposal='technical-control geometry, not an executed model parameter',control_coordinate_id='coord')
+    setting={k:candidate[k] for k in ('id','evidence_case','gain','contrast','window_ms','circuit')};setting['mapping_sha256']='mapping'
+    job=dict(native_plan=dict(batches=[{'setting':deepcopy(setting)} for _ in range(12)]),
+        evidence_origin_manifest=str(path),evidence_origin_manifest_sha256=sha(path))
+    return candidate,setting,job
+
+
+def test_annotations_and_runtime_mapping_do_not_hide_all_physical_batches(tmp_path):
+    candidate,setting,job=setting_job(tmp_path)
+    assert candidate!=setting and build.runtime_setting(job,candidate)==setting
+
+
+@pytest.mark.parametrize('fault',['gain','circuit','mapping','mixed','missing','extra'])
+def test_runtime_physics_and_connector_must_match_the_registered_proposal(tmp_path,fault):
+    candidate,setting,job=setting_job(tmp_path)
+    if fault=='gain':candidate['gain']=16.
+    elif fault=='circuit':candidate['circuit']={'w_plus':1.5}
+    elif fault=='mapping':
+        for b in job['native_plan']['batches']:b['setting']['mapping_sha256']='another'
+    elif fault=='mixed':job['native_plan']['batches'][0]['setting']['gain']=16.
+    elif fault=='missing':job['native_plan']['batches'].pop()
+    else:
+        for b in job['native_plan']['batches']:b['setting']['unknown_dynamic']=1
+    with pytest.raises(ValueError):build.runtime_setting(job,candidate)
+
+
 def test_zero_native_counts_never_create_decisions_or_report_times():
     clock=np.arange(30000)*.1;counts=np.zeros((20,3,30000),np.uint8)
     _,values,canonical=build.batch_values(counts,clock,'3class','c','original',{'window_ms':1000})

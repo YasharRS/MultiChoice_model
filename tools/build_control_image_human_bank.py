@@ -39,6 +39,21 @@ def policy_specs(task,component,case,setting):
                  snn_case=case,setting=setting) for c in configs]
 
 
+def runtime_setting(job,candidate):
+    """Separate proposal annotations from the executed mapping-bound settings."""
+    batches=[b for b in job['native_plan']['batches'] if b['setting']['id']==candidate['id']]
+    if len(batches)!=12 or any(b['setting']!=batches[0]['setting'] for b in batches):
+        raise ValueError('Exactly12 consistent native batches per physical setting required')
+    setting=batches[0]['setting'];physical=('id','evidence_case','gain','contrast','window_ms','circuit')
+    if set(setting)!=set(physical)|{'mapping_sha256'} or any(setting[k]!=candidate[k] for k in physical):
+        raise ValueError('Executed physical parameters differ from the registered coordinate/gain')
+    origin=Path(job['evidence_origin_manifest'])
+    if (sha(origin)!=job['evidence_origin_manifest_sha256']
+            or setting['mapping_sha256']!=read(origin)['cases']['causal-kernel']['mapping_sha256']):
+        raise ValueError('Executed native setting substituted a different frozen connector')
+    return setting
+
+
 def checked_new_source(path,task,base):
     proof=read(path)
     if (proof.get('schema')!='case_control_feasible_images_verified_bank_v1'
@@ -147,7 +162,8 @@ def derive(base_bank,native_proofs,output,seconds=900):
         job,entry,inv,binding=sources[case];canonical=[r for r in read_endpoints(entry['endpoint_path']) if r['threshold_hz']==25.]
         lookup={(r['batch'],r['slot']):r for r in canonical}
         if len(lookup)!=len(canonical) or len(canonical)!=4*(50*k+40):raise ValueError('Missing/duplicated canonical paths')
-        for setting in job['native_plan']['candidates']:
+        for candidate in job['native_plan']['candidates']:
+            setting=runtime_setting(job,candidate)
             component=case+'__'+setting['id'];rows=[];data=[];specs=policy_specs(task,component,case,setting)
             if component in components:raise ValueError('A new physical candidate overwrites an old one')
             for batch in job['native_plan']['batches']:
@@ -165,7 +181,8 @@ def derive(base_bank,native_proofs,output,seconds=900):
             order=sorted(range(len(rows)),key=lambda i:stimulus_key(rows[i]));physical[component]=[rows[i] for i in order]
             if len(rows)!=50*k+40:raise ValueError('Each new physical candidate requires all noisy/control paths')
             added[component]={f:np.stack([data[i][f] for i in order],axis=1) for f in FIELDS}
-            components[component]=dict(binding,setting=setting,snn_case=case,snn_case_identity=job['snn_case_identity'],views=57)
+            components[component]=dict(binding,setting=setting,registered_candidate=candidate,
+                snn_case=case,snn_case_identity=job['snn_case_identity'],views=57)
             new_models.append(component);views.extend(specs)
             progress=dict(status='running',task=task,phase='derive_intrinsic_image_views',models_done=len(new_models),models_total=8,
                 new_simulations_during_derivation=0,remaining_seconds=max(0,seconds-(time.monotonic()-started)))

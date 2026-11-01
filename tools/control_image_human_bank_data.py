@@ -9,7 +9,7 @@ from behavioral.pilot.common import read,sha
 from behavioral.pilot.fitting import read_endpoints
 from tools.gap_integral_human_bank_data import load_bank as load_base
 from tools.build_control_image_human_bank import (SCHEMA,BASE_COUNT,NEW_COUNT,TOTAL_COUNT,
-    checked_new_source,policy_specs)
+    checked_new_source,policy_specs,runtime_setting)
 from tools.build_frozen_case_human_bank import FIELDS
 from tools.build_gap_integral_human_bank import compare_arrays
 from tools.frozen_case_human_bank_data import check_arrays
@@ -83,9 +83,11 @@ def load_bank(path,human_root):
         expected_names=[case+'__'+s['id'] for s in job['native_plan']['candidates']]
         if names!=expected_names:raise ValueError('New native coordinate/gain order changed')
         canonical=[r for r in read_endpoints(entry['endpoint_path']) if r['threshold_hz']==25.]
-        for setting,name in zip(job['native_plan']['candidates'],names):
+        for candidate,name in zip(job['native_plan']['candidates'],names):
+            setting=runtime_setting(job,candidate)
             component=m['components'][name]
             if (any(component.get(f)!=v for f,v in binding.items()) or component['setting']!=setting
+                    or component.get('registered_candidate')!=candidate
                     or component['snn_case_identity']!=job['snn_case_identity'] or component['views']!=57):
                 raise ValueError('New SNN/mapping/source/physical identity differs')
             actual=[dict(r,physical_native_path=dict(ref=job['kernel_slug'],version=1,batch=r['batch'],slot=r['slot'],seed=1729))
