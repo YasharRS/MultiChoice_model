@@ -102,6 +102,29 @@ def paired_update(progress,job):
         matched_completed_pairs=pairs,total_pairs=epochs*total,arms=values,measured_at=progress.get('measured_at'))
 
 
+def measured_batch_eta(history,now):
+    """Recent observed batch throughput; never confuse a deadline with an ETA."""
+    points={}
+    for p in history:
+        if p.get('phase')!='full_repeated_evaluation':continue
+        try:
+            done,total=p['batches_done'],p['batches_total'];stamp=datetime.fromisoformat(p['measured_at'].replace('Z','+00:00'))
+            if type(done) is int and type(total) is int and 2<done<=total and 0<=(now-stamp).total_seconds():
+                points[stamp]=(done,total)
+        except (ValueError,KeyError,TypeError):continue
+    recent=sorted(points.items())
+    if not recent or (now-recent[-1][0]).total_seconds()>90:return None
+    end,(done,total)=recent[-1];recent=[(t,d) for t,d in recent if (end-t).total_seconds()<=180 and d[1]==total]
+    distinct=[]
+    for item in reversed(recent):
+        if not distinct or item[1][0]<distinct[-1][1][0]:distinct.append(item)
+    if len(distinct)<4:return None
+    start,(first,_)=distinct[-1];seconds=(end-start).total_seconds()
+    if seconds<60 or done-first<4:return None
+    return dict(seconds=(total-done)*seconds/(done-first),observed_seconds=seconds,
+        observed_batches=done-first,scope='Remaining native batches only; saving/review/download excluded')
+
+
 def enrich(row,entry,now):
     row['round_id']=entry.get('round_id')
     row['state_directory']=str(entry['state_path'].parent.resolve())
@@ -193,6 +216,12 @@ def enrich(row,entry,now):
                     arms=row['paired_training']['arms']
                     row['stage_line']+=f" | matched pairs {row['paired_training']['matched_completed_pairs']} | SG {arms['sg']['updates']} / class-STDP {arms['stdp']['updates']} updates"
             except (ValueError,TypeError):pass
+    row.pop('batch_eta',None)
+    if (entry['job'].get('current_trained_R10') and row.get('status')=='RUNNING'
+            and row.get('progress',{}).get('phase')=='full_repeated_evaluation'):
+        eta=measured_batch_eta(row['progress_history'],now)
+        if eta:
+            row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
     if entry['job'].get('operation')=='audit' and row['stage_line']=='Waiting for progress logs':row['stage_line']='CPU source/mask audit; detailed log published at completion'
     if row.get('status')=='COMPLETE':
         row['stage_line']='GPU circuit bank finished; human fitting is separate' if entry['job'].get('operation')=='wang_intrinsic_search' else 'Finished; published results available'

@@ -323,6 +323,18 @@ def test_dashboard_links_cannot_escape_the_named_research_phase(tmp_path):
     assert watch.related_rounds('round',root)==['round']
 
 
+def test_measured_batch_eta_needs_recent_actual_native_progress():
+    from datetime import timedelta
+    now=datetime.now(timezone.utc)
+    history=[dict(phase='full_repeated_evaluation',batches_done=10+i,batches_total=100,
+        measured_at=(now-timedelta(seconds=120-20*i)).isoformat()) for i in range(7)]
+    estimate=watch.measured_batch_eta(history,now)
+    assert estimate['seconds']==1680 and estimate['observed_batches']==6
+    assert watch.measured_batch_eta(history,now+timedelta(seconds=91)) is None
+    assert watch.measured_batch_eta([dict(p,phase='parallel_gpu_validation_and_compile') for p in history],now) is None
+    assert watch.measured_batch_eta([dict(p,batches_done=10) for p in history],now) is None
+
+
 def test_repeated_reference_and_actual_intrinsic_changes_have_distinct_roles(tmp_path):
     root=tmp_path/'repo';job,state=fixture(root,'repeat','yasharrs')
     circuit=dict(w_plus=1.6,inhibition_scale=1.,tau_nmda_ms=100.,background_scale=1.,selective_recurrence_scale=1.,excitatory_tau_ms=20.)
