@@ -142,10 +142,14 @@ def enrich(row,entry,now):
             kind='tuned' if any(abs(circuit[key]-v)>1e-12 for key,v in defaults.items()) else 'original'
         row['role']=(f"{entry['job']['n_choices']}-choice {kind} Wang; {coverage['native_repeats_per_image']} paths/image; "
             f"shard {coverage['shard_index']+1}/{coverage['shard_count']} ({scope})")
-        if entry['job'].get('native_execution')=='two_gpu_repeated_v1':row['role']+='; two-device backend'
+        if entry['job'].get('native_execution') in ('two_gpu_repeated_v1','two_gpu_case_policy_v1'):row['role']+='; two-device backend'
         if entry['job'].get('kernel_repeated_comparison'):
             setting=repeated['candidates'][0]
             row['role']+=' | '+entry['job']['component']+' '+setting['evidence_case']+f" gain{setting['gain']:g}"
+    if entry['job'].get('current_trained_R10'):
+        c=repeated['coverage']
+        row['role']=(f"{entry['job']['n_choices']}-choice fixed current model | full{c['noisy_images']} noisy images | plannedR10 "
+            f"shard{c['shard_index']+1}/{c['shard_count']} | two GPUs | no SNN training")
     if entry['job'].get('stage')=='research_paired_learning_wang':
         row['role']='3class '+str(entry['job'].get('snn_case'))+' evidence -> full Wang; two GPUs; R1 screen; human fit follows locally'
     row['gpu']=None;row['stage_line']='Waiting for progress logs';row['progress_history']=[]
@@ -182,7 +186,9 @@ def enrich(row,entry,now):
                 if 'batches_total' in p:row['stage_line']+=f" | {p.get('batches_done',0)}/{p['batches_total']} batches"
                 if 'condition' in p:row['stage_line']+=' | '+str(p['condition'])
                 if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s left"
-                elif 'remaining_work_seconds' in p:row['stage_line']+=f" | {int(p['remaining_work_seconds'])}s left"
+                elif 'remaining_work_seconds' in p:
+                    label='platform budget' if entry['job'].get('current_trained_R10') else 'left'
+                    row['stage_line']+=f" | {int(p['remaining_work_seconds'])}s {label}"
                 if paired and row.get('paired_training'):
                     arms=row['paired_training']['arms']
                     row['stage_line']+=f" | matched pairs {row['paired_training']['matched_completed_pairs']} | SG {arms['sg']['updates']} / class-STDP {arms['stdp']['updates']} updates"
@@ -190,6 +196,7 @@ def enrich(row,entry,now):
     if entry['job'].get('operation')=='audit' and row['stage_line']=='Waiting for progress logs':row['stage_line']='CPU source/mask audit; detailed log published at completion'
     if row.get('status')=='COMPLETE':
         row['stage_line']='GPU circuit bank finished; human fitting is separate' if entry['job'].get('operation')=='wang_intrinsic_search' else 'Finished; published results available'
+        if entry['job'].get('current_trained_R10'):row['stage_line']='Native shard finished; complete R10 union and local human-fit validation still required'
     elif row.get('status')=='ERROR':
         exceptions=[safe_message(line.strip()) for line in captured
                     if re.match(r'^(?:[A-Za-z_][\w.]*Error|[A-Za-z_][\w.]*Exception):',line.strip())]

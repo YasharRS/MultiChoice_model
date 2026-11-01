@@ -1,0 +1,64 @@
+{
+  "schema": "current_R10_local_calibration_registration_v1",
+  "registered_at": "2026-11-01T21:56:07.727931+00:00",
+  "stage": "Prepared before current R10 human fitting; actual native bank still pending",
+  "native_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_REFERENCE_R10_REGISTRATION_20261101.json",
+    "sha256": "f70299e3fc3e05d251e3286d229b10eb08d7066c1163caffe76085f0fe11acc3"
+  },
+  "original_protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "prior_fitting_charge": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\staged_timescale_comparison_02\\comparison.json",
+    "sha256": "01802b8b45581ffb0b730aca7ff3a5919628e0c6d4af5e89759b34ee80c39637"
+  },
+  "retained_seconds": {
+    "3class": 210.46866509999745,
+    "4class": 223.53553270002885
+  },
+  "observer": "Unchanged seven-parameter empirical DT/RT/confidence model; mean-time coefficients fitted by same boundedL1 program, shapes from TRAIN moments; both parametric and histogram confidence kept.",
+  "optimization": "Same bounded Powell start/bounds/objective/64fixed Sobol integration; evaluate C on exact unique gap values with original native weights, without rounding/binning. Reuse this fold same-TRAIN converged mean-time fit.",
+  "planned_attempts": 40,
+  "max_active_processes": 2,
+  "threads_per_process": 1,
+  "max_function_evaluations": 2000,
+  "limits": {
+    "3class": {
+      "histogram": 1.5,
+      "parametric": 16
+    },
+    "4class": {
+      "histogram": 1.5,
+      "parametric": 18
+    }
+  },
+  "reservations_with_import_save_buffer_seconds": {
+    "3class": 195,
+    "4class": 215
+  },
+  "benchmark": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\confidence_kernel_benchmark_01.json",
+    "sha256": "181b0209e6266d1187041469cfd8d354510f23af6651e4125e579cf17a3c618d"
+  },
+  "benchmark_measured_kernel_speedup": 8.231436500777324,
+  "benchmark_prediction_error": 1.5631940186722204e-13,
+  "benchmark_caveat": "Historical nativeR10 used only to time two prediction kernels. No new human fitting or current neural observations were created.",
+  "no_new_model_selection": true,
+  "no_new_snn_training": true,
+  "raw_human_changes": false,
+  "no_automatic_retry": true,
+  "acceptance": "Original TRAIN-only200-bootstrap endpoint margins and all source/subject folds unchanged. Failed calibration has no held-out score; actual full native verification required before fit. Report controls and scope; no Goal completion from mean matching alone.",
+  "independent_replay": "Replay accepted predictions from original raw path_means/train_histogram, not from the new support kernel. Validate every held-out mean/matrix and no-image control.",
+  "code_sha256": {
+    "behavioral/research/pooled_confidence_support.py": "de247a0e38d5198701d00d7dba7a839c87cdd2160f8699f18c9e845426d9c2ab",
+    "behavioral/research/current_R10_fit.py": "55369be6d703da6666095b6052d045c544652c07b450f081e616082cd1a938a3",
+    "tools/fit_current_R10_human.py": "08de706faac912ac269aa8d1dec0e7fc49c6cf6e86000b5d2db12822face9106",
+    "tools/summarize_current_R10_human.py": "9190cb68ae13ac1712927af37feb38b254d00f4b0e9fd7b1cebc612949bd0643"
+  },
+  "goal_complete": false,
+  "independent_final_test": false,
+  "last_pre_fit_review_at": "2026-11-01T21:59:42.501170+00:00",
+  "scoped_validation": "44 scoped tests passed; independent raw arithmetic replay and deliberate changed-report detection passed in two focused tests. Actual current R10 bank is still pending."
+}

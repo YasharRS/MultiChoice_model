@@ -180,6 +180,18 @@ def test_gpu_requires_fresh_measurement_of_exact_notebook_and_version(tmp_path):
     assert watch.gpu_label(cpu)=='CPU task; no GPU requested'
 
 
+def test_current_R10_shard_is_full_noisy_planned_sampling_not_completed_human_fit(tmp_path):
+    root=tmp_path/'repo';job,state=fixture(root,'r10','yshahir',status='QUEUED')
+    job.update(current_trained_R10=True,n_choices=3,tasks=['3class'],native_execution='two_gpu_case_policy_v1',
+        native_plan=dict(stage='robust_subset_repeated',coverage=dict(noisy_images=540,native_repeats_per_image=10,
+            shard_index=1,shard_count=2),candidates=[{'circuit':{}}]))
+    row=watch.enrich(dict(status='QUEUED',all_lines=[]),dict(job=job,state_path=state),datetime.now(timezone.utc))
+    assert 'full540 noisy' in row['role'] and 'plannedR10' in row['role'] and 'two GPUs' in row['role']
+    assert 'no SNN training' in row['role'] and not row['gpu_fresh']
+    row=watch.enrich(dict(status='COMPLETE',all_lines=[]),dict(job=job,state_path=state),datetime.now(timezone.utc))
+    assert 'local human-fit validation still required' in row['stage_line'] and not row['gpu_fresh']
+
+
 def test_published_file_backup_counts_use_inventory_schema(tmp_path):
     root=tmp_path/'repo';job,state=fixture(root,'active','yshahir')
     path=state.parent/'artifact_inventory/active.json';path.parent.mkdir()
