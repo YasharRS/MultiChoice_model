@@ -37,6 +37,7 @@ def manual_choice(human,native,k):
 
 def replay_case(train,held,nf,nv,case,k):
     calibration=case['calibration'];theta=np.asarray(calibration['theta'])
+    if calibration['confidence']['kind']!=case['confidence']:raise ValueError('Confidence family changed')
     if theta.shape!=(7,) or not np.isfinite(theta).all() or np.any(theta<BOUNDS[:,0]-1e-12) or np.any(theta>BOUNDS[:,1]+1e-12):
         raise ValueError('Observation parameters outside unchanged bounds')
     valid,predictions=path_means(nv,calibration)
@@ -165,6 +166,14 @@ def summarize(fits,output):
                 if not candidates:continue
                 if len(candidates)!=1:raise ValueError('Duplicate outer fold')
                 fold=candidates[0];train,held=split_context(rows,context,grouping)
+                views=[(role,c['confidence']) for c in fold['calibrations'] for role in c['roles']]
+                expected={(r,k) for r in ('selected','reference') for k in ('histogram','parametric')}
+                if len(views)!=len(set(views)) or (fold['status']=='complete' and set(views)!=expected):
+                    raise ValueError('Duplicate or missing selected/reference confidence view')
+                for case in fold['calibrations']:
+                    if ('reference' in case['roles'] and case['point']!='staged-reference'
+                            or 'selected' in case['roles'] and case['point']!=fold['selection']['selected']):
+                        raise ValueError('Selected/reference labels do not match the actual point')
                 replay_selection(train,context,grouping,state,k,fold['selection'])
                 target_noimage=predict_noimage(learn_noimage(train,k),[g[0] for g in fold['noimage']['condition_groups']])
                 control=fold['noimage'];np.testing.assert_allclose(target_noimage['matrix'],control['native_response_matrix'],rtol=0,atol=1e-12)
