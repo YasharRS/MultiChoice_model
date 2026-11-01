@@ -1,0 +1,225 @@
+{
+  "schema": "cached_native_sensitivity_research_record_v1",
+  "source_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\cached_Wang_sensitivity_01.json",
+  "source_sha256": "0df92f0e31c7a751e060c9b4a8bf56cdf17f62f07173fc31127c08efc714f27e",
+  "new_neural_jobs": 0,
+  "new_fits": 0,
+  "scope": "Descriptive existing150/200image R1 controls at the exact current fixed readout. Anchor gain8;3class current modal gain16. Not grouped human-fit validation or parameter selection.",
+  "tasks": {
+    "3class": {
+      "policy": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.25
+      },
+      "paired_streams_verified": true,
+      "controls": [
+        {
+          "id": "case-baseline",
+          "changed_parameters": {},
+          "accuracy": 0.68,
+          "unique_fraction": 0.9333333333333333,
+          "raw_choice_jsd": 0.13022535978665997,
+          "low_high_noise_neural_latency_s": [
+            0.43671333333333334,
+            0.5137316666666667
+          ],
+          "low_high_noise_gap_hz": [
+            47.38611111111111,
+            40.31329365079366
+          ]
+        },
+        {
+          "id": "case-gain",
+          "changed_parameters": {
+            "gain": [
+              8.0,
+              16.0
+            ]
+          },
+          "accuracy": 0.6466666666666667,
+          "unique_fraction": 0.9866666666666668,
+          "raw_choice_jsd": 0.0782822929738264,
+          "low_high_noise_neural_latency_s": [
+            0.32191000000000003,
+            0.4137416666666667
+          ],
+          "low_high_noise_gap_hz": [
+            82.15555555555557,
+            54.966666666666676
+          ]
+        },
+        {
+          "id": "case-duration",
+          "changed_parameters": {
+            "window_ms": [
+              1000.0,
+              500.0
+            ]
+          },
+          "accuracy": 0.6133333333333334,
+          "unique_fraction": 0.8200000000000001,
+          "raw_choice_jsd": 0.20603190902287655,
+          "low_high_noise_neural_latency_s": [
+            0.3086782407407408,
+            0.3969261904761906
+          ],
+          "low_high_noise_gap_hz": [
+            49.571373456790134,
+            44.22916666666668
+          ]
+        },
+        {
+          "id": "case-recurrence",
+          "changed_parameters": {
+            "w_plus": [
+              1.6,
+              1.4
+            ]
+          },
+          "accuracy": 0.45333333333333337,
+          "unique_fraction": 0.5866666666666667,
+          "raw_choice_jsd": 0.3612463782465749,
+          "low_high_noise_neural_latency_s": [
+            0.4334925925925926,
+            0.5846188888888888
+          ],
+          "low_high_noise_gap_hz": [
+            30.964506172839503,
+            25.178703703703704
+          ]
+        },
+        {
+          "id": "case-inhibition",
+          "changed_parameters": {
+            "inhibition_scale": [
+              1.0,
+              1.2
+            ]
+          },
+          "accuracy": 0.6000000000000001,
+          "unique_fraction": 0.8066666666666668,
+          "raw_choice_jsd": 0.20683883068528358,
+          "low_high_noise_neural_latency_s": [
+            0.4683296296296297,
+            0.5762464285714286
+          ],
+          "low_high_noise_gap_hz": [
+            47.248456790123456,
+            39.55059523809525
+          ]
+        }
+      ]
+    },
+    "4class": {
+      "policy": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.0
+      },
+      "paired_streams_verified": true,
+      "controls": [
+        {
+          "id": "case-baseline",
+          "changed_parameters": {},
+          "accuracy": 0.895,
+          "unique_fraction": 0.9950000000000001,
+          "raw_choice_jsd": 0.07546358373504597,
+          "low_high_noise_neural_latency_s": [
+            0.3101275,
+            0.4127208333333334
+          ],
+          "low_high_noise_gap_hz": [
+            48.69583333333334,
+            40.5201388888889
+          ]
+        },
+        {
+          "id": "case-gain",
+          "changed_parameters": {
+            "gain": [
+              8.0,
+              16.0
+            ]
+          },
+          "accuracy": 0.8150000000000001,
+          "unique_fraction": 1.0,
+          "raw_choice_jsd": 0.08831402905038385,
+          "low_high_noise_neural_latency_s": [
+            0.21398250000000002,
+            0.285215
+          ],
+          "low_high_noise_gap_hz": [
+            76.54166666666667,
+            59.697916666666664
+          ]
+        },
+        {
+          "id": "case-duration",
+          "changed_parameters": {
+            "window_ms": [
+              1000.0,
+              500.0
+            ]
+          },
+          "accuracy": 0.93,
+          "unique_fraction": 0.9750000000000001,
+          "raw_choice_jsd": 0.09027488335454222,
+          "low_high_noise_neural_latency_s": [
+            0.27251250000000005,
+            0.30325916666666664
+          ],
+          "low_high_noise_gap_hz": [
+            50.639583333333334,
+            47.26579861111111
+          ]
+        },
+        {
+          "id": "case-recurrence",
+          "changed_parameters": {
+            "w_plus": [
+              1.6,
+              1.4
+            ]
+          },
+          "accuracy": 0.865,
+          "unique_fraction": 0.875,
+          "raw_choice_jsd": 0.14263327686555924,
+          "low_high_noise_neural_latency_s": [
+            0.4021073611111111,
+            0.5072416666666666
+          ],
+          "low_high_noise_gap_hz": [
+            25.75434027777778,
+            26.06481481481481
+          ]
+        },
+        {
+          "id": "case-inhibition",
+          "changed_parameters": {
+            "inhibition_scale": [
+              1.0,
+              1.2
+            ]
+          },
+          "accuracy": 0.9,
+          "unique_fraction": 0.9750000000000001,
+          "raw_choice_jsd": 0.08868570813539342,
+          "low_high_noise_neural_latency_s": [
+            0.34635194444444445,
+            0.47089652777777774
+          ],
+          "low_high_noise_gap_hz": [
+            45.26481481481482,
+            39.454282407407405
+          ]
+        }
+      ]
+    }
+  },
+  "finding": "Longer neural latency or lower raw gap is not a successful fit when unique choices disappear or the choice distribution worsens."
+}
