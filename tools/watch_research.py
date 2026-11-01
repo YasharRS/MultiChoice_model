@@ -303,7 +303,7 @@ def staged_pooled_progress(section,workspace):
         plan=json.loads((base/'plan.json').read_text())
         if plan.get('schema')!='staged_pooled_fit_execution_plan_v1':return []
     except (OSError,ValueError,KeyError,TypeError):return []
-    reviewed=False
+    reviewed=False;reviewed_tasks={};recovered={};reviewed_ledger=None
     try:
         proof=config['local_fit_comparison'];path=Path(proof['path']).resolve()
         if path.is_relative_to(allowed) and hashlib.sha256(path.read_bytes()).hexdigest()==proof['sha256']:
@@ -312,11 +312,28 @@ def staged_pooled_progress(section,workspace):
                 and review['status']=='verified' and review['all_required_views_verified'] is True
                 and review['role_views_verified']==80 and Path(binding['ledger_path']).resolve()==(base/'outer_ledger.json').resolve()
                 and hashlib.sha256((base/'outer_ledger.json').read_bytes()).hexdigest()==binding['ledger_sha256'])
-    except (OSError,ValueError,KeyError,TypeError):pass
+            if reviewed:
+                reviewed_ledger=json.loads((base/'outer_ledger.json').read_text())
+                reviewed_tasks=summary['tasks']
+                if binding.get('numerical_continuation_path'):
+                    rp=Path(binding['numerical_continuation_path']).resolve()
+                    if not rp.is_relative_to(allowed) or hashlib.sha256(rp.read_bytes()).hexdigest()!=binding['numerical_continuation_sha256']:
+                        reviewed=False
+                    else:
+                        rv=json.loads(rp.read_text())
+                        reviewed=(rv['status']=='complete' and rv['prior_ledger_sha256']==binding['ledger_sha256'])
+                        if reviewed:
+                            for row in rv['cases']:
+                                if row['case']['status']=='converged':recovered[row['task']]=recovered.get(row['task'],0)+1
+    except (OSError,ValueError,KeyError,TypeError):reviewed=False
     for task in ('3class','4class'):
         try:
             folder=base/task;result_path=folder/'result.json';progress_path=folder/'progress.json'
             result=json.loads(result_path.read_text()) if result_path.is_file() else {}
+            task_reviewed=reviewed
+            if task_reviewed:
+                attempt=next((a for a in reviewed_ledger['attempts'] if a['task']==task),None)
+                task_reviewed=bool(attempt and result_path.is_file() and hashlib.sha256(result_path.read_bytes()).hexdigest()==attempt['result_sha256'])
             p=json.loads(progress_path.read_text()) if progress_path.is_file() else {}
             p['phase']=p.get('stage',p.get('phase','Awaiting local fit'))
             if p.get('confidence'):p['phase']+=' | '+str(p['confidence'])
@@ -329,17 +346,25 @@ def staged_pooled_progress(section,workspace):
             complete=(result.get('status')=='complete' and {(f.get('grouping'),f.get('fold')) for f in folds}==expected
                 and len(folds)==10 and all(valid_fold(f) for f in folds))
             calibrations=[c for f in folds for c in f.get('calibrations',[])]
+            original_converged=sum(c.get('status')=='converged' for c in calibrations)
+            if task_reviewed:
+                complete=all(reviewed_tasks[task][g][r][k]['all_required_folds_valid']
+                    for g in ('source','subject') for r in ('selected','reference') for k in ('histogram','parametric'))
             terminal=result.get('status') in ('complete','failed_or_incomplete','failed_calibrations')
             p.update(task=task,stage='Nested Wang points / pooled human means (R1 subset)',
                 status='complete' if complete else 'failed_or_incomplete' if terminal else 'progress_recorded',
                 outer_folds_complete=len(folds),outer_folds_total=10,
-                calibrations_complete=sum(c.get('status')=='converged' for c in calibrations),fit_complete=complete,
-                independent_review_verified=complete and reviewed,process_liveness_verified=False,
+                calibrations_complete=original_converged+(recovered.get(task,0) if task_reviewed else 0),fit_complete=complete,
+                original_converged_calibrations=original_converged,numerically_recovered_calibrations=recovered.get(task,0) if task_reviewed else 0,
+                independent_review_verified=complete and task_reviewed,process_liveness_verified=False,
                 human_fit_accepted=False,full_human_fit_acceptance_met=False)
             if terminal:
                 for n in ('candidate','confidence','grouping','fold','inner_fold'):p.pop(n,None)
-                p.update(phase='Independent review complete' if reviewed else 'Fit ended; review pending' if complete else result.get('error','Fit incomplete'))
+                p.update(phase='Independent review complete; human fit not accepted' if task_reviewed else 'Fit ended; review pending' if complete else result.get('error','Fit incomplete'))
                 p['calibrations_total']=len(calibrations)
+                p.pop('remaining_seconds',None)
+                if task_reviewed and task in summary.get('retained_local_fit_seconds',{}):
+                    p.update(remaining_seconds=summary['retained_local_fit_seconds'][task],remaining_seconds_scope='retained local fitting budget')
             stamp=progress_path if progress_path.is_file() else result_path
             if stamp.is_file():p['progress_age_seconds']=max(0,time.time()-stamp.stat().st_mtime)
             values.append(p)

@@ -1,5 +1,5 @@
 {
-  "schema": "pooled_human_fit_goal_v9",
+  "schema": "pooled_human_fit_goal_v10",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
@@ -15,7 +15,7 @@
     "objective_text_updated_this_revision": false,
     "objective_text_edit_supported": false,
     "definition_revision_requested_by_user": true,
-    "display_note": "Goal remains ACTIVE. The authoritative revision9 and latest user instruction remove prior contractual GPU time caps; the application objective text cannot be edited through the available API. No clear/recreate or deletion of costs.",
+    "display_note": "Goal ACTIVE. Authoritative revision10 retains the user removal of prior GPU caps. API objective text cannot be edited, so the file and latest user instruction control; no cost reset.",
     "previous_record": {
       "requested": true,
       "created": true,
@@ -73,13 +73,13 @@
     "continuation_workspace_relative": "work/iterative_human_fit/20261031t201300z/continuation.json",
     "current_fit_coverage": {
       "3class": {
-        "human_rows": 3000,
-        "noisy_images": 150,
+        "human_rows": 10800,
+        "noisy_images": 540,
         "native_repeats_per_image": 1
       },
       "4class": {
-        "human_rows": 4000,
-        "noisy_images": 200,
+        "human_rows": 14400,
+        "noisy_images": 720,
         "native_repeats_per_image": 1
       }
     },
@@ -121,7 +121,11 @@
       "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518",
       "label": "New arithmetic-mean protocol on adaptively inspected existing stimuli; old quantile outcomes unchanged. Not an independent final test."
     },
-    "current_fit_coverage_label": "Current trained causal-kernel native coverage only; distinct from complete historical frozen_gray_activation R10."
+    "current_fit_coverage_label": "Full current trained R1 baseline; latest matched intrinsic screen is separately limited to150/200 images withR1.",
+    "staged_timescale_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\STAGED_WANG_TIMESCALE_REVIEW_20261101.json",
+      "sha256": "0504b8f7a19aa4361b12e624bbc1021afd35396171379723a1b2e8a65b0e2a7c"
+    }
   },
   "success": {
     "primary": "Condition-balanced pooled arithmetic mean DT/RT in seconds and C on0–100, with response frequencies and accuracy by class×noise. Separate endpoint acceptance; secondary quantiles do not replace means.",
@@ -184,7 +188,7 @@
     {
       "id": 3,
       "name": "یک اصلاح پربازده بر اساس محل شکست",
-      "status": "full_trained_R1_pilots_running",
+      "status": "staged_Wang_screen_reviewed_no_robust_improvement",
       "actions": [
         "Before a new intervention, close the full540/720 native coverage gap for the already locked trained models using existing full evidence caches. Start with an explicit cost-bounded pilot; reserveR10 confirmation for the selected final identity. Historical failure is not current-model failure.",
         "After the full-current baseline, prioritize a registered staged native Wang optimization: small2–4parameter block, then add one parameter/block only with improved grouped validation and no meaningful worsening of choices. Keep observation/report calibration separate from native-circuit optimization.",
@@ -198,6 +202,10 @@
       "evidence": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_locked_choice_audit_01.json",
         "sha256": "b1e975cadacce0c51455fdbe36457a2b4841f47bbdf40fee26abc15d9d227c04"
+      },
+      "latest_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\STAGED_WANG_TIMESCALE_REVIEW_20261101.json",
+        "sha256": "0504b8f7a19aa4361b12e624bbc1021afd35396171379723a1b2e8a65b0e2a7c"
       }
     },
     {
@@ -301,7 +309,15 @@
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EXECUTION_TIME_AUTHORIZATION_20261101.json",
       "sha256": "a3127388675619b434170ebab0f71c1fe7b6d05b98e3e7fab7984fe062d1b5d4"
     },
-    "platform_notebook_limit_seconds": 43200
+    "platform_notebook_limit_seconds": 43200,
+    "local_remaining_after_staged_review_seconds": {
+      "3class": 210.46866509999745,
+      "4class": 223.53553270002885
+    },
+    "latest_retained_gpu_costs": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_timescale_complete_01.json",
+      "sha256": "5f38110360184bff3358696b4ef4d62de5e2381435c4736977e2870af05e9103"
+    }
   },
   "provenance_and_records": {
     "immutable": "Each intervention has independent protocol, code/checkpoint/threshold/connector hashes, caches, manifests and outputs.",
@@ -311,9 +327,9 @@
     "restart": "After interruption validate exact source/version and resume hashes before reusing outputs.",
     "preprocessing": "Preserve immutable originals and per-row/per-endpoint correction/exclusion reasons, pipeline version, train-only learned rules, hashes and sensitivity comparisons."
   },
-  "next_action": "Monitor exact-v1 native pair and preserve every exposed output. Independently validate all five points, actual parameter vectors, raw spikes and controls. Then use registered inner TRAIN choice-protected selection before selected/reference observation calibration. New screened scores do not replace full-stimulus acceptance. No automatic notebook retry.",
-  "revision": 9,
-  "revision_date": "2026-11-01",
+  "next_action": "Do not promote changed Wang parameters: all source-grouped folds select original parameters for both tasks. Forecast and register actual native repeat confirmation of the SAME current identity on all540/720 noisy stimuli before interpreting the remaining choice mismatch as a need for more SNN/circuit parameters. Do not repeat this five-point search unchanged.",
+  "revision": 10,
+  "revision_date": "2026-11-01T21:18:23.508332+00:00",
   "supersedes": {
     "revision": 5,
     "sha256": "d3c536a0a347f4f7f13026f7560bb650d8484bd9d16df11313335514dbee4827",
@@ -346,7 +362,7 @@
     "uncertainty_score_rules": "Uncertainty estimator, denominator protection and all scales are determined on TRAIN/native training repetitions only. Apply identical histogram/parametric comparisons to each score on the same paths. This changes confidence scoring, not imagewise Wang input normalization; native gap variability is not assumed to equal human sensory uncertainty.",
     "timing_hypotheses": "Concurrent, short-delay and continued post-decision readouts are task-dependent competitors; do not assume confidence is always strictly serial orRT-DT is its accumulation interval."
   },
-  "revision_summary": "User explicitly removed contractual GPU account/notebook time caps and authorized the corrected paired native Wang experiment. Scientific success criteria, original folds and all cost history are unchanged.",
+  "revision_summary": "Completed and independently reviewed the user-authorized paired Wang timescale screen. No robust source-grouped improvement; preserve fixed current identity and quantify native sampling before expanding the model. GPU caps remain removed; criteria unchanged.",
   "research_questions": [
     "Does the temporal form of spike evidence, rather than only image classification accuracy, account for choice/time differences?",
     "Does confidence depend on uncertainty-normalized evidence beyond a monotone marginal calibration?",
@@ -403,7 +419,7 @@
     "scheduling": "Behavioral-noise holdout and new prospective data are conditional/deferred robustness controls, not prerequisites that force this turn into an exhaustive study."
   },
   "readable_definition": "research/HUMAN_FIT_GOAL_FINAL_FA.txt",
-  "readable_definition_sha256": "cf9ec8bd9304d589e9682eb20f7f5de6694836ad60ee5f7d17fc81faad32cad2",
+  "readable_definition_sha256": "01de898d662ef82e3b73a68cc920083487b5b5ad13d6dd9511644ccc74486d2e",
   "out_of_scope": [
     "Manuscript drafting, journal selection, submission preparation and article formatting.",
     "Automatic external publication, sharing private raw human data or contacting journals/collaborators.",
@@ -482,12 +498,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_OPTIMIZATION_STRATEGY_20261101.json",
     "sha256": "845c9c5d5ca37e169b9528315ab05d34b7ce76332469e5980f9782b227c28a38"
   },
-  "last_execution_update": {
-    "at": "2026-11-01T20:35:13.170790+00:00",
-    "stage": "3/5",
-    "new_validated_human_fit_result": false,
-    "scope": "Two active full-neuron intrinsic screens; all prior accepted/failed results and costs retained"
-  },
+  "last_execution_update": "2026-11-01T21:18:23.508332+00:00",
   "staged_timescale_design": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\STAGED_WANG_TIMESCALE_20261101.json",
     "sha256": "5b7419fa0b44dc1d93fd8a7a424be8a5c345b59eeebfde7c619db2e04b96c3ad"
@@ -502,13 +513,18 @@
       "4class": "ibrainbytes"
     },
     "version": 1,
-    "status": "running",
+    "status": "both_complete_backed_up_independently_reviewed",
     "new_human_fits_completed": 0,
     "models_unchanged_after_submission": true,
     "collector": "tools/collect_staged_intrinsic.py",
     "human_comparison_registration": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\STAGED_WANG_HUMAN_COMPARISON_20261101.json",
       "sha256": "b4224f16053fe0faf4da42051c760aafd5d95b3b53406012c6b9139422a5abaa"
-    }
+    },
+    "latest_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\STAGED_WANG_TIMESCALE_REVIEW_20261101.json",
+      "sha256": "0504b8f7a19aa4361b12e624bbc1021afd35396171379723a1b2e8a65b0e2a7c"
+    },
+    "actual_runtime_parameter_vectors_saved": true
   }
 }

@@ -6,6 +6,7 @@ from __future__ import annotations
 import os
 for name in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS'):os.environ[name]='1'
 import argparse,json,sys
+from collections import Counter
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
@@ -102,11 +103,44 @@ def human_intervals(rows,k):
     return {n:dict(lower=np.quantile(v,.025,axis=0).tolist(),upper=np.quantile(v,.975,axis=0).tolist()) for n,v in samples.items()}
 
 
+def complete_arm(arm):
+    """Partial converged folds cannot stand for a full out-of-fold comparison."""
+    return bool(arm.get('all_required_folds_valid') and arm.get('all_observed_groups_predicted')
+                and arm.get('valid_folds')==arm.get('expected_folds') and arm.get('oof'))
+
+
+def full_plot_arm(arms):
+    for kind in ('parametric','histogram'):
+        if complete_arm(arms[kind]):return kind,arms[kind]['oof']
+    return None,None
+
+
+def paired_comparison(selected,reference,noimage):
+    if not all(complete_arm(a) for a in (selected,reference,noimage)):
+        return dict(paired_comparison_valid=False,reason='Incomplete folds or endpoint coverage; no full-fold comparative claim')
+    sm,rm,nm=(a['metrics']['weighted'] for a in (selected,reference,noimage))
+    return dict(paired_comparison_valid=True,
+        no_worse_than_reference={m:sm[m]<=rm[m]+1e-12 for m in METRICS},
+        better_than_noimage={m:sm[m]<nm[m]-1e-12 for m in METRICS})
+
+
+def continuation_case(old,new):
+    from tools.recover_staged_confidence import require_evaluation_limit
+    require_evaluation_limit(old)
+    changed={'status','calibration','validation','ratios','numerical_continuation','error'}
+    if {k:v for k,v in old.items() if k not in changed}!={k:v for k,v in new.items() if k not in changed}:
+        raise ValueError('Numerical continuation changed point, readout, roles or native identities')
+    if new.get('numerical_continuation',{}).get('max_nfev')!=2000:
+        raise ValueError('Unregistered numerical continuation')
+    return new
+
+
 def plot(task,data,intervals,output):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    source=data['source'];selected=source['selected']['parametric']['oof'];reference=source['reference']['parametric']['oof'];control=source['noimage']['oof']
+    source=data['source'];selected_kind,selected=full_plot_arm(source['selected']);reference_kind,reference=full_plot_arm(source['reference'])
+    control=source['noimage']['oof'] if complete_arm(source['noimage']) else None
     base=control or selected or reference
     if base is None:return None
     noises=sorted({r['noise_level'] for r in base['curves']});fig,axes=plt.subplots(2,3,figsize=(14,8.5),constrained_layout=True)
@@ -121,9 +155,11 @@ def plot(task,data,intervals,output):
     for ax,name,label in zip(axes.flat[:4],('accuracy','DT','RT','C'),('Correct choice probability','Mean decisionTimes (s)','Mean reactionTimes (s)','Mean confidence (0–100)')):
         ax.plot(noises,line(base,name,'human'),'o-',color='black',label='Human')
         ax.fill_between(noises,intervals[name]['lower'],intervals[name]['upper'],color='black',alpha=.1,label='Human95% bootstrap' if name=='accuracy' else None)
-        for oof,title,color,style in ((selected,'Inner-selected Wang','#dc762f','s-'),(reference,'Matched reference','#2775b6','^--'),(control,'No-image TRAIN control','#777777',':')):
+        suffix=' ('+str(selected_kind)+')' if name=='C' else ''
+        ref_suffix=' ('+str(reference_kind)+')' if name=='C' else ''
+        for oof,title,color,style in ((selected,'Inner-selected Wang'+suffix,'#dc762f','s-'),(reference,'Matched reference'+ref_suffix,'#2775b6','^--'),(control,'No-image TRAIN control','#777777',':')):
             if oof:ax.plot(noises,line(oof,name,'model'),style,color=color,label=title)
-        if name=='C' and source['selected']['histogram']['oof']:
+        if name=='C' and selected_kind!='histogram' and complete_arm(source['selected']['histogram']):
             ax.plot(noises,line(source['selected']['histogram']['oof'],name,'model'),'D-.',color='#8152a0',label='Selected + histogram')
         ax.set(xlabel='Gray-pixel noise fraction',ylabel=label,xticks=noises);ax.grid(alpha=.2)
         if name=='accuracy':ax.set_ylim(0,1);ax.legend(fontsize=7)
@@ -139,11 +175,13 @@ def plot(task,data,intervals,output):
         for i in range(k):
             for j in range(k+2):ax.text(j,i,f'{a[i,j]:.2f}',ha='center',va='center',fontsize=8,color='white' if a[i,j]>.55 else 'black')
         fig.colorbar(im,ax=ax,fraction=.035)
-    fig.suptitle(task+': nested Wang parameter screen | source-grouped OOF\nSame20subjects, partial stimulus subset, R1 per point; neural uncertainty not estimated',fontsize=12)
+    incomplete=source['selected']['parametric']
+    warning=('\nParametric confidence incomplete ('+str(incomplete['valid_folds'])+'/5 folds); omitted from all curves') if not complete_arm(incomplete) else ''
+    fig.suptitle(task+': nested Wang parameter screen | source-grouped OOF\nSame20subjects, partial stimulus subset, R1 per point; neural uncertainty not estimated'+warning,fontsize=12)
     p=output/(task+'_staged_pooled.png');fig.savefig(p,dpi=180);plt.close(fig);return str(p)
 
 
-def summarize(fits,output):
+def summarize(fits,output,recovery_path=None):
     fits,output=Path(fits).resolve(),Path(output).resolve()
     if output.exists():raise FileExistsError('Preserve each independent review/report')
     ledger=read(fits/'outer_ledger.json');plan=read(ledger['plan_path'])
@@ -152,6 +190,19 @@ def summarize(fits,output):
         if sha(ROOT/name)!=digest:raise ValueError('Fitting implementation changed: '+name)
     for name in ('protocol','registration','bank','budget_source'):
         if sha(plan[name])!=plan[name+'_sha256']:raise ValueError('Fitting input changed: '+name)
+    recovery=None;overlays={};used_overlays=set()
+    if recovery_path is not None:
+        recovery_path=Path(recovery_path).resolve();recovery=read(recovery_path)
+        if (recovery['schema']!='staged_confidence_numerical_continuation_v1'
+                or recovery['prior_ledger_sha256']!=sha(fits/'outer_ledger.json')
+                or recovery['prior_plan_sha256']!=sha(ledger['plan_path'])
+                or recovery['code_sha256']!=sha(ROOT/'tools/recover_staged_confidence.py')
+                or recovery['new_native_paths']!=0 or recovery['selection_changed']):
+            raise ValueError('Numerical continuation source/provenance differs')
+        for row in recovery['cases']:
+            key=tuple(row[k] for k in ('task','grouping','fold','point','confidence'))
+            if key in overlays:raise ValueError('Duplicate numerical continuation')
+            overlays[key]=row['case']
     protocol,bank,tasks=inputs(plan['protocol'],plan['registration'],plan['bank'])
     human=read_rows(protocol['dataset']['trials_path']);output.mkdir(parents=True);checked=[];result={};role_views=0
     for task,state in tasks.items():
@@ -166,6 +217,15 @@ def summarize(fits,output):
                 if not candidates:continue
                 if len(candidates)!=1:raise ValueError('Duplicate outer fold')
                 fold=candidates[0];train,held=split_context(rows,context,grouping)
+                if recovery is not None:
+                    cases=[]
+                    for case in fold['calibrations']:
+                        key=(task,grouping,context['validation_fold'],case['point'],case['confidence'])
+                        if key in overlays:
+                            case=continuation_case(case,overlays[key]);used_overlays.add(key)
+                        cases.append(case)
+                    fold=dict(fold,calibrations=cases)
+                    fold['status']='complete' if all(c['status']=='converged' for c in cases) else 'failed_calibrations'
                 views=[(role,c['confidence']) for c in fold['calibrations'] for role in c['roles']]
                 expected={(r,k) for r in ('selected','reference') for k in ('histogram','parametric')}
                 if len(views)!=len(set(views)) or (fold['status']=='complete' and set(views)!=expected):
@@ -202,13 +262,13 @@ def summarize(fits,output):
             data[grouping]['noimage']=summarize_records(controls,k)
             for kind in ('histogram','parametric'):
                 selected=data[grouping]['selected'][kind];reference=data[grouping]['reference'][kind];noimage=data[grouping]['noimage']
-                if selected['metrics'] and reference['metrics'] and noimage['metrics']:
-                    sm,rm,nm=(v['metrics']['weighted'] for v in (selected,reference,noimage))
-                    selected['no_worse_than_reference']={m:sm[m]<=rm[m]+1e-12 for m in METRICS}
-                    selected['better_than_noimage']={m:sm[m]<nm[m]-1e-12 for m in METRICS}
+                selected.update(paired_comparison(selected,reference,noimage))
+        data['selected_points_by_grouping']={g:dict(Counter(f['selection']['selected'] for f in fitted['outer_folds'] if f['grouping']==g)) for g in ('source','subject')}
+        data['technical_eligibility']=state['entry']['technical_eligibility']
         data['human_interval_scope']='Descriptive200 subject/source resamples on this subset; never used for candidate selection'
         data['figure']=plot(task,data,human_intervals(rows,k),output);result[task]=data
-    review_complete=role_views==80 and ledger['status']=='complete'
+    if set(overlays)!=used_overlays:raise ValueError('Unused or unmatched numerical continuation')
+    review_complete=role_views==80 and (ledger['status']=='complete' or recovery is not None and recovery['status']=='complete')
     review=dict(status='verified' if review_complete else 'verified_available_only' if checked else 'nothing_to_review',
         required_role_views=80,role_views_verified=role_views,all_required_views_verified=review_complete,
         calibrations_replayed=len(checked),histogram_cdfs_rebuilt=sum(r['histogram_rebuilt'] for r in checked),
@@ -221,10 +281,32 @@ def summarize(fits,output):
         source_grouped_primary=True,subject_grouped_reported_separately=True,neural_uncertainty_estimated=False,
         original_full_acceptance_protocol_unchanged=True,goal_complete=False,independent_final_test=False,
         summary_code_sha256=sha(__file__),independent_replay_helpers_sha256=sha(ROOT/'tools/review_locked_pooled_means.py'))
-    write(output/'comparison.json',summary);return summary
+    if recovery is not None:
+        summary['binding'].update(numerical_continuation_path=str(recovery_path),numerical_continuation_sha256=sha(recovery_path))
+        summary['retained_local_fit_seconds']=recovery['retained_after_run']
+    write(output/'comparison.json',summary)
+    lines=['Nested Wang timescale comparison','Scope: same20 subjects/task; R1 on150/200 noisy images. Not full-stimulus/R10 acceptance.',
+        'Source-grouped validation is primary; subject-grouped results are separate. Every reported comparison requires all5 valid folds.',
+        'Successful execution or calibration is not accepted human fit. Failed calibrations receive no valid full-fold score.','']
+    for task,data in result.items():
+        lines.extend([task,'Technically eligible points: '+', '.join(n for n,v in data['technical_eligibility'].items() if v),
+            'Selected points: '+json.dumps(data['selected_points_by_grouping'],sort_keys=True)])
+        for grouping in ('source','subject'):
+            for role in ('reference','selected'):
+                for kind,arm in data[grouping][role].items():
+                    prefix=grouping+' / '+role+' / '+kind+': '
+                    if not complete_arm(arm):
+                        lines.append(prefix+'INCOMPLETE ('+str(arm['valid_folds'])+'/5 valid folds); full-fold score unavailable.');continue
+                    lines.append(prefix+json.dumps(arm['metrics']['weighted'],sort_keys=True))
+                    if role=='selected':lines.append('  Better than no-image control: '+json.dumps(arm.get('better_than_noimage'),sort_keys=True))
+        lines.append('')
+    lines.extend(['Independent replay: '+review['status']+'; '+str(role_views)+'/80 role views verified.',
+        'Goal complete: false. NeuralR1 sampling uncertainty remains unestimated; no new SNN training or human data modifications.'])
+    (output/'report.txt').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    return summary
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--fits',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    args=p.parse_args();r=summarize(args.fits,args.output)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--fits',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--recovery',type=Path)
+    args=p.parse_args();r=summarize(args.fits,args.output,args.recovery)
     print(json.dumps(dict(status=r['status'],review=r['independent_arithmetic_review']['status'],calibrations=r['independent_arithmetic_review']['calibrations_replayed'])))

@@ -1,0 +1,463 @@
+{
+  "schema": "staged_wang_timescale_review_v1",
+  "recorded_at": "2026-11-01T21:17:53.843326+00:00",
+  "status": "reviewed_no_robust_human_fit_improvement",
+  "native_run_id": "20261031t201300z-native-timescale-20261101t201515z",
+  "native_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-timescale-20261101t201515z\\verified_01\\comparison.json",
+    "sha256": "d61fae71379a8a11bcaaf75c692df93d38aa77de76c3afb7d23bf70d88be3645"
+  },
+  "human_comparison": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\staged_timescale_comparison_02\\comparison.json",
+    "sha256": "01802b8b45581ffb0b730aca7ff3a5919628e0c6d4af5e89759b34ee80c39637"
+  },
+  "original_fit_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\staged_timescale_fit_01\\outer_ledger.json",
+    "sha256": "fd42de59d6f5e056c52b460492228318bfa73f793f0f8bd13104a9f05a52689b"
+  },
+  "numerical_continuation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\staged_timescale_confidence_continuation_01\\recovery.json",
+    "sha256": "76fd18815166991bd78b648c86efda1268f47c9d0ccad12771428e6d6b1fb5d5"
+  },
+  "frozen_weights": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-timescale-20261101t201515z\\input_checkpoint_preservation_01.json",
+    "sha256": "e962ba6c65a542f632920bf941715dc341f6287ee3db5446514b9df7e1d68eef"
+  },
+  "retained_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_timescale_complete_01.json",
+    "sha256": "5f38110360184bff3358696b4ef4d62de5e2381435c4736977e2870af05e9103"
+  },
+  "backups": {
+    "3class": {
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-timescale-20261101t201515z\\artifact_inventory\\wang-time-3c.json",
+        "sha256": "a14e382a15e1dc27aa03f4152e971d5dff85c2560be2fbfa49bc656f6a7bbf32"
+      },
+      "files": 409,
+      "bytes": 151857103
+    },
+    "4class": {
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-timescale-20261101t201515z\\artifact_inventory\\wang-time-4c.json",
+        "sha256": "1383a746691034478f2da756ab44d9c683638d04dd2d817ad08c4ccfb4909cfb"
+      },
+      "files": 459,
+      "bytes": 167573507
+    }
+  },
+  "total_published_files": 868,
+  "total_published_bytes": 319430610,
+  "actual_neural_paths": 2150,
+  "native_repeats_per_image_per_point": 1,
+  "new_snn_training": false,
+  "human_values_changed": false,
+  "wang_neurons_per_circuit": 2000,
+  "dt_ms": 0.1,
+  "method": "euler",
+  "precision": "float64",
+  "vision_preprocessing": "gray_background",
+  "candidate_settings": [
+    {
+      "id": "staged-reference",
+      "circuit": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      }
+    },
+    {
+      "id": "staged-wp155",
+      "circuit": {
+        "w_plus": 1.55,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "w_minus": 0.9029411764705882,
+        "effective_w_plus": 1.55,
+        "effective_w_minus": 0.9029411764705882
+      }
+    },
+    {
+      "id": "staged-tau80",
+      "circuit": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 80.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      }
+    },
+    {
+      "id": "staged-tau140",
+      "circuit": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 140.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      }
+    },
+    {
+      "id": "staged-wp155-tau140",
+      "circuit": {
+        "w_plus": 1.55,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 140.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "w_minus": 0.9029411764705882,
+        "effective_w_plus": 1.55,
+        "effective_w_minus": 0.9029411764705882
+      }
+    }
+  ],
+  "independent_replay": {
+    "status": "verified",
+    "required_role_views": 80,
+    "role_views_verified": 80,
+    "all_required_views_verified": true,
+    "calibrations_replayed": 50,
+    "histogram_cdfs_rebuilt": 25,
+    "max_absolute_mean_replay_error": 1.1368683772161603e-13,
+    "new_fits": 0,
+    "new_native_paths": 0
+  },
+  "confidence_numerical_note": "Four4class failures at1000 evaluations remain preserved and invalid in attempt01. One separate2000evaluation continuation converged for all4.50 unique current calibrations replayed;80 role views are not80 neural repeats.",
+  "tasks": {
+    "3class": {
+      "technical_eligibility": {
+        "staged-tau80": false,
+        "staged-wp155-tau140": true,
+        "staged-tau140": false,
+        "staged-wp155": false,
+        "staged-reference": true
+      },
+      "background_crossings": {
+        "staged-reference": 0,
+        "staged-wp155": 0,
+        "staged-tau80": 0,
+        "staged-tau140": 7,
+        "staged-wp155-tau140": 0
+      },
+      "preferred_controls": {
+        "staged-reference": {
+          "n": 15,
+          "unique_fraction": 0.9333333333333333,
+          "preferred_accuracy": 0.9333333333333333,
+          "recall": [
+            1.0,
+            1.0,
+            0.8
+          ],
+          "eligible": true,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        },
+        "staged-wp155": {
+          "n": 15,
+          "unique_fraction": 0.06666666666666667,
+          "preferred_accuracy": 0.06666666666666667,
+          "recall": [
+            0.2,
+            0.0,
+            0.0
+          ],
+          "eligible": false,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        },
+        "staged-tau80": {
+          "n": 15,
+          "unique_fraction": 0.0,
+          "preferred_accuracy": 0.0,
+          "recall": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "eligible": false,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        },
+        "staged-tau140": {
+          "n": 15,
+          "unique_fraction": 1.0,
+          "preferred_accuracy": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "eligible": true,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        },
+        "staged-wp155-tau140": {
+          "n": 15,
+          "unique_fraction": 1.0,
+          "preferred_accuracy": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "eligible": true,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        }
+      },
+      "selected_points_by_grouping": {
+        "source": {
+          "staged-reference": 5
+        },
+        "subject": {
+          "staged-wp155-tau140": 5
+        }
+      },
+      "source_grouped_metrics": {
+        "choice_jsd": 0.23419333236702883,
+        "accuracy_mae": 0.3036666666666666,
+        "DT_mean_mae_s": 0.122828297937513,
+        "RT_mean_mae_s": 0.16248602964549277,
+        "C_mean_mae": 11.182479815618986
+      },
+      "source_grouped_separate_acceptance": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "source_grouped_noimage_metrics": {
+        "choice_jsd": 0.08676675009829457,
+        "accuracy_mae": 0.2600000000000015,
+        "DT_mean_mae_s": 0.07260599813340277,
+        "RT_mean_mae_s": 0.12655766576204264,
+        "C_mean_mae": 6.680532799188141
+      },
+      "source_grouped_better_than_noimage": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": false,
+        "RT_mean_mae_s": false,
+        "C_mean_mae": false
+      },
+      "subject_grouped_reference_metrics": {
+        "choice_jsd": 0.0737112926772492,
+        "accuracy_mae": 0.18499999999999997,
+        "DT_mean_mae_s": 0.10681691539864675,
+        "RT_mean_mae_s": 0.1488357568214009,
+        "C_mean_mae": 13.299154665950557
+      },
+      "subject_grouped_selected_metrics": {
+        "choice_jsd": 0.0728088015739148,
+        "accuracy_mae": 0.17766666666666667,
+        "DT_mean_mae_s": 0.10488588927509525,
+        "RT_mean_mae_s": 0.14530245767649613,
+        "C_mean_mae": 13.05902582049772
+      },
+      "confidence_C_MAE_by_map": {
+        "parametric": 11.182479815618986,
+        "histogram": 20.584146422600345
+      },
+      "response_frequencies_model": [
+        0.2733333333333334,
+        0.26,
+        0.4666666666666666,
+        0.0,
+        0.0
+      ],
+      "response_frequencies_human": [
+        0.2883333333333335,
+        0.34166666666666684,
+        0.3700000000000003,
+        0.0,
+        0.0
+      ],
+      "figure": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\staged_timescale_comparison_02\\3class_staged_pooled.png",
+        "sha256": "130c24b48f79c8b7557b9b84eaa2b9f4be28196bbd005980ce9d270dc5f34063"
+      }
+    },
+    "4class": {
+      "technical_eligibility": {
+        "staged-tau80": false,
+        "staged-wp155-tau140": false,
+        "staged-tau140": false,
+        "staged-wp155": false,
+        "staged-reference": true
+      },
+      "background_crossings": {
+        "staged-reference": 0,
+        "staged-wp155": 0,
+        "staged-tau80": 0,
+        "staged-tau140": 12,
+        "staged-wp155-tau140": 2
+      },
+      "preferred_controls": {
+        "staged-reference": {
+          "n": 16,
+          "unique_fraction": 0.875,
+          "preferred_accuracy": 0.875,
+          "recall": [
+            1.0,
+            0.5,
+            1.0,
+            1.0
+          ],
+          "eligible": true,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        },
+        "staged-wp155": {
+          "n": 16,
+          "unique_fraction": 0.0,
+          "preferred_accuracy": 0.0,
+          "recall": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "eligible": false,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        },
+        "staged-tau80": {
+          "n": 16,
+          "unique_fraction": 0.0,
+          "preferred_accuracy": 0.0,
+          "recall": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "eligible": false,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        },
+        "staged-tau140": {
+          "n": 16,
+          "unique_fraction": 1.0,
+          "preferred_accuracy": 0.875,
+          "recall": [
+            0.75,
+            0.75,
+            1.0,
+            1.0
+          ],
+          "eligible": true,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        },
+        "staged-wp155-tau140": {
+          "n": 16,
+          "unique_fraction": 1.0,
+          "preferred_accuracy": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "eligible": true,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        }
+      },
+      "selected_points_by_grouping": {
+        "source": {
+          "staged-reference": 5
+        },
+        "subject": {
+          "staged-reference": 5
+        }
+      },
+      "source_grouped_metrics": {
+        "choice_jsd": 0.09785107822337047,
+        "accuracy_mae": 0.15675000000000006,
+        "DT_mean_mae_s": 0.0918756442734001,
+        "RT_mean_mae_s": 0.1252962577154499,
+        "C_mean_mae": 8.806847162693865
+      },
+      "source_grouped_separate_acceptance": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "source_grouped_noimage_metrics": {
+        "choice_jsd": 0.3296922092415137,
+        "accuracy_mae": 0.5852499999999964,
+        "DT_mean_mae_s": 0.06618101417436285,
+        "RT_mean_mae_s": 0.11554925988679356,
+        "C_mean_mae": 6.514387693092233
+      },
+      "source_grouped_better_than_noimage": {
+        "choice_jsd": true,
+        "accuracy_mae": true,
+        "DT_mean_mae_s": false,
+        "RT_mean_mae_s": false,
+        "C_mean_mae": false
+      },
+      "subject_grouped_reference_metrics": {
+        "choice_jsd": 0.08545801151091253,
+        "accuracy_mae": 0.13575000000000007,
+        "DT_mean_mae_s": 0.16090953644788403,
+        "RT_mean_mae_s": 0.26500392375156423,
+        "C_mean_mae": 9.894814951529444
+      },
+      "subject_grouped_selected_metrics": {
+        "choice_jsd": 0.08545801151091253,
+        "accuracy_mae": 0.13575000000000007,
+        "DT_mean_mae_s": 0.16090953644788403,
+        "RT_mean_mae_s": 0.26500392375156423,
+        "C_mean_mae": 9.894814951529444
+      },
+      "confidence_C_MAE_by_map": {
+        "parametric": 8.806847162693865,
+        "histogram": 14.60516147784598
+      },
+      "response_frequencies_model": [
+        0.255,
+        0.265,
+        0.255,
+        0.225,
+        0.0,
+        0.0
+      ],
+      "response_frequencies_human": [
+        0.26525,
+        0.22375,
+        0.27425,
+        0.23675,
+        0.0,
+        0.0
+      ],
+      "figure": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\staged_timescale_comparison_02\\4class_staged_pooled.png",
+        "sha256": "8a52e8c45c72f155dc513fb30714794c90101aa7c0c214ad66337f6c0b52644d"
+      }
+    }
+  },
+  "goal_complete": false,
+  "independent_final_test": false,
+  "next_action": "Do not promote changed Wang parameters: all source-grouped folds select original parameters for both tasks. Forecast and register actual native repeat confirmation of the SAME current identity on all540/720 noisy stimuli before interpreting the remaining choice mismatch as a need for more SNN/circuit parameters. Do not repeat this five-point search unchanged.",
+  "caveats": [
+    "R1 subset150/200 images cannot replace full540/720 acceptance. All20 people retained per task.",
+    "Three-class joint point is selected only in subject-grouped validation on shared images; choiceJSD improves about1.2percent, not source-grouped improvement.",
+    "Four-class non-reference points fail prespecified technical gates. Controls must not be relaxed after inspecting fit.",
+    "Parametric confidence mapping outperforms histogram matching here; neither proves a neural confidence mechanism.",
+    "Pooled time/confidence similarities do not beat the no-image control on source-grouped data. R1 supplies no neural uncertainty estimate.",
+    "Validation is adaptive internal on this existing cohort. Different3/4class training histories remain a confound."
+  ]
+}

@@ -132,6 +132,34 @@ def test_nested_subset_progress_never_claims_liveness_or_final_fit(tmp_path):
     assert not row['human_fit_accepted'] and 'candidate' not in row
 
 
+def test_numerical_completion_requires_hash_bound_replay_and_keeps_original_failures(tmp_path):
+    import hashlib
+    digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+    base=tmp_path/'pooled_human_fit_20261101/new_fit';(base/'4class').mkdir(parents=True)
+    (base/'plan.json').write_text(json.dumps({'schema':'staged_pooled_fit_execution_plan_v1'}))
+    folds=[dict(grouping=g,fold=f,status='complete',calibrations=[dict(status='converged',confidence=k,roles=['selected','reference'])
+        for k in ('histogram','parametric')]) for g in ('source','subject') for f in range(5)]
+    folds[0]['status']='failed_calibrations';folds[0]['calibrations'][1]['status']='confidence_fit_failed'
+    result=base/'4class/result.json';result.write_text(json.dumps(dict(status='failed_calibrations',outer_folds=folds)))
+    ledger=base/'outer_ledger.json';ledger.write_text(json.dumps(dict(attempts=[dict(task='4class',result_sha256=digest(result))])))
+    recovery=base/'recovery.json';recovery.write_text(json.dumps(dict(status='complete',prior_ledger_sha256=digest(ledger),
+        cases=[dict(task='4class',case={'status':'converged'})])))
+    summary=base/'comparison.json';summary.write_text(json.dumps(dict(schema='staged_pooled_human_comparison_v1',status='complete',
+        binding=dict(ledger_path=str(ledger),ledger_sha256=digest(ledger),
+            numerical_continuation_path=str(recovery),numerical_continuation_sha256=digest(recovery)),
+        independent_arithmetic_review=dict(status='verified',all_required_views_verified=True,role_views_verified=80),
+        tasks={'4class':{g:{r:{k:{'all_required_folds_valid':True} for k in ('histogram','parametric')}
+            for r in ('selected','reference')} for g in ('source','subject')}})))
+    section={'staged_intrinsic':dict(local_fitting_output=str(base),local_fit_comparison=dict(path=str(summary),sha256=digest(summary)))}
+    row=next(r for r in watch.staged_pooled_progress(section,tmp_path) if r['task']=='4class')
+    assert row['fit_complete'] and row['independent_review_verified'] and not row['human_fit_accepted']
+    assert row['original_converged_calibrations']==19 and row['numerically_recovered_calibrations']==1
+    assert row['calibrations_complete']==20
+    recovery.write_text('{}')
+    row=next(r for r in watch.staged_pooled_progress(section,tmp_path) if r['task']=='4class')
+    assert not row['fit_complete'] and not row['independent_review_verified']
+
+
 def test_gpu_requires_fresh_measurement_of_exact_notebook_and_version(tmp_path):
     root=tmp_path/'repo';job,state=fixture(root,'active','yshahir')
     entry=dict(job=job,state_path=state)
