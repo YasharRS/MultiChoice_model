@@ -1,14 +1,14 @@
 {
   "schema": "research_experiment_register_v1",
   "phase": "20261031t201300z",
-  "snapshot_at": "2026-11-01T10:29:33.705443+00:00",
+  "snapshot_at": "2026-11-01T10:53:47.716159+00:00",
   "scope": "Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.",
   "goal_complete": false,
   "human_fit_accepted": false,
   "loss_direction": "Lower behavioral loss is better; visual classification accuracy is a separate diagnostic.",
   "storage": "Code and compact non-identifying result/provenance snapshots in Git; large checkpoints, caches, logs and human trial tables in hash-indexed local work archives.",
   "code": {
-    "repository_HEAD_before_snapshot_commit": "7180e72",
+    "repository_HEAD_before_snapshot_commit": "97d8a71",
     "source_files": [
       {
         "workspace_path": "Multichoice_model/tools/build_frozen_case_wang.py",
@@ -105,6 +105,16 @@
     ],
     "recent_changes": [
       {
+        "commit": "97d8a71",
+        "date": "2026-11-01T14:19:28+03:30",
+        "description": "Add source-bound four-case two-GPU feature comparison after paired Conv3 learning"
+      },
+      {
+        "commit": "49fcd1f",
+        "date": "2026-11-01T13:59:34+03:30",
+        "description": "Record completed intrinsic fits awaiting independent review and pinned learned sensory inputs"
+      },
+      {
         "commit": "7180e72",
         "date": "2026-11-01T13:56:54+03:30",
         "description": "Pin distinct surrogate and class-STDP checkpoints for a shared frozen feature comparison"
@@ -168,16 +178,6 @@
         "commit": "e3edcfc",
         "date": "2026-11-01T11:51:45+03:30",
         "description": "Prepare approved intrinsic Wang feasibility searches and show matched human fit status"
-      },
-      {
-        "commit": "9d94512",
-        "date": "2026-11-01T11:23:32+03:30",
-        "description": "Prepare exact causal readout dispatch for future native confirmation"
-      },
-      {
-        "commit": "52da46a",
-        "date": "2026-11-01T11:19:21+03:30",
-        "description": "Record pre-Wang evidence gains and finite-sampling limitations"
       }
     ]
   },
@@ -6485,6 +6485,1871 @@
       ]
     },
     {
+      "id": "control-intrinsic-human-CV-verified/3class",
+      "stage": "Full Wang / human comparison",
+      "method": "Historical880-policy parent plus8actual control-qualified intrinsic/gain cases;1336policies;5source+5subject outer folds,3inner folds",
+      "status": "independently_verified_internal_R1",
+      "results": {
+        "aggregate": {
+          "reference": {
+            "total": 0.21474571393159544,
+            "choice_jsd": 0.23886073586329798,
+            "DT_quantile": 0.3234157895047589,
+            "RT_quantile": 0.22417719606610778,
+            "time_quantile": 0.2737964927854334,
+            "confidence_quantile": 0.13157991314605502
+          },
+          "selected": {
+            "total": 0.1995999038530119,
+            "choice_jsd": 0.18193151609885672,
+            "DT_quantile": 0.3349210652412762,
+            "RT_quantile": 0.22415554446291153,
+            "time_quantile": 0.27953830485209386,
+            "confidence_quantile": 0.1373298906080852
+          }
+        },
+        "noise_only_null": {
+          "total": 0.15147137985493697,
+          "choice_jsd": 0.07215618304337142,
+          "DT_quantile": 0.32153316356237804,
+          "RT_quantile": 0.22146469421996504,
+          "time_quantile": 0.27149892889117155,
+          "confidence_quantile": 0.11075902763026794
+        },
+        "within_human_bounds": {
+          "choice_jsd": false,
+          "time_quantile": true,
+          "confidence_quantile": true
+        },
+        "registered_human_bounds": {
+          "total": 0.1868784301509155,
+          "choice_jsd": 0.019808330606205845,
+          "DT_quantile": 0.5038333220304844,
+          "RT_quantile": 0.36018904608875,
+          "time_quantile": 0.42505461948853723,
+          "confidence_quantile": 0.1516076927992492
+        },
+        "selected_minus_reference": {
+          "total": -0.015145810078583538,
+          "choice_jsd": -0.05692921976444126,
+          "DT_quantile": 0.011505275736517273,
+          "RT_quantile": -2.1651603196254365e-05,
+          "time_quantile": 0.005741812066660468,
+          "confidence_quantile": 0.005749977462030181
+        },
+        "coverage": {
+          "subjects": 20,
+          "covered_human_trials": 3000,
+          "full_human_trials": 10800,
+          "sources": 30,
+          "sources_per_class": 10,
+          "noisy_images": 150,
+          "native_repeats_per_image": 1,
+          "physical_candidates": 24,
+          "readout_views": 1336,
+          "noisy_paths_per_candidate": 150,
+          "full_stimulus_evaluation": false,
+          "views_are_not_neural_repetitions": true,
+          "note": "Adaptive internalR1 screen on the same sources: original880 policies preserved plus8 independently simulated intrinsic/gain cases x57 policies. Coordinate feasibility used controls only. Human selection stays nested. Not full-stimulus or independent final acceptance.",
+          "base_readout_views": 880,
+          "gap_integral_views": 384,
+          "control_qualified_image_views": 456,
+          "additional_verified_native_paths": 1520,
+          "new_simulations_during_derivation": 0
+        },
+        "heldout_patterns": {
+          "reference": {
+            "accuracy": 0.41333333333333333,
+            "unique_fraction": 0.9333333333333333,
+            "recall": [
+              0.34,
+              0.28,
+              0.62
+            ],
+            "response_frequencies": [
+              0.20666666666666667,
+              0.16666666666666666,
+              0.56,
+              0.04,
+              0.02666666666666667
+            ],
+            "image_relationships": {
+              "accuracy": {
+                "status": "estimated",
+                "n": 140,
+                "rho": 0.10334504278084344
+              },
+              "DT": {
+                "status": "estimated",
+                "n": 140,
+                "rho": -0.08179558123077568
+              },
+              "RT": {
+                "status": "estimated",
+                "n": 140,
+                "rho": -0.10049844607331458
+              },
+              "C": {
+                "status": "estimated",
+                "n": 140,
+                "rho": 0.06769587369617984
+              },
+              "C_within_class_noise": {
+                "status": "estimated",
+                "n": 140,
+                "rho": -0.049349456604928836
+              },
+              "confidence_time": {
+                "human": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 140,
+                    "rho": -0.6872143622488028
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 140,
+                    "rho": -0.5697710524589448
+                  }
+                },
+                "model": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 140,
+                    "rho": -0.06816298435897974
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 140,
+                    "rho": -0.1962022547012576
+                  }
+                }
+              }
+            }
+          },
+          "selected": {
+            "accuracy": 0.5533333333333333,
+            "unique_fraction": 0.9866666666666667,
+            "recall": [
+              0.28,
+              0.56,
+              0.82
+            ],
+            "response_frequencies": [
+              0.14,
+              0.3,
+              0.5466666666666666,
+              0.0,
+              0.013333333333333334
+            ],
+            "image_relationships": {
+              "accuracy": {
+                "status": "estimated",
+                "n": 148,
+                "rho": 0.25543175128053414
+              },
+              "DT": {
+                "status": "estimated",
+                "n": 148,
+                "rho": -0.0720544773574554
+              },
+              "RT": {
+                "status": "estimated",
+                "n": 148,
+                "rho": 0.15660105721958037
+              },
+              "C": {
+                "status": "estimated",
+                "n": 148,
+                "rho": 0.20699867104469213
+              },
+              "C_within_class_noise": {
+                "status": "estimated",
+                "n": 148,
+                "rho": 0.14671814671814673
+              },
+              "confidence_time": {
+                "human": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 148,
+                    "rho": -0.6865997623428114
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 148,
+                    "rho": -0.5902708625623295
+                  }
+                },
+                "model": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 148,
+                    "rho": -0.3172256328415386
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 148,
+                    "rho": -0.03487551124081602
+                  }
+                }
+              }
+            }
+          }
+        },
+        "confusion_counts": {
+          "human": [
+            [
+              511,
+              227,
+              262,
+              0,
+              0
+            ],
+            [
+              183,
+              582,
+              235,
+              0,
+              0
+            ],
+            [
+              179,
+              197,
+              624,
+              0,
+              0
+            ]
+          ],
+          "reference": [
+            [
+              17,
+              3,
+              29,
+              1,
+              0
+            ],
+            [
+              7,
+              14,
+              24,
+              3,
+              2
+            ],
+            [
+              7,
+              8,
+              31,
+              2,
+              2
+            ]
+          ],
+          "selected": [
+            [
+              14,
+              14,
+              21,
+              0,
+              1
+            ],
+            [
+              2,
+              28,
+              20,
+              0,
+              0
+            ],
+            [
+              5,
+              3,
+              41,
+              0,
+              1
+            ]
+          ]
+        },
+        "curves": {
+          "reference": [
+            {
+              "noise_level": 0.68,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 27,
+              "human": {
+                "accuracy": 0.7016666666666667,
+                "DT": 0.6088359758323109,
+                "RT": 1.5113111340017136,
+                "C": 77.57540214971594
+              },
+              "model": {
+                "accuracy": 0.36666666666666664,
+                "DT": 0.691378609406094,
+                "RT": 1.6423425912206258,
+                "C": 68.76937788563909
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": false,
+              "human_n": 179,
+              "native_n": 19,
+              "unique_n": 16,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7145677999999509,
+                "RT": 1.7192292765369852,
+                "C": 65.49065685648239
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.7090075748168592,
+                "RT": 1.6606771309187192,
+                "C": 67.30658942909099
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": true,
+              "human_n": 421,
+              "native_n": 11,
+              "unique_n": 11,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5638811147254046,
+                "RT": 1.422908883375078,
+                "C": 82.71357176370361
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6657364778995268,
+                "RT": 1.6156741698415813,
+                "C": 70.89707018607271
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 28,
+              "human": {
+                "accuracy": 0.6483333333333333,
+                "DT": 0.6452653030013589,
+                "RT": 1.565359217000753,
+                "C": 75.43136040222971
+              },
+              "model": {
+                "accuracy": 0.4666666666666667,
+                "DT": 0.6667264624022068,
+                "RT": 1.618854682206464,
+                "C": 66.22562113384664
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": false,
+              "human_n": 211,
+              "native_n": 16,
+              "unique_n": 14,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7981473000020683,
+                "RT": 1.848609419430558,
+                "C": 65.92502964059369
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6731643610476098,
+                "RT": 1.615467321534911,
+                "C": 64.42450573612062
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": true,
+              "human_n": 389,
+              "native_n": 14,
+              "unique_n": 14,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5623395925459611,
+                "RT": 1.411719647045255,
+                "C": 80.5877506096981
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.660288563756804,
+                "RT": 1.6222420428780173,
+                "C": 68.02673653157268
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 28,
+              "human": {
+                "accuracy": 0.605,
+                "DT": 0.6611292270003176,
+                "RT": 1.5639913020015672,
+                "C": 71.1742552977895
+              },
+              "model": {
+                "accuracy": 0.43333333333333335,
+                "DT": 0.664300304551982,
+                "RT": 1.6167695905919157,
+                "C": 67.41591250585823
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": false,
+              "human_n": 237,
+              "native_n": 17,
+              "unique_n": 15,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7684549540107973,
+                "RT": 1.748030934178565,
+                "C": 61.36934825506716
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6593875403495181,
+                "RT": 1.60947866528492,
+                "C": 66.65310740617666
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": true,
+              "human_n": 363,
+              "native_n": 13,
+              "unique_n": 13,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5910570581257069,
+                "RT": 1.4438331950430316,
+                "C": 77.57580617692226
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6699688786317484,
+                "RT": 1.6251821967153717,
+                "C": 68.29607223626004
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 28,
+              "human": {
+                "accuracy": 0.4683333333333333,
+                "DT": 0.6887174529995086,
+                "RT": 1.6310965511660944,
+                "C": 61.460771957087864
+              },
+              "model": {
+                "accuracy": 0.5,
+                "DT": 0.6677741100512572,
+                "RT": 1.6230612135861116,
+                "C": 63.24354746618483
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": false,
+              "human_n": 319,
+              "native_n": 15,
+              "unique_n": 13,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7255879978032238,
+                "RT": 1.6875113222556606,
+                "C": 53.78216496750616
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6748607386905239,
+                "RT": 1.6263062692765118,
+                "C": 58.95126387338851
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": true,
+              "human_n": 281,
+              "native_n": 15,
+              "unique_n": 15,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.6468608558735829,
+                "RT": 1.5670527362992914,
+                "C": 70.177767080492
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6616323652305597,
+                "RT": 1.6202488319877648,
+                "C": 66.96352657994164
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 29,
+              "human": {
+                "accuracy": 0.43833333333333335,
+                "DT": 0.7501779569992305,
+                "RT": 1.7027985336653146,
+                "C": 47.08036091455169
+              },
+              "model": {
+                "accuracy": 0.3,
+                "DT": 0.6634557019127756,
+                "RT": 1.6157791803436916,
+                "C": 65.60141799013873
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": false,
+              "human_n": 337,
+              "native_n": 21,
+              "unique_n": 20,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7779223664660149,
+                "RT": 1.7517898949530386,
+                "C": 42.27448169237143
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6622193272832668,
+                "RT": 1.6133450917711638,
+                "C": 66.05678229831503
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": true,
+              "human_n": 263,
+              "native_n": 9,
+              "unique_n": 9,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.714627135743313,
+                "RT": 1.640022530798535,
+                "C": 53.23846470875223
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6662032010894625,
+                "RT": 1.62118826606042,
+                "C": 64.5894973053025
+              }
+            }
+          ],
+          "selected": [
+            {
+              "noise_level": 0.68,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 30,
+              "human": {
+                "accuracy": 0.7016666666666667,
+                "DT": 0.6088359758323109,
+                "RT": 1.5113111340017136,
+                "C": 77.57540214971594
+              },
+              "model": {
+                "accuracy": 0.5666666666666667,
+                "DT": 0.674785740644243,
+                "RT": 1.582410896120001,
+                "C": 68.25441523360603
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": false,
+              "human_n": 179,
+              "native_n": 13,
+              "unique_n": 13,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7145677999999509,
+                "RT": 1.7192292765369852,
+                "C": 65.49065685648239
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6786601440512045,
+                "RT": 1.578948828225388,
+                "C": 58.693038400474066
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": true,
+              "human_n": 421,
+              "native_n": 17,
+              "unique_n": 17,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5638811147254046,
+                "RT": 1.422908883375078,
+                "C": 82.71357176370361
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6718229615683308,
+                "RT": 1.5850583598041177,
+                "C": 75.56605634129515
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 30,
+              "human": {
+                "accuracy": 0.6483333333333333,
+                "DT": 0.6452653030013589,
+                "RT": 1.565359217000753,
+                "C": 75.43136040222971
+              },
+              "model": {
+                "accuracy": 0.6,
+                "DT": 0.682186897349548,
+                "RT": 1.5898120528253061,
+                "C": 72.54650319749653
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": false,
+              "human_n": 211,
+              "native_n": 12,
+              "unique_n": 12,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7981473000020683,
+                "RT": 1.848609419430558,
+                "C": 65.92502964059369
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6763713023996422,
+                "RT": 1.59017117968674,
+                "C": 68.14637201201992
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": true,
+              "human_n": 389,
+              "native_n": 18,
+              "unique_n": 18,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5623395925459611,
+                "RT": 1.411719647045255,
+                "C": 80.5877506096981
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6860639606494853,
+                "RT": 1.5895726349176846,
+                "C": 75.47992398781426
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 30,
+              "human": {
+                "accuracy": 0.605,
+                "DT": 0.6611292270003176,
+                "RT": 1.5639913020015672,
+                "C": 71.1742552977895
+              },
+              "model": {
+                "accuracy": 0.5666666666666667,
+                "DT": 0.6862399281722708,
+                "RT": 1.5938650836480293,
+                "C": 69.38082296439894
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": false,
+              "human_n": 237,
+              "native_n": 13,
+              "unique_n": 13,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7684549540107973,
+                "RT": 1.748030934178565,
+                "C": 61.36934825506716
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.7018586963549847,
+                "RT": 1.6076848965546633,
+                "C": 59.37246576482158
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": true,
+              "human_n": 363,
+              "native_n": 17,
+              "unique_n": 17,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5910570581257069,
+                "RT": 1.4438331950430316,
+                "C": 77.57580617692226
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6742961642678422,
+                "RT": 1.5832969914253092,
+                "C": 77.03427258760517
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 28,
+              "human": {
+                "accuracy": 0.4683333333333333,
+                "DT": 0.6887174529995086,
+                "RT": 1.6310965511660944,
+                "C": 61.460771957087864
+              },
+              "model": {
+                "accuracy": 0.4666666666666667,
+                "DT": 0.6829674658061732,
+                "RT": 1.5917011472288192,
+                "C": 71.6217392525731
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": false,
+              "human_n": 319,
+              "native_n": 16,
+              "unique_n": 14,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7255879978032238,
+                "RT": 1.6875113222556606,
+                "C": 53.78216496750616
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6727286820708727,
+                "RT": 1.5812627673211235,
+                "C": 68.18061957988145
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": true,
+              "human_n": 281,
+              "native_n": 14,
+              "unique_n": 14,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.6468608558735829,
+                "RT": 1.5670527362992914,
+                "C": 70.177767080492
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6932062495414735,
+                "RT": 1.6021395271365153,
+                "C": 75.06285892526473
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": null,
+              "human_n": 600,
+              "native_n": 30,
+              "unique_n": 30,
+              "human": {
+                "accuracy": 0.43833333333333335,
+                "DT": 0.7501779569992305,
+                "RT": 1.7027985336653146,
+                "C": 47.08036091455169
+              },
+              "model": {
+                "accuracy": 0.5666666666666667,
+                "DT": 0.6832844843240948,
+                "RT": 1.590909639799853,
+                "C": 64.32590796892715
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": false,
+              "human_n": 337,
+              "native_n": 13,
+              "unique_n": 13,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.7779223664660149,
+                "RT": 1.7517898949530386,
+                "C": 42.27448169237143
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6766970131147809,
+                "RT": 1.5744971438144133,
+                "C": 61.576610698444455
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": true,
+              "human_n": 263,
+              "native_n": 17,
+              "unique_n": 17,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.714627135743313,
+                "RT": 1.640022530798535,
+                "C": 53.23846470875223
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6883219623076873,
+                "RT": 1.6034603720240133,
+                "C": 66.42831176400217
+              }
+            }
+          ]
+        },
+        "native_repeats_per_image": 1,
+        "full_human_fit_acceptance_met": false,
+        "interpretation": "Conditional adaptive nestedR1 screen: preserved880 policies plus8 actual intrinsic/gain cases x57 policies on the same noisy sources. Coordinates qualified only by controls; SNN/input/intrinsic/readout/confidence selection remains inside outer TRAIN. All20 subjects contribute to internal source/subject CV. Same seven observer parameters and losses. One neural path/image and subset coverage cannot establish full human-fit acceptance. Native time is not DT/RT.",
+        "selected_minus_null": {
+          "total": 0.048128523998074935,
+          "choice_jsd": 0.1097753330554853,
+          "time_quantile": 0.008039375960922301,
+          "confidence_quantile": 0.02657086297781726
+        },
+        "selected_case_outer_fold_counts": {
+          "original": 4,
+          "trained": 5,
+          "physical_initial": 1
+        },
+        "task": "3class",
+        "figures": {
+          "confusion.png": {
+            "sha256": "a3e219e57fe0cebf911330e5e7eaaf2a3d3448a43f8215c2bbbffa2aa7f76fb8",
+            "bytes": 89415
+          },
+          "confusion.svg": {
+            "sha256": "d0e567ba86cab0503928982fe0be438ea11858cdfedb573eb8d4a563e1ffe8fa",
+            "bytes": 38390
+          },
+          "human_comparison.png": {
+            "sha256": "3e1c6981c1376bf563afdbd5855cb970e1ece98b1f7e53fee2d32f5f6b2a04fd",
+            "bytes": 196908
+          },
+          "human_comparison.svg": {
+            "sha256": "81dac9d6cd3a78c7cac4ecfc48aec34ecbbdc216564ebfd355037d7da2b5f6e3",
+            "bytes": 55613
+          }
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/review_3class_01/comparison.json",
+          "sha256": "bec94df2c356fbd52cdcbe2cfa2266fa1cb29bba7ca5ac15d4b1753c0d6ef565"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_3class/result.json",
+          "sha256": "5c4f7cebb4414785648e572fa440ad487b8ef1ce506a71d6a5b5ed9a48ab0487"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/bank_3class/manifest.json",
+          "sha256": "e9af03480183215f6e73167fc310a66ad552a57a4709d924586d340f1eadb861"
+        }
+      ],
+      "limitations": [
+        "R1 and150/200noisy images are screening coverage, not full-stimulus or new-population acceptance.",
+        "Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.",
+        "Selected settings may vary by outer fold. Full human-fit acceptance remains false."
+      ]
+    },
+    {
+      "id": "control-intrinsic-human-CV-verified/4class",
+      "stage": "Full Wang / human comparison",
+      "method": "Historical880-policy parent plus8actual control-qualified intrinsic/gain cases;1336policies;5source+5subject outer folds,3inner folds",
+      "status": "independently_verified_internal_R1",
+      "results": {
+        "aggregate": {
+          "reference": {
+            "total": 0.28385281977171056,
+            "choice_jsd": 0.163601957821143,
+            "DT_quantile": 0.4932618617319866,
+            "RT_quantile": 0.49502046366396557,
+            "time_quantile": 0.4941411626979762,
+            "confidence_quantile": 0.1938153387960126
+          },
+          "selected": {
+            "total": 0.2762932107038808,
+            "choice_jsd": 0.11260262805255827,
+            "DT_quantile": 0.5118177304515513,
+            "RT_quantile": 0.48458222209358437,
+            "time_quantile": 0.4981999762725679,
+            "confidence_quantile": 0.21807702778651628
+          }
+        },
+        "noise_only_null": {
+          "total": 0.35651477010908605,
+          "choice_jsd": 0.3379829487566005,
+          "DT_quantile": 0.5672901540663178,
+          "RT_quantile": 0.5381721426430772,
+          "time_quantile": 0.5527311483546974,
+          "confidence_quantile": 0.17883021321596
+        },
+        "within_human_bounds": {
+          "choice_jsd": false,
+          "time_quantile": false,
+          "confidence_quantile": false
+        },
+        "registered_human_bounds": {
+          "total": 0.20038522758476565,
+          "choice_jsd": 0.02573401211857151,
+          "DT_quantile": 0.5288032523571718,
+          "RT_quantile": 0.42436490293554074,
+          "time_quantile": 0.45050131956439154,
+          "confidence_quantile": 0.16164862819066705
+        },
+        "selected_minus_reference": {
+          "total": -0.0075596090678297645,
+          "choice_jsd": -0.050999329768584734,
+          "DT_quantile": 0.018555868719564717,
+          "RT_quantile": -0.010438241570381201,
+          "time_quantile": 0.004058813574591702,
+          "confidence_quantile": 0.024261688990503683
+        },
+        "coverage": {
+          "subjects": 20,
+          "covered_human_trials": 4000,
+          "full_human_trials": 14400,
+          "sources": 40,
+          "sources_per_class": 10,
+          "noisy_images": 200,
+          "native_repeats_per_image": 1,
+          "physical_candidates": 24,
+          "readout_views": 1336,
+          "noisy_paths_per_candidate": 200,
+          "full_stimulus_evaluation": false,
+          "views_are_not_neural_repetitions": true,
+          "note": "Adaptive internalR1 screen on the same sources: original880 policies preserved plus8 independently simulated intrinsic/gain cases x57 policies. Coordinate feasibility used controls only. Human selection stays nested. Not full-stimulus or independent final acceptance.",
+          "base_readout_views": 880,
+          "gap_integral_views": 384,
+          "control_qualified_image_views": 456,
+          "additional_verified_native_paths": 1920,
+          "new_simulations_during_derivation": 0
+        },
+        "heldout_patterns": {
+          "reference": {
+            "accuracy": 0.72,
+            "unique_fraction": 0.96,
+            "recall": [
+              0.52,
+              0.8,
+              0.92,
+              0.64
+            ],
+            "response_frequencies": [
+              0.165,
+              0.305,
+              0.31,
+              0.18,
+              0.0,
+              0.04
+            ],
+            "image_relationships": {
+              "accuracy": {
+                "status": "estimated",
+                "n": 192,
+                "rho": 0.21016611352626843
+              },
+              "DT": {
+                "status": "estimated",
+                "n": 192,
+                "rho": -0.03800479835585084
+              },
+              "RT": {
+                "status": "estimated",
+                "n": 192,
+                "rho": -0.015735278221265785
+              },
+              "C": {
+                "status": "estimated",
+                "n": 192,
+                "rho": 0.2169469426805099
+              },
+              "C_within_class_noise": {
+                "status": "estimated",
+                "n": 192,
+                "rho": 0.1414646800314679
+              },
+              "confidence_time": {
+                "human": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 192,
+                    "rho": -0.7793841385671271
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 192,
+                    "rho": -0.7553322437132085
+                  }
+                },
+                "model": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 192,
+                    "rho": -0.43347505578395656
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 192,
+                    "rho": -0.4384095823457798
+                  }
+                }
+              }
+            }
+          },
+          "selected": {
+            "accuracy": 0.86,
+            "unique_fraction": 1.0,
+            "recall": [
+              0.76,
+              0.88,
+              0.94,
+              0.86
+            ],
+            "response_frequencies": [
+              0.195,
+              0.31,
+              0.26,
+              0.235,
+              0.0,
+              0.0
+            ],
+            "image_relationships": {
+              "accuracy": {
+                "status": "estimated",
+                "n": 200,
+                "rho": 0.11870000277226445
+              },
+              "DT": {
+                "status": "estimated",
+                "n": 200,
+                "rho": 0.2072198481864025
+              },
+              "RT": {
+                "status": "estimated",
+                "n": 200,
+                "rho": 0.1771142947220942
+              },
+              "C": {
+                "status": "estimated",
+                "n": 200,
+                "rho": 0.14393042210436668
+              },
+              "C_within_class_noise": {
+                "status": "estimated",
+                "n": 200,
+                "rho": 0.05103727593189831
+              },
+              "confidence_time": {
+                "human": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 200,
+                    "rho": -0.789081227030676
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 200,
+                    "rho": -0.7603525088127204
+                  }
+                },
+                "model": {
+                  "DT": {
+                    "status": "estimated",
+                    "n": 200,
+                    "rho": -0.4654448342663953
+                  },
+                  "RT": {
+                    "status": "estimated",
+                    "n": 200,
+                    "rho": -0.37967326433366044
+                  }
+                }
+              }
+            }
+          }
+        },
+        "confusion_counts": {
+          "human": [
+            [
+              902,
+              30,
+              46,
+              22,
+              0,
+              0
+            ],
+            [
+              64,
+              795,
+              81,
+              60,
+              0,
+              0
+            ],
+            [
+              49,
+              43,
+              858,
+              50,
+              0,
+              0
+            ],
+            [
+              29,
+              39,
+              130,
+              802,
+              0,
+              0
+            ]
+          ],
+          "reference": [
+            [
+              26,
+              9,
+              10,
+              2,
+              0,
+              3
+            ],
+            [
+              4,
+              40,
+              1,
+              1,
+              0,
+              4
+            ],
+            [
+              1,
+              2,
+              46,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              10,
+              5,
+              32,
+              0,
+              1
+            ]
+          ],
+          "selected": [
+            [
+              38,
+              9,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              44,
+              5,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              47,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              43,
+              0,
+              0
+            ]
+          ]
+        },
+        "curves": {
+          "reference": [
+            {
+              "noise_level": 0.68,
+              "correct": null,
+              "human_n": 800,
+              "native_n": 40,
+              "unique_n": 39,
+              "human": {
+                "accuracy": 0.9475,
+                "DT": 0.4711023791245266,
+                "RT": 1.2968053915491402,
+                "C": 82.98568738785936
+              },
+              "model": {
+                "accuracy": 0.85,
+                "DT": 0.6071335488886439,
+                "RT": 1.5391814538528077,
+                "C": 65.24934180491458
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": false,
+              "human_n": 42,
+              "native_n": 6,
+              "unique_n": 5,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.874306775767677,
+                "RT": 2.1031349741777356,
+                "C": 60.03151695722123
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.7043687255150313,
+                "RT": 1.63751934833501,
+                "C": 63.79977188783496
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": true,
+              "human_n": 758,
+              "native_n": 34,
+              "unique_n": 34,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.4487612384134286,
+                "RT": 1.252127499107978,
+                "C": 84.25755435103457
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.5928342582082929,
+                "RT": 1.5247199987818956,
+                "C": 65.46251385154393
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": null,
+              "human_n": 800,
+              "native_n": 40,
+              "unique_n": 38,
+              "human": {
+                "accuracy": 0.90375,
+                "DT": 0.5080945385293062,
+                "RT": 1.3536910968368574,
+                "C": 81.45730231100438
+              },
+              "model": {
+                "accuracy": 0.775,
+                "DT": 0.6277143516709721,
+                "RT": 1.562531304344551,
+                "C": 63.94640988382189
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": false,
+              "human_n": 77,
+              "native_n": 9,
+              "unique_n": 7,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 1.0346229062611407,
+                "RT": 2.240420516507919,
+                "C": 45.58344483119173
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.8473959835535139,
+                "RT": 1.794727800921388,
+                "C": 60.65036788839599
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": true,
+              "human_n": 723,
+              "native_n": 31,
+              "unique_n": 31,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.4520189032383639,
+                "RT": 1.2592538004126919,
+                "C": 85.2778929416345
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.5781088218910433,
+                "RT": 1.510099837375588,
+                "C": 64.69067743117614
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": null,
+              "human_n": 800,
+              "native_n": 40,
+              "unique_n": 39,
+              "human": {
+                "accuracy": 0.87,
+                "DT": 0.5519207181092263,
+                "RT": 1.420148983672991,
+                "C": 77.14785461982208
+              },
+              "model": {
+                "accuracy": 0.825,
+                "DT": 0.6190791829496352,
+                "RT": 1.5528461445656405,
+                "C": 65.2694750603003
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": false,
+              "human_n": 104,
+              "native_n": 7,
+              "unique_n": 6,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.9283426149490791,
+                "RT": 2.219031788173287,
+                "C": 45.000702646123486
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6702261030051962,
+                "RT": 1.6224984682452128,
+                "C": 59.99134775496022
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": true,
+              "human_n": 696,
+              "native_n": 33,
+              "unique_n": 33,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.49567376800671953,
+                "RT": 1.3007756910465103,
+                "C": 81.95145204117935
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.6097797429395331,
+                "RT": 1.540182085714809,
+                "C": 66.22913457036212
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": null,
+              "human_n": 800,
+              "native_n": 40,
+              "unique_n": 37,
+              "human": {
+                "accuracy": 0.81875,
+                "DT": 0.5725926503088722,
+                "RT": 1.4774089235763643,
+                "C": 72.7375267179124
+              },
+              "model": {
+                "accuracy": 0.7,
+                "DT": 0.5757278047320764,
+                "RT": 1.5110076877445358,
+                "C": 62.477953006301334
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": false,
+              "human_n": 145,
+              "native_n": 12,
+              "unique_n": 9,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.9480284771187496,
+                "RT": 2.127358674932102,
+                "C": 39.67890003420982
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6069414055585749,
+                "RT": 1.5366369859315117,
+                "C": 63.572048211678975
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": true,
+              "human_n": 655,
+              "native_n": 28,
+              "unique_n": 28,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.48948090238912834,
+                "RT": 1.3335269175510485,
+                "C": 80.05584865552593
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.5656948616092734,
+                "RT": 1.502769699041579,
+                "C": 62.12627954742995
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": null,
+              "human_n": 800,
+              "native_n": 40,
+              "unique_n": 39,
+              "human": {
+                "accuracy": 0.65625,
+                "DT": 0.6740399148926554,
+                "RT": 1.6155355612917601,
+                "C": 59.23241208025478
+              },
+              "model": {
+                "accuracy": 0.45,
+                "DT": 0.5689380647745629,
+                "RT": 1.5009859697387267,
+                "C": 59.47755327661353
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": false,
+              "human_n": 275,
+              "native_n": 22,
+              "unique_n": 21,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.8474194189111548,
+                "RT": 1.919210511957487,
+                "C": 41.703012657502455
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.5758456654904458,
+                "RT": 1.5041826261939077,
+                "C": 55.57249379144621
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": true,
+              "human_n": 525,
+              "native_n": 18,
+              "unique_n": 18,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5832220794543937,
+                "RT": 1.4564677299906652,
+                "C": 68.41447844455361
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.5608791972726996,
+                "RT": 1.497256537207682,
+                "C": 64.03345600930872
+              }
+            }
+          ],
+          "selected": [
+            {
+              "noise_level": 0.68,
+              "correct": null,
+              "human_n": 800,
+              "native_n": 40,
+              "unique_n": 40,
+              "human": {
+                "accuracy": 0.9475,
+                "DT": 0.4711023791245266,
+                "RT": 1.2968053915491402,
+                "C": 82.98568738785936
+              },
+              "model": {
+                "accuracy": 0.925,
+                "DT": 0.5792497335094711,
+                "RT": 1.39809142886789,
+                "C": 78.40504408516522
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": false,
+              "human_n": 42,
+              "native_n": 3,
+              "unique_n": 3,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.874306775767677,
+                "RT": 2.1031349741777356,
+                "C": 60.03151695722123
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6455813753611576,
+                "RT": 1.4175101419873772,
+                "C": 64.93905125194159
+              }
+            },
+            {
+              "noise_level": 0.68,
+              "correct": true,
+              "human_n": 758,
+              "native_n": 37,
+              "unique_n": 37,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.4487612384134286,
+                "RT": 1.252127499107978,
+                "C": 84.25755435103457
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.5738714922782534,
+                "RT": 1.3965169386149587,
+                "C": 79.49688134191308
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": null,
+              "human_n": 800,
+              "native_n": 40,
+              "unique_n": 40,
+              "human": {
+                "accuracy": 0.90375,
+                "DT": 0.5080945385293062,
+                "RT": 1.3536910968368574,
+                "C": 81.45730231100438
+              },
+              "model": {
+                "accuracy": 0.875,
+                "DT": 0.5586595432473302,
+                "RT": 1.3775012386057495,
+                "C": 75.67178210847075
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": false,
+              "human_n": 77,
+              "native_n": 5,
+              "unique_n": 5,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 1.0346229062611407,
+                "RT": 2.240420516507919,
+                "C": 45.58344483119173
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.5731041785424911,
+                "RT": 1.36661058039051,
+                "C": 63.42275714315249
+              }
+            },
+            {
+              "noise_level": 0.74,
+              "correct": true,
+              "human_n": 723,
+              "native_n": 35,
+              "unique_n": 35,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.4520189032383639,
+                "RT": 1.2592538004126919,
+                "C": 85.2778929416345
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.5565960239194502,
+                "RT": 1.379057046922212,
+                "C": 77.42164281780195
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": null,
+              "human_n": 800,
+              "native_n": 40,
+              "unique_n": 40,
+              "human": {
+                "accuracy": 0.87,
+                "DT": 0.5519207181092263,
+                "RT": 1.420148983672991,
+                "C": 77.14785461982208
+              },
+              "model": {
+                "accuracy": 0.875,
+                "DT": 0.5656396981593863,
+                "RT": 1.3844813935178053,
+                "C": 74.33234370934281
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": false,
+              "human_n": 104,
+              "native_n": 5,
+              "unique_n": 5,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.9283426149490791,
+                "RT": 2.219031788173287,
+                "C": 45.000702646123486
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.5787901547648342,
+                "RT": 1.3549901837427125,
+                "C": 52.869109034927284
+              }
+            },
+            {
+              "noise_level": 0.8,
+              "correct": true,
+              "human_n": 696,
+              "native_n": 35,
+              "unique_n": 35,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.49567376800671953,
+                "RT": 1.3007756910465103,
+                "C": 81.95145204117935
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.5637610615014651,
+                "RT": 1.3886944234856755,
+                "C": 77.39852009140218
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": null,
+              "human_n": 800,
+              "native_n": 40,
+              "unique_n": 40,
+              "human": {
+                "accuracy": 0.81875,
+                "DT": 0.5725926503088722,
+                "RT": 1.4774089235763643,
+                "C": 72.7375267179124
+              },
+              "model": {
+                "accuracy": 0.85,
+                "DT": 0.5856220159268174,
+                "RT": 1.4044637112852363,
+                "C": 75.68275770162153
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": false,
+              "human_n": 145,
+              "native_n": 6,
+              "unique_n": 6,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.9480284771187496,
+                "RT": 2.127358674932102,
+                "C": 39.67890003420982
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.5538816030706216,
+                "RT": 1.3293697549898902,
+                "C": 70.92026509612441
+              }
+            },
+            {
+              "noise_level": 0.86,
+              "correct": true,
+              "human_n": 655,
+              "native_n": 34,
+              "unique_n": 34,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.48948090238912834,
+                "RT": 1.3335269175510485,
+                "C": 80.05584865552593
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.5912232652543814,
+                "RT": 1.4177155859255917,
+                "C": 76.52319757317983
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": null,
+              "human_n": 800,
+              "native_n": 40,
+              "unique_n": 40,
+              "human": {
+                "accuracy": 0.65625,
+                "DT": 0.6740399148926554,
+                "RT": 1.6155355612917601,
+                "C": 59.23241208025478
+              },
+              "model": {
+                "accuracy": 0.775,
+                "DT": 0.7079142819949942,
+                "RT": 1.5267559773534132,
+                "C": 69.0639987320399
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": false,
+              "human_n": 275,
+              "native_n": 9,
+              "unique_n": 9,
+              "human": {
+                "accuracy": 0.0,
+                "DT": 0.8474194189111548,
+                "RT": 1.919210511957487,
+                "C": 41.703012657502455
+              },
+              "model": {
+                "accuracy": 0.0,
+                "DT": 0.6942868924821475,
+                "RT": 1.4850757966907393,
+                "C": 57.40002172967283
+              }
+            },
+            {
+              "noise_level": 0.92,
+              "correct": true,
+              "human_n": 525,
+              "native_n": 31,
+              "unique_n": 31,
+              "human": {
+                "accuracy": 1.0,
+                "DT": 0.5832220794543937,
+                "RT": 1.4564677299906652,
+                "C": 68.41447844455361
+              },
+              "model": {
+                "accuracy": 1.0,
+                "DT": 0.7118706208858206,
+                "RT": 1.5388566749651575,
+                "C": 72.45031463595292
+              }
+            }
+          ]
+        },
+        "native_repeats_per_image": 1,
+        "full_human_fit_acceptance_met": false,
+        "interpretation": "Conditional adaptive nestedR1 screen: preserved880 policies plus8 actual intrinsic/gain cases x57 policies on the same noisy sources. Coordinates qualified only by controls; SNN/input/intrinsic/readout/confidence selection remains inside outer TRAIN. All20 subjects contribute to internal source/subject CV. Same seven observer parameters and losses. One neural path/image and subset coverage cannot establish full human-fit acceptance. Native time is not DT/RT.",
+        "selected_minus_null": {
+          "total": -0.08022155940520526,
+          "choice_jsd": -0.22538032070404224,
+          "time_quantile": -0.054531172082129487,
+          "confidence_quantile": 0.03924681457055629
+        },
+        "selected_case_outer_fold_counts": {
+          "original": 2,
+          "physical_initial": 1,
+          "trained": 7
+        },
+        "task": "4class",
+        "figures": {
+          "confusion.png": {
+            "sha256": "df46d3802e6e1dbc80a271571b0c0771d0df5d36b055152a2e35fe4b1da29a45",
+            "bytes": 98258
+          },
+          "confusion.svg": {
+            "sha256": "aeeac4a7dd8a3621201ff7b0bea5c3a202856110df599e2ee83245d9fa6cbe5c",
+            "bytes": 47722
+          },
+          "human_comparison.png": {
+            "sha256": "55ca4d386ed76ca9e94768b732a7ae9be85272e616078ca2c0018972c3df4ee9",
+            "bytes": 203291
+          },
+          "human_comparison.svg": {
+            "sha256": "df68083da78b34f0c96fce67d515f189b73f04ecaf596757a52d2c4e5c706fad",
+            "bytes": 55585
+          }
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/review_4class_01/comparison.json",
+          "sha256": "c2a3fdf39044ebeb39c516b513e44009265042265a62aec2bfd2b1de54d3e77f"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_4class/result.json",
+          "sha256": "6aa3702af73ce17949512b8add1b38f3224b7f95d8a4f5c31ccf61f4c943320e"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/bank_4class/manifest.json",
+          "sha256": "19e918807b0aa2de1242bcea4f0e8836310ac9ffb75750b9296ce5a1f5227bb7"
+        }
+      ],
+      "limitations": [
+        "R1 and150/200noisy images are screening coverage, not full-stimulus or new-population acceptance.",
+        "Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.",
+        "Selected settings may vary by outer fold. Full human-fit acceptance remains false."
+      ]
+    },
+    {
       "id": "experimental-and-modeled-timing",
       "stage": "Experimental timing / model semantics",
       "method": "Source-bound frame/refresh and actual pertrial onset audit; selected cohort coverage checked separately from all available subjects",
@@ -7200,70 +9065,6 @@
         "Partial fit objectives and progress are not independently verified final heldout scores.",
         "A terminal complete fit still needs independent raw-spike and calibration/selection replay before scientific comparison.",
         "Earlier consumed fitting time remains charged; no hidden budget reset by restarting a local process."
-      ]
-    },
-    {
-      "id": "control-intrinsic-human-CV-pending/3class",
-      "stage": "Local nested human fit progress",
-      "method": "Actual1336-view human calibration;5source+5subject outer folds,3innerfolds; review required",
-      "status": "fit_complete_review_pending",
-      "results": {
-        "task": "3class",
-        "fit_complete": true,
-        "completed_outer_folds": 10,
-        "actual_current_fit_wall_seconds": 659.4689999999973,
-        "independent_review_pending": true,
-        "process_liveness_verified": false,
-        "full_human_fit_acceptance_met": false,
-        "progress": {
-          "status": "complete"
-        }
-      },
-      "evidence": [
-        {
-          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_3class/protocol.json",
-          "sha256": "c57181944be2173ac16e5f84ff26b692b6a0ed93eb2718111b6304d4dd76224e"
-        },
-        {
-          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_3class/result.json",
-          "sha256": "5c4f7cebb4414785648e572fa440ad487b8ef1ce506a71d6a5b5ed9a48ab0487"
-        }
-      ],
-      "limitations": [
-        "A completed optimizer run is not an independently verified human-fit result.",
-        "Terminal result.json takes precedence over stale progress. No accepted full human fit is implied."
-      ]
-    },
-    {
-      "id": "control-intrinsic-human-CV-pending/4class",
-      "stage": "Local nested human fit progress",
-      "method": "Actual1336-view human calibration;5source+5subject outer folds,3innerfolds; review required",
-      "status": "fit_complete_review_pending",
-      "results": {
-        "task": "4class",
-        "fit_complete": true,
-        "completed_outer_folds": 10,
-        "actual_current_fit_wall_seconds": 794.875,
-        "independent_review_pending": true,
-        "process_liveness_verified": false,
-        "full_human_fit_acceptance_met": false,
-        "progress": {
-          "status": "complete"
-        }
-      },
-      "evidence": [
-        {
-          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_4class/protocol.json",
-          "sha256": "2608ccee37617acd598e7f82058eaea52feb30a175d4875f3f4f842ac7ab05c5"
-        },
-        {
-          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_4class/result.json",
-          "sha256": "6aa3702af73ce17949512b8add1b38f3224b7f95d8a4f5c31ccf61f4c943320e"
-        }
-      ],
-      "limitations": [
-        "A completed optimizer run is not an independently verified human-fit result.",
-        "Terminal result.json takes precedence over stale progress. No accepted full human fit is implied."
       ]
     },
     {
@@ -11523,7 +13324,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 2989.796665,
+          "gpu_age_seconds": 4443.859443,
           "captured_at": "2026-11-01T09:46:34.595923+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -12001,7 +13802,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 2949.053188,
+          "gpu_age_seconds": 4403.096809,
           "captured_at": "2026-11-01T09:41:14.293268+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -12480,7 +14281,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 2934.01719,
+          "gpu_age_seconds": 4388.061028,
           "captured_at": "2026-11-01T09:48:16.276200+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -12961,7 +14762,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 2969.150106,
+          "gpu_age_seconds": 4423.186038,
           "captured_at": "2026-11-01T09:42:19.687459+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -13127,7 +14928,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 2652.782026,
+          "gpu_age_seconds": 4106.809195,
           "captured_at": "2026-11-01T09:50:42.888743+00:00"
         },
         "human_fit_accepted": false,

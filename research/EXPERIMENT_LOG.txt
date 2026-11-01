@@ -1,5 +1,5 @@
 RESEARCH EXPERIMENT LOG
-Snapshot: 2026-11-01T10:29:33.705443+00:00
+Snapshot: 2026-11-01T10:53:47.716159+00:00
 Phase: 20261031t201300z
 Human-fit acceptance: NOT ACHIEVED
 Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.
@@ -201,6 +201,42 @@ gap-integral-human-CV-verified/4class
   Limitation: Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.
   Limitation: Selected settings may vary by outer fold. Full human-fit acceptance remains false.
 
+control-intrinsic-human-CV-verified/3class
+  Stage: Full Wang / human comparison
+  Method: Historical880-policy parent plus8actual control-qualified intrinsic/gain cases;1336policies;5source+5subject outer folds,3inner folds
+  Status: independently_verified_internal_R1
+  Human-CV reference: total=0.214746, choice_jsd=0.238861, time_quantile=0.273796, confidence_quantile=0.131580
+  Human-CV selected: total=0.199600, choice_jsd=0.181932, time_quantile=0.279538, confidence_quantile=0.137330
+  Human-human acceptance: {"choice_jsd": false, "confidence_quantile": true, "time_quantile": true}
+  No-image null: total=0.151471, choice_jsd=0.072156, time_quantile=0.271499, confidence_quantile=0.110759
+  Selected minus reference (negative is lower error): total=-0.015146, choice_jsd=-0.056929, time_quantile=0.005742, confidence_quantile=0.005750
+  Selected minus no-image null: total=0.048129, choice_jsd=0.109775, time_quantile=0.008039, confidence_quantile=0.026571
+  Full human-fit acceptance: FALSE; a better choice score or total does not establish acceptance.
+  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/review_3class_01/comparison.json | SHA256 bec94df2c356fbd52cdcbe2cfa2266fa1cb29bba7ca5ac15d4b1753c0d6ef565
+  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_3class/result.json | SHA256 5c4f7cebb4414785648e572fa440ad487b8ef1ce506a71d6a5b5ed9a48ab0487
+  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/bank_3class/manifest.json | SHA256 e9af03480183215f6e73167fc310a66ad552a57a4709d924586d340f1eadb861
+  Limitation: R1 and150/200noisy images are screening coverage, not full-stimulus or new-population acceptance.
+  Limitation: Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.
+  Limitation: Selected settings may vary by outer fold. Full human-fit acceptance remains false.
+
+control-intrinsic-human-CV-verified/4class
+  Stage: Full Wang / human comparison
+  Method: Historical880-policy parent plus8actual control-qualified intrinsic/gain cases;1336policies;5source+5subject outer folds,3inner folds
+  Status: independently_verified_internal_R1
+  Human-CV reference: total=0.283853, choice_jsd=0.163602, time_quantile=0.494141, confidence_quantile=0.193815
+  Human-CV selected: total=0.276293, choice_jsd=0.112603, time_quantile=0.498200, confidence_quantile=0.218077
+  Human-human acceptance: {"choice_jsd": false, "confidence_quantile": false, "time_quantile": false}
+  No-image null: total=0.356515, choice_jsd=0.337983, time_quantile=0.552731, confidence_quantile=0.178830
+  Selected minus reference (negative is lower error): total=-0.007560, choice_jsd=-0.050999, time_quantile=0.004059, confidence_quantile=0.024262
+  Selected minus no-image null: total=-0.080222, choice_jsd=-0.225380, time_quantile=-0.054531, confidence_quantile=0.039247
+  Full human-fit acceptance: FALSE; a better choice score or total does not establish acceptance.
+  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/review_4class_01/comparison.json | SHA256 c2a3fdf39044ebeb39c516b513e44009265042265a62aec2bfd2b1de54d3e77f
+  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_4class/result.json | SHA256 6aa3702af73ce17949512b8add1b38f3224b7f95d8a4f5c31ccf61f4c943320e
+  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/bank_4class/manifest.json | SHA256 19e918807b0aa2de1242bcea4f0e8836310ac9ffb75750b9296ce5a1f5227bb7
+  Limitation: R1 and150/200noisy images are screening coverage, not full-stimulus or new-population acceptance.
+  Limitation: Lower choice loss alone is insufficient; time, confidence, reference and no-image null comparisons remain separate.
+  Limitation: Selected settings may vary by outer fold. Full human-fit acceptance remains false.
+
 experimental-and-modeled-timing
   Stage: Experimental timing / model semantics
   Method: Source-bound frame/refresh and actual pertrial onset audit; selected cohort coverage checked separately from all available subjects
@@ -281,26 +317,6 @@ gap-integral-human-CV/4class
   Limitation: Partial fit objectives and progress are not independently verified final heldout scores.
   Limitation: A terminal complete fit still needs independent raw-spike and calibration/selection replay before scientific comparison.
   Limitation: Earlier consumed fitting time remains charged; no hidden budget reset by restarting a local process.
-
-control-intrinsic-human-CV-pending/3class
-  Stage: Local nested human fit progress
-  Method: Actual1336-view human calibration;5source+5subject outer folds,3innerfolds; review required
-  Status: fit_complete_review_pending
-  CPU fit snapshot: fit_complete_review_pending; 10outerfolds; independent review pending
-  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_3class/protocol.json | SHA256 c57181944be2173ac16e5f84ff26b692b6a0ed93eb2718111b6304d4dd76224e
-  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_3class/result.json | SHA256 5c4f7cebb4414785648e572fa440ad487b8ef1ce506a71d6a5b5ed9a48ab0487
-  Limitation: A completed optimizer run is not an independently verified human-fit result.
-  Limitation: Terminal result.json takes precedence over stale progress. No accepted full human fit is implied.
-
-control-intrinsic-human-CV-pending/4class
-  Stage: Local nested human fit progress
-  Method: Actual1336-view human calibration;5source+5subject outer folds,3innerfolds; review required
-  Status: fit_complete_review_pending
-  CPU fit snapshot: fit_complete_review_pending; 10outerfolds; independent review pending
-  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_4class/protocol.json | SHA256 2608ccee37617acd598e7f82058eaea52feb30a175d4875f3f4f842ac7ab05c5
-  Evidence: work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_4class/result.json | SHA256 6aa3702af73ce17949512b8add1b38f3224b7f95d8a4f5c31ccf61f4c943320e
-  Limitation: A completed optimizer run is not an independently verified human-fit result.
-  Limitation: Terminal result.json takes precedence over stale progress. No accepted full human fit is implied.
 
 K3-component-contrasts
   Stage: Descriptive component contrasts
