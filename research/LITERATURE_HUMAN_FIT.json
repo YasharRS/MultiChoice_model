@@ -1,0 +1,158 @@
+{
+  "schema": "human_fit_literature_memory_v1",
+  "saved_date": "2026-11-01",
+  "timezone": "Asia/Tehran",
+  "scope": "Persistent project references for the SNN–Wang pooled-human fitting Goal; not a claim of global cross-chat memory.",
+  "project_goal": "research/HUMAN_FIT_GOAL_20261101.json",
+  "current_priority": "Temporal bridge control first; controlled volatility second; post-decision confidence third. Keep SNN and full Wang fixed initially.",
+  "cautions": [
+    "A paper finding in a binary motion task is not a validated law for our3/4-class image task.",
+    "More evidence volatility can speed decisions and raise confidence; extra noise is not a guaranteed remedy.",
+    "Serial accumulation is a project hypothesis, not a confirmed bug.",
+    "Raw firing-rate gap is not automatically a posterior probability difference.",
+    "Pooled accuracy/chronometry acceptance and image-level/mechanistic adequacy are separate claims."
+  ],
+  "papers": [
+    {
+      "id": "roshan2024",
+      "authors": "Roshan, Sadeghnejad, Sharifizadeh, Ebrahimpour",
+      "year": 2024,
+      "title": "A neurocomputational model of decision and confidence in object recognition task",
+      "doi": "10.1016/j.neunet.2024.106318",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38643618/",
+      "local_pdf": "C:/Users/YRS/Desktop/1-s2.0-S0893608024002429-main.pdf",
+      "verified_finding": "Sections2.3.2–2.4.1:30quantile sensory representation, additional Gaussian sampling before Poisson input, modeled500ms sensory window, winner-loser rate gap and histogram-matched confidence; main cost fits category meanRT and accuracy.",
+      "important_limits": "Sigma4 is reported, but sharing/correlation details and the exact count-to-rate sampling conventions are not fully specified. Do not copy4 into normalizedHz or claim our random stage exactly reproduces the paper.500ms is a modeled evidence duration, not established by summing task display events.",
+      "project_use": "Reproduce a transparent pooled mean-accuracy/RT reference report and contrast it with our stricter multi-endpoint/image diagnostics. Use its noise stage as a controlled hypothesis.",
+      "project_status": "Base method reviewed; histogram and gap maps already tested. Additional shared sensory-rate fluctuations not yet tested on GPU."
+    },
+    {
+      "id": "beck2008",
+      "authors": "Beck et al.",
+      "year": 2008,
+      "title": "Probabilistic population codes for Bayesian decision making",
+      "doi": "10.1016/j.neuron.2008.09.021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2742921/",
+      "verified_finding": "Separates sensory population activity, evidence integration and attractor response selection; addresses varying reliability and multiple/continuous choices under specified population statistics.",
+      "project_hypothesis": "Our cumulative spike kernel followed by recurrent Wang integration may change temporal weighting or over-persist early evidence; not proof of an implementation error.",
+      "proposed_test": "Matched TRAIN-fitted instantaneous, leaky-history and cumulative bridges; fixed SNN/fullWang and fixed TRAIN-derived physical scales.",
+      "project_status": "Current cumulative bridge verified; controlled instantaneous/leaky comparison still pending."
+    },
+    {
+      "id": "zylberberg2016",
+      "authors": "Zylberberg, Fetsch, Shadlen",
+      "year": 2016,
+      "title": "The influence of evidence volatility on choice, reaction time and confidence in a perceptual decision",
+      "doi": "10.7554/eLife.17688",
+      "url": "https://elifesciences.org/articles/17688",
+      "verified_finding": "Increasing evidence volatility produced faster choices and greater confidence in humans/monkeys while accuracy was minimally impaired over part of the stimulus range.",
+      "project_use": "Require mean-matched deterministic controls and distinguish within-pool sharing from between-pool common-mode/differential fluctuations; optimize all endpoints jointly.",
+      "project_status": "Sensory transform source/unit tests prepared, not a completed native fullWang/human fitting experiment. Do not claim noise will fix bias or chronometry."
+    },
+    {
+      "id": "vandenberg2016",
+      "authors": "van den Berg et al.",
+      "year": 2016,
+      "title": "A common mechanism underlies changes of mind about decisions and confidence",
+      "doi": "10.7554/eLife.12192",
+      "url": "https://elifesciences.org/articles/12192",
+      "verified_finding": "Initial choice/time/confidence and later revisions can arise from a common evidence accumulation process with processing delays and continued already-acquired evidence.",
+      "proposed_test": "Keep initial choice fixed first; compare confidence at crossing versus registered short delays on full neural trajectories. Check coverage/clocks before assuming existing saved data suffice.",
+      "project_status": "Post-decision trajectory readout is distinct from completed simple gap+time and incoming-evidence+time maps, which did not solve joint fit."
+    },
+    {
+      "id": "geirhos2018",
+      "authors": "Geirhos et al.",
+      "year": 2018,
+      "title": "Generalisation in humans and deep neural networks",
+      "url": "https://papers.nips.cc/paper_files/paper/2018/hash/0937fb5864ed06ffb59ae5f9b5ed67a9-Abstract.html",
+      "local_pdf": "C:/Users/YRS/Desktop/NeurIPS-2018-generalisation-in-humans-and-deep-neural-networks-Paper.pdf",
+      "verified_finding": "DNN and human error patterns diverged as signals weakened; distortion-specific training could outperform humans on the trained corruption yet generalize poorly to other distortions.",
+      "project_use": "Match actual corruption generation, inspect confusion/image-level errors and validate source groups. Noisy-training accuracy alone does not establish human-like processing.",
+      "project_status": "Independent/cumulative noise generators and noisy training exist; full matched corruption/data-volume factorial and robust generalization remain incomplete."
+    },
+    {
+      "id": "kiani2014",
+      "authors": "Kiani, Corthell, Shadlen",
+      "year": 2014,
+      "title": "Choice certainty is informed by both evidence and decision time",
+      "doi": "10.1016/j.neuron.2014.12.015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4271191/",
+      "verified_finding": "Confidence is informed by deliberation time as well as evidence; the confidence-time relations on error trials matter.",
+      "project_use": "Evaluate C-DT/C-RT conditional on correctness/noise, not just matched confidence histograms.",
+      "project_status": "The project already tested an explicit log(neural_time) term and integrated incoming-margin-plus-time extension; do not describe simply adding time as novel."
+    },
+    {
+      "id": "lima2020",
+      "authors": "Li and Ma",
+      "year": 2020,
+      "title": "Confidence reports in decision-making with multiple alternatives violate the Bayesian confidence hypothesis",
+      "doi": "10.1038/s41467-020-15581-6",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7181620/",
+      "verified_finding": "In their three-alternative task, confidence was better explained by the difference between the top two posterior probabilities than max-posterior or posterior entropy.",
+      "project_use": "Retain sensitivity to the strongest rival as a control; compare competitors in the multi-class setting.",
+      "important_limits": "This does not equate raw Wang firing gaps to posterior differences and does not provide a temporal/RT solution.",
+      "project_status": "Winner-runner-up rate gaps already used."
+    },
+    {
+      "id": "wongwang2006",
+      "authors": "Wong and Wang",
+      "year": 2006,
+      "title": "A recurrent network mechanism of time integration in perceptual decisions",
+      "doi": "10.1523/JNEUROSCI.3733-05.2006",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6674568/",
+      "verified_finding": "Slow NMDA-mediated recurrent excitation and local dynamics near a saddle explain integration/decision times; parameter regime matters.",
+      "project_use": "Audit rate saturation, weak/strong evidence responses, recurrent/inhibitory balance and premature locking before increasing neurons.",
+      "important_limits": "The paper's reduced model is diagnostic theory, not authorization to replace our full2000-neuron circuit.",
+      "project_status": "Several gain/recurrent settings and CPU-CUDA checks already completed; numerical validity does not establish suitable human behavior."
+    },
+    {
+      "id": "kiani2008",
+      "authors": "Kiani, Hanks, Shadlen",
+      "year": 2008,
+      "title": "Bounded Integration in Parietal Cortex Underlies Decisions Even When Viewing Duration Is Dictated by the Environment",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6670720/",
+      "verified_finding": "Decisions can terminate evidence integration before an externally controlled stimulus ends; early/late evidence effects can differ.",
+      "proposed_test": "Matched early/late input pulses reveal whether the full30-bin schedule influences the Wang decision or the winner locks early.",
+      "project_status": "Registered diagnostic proposal, not a completed new experiment."
+    },
+    {
+      "id": "rajaei2019",
+      "authors": "Rajaei et al.",
+      "year": 2019,
+      "title": "Beyond core object recognition: Recurrent processes account for object recognition under occlusion",
+      "doi": "10.1371/journal.pcbi.1007001",
+      "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007001",
+      "verified_finding": "Occlusion and masking reveal delayed visual processing; local recurrent visual models better captured their behavioral/MEG observations.",
+      "project_use": "If a layerwise visual bottleneck is found, investigate visual dynamics and real image/ISI/mask timing.",
+      "important_limits": "Occlusion is not our random-gray-pixel corruption; this is motivation, not direct evidence for a required architecture change.",
+      "project_status": "Conditional later intervention; no unqualified recurrence/extra-layer prescription."
+    },
+    {
+      "id": "wilsoncollins2019",
+      "authors": "Wilson and Collins",
+      "year": 2019,
+      "title": "Ten simple rules for the computational modeling of behavioral data",
+      "doi": "10.7554/eLife.49547",
+      "url": "https://elifesciences.org/articles/49547",
+      "local_pdf": "C:/Users/YRS/Desktop/elife-49547-v2.pdf",
+      "verified_finding": "Use simulation/model checks, parameter and model recovery, identifiable parameter ranges, and held-out prediction rather than selecting flexible models by training fit.",
+      "project_use": "Predeclare endpoints, preserve null/reference controls, test recovery where additional fit parameters are introduced and report trade-offs instead of physiological overinterpretation.",
+      "project_status": "Limited observation-layer recovery and grouped validation already exist; newly introduced parameter families need their own checks."
+    },
+    {
+      "id": "furmanwang2008",
+      "authors": "Furman and Wang",
+      "year": 2008,
+      "title": "Similarity Effect and Optimal Control of Multiple-Choice Decision Making",
+      "doi": "10.1016/j.neuron.2008.12.003",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2633638/",
+      "verified_finding": "A multi-choice recurrent spiking network captures effects of alternative similarity and overlapping representations with trial-varying stochastic decisions.",
+      "project_use": "Consider whether class-confusability structure and competition are represented appropriately, rather than merely increasing the number of homogeneous choice pools.",
+      "important_limits": "Its continuous motion-choice representation is not automatically the right architecture for categorical objects.",
+      "project_status": "Reference for conditional multi-choice circuit/representation diagnosis; not the exact circuit currently implemented."
+    }
+  ],
+  "preservation": "Store citations, findings, hypotheses, tested state and negative results in version-controlled project records. Do not download another copy of every PDF when source links/local originals suffice."
+}
+
