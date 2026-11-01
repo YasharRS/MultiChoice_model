@@ -6,6 +6,43 @@ from pathlib import Path
 from tools import update_experiment_register as register
 
 
+def test_paired_Wang_running_complete_and_verified_scopes_are_distinct(tmp_path,monkeypatch):
+    repo=tmp_path/'repo';repo.mkdir();monkeypatch.setattr(register,'ROOT',repo);monkeypatch.setattr(register,'WORKSPACE',tmp_path)
+    def save(path,value):
+        path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value));return path
+    def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+    run=register.PHASE+'-pair-sg-r1-v1';slug='owner/paired-r1'
+    job=dict(job='paired',account='yshahir',tasks=['3class'],stage='research_paired_learning_wang',snn_case='sg',
+        native_execution='two_gpu_paired_learning_R1_v1',required_GPU_workers=2,readout_kind='all_registered_thresholds',
+        native_seed=1729,native_plan=dict(candidates=[{}]*3,batches=[{}]*36),kernel_slug=slug,
+        bundle_sha256='source',snn_case_identity={'learning_arm':'sg'})
+    jobs=save(repo/'dist/kaggle_parallel_vision'/run/'jobs_manifest.json',dict(run_id=run,jobs=[job]))
+    directory=tmp_path/'work/kaggle_parallel_vision'/run
+    state=save(directory/'deployment.json',dict(jobs={'paired':dict(status='RUNNING',version_number=1,ref=slug)}))
+    root=tmp_path/'work/iterative_human_fit'/register.PHASE
+    row=register.paired_learning_wang_entries(root)[0]
+    assert row['status']=='RUNNING' and row['results']['scientific_results_pending']
+    assert not row['results']['human_fit_accepted'] and row['results']['expected_native_paths']==570
+    save(state,dict(jobs={'paired':dict(status='COMPLETE',version_number=1,ref=slug)}))
+    assert register.paired_learning_wang_entries(root)[0]['status']=='complete_pending_independent_native_verification'
+    collector=save(repo/'tools/collect_paired_learning_wang.py',{'test':'collector'})
+    verifier=save(repo/'tools/verify_paired_parallel_native.py',{'test':'verifier'})
+    inventory=save(directory/'artifact_inventory/paired.json',{'test':'backed_up'})
+    endpoint=save(directory/'paired_verified_01/3class_endpoints.jsonl',{'test':'native'})
+    proof=save(directory/'paired_verified_01/comparison.json',dict(
+        schema='paired_learning_SNN_wang_verified_bank_v1',status='verified',jobs_manifest_sha256=digest(jobs),
+        deployment_sha256=digest(state),collector_sha256=digest(collector),parallel_verifier_sha256=digest(verifier),
+        jobs=[dict(ref=slug,status='verified',native_trials=570,verified_batches=36,source_bundle_sha256='source',
+            inventory_sha256=digest(inventory),endpoint_path=str(endpoint),endpoint_sha256=digest(endpoint),
+            parallel_native_verification=dict(status='verified',coverage=dict(canonical_trials=570,
+                extra_replay_paths_used_as_observations=0),measured_replay_overlap_seconds=1.))]))
+    row=register.paired_learning_wang_entries(root)[0]
+    assert row['status']=='independently_verified_full_Wang_R1' and not row['results']['scientific_results_pending']
+    assert not row['results']['human_fit_accepted'] and row['results']['extra_replays_used_as_observations']==0
+    endpoint.write_text('changed')
+    with pytest.raises(ValueError):register.paired_learning_wang_entries(root)
+
+
 def test_failed_methods_are_preserved_and_human_rows_are_not_published(tmp_path,monkeypatch):
     repo=tmp_path/'repo';repo.mkdir();root=tmp_path/'work/iterative_human_fit'/register.PHASE
     monkeypatch.setattr(register,'ROOT',repo);monkeypatch.setattr(register,'WORKSPACE',tmp_path)

@@ -75,7 +75,8 @@ def matched_human_entries(root):
     entries=[]
     families=(('matched_case_human','verified_nested_matched_frozen_SNN_Wang_human_review_v1','matched-case-human-CV/',496),
               ('gap_integral_readout','verified_nested_gap_integral_matched_human_review_v1','gap-integral-human-CV-verified/',880),
-              ('control_image_human_comparison','verified_nested_control_qualified_intrinsic_human_review_v1','control-intrinsic-human-CV-verified/',1336))
+              ('control_image_human_comparison','verified_nested_control_qualified_intrinsic_human_review_v1','control-intrinsic-human-CV-verified/',1336),
+              ('paired_learning_human_comparison','verified_nested_paired_learning_human_review_v1','paired-learning-human-CV-verified/',1678))
     for family,schema,prefix,view_count in families:
       base=root/family
       for task in ('3class','4class'):
@@ -100,7 +101,8 @@ def matched_human_entries(root):
             results['selected_case_outer_fold_counts']=dict(Counter(s['snn_case'] for s in value['selections']))
             results['task']=task;results['figures']=value.get('figures',{})
             entries.append(dict(id=prefix+task,stage='Full Wang / human comparison',
-                method=(f'Historical880-policy parent plus8actual control-qualified intrinsic/gain cases;{view_count}policies;5source+5subject outer folds,3inner folds' if view_count==1336 else
+                method=(f'Historical1336-policy parent plus SG/class-modulated-STDP x3actual full-Wang settings;{view_count}policies;5source+5subject outer folds,3inner folds' if view_count==1678 else
+                        f'Historical880-policy parent plus8actual control-qualified intrinsic/gain cases;{view_count}policies;5source+5subject outer folds,3inner folds' if view_count==1336 else
                         f'Historical linear reference versus3frozen SNN cases x5physical Wang settings;{view_count}registered policies;5source+5subject outer folds,3inner folds'),
                 status='independently_verified_internal_R1',results=results,
                 evidence=[evidence(path),evidence(fit_path),evidence(bank)],
@@ -260,7 +262,8 @@ def current_local_fit_entries(root):
     entries=[]
     for family,count,prefix,schema in [
         ('matched_case_human',496,'matched-case-human-CV-pending/','verified_nested_matched_frozen_SNN_Wang_human_review_v1'),
-        ('control_image_human_comparison',1336,'control-intrinsic-human-CV-pending/','verified_nested_control_qualified_intrinsic_human_review_v1')]:
+        ('control_image_human_comparison',1336,'control-intrinsic-human-CV-pending/','verified_nested_control_qualified_intrinsic_human_review_v1'),
+        ('paired_learning_human_comparison',1678,'paired-learning-human-CV-pending/','verified_nested_paired_learning_human_review_v1')]:
       base=root/family
       for task in ('3class','4class'):
         folder=base/('fit_'+task);result=folder/'result.json';progress=folder/'progress.json';protocol=folder/'protocol.json'
@@ -437,6 +440,74 @@ def paired_learning_cache_entries():
                 limitations=['Feature extraction does not retrain SNNs or fit a connector, Wang circuit or human observations.',
                     'RUNNING/COMPLETE alone does not establish coverage or useful class information.',
                     'Only fresh exact-version telemetry is live; original TEST reproduction is a technical control, not model selection.']))
+    return entries
+
+
+def paired_learning_wang_entries(root):
+    """Keep new R1 execution, raw-native verification and human fitting distinct."""
+    entries=[]
+    for path in sorted((ROOT/'dist/kaggle_parallel_vision').glob(PHASE+'-pair-*-r1-v1/jobs_manifest.json')):
+        manifest=read(path);directory=WORKSPACE/'work/kaggle_parallel_vision'/manifest['run_id']
+        state_path=directory/'deployment.json';state=read(state_path) if state_path.exists() else {'jobs':{}}
+        for job in manifest['jobs']:
+            if (job.get('stage')!='research_paired_learning_wang' or job.get('snn_case') not in ('sg','class_stdp')
+                    or job.get('native_execution')!='two_gpu_paired_learning_R1_v1'
+                    or job.get('required_GPU_workers')!=2 or job.get('readout_kind')!='all_registered_thresholds'
+                    or job['tasks']!=['3class'] or len(job['native_plan']['candidates'])!=3
+                    or len(job['native_plan']['batches'])!=36 or job['native_seed']!=1729):
+                raise ValueError('Paired SG/class-STDP full-Wang R1 scope changed')
+            saved=state['jobs'].get(job['job'],{})
+            exact=(type(saved.get('version_number')) is int and saved['version_number']==1 and saved.get('ref')==job['kernel_slug'])
+            if saved.get('version_number') is not None and not exact:
+                raise ValueError('Paired Wang exact-version identity changed')
+            signals,signal_files=captured_worker_signals(job,state_path,saved)
+            files=[evidence(path)]+([evidence(state_path)] if state_path.exists() else [])+signal_files
+            result=dict(account=job['account'],ref=job['kernel_slug'],version=saved.get('version_number'),
+                submitted=exact,source_bundle_sha256=job['bundle_sha256'],snn_case=job['snn_case'],
+                snn_case_identity=job['snn_case_identity'],required_GPU_workers=2,neurons_per_replica=2000,
+                replicas_per_batch=20,expected_native_paths=570,expected_canonical_batches=36,
+                candidates=job['native_plan']['candidates'],captured_worker_signals=signals,
+                scientific_results_pending=True,snn_training=False,human_data_uploaded=False,human_fit_accepted=False)
+            status=saved.get('status','prepared_not_submitted')
+            if status=='COMPLETE':status='complete_pending_independent_native_verification'
+            proof_path=directory/'paired_verified_01/comparison.json'
+            if proof_path.exists():
+                proof=read(proof_path);inventory=directory/'artifact_inventory'/(job['job']+'.json')
+                if (proof.get('schema')!='paired_learning_SNN_wang_verified_bank_v1' or proof.get('status')!='verified'
+                        or proof['jobs_manifest_sha256']!=evidence(path)['sha256']
+                        or proof['deployment_sha256']!=evidence(state_path)['sha256']
+                        or proof['collector_sha256']!=evidence(ROOT/'tools/collect_paired_learning_wang.py')['sha256']
+                        or proof['parallel_verifier_sha256']!=evidence(ROOT/'tools/verify_paired_parallel_native.py')['sha256']):
+                    raise ValueError('Paired full-Wang independent proof changed')
+                item=next(v for v in proof['jobs'] if v['ref']==job['kernel_slug'])
+                parallel=item['parallel_native_verification']
+                if (item.get('status')!='verified' or item['native_trials']!=570 or item['verified_batches']!=36
+                        or item['source_bundle_sha256']!=job['bundle_sha256']
+                        or item['inventory_sha256']!=evidence(inventory)['sha256']
+                        or item['endpoint_sha256']!=evidence(Path(item['endpoint_path']))['sha256']
+                        or parallel.get('status')!='verified' or parallel['coverage']['canonical_trials']!=570
+                        or parallel['coverage']['extra_replay_paths_used_as_observations']!=0):
+                    raise ValueError('Paired actual native paths/replay/source binding changed')
+                result.update(scientific_results_pending=False,verified_native_paths=570,verified_canonical_batches=36,
+                    actual_input_serial_concurrent_parity=True,independent_device_CPU_CUDA_parity=True,
+                    extra_replays_used_as_observations=0,measured_replay_overlap_seconds=parallel['measured_replay_overlap_seconds'])
+                status='independently_verified_full_Wang_R1';files.extend([evidence(proof_path),evidence(inventory)])
+            entries.append(dict(id=manifest['run_id'],stage='Paired learning / actual full Wang R1',
+                method='Frozen SG or class-modulated-STDP evidence;3 registered gain/intrinsic settings; two physical GPUs;20 complete2000-neuron circuits/batch',
+                status=status,results=result,evidence=files,limitations=[
+                    'GPU allocation or Running/Complete status alone establishes neither native progress nor parity.',
+                    'Serial/concurrent replay paths are fidelity checks, not extra independent observations.',
+                    'R1 on150 noisy images is an adaptive development screen; human choice/time/confidence fitting is separate.']))
+    adapter=root/'paired_learning_human_adapter_validation_01.json'
+    if adapter.exists():
+        a=read(adapter)
+        if (a.get('status')!='validated_source_waiting_for_native_banks' or a.get('prior_views_preserved')!=1336
+                or a.get('new_views_planned')!=342 or a.get('human_fit_started') is not False):
+            raise ValueError('Paired human adapter preparation scope changed')
+        entries.append(dict(id='paired-learning-human-adapter',stage='Paired learning / human comparison preparation',
+            method='Separate1678-policy extension; unchanged nested source/subject folds, observer, losses and controls; all earlier local fit costs retained',
+            status=a['status'],results={k:a[k] for k in ('prior_views_preserved','new_views_planned','tests_passed','human_fit_started')},
+            evidence=[evidence(adapter)],limitations=['This is tested source preparation, not a new fitted/accepted human result.']))
     return entries
 
 
@@ -673,6 +744,7 @@ def collect():
     entries.extend(prospective_entries())
     entries.extend(paired_sg_entries())
     entries.extend(paired_learning_cache_entries())
+    entries.extend(paired_learning_wang_entries(root))
     entries.extend(paired_learning_local_entries(root))
     approval_path=root/'account_budget_approval_v2.json'
     if approval_path.exists():

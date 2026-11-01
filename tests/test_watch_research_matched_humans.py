@@ -28,6 +28,19 @@ def complete_result(task='3class'):
                for g in ('source','subject') for f in range(5)])
 
 
+def test_paired_learning_fit_has_its_own_scope_and_requires_independent_review(tmp_path):
+    repo,base,fit,section=setup(tmp_path)
+    save(base/'continuation.json',{'paired_learning_human_comparison':section})
+    row=linked_readout_progress('round',repo)[0]
+    assert row['status']=='not_started' and row['comparison_family']=='paired_learning'
+    result=complete_result();result['schema']='nested_paired_learning_human_fit_v1'
+    save(fit/'result.json',result)
+    row=linked_readout_progress('round',repo)[0]
+    assert row['status']=='review_pending' and row['fit_complete']
+    assert 'SG' in row['stage'] and 'class-modulated STDP' in row['stage']
+    assert not row['human_fit_accepted'] and not row['independent_review_verified']
+
+
 def test_actual_running_progress_and_not_started_four_class_do_not_claim_liveness(tmp_path):
     repo,base,fit,section=setup(tmp_path,with_four=True)
     save(fit/'progress.json',dict(task='3class',status='running',phase='inner_refined_confirmation',

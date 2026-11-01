@@ -326,6 +326,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(matched_case_human_progress(continuation.get('matched_case_human_comparison',{}),base))
     values.extend(matched_case_human_progress(continuation.get('gap_integral_human_comparison',{}),base,family='gap_integral'))
     values.extend(matched_case_human_progress(continuation.get('control_image_human_comparison',{}),base,family='control_images'))
+    values.extend(matched_case_human_progress(continuation.get('paired_learning_human_comparison',{}),base,family='paired_learning'))
     return values
 
 
@@ -340,11 +341,13 @@ def matched_case_human_progress(section,base,*,family='matched'):
         'matched':('nested_matched_frozen_SNN_Wang_human_fit_v1','verified_nested_matched_frozen_SNN_Wang_human_review_v1'),
         'gap_integral':('nested_gap_integral_matched_human_fit_v1','verified_nested_gap_integral_matched_human_review_v1'),
         'control_images':('nested_control_qualified_intrinsic_human_fit_v1','verified_nested_control_qualified_intrinsic_human_review_v1'),
+        'paired_learning':('nested_paired_learning_human_fit_v1','verified_nested_paired_learning_human_review_v1'),
     }
     if family not in schemas:raise ValueError('Unknown registered local human comparison')
     fit_schema,review_schema=schemas[family]
     stage={'gap_integral':'Causal gap-integral readout / nested human choice, time and confidence',
            'control_images':'Control-qualified Wang excitation/inhibition / nested human choice, time and confidence',
+           'paired_learning':'Paired SG / class-modulated STDP + full Wang / nested human choice, time and confidence',
            'matched':'Matched SNN cases + physical Wang parameters / nested human choice, time and confidence'}[family]
     values=[];base=Path(base).resolve()
     if not isinstance(section,dict) or not isinstance(section.get('fits',{}),dict):return values

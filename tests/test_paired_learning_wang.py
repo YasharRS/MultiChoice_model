@@ -73,6 +73,15 @@ def test_native_compiler_device_clock_replay_and_collection_are_parent_identical
         assert before==after,name
 
 
+def test_collector_dispatch_resolves_the_actual_paired_verifier():
+    from tools.collect_paired_learning_wang import verify
+    from tools.verify_paired_parallel_native import verify_parallel
+    # A later legacy import previously made the earlier paired call an
+    # unbound local and prevented every completed native job being reviewed.
+    assert 'verify_parallel' not in verify.__code__.co_varnames
+    assert inspect.getclosurevars(verify).globals['verify_parallel'] is verify_parallel
+
+
 def test_R1_serializer_retains_raw_spikes_and_all_posthoc_thresholds_without_a_locked_policy(tmp_path):
     cfg,raw,batch,job=spike_fixture()
     del job['decision_readout']
