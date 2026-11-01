@@ -1,5 +1,5 @@
 {
-  "schema": "pooled_human_fit_goal_v7",
+  "schema": "pooled_human_fit_goal_v9",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
@@ -251,7 +251,7 @@
         "initial_role": "Independent native repeats and replication controls; suitable race/LCA/motor/calibration work runs on CPU"
       }
     ],
-    "scheduling": "Dependency-driven queue across five verifiedGPUaccounts only when a native job is justified and retained budget permits. This turn CPUreuse only; no new remote jobs or slot-filling.",
+    "scheduling": "Dependency-driven native simulation across authorized accounts; prior contractual GPU account/notebook time caps removed by latest user instruction. Preserve all costs and actual platform limits.",
     "backup_account": "thisisyrs; not one of the five research GPU slots",
     "qualification": "Verify actual CUDA and tools for the exact submitted job; account verification or quota is not proof of GPU access.",
     "efficiency": "GPU for SNN/fullWang native simulation; cache reuse and CPU single-thread subprocesses for suitable fitting. Do not reserve idle GPUs for CPU-only sklearn work.",
@@ -261,8 +261,8 @@
   },
   "budgets": {
     "new_budget_created": false,
-    "gpu_cap_seconds_per_account": 18000,
-    "notebook_cap_seconds": 3600,
+    "gpu_cap_seconds_per_account": null,
+    "notebook_cap_seconds": null,
     "save_reserve_seconds": 300,
     "all_prior_costs_count": true,
     "retained_cost_ledger_workspace_relative": "work/iterative_human_fit/20261031t201300z/account_costs_after_paired_native_01.json",
@@ -274,9 +274,9 @@
       "4class": 441.1570000000065
     },
     "snapshot_policy": "Recompute from actual common ledgers before scheduling. Definition of a new Goal, family, timestamp or account role does not reset costs.",
-    "exhaustion": "Preserve an explicit incomplete result; any budget extension requires the user's authorization.",
+    "exhaustion": "Only actual Kaggle quota/runtime/resource constraints apply; prior costs remain auditable, not reset.",
     "submissions_this_turn": 2,
-    "execution_status": "Current fullR1 and40pooled fits reviewed; no new scientific GPU job in this review. Separate additional-account CUDA probe passed.",
+    "execution_status": "Corrected paired Wang experiment explicitly authorized; preparing platform-bound notebooks",
     "retained_cost_ledger_sha256": "c572afe9495e9a5ae229feb9a86851779b813e7d52f9ee83142dfce5875a2c4e",
     "snapshot_source_workspace_relative": "work/pooled_human_fit_20261101/phase1_coverage/audit_02.json",
     "local_fit_remaining_after_execution_seconds": {
@@ -292,7 +292,16 @@
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\baseline_01\\remaining_folds_outer_ledger.json",
         "sha256": "70fabf477a2cc71022ae7ce9cc0c225f37e9b36e4020695f4d9c56053bbf5990"
       }
-    }
+    },
+    "previous_contractual_limits": {
+      "gpu_cap_seconds_per_account": 18000,
+      "notebook_cap_seconds": 3600
+    },
+    "time_authorization": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EXECUTION_TIME_AUTHORIZATION_20261101.json",
+      "sha256": "a3127388675619b434170ebab0f71c1fe7b6d05b98e3e7fab7984fe062d1b5d4"
+    },
+    "platform_notebook_limit_seconds": 43200
   },
   "provenance_and_records": {
     "immutable": "Each intervention has independent protocol, code/checkpoint/threshold/connector hashes, caches, manifests and outputs.",
@@ -303,7 +312,7 @@
     "preprocessing": "Preserve immutable originals and per-row/per-endpoint correction/exclusion reasons, pipeline version, train-only learned rules, hashes and sensitivity comparisons."
   },
   "next_action": "Prepare and validate the registered two-account full-Wang recurrence/NMDA experiment. Preserve fixed SNN/input/readout and all source-fold identities; then compare the new mean behavioral endpoints locally. No automatic notebook retry.",
-  "revision": 8,
+  "revision": 9,
   "revision_date": "2026-11-01",
   "supersedes": {
     "revision": 5,
@@ -337,7 +346,7 @@
     "uncertainty_score_rules": "Uncertainty estimator, denominator protection and all scales are determined on TRAIN/native training repetitions only. Apply identical histogram/parametric comparisons to each score on the same paths. This changes confidence scoring, not imagewise Wang input normalization; native gap variability is not assumed to equal human sensory uncertainty.",
     "timing_hypotheses": "Concurrent, short-delay and continued post-decision readouts are task-dependent competitors; do not assume confidence is always strictly serial orRT-DT is its accumulation interval."
   },
-  "revision_summary": "Full current R1 human review complete. Reuse cached intrinsic controls; register a small recurrence/NMDA timescale block with counterbalanced original source folds. Success, data validity and carried budgets unchanged.",
+  "revision_summary": "User explicitly removed contractual GPU account/notebook time caps and authorized the corrected paired native Wang experiment. Scientific success criteria, original folds and all cost history are unchanged.",
   "research_questions": [
     "Does the temporal form of spike evidence, rather than only image classification accuracy, account for choice/time differences?",
     "Does confidence depend on uncertainty-normalized evidence beyond a monotone marginal calibration?",
@@ -394,7 +403,7 @@
     "scheduling": "Behavioral-noise holdout and new prospective data are conditional/deferred robustness controls, not prerequisites that force this turn into an exhaustive study."
   },
   "readable_definition": "research/HUMAN_FIT_GOAL_FINAL_FA.txt",
-  "readable_definition_sha256": "fff42c6fa1559da4cce76e5d1bc9562937fedb61ff06c59b7bf99356393f808a",
+  "readable_definition_sha256": "cf9ec8bd9304d589e9682eb20f7f5de6694836ad60ee5f7d17fc81faad32cad2",
   "out_of_scope": [
     "Manuscript drafting, journal selection, submission preparation and article formatting.",
     "Automatic external publication, sharing private raw human data or contacting journals/collaborators.",

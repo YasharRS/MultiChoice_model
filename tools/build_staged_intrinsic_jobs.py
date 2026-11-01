@@ -125,13 +125,59 @@ def extended_overlay(job):
     return overlay
 
 
-def build(stamp,design_path):
+def resource_assignment(path,design_path):
+    """Bind an operational transfer to existing reader access and retained costs."""
+    if path is None:return None
+    path=Path(path).resolve();value=read(path)
+    if (value.get('schema')!='staged_intrinsic_resource_assignment_v1'
+            or value.get('status')!='prepared_not_submitted' or value.get('automatic_retry') is not False
+            or value.get('model_or_data_changes') is not False
+            or value.get('design_sha256')!=sha(design_path)):
+        raise ValueError('Reviewed resource assignment without scientific changes required')
+    readers=value['reader_access'];costs=value['retained_costs']
+    if sha(readers['path'])!=readers['sha256'] or sha(costs['path'])!=costs['sha256']:
+        raise ValueError('Reader access or retained cost proof changed')
+    access=read(readers['path'])['checks'];charges=read(costs['path'])['accounts']
+    roles=value['roles']
+    allowed={'yasharrs':'yasharrs','yasharrshahir':'personal','yshahir':'yshahir',
+             'aahm18766':'aahm18766','ibrainbytes':'ibrainbytes','barekati77':'barekati77'}
+    if set(roles)!={'3class','4class'} or len({r['account'] for r in roles.values()})!=2:
+        raise ValueError('Two separate authorized compute accounts required')
+    for task,role in roles.items():
+        account=role['account']
+        if allowed.get(account)!=role.get('profile') or account not in charges:
+            raise ValueError('Account/profile or carried cost evidence differs')
+        check=[c for c in access if c.get('task')==task and c.get('account')==account and c.get('profile')==role['profile']]
+        if len(check)!=1 or not check[0].get('reader_access') or check[0].get('version')!=1 or check[0].get('is_private') is not True:
+            raise ValueError('Exact private reader access not verified')
+        if not check[0]['private_input'].startswith('yshahir/wang-source-'+task[0]+'c-'):
+            raise ValueError('Private source belongs to another task')
+    return value
+
+
+def time_authorization(path,design_path):
+    if path is None:return None
+    value=read(path)
+    if (value.get('schema')!='user_execution_time_authorization_v1'
+            or value.get('status')!='explicitly_authorized' or value.get('design_sha256')!=sha(design_path)
+            or value.get('software_gpu_account_cap_seconds') is not None
+            or value.get('software_notebook_cap_seconds') is not None
+            or value.get('platform_notebook_limit_seconds')!=43200
+            or value.get('one_time_corrected_resubmission_authorized') is not True
+            or value.get('all_prior_costs_retained') is not True):
+        raise ValueError('Explicit user authorization removing software time caps required')
+    return value
+
+
+def build(stamp,design_path,resource_plan=None,time_authorization_path=None):
     if not stamp.isalnum() or stamp.lower()!=stamp:raise ValueError('Safe new run timestamp required')
     design_path=Path(design_path).resolve();design=read(design_path)
     if design.get('schema')!='staged_native_timescale_design_v1' or design.get('status')!='registered_before_native_execution':
         raise ValueError('Registered native experiment design required')
     if design.get('plan_module_sha256')!=sha(ROOT/MODULE) or design.get('parameter_order')!=list(PARAMETERS):
         raise ValueError('Registered point-generation implementation changed')
+    resources=resource_assignment(resource_plan,design_path)
+    time_permission=time_authorization(time_authorization_path,design_path)
     protocol_path=Path(design['protocol']['path']);protocol=read(protocol_path)
     if sha(protocol_path)!=design['protocol']['sha256']:raise ValueError('Human CV protocol changed')
     approval_path=ROOT.parent/'work/iterative_human_fit'/PHASE/'account_budget_approval_v2.json'
@@ -155,14 +201,19 @@ def build(stamp,design_path):
         cap=FrozenCaseEvidenceCapsule(origin.parent,sha(origin),task,old['expected_checkpoint_sha256'][task])
         baseline=old['native_plan']['candidates'][0];folds=protocol['tasks'][task]['fold_maps']['source']
         plan=make_plan(cap,task,baseline,folds)
-        used,attempts=scoped_costs(old['account']);budget,forecast,timing=timing_forecast(parent_work,old,entry,len(plan['batches']),used)
+        assignment=resources['roles'][task] if resources else dict(account=old['account'],profile=old['profile'])
+        used,attempts=scoped_costs(assignment['account'])
+        if resources and abs(read(resources['retained_costs']['path'])['accounts'][assignment['account']]['used_seconds']-used)>1e-8:
+            raise ValueError('Carried account costs changed since resource preparation')
+        budget,forecast,timing=timing_forecast(parent_work,old,entry,len(plan['batches']),used)
+        if time_permission:budget=time_permission['platform_notebook_limit_seconds']-60
         if forecast>budget:raise ValueError('Carried account budget cannot cover native points and saving')
-        roles.append((task,old,entry,baseline,folds,plan,used,attempts,budget,forecast,timing))
+        roles.append((task,old,entry,baseline,folds,plan,used,attempts,budget,forecast,timing,assignment))
     required=sum(Path(r[1]['bundle_path']).stat().st_size for r in roles)+600*1024**2
     free=shutil.disk_usage(ROOT.anchor).free
     if free<required:raise OSError('Insufficient space for sources, full raw outputs and saving reserve')
     target.mkdir(parents=True);work.mkdir(parents=True);jobs=[];manifests={};checks=[]
-    for task,old,entry,baseline,folds,plan,used,attempts,budget,forecast,timing in roles:
+    for task,old,entry,baseline,folds,plan,used,attempts,budget,forecast,timing,assignment in roles:
         k=int(task[0]);overlay=extended_overlay(old);base=Path(old['pilot_base_bundle_path'])
         if sha(base)!=old['bundle_assembly']['base_sha256']:raise ValueError('Exact private input base changed')
         raw=assemble(base.read_bytes(),old['bundle_assembly']['base_sha256'],overlay)
@@ -174,7 +225,8 @@ def build(stamp,design_path):
         job=copy.deepcopy(old);job.pop('notebook_sha256',None);job.pop('controlled_coupling_design',None)
         name=f'wang-time-{k}c';folder=target/name;folder.mkdir();dataset=old['bundle_input'];owner,slug=dataset['ref'].split('/')
         job.update(job=name,run_id=run,round_id=PHASE,stage='research_staged_intrinsic',operation='staged_native_timescale',
-            directory=str(folder),kernel_slug=old['account']+'/'+name+'-'+stamp,native_plan=plan,native_seed=NATIVE_SEED,
+            account=assignment['account'],profile=assignment['profile'],
+            directory=str(folder),kernel_slug=assignment['account']+'/'+name+'-'+stamp,native_plan=plan,native_seed=NATIVE_SEED,
             family='Actual Wang w_plus / NMDA timescale block; frozen SNN/input/readout; balanced original source folds',
             full_pilot=False,staged_intrinsic=True,recurrent_fitting=True,snn_training=False,human_data_uploaded=False,
             comparison_stage='staged_intrinsic',pilot_stage='staged_intrinsic',human_fitting=False,local_observation_fitting=False,
@@ -183,7 +235,8 @@ def build(stamp,design_path):
             varied_intrinsic_dimensions=list(PARAMETERS),varied_sensory_dimensions=[],
             staged_baseline_setting=baseline,source_fold_map=folds,decision_readout=old['decision_readout'],
             bundle_path=str(bundle),bundle_sha256=hashlib.sha256(raw).hexdigest(),
-            prior_gpu_wall_seconds=used,prior_gpu_attempts=attempts,wall_seconds=budget,round_account_budget_seconds=18000,
+            prior_gpu_wall_seconds=used,prior_gpu_attempts=attempts,wall_seconds=budget,
+            round_account_budget_seconds=None if time_permission else 18000,
             budget_related_rounds=list(BUDGET_ROUNDS),budget_approval_sha256=sha(approval_path),
             design={'path':str(design_path),'sha256':sha(design_path)},parent_full_reference={'path':str(proof_path),'sha256':sha(proof_path)},
             measured_reference_timing=timing,comparison_forecast_seconds=forecast,
@@ -192,6 +245,13 @@ def build(stamp,design_path):
             bundle_assembly=dict(kind='deterministic_stored_zip_overlay_v1',base_sha256=sha(base),
                 final_sha256=hashlib.sha256(raw).hexdigest(),overlay_sha256=hashlib.sha256(json.dumps(overlay,sort_keys=True).encode()).hexdigest(),assembler_sha256=sha(ROOT/'tools/wang_source_overlay.py')),
             no_automatic_retry=True,no_automatic_next_stage=True)
+        if resources:job['resource_assignment']=dict(path=str(Path(resource_plan).resolve()),sha256=sha(resource_plan))
+        if time_permission:
+            require_bundle=time_permission['approved_model_bundle_sha256'][task]
+            if require_bundle!=job['bundle_sha256']:raise ValueError('User-approved scientific source changed')
+            job.update(execution_time_authorization=dict(path=str(Path(time_authorization_path).resolve()),sha256=sha(time_authorization_path)),
+                software_gpu_account_cap_seconds=None,software_notebook_cap_seconds=None,
+                time_limit_origin='kaggle_platform',platform_notebook_limit_seconds=43200)
         isolated_plan_check(scratch,job)
         header=assembly_header(job,overlay)
         bootstrap_check=isolated_assembly_check(header,base,scratch)
@@ -205,7 +265,7 @@ def build(stamp,design_path):
         write(folder/'kernel-metadata.json',dict(id=job['kernel_slug'],title=job['kernel_slug'].split('/')[1],code_file=path.name,
             language='python',kernel_type='notebook',is_private=True,enable_gpu=True,enable_tpu=False,enable_internet=True,
             dataset_sources=[dataset['ref']],kernel_sources=[],competition_sources=[],machine_shape='NvidiaTeslaT4',docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
-        jobs.append(job);checks.append(dict(task=task,account=old['account'],forecast_seconds=forecast,wall_cap_seconds=budget,
+        jobs.append(job);checks.append(dict(task=task,account=assignment['account'],forecast_seconds=forecast,wall_cap_seconds=budget,
             prior_charged_seconds=used,batches=len(plan['batches']),native_data_paths=plan['coverage']['native_data_paths'],
             source_fold_class_counts=2,isolated_imports=True,notebook_bootstrap=bootstrap_check,
             neuronal_equations_unchanged=True,evidence_unchanged=True))
@@ -217,4 +277,6 @@ def build(stamp,design_path):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--stamp',required=True);p.add_argument('--design',type=Path,required=True)
-    a=p.parse_args();print(json.dumps(build(a.stamp,a.design)))
+    p.add_argument('--resource-plan',type=Path)
+    p.add_argument('--time-authorization',type=Path)
+    a=p.parse_args();print(json.dumps(build(a.stamp,a.design,a.resource_plan,a.time_authorization)))

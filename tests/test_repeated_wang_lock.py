@@ -36,6 +36,25 @@ def test_failed_before_bootstrap_still_consumes_its_full_account_budget(tmp_path
     assert used==3600 and attempts[0]['conservative_full_budget']
 
 
+def test_failed_source_assembly_with_empty_terminal_listing_retains_full_cost(tmp_path,monkeypatch):
+    from behavioral.pilot.common import sha
+    repo=tmp_path/'repo';monkeypatch.setattr(budget,'ROOT',repo)
+    job=dict(job='failed',account='yshahir',kernel_slug='yshahir/failed',wall_seconds=3141)
+    write(repo/'dist/kaggle_parallel_vision/round-probe/jobs_manifest.json',dict(run_id='round-probe',jobs=[job]))
+    root=tmp_path/'work/kaggle_parallel_vision/round-probe';root.mkdir(parents=True)
+    log=root/'published.log';log.write_text("NameError: name 'zipfile' is not defined",encoding='utf-8')
+    write(root/'deployment.json',dict(jobs=dict(failed=dict(ref=job['kernel_slug'],version_number=1,status='ERROR'))))
+    inv=dict(backup_complete=False,ref=job['kernel_slug'],version_number=1,session_status='ERROR',
+        status='no_outputs',files=[],errors=[],listing_stale=False,currently_published_files=0,
+        available_files=0,downloaded_files=0,log_backup=dict(source='published_log',local_path=str(log),sha256=sha(log)))
+    path=root/'artifact_inventory/failed.json';write(path,inv)
+    used,attempts=budget.previous_costs('round','yshahir')
+    assert used==3141 and attempts[0]['conservative_full_budget']
+    assert attempts[0]['empty_terminal_publication'] and not attempts[0]['empty_bootstrap_failure']
+    inv['files']=[dict(name='unbacked-checkpoint')];write(path,inv)
+    with pytest.raises(ValueError,match='not completely preserved'):budget.previous_costs('round','yshahir')
+
+
 @pytest.mark.parametrize('damage',[None,'log','stale','running','missing_log','unbacked_file'])
 def test_only_exact_logged_empty_pre_cell_failure_can_clear_preservation_guard(tmp_path,monkeypatch,damage):
     from behavioral.pilot.common import sha

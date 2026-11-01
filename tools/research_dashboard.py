@@ -440,7 +440,10 @@ def card(row,now,width,height=36):
         measured='unknown age' if item['age'] is None else duration(item['age'])+' ago'
         table.add_row(Text(f"GPU{d.get('index','?')} {d.get('name','')}  {value}  {size(d.get('memory_used_bytes'))}  {label} {measured}",style='green' if fresh and pct else 'white' if fresh else 'yellow'))
     report=row.get('progress',{});remaining=report.get('remaining_work_seconds',report.get('remaining_seconds'))
-    estimate=eta(row);line=('Last reported work budget: ' if paired else 'Work budget left: ')+duration(remaining)
+    estimate=eta(row)
+    timer_label=('Kaggle session time left: ' if spec.get('time_limit_origin')=='kaggle_platform' else
+                 'Last reported work budget: ' if paired else 'Work budget left: ')
+    line=timer_label+duration(remaining)
     if estimate is not None:line+=f" | ETA ~{duration(estimate)}"
     if status not in ACTIVE:line='Last work time: '+duration(report.get('elapsed_seconds'))+' | run ended'
     table.add_row(Text(line,style='dim'))

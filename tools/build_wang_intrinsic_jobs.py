@@ -15,20 +15,26 @@ from tools.build_wang_jobs import PACKAGES,REFERENCE_SHA256
 from tools.prepare_t4_vision_retry import GPU_IMAGE
 
 
-def empty_bootstrap_failure(inventory,state_root):
-    """A logged pre-cell failure has no worker files; retain full budget cost."""
+def retained_empty_failure_log(inventory,state_root):
+    """Bind an empty terminal listing to its retained log, without claiming no worker files existed."""
     if (inventory.get('session_status')!='ERROR' or inventory.get('status')!='no_outputs'
             or inventory.get('listing_stale') is not False or inventory.get('errors')!=[]
             or inventory.get('files')!=[] or inventory.get('currently_published_files')!=0
             or inventory.get('available_files')!=0 or inventory.get('downloaded_files')!=0):
-        return False
+        return None
     log=inventory.get('log_backup',{})
     if log.get('source')!='published_log' or not log.get('sha256') or not log.get('local_path'):
-        return False
+        return None
     path=Path(log['local_path']).resolve()
     if not path.is_relative_to(Path(state_root).resolve()) or not path.is_file() or sha(path)!=log['sha256']:
-        return False
-    return 'No kernel name found in notebook and no override provided.' in path.read_text(encoding='utf-8')
+        return None
+    return path.read_text(encoding='utf-8')
+
+
+def empty_bootstrap_failure(inventory,state_root):
+    """Identify the historical logged pre-cell failure; retain full budget cost."""
+    text=retained_empty_failure_log(inventory,state_root)
+    return text is not None and 'No kernel name found in notebook and no override provided.' in text
 
 
 def previous_costs(round_id,account):
@@ -46,7 +52,8 @@ def previous_costs(round_id,account):
             if inventory.get('ref')!=job['kernel_slug'] or inventory.get('version_number')!=previous['version_number']:
                 raise ValueError('Previous round output identity differs')
             empty=previous['status']=='ERROR' and empty_bootstrap_failure(inventory,state_path.parent)
-            if not inventory.get('backup_complete') and not empty:
+            empty_terminal=previous['status']=='ERROR' and retained_empty_failure_log(inventory,state_path.parent) is not None
+            if not inventory.get('backup_complete') and not empty_terminal:
                 raise ValueError('Previous round outputs are not completely preserved')
             entry=next((item for item in inventory['files'] if item['name']=='remote_job_manifest.json'),None)
             if entry is None:
@@ -59,7 +66,9 @@ def previous_costs(round_id,account):
             conservative=elapsed is None
             elapsed=float(job['wall_seconds'] if conservative else elapsed);used+=elapsed
             attempts.append(dict(ref=job['kernel_slug'],version=previous['version_number'],wall_seconds=elapsed,conservative_full_budget=conservative,status=previous['status'],
-                empty_bootstrap_failure=empty,publication_limitation='No published worker files; hash-verified published log proves failure before notebook cells.' if empty else None))
+                empty_bootstrap_failure=empty,empty_terminal_publication=empty_terminal,
+                publication_limitation=('No published worker files; hash-verified published log proves failure before notebook cells.' if empty else
+                    'No worker files exposed by exact terminal listing; published log retained. Full notebook limit charged because worker timing is unavailable.' if empty_terminal else None)))
     return used,attempts
 
 
