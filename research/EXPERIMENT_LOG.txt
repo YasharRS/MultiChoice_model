@@ -1,5 +1,5 @@
 RESEARCH EXPERIMENT LOG
-Snapshot: 2026-11-01T07:24:56.946733+00:00
+Snapshot: 2026-11-01T07:49:21.366978+00:00
 Phase: 20261031t201300z
 Human-fit acceptance: NOT ACHIEVED
 Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.
@@ -143,7 +143,7 @@ human-response-balance
   Status: RUNNING
   Result: PENDING independently verified native output and human calibration; yasharrs / yasharrs/wang-case-3c-original-cases-3o-r1
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3o-r1/jobs_manifest.json | SHA256 900a807559acf4125e9a8babec6d5fae19a524f0bdc0bf2614a8c04a46c29244
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3o-r1/deployment.json | SHA256 c904a84cabe100ea6fc963d63045f8b2c0d7eff1fb81dbda14a5a4d878f423cf
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3o-r1/deployment.json | SHA256 cb136262c50b59740b4fb62b1d9facaf83f44d4cac39a974301ac648e6af0dec
   Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
   Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
 
@@ -153,7 +153,7 @@ human-response-balance
   Status: RUNNING
   Result: PENDING independently verified native output and human calibration; yasharrshahir / yasharrshahir/wang-case-3c-physical-initial-cases-3p-r1
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3p-r1/jobs_manifest.json | SHA256 e89cefb86a9f286ee8a84f989d6a5fc6a32bbdcfda047802eb8b2eb090baab63
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3p-r1/deployment.json | SHA256 7e4d8a4d6ca7fc1bc07b8424e682d72ee9cb79629a94a6f90ab3962b49f94fba
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3p-r1/deployment.json | SHA256 f686c0456641899b9153b499791e6503c51908b1a6b3804c14f17f80f77f8596
   Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
   Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
 
@@ -163,7 +163,7 @@ human-response-balance
   Status: RUNNING
   Result: PENDING independently verified native output and human calibration; yshahir / yshahir/wang-case-3c-trained-cases-3t-r1
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-3t-r1/jobs_manifest.json | SHA256 c740f261502184902a51b80748e5c733829a23d42aecc0b6691f4ce70f6be990
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3t-r1/deployment.json | SHA256 981fa391e1516863c049e8c948d702a872dc0d40f10a2be43f2ef6f53a6769db
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-3t-r1/deployment.json | SHA256 faec7663b2096414e1acf3f226d55ca2020987b979bf5ce55991bac2852a2f76
   Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
   Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
 
@@ -173,7 +173,7 @@ human-response-balance
   Status: RUNNING
   Result: PENDING independently verified native output and human calibration; aahm18766 / aahm18766/wang-case-4c-original-cases-4o-r1
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-4o-r1/jobs_manifest.json | SHA256 709790de874bab22e9e6362e1d3fd6124b2dc63a3c034d81241d54584bf5f5ee
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4o-r1/deployment.json | SHA256 922ec6d039ed23ca28ac89d274ee7048b656a5415e91471f74aaae23c28376a9
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4o-r1/deployment.json | SHA256 bae2a42ebf8687eb5028da8cabaa9e65f773e927b901bef2dfd0d523415182a3
   Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
   Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
 
@@ -183,9 +183,40 @@ human-response-balance
   Status: RUNNING
   Result: PENDING independently verified native output and human calibration; ibrainbytes / ibrainbytes/wang-case-4c-physical-initial-cases-4p-r1
   Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-cases-4p-r1/jobs_manifest.json | SHA256 69866d52dd8edd76be08683a546386356551035d6ab36a723a220249c1533d5c
-  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4p-r1/deployment.json | SHA256 da7d14f4c060d1f1bdbd9f69a0b4ae276dd0ecee8644bf21ef27b7e4a5b2eddd
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-cases-4p-r1/deployment.json | SHA256 c80f5e495f0e772e47cd36651980231075712ece5f904c4707ac3580c38085e7
   Limitation: One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.
   Limitation: RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.
+
+locked-TEST-evidence
+  Stage: Evidence before Wang
+  Method: Mean nonnegative30-bin spike-derived kernel evidence; fixed TRAIN-fitted mappings on all presented noisy TEST images
+  Status: diagnostic_verified
+  Diagnostic 3class-original: evidence accuracy 60.00%, N=540; not Wang/human fit
+  Diagnostic 3class-physical_initial: evidence accuracy 68.33%, N=540; not Wang/human fit
+  Diagnostic 3class-trained: evidence accuracy 69.81%, N=540; not Wang/human fit
+  Diagnostic 4class-original: evidence accuracy 94.72%, N=720; not Wang/human fit
+  Diagnostic 4class-physical_initial: evidence accuracy 94.03%, N=720; not Wang/human fit
+  Diagnostic 4class-trained: evidence accuracy 94.72%, N=720; not Wang/human fit
+  Evidence: work/iterative_human_fit/20261031t201300z/locked_case_TEST_diagnostic_02/comparison.json | SHA256 8ede5e6481ec3e8349dba9f7f81e4fe618a31fcfa6b8eb9e69455e84defeeafd
+  Evidence: work/iterative_human_fit/20261031t201300z/locked_case_TEST_diagnostic_02/verification.json | SHA256 03f76985d144ea0942da1ac96439630da425727841affbaef9fa7b8d3e4ca711
+  Limitation: Previously used TEST stimuli; diagnostic only, no checkpoint/parameter selection.
+  Limitation: Evidence argmax is neither a Wang choice nor a human-fit percentage.
+
+matched-case-human-adapter
+  Stage: Local nested human fitting preparation
+  Method: Historical linear reference plus3SNNcases x5physical Wang settings;496registered readout views; same7parameter observer and losses
+  Status: unit_checks_passed_real_bank_pending
+  Evidence: work/iterative_human_fit/20261031t201300z/matched_human_adapter_validation.json | SHA256 73d22d9b75751167dd1fad0dcef3d2905b0ee910b2dca6429ca76c219a378802
+  Limitation: Unit tests and historical outcome replay do not prove new-bank integration.
+  Limitation: R1 screening cannot establish full human acceptance; full coverage and genuine native repetitions remain required.
+
+native-sampling-acceptance-audit
+  Stage: Monte Carlo / acceptance diagnostic
+  Method: Registered normalized JSdivergence, empirical human-probability oracle at matched sample scopes and preserved native-stream bootstrap records
+  Status: diagnostic_complete_no_criteria_change
+  Evidence: work/iterative_human_fit/20261031t201300z/native_sampling_acceptance_audit/summary.json | SHA256 13745f4586086ed3322d44ea63e8e4a1aa362fb9c9185cdbc71090bb6fafea25
+  Limitation: Hypothetical oracle draws are not neural simulations or evidence that the model fits.
+  Limitation: Original thresholds stay fixed; source-fold losses and pooled full-cohort losses have different sampling scopes.
 
 Numerical results, settings, weight identities and source hashes: experiment_register.json
 This is a stored snapshot; use the terminal dashboard for freshly polled exact-version state.

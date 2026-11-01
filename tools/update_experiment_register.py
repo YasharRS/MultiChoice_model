@@ -101,6 +101,31 @@ def collect():
                     per_notebook_cap_seconds=job['wall_seconds'],phase_prior_seconds=job['prior_gpu_wall_seconds']),
                 evidence=files,limitations=['One native path/stimulus/setting; screen only. No human fit claim until independent native verification and held-out calibration.',
                                           'RUNNING/COMPLETE API labels do not prove numerical progress, convergence or human fit.']))
+    diagnostic=root/'locked_case_TEST_diagnostic_02/comparison.json'
+    verification=diagnostic.parent/'verification.json'
+    if diagnostic.exists() and verification.exists():
+        value=read(diagnostic)
+        if read(verification)['summary_sha256']!=evidence(diagnostic)['sha256']:raise ValueError('Evidence diagnostic verification changed')
+        entries.append(dict(id='locked-TEST-evidence',stage='Evidence before Wang',
+            method='Mean nonnegative30-bin spike-derived kernel evidence; fixed TRAIN-fitted mappings on all presented noisy TEST images',
+            status='diagnostic_verified',results={name:{k:v[k] for k in ('images','noisy_evidence_accuracy','zero_evidence','unique_evidence_trajectories','by_noise','diagnostic_human_relations')} for name,v in value['cases'].items()},
+            evidence=[evidence(diagnostic),evidence(verification)],
+            limitations=['Previously used TEST stimuli; diagnostic only, no checkpoint/parameter selection.',
+                         'Evidence argmax is neither a Wang choice nor a human-fit percentage.']))
+    adapter=root/'matched_human_adapter_validation.json'
+    if adapter.exists():
+        entries.append(dict(id='matched-case-human-adapter',stage='Local nested human fitting preparation',
+            method='Historical linear reference plus3SNNcases x5physical Wang settings;496registered readout views; same7parameter observer and losses',
+            status='unit_checks_passed_real_bank_pending',results=read(adapter),evidence=[evidence(adapter)],
+            limitations=['Unit tests and historical outcome replay do not prove new-bank integration.',
+                         'R1 screening cannot establish full human acceptance; full coverage and genuine native repetitions remain required.']))
+    sampling=root/'native_sampling_acceptance_audit/summary.json'
+    if sampling.exists():
+        entries.append(dict(id='native-sampling-acceptance-audit',stage='Monte Carlo / acceptance diagnostic',
+            method='Registered normalized JSdivergence, empirical human-probability oracle at matched sample scopes and preserved native-stream bootstrap records',
+            status='diagnostic_complete_no_criteria_change',results=read(sampling),evidence=[evidence(sampling)],
+            limitations=['Hypothetical oracle draws are not neural simulations or evidence that the model fits.',
+                         'Original thresholds stay fixed; source-fold losses and pooled full-cohort losses have different sampling scopes.']))
     log=subprocess.run(['git','log','-15','--format=%h|%cI|%s'],cwd=ROOT,capture_output=True,text=True,check=True)
     code_changes=[dict(zip(('commit','date','description'),line.split('|',2))) for line in log.stdout.splitlines()]
     source_paths=['tools/build_frozen_case_wang.py','tools/collect_frozen_case_wang.py',
@@ -141,6 +166,9 @@ def publish(directory):
                 lines.append('  Human '+task+' response frequencies: '+', '.join(c+' '+format(100*f,'.2f')+'%' for c,f in zip(metric['classes'],metric['all_noisy']['response_frequencies'])))
         elif entry['stage']=='Matched SNN / physical Wang controls':
             lines.append('  Result: PENDING independently verified native output and human calibration; '+result['account']+' / '+result['ref'])
+        elif entry['id']=='locked-TEST-evidence':
+            for case,v in result.items():
+                lines.append('  Diagnostic '+case+': evidence accuracy '+format(100*v['noisy_evidence_accuracy'],'.2f')+'%, N='+str(v['images'])+'; not Wang/human fit')
         lines.extend('  Evidence: '+e['workspace_path']+' | SHA256 '+e['sha256'] for e in entry['evidence'])
         lines.extend('  Limitation: '+s for s in entry['limitations']);lines.append('')
     lines+=['Numerical results, settings, weight identities and source hashes: experiment_register.json',
