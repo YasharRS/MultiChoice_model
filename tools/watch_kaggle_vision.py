@@ -99,7 +99,11 @@ def _event_lines(event):
         if line:
             prefix = "[stderr] " if stream == "stderr" else ""
             structured = line.startswith(("VISION_GPU ", "VISION_TRAIN ", "VISION_CACHE ", "RESEARCH_AUDIT ", "WANG_GPU ", "WANG_PROGRESS ", "WANG_STAGE ", "WANG_FINISHED "))
-            yield prefix + safe_message(line, max_length=2048 if structured else 260)
+            # Paired learning reports include both arms' class/noise counters
+            # and prior TRAIN diagnostics. Cutting those at2KiB breaks JSON and
+            # hides all later progress. Keep a bounded,redacted32KiB record.
+            limit=32768 if line.startswith('VISION_TRAIN ') else 2048 if structured else 260
+            yield prefix + safe_message(line, max_length=limit)
 
 
 def parse_sse_line(line):

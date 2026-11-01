@@ -194,7 +194,8 @@ def overview_panel(value,now,width,height=42):
         ref=spec.get('kernel_slug','');name=ref.split('/',1)[-1]
         title=Text(f'[{number}] '+row['account'],style='bold bright_cyan')
         if safe_url(row.get('url')):title.stylize('link '+row['url'])
-        subtitle=(name or 'No submitted notebook') if width>=110 else (
+        paired=spec.get('family')=='paired_sg_stdp'
+        subtitle=(name or 'No submitted notebook') if width>=110 else ('SG / class-STDP pilot' if paired else
             str(spec['n_choices'])+' choices' if spec.get('n_choices') else 'CPU audit' if not spec.get('gpu_required',True) else 'Last notebook' if name else 'No notebook')
         if len(subtitle)>43:subtitle=subtitle[:40]+'...'
         title.append('\n'+subtitle,style='dim')
@@ -204,7 +205,14 @@ def overview_panel(value,now,width,height=42):
             label.append('\nEnded; no active run',style='dim')
         elif status=='READ_ERROR':label.append('\nStatus unknown' if compact else '\nCurrent status unknown',style='yellow')
         p=progress(row)
-        if p:label.append(f"\n{p['done']}/{p['total']} "+('verified' if compact and p['source']=='verified_raw' else 'batches' if compact else f"batches ({p['percent']:.0f}%)"),style='dim')
+        if p:
+            unit=p.get('unit','batches')
+            label.append(f"\n{p['done']}/{p['total']} "+('verified' if compact and p['source']=='verified_raw' else unit if compact else f"{unit} ({p['percent']:.0f}%)"),style='dim')
+        training=row.get('paired_training',{})
+        if paired:
+            label.append('\nSG / class-STDP',style='dim')
+            if training:
+                label.append(f" | epoch {training['epoch']}/{training['max_epochs']}",style='dim')
         samples=gpu_rows(row,now);live=[x for x in samples if x['fresh']]
         gpu=Text()
         if not spec.get('gpu_required',True):gpu.append('CPU only' if compact else 'CPU notebook',style='dim')
@@ -249,10 +257,13 @@ def overview_panel(value,now,width,height=42):
     if not compact and height>=46:
         pipeline=Table(box=box.SIMPLE,expand=True,padding=(0,1))
         for heading in ('Research step','Status','Meaning'):pipeline.add_column(heading)
-        pipeline.add_row('1. SNN / Conv1-3','Frozen','Saved vision weights are reused; no new SNN training.')
+        has_paired=any(r.get('job_spec',{}).get('family')=='paired_sg_stdp' for r in value['rows'])
+        pipeline.add_row('1. SNN / Conv1-3','Conv3 pilot' if has_paired else 'Frozen',
+            'Paired SG / class-modulated STDP trains Conv3; Conv1/2 stay fixed.' if has_paired else 'Saved vision weights are reused; no new SNN training.')
         visual_label='Verified' if stage.get('visual_status')=='complete_verified' else 'See CPU records'
         pipeline.add_row('2. Connector / TRAIN',visual_label,'Visual evidence review; separate from human-fit results.')
-        pipeline.add_row('3. Wang simulation','ACTIVE' if active else 'Awaiting next submission' if stage.get('evidence_status')=='prepared_not_submitted' and not causal_submitted else 'See exact versions above','Full spiking circuits; progress and GPU use come from worker logs.')
+        wang_active=any(r.get('status') in ACTIVE and r.get('job_spec',{}).get('native_plan') for r in value['rows']) if has_paired else active
+        pipeline.add_row('3. Wang simulation','ACTIVE' if wang_active else 'Awaiting next submission' if stage.get('evidence_status')=='prepared_not_submitted' and not causal_submitted else 'See exact versions above','Full spiking circuits; progress and GPU use come from worker logs.')
         pipeline.add_row('4. Human fit','Not accepted' if not stage.get('human_goal_complete') else 'See reviewed report','Last verified comparison below; it is not a score for an unrun model.')
         body.append(pipeline)
     if 'account_quotas' in value:body.append(Text('Quota left = account-wide Kaggle GPU allowance; separate from live utilization and project time limits.',style='dim'))
@@ -269,8 +280,10 @@ def artifacts_panel(value,height):
         table.add_row(row['account'],f"{b.get('downloaded_files',0)}/{n} files\n{size(d.get('bytes'))}" if n else 'Awaiting publication',
             categories or 'No inventory available',Text('Backup complete' if b.get('backup_complete') else 'Backup pending',
             style='green' if b.get('backup_complete') else 'yellow'))
-    return Panel(Group(table,Text('Published files only. B opens the latest backup folder; F opens reviewed results.\n'
-        'Frozen SNN checkpoints are inputs; these Wang runs do not retrain convolution weights.',style='dim')),
+    paired=any(r.get('job_spec',{}).get('family')=='paired_sg_stdp' for r in value['rows'])
+    note=('SG / class-STDP pilot trains Conv3 only; Wang notebooks reuse frozen SNN checkpoints.' if paired else
+        'Frozen SNN checkpoints are inputs; these Wang runs do not retrain convolution weights.')
+    return Panel(Group(table,Text('Published files only. B opens the latest backup folder; F opens reviewed results.\n'+note,style='dim')),
         title='OUTPUTS / downloaded inventories',border_style='green')
 
 
@@ -285,6 +298,14 @@ def progress(row):
     total=len(batches) or p.get('batches_total');done=p.get('batches_done')
     planned=sum(sum(item is not None for item in b.get('items',[])) for b in batches)
     proof=row.get('native_validation',{});spec=row.get('job_spec',{})
+    if spec.get('family')=='paired_sg_stdp':
+        if type(row.get('version')) is not int or row['version']!=1:return None
+        paired=row.get('paired_training',{})
+        done,total=paired.get('matched_completed_pairs'),paired.get('total_pairs')
+        if type(done) is int and type(total) is int and total>0 and 0<=done<=total:
+            return dict(done=done,total=total,paths=done,planned_paths=total,percent=100*done/total,
+                source='paired_worker_log',unit='pairs')
+        return None
     if (batches and proof.get('status')=='verified' and proof.get('errors')==[] and
         proof.get('ref')==spec.get('kernel_slug') and proof.get('version')==row.get('version') and
         proof.get('verified_batches')==len(batches) and proof.get('native_trials')==planned):
@@ -326,12 +347,16 @@ def background_failure(row):
 def phase(row):
     status=row.get('status','UNKNOWN');p=progress(row);name=row.get('progress',{}).get('phase','')
     if status=='COMPLETE':
+        if row.get('job_spec',{}).get('family')=='paired_sg_stdp':return 'Training execution ended; validate paired coverage and nominated weights'
         if background_failure(row):return 'Background control failed; human fit ineligible'
         if p and p['source']=='verified_raw':return 'Native verified; human comparison reviewed' if row.get('human_comparison_stage')=='reviewed_not_promoted' else 'Native coverage verified; human fit pending'
         return 'Execution ended; validate coverage'
     if status=='ERROR':return 'Kaggle run failed; inspect preserved log'
     if status=='QUEUED':return 'Waiting for a Kaggle worker'
     if status=='READ_ERROR':return 'Connection read failed; last data retained'
+    if row.get('job_spec',{}).get('family')=='paired_sg_stdp':
+        if name=='paired_conv3_training':return 'Training paired Conv3 arms; lower layers fixed'
+        if name=='training_diagnostic':return 'Validating checkpoints on held-out visual TRAIN'
     if p and p['done']==p['total']:return 'Saving / publishing results'
     if name in ('intrinsic_search','background_control','rotating_control'):return 'Simulating full Wang circuits'
     return {'gpu_validation':'Checking CPU / CUDA agreement','compiling':'Compiling CUDA kernels',
@@ -346,13 +371,19 @@ def safe_url(url):
 def gpu_rows(row,now):
     sample=row.get('gpu') or {};spec=row.get('job_spec',{})
     # Independently bind every displayed sample to this exact notebook/version.
-    if sample.get('ref')!=spec.get('kernel_slug') or sample.get('version_number')!=row.get('version'):return []
+    if (sample.get('ref')!=spec.get('kernel_slug') or type(sample.get('version_number')) is not int
+            or type(row.get('version')) is not int or sample['version_number']!=row['version']):return []
+    if spec.get('family')=='paired_sg_stdp' and row['version']!=1:return []
     elapsed=age(sample.get('measured_at'),now);fresh=row.get('status')=='RUNNING' and elapsed is not None and elapsed<=90
     return [dict(device=d,age=elapsed,fresh=fresh) for d in sample.get('gpus',[])]
 
 
 def card(row,now,width,height=36):
-    spec=row.get('job_spec',{});k=spec.get('n_choices','?');status=row.get('status','UNKNOWN');p=progress(row)
+    spec=row.get('job_spec',{});tasks=spec.get('tasks',[])
+    k=spec.get('n_choices',int(tasks[0][0]) if tasks in (['3class'],['4class']) else '?')
+    paired=spec.get('family')=='paired_sg_stdp';training=row.get('paired_training',{})
+    if paired and (type(row.get('version')) is not int or row['version']!=1):training={}
+    status=row.get('status','UNKNOWN');p=progress(row)
     table=Table.grid(expand=True);table.add_column(ratio=1)
     status_line=Text(f'Kaggle {status}',style=COLORS.get(status,'white'));status_line.append(f"  |  v{row.get('version','?')}",style='dim')
     table.add_row(status_line);table.add_row(Text(phase(row),style='bold'))
@@ -361,9 +392,9 @@ def card(row,now,width,height=36):
     if p:
         line=Table.grid(expand=True);line.add_column(ratio=1);line.add_column(justify='right')
         line.add_row(Bar(p['total'],0,p['done'],color='green' if p['source']=='verified_raw' else 'cyan',bgcolor='grey23'),Text(f" {p['done']}/{p['total']}  {p['percent']:.0f}%"))
-        count_label='Raw verified trials' if p['source']=='verified_raw' else 'Last batch log; trials' if status=='COMPLETE' else 'Worker-reported trials'
+        count_label='Last reported matched input pairs' if paired else 'Raw verified trials' if p['source']=='verified_raw' else 'Last batch log; trials' if status=='COMPLETE' else 'Worker-reported trials'
         table.add_row(line);table.add_row(Text(f"{count_label}: {p['paths']}/{p['planned_paths']}",style='dim'))
-    else:table.add_row(Text('Batch progress not yet reported',style='yellow'))
+    else:table.add_row(Text('Paired updates not yet reported' if paired else 'Batch progress not yet reported',style='yellow'))
     plan=spec.get('native_plan',{});condition=str(row.get('progress',{}).get('condition','')).split('/')[0]
     selected=next((c for c in plan.get('candidates',[]) if c.get('id')==condition),None)
     if selected:
@@ -371,6 +402,16 @@ def card(row,now,width,height=36):
         selected=dict(selected,**batch_setting)
         name=selected.get('evidence_case','').replace('reference-global-temporal','Global / temporal').replace('regional-shared','Regional / shared').replace('regional-temporal','Regional / temporal')
         table.add_row(Text(f"{name} | gain {selected.get('gain','--')} | {selected.get('window_ms','--')} ms",style='bright_white'))
+    elif paired:
+        table.add_row(Text('Conv1/2 fixed | saved physical thresholds | SG teacher is diagnostic only',style='dim'))
+        if training:
+            table.add_row(Text(f"Epoch {training['epoch']}/{training['max_epochs']}: {training['epoch_done']}/{training['epoch_total']} paired presentations",style='white'))
+            for arm,label in [('sg','SG'),('stdp','Class-modulated STDP')]:
+                a=training['arms'][arm];metrics=a.get('last_metrics',{})
+                line=f"{label}: {a['completed_presentations']} presentations | {a['updates']} updates | {a['silence']} silent"
+                if arm=='sg' and isinstance(metrics.get('conv3_gradient_norm_before_clip'),(int,float)):
+                    line+=f" | last Conv3 gradient {metrics['conv3_gradient_norm_before_clip']:.3g}"
+                table.add_row(Text(line,style='dim'))
     else:table.add_row(Text(f"{len(plan.get('candidates',[]))} conditions | frozen SNN + full Wang",style='dim'))
     devices=gpu_rows(row,now)
     if not spec.get('gpu_required',True):table.add_row(Text('CPU-only notebook; no GPU requested',style='dim'));devices=[]
@@ -381,7 +422,7 @@ def card(row,now,width,height=36):
         measured='unknown age' if item['age'] is None else duration(item['age'])+' ago'
         table.add_row(Text(f"GPU{d.get('index','?')} {d.get('name','')}  {value}  {size(d.get('memory_used_bytes'))}  {label} {measured}",style='green' if fresh and pct else 'white' if fresh else 'yellow'))
     report=row.get('progress',{});remaining=report.get('remaining_work_seconds',report.get('remaining_seconds'))
-    estimate=eta(row);line=f"Work budget left: {duration(remaining)}"
+    estimate=eta(row);line=('Last reported work budget: ' if paired else 'Work budget left: ')+duration(remaining)
     if estimate is not None:line+=f" | ETA ~{duration(estimate)}"
     if status not in ACTIVE:line='Last work time: '+duration(report.get('elapsed_seconds'))+' | run ended'
     table.add_row(Text(line,style='dim'))

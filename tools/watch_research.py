@@ -60,19 +60,54 @@ def retained_lines(entry):
     root=entry['state_path'].parent
     try:
         value=json.loads((root/'artifact_inventory'/(entry['job']['job']+'.json')).read_text(encoding='utf-8-sig'))
-        if value.get('ref')!=entry['job']['kernel_slug'] or value.get('version_number')!=1:return []
+        if value.get('ref')!=entry['job']['kernel_slug'] or type(value.get('version_number')) is not int or value['version_number']!=1:return []
         p=Path(value['live_log_backup']['manifest_path']).resolve()
         if not p.is_relative_to(root.resolve()):return []
         log=json.loads(p.read_text(encoding='utf-8-sig'))
-        if log.get('schema')!='vision_live_log_backup_v1' or log.get('source')!='kaggle_exact_version_log_stream' or log.get('ref')!=entry['job']['kernel_slug'] or log.get('version_number')!=1:return []
+        if log.get('schema')!='vision_live_log_backup_v1' or log.get('source')!='kaggle_exact_version_log_stream' or log.get('ref')!=entry['job']['kernel_slug'] or type(log.get('version_number')) is not int or log['version_number']!=1:return []
         return [line for event in log.get('events',[]) for line in event.get('data','').splitlines()]
     except (OSError,ValueError,KeyError,TypeError):return []
+
+
+def paired_pilot(job):
+    return job.get('family')=='paired_sg_stdp' and job.get('stage')=='research_paired_sg_stdp_pilot'
+
+
+def exact_paired_stream(row,entry):
+    """Progress inherits the SDK/retained stream's exact identity,not a guess."""
+    saved=entry.get('saved',{})
+    return (type(row.get('version')) is int and row['version']==1
+        and (not saved or type(saved.get('version_number')) is int and saved['version_number']==1
+             and saved.get('ref')==entry['job']['kernel_slug'])
+        and (not row.get('url') or row['url']=='https://www.kaggle.com/code/'+entry['job']['kernel_slug']))
+
+
+def paired_update(progress,job):
+    """Extract reported matched work; never infer coverage from Kaggle status."""
+    if (progress.get('phase')!='paired_conv3_training' or progress.get('family')!='paired_sg_stdp'
+            or progress.get('task')!=job.get('tasks',[None])[0]):return None
+    done,total,epoch,pairs=(progress.get(k) for k in ('done','total','epoch','matched_completed_pairs'))
+    epochs=job.get('max_epochs')
+    if (any(type(v) is not int for v in (done,total,epoch,pairs,epochs)) or total<1 or epochs!=2
+            or not 1<=epoch<=epochs or not 0<=done<=total or pairs!=(epoch-1)*total+done):return None
+    arms=progress.get('arms',{});metrics=progress.get('metrics',{});values={}
+    for arm in ('sg','stdp'):
+        record=arms.get(arm,{});counts=record.get('counts',{})
+        if type(record.get('completed_presentations')) is not int or record['completed_presentations']!=pairs:return None
+        updates,silence=counts.get('updates',0),counts.get('silence',0)
+        if any(type(v) is not int or not 0<=v<=pairs for v in (updates,silence)):return None
+        values[arm]=dict(completed_presentations=pairs,updates=updates,silence=silence,
+            last_metrics=metrics.get(arm,{}) if isinstance(metrics.get(arm,{}),dict) else {})
+    return dict(epoch=epoch,max_epochs=epochs,epoch_done=done,epoch_total=total,
+        matched_completed_pairs=pairs,total_pairs=epochs*total,arms=values,measured_at=progress.get('measured_at'))
 
 
 def enrich(row,entry,now):
     row['round_id']=entry.get('round_id')
     row['state_directory']=str(entry['state_path'].parent.resolve())
     row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
+    paired=paired_pilot(entry['job']);paired_stream=exact_paired_stream(row,entry) if paired else True
+    if paired:row['role']=entry['job']['tasks'][0]+' paired SG / class-modulated STDP; Conv3 only; Conv1/2 fixed; human fit pending'
     if entry['job'].get('comparison_design')=='matched_activation_lower_layers_and_noise_v1':
         if entry['job'].get('operation')=='train':
             rule='R-STDP' if entry['job']['family']=='rstdp' else 'STDP'
@@ -110,19 +145,29 @@ def enrich(row,entry,now):
             setting=repeated['candidates'][0]
             row['role']+=' | '+entry['job']['component']+' '+setting['evidence_case']+f" gain{setting['gain']:g}"
     row['gpu']=None;row['stage_line']='Waiting for progress logs';row['progress_history']=[]
+    if paired:
+        row.pop('paired_training',None)
+        row.pop('progress',None)
     for line in retained_lines(entry)+row.get('all_lines',row.get('lines',[])):
         if line.startswith(('VISION_GPU ','WANG_GPU ')):
             try:
                 sample=json.loads(line.split(' ',1)[1])
-                if sample.get('ref')==entry['job']['kernel_slug'] and sample.get('version_number')==1 and (not row['gpu'] or sample.get('measured_at','')>=row['gpu'].get('measured_at','')):row['gpu']=sample
+                if (sample.get('ref')==entry['job']['kernel_slug'] and type(sample.get('version_number')) is int
+                        and sample['version_number']==1 and paired_stream
+                        and (not row['gpu'] or sample.get('measured_at','')>=row['gpu'].get('measured_at',''))):row['gpu']=sample
             except ValueError:pass
         if line.startswith(('VISION_TRAIN ','VISION_CACHE ','RESEARCH_AUDIT ','WANG_PROGRESS ','WANG_STAGE ')):
             try:
                 p=json.loads(line.split(' ',1)[1])
+                if paired and (not paired_stream or p.get('family','paired_sg_stdp')!='paired_sg_stdp'
+                        or p.get('task',entry['job']['tasks'][0])!=entry['job']['tasks'][0]):continue
                 if p.get('measured_at') and type(p.get('batches_done')) is int and type(p.get('batches_total')) is int:
                     row['progress_history'].append(p)
                 if p.get('measured_at') and row.get('progress',{}).get('measured_at','')>p['measured_at']:continue
+                update=paired_update(p,entry['job']) if paired else None
+                if paired and p.get('phase')=='paired_conv3_training' and update is None:continue
                 row['progress']=p
+                if update is not None:row['paired_training']=update
                 row['stage_line']=str(p.get('phase','source audit'))
                 if 'epoch' in p:row['stage_line']+=f" | epoch {p['epoch']}"
                 if 'done' in p:row['stage_line']+=f" | {p['done']}/{p.get('total')}"
@@ -133,6 +178,9 @@ def enrich(row,entry,now):
                 if 'condition' in p:row['stage_line']+=' | '+str(p['condition'])
                 if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s left"
                 elif 'remaining_work_seconds' in p:row['stage_line']+=f" | {int(p['remaining_work_seconds'])}s left"
+                if paired and row.get('paired_training'):
+                    arms=row['paired_training']['arms']
+                    row['stage_line']+=f" | matched pairs {row['paired_training']['matched_completed_pairs']} | SG {arms['sg']['updates']} / class-STDP {arms['stdp']['updates']} updates"
             except (ValueError,TypeError):pass
     if entry['job'].get('operation')=='audit' and row['stage_line']=='Waiting for progress logs':row['stage_line']='CPU source/mask audit; detailed log published at completion'
     if row.get('status')=='COMPLETE':
