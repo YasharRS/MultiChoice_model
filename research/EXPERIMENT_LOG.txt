@@ -1,5 +1,5 @@
 RESEARCH EXPERIMENT LOG
-Snapshot: 2026-11-01T11:53:49.242363+00:00
+Snapshot: 2026-11-01T13:34:50.899608+00:00
 Phase: 20261031t201300z
 Human-fit acceptance: NOT ACHIEVED
 Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.
@@ -318,6 +318,16 @@ gap-integral-human-CV/4class
   Limitation: A terminal complete fit still needs independent raw-spike and calibration/selection replay before scientific comparison.
   Limitation: Earlier consumed fitting time remains charged; no hidden budget reset by restarting a local process.
 
+paired-learning-human-CV-pending/3class
+  Stage: Local nested human fit progress
+  Method: Actual1678-view human calibration;5source+5subject outer folds,3innerfolds; review required
+  Status: fit_complete_review_pending
+  CPU fit snapshot: fit_complete_review_pending; 10outerfolds; independent review pending
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_human_comparison/fit_3class_02/protocol.json | SHA256 ab6c018e8fbb73011721abdb7e6e19a3126c8ad56f6122a888ca869aa36908a6
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_human_comparison/fit_3class_02/result.json | SHA256 5c2b52b6b20ba9e41ecc7a4a9d250d07ae1e4bc6a3cf33229227a8d4b999d7de
+  Limitation: A completed optimizer run is not an independently verified human-fit result.
+  Limitation: Terminal result.json takes precedence over stale progress. No accepted full human fit is implied.
+
 K3-component-contrasts
   Stage: Descriptive component contrasts
   Method: Six fixed registered views on the same150noisy native paths plus saved nested source-CV outcome; no new fitting or nomination
@@ -474,6 +484,39 @@ prospective-empirical-response-clock-offset
   Limitation: Feature extraction does not retrain SNNs or fit a connector, Wang circuit or human observations.
   Limitation: RUNNING/COMPLETE alone does not establish coverage or useful class information.
   Limitation: Only fresh exact-version telemetry is live; original TEST reproduction is a technical control, not model selection.
+
+20261031t201300z-pair-sg-r1-v1
+  Stage: Paired learning / actual full Wang R1
+  Method: Frozen SG or class-modulated-STDP evidence;3 registered gain/intrinsic settings; two physical GPUs;20 complete2000-neuron circuits/batch
+  Status: independently_verified_full_Wang_R1
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-pair-sg-r1-v1/jobs_manifest.json | SHA256 d2d0e033e26d86e95289d08fb3982edb71d73c30912c01f5cde75ed231f7c68a
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-pair-sg-r1-v1/deployment.json | SHA256 692321107e918bdcaef5c96e15483878e8457a183d762310ad8b6bfed36bd597
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-pair-sg-r1-v1/artifact_backups/wang-pair-3c-sg/4667765952dc/v1/live-log.json | SHA256 504e8c65236f3b8059f3da435003d0d15cf59129761b9742c1e012262f6ff722
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-pair-sg-r1-v1/paired_verified_01/comparison.json | SHA256 76120ad6bd008e7201efd733361901ccfc14f96a0282d7cbae7177bfdbf81f1a
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-pair-sg-r1-v1/artifact_inventory/wang-pair-3c-sg.json | SHA256 f0cdc2a5f0652ce5be7e53385beedbb5214d82d1e9b7e348151e6658368a4717
+  Limitation: GPU allocation or Running/Complete status alone establishes neither native progress nor parity.
+  Limitation: Serial/concurrent replay paths are fidelity checks, not extra independent observations.
+  Limitation: R1 on150 noisy images is an adaptive development screen; human choice/time/confidence fitting is separate.
+
+20261031t201300z-pair-st-r1-v1
+  Stage: Paired learning / actual full Wang R1
+  Method: Frozen SG or class-modulated-STDP evidence;3 registered gain/intrinsic settings; two physical GPUs;20 complete2000-neuron circuits/batch
+  Status: independently_verified_full_Wang_R1
+  Evidence: Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-pair-st-r1-v1/jobs_manifest.json | SHA256 0cd4e79f20b0052fff742416806df47c9065a5643798c038b7f2a29ab383ff76
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-pair-st-r1-v1/deployment.json | SHA256 3ef268b2b3916dbc7f5ba3d4db677be5e3bd4d1a802e7561783402eb6bef45d6
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-pair-st-r1-v1/artifact_backups/wang-pair-3c-class-stdp/1a2d2fba8473/v1/live-log.json | SHA256 ab30fda41075a3376adcc1ffde6d2f5e1ae7f24e9c373281fb23d1c9bf098105
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-pair-st-r1-v1/paired_verified_01/comparison.json | SHA256 76be2cefb7a7c6cb149dd4b86189941f5ef6ec9bf4f1594af7c249c1cd5217ed
+  Evidence: work/kaggle_parallel_vision/20261031t201300z-pair-st-r1-v1/artifact_inventory/wang-pair-3c-class-stdp.json | SHA256 93317180a303f810fc3a0afa3362c27b98889a4fa58bc6021817cbe25cf2d20c
+  Limitation: GPU allocation or Running/Complete status alone establishes neither native progress nor parity.
+  Limitation: Serial/concurrent replay paths are fidelity checks, not extra independent observations.
+  Limitation: R1 on150 noisy images is an adaptive development screen; human choice/time/confidence fitting is separate.
+
+paired-learning-human-adapter
+  Stage: Paired learning / human comparison preparation
+  Method: Separate1678-policy extension; unchanged nested source/subject folds, observer, losses and controls; all earlier local fit costs retained
+  Status: validated_source_not_a_human_fit
+  Evidence: work/iterative_human_fit/20261031t201300z/paired_learning_human_adapter_validation_02.json | SHA256 480f40e60c8fa45c0f339337c5028d1968bacd318b1939576817e5295548ec96
+  Limitation: This is tested source preparation, not a new fitted/accepted human result.
 
 paired-learning-diagnostic-sensitivity
   Stage: Paired learning / reported-score replay

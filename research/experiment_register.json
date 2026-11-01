@@ -1,14 +1,14 @@
 {
   "schema": "research_experiment_register_v1",
   "phase": "20261031t201300z",
-  "snapshot_at": "2026-11-01T11:53:49.242363+00:00",
+  "snapshot_at": "2026-11-01T13:34:50.899608+00:00",
   "scope": "Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.",
   "goal_complete": false,
   "human_fit_accepted": false,
   "loss_direction": "Lower behavioral loss is better; visual classification accuracy is a separate diagnostic.",
   "storage": "Code and compact non-identifying result/provenance snapshots in Git; large checkpoints, caches, logs and human trial tables in hash-indexed local work archives.",
   "code": {
-    "repository_HEAD_before_snapshot_commit": "7ceb67d",
+    "repository_HEAD_before_snapshot_commit": "abce440",
     "source_files": [
       {
         "workspace_path": "Multichoice_model/tools/build_frozen_case_wang.py",
@@ -105,6 +105,26 @@
     ],
     "recent_changes": [
       {
+        "commit": "abce440",
+        "date": "2026-11-01T16:50:19+03:30",
+        "description": "Preserve and charge a pre-optimization input-path failure without resetting fitting budget"
+      },
+      {
+        "commit": "c4c569e",
+        "date": "2026-11-01T16:30:50+03:30",
+        "description": "Preserve historical human fits while adding verified paired SG and class-STDP Wang comparison"
+      },
+      {
+        "commit": "7b3bd0a",
+        "date": "2026-11-01T15:52:00+03:30",
+        "description": "Add gated two-device full Wang screens and independent raw replay for SG and class-STDP evidence"
+      },
+      {
+        "commit": "33be326",
+        "date": "2026-11-01T15:24:25+03:30",
+        "description": "Record completed paired learning comparison with verified baselines and unresolved human fit"
+      },
+      {
         "commit": "7ceb67d",
         "date": "2026-11-01T15:23:42+03:30",
         "description": "Plot reviewed paired learning evidence and temporal prefixes with explicit pre-Wang scope"
@@ -158,26 +178,6 @@
         "commit": "7180e72",
         "date": "2026-11-01T13:56:54+03:30",
         "description": "Pin distinct surrogate and class-STDP checkpoints for a shared frozen feature comparison"
-      },
-      {
-        "commit": "308b322",
-        "date": "2026-11-01T13:43:32+03:30",
-        "description": "Record verified GPU artifacts and live intrinsic human fitting with explicit acceptance limits"
-      },
-      {
-        "commit": "8865656",
-        "date": "2026-11-01T13:34:33+03:30",
-        "description": "Audit paired GPU training artifacts and bind executed Wang settings separately from proposals"
-      },
-      {
-        "commit": "cab285d",
-        "date": "2026-11-01T13:12:19+03:30",
-        "description": "Preserve full Wang provenance and extend nested human comparison to intrinsic image settings"
-      },
-      {
-        "commit": "a608a75",
-        "date": "2026-11-01T13:01:00+03:30",
-        "description": "Show paired Conv3 training and exact live GPU measurements in terminal dashboard"
       }
     ]
   },
@@ -9068,6 +9068,38 @@
       ]
     },
     {
+      "id": "paired-learning-human-CV-pending/3class",
+      "stage": "Local nested human fit progress",
+      "method": "Actual1678-view human calibration;5source+5subject outer folds,3innerfolds; review required",
+      "status": "fit_complete_review_pending",
+      "results": {
+        "task": "3class",
+        "fit_complete": true,
+        "completed_outer_folds": 10,
+        "actual_current_fit_wall_seconds": 758.4530000000013,
+        "independent_review_pending": true,
+        "process_liveness_verified": false,
+        "full_human_fit_acceptance_met": false,
+        "progress": {
+          "status": "complete"
+        }
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/paired_learning_human_comparison/fit_3class_02/protocol.json",
+          "sha256": "ab6c018e8fbb73011721abdb7e6e19a3126c8ad56f6122a888ca869aa36908a6"
+        },
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/paired_learning_human_comparison/fit_3class_02/result.json",
+          "sha256": "5c2b52b6b20ba9e41ecc7a4a9d250d07ae1e4bc6a3cf33229227a8d4b999d7de"
+        }
+      ],
+      "limitations": [
+        "A completed optimizer run is not an independently verified human-fit result.",
+        "Terminal result.json takes precedence over stale progress. No accepted full human fit is implied."
+      ]
+    },
+    {
       "id": "K3-component-contrasts",
       "stage": "Descriptive component contrasts",
       "method": "Six fixed registered views on the same150noisy native paths plus saved nested source-CV outcome; no new fitting or nomination",
@@ -13324,7 +13356,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 8045.340083,
+          "gpu_age_seconds": 14106.666092,
           "captured_at": "2026-11-01T09:46:34.595923+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -13802,7 +13834,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 8004.588448,
+          "gpu_age_seconds": 14065.922007,
           "captured_at": "2026-11-01T09:41:14.293268+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -14281,7 +14313,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 7989.542209,
+          "gpu_age_seconds": 14050.876609,
           "captured_at": "2026-11-01T09:48:16.276200+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -14762,7 +14794,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 8024.669188,
+          "gpu_age_seconds": 14086.023639,
           "captured_at": "2026-11-01T09:42:19.687459+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -14928,7 +14960,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 7708.293177,
+          "gpu_age_seconds": 13769.702552,
           "captured_at": "2026-11-01T09:50:42.888743+00:00"
         },
         "human_fit_accepted": false,
@@ -15291,7 +15323,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 3087.005786,
+          "gpu_age_seconds": 9148.415341,
           "captured_at": "2026-11-01T11:03:01.269695+00:00"
         },
         "trained_parameter_sha256": {
@@ -15331,6 +15363,375 @@
         "Feature extraction does not retrain SNNs or fit a connector, Wang circuit or human observations.",
         "RUNNING/COMPLETE alone does not establish coverage or useful class information.",
         "Only fresh exact-version telemetry is live; original TEST reproduction is a technical control, not model selection."
+      ]
+    },
+    {
+      "id": "20261031t201300z-pair-sg-r1-v1",
+      "stage": "Paired learning / actual full Wang R1",
+      "method": "Frozen SG or class-modulated-STDP evidence;3 registered gain/intrinsic settings; two physical GPUs;20 complete2000-neuron circuits/batch",
+      "status": "independently_verified_full_Wang_R1",
+      "results": {
+        "account": "yshahir",
+        "ref": "yshahir/wang-pair-3c-sg-pair-sg-r1-v1",
+        "version": 1,
+        "submitted": true,
+        "source_bundle_sha256": "a3e18e9c315a706446c9c9c8ee5f336e3e25ca083cd0303575ef935afa0c017c",
+        "snn_case": "sg",
+        "snn_case_identity": {
+          "task": "3class",
+          "classes": [
+            "cow",
+            "dog",
+            "horse"
+          ],
+          "checkpoint_sha256": "e58ba44ca1b2ee3c1392416b7c32b42b74f9bc89118a813cb487d1d80d56d584",
+          "checkpoint_metadata_sha256": "9e51cd86305053ea4410be7dd99443ed22b65dde78db487fe5cbdeb70e4015ac",
+          "parameter_sha256": "83c5c1502dae70aeb0c529c6d8e7df83f54ae50e4d10fab3d37de4c2374cf3d6",
+          "profile": "gray_background",
+          "model_settings": {
+            "conv1_t": 5.0,
+            "conv2_t": 5.0,
+            "conv3_t": 10.0
+          },
+          "channel_threshold_sha256": "c5b035b856e8c3bf5bb830cac82ddc539fd831909a9a212fd2bfc0c29bd302a1",
+          "activation_sha256": "3405730d44f26ec33a0edc971d63feb8180fed7b5bcc9eb6a13b0cc1c120bbf7",
+          "learning_arm": "sg",
+          "learning_family": "surrogate_gradient"
+        },
+        "required_GPU_workers": 2,
+        "neurons_per_replica": 2000,
+        "replicas_per_batch": 20,
+        "expected_native_paths": 570,
+        "expected_canonical_batches": 36,
+        "candidates": [
+          {
+            "id": "case-baseline",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prospectively registered paired learning screen; reference gains and previously control-qualified intrinsic coordinate; no new TEST/human selection"
+          },
+          {
+            "id": "case-gain",
+            "evidence_case": "causal-kernel",
+            "gain": 16.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prospectively registered paired learning screen; reference gains and previously control-qualified intrinsic coordinate; no new TEST/human selection"
+          },
+          {
+            "id": "case-qualified-intrinsic",
+            "evidence_case": "causal-kernel",
+            "gain": 16.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.8,
+              "inhibition_scale": 1.2,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8588235294117648,
+              "effective_w_plus": 1.8,
+              "effective_w_minus": 0.8588235294117648
+            },
+            "proposal": "Prospectively registered paired learning screen; reference gains and previously control-qualified intrinsic coordinate; no new TEST/human selection"
+          }
+        ],
+        "captured_worker_signals": {
+          "progress": {
+            "schema": "connected_bridge_progress_v1",
+            "phase": "paired_learning_R1_screen",
+            "measured_at": "2026-11-01T12:52:04.630840+00:00",
+            "condition": "two physical GPUs / 35/36 canonical batches",
+            "batches_done": 35,
+            "batches_total": 36,
+            "remaining_work_seconds": 1834.8580838840003
+          },
+          "gpu": {
+            "schema": "wang_gpu_telemetry_v1",
+            "ref": "yshahir/wang-pair-3c-sg-pair-sg-r1-v1",
+            "version_number": 1,
+            "measured_at": "2026-11-01T12:52:03.638004+00:00",
+            "source": "notebook_nvidia_smi",
+            "gpus": [
+              {
+                "index": 0,
+                "name": "Tesla T4",
+                "utilization_percent": 0,
+                "memory_used_bytes": 0,
+                "memory_total_bytes": 16106127360
+              },
+              {
+                "index": 1,
+                "name": "Tesla T4",
+                "utilization_percent": 85,
+                "memory_used_bytes": 498073600,
+                "memory_total_bytes": 16106127360
+              }
+            ]
+          },
+          "gpu_is_fresh": false,
+          "process_liveness_verified": false,
+          "gpu_age_seconds": 2566.889999,
+          "captured_at": "2026-11-01T12:53:42.685876+00:00"
+        },
+        "scientific_results_pending": false,
+        "snn_training": false,
+        "human_data_uploaded": false,
+        "human_fit_accepted": false,
+        "verified_native_paths": 570,
+        "verified_canonical_batches": 36,
+        "actual_input_serial_concurrent_parity": true,
+        "independent_device_CPU_CUDA_parity": true,
+        "extra_replays_used_as_observations": 0,
+        "measured_replay_overlap_seconds": 29.961182246999897
+      },
+      "evidence": [
+        {
+          "workspace_path": "Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-pair-sg-r1-v1/jobs_manifest.json",
+          "sha256": "d2d0e033e26d86e95289d08fb3982edb71d73c30912c01f5cde75ed231f7c68a"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-pair-sg-r1-v1/deployment.json",
+          "sha256": "692321107e918bdcaef5c96e15483878e8457a183d762310ad8b6bfed36bd597"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-pair-sg-r1-v1/artifact_backups/wang-pair-3c-sg/4667765952dc/v1/live-log.json",
+          "sha256": "504e8c65236f3b8059f3da435003d0d15cf59129761b9742c1e012262f6ff722"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-pair-sg-r1-v1/paired_verified_01/comparison.json",
+          "sha256": "76120ad6bd008e7201efd733361901ccfc14f96a0282d7cbae7177bfdbf81f1a"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-pair-sg-r1-v1/artifact_inventory/wang-pair-3c-sg.json",
+          "sha256": "f0cdc2a5f0652ce5be7e53385beedbb5214d82d1e9b7e348151e6658368a4717"
+        }
+      ],
+      "limitations": [
+        "GPU allocation or Running/Complete status alone establishes neither native progress nor parity.",
+        "Serial/concurrent replay paths are fidelity checks, not extra independent observations.",
+        "R1 on150 noisy images is an adaptive development screen; human choice/time/confidence fitting is separate."
+      ]
+    },
+    {
+      "id": "20261031t201300z-pair-st-r1-v1",
+      "stage": "Paired learning / actual full Wang R1",
+      "method": "Frozen SG or class-modulated-STDP evidence;3 registered gain/intrinsic settings; two physical GPUs;20 complete2000-neuron circuits/batch",
+      "status": "independently_verified_full_Wang_R1",
+      "results": {
+        "account": "aahm18766",
+        "ref": "aahm18766/wang-pair-3c-class-stdp-pair-st-r1-v1",
+        "version": 1,
+        "submitted": true,
+        "source_bundle_sha256": "e90663ad24a2a7e5e24dd4141c9aacf30b19d955fa282de3918abfeb09bfd1e4",
+        "snn_case": "class_stdp",
+        "snn_case_identity": {
+          "task": "3class",
+          "classes": [
+            "cow",
+            "dog",
+            "horse"
+          ],
+          "checkpoint_sha256": "e686a2f2c9f603d6f725914d8624ac07d141f7ce8ce18f582c2fabe79fc13152",
+          "checkpoint_metadata_sha256": "008aabfe1e3aabb69b5f2fb78490b1cf2d8ae611a9e60af4c611d6bfb96b070a",
+          "parameter_sha256": "ddfcd869ed90df4b8ddb883e0a03a302f104e445a25e6bf9bb4ba1949a384c3a",
+          "profile": "gray_background",
+          "model_settings": {
+            "conv1_t": 5.0,
+            "conv2_t": 5.0,
+            "conv3_t": 10.0
+          },
+          "channel_threshold_sha256": "c5b035b856e8c3bf5bb830cac82ddc539fd831909a9a212fd2bfc0c29bd302a1",
+          "activation_sha256": "3405730d44f26ec33a0edc971d63feb8180fed7b5bcc9eb6a13b0cc1c120bbf7",
+          "learning_arm": "stdp",
+          "learning_family": "multiwinner_class_modulated"
+        },
+        "required_GPU_workers": 2,
+        "neurons_per_replica": 2000,
+        "replicas_per_batch": 20,
+        "expected_native_paths": 570,
+        "expected_canonical_batches": 36,
+        "candidates": [
+          {
+            "id": "case-baseline",
+            "evidence_case": "causal-kernel",
+            "gain": 8.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prospectively registered paired learning screen; reference gains and previously control-qualified intrinsic coordinate; no new TEST/human selection"
+          },
+          {
+            "id": "case-gain",
+            "evidence_case": "causal-kernel",
+            "gain": 16.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            "proposal": "Prospectively registered paired learning screen; reference gains and previously control-qualified intrinsic coordinate; no new TEST/human selection"
+          },
+          {
+            "id": "case-qualified-intrinsic",
+            "evidence_case": "causal-kernel",
+            "gain": 16.0,
+            "contrast": 1.0,
+            "window_ms": 1000.0,
+            "circuit": {
+              "w_plus": 1.8,
+              "inhibition_scale": 1.2,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "w_minus": 0.8588235294117648,
+              "effective_w_plus": 1.8,
+              "effective_w_minus": 0.8588235294117648
+            },
+            "proposal": "Prospectively registered paired learning screen; reference gains and previously control-qualified intrinsic coordinate; no new TEST/human selection"
+          }
+        ],
+        "captured_worker_signals": {
+          "progress": {
+            "schema": "connected_bridge_progress_v1",
+            "phase": "paired_learning_R1_screen",
+            "measured_at": "2026-11-01T12:52:56.266976+00:00",
+            "condition": "two physical GPUs / 35/36 canonical batches",
+            "batches_done": 35,
+            "batches_total": 36,
+            "remaining_work_seconds": 1796.960976996
+          },
+          "gpu": {
+            "schema": "wang_gpu_telemetry_v1",
+            "ref": "aahm18766/wang-pair-3c-class-stdp-pair-st-r1-v1",
+            "version_number": 1,
+            "measured_at": "2026-11-01T12:52:58.259660+00:00",
+            "source": "notebook_nvidia_smi",
+            "gpus": [
+              {
+                "index": 0,
+                "name": "Tesla T4",
+                "utilization_percent": 0,
+                "memory_used_bytes": 0,
+                "memory_total_bytes": 16106127360
+              },
+              {
+                "index": 1,
+                "name": "Tesla T4",
+                "utilization_percent": 85,
+                "memory_used_bytes": 498073600,
+                "memory_total_bytes": 16106127360
+              }
+            ]
+          },
+          "gpu_is_fresh": false,
+          "process_liveness_verified": false,
+          "gpu_age_seconds": 2512.297642,
+          "captured_at": "2026-11-01T12:54:13.170958+00:00"
+        },
+        "scientific_results_pending": false,
+        "snn_training": false,
+        "human_data_uploaded": false,
+        "human_fit_accepted": false,
+        "verified_native_paths": 570,
+        "verified_canonical_batches": 36,
+        "actual_input_serial_concurrent_parity": true,
+        "independent_device_CPU_CUDA_parity": true,
+        "extra_replays_used_as_observations": 0,
+        "measured_replay_overlap_seconds": 30.446665718000077
+      },
+      "evidence": [
+        {
+          "workspace_path": "Multichoice_model/dist/kaggle_parallel_vision/20261031t201300z-pair-st-r1-v1/jobs_manifest.json",
+          "sha256": "0cd4e79f20b0052fff742416806df47c9065a5643798c038b7f2a29ab383ff76"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-pair-st-r1-v1/deployment.json",
+          "sha256": "3ef268b2b3916dbc7f5ba3d4db677be5e3bd4d1a802e7561783402eb6bef45d6"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-pair-st-r1-v1/artifact_backups/wang-pair-3c-class-stdp/1a2d2fba8473/v1/live-log.json",
+          "sha256": "ab30fda41075a3376adcc1ffde6d2f5e1ae7f24e9c373281fb23d1c9bf098105"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-pair-st-r1-v1/paired_verified_01/comparison.json",
+          "sha256": "76be2cefb7a7c6cb149dd4b86189941f5ef6ec9bf4f1594af7c249c1cd5217ed"
+        },
+        {
+          "workspace_path": "work/kaggle_parallel_vision/20261031t201300z-pair-st-r1-v1/artifact_inventory/wang-pair-3c-class-stdp.json",
+          "sha256": "93317180a303f810fc3a0afa3362c27b98889a4fa58bc6021817cbe25cf2d20c"
+        }
+      ],
+      "limitations": [
+        "GPU allocation or Running/Complete status alone establishes neither native progress nor parity.",
+        "Serial/concurrent replay paths are fidelity checks, not extra independent observations.",
+        "R1 on150 noisy images is an adaptive development screen; human choice/time/confidence fitting is separate."
+      ]
+    },
+    {
+      "id": "paired-learning-human-adapter",
+      "stage": "Paired learning / human comparison preparation",
+      "method": "Separate1678-policy extension; unchanged nested source/subject folds, observer, losses and controls; all earlier local fit costs retained",
+      "status": "validated_source_not_a_human_fit",
+      "results": {
+        "prior_views_preserved": 1336,
+        "new_views_planned": 342,
+        "tests_passed": 96,
+        "human_fit_started": false
+      },
+      "evidence": [
+        {
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/paired_learning_human_adapter_validation_02.json",
+          "sha256": "480f40e60c8fa45c0f339337c5028d1968bacd318b1939576817e5295548ec96"
+        }
+      ],
+      "limitations": [
+        "This is tested source preparation, not a new fitted/accepted human result."
       ]
     },
     {
