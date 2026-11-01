@@ -1,5 +1,5 @@
 {
-  "schema": "pooled_human_fit_goal_v2",
+  "schema": "pooled_human_fit_goal_v3",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
@@ -15,9 +15,9 @@
     "objective_text_updated_this_revision": false,
     "objective_text_edit_supported": false,
     "definition_revision_requested_by_user": true,
-    "display_note": "Application Goal remains paused with its existing objective. This is the revised detailed protocol at the same referenced project path, not a claim that the application objective text was edited."
+    "display_note": "Detailed project Goal revised at the referenced path. Application Goal remains paused with its existing objective text; no text-edit capability is available in the Goal API."
   },
-  "objective": "برازش مدل متصل SNN–Wang سه‌کلاسه و چهارکلاسه به رفتار pooled همان ۲۰ نفر در هر مسئله، روی تمام محرک‌های انسانی، با پذیرش جداگانهٔ انتخاب‌ها، میانگین DT، میانگین RT و میانگین اطمینان. Histogram matching روش مرجعِ کالیبراسیون اطمینان و نگاشت پارامتری رقیب آن باشد؛ انتخاب میان آن‌ها با اعتبارسنجی انجام شود. ابتدا SNN و مدار کامل ثابت بمانند و اتصال، ورودی و خوانش اصلاح شوند؛ تغییر بینایی یا مدار فقط بر اساس محل شکست باشد.",
+  "objective": "برازش و اعتبارسنجی مدل متصل SNN–Wang سه‌کلاسه و چهارکلاسه به رفتار pooled همان۲۰ نفر در هر مسئله، با پوشش تمام۲۵٬۲۰۰ مشاهده و پذیرش جداگانهٔ انتخاب، میانگینDT، میانگینRT و میانگین اطمینان؛ تعیین نقش اتصال، عدم‌قطعیت شواهد، دینامیک تصمیم و گزارش حرکتی در این برازش و تهیهٔ بستهٔ مقالهٔ قابل‌ارسال به ژورنال معتبر. Histogram matching با نگاشت پارامتری مقایسه شود؛ SNN و ونگ کامل ابتدا ثابت بمانند و تغییر آن‌ها فقط براساس محل شکست باشد.",
   "scope": {
     "tasks": {
       "3class": {
@@ -50,7 +50,8 @@
     "population_claim": "Final all-20 refit reconstructs this cohort. Do not describe it as prediction in a new independent population.",
     "per_task_parameters": "Separate task parameters; within each task shared across classes and noise unless a separately registered subject-heterogeneity control is justified.",
     "missing_data": "Flag invalid/missing observations and report usable counts per endpoint; do not impute responses or silently delete conventional RT outliers.",
-    "clocks": "Audit timer origins and historical provenance. Neural time is not directly human DT/RT; RT-DT and empirical offsets are not identified physiological nondecision time."
+    "clocks": "Audit timer origins and historical provenance. Neural time is not directly human DT/RT; RT-DT and empirical offsets are not identified physiological nondecision time.",
+    "bias_target": "Reproduce supported human response biases, rather than forcing equal class response frequencies. Excess model bias must be distinguished from real cohort bias."
   },
   "persistent_context": {
     "literature": "research/LITERATURE_HUMAN_FIT.json",
@@ -95,8 +96,9 @@
       "Readout views, Sobol samples and replay/parity paths are not independent neural repetitions.",
       "Different three/four-class training histories prevent attributing score differences solely to number of choices."
     ],
-    "final_completion": "Both tasks cover all usable human observations/presented stimuli, meet the preregistered primary endpoint criteria, outperform the defined controls on the registered joint comparison without material component regressions, and have complete verified deliverables with adequate native-repeat confirmation.",
-    "if_unmet": "Preserve the best valid result and identify the limiting mechanism. Record incomplete or failed acceptance; never declare the research Goal achieved because a run completed or budget expired."
+    "final_completion": "Both tasks cover all usable observations/presented stimuli and pass each preregistered pooled primary endpoint with adequate actual neural-repeat confirmation and fair control comparisons. Deliver verified artifacts plus the manuscript-ready scientific package, and explicitly report secondary/mechanistic failures. Do not claim journal acceptance or new-population validation.",
+    "if_unmet": "Preserve the best valid result and identify the limiting mechanism. Record incomplete or failed acceptance; never declare the research Goal achieved because a run completed or budget expired.",
+    "publication_readiness": "Scientific completion includes a reproducible manuscript-ready package and appropriately bounded claims. Journal acceptance/submission is a later external action, not a guaranteed completion condition."
   },
   "stages": [
     {
@@ -108,7 +110,9 @@
         "Freeze primary pooled metrics/equivalence margins and retain legacy quantile/image diagnostics. Register folds and no-image control before candidate selection.",
         "Inventory all prior completed work, cache/trajectory coverage, exact SNN/connector identities, code versions and remaining GPU/local fitting budgets; reuse verified work.",
         "Report historical reference and current best on identical available data; distinguish restricted R1 screens from future full-coverage confirmation.",
-        "Register the confidence score, common task-level map, deterministic weighted CDF rules, same-path parametric comparator and calibration-aware validation before new search."
+        "Register the confidence score, common task-level map, deterministic weighted CDF rules, same-path parametric comparator and calibration-aware validation before new search.",
+        "Audit human trajectory fields, chronology and compatible historical timer/click/confidence semantics before introducing movement-level interpretations.",
+        "Preregister the publication-facing hypotheses, primary pooled acceptance, ablations and behavioral-noise holdout labels; retain all previous adaptive-use limitations."
       ],
       "exit": "Auditable protocol, source/subject folds, endpoint definitions, reference/control identities and cost ledger are frozen."
     },
@@ -122,7 +126,9 @@
         "Only after temporal controls, test within-pool shared fluctuations and between-pool covariance with deterministic mean-matched controls and paired streams. Distinguish noise that changes relative evidence from common-mode drive.",
         "Compare initial versus delayed post-decision confidence from actual saved trajectories if coverage permits; hold the initial choice fixed initially. Treat additional evidence as in-flight processing, not newly shown task evidence.",
         "Retain previously tested gap+time and incoming-evidence+time maps as completed controls; do not rerun unchanged or call them new.",
-        "Audit the parameter operating regime using input strength, rate saturation, winner-rival trajectories and decision timing. CPU-CUDA agreement establishes numerical correctness, not appropriate behavior."
+        "Audit the parameter operating regime using input strength, rate saturation, winner-rival trajectories and decision timing. CPU-CUDA agreement establishes numerical correctness, not appropriate behavior.",
+        "Build a simple race/LCA diagnostic comparator on the exact same frozen evidence, matched folds and comparable observation freedom; keep fullWang as the main circuit.",
+        "Compare raw and TRAIN-derived uncertainty-normalized confidence scores with identical histogram/parametric maps. Control score construction separately from marginal calibration."
       ],
       "fixed": [
         "SNN checkpoint/preprocessing and physical threshold identity within each controlled comparison",
@@ -143,7 +149,11 @@
         "If pooled variability is deficient, distinguish between-subject heterogeneity from within-circuit trial variability before attributing all pooled variation to sensory noise.",
         "Make histogram matching an explicit reference confidence arm and compare it with the parametric arm on identical neural paths/readouts; both source and target CDFs use training-fold data only.",
         "Evaluate mean confidence by class/noise and the joint endpoint criteria on held-out predictions; keep marginal histogram agreement, correct/error patterns and confidence-time relations visible.",
-        "After model/map selection, refit the selected calibration on the full cohort for pooled reconstruction; never merge those fitted predictions with the cross-validation report."
+        "After model/map selection, refit the selected calibration on the full cohort for pooled reconstruction; never merge those fitted predictions with the cross-validation report.",
+        "Compare staged choice/time optimization thenconfidence calibration against the existing method within the same total local budget; final acceptance still requires all four outputs.",
+        "If trajectory quality/provenance supports it, compare decision-fixed-before-movement against continuing competition plus a low-parameter report layer; no observed held-out response/trajectory enters predictions.",
+        "Audit subject/block and original chronological response bias; treat partial-pooling/criterion-state controls as separately registered and distinct from sensory noise.",
+        "Perform registered behavioral leave-one-noise-level-out checks with independent source groups; do not claim unseen visual corruption or a fresh final test from reused stimuli."
       ],
       "exit": "Each task has a validated selected configuration, or a clear endpoint-specific failure with evidence guiding stage4."
     },
@@ -171,7 +181,10 @@
         "Record seeds, shared random streams, replica slots, padding and sample identities; exclude replay/parity/observation quadrature from repeat counts.",
         "Report pooled acceptance separately from source/subject validation, image-level adequacy and mechanistic identification. Full-cohort refit is descriptive pooled reconstruction.",
         "Deliver primary/secondary plots, confusion matrices, correct/error time-confidence results, uncertainty, all Conv1-3 and resume/optimizer/RNG states, mappings, fitting parameters, predictions, activities, caches, code, protocol and logs.",
-        "Download every available published output, hash verify it and list explicit inaccessible/unpublished limitations. Preserve poor or partial results without automatic budget resets or retries."
+        "Download every available published output, hash verify it and list explicit inaccessible/unpublished limitations. Preserve poor or partial results without automatic budget resets or retries.",
+        "Deliver a manuscript-ready comparison that identifies which interventions improve each endpoint, includes matched decision comparators/ablations and preserves unsuccessful results.",
+        "Recommend an optional small prospective duration/mask experiment only as a separately agreed next study; do not silently require fresh subjects for the current pooled-cohort Goal.",
+        "Keep manuscript readiness, accepted pooled fit, image-level/mechanistic adequacy and eventual journal publication as separate report statuses."
       ],
       "exit": "Full coverage, separately accepted primary endpoints, confirmed selected models, complete preserved artifacts and a candid final report."
     }
@@ -189,15 +202,15 @@
       },
       {
         "account": "yshahir",
-        "initial_role": "Matched input-volatility and early/late pulse controls"
+        "initial_role": "Matched temporal/volatility controls and movement/readout verification when actual neural simulation is needed"
       },
       {
         "account": "aahm18766",
-        "initial_role": "Layerwise/feature audit; conditional controlled SNN training"
+        "initial_role": "Layerwise/feature audit and conditional matched SNN training"
       },
       {
         "account": "ibrainbytes",
-        "initial_role": "Independent neural-repeat confirmation and replication controls"
+        "initial_role": "Independent native repeats and replication controls; suitable race/LCA/motor/calibration work runs on CPU"
       }
     ],
     "scheduling": "Use a work queue and actual measured remaining budgets; roles may migrate after a job ends. Do not run all five merely to fill slots; respect dependencies and avoid duplicated work.",
@@ -225,7 +238,7 @@
     "snapshot_policy": "Recompute from actual common ledgers before scheduling. Definition of a new Goal, family, timestamp or account role does not reset costs.",
     "exhaustion": "Preserve an explicit incomplete result; any budget extension requires the user's authorization.",
     "submissions_this_turn": 0,
-    "execution_status": "Paused at user request. This revision changes only Goal/protocol records; no fitting, training, GPU submission or budget reset.",
+    "execution_status": "Paused. Goal/document revision only; no new fitting/training/GPU submission, no budget reset and no new-data collection.",
     "retained_cost_ledger_sha256": "c572afe9495e9a5ae229feb9a86851779b813e7d52f9ee83142dfce5875a2c4e"
   },
   "provenance_and_records": {
@@ -235,13 +248,13 @@
     "logs": "Log progress/timeouts/convergence and save after each candidate/fold/batch. Retain failed/incomplete attempts; no silent selection by TEST.",
     "restart": "After interruption validate exact source/version and resume hashes before reusing outputs."
   },
-  "next_action": "When the user resumes: stage1 full-cohort coverage, pooled endpoint margins, grouped folds, confidence-calibration protocol and current budget validation; then matched temporal-bridge controls with existing frozen data.",
-  "revision": 2,
+  "next_action": "On user resume: validate full human cohort/trajectories/provenance and remaining budgets, freeze pooled acceptance/calibration and new matched controls, then prioritize inexpensive existing-data checks and temporal-bridge experiments.",
+  "revision": 3,
   "revision_date": "2026-11-01",
   "supersedes": {
-    "revision": 1,
-    "sha256": "ac64d911a206c7e07affeec0583afa345c651d0cccc41fa55a1419fcbb612e80",
-    "archive": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\goal_definition_history\\HUMAN_FIT_GOAL_20261101_v1.json",
+    "revision": 2,
+    "sha256": "ce604a0871fb5c36107ae06bdcf452e5632a4939ba0f0d7ec73fb781df4ae494",
+    "archive": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\goal_definition_history\\HUMAN_FIT_GOAL_20261101_v2.json",
     "old_results_relabelled": false
   },
   "confidence_calibration": {
@@ -263,12 +276,106 @@
     "uncertainty": "For full-pipeline uncertainty, resampling must include calibration refitting. Label frozen-map prediction uncertainty separately.",
     "control_fairness": "Give historical/current-best and no-image controls comparable fold-restricted calibration where appropriate. A composition of histogram and parametric maps is a separate candidate, not a silent extra transform.",
     "final_refit": "Only after selecting and freezing the model/map family, refit its map on all20 selected subjects for pooled reconstruction. Keep validation predictions and refit results distinct.",
-    "existing_work": "Histogram and parametric maps have already been tested; reuse reviewed results as controls and do not imply histogram matching is a new proven fix."
+    "existing_work": "Histogram and parametric maps have already been tested; reuse reviewed results as controls and do not imply histogram matching is a new proven fix.",
+    "neural_scores": [
+      "Raw winner-runner-up gap at the registered readout time.",
+      "TRAIN-derived reliability/uncertainty-normalized gap as a separately registered score."
+    ],
+    "uncertainty_score_rules": "Uncertainty estimator, denominator protection and all scales are determined on TRAIN/native training repetitions only. Apply identical histogram/parametric comparisons to each score on the same paths. This changes confidence scoring, not imagewise Wang input normalization; native gap variability is not assumed to equal human sensory uncertainty.",
+    "timing_hypotheses": "Concurrent, short-delay and continued post-decision readouts are task-dependent competitors; do not assume confidence is always strictly serial orRT-DT is its accumulation interval."
   },
   "revision_summary": [
-    "Make histogram matching an explicit baseline versus parametric calibration.",
-    "Use a common map per task with fold-restricted weighted source/target CDFs and deterministic ties.",
-    "Keep pooled mean confidence primary and marginal histogram agreement descriptive.",
-    "Preserve all other stages, all25200 observations, five GPU accounts, prior cost ledgers and the paused state."
-  ]
+    "Add movement/report dynamics and strict held-out leakage guards.",
+    "Add fair same-evidence decision comparators and staged fitting with joint acceptance.",
+    "Add reliability-normalized confidence and task-dependent readout timing.",
+    "Add behavioral-noise holdout and separately authorized optional prospective tests.",
+    "Add publication-ready hypotheses, ablations, reproducibility and bounded claims; preserve all25200 observations, five GPU accounts, historical costs and pause."
+  ],
+  "research_questions": [
+    "Does the temporal form of spike evidence, rather than only image classification accuracy, account for choice/time differences?",
+    "Does confidence depend on uncertainty-normalized evidence beyond a monotone marginal calibration?",
+    "Does competition continue during the reporting movement and explain initial/final response differences?",
+    "Does the fullWang circuit add held-out predictive value over a simpler decision comparator given the same evidence?",
+    "How much pooled variability is due to subject/state heterogeneity rather than within-circuit sensory variability?"
+  ],
+  "motor_report_layer": {
+    "status": "proposed_not_implemented",
+    "source_commit": "9bfb715b6097f868af4e0c8c72827f928396110c",
+    "source_workspace_relative": "work/behavior_audit_20261029t110508z/source_repo/main.m",
+    "audited_code_semantics": {
+      "DT": "First crossing of the central decision radius after response timer start.",
+      "RT": "Final valid click time from the same response timer origin.",
+      "confidence": "Angular click position inside the selected category arc, mapped to0–100."
+    },
+    "historical_condition": "Verify compatible task/acquisition provenance for each cohort/session; do not assert every historical session used the audited code.",
+    "data_quality": "Audit trajectory availability, timestamps, sampling interval, missingness, central exit, valid click, initial/final category and direction/curvature summaries. Approximately133ms sampling in the audited code limits fine temporal claims.",
+    "hypotheses": [
+      "Decision fixed before movement.",
+      "The same Wang competition continues through the report movement and can change final choice/confidence."
+    ],
+    "model": "Start with a low-parameter observation/report model and compare to the existing independent completion-time observation layer. Distinguish neural dynamics, movement initiation, movement/report completion and confidence calibration.",
+    "no_leakage": "At evaluation, predictedRT/choice/confidence must use only model-predicted states/outputs and known task geometry. Do not use the actual held-out confidence, click angle, trajectory or final response as prediction inputs.",
+    "training_scope": "Fit movement/observation parameters with training-fold human trajectories/outcomes only; held-out trajectories are evaluation data.",
+    "interpretation": "NeitherRT-DT nor an empirical offset is identified physiological nondecision time or pure confidence accumulation time. A movement-aware fit does not prove a neural mechanism."
+  },
+  "decision_comparison": {
+    "status": "proposed_diagnostic_comparison",
+    "main_model": "Validated full2000-neuron Wang; retain it as the main biophysical circuit.",
+    "comparators": [
+      "A simple registered multialternative race or leaky-competing accumulator"
+    ],
+    "fairness": "Same frozen Conv3-derived evidence, ordered input schedules, train/validation folds, labels, randomization policy where comparable, tie/no-decision accounting and comparable observation/calibration freedom. Record each model parameter count, search ranges, cost and optimization budget.",
+    "inference": "A better simple comparator is evidence about a decision/readout bottleneck, not proof Wang implementation is wrong. Failure of both raises evidence/bridge concerns but does not establish absence of visual information.",
+    "scope": "This is a control, not silent replacement of the required fullWang circuit. Engineering oracle controls, if used, are excluded from predictive/human-fit scores."
+  },
+  "staged_fitting": {
+    "status": "proposed_algorithmic_comparison",
+    "procedure": [
+      "Within TRAIN, fit/select candidate choice/time settings and keep explicit alternatives.",
+      "Fit confidence calibration/readout conditional on each candidate.",
+      "Select the final candidate using all required endpoints on inner validation; report outer-fold predictions."
+    ],
+    "guard": "Sequential optimization must not remove confidence from joint acceptance or use outer folds for selection. The current fixed-native base observation model has separate time/confidence blocks, so this is an efficiency/recovery hypothesis, not a guarantee of a better optimum.",
+    "confidence_controls": "Histogram and parametric maps remain fold-restricted alternatives; per-class/noise histogram matching is prohibited."
+  },
+  "generalization_and_prospective_tests": {
+    "behavioral_noise_holdout": "Register fit on four noise intensities and predict the fifth while also holding out source-image groups; calibrations may not see the held-out human level/outcomes.",
+    "label": "If the SNN/visual bridge already saw that corruption level in visual TRAIN, label the result behavioral generalization across a noise level, not unseen-visual-noise generalization.",
+    "adaptive_history": "Previously inspected stimuli/results remain adaptive internal evidence; re-splitting used data does not create a fresh independent final test.",
+    "optional_future_experiment": "After explicit user agreement on design/data collection/budget, preregister predictions for a small new image-duration/mask or response-pressure manipulation. A pure option-count experiment needs the same/nested object classes and controlled training history.",
+    "not_scope_creep": "New participant recruitment or task data collection is optional and separately authorized, not a mandatory condition silently added to the existing25200-observation target."
+  },
+  "publication_readiness": {
+    "aim": "Prepare a reproducible manuscript package suitable for a reputable computational/neural-modeling journal, with claims matched to evidence. Journal acceptance is not guaranteed or under model execution control.",
+    "central_question": "Which temporal/reliability properties of sensory spike evidence and decision/report dynamics are needed to reproduce pooled multi-alternative human choice,time andconfidence?",
+    "registered_comparisons": [
+      "Temporal bridge instantaneous/leaky/cumulative",
+      "Raw versus reliability-normalized confidence with identical calibration",
+      "Decision fixed before movement versus continuing competition",
+      "FullWang versus simpler decision comparator with matched evidence/calibration"
+    ],
+    "minimum_evidence": [
+      "Separate pooled endpoint acceptance and image-level/mechanistic adequacy.",
+      "Same reference/currentbest/no-image controls and grouped validation.",
+      "One final locked model/task and actual neural repetitions with separate human/neural uncertainty.",
+      "Ablations with paired contrasts/effect estimates and parameter/model recovery where identifying a mechanism.",
+      "Transparent parameter counts, cost/speed and failure/negative-result history.",
+      "Data/task provenance and existing participant/ethics information reported only from real documentation.",
+      "Explicit limitations: different class sets/training histories, historical task uncertainty, adaptive prior TEST use, finite native samples and optional future data."
+    ],
+    "deliverables": [
+      "Manuscript draft with methods/results/discussion and supported abstract",
+      "Main/supplementary figures and captions with clean/noisy and validation/refit distinctions",
+      "Reproducible configurations, code/version hashes, fitting and simulation records, checkpoints and artifact inventories",
+      "Scope-appropriate data/code availability statement and release-ready materials respecting private raw human data"
+    ],
+    "claim_limits": [
+      "Biological inspiration of SNN/Wang does not establish biological learning plausibility of supervised kernel bridges or empirical observation maps.",
+      "Good calibration or highclassification accuracy does not establish a neural mechanism.",
+      "A weak Wang result is reported even if a flexible comparator/calibration fits better."
+    ],
+    "external_actions": "Do not submit manuscripts, publish private data or contact journals/collaborators without explicit instructions. Manuscript readiness and actual journal acceptance are separate statuses."
+  },
+  "readable_definition": "research/HUMAN_FIT_GOAL_FINAL_FA.txt",
+  "readable_definition_sha256": "4082350ffb3db7eded05ffc142851e745a406898b89bdfc7199d59918ab03dc6"
 }
