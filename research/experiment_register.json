@@ -1,14 +1,14 @@
 {
   "schema": "research_experiment_register_v1",
   "phase": "20261031t201300z",
-  "snapshot_at": "2026-11-01T10:13:10.882938+00:00",
+  "snapshot_at": "2026-11-01T10:29:33.705443+00:00",
   "scope": "Current learning/connector/Wang phase and explicitly referenced reviews; not an exhaustive log of every historical project run.",
   "goal_complete": false,
   "human_fit_accepted": false,
   "loss_direction": "Lower behavioral loss is better; visual classification accuracy is a separate diagnostic.",
   "storage": "Code and compact non-identifying result/provenance snapshots in Git; large checkpoints, caches, logs and human trial tables in hash-indexed local work archives.",
   "code": {
-    "repository_HEAD_before_snapshot_commit": "8865656",
+    "repository_HEAD_before_snapshot_commit": "7180e72",
     "source_files": [
       {
         "workspace_path": "Multichoice_model/tools/build_frozen_case_wang.py",
@@ -105,6 +105,16 @@
     ],
     "recent_changes": [
       {
+        "commit": "7180e72",
+        "date": "2026-11-01T13:56:54+03:30",
+        "description": "Pin distinct surrogate and class-STDP checkpoints for a shared frozen feature comparison"
+      },
+      {
+        "commit": "308b322",
+        "date": "2026-11-01T13:43:32+03:30",
+        "description": "Record verified GPU artifacts and live intrinsic human fitting with explicit acceptance limits"
+      },
+      {
         "commit": "8865656",
         "date": "2026-11-01T13:34:33+03:30",
         "description": "Audit paired GPU training artifacts and bind executed Wang settings separately from proposals"
@@ -168,16 +178,6 @@
         "commit": "52da46a",
         "date": "2026-11-01T11:19:21+03:30",
         "description": "Record pre-Wang evidence gains and finite-sampling limitations"
-      },
-      {
-        "commit": "0ef2cfd",
-        "date": "2026-11-01T11:17:12+03:30",
-        "description": "Diagnose frozen class evidence on actual noisy stimuli before Wang"
-      },
-      {
-        "commit": "4085307",
-        "date": "2026-11-01T11:13:06+03:30",
-        "description": "Prepare provenance-bound human validation for all frozen SNN and Wang settings"
       }
     ]
   },
@@ -7206,22 +7206,17 @@
       "id": "control-intrinsic-human-CV-pending/3class",
       "stage": "Local nested human fit progress",
       "method": "Actual1336-view human calibration;5source+5subject outer folds,3innerfolds; review required",
-      "status": "running",
+      "status": "fit_complete_review_pending",
       "results": {
         "task": "3class",
-        "fit_complete": false,
-        "completed_outer_folds": 0,
-        "actual_current_fit_wall_seconds": null,
+        "fit_complete": true,
+        "completed_outer_folds": 10,
+        "actual_current_fit_wall_seconds": 659.4689999999973,
         "independent_review_pending": true,
         "process_liveness_verified": false,
         "full_human_fit_acceptance_met": false,
         "progress": {
-          "status": "running",
-          "phase": "outer_training_calibration",
-          "grouping": "source",
-          "fold": 2,
-          "elapsed_seconds": 230.2809999999954,
-          "remaining_seconds": 1469.7190000000046
+          "status": "complete"
         }
       },
       "evidence": [
@@ -7230,8 +7225,8 @@
           "sha256": "c57181944be2173ac16e5f84ff26b692b6a0ed93eb2718111b6304d4dd76224e"
         },
         {
-          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_3class/progress.json",
-          "sha256": "577ba5075d4d73dc1f0c9b274308385953a8b6058c8830db72176f261efbe83b"
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_3class/result.json",
+          "sha256": "5c4f7cebb4414785648e572fa440ad487b8ef1ce506a71d6a5b5ed9a48ab0487"
         }
       ],
       "limitations": [
@@ -7243,22 +7238,17 @@
       "id": "control-intrinsic-human-CV-pending/4class",
       "stage": "Local nested human fit progress",
       "method": "Actual1336-view human calibration;5source+5subject outer folds,3innerfolds; review required",
-      "status": "running",
+      "status": "fit_complete_review_pending",
       "results": {
         "task": "4class",
-        "fit_complete": false,
-        "completed_outer_folds": 0,
-        "actual_current_fit_wall_seconds": null,
+        "fit_complete": true,
+        "completed_outer_folds": 10,
+        "actual_current_fit_wall_seconds": 794.875,
         "independent_review_pending": true,
         "process_liveness_verified": false,
         "full_human_fit_acceptance_met": false,
         "progress": {
-          "status": "running",
-          "phase": "inner_moment_screen",
-          "grouping": "source",
-          "fold": 3,
-          "elapsed_seconds": 231.31199999999808,
-          "remaining_seconds": 968.6880000000019
+          "status": "complete"
         }
       },
       "evidence": [
@@ -7267,8 +7257,8 @@
           "sha256": "2608ccee37617acd598e7f82058eaea52feb30a175d4875f3f4f842ac7ab05c5"
         },
         {
-          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_4class/progress.json",
-          "sha256": "3c98741f5ac0b503098c1ea9ffd2db266bc599a531a76039111aa36a8677e381"
+          "workspace_path": "work/iterative_human_fit/20261031t201300z/control_image_human_comparison/fit_4class/result.json",
+          "sha256": "6aa3702af73ce17949512b8add1b38f3224b7f95d8a4f5c31ccf61f4c943320e"
         }
       ],
       "limitations": [
@@ -11533,7 +11523,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 2006.982021,
+          "gpu_age_seconds": 2989.796665,
           "captured_at": "2026-11-01T09:46:34.595923+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -12011,7 +12001,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 1966.231023,
+          "gpu_age_seconds": 2949.053188,
           "captured_at": "2026-11-01T09:41:14.293268+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -12490,7 +12480,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 1951.185254,
+          "gpu_age_seconds": 2934.01719,
           "captured_at": "2026-11-01T09:48:16.276200+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -12971,7 +12961,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 1986.311365,
+          "gpu_age_seconds": 2969.150106,
           "captured_at": "2026-11-01T09:42:19.687459+00:00"
         },
         "full_human_fit_acceptance_met": false,
@@ -13137,7 +13127,7 @@
           },
           "gpu_is_fresh": false,
           "process_liveness_verified": false,
-          "gpu_age_seconds": 1669.937576,
+          "gpu_age_seconds": 2652.782026,
           "captured_at": "2026-11-01T09:50:42.888743+00:00"
         },
         "human_fit_accepted": false,
