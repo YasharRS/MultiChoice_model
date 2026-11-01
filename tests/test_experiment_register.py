@@ -1,5 +1,6 @@
 import json
 import hashlib
+from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from tools import update_experiment_register as register
 
@@ -201,3 +202,47 @@ def test_current_intrinsic_jobs_and_prospective_code_are_separate_from_fitted_re
     save(state_path,dict(jobs={'intrinsic':dict(status='COMPLETE',version_number=1)}))
     assert register.intrinsic_image_entries(root)[0]['status']=='complete_pending_independent_native_verification'
     assert 'DO_NOT_PUBLISH' not in json.dumps([*prospective,fit,*entries])
+
+
+def test_actual_paired_submission_replaces_prospective_status_and_uses_exact_fresh_measurement(tmp_path,monkeypatch):
+    repo=tmp_path/'repo';repo.mkdir();monkeypatch.setattr(register,'ROOT',repo);monkeypatch.setattr(register,'WORKSPACE',tmp_path)
+    def save(path,value):
+        path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value));return path
+    for relative in ('vision/surrogate_conv3.py','vision/paired_sg_stdp_training.py','tools/prepare_paired_sg_stdp_pilot.py'):
+        p=repo/relative;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('prospective')
+    run=register.PHASE+'-sg-stdp-3c-v1';ref='owner/paired'
+    job=dict(job='paired',family='paired_sg_stdp',stage='research_paired_sg_stdp_pilot',tasks=['3class'],max_epochs=2,
+        preprocessing='gray_background',human_data_uploaded=False,test_selection=False,wang_simulated=False,human_fit_accepted=False,
+        kernel_slug=ref,account='owner',bundle_sha256='bundle',requested_machine_shape='NvidiaTeslaT4',initial_identity={'checkpoint_sha256':'checkpoint'},
+        frozen_layers=[1,2],fixed_channel_thresholds={'sha256':'thresholds'},seed=0,noise_levels=[0,.68,.74,.8,.86,.92],learning_rate=.0004,
+        SG={'teacher':'diagnostic_only'},STDP={'kwta':8},matched_input_protocol='same presentations',diagnostic_scope='TRAINonly',
+        wall_seconds=3600,save_reserve_seconds=300,round_account_budget_seconds=18000)
+    save(repo/'dist/kaggle_parallel_vision'/run/'jobs_manifest.json',dict(run_id=run,jobs=[job]))
+    base=tmp_path/'work/kaggle_parallel_vision'/run;state=base/'deployment.json'
+    save(state,dict(jobs={'paired':dict(status='RUNNING',version_number=1,ref=ref,machine_shape='NvidiaTeslaT4')}))
+    now=datetime.now(timezone.utc)
+    sample=dict(ref=ref,version_number=1,source='notebook_nvidia_smi',measured_at=now.isoformat(),gpus=[dict(index=0,utilization_percent=85)])
+    progress=dict(task='3class',family='paired_sg_stdp',phase='paired_conv3_training',done=20,total=200,epoch=1,
+        matched_completed_pairs=20,measured_at=now.isoformat(),DO_NOT_PUBLISH='rawhuman')
+    log=save(base/'artifact_backups/live-log.json',dict(schema='vision_live_log_backup_v1',source='kaggle_exact_version_log_stream',
+        ref=ref,version_number=1,captured_at=now.isoformat(),events=[dict(data='VISION_TRAIN '+json.dumps(progress)+'\nVISION_GPU '+json.dumps(sample))]))
+    save(base/'artifact_inventory/paired.json',dict(ref=ref,version_number=1,live_log_backup={'manifest_path':str(log)}))
+    entry=register.paired_sg_entries()[0]
+    assert entry['status']=='RUNNING' and entry['results']['submitted']
+    signals=entry['results']['captured_worker_signals']
+    assert signals['gpu_is_fresh'] and signals['gpu']['gpus'][0]['utilization_percent']==85
+    assert signals['progress']['matched_completed_pairs']==20 and not signals['process_liveness_verified']
+    assert register.prospective_entries()==[] and 'DO_NOT_PUBLISH' not in json.dumps(entry)
+    sample['measured_at']=(now-timedelta(seconds=200)).isoformat()
+    save(log,dict(schema='vision_live_log_backup_v1',source='kaggle_exact_version_log_stream',ref=ref,version_number=1,
+        events=[dict(data='VISION_GPU '+json.dumps(sample))]))
+    assert not register.paired_sg_entries()[0]['results']['captured_worker_signals']['gpu_is_fresh']
+    sample['ref']='another/notebook'
+    save(log,dict(schema='vision_live_log_backup_v1',source='kaggle_exact_version_log_stream',ref=ref,version_number=1,
+        events=[dict(data='VISION_GPU '+json.dumps(sample))]))
+    assert register.paired_sg_entries()[0]['results']['captured_worker_signals']['gpu'] is None
+    sample.update(ref=ref,measured_at=now.isoformat(),gpus=[])
+    save(log,dict(schema='vision_live_log_backup_v1',source='kaggle_exact_version_log_stream',ref=ref,version_number=1,
+        events=[dict(data='VISION_GPU '+json.dumps(sample))]))
+    rejected=register.paired_sg_entries()[0]['results']['captured_worker_signals']
+    assert rejected['gpu'] is None and not rejected['gpu_is_fresh']

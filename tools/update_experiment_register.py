@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import subprocess
 from collections import Counter
 from datetime import datetime,timezone
@@ -25,6 +26,48 @@ def evidence(path):
     path=Path(path).resolve()
     return dict(workspace_path=path.relative_to(WORKSPACE).as_posix(),
                 sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+
+
+def captured_worker_signals(job,state_path,saved):
+    """Exact-version retained observations only; never poll a remote worker."""
+    result=dict(progress=None,gpu=None,gpu_is_fresh=False,process_liveness_verified=False);files=[]
+    try:
+        directory=Path(state_path).parent
+        if (type(saved.get('version_number')) is not int or saved['version_number']!=1
+                or saved.get('ref')!=job['kernel_slug']):return result,files
+        inv=read(directory/'artifact_inventory'/(job['job']+'.json'))
+        if inv.get('ref')!=job['kernel_slug'] or type(inv.get('version_number')) is not int or inv['version_number']!=1:return result,files
+        path=Path(inv['live_log_backup']['manifest_path']).resolve()
+        if not path.is_relative_to(directory.resolve()):return result,files
+        log=read(path)
+        if (log.get('schema')!='vision_live_log_backup_v1' or log.get('source')!='kaggle_exact_version_log_stream'
+                or log.get('ref')!=job['kernel_slug'] or type(log.get('version_number')) is not int or log['version_number']!=1):return result,files
+        for event in log.get('events',[]):
+            for line in event.get('data','').splitlines():
+                if line.startswith(('WANG_PROGRESS ','WANG_STAGE ','VISION_TRAIN ')):
+                    try:
+                        p=json.loads(line.split(' ',1)[1]);result['progress']={k:p[k] for k in ('schema','task','family','phase','measured_at',
+                            'condition','pooling','gain_multiplier','batches_done','batches_total','remaining_work_seconds',
+                            'elapsed_seconds','remaining_seconds','epoch','done','total','matched_completed_pairs','arms','metrics') if k in p}
+                    except (ValueError,TypeError):continue
+                elif line.startswith(('WANG_GPU ','VISION_GPU ')):
+                    try:
+                        p=json.loads(line.split(' ',1)[1])
+                        gpus=p.get('gpus')
+                        valid_gpu=(isinstance(gpus,list) and bool(gpus) and all(isinstance(g,dict) and type(g.get('index')) is int
+                            and g['index']>=0 and type(g.get('utilization_percent')) in (int,float)
+                            and math.isfinite(g['utilization_percent']) and 0<=g['utilization_percent']<=100 for g in gpus))
+                        if (p.get('ref')==job['kernel_slug'] and type(p.get('version_number')) is int and p['version_number']==1
+                                and p.get('source')=='notebook_nvidia_smi' and valid_gpu and
+                                (not result['gpu'] or p.get('measured_at','')>=result['gpu'].get('measured_at',''))):result['gpu']=p
+                    except (ValueError,TypeError):continue
+        if result['gpu']:
+            measured=datetime.fromisoformat(result['gpu']['measured_at'].replace('Z','+00:00'))
+            age=(datetime.now(timezone.utc)-measured).total_seconds();result['gpu_age_seconds']=age
+            result['gpu_is_fresh']=saved.get('status')=='RUNNING' and 0<=age<=90
+        result['captured_at']=log.get('captured_at');files.append(evidence(path))
+    except (OSError,ValueError,KeyError,TypeError):pass
+    return result,files
 
 
 def matched_human_entries(root):
@@ -245,6 +288,7 @@ def intrinsic_image_entries(root):
             raise ValueError('Control-qualified intrinsic image screen changed its scope')
         status=saved.get('status','prepared_not_submitted')
         if status=='COMPLETE':status='complete_pending_independent_native_verification'
+        signals,signal_files=captured_worker_signals(job,state_path,saved)
         entries.append(dict(id=manifest['run_id'],stage='Control-qualified Wang intrinsic image screen',
             method='Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits',
             status=status,results=dict(task=item['task'],snn_case=job['snn_case'],account=job['account'],ref=job['kernel_slug'],
@@ -253,10 +297,55 @@ def intrinsic_image_entries(root):
                 varied_intrinsic_dimensions=job['varied_intrinsic_dimensions'],varied_sensory_dimensions=job['varied_sensory_dimensions'],
                 snn_identity=job['snn_case_identity'],source_bundle_sha256=job['bundle_sha256'],native_plan_sha256=plan['plan_sha256'],
                 per_notebook_cap_seconds=job['wall_seconds'],phase_cap_seconds=job['round_account_budget_seconds'],
-                full_human_fit_acceptance_met=False,scientific_results_pending=True),
-            evidence=[evidence(path)]+([evidence(state_path)] if state_path.exists() else []),
+                captured_worker_signals=signals,full_human_fit_acceptance_met=False,scientific_results_pending=True),
+            evidence=[evidence(path)]+([evidence(state_path)] if state_path.exists() else [])+signal_files,
             limitations=['RUNNING/COMPLETE denotes execution only; native verification and local human fitting remain separate.',
                 'R1 subset screening, no newly trained SNN or R10 confirmation. No human observations are uploaded.']))
+    return entries
+
+
+def paired_sg_entries():
+    entries=[]
+    for path in sorted((ROOT/'dist/kaggle_parallel_vision').glob(PHASE+'-sg-stdp-*/jobs_manifest.json')):
+        manifest=read(path);state_path=WORKSPACE/'work/kaggle_parallel_vision'/manifest['run_id']/'deployment.json'
+        state=read(state_path) if state_path.exists() else {'jobs':{}}
+        for job in manifest['jobs']:
+            saved=state['jobs'].get(job['job'],{})
+            if (job.get('family')!='paired_sg_stdp' or job.get('stage')!='research_paired_sg_stdp_pilot'
+                    or job['tasks']!=['3class'] or job['max_epochs']!=2 or job['preprocessing']!='gray_background'
+                    or job['human_data_uploaded'] is not False or job['test_selection'] is not False
+                    or job['wang_simulated'] is not False or job['human_fit_accepted'] is not False):
+                raise ValueError('Matched SG/STDP submitted pilot changed scientific scope')
+            submitted=(type(saved.get('version_number')) is int and saved['version_number']==1 and saved.get('ref')==job['kernel_slug'])
+            if saved.get('version_number') is not None and not submitted:raise ValueError('Paired SG/STDP exact-version identity changed')
+            signals,signal_files=captured_worker_signals(job,state_path,saved)
+            results=dict(task='3class',account=job['account'],ref=job['kernel_slug'],version=saved.get('version_number'),
+                submitted=submitted,state_checked_at=saved.get('checked_at'),source_bundle_sha256=job['bundle_sha256'],
+                requested_machine_shape=job['requested_machine_shape'],assigned_machine_shape=saved.get('machine_shape'),
+                parent_identity=job['initial_identity'],preprocessing=job['preprocessing'],frozen_layers=job['frozen_layers'],
+                fixed_channel_threshold_sha256=job['fixed_channel_thresholds']['sha256'],max_epochs=job['max_epochs'],
+                seed=job['seed'],noise_levels=job['noise_levels'],learning_rate=job['learning_rate'],
+                SG=job['SG'],STDP=job['STDP'],matched_input_protocol=job['matched_input_protocol'],
+                diagnostic_scope=job['diagnostic_scope'],per_notebook_cap_seconds=job['wall_seconds'],
+                save_reserve_seconds=job['save_reserve_seconds'],phase_cap_seconds=job['round_account_budget_seconds'],
+                captured_worker_signals=signals,human_fit_accepted=False,training_outcomes_verified=False,
+                learning_rules_biologically_equivalent=False,wang_simulated=False)
+            files=[evidence(path)]+([evidence(state_path)] if state_path.exists() else [])+signal_files
+            access=WORKSPACE/'work/kaggle_project_access_20261031/paired_sg_stdp_01/summary_notebooks.json'
+            if access.exists():
+                allowed=read(access)
+                if allowed.get('status')!='verified' or allowed.get('raw_credentials_included') is not False:
+                    raise ValueError('Private notebook reader-access verification changed')
+                results['private_notebook_access']={key:allowed[key] for key in ('status','accounts','resources','verified','checked_at','raw_credentials_included')}
+                files.append(evidence(access))
+            status=saved.get('status','prepared_not_submitted')
+            if status=='COMPLETE':status='complete_pending_independent_learning_verification'
+            entries.append(dict(id=manifest['run_id'],stage='Matched Conv3 SG / class-modulated STDP pilot',
+                method='Same original physical K3 parent, fixed Conv1/2, thresholds, masks and presentations; global surrogate backprop versus existing class-modulated k8 STDP',
+                status=status,results=results,evidence=files,
+                limitations=['Submitted/RUNNING is an execution state, not a completed training result or improved human fit.',
+                    'Only fresh <=90s exact-version nvidia-smi samples represent measured current GPU utilization; assignment alone does not.',
+                    'Diagnostic teacher head is not Wang input. Visual-TRAIN checkpoint nomination still requires downstream neural/human validation.']))
     return entries
 
 
@@ -302,7 +391,7 @@ def component_and_variability_entries(root):
 def prospective_entries():
     entries=[]
     sg=[ROOT/name for name in ('vision/surrogate_conv3.py','vision/paired_sg_stdp_training.py','tools/prepare_paired_sg_stdp_pilot.py')]
-    if all(p.exists() for p in sg):
+    if all(p.exists() for p in sg) and not paired_sg_entries():
         entries.append(dict(id='prospective-K3-Conv3-SG-matched-control',stage='Prospective SNN learning control',
             method='Matched original physical K3 parent; Conv3-only global surrogate backprop versus existing k8 class-modulated STDP; diagnostic bias-free teacher',
             status='prospective_code_only_not_run',results=dict(task='3class',preprocessing='gray_background',geometry=[30,400,15,15],
@@ -432,6 +521,7 @@ def collect():
     entries.extend(component_and_variability_entries(root))
     entries.extend(intrinsic_image_entries(root))
     entries.extend(prospective_entries())
+    entries.extend(paired_sg_entries())
     approval_path=root/'account_budget_approval_v2.json'
     if approval_path.exists():
         approval=read(approval_path)
@@ -575,6 +665,19 @@ def publish(directory):
         elif entry['stage']=='Control-qualified Wang intrinsic image screen':
             lines.append('  Execution: '+entry['status']+'; '+result['account']+' / '+result['ref']+'; native verification/human fitting pending')
             lines.append('  Coverage planned: '+str(result['coverage']['settings'])+'settings, '+str(result['coverage']['image_trials'])+'image paths; R1, not R10')
+            signals=result.get('captured_worker_signals',{});progress=signals.get('progress') or {}
+            if 'batches_done' in progress:lines.append('  Captured progress: '+str(progress['batches_done'])+'/'+str(progress.get('batches_total'))+'batches; '+progress.get('phase','unknown')+' at '+str(progress.get('measured_at')))
+            if signals.get('gpu_is_fresh'):
+                lines.append('  Fresh measured GPU snapshot: '+', '.join('GPU'+str(g['index'])+' '+str(g['utilization_percent'])+'%' for g in signals['gpu']['gpus'])+' at '+signals['gpu']['measured_at'])
+            else:lines.append('  Fresh exact-version GPU utilization unavailable; assignment or RUNNING is not utilization evidence')
+        elif entry['stage']=='Matched Conv3 SG / class-modulated STDP pilot':
+            lines.append('  Execution: '+entry['status']+'; '+result['account']+' / '+result['ref']+'; training outcomes not yet verified; human fit pending')
+            signals=result.get('captured_worker_signals',{});progress=signals.get('progress') or {}
+            if progress:lines.append('  Captured matched progress: '+str(progress.get('phase'))+'; pairs '+str(progress.get('matched_completed_pairs','not reported'))+' at '+str(progress.get('measured_at')))
+            else:lines.append('  No matched training progress reported yet in the captured exact-version log')
+            if signals.get('gpu_is_fresh'):
+                lines.append('  Fresh measured GPU snapshot: '+', '.join('GPU'+str(g['index'])+' '+str(g['utilization_percent'])+'%' for g in signals['gpu']['gpus'])+' at '+signals['gpu']['measured_at'])
+            else:lines.append('  Fresh exact-version GPU utilization unavailable')
         elif entry['id']=='K3-component-contrasts':
             for v in result['fixed_views']:
                 lines.append('  Diagnostic '+v['id']+': '+str(v['metrics']['correct'])+'/150 ='+format(100*v['metrics']['accuracy'],'.2f')+'%; physical total mean input '+format(v['mean_physical_input_total_hz'],'.3f')+'Hz')
