@@ -34,3 +34,17 @@ def test_extended_length_inventory_paths_remain_inside_workspace(tmp_path,monkey
         files=[dict(local_path='\\\\?\\'+str(p),sha256=sha(p)) for p in paths]))
     r=module.deduplicate([work],work/'receipt.json',apply=True)
     assert r['physical_bytes_freed']==len(data) and os.path.samefile(*paths)
+
+
+def test_wheel_only_preservation_excludes_models_even_if_the_bytes_match(tmp_path,monkeypatch):
+    repo=tmp_path/'repo';repo.mkdir();monkeypatch.setattr(module,'ROOT',repo)
+    work=tmp_path/'work';data=b'dependency'*150000
+    paths=[work/name for name in ('a.whl','b.whl','a.net','b.net')]
+    for p in paths:p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+    inventory=work/'artifact_inventory/job.json';write(inventory,dict(backup_complete=True,session_status='COMPLETE',
+        files=[dict(local_path=str(p),sha256=sha(p)) for p in paths]))
+    before=sha(inventory)
+    r=module.deduplicate([work],work/'receipt.json',apply=True,wheels_only=True)
+    assert os.path.samefile(*paths[:2]) and not os.path.samefile(*paths[2:])
+    assert all(p.read_bytes()==data for p in paths) and sha(inventory)==before
+    assert r['wheel_dependencies_only'] and r['physical_bytes_freed']==len(data)

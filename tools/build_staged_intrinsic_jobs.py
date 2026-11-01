@@ -1,0 +1,187 @@
+"""Prepare a small paired actual-Wang timescale block; never submit or upload."""
+from __future__ import annotations
+import argparse,ast,base64,copy,hashlib,inspect,json,math,shutil,subprocess,sys,zipfile
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+import nbformat
+from behavioral.pilot.common import read,write,sha
+from behavioral.research.staged_intrinsic_plan import make_plan,runtime_overlay,PARAMETERS,NATIVE_SEED
+from bridge.frozen_case_capsule import FrozenCaseEvidenceCapsule
+from tools.build_locked_full_pilot import isolated_check
+from tools.build_human_pilot import notebook_code
+from tools.build_kernel_wang_jobs import scoped_costs,BUDGET_ROUNDS
+from tools.prepare_causal_coupling import offline_execute
+from tools.prepare_t4_vision_retry import GPU_IMAGE
+from tools.wang_source_overlay import assemble
+
+PHASE='20261031t201300z'
+PARENT=PHASE+'-pool-full-20261101t183114z'
+MODULE='behavioral/research/staged_intrinsic_plan.py'
+
+
+def timing_forecast(parent_work,job,entry,batches,used):
+    inventory_path=parent_work/'artifact_inventory'/(job['job']+'.json')
+    if sha(inventory_path)!=entry['inventory_sha256']:raise ValueError('Verified reference inventory changed')
+    inventory=read(inventory_path)
+    source=next(f for f in inventory['files'] if f['name']=='human_outputs/result.json')
+    if sha(source['local_path'])!=source['sha256']:raise ValueError('Measured reference timing changed')
+    times=[float(b['wall_seconds']) for b in read(source['local_path'])['batches']]
+    per_batch=math.ceil(1.25*max(times));forecast=600+per_batch*batches+300
+    # The account reserve also covers header assembly outside the worker clock.
+    budget=min(3600,math.floor(18000-used-60))
+    return budget,forecast,dict(path=source['local_path'],sha256=source['sha256'],max_batch_seconds=max(times),
+        conservative_batch_seconds=per_batch,setup_reserve_seconds=600,saving_reserve_seconds=300,
+        extra_account_wrapper_reserve_seconds=60)
+
+
+def isolated_plan_check(directory,job):
+    code='''import json,pathlib,sys
+p=pathlib.Path(sys.argv[1]).resolve();sys.path.insert(0,str(p));j=json.load(sys.stdin)
+from behavioral.research.staged_intrinsic_plan import reconstruct_plan
+from bridge.frozen_case_capsule import FrozenCaseEvidenceCapsule
+t=j['tasks'][0];c=FrozenCaseEvidenceCapsule(p/'evidence_inputs',j['evidence_capsule']['manifest_sha256'],t,j['expected_checkpoint_sha256'][t])
+assert reconstruct_plan(j,c)==j['native_plan']
+for n,m in list(sys.modules.items()):
+ if n.split('.')[0] in ('behavioral','bridge','decision') and getattr(m,'__file__',None):assert pathlib.Path(m.__file__).resolve().is_relative_to(p),n
+print('ISOLATED_STAGED_PLAN_PASS')
+'''
+    result=subprocess.run([sys.executable,'-I','-c',code,str(directory)],input=json.dumps(job),text=True,
+                          capture_output=True,timeout=60,cwd=directory)
+    (directory/'staged_plan_check.log').write_text(result.stdout+result.stderr,encoding='utf-8')
+    if result.returncode or 'ISOLATED_STAGED_PLAN_PASS' not in result.stdout:raise RuntimeError('Isolated staged plan failed: '+result.stderr)
+
+
+def parent_overlay(job):
+    path=Path(job['directory'])/'locked_full_pilot.ipynb'
+    if sha(path)!=job['notebook_sha256']:raise ValueError('Parent notebook changed')
+    matches=[]
+    for cell in nbformat.read(path,as_version=4).cells:
+        if cell.cell_type!='code':continue
+        for node in ast.walk(ast.parse(cell.source)):
+            if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='OVERLAY' for t in node.targets):
+                matches.append(ast.literal_eval(node.value))
+    if len(matches)!=1:raise ValueError('Exactly one explicit parent source overlay required')
+    overlay=matches[0]
+    if hashlib.sha256(json.dumps(overlay,sort_keys=True).encode()).hexdigest()!=job['bundle_assembly']['overlay_sha256']:
+        raise ValueError('Parent source overlay changed')
+    return overlay
+
+
+def extended_overlay(job):
+    overlay=copy.deepcopy(parent_overlay(job))
+    with zipfile.ZipFile(job['bundle_path']) as z:
+        original=json.loads(z.read('source_manifest.json'))
+        if hashlib.sha256(Path(job['bundle_path']).read_bytes()).hexdigest()!=job['bundle_sha256']:
+            raise ValueError('Verified parent bundle changed')
+        a,b=runtime_overlay(z.read('behavioral/research/intrinsic_gpu.py').decode(),z.read('behavioral/research/connector_gpu.py').decode())
+        replacements={'behavioral/research/intrinsic_gpu.py':a.encode(),
+                      'behavioral/research/connector_gpu.py':b.encode(),MODULE:(ROOT/MODULE).read_bytes()}
+    for name,raw in replacements.items():
+        overlay['replacements_base64'][name]=base64.b64encode(raw).decode()
+        overlay['source_manifest']['files'][name]=hashlib.sha256(raw).hexdigest()
+    m=overlay['source_manifest']
+    m.update(overlay_scope='Actual w_plus/NMDA coefficient block; frozen evidence and neuronal equation forms; exact existing gated/dwell readout',
+        staged_parent_bundle_sha256=job['bundle_sha256'],varied_runtime_intrinsic_parameters=list(PARAMETERS),
+        source_overlay_changes_wang_equations=False,source_overlay_changes_evidence=False,
+        human_outcomes_included=False,contains_human_data=False)
+    for name,value in original['files'].items():
+        if name.startswith(('decision/','validation_evidence/','evidence_inputs/')) and m['files'][name]!=value:
+            raise ValueError('Neuronal graph, golden fixture or sensory bytes changed')
+    return overlay
+
+
+def build(stamp,design_path):
+    if not stamp.isalnum() or stamp.lower()!=stamp:raise ValueError('Safe new run timestamp required')
+    design_path=Path(design_path).resolve();design=read(design_path)
+    if design.get('schema')!='staged_native_timescale_design_v1' or design.get('status')!='registered_before_native_execution':
+        raise ValueError('Registered native experiment design required')
+    if design.get('plan_module_sha256')!=sha(ROOT/MODULE) or design.get('parameter_order')!=list(PARAMETERS):
+        raise ValueError('Registered point-generation implementation changed')
+    protocol_path=Path(design['protocol']['path']);protocol=read(protocol_path)
+    if sha(protocol_path)!=design['protocol']['sha256']:raise ValueError('Human CV protocol changed')
+    approval_path=ROOT.parent/'work/iterative_human_fit'/PHASE/'account_budget_approval_v2.json'
+    approval=read(approval_path)
+    if sha(approval_path)!=design['budget_approval_sha256'] or not approval['user_approved'] or approval['account_cap_seconds']!=18000:
+        raise ValueError('Carried five-hour budget approval required')
+    parent_manifest=ROOT/'dist/kaggle_parallel_vision'/PARENT/'jobs_manifest.json'
+    parent=read(parent_manifest);parent_work=ROOT.parent/'work/kaggle_parallel_vision'/PARENT
+    proof_path=parent_work/'verified_01/comparison.json';proof=read(proof_path)
+    if proof['status']!='verified' or proof['jobs_manifest_sha256']!=sha(parent_manifest) or proof['deployment_sha256']!=sha(parent_work/'deployment.json'):
+        raise ValueError('Immutable independently verified full parent required')
+    run=PHASE+'-native-timescale-'+stamp;target=ROOT/'dist/kaggle_parallel_vision'/run;work=ROOT.parent/'work/kaggle_parallel_vision'/run
+    if target.exists() or work.exists():raise FileExistsError('Preserve all preparation attempts')
+    roles=[]
+    for task in ('3class','4class'):
+        old=next(j for j in parent['jobs'] if j['tasks']==[task]);entry=next(j for j in proof['jobs'] if j['task']==task)
+        if entry['status']!='verified' or not entry['readout_eligible']:raise ValueError('Exact task reference failed technical review')
+        if old['cohort_sha256']!=protocol['dataset']['cohort_sha256']:raise ValueError('Human cohort changed')
+        origin=Path(old['evidence_origin_manifest'])
+        if sha(origin)!=old['evidence_origin_manifest_sha256']:raise ValueError('Frozen capsule changed')
+        cap=FrozenCaseEvidenceCapsule(origin.parent,sha(origin),task,old['expected_checkpoint_sha256'][task])
+        baseline=old['native_plan']['candidates'][0];folds=protocol['tasks'][task]['fold_maps']['source']
+        plan=make_plan(cap,task,baseline,folds)
+        used,attempts=scoped_costs(old['account']);budget,forecast,timing=timing_forecast(parent_work,old,entry,len(plan['batches']),used)
+        if forecast>budget:raise ValueError('Carried account budget cannot cover native points and saving')
+        roles.append((task,old,entry,baseline,folds,plan,used,attempts,budget,forecast,timing))
+    required=sum(Path(r[1]['bundle_path']).stat().st_size for r in roles)+600*1024**2
+    free=shutil.disk_usage(ROOT.anchor).free
+    if free<required:raise OSError('Insufficient space for sources, full raw outputs and saving reserve')
+    target.mkdir(parents=True);work.mkdir(parents=True);jobs=[];manifests={};checks=[]
+    for task,old,entry,baseline,folds,plan,used,attempts,budget,forecast,timing in roles:
+        k=int(task[0]);overlay=extended_overlay(old);base=Path(old['pilot_base_bundle_path'])
+        if sha(base)!=old['bundle_assembly']['base_sha256']:raise ValueError('Exact private input base changed')
+        raw=assemble(base.read_bytes(),old['bundle_assembly']['base_sha256'],overlay)
+        bundle=target/f'source_K{k}.zip';bundle.write_bytes(raw)
+        scratch=ROOT.parent/'work'/('stg'+str(k)+'_'+stamp)
+        source=isolated_check(raw,scratch);manifests[str(k)]=source
+        cap=FrozenCaseEvidenceCapsule(scratch/'evidence_inputs',old['evidence_capsule']['manifest_sha256'],task,old['expected_checkpoint_sha256'][task])
+        if make_plan(cap,task,baseline,folds)!=plan:raise ValueError('Transported source/image/slot plan differs')
+        job=copy.deepcopy(old);job.pop('notebook_sha256',None);job.pop('controlled_coupling_design',None)
+        name=f'wang-time-{k}c';folder=target/name;folder.mkdir();dataset=old['bundle_input'];owner,slug=dataset['ref'].split('/')
+        job.update(job=name,run_id=run,round_id=PHASE,stage='research_staged_intrinsic',operation='staged_native_timescale',
+            directory=str(folder),kernel_slug=old['account']+'/'+name+'-'+stamp,native_plan=plan,native_seed=NATIVE_SEED,
+            family='Actual Wang w_plus / NMDA timescale block; frozen SNN/input/readout; balanced original source folds',
+            full_pilot=False,staged_intrinsic=True,recurrent_fitting=True,snn_training=False,human_data_uploaded=False,
+            comparison_stage='staged_intrinsic',pilot_stage='staged_intrinsic',human_fitting=False,local_observation_fitting=False,
+            input_search=False,joint_search=False,controlled_coupling=False,kernel_comparison=False,
+            frozen_case_comparison=False,controlled_intrinsic=False,native_execution='single_gpu_staged_intrinsic_v1',
+            varied_intrinsic_dimensions=list(PARAMETERS),varied_sensory_dimensions=[],
+            staged_baseline_setting=baseline,source_fold_map=folds,decision_readout=old['decision_readout'],
+            bundle_path=str(bundle),bundle_sha256=hashlib.sha256(raw).hexdigest(),
+            prior_gpu_wall_seconds=used,prior_gpu_attempts=attempts,wall_seconds=budget,round_account_budget_seconds=18000,
+            budget_related_rounds=list(BUDGET_ROUNDS),budget_approval_sha256=sha(approval_path),
+            design={'path':str(design_path),'sha256':sha(design_path)},parent_full_reference={'path':str(proof_path),'sha256':sha(proof_path)},
+            measured_reference_timing=timing,comparison_forecast_seconds=forecast,
+            protocol_sha256=sha(protocol_path),new_unique_intrinsic_parameter_points=4,
+            expected_input_versions={slug:{'owner':owner,'version':1}},
+            bundle_assembly=dict(kind='deterministic_stored_zip_overlay_v1',base_sha256=sha(base),
+                final_sha256=hashlib.sha256(raw).hexdigest(),overlay_sha256=hashlib.sha256(json.dumps(overlay,sort_keys=True).encode()).hexdigest(),assembler_sha256=sha(ROOT/'tools/wang_source_overlay.py')),
+            no_automatic_retry=True,no_automatic_next_stage=True)
+        isolated_plan_check(scratch,job)
+        header='import base64, hashlib, json\nfrom pathlib import Path\nJOB='+repr(job)+'\nOVERLAY='+repr(overlay)+'\n'
+        header+=inspect.getsource(assemble)+'\n'
+        header+="_inputs=[p for p in Path('/kaggle/input').rglob('wang_source.bin') if hashlib.sha256(p.read_bytes()).hexdigest()==JOB['bundle_assembly']['base_sha256']]\n"
+        header+="if len(_inputs)!=1:raise ValueError('Expected one exact authorized private source v1')\n_assembled=assemble(_inputs[0].read_bytes(),JOB['bundle_assembly']['base_sha256'],OVERLAY)\nif hashlib.sha256(_assembled).hexdigest()!=JOB['bundle_sha256']:raise ValueError('Assembled source differs')\nBUNDLE_BASE64=base64.b64encode(_assembled).decode()\n"
+        boot,execute=notebook_code()
+        execute=execute.replace('from behavioral.pilot.gpu import run_stage','from behavioral.research.intrinsic_gpu import run_stage').replace('"validation_evidence/timed"','"validation_evidence/tunable"');execute=offline_execute(execute)
+        nb=nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell('# Full Wang temporal-integration sensitivity\nFive registered recurrence/NMDA settings; frozen trained Conv3 and connector, fixed input/readout.20independent2000-neuron circuits;0.1ms Euler float64. Balanced10sources/class across original5folds; all5noise levels. No raw human observations or SNN retraining; R1screen is not finalR10.'),nbformat.v4.new_code_cell(header+boot),nbformat.v4.new_code_cell(execute)],metadata={'kernelspec':dict(display_name='Python 3',language='python',name='python3')})
+        for cell in nb.cells:
+            if cell.cell_type=='code':ast.parse(cell.source)
+        path=folder/'staged_intrinsic.ipynb';nbformat.write(nb,path);job['notebook_sha256']=sha(path)
+        write(folder/'job-spec.json',job)
+        write(folder/'kernel-metadata.json',dict(id=job['kernel_slug'],title=job['kernel_slug'].split('/')[1],code_file=path.name,
+            language='python',kernel_type='notebook',is_private=True,enable_gpu=True,enable_tpu=False,enable_internet=True,
+            dataset_sources=[dataset['ref']],kernel_sources=[],competition_sources=[],machine_shape='NvidiaTeslaT4',docker_image=GPU_IMAGE,docker_image_pinning_type='original'))
+        jobs.append(job);checks.append(dict(task=task,account=old['account'],forecast_seconds=forecast,wall_cap_seconds=budget,
+            prior_charged_seconds=used,batches=len(plan['batches']),native_data_paths=plan['coverage']['native_data_paths'],
+            source_fold_class_counts=2,isolated_imports=True,neuronal_equations_unchanged=True,evidence_unchanged=True))
+    path=target/'jobs_manifest.json';write(path,dict(schema='parallel_vision_jobs_v1',run_id=run,round_id=PHASE,stage='research_staged_intrinsic',jobs=jobs,source_manifests=manifests))
+    report=dict(status='prepared_not_submitted',jobs=str(path),state=str(work/'deployment.json'),checks=checks,
+        disk_free_before_bytes=free,required_disk_bytes=required,new_source_uploads=0,new_human_fits=0,no_automatic_retry=True,goal_complete=False)
+    write(work/'preparation.json',report);return report
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--stamp',required=True);p.add_argument('--design',type=Path,required=True)
+    a=p.parse_args();print(json.dumps(build(a.stamp,a.design)))

@@ -1,0 +1,100 @@
+{
+  "schema": "staged_native_timescale_design_v1",
+  "status": "registered_before_native_execution",
+  "registered_at": "2026-11-01T19:54:48.954902+00:00",
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "fixed_full_baseline_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_POOLED_FIT_20261101.json",
+    "sha256": "09cb7cdbe3683f8e1330a03359df00dfe16f87bb8dc5ffa314ed17872761ea9b"
+  },
+  "cached_intrinsic_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\cached_intrinsic_coverage_01.json",
+    "sha256": "011cf94023535a68c62c438568ce28b9803e5366181769aae84b97858c28befd"
+  },
+  "parameter_order": [
+    "w_plus",
+    "tau_nmda_ms"
+  ],
+  "points": [
+    {
+      "id": "reference",
+      "w_plus": 1.6,
+      "tau_nmda_ms": 100.0
+    },
+    {
+      "id": "wp155",
+      "w_plus": 1.55,
+      "tau_nmda_ms": 100.0
+    },
+    {
+      "id": "tau80",
+      "w_plus": 1.6,
+      "tau_nmda_ms": 80.0
+    },
+    {
+      "id": "tau140",
+      "w_plus": 1.6,
+      "tau_nmda_ms": 140.0
+    },
+    {
+      "id": "wp155-tau140",
+      "w_plus": 1.55,
+      "tau_nmda_ms": 140.0
+    }
+  ],
+  "plan_module_sha256": "77f61f71a6aeab70b7b2d00d0c89f7f6f2ed45a5da27b1e4f27ce1b02646c69f",
+  "budget_approval_sha256": "519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def",
+  "mechanistic_hypothesis": "Early biased class evidence may commit the attractor before later useful evidence arrives. Test a modest recurrence change and NMDA timescale sensitivity rather than repeat the rejected large recurrence/inhibition settings.",
+  "prior_results": "At current gain16,3class w_plus1.8/inhibition1.2 increased descriptive choiceJSD0.0783to0.0827 and horse excess13.3to15.3points;w_plus1.5/inhibition0.9 failed control eligibility.4class w_plus1.4 or inhibition1.2 also failed fixed-policy controls. This does not prove every E/I setting is ineffective.",
+  "interpretation_limit": "Changing NMDA decay changes both temporal persistence and integrated recurrent excitation; this is not a pure timing-only or charge-matched intervention.",
+  "fixed_neural_geometry": {
+    "neurons_per_replica": 2000,
+    "excitatory": 1600,
+    "inhibitory": 400,
+    "replicas_per_batch": 20,
+    "dt_ms": 0.1,
+    "integration": "Euler",
+    "dtype": "float64",
+    "recurrent_delay_ms": 0.5
+  },
+  "fixed_factors": [
+    "Exact trained SNN checkpoint and activation",
+    "Exact frozen TRAIN-derived causal connector",
+    "All input amplitudes and evidence bins",
+    "Input gain16for3class/8for4class",
+    "1000ms modeled evidence window,50ms onset",
+    "20Hz threshold/50ms causal window/50ms same-winner dwell",
+    "Original gate fraction.25for3class/0for4class",
+    "inhibition1,background1,selective_recurrence1,excitatory_tau20ms"
+  ],
+  "source_design": "Choose2sources/class in each of the original5source folds by fixed source hashes:10sources/class;all5noises;no outcome-dependent source selection or fold reassignment.",
+  "expected_native_data_paths": {
+    "3class": 750,
+    "4class": 1000
+  },
+  "control_paths_per_task": 200,
+  "native_repeats_per_image_per_point": 1,
+  "native_seed": 2026110102,
+  "stochastic_scope": "R1paired screen, not precise image probabilities or finalR10; competing points share seed/slot streams.",
+  "accounts": {
+    "3class": "yasharrs",
+    "4class": "yasharrshahir/personal"
+  },
+  "maximum_notebook_seconds": 3600,
+  "account_cap_seconds": 18000,
+  "save_reserve_seconds": 300,
+  "account_wrapper_reserve_seconds": 60,
+  "budget_rule": "All prior costs retained. Forecast uses600s setup plus ceil(1.25*actualmax_reference_batch_seconds)*batches plus300s saving. Insufficient retained budget stops before submission.",
+  "fresh_gpu_gate": "Actual CUDA, full unchanged neuronal fixtures and CPU-CUDA validation required before the first experimental batch. Runtime coefficient arrays are saved and checked against the selected point.",
+  "human_comparison": "Only technically eligible points may have valid fit scores. Fit the new pooled mean endpoints locally with TRAIN-only observation calibration, matching source/subject group restrictions; both confidence mappings remain diagnostic arms.",
+  "acceptance": "No model promotion from R1, overall accuracy, marginal histograms or a single pooled time mean. Choice-protected matched validation and repeated confirmation precede the exact selected fullR10.",
+  "raw_human_upload": false,
+  "SNN_training": false,
+  "Gaussian_sensory_noise_added": false,
+  "automatic_retry": false,
+  "automatic_next_stage": false,
+  "goal_complete": false
+}

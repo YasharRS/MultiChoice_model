@@ -29,7 +29,7 @@ def digest(path):
     return result.hexdigest()
 
 
-def deduplicate(roots,output,apply=False):
+def deduplicate(roots,output,apply=False,*,wheels_only=False):
     work=canonical(ROOT.parent/'work');output=canonical(output);roots=[canonical(p) for p in roots]
     if not output.is_relative_to(work) or any(not p.is_relative_to(work) for p in roots):raise ValueError('Only this workspace work directory is eligible')
     if output.exists():raise FileExistsError('Keep storage preservation journals immutable')
@@ -43,7 +43,8 @@ def deduplicate(roots,output,apply=False):
                 if not entry.get('local_path') or not entry.get('sha256'):continue
                 p=canonical(entry['local_path'])
                 if not p.is_relative_to(work):raise ValueError('Inventory file escapes workspace work directory')
-                if p.is_symlink() or p.suffix.lower() not in ('.npz','.pt','.net','.zip','.joblib','.npy','.pkl','.bin') or not p.is_file():continue
+                suffixes=('.whl',) if wheels_only else ('.npz','.pt','.net','.zip','.joblib','.npy','.pkl','.bin')
+                if p.is_symlink() or p.suffix.lower() not in suffixes or not p.is_file():continue
                 size=p.stat().st_size
                 if size>=1024**2:files[p]=(entry['sha256'],size)
     groups={};operations=[];freed=0
@@ -67,11 +68,11 @@ def deduplicate(roots,output,apply=False):
     for entry in inventories:
         if digest(entry['path'])!=entry['sha256']:raise ValueError('Inventory changed while deduplicating')
     result=dict(schema='verified_artifact_hardlink_preservation_v1',applied=apply,all_original_paths_retained=True,all_payload_bytes_retained=True,
-        immutable_binary_files_only=True,hardlink_edit_policy='Archived artifacts must remain immutable; produce new files or replace atomically when changing data.',
+        immutable_binary_files_only=True,wheel_dependencies_only=wheels_only,hardlink_edit_policy='Archived artifacts must remain immutable; produce new files or replace atomically when changing data.',
         inventories=inventories,operations=operations,physical_bytes_freed=freed,estimated_reclaimable_bytes=sum(r['physical_bytes_reclaimable'] for r in operations))
     write(output,result);return result
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--roots',type=Path,nargs='+',required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--apply',action='store_true');a=p.parse_args();r=deduplicate(a.roots,a.output,a.apply)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--roots',type=Path,nargs='+',required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--apply',action='store_true');p.add_argument('--wheels-only',action='store_true');a=p.parse_args();r=deduplicate(a.roots,a.output,a.apply,wheels_only=a.wheels_only)
     print(json.dumps({k:r[k] for k in ('applied','all_original_paths_retained','physical_bytes_freed','estimated_reclaimable_bytes')}))
