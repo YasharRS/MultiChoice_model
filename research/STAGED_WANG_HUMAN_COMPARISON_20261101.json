@@ -1,0 +1,39 @@
+{
+  "schema": "staged_pooled_comparison_registration_v1",
+  "registered_at": "2026-11-01T20:34:27.189355+00:00",
+  "status": "registered_before_native_point_result_review",
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\staged_timescale_protocol_01\\protocol.json",
+    "sha256": "641f2ac5369b03d1c450e76a0673522093cf2c60daaa7ea1fb645c047cdc32bc"
+  },
+  "implementation_sha256": {
+    "behavioral/research/staged_pooled_protocol.py": "c2ea95ccb77a2bf3672dcab194b3f0dc149e9ad6a3432aea5fc9a99bec16032e",
+    "tools/prepare_staged_pooled_protocol.py": "6f63f0c57f4eb348a08d416df5e8306bdfc152134888f75c0ece8e653fca1488",
+    "behavioral/research/staged_choice_selection.py": "d1c99a77ccb596164ebf869fb6439a62ca7a53dee06366275d6d85514ea842d4",
+    "tools/collect_staged_intrinsic.py": "9e69268bbdc9b13c52b8e897cae306b0abd50e9b018df3e65d7cb78dff6a7b7d"
+  },
+  "tasks": {
+    "3class": {
+      "human_rows": 3000,
+      "subjects": 20,
+      "sources": 30,
+      "outer_folds": 10,
+      "inner_original_folds_per_outer": 4
+    },
+    "4class": {
+      "human_rows": 4000,
+      "subjects": 20,
+      "sources": 40,
+      "outer_folds": 10,
+      "inner_original_folds_per_outer": 4
+    }
+  },
+  "selection": "First rank all technically eligible Wang points using inner-held-out choiceJSD normalized by the corresponding TRAIN-only human margin. Require accuracyMAE no worse than the matched reference. Use fixed point order within0.001. Never choose using outer held-out outcomes.",
+  "calibration": "After point selection, fit both existing observation confidence arms on outer TRAIN for selected point and matched reference; reuse identical calibrations rather than fitting unchanged native paths twice. All four endpoint errors and no-image control comparisons remain required.",
+  "reason": "Choices still fail the full-current baseline. Observation calibration cannot change choices; avoid exhaustive observation fits of every native point during the choice-limited screen.",
+  "scope": "R1 subset screen and evaluation of a selection procedure; not a single final locked model, not full-stimulus acceptance or neuralR10. Subset TRAIN-only margins never replace the original full protocol in final acceptance.",
+  "raw_human_values_changed": false,
+  "prior_fit_costs_retained": true,
+  "independent_final_test": false,
+  "goal_complete": false
+}

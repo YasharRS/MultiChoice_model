@@ -72,6 +72,12 @@ def test_error_card_shows_the_captured_pre_simulation_failure():
     assert 'zipfile' in rendered
 
 
+def test_platform_deadline_is_not_presented_as_a_user_time_budget():
+    v,now=fixture();v['rows'][0]['job_spec']['time_limit_origin']='kaggle_platform'
+    rendered=text(v,now)
+    assert 'Kaggle session time left:' in rendered
+
+
 def test_full_progress_requires_matching_verified_native_files_not_complete_status():
     v,now=fixture();r=v['rows'][0];r['status']='COMPLETE'
     r['native_validation']=dict(status='verified',errors=[],ref=r['job_spec']['kernel_slug'],version=1,verified_batches=10,native_trials=200)
