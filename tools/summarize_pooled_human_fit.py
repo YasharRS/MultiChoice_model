@@ -169,7 +169,7 @@ def summarize_records(records, k, expected_folds=5):
                 folds=records,oof=pooled_curves(records,k),goal_complete=False)
 
 
-def render_task(task, data, output):
+def render_task(task, data, output, *, model_caption="historical frozen Vision–Wang baseline"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -228,7 +228,7 @@ def render_task(task, data, output):
                           color="white" if array[row,col]>.55 else "black",fontsize=9)
         fig.colorbar(handle,ax=axis,fraction=.035)
     complete=all(source["arms"][arm]["all_required_folds_valid"] for arm in ARMS)
-    fig.suptitle(f"{task}: historical frozen Vision–Wang baseline | source-grouped OOF"+
+    fig.suptitle(f"{task}: {model_caption} | source-grouped OOF"+
                  ("" if complete else " | PARTIAL / INVALID FOLDS")+"\nSame20subjects; descriptive internal validation; no model-family winner selected",fontsize=12)
     target=(output/f"{task}_pooled_oof.png").resolve()
     fig.savefig(target,dpi=180);plt.close(fig)
@@ -248,7 +248,7 @@ def run(protocol_path, fits_root, output, *, allow_partial=False):
     for name in ("trials","cohort","preprocessing_manifest"):
         check(protocol["dataset"][name+"_path"],protocol["dataset"][name+"_sha256"])
     human=read_rows(protocol["dataset"]["trials_path"])
-    records={};sources=[]
+    records={};sources=[];native_schemas=set()
     for path in sorted(fits_root.glob("*/result.json")):
         fit=read(path)
         if fit.get("schema")!="pooled_mean_observation_fold_v1":continue
@@ -257,6 +257,7 @@ def run(protocol_path, fits_root, output, *, allow_partial=False):
             raise ValueError("A fit belongs to another protocol/dataset")
         for prefix in ("native","native_proof","allowance"):
             check(binding[prefix+"_path"],binding[prefix+"_sha256"])
+        native_schemas.add(read(binding['native_proof_path'])['schema'])
         key=(binding["task"],binding["grouping"],int(binding["fold"]),binding["confidence"])
         if key in records:raise ValueError("Duplicate fit attempt; never choose a result by validation score")
         records[key]=(fit,path);sources.append(dict(path=str(path),sha256=sha(path)))
@@ -265,7 +266,16 @@ def run(protocol_path, fits_root, output, *, allow_partial=False):
     if set(records)-expected:raise ValueError("Unregistered task/arm/fold")
     missing=sorted(expected-set(records))
     if missing and not allow_partial:raise ValueError(f"Missing{len(missing)} registered attempts; use --allow-partial explicitly")
-    ledgers=[];outer_charges={task:0. for task in protocol["tasks"]};ledger_results=set()
+    current_pilot=native_schemas=={'locked_trained_full_noisy_pilot_bank_v1'}
+    if current_pilot:
+        caption="current locked trained Vision–Wang | full-stimulus R1 pilot"
+        scope="Current locked trained full-presented-noisy-stimulus R1 pilot; not final R10 confirmation"
+    else:
+        if native_schemas!={'robust_wang_full_repeated_bank_v1'}:
+            raise ValueError('Unrecognized/mixed native model scopes; do not relabel them as historical')
+        caption="historical frozen Vision–Wang baseline"
+        scope="Historical frozen activation/linear-temporal Vision–Wang control; not the newer trained/kernel model"
+    ledgers=[];outer_charges={task:0. for task in protocol["tasks"]};ledger_results=set();budget_before={}
     for name in ("outer_ledger.json","remaining_folds_outer_ledger.json"):
         path=fits_root/name
         if not path.exists():continue
@@ -275,6 +285,14 @@ def run(protocol_path, fits_root, output, *, allow_partial=False):
         check(ledger["plan_path"],ledger["plan_sha256"])
         if ledger.get("prior_ledger_sha256"):
             check(fits_root/"outer_ledger.json",ledger["prior_ledger_sha256"])
+        if ledger.get('budget_source_path'):
+            check(ledger['budget_source_path'],ledger['budget_source_sha256'])
+            prior=read(ledger['budget_source_path'])
+            for task,value in ledger['retained_before_run'].items():
+                expected=prior['observed_fit_costs'][task]['retained_after_outer_process_charges']
+                if value!=expected or task in budget_before:
+                    raise ValueError('Prior local fitting charges were reset or duplicated')
+                budget_before[task]=float(value)
         for relative,expected_sha in ledger["code_sha256"].items():check(ROOT/relative,expected_sha)
         for attempt in ledger["attempts"]:
             check(attempt["log_path"],attempt["log_sha256"])
@@ -297,14 +315,14 @@ def run(protocol_path, fits_root, output, *, allow_partial=False):
         primary_grouping="source",subject_grouping_reported_separately=True,
         arms_predeclared=list(ARMS),winner_selected=False,
         scientific_scope="Pooled reproduction of the same20participants/task with adaptively inspected historical stimuli; not a fresh independent final test",
-        model_scope="Historical frozen activation/linear-temporal Vision–Wang control; not the newer trained/kernel model",
+        model_scope=scope, native_scope_schemas=sorted(native_schemas),
         normalized_score_rule="Per-fold raw metric/TRAIN-only200-bootstrap95percentile margin (registered numerical floors retained), then validation-row-weighted mean",
         noimage_scope="TRAIN-only class-balanced response frequencies and arithmetic means by noise; no true label, source or human outcome is passed at prediction",
         tasks={},goal_complete=False,independent_final_test=False)
     result["observed_fit_costs"]={task:dict(
         charged_wall_seconds=sum(float(f.get("charged_wall_seconds",0.)) for (t,g,i,a),(f,p) in records.items() if t==task),
         missing_cost_records=sum("charged_wall_seconds" not in f for (t,g,i,a),(f,p) in records.items() if t==task),
-        retained_seconds_before_run=protocol.get("execution_budget",{}).get("tasks",{}).get(task,{}).get("remaining_seconds_before_run"),
+        retained_seconds_before_run=budget_before.get(task,protocol.get("execution_budget",{}).get("tasks",{}).get(task,{}).get("remaining_seconds_before_run")),
         note="Includes successful and failed result records; launcher/import buffers are charged separately by the root execution ledger. No allowance is reset here.")
         for task in protocol["tasks"]}
     for task,entry in result["observed_fit_costs"].items():
@@ -364,9 +382,9 @@ def run(protocol_path, fits_root, output, *, allow_partial=False):
             task_result[grouping]=summary
         result["tasks"][task]=task_result
     output.mkdir(parents=True)
-    figures={task:render_task(task,data,output) for task,data in result["tasks"].items()}
+    figures={task:render_task(task,data,output,model_caption=caption) for task,data in result["tasks"].items()}
     report=["گزارش کوتاهٔ برازش تجمیعی انسان–مدل","",
-        "این مقایسه مربوط به خط پایهٔ تاریخی ثابت است؛ مدل جدیدتر آموزش‌دیده نیست. ارزیابی برون‌بخشی تصویر مبنای اصلی و ارزیابی فرد جداگانه است.",
+        ("این مقایسه مربوط به نسخهٔ trained قفل‌شده روی تمام محرک‌های نویزی با R1 است؛ تأیید نهایی R10 نیست. ارزیابی تصویر و فرد جدا هستند." if current_pilot else "این مقایسه مربوط به خط پایهٔ تاریخی ثابت است؛ مدل جدیدتر آموزش‌دیده نیست. ارزیابی برون‌بخشی تصویر مبنای اصلی و ارزیابی فرد جداگانه است."),
         "همان۲۰فرد هر مسئله استفاده شده‌اند؛ نتیجه آزمون مستقل روی جمعیت تازه نیست. هیچ برنده‌ای با نتایج کنارگذاشته‌شده انتخاب نشده و هدف کامل اعلام نمی‌شود.",
         "کنترل بدون اطلاعات تصویر فقط از دادهٔ TRAIN، فراوانی پاسخ و میانگین زمان/اطمینان هر نویز را یاد می‌گیرد. پیش‌بینی آن برای همهٔ کلاس‌ها یکسان است.",""]
     for task,data in result["tasks"].items():

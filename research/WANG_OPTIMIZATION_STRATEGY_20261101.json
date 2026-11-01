@@ -1,0 +1,55 @@
+{
+  "schema": "staged_native_Wang_optimization_v1",
+  "status": "registered_after_full_current_baseline",
+  "objective": "Optimize native Wang input/dynamics/readout against pooled human choice,meanDT,meanRT,meanC. Observation calibration alone is not native Wang optimization.",
+  "current_jobs": "The two submitted full-current R1 notebooks remain byte-immutable fixed baselines; no change to their ongoing parameters.",
+  "stages": [
+    {
+      "id": 1,
+      "action": "Use the completed full-current baseline and existing validated controls to measure endpoint sensitivity before scheduling more settings."
+    },
+    {
+      "id": 2,
+      "action": "Begin with a small2–4parameter block. Prioritize w_plus and inhibition_scale; add tau_NMDA only if timing sensitivity warrants it. Treat gain/inputduration and threshold/readout as separately declared input/readout factors, not intrinsic neuronal changes."
+    },
+    {
+      "id": 3,
+      "action": "Use bounded GP Bayesian proposals only when the available same-objective native history supports them; do not mix old quantile scores with new mean-endpoint losses. All reported candidates require the full2000-neuron spiking model."
+    },
+    {
+      "id": 4,
+      "action": "Expand by one parameter or one justified small block only after matched grouped validation improves. Candidate extensions include NMDA/membrane time constants, background drive and selective recurrent scale; do not free every conductance together."
+    },
+    {
+      "id": 5,
+      "action": "Check parameter trade-offs and limited synthetic recovery; indistinguishable settings remain empirical fits, not biological parameter identification."
+    }
+  ],
+  "promotion_rules": [
+    "Same frozen SNN/connector, stimulus groups and paired streams in a controlled comparison; raw human outcomes remain local.",
+    "Use protocol_01 fivefold source and subject validation with TRAIN-only calibration/scales; no held-out-based parameter selection.",
+    "An expansion requires lower validation error and no meaningful degradation in choice distribution/accuracy. Register any uncertainty tolerance from TRAIN and native sampling before applying it; do not redefine acceptance after seeing results.",
+    "DT,RT andconfidence gains cannot hide excess class bias,ties/timeouts or poorer choices. Preserve and report each endpoint separately.",
+    "No improvement or two successive rounds below5% relative validation improvement stop that branch; respect all carried CPU/GPU budgets and no automatic notebook retries."
+  ],
+  "separation": {
+    "neural_time": "Wang latency is not directly recorded human DT/RT",
+    "empirical_t0": "An optional separate bounded reporting-offset control, not an identified physiological nondecision time",
+    "confidence": "Compare common TRAIN-only histogram and parametric mappings on the same neural paths; marginal histogram agreement is not sufficient"
+  },
+  "literature": [
+    {
+      "source": "Roshan et al.2024, section2.4.1 andTable1",
+      "local_text": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\project_review\\1-s2.0-S0893608024002429-main.pdf.txt",
+      "verified": "GP Bayesian optimization of pooled category meanRT andaccuracy; rate-gap confidence with histogram matching. Table1 reports w_p1.65,inputscale51Hz,500ms modeled input and318ms nondecision time; these are not automatically our task constants or proof every listed parameter was freely optimized."
+    },
+    {
+      "source": "Wilson & Collins2019",
+      "url": "https://elifesciences.org/articles/49547",
+      "relevance": "Grouped prediction, parameter recovery and checking parameter trade-offs rather than equating lower training loss with a valid model."
+    }
+  ],
+  "new_native_jobs_launched_by_this_update": 0,
+  "new_optimization_completed": false,
+  "goal_complete": false
+}

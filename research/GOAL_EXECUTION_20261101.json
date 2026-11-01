@@ -1,0 +1,162 @@
+{
+  "schema": "active_pooled_goal_execution_v1",
+  "updated_at": "2026-11-01T18:46:14.905478+00:00",
+  "goal_api_status": "active",
+  "goal_created_at": 1793557479,
+  "run_id": "20261031t201300z-pool-full-20261101t183114z",
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-pool-full-20261101t183114z\\jobs_manifest.json",
+    "sha256": "def980c15fe6f2eaa1af64d01b86f819cc6ed7811b0cdb683577a44344b5fba8"
+  },
+  "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-pool-full-20261101t183114z\\deployment.json",
+  "goal_complete": false,
+  "source_datasets_reused": true,
+  "new_source_uploads": 0,
+  "neurons_per_replica": 2000,
+  "native_paths_per_image": 1,
+  "final_R10_confirmation": false,
+  "jobs": [
+    {
+      "task": "3class",
+      "account": "yasharrs",
+      "ref": "yasharrs/wang-pool-3c-r1-20261101t183114z",
+      "version": 1,
+      "status": "RUNNING",
+      "checkpoint_sha256": {
+        "3class": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966"
+      },
+      "mapping_sha256": "5ffa78db6547a7ff901ca5dfc5dcf4091ecf6da2a2b2f945a61b69ef8ea50d67",
+      "readout": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.25
+      },
+      "scope": {
+        "scope": "all_presented_noisy_R1",
+        "noisy_images": 540,
+        "source_images": 108,
+        "clean_images_simulated": 0,
+        "native_repeats_per_image": 1,
+        "native_data_paths": 540,
+        "full_presented_stimulus_coverage": true,
+        "final_R10_confirmation": false
+      },
+      "maximum_notebook_seconds": 2700,
+      "prior_account_seconds": 13420.602457884,
+      "hardware_usage": "Actual TeslaT4 telemetry captured; phase and measurement timestamp govern interpretation, not RUNNING status.",
+      "last_progress": {
+        "schema": "connected_bridge_progress_v1",
+        "phase": "locked_noisy_evaluation",
+        "measured_at": "2026-11-01T18:45:41.806644+00:00",
+        "condition": "case-gain/batch9",
+        "pooling": "regional_sum",
+        "gain_multiplier": 16.0,
+        "batches_done": 9,
+        "batches_total": 29,
+        "remaining_work_seconds": 1628.411933386,
+        "elapsed_seconds": 741.64823007
+      },
+      "last_recorded_gpu": {
+        "schema": "wang_gpu_telemetry_v1",
+        "ref": "yasharrs/wang-pool-3c-r1-20261101t183114z",
+        "version_number": 1,
+        "measured_at": "2026-11-01T18:45:36.854243+00:00",
+        "source": "notebook_nvidia_smi",
+        "gpus": [
+          {
+            "index": 0,
+            "name": "Tesla T4",
+            "utilization_percent": 85,
+            "memory_used_bytes": 493879296,
+            "memory_total_bytes": 16106127360
+          },
+          {
+            "index": 1,
+            "name": "Tesla T4",
+            "utilization_percent": 0,
+            "memory_used_bytes": 3145728,
+            "memory_total_bytes": 16106127360
+          }
+        ]
+      },
+      "retained_log_manifest": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-pool-full-20261101t183114z\\artifact_backups\\wang-pool-3c\\ec4bb02423f8\\v1\\live-log.json",
+        "sha256": "853b1809750ce00d5ba7b8246ea12cd62854925b5c65d9a4d52e58ae9c2064ca"
+      }
+    },
+    {
+      "task": "4class",
+      "account": "yasharrshahir",
+      "ref": "yasharrshahir/wang-pool-4c-r1-20261101t183114z",
+      "version": 1,
+      "status": "RUNNING",
+      "checkpoint_sha256": {
+        "4class": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b"
+      },
+      "mapping_sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c",
+      "readout": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.0
+      },
+      "scope": {
+        "scope": "all_presented_noisy_R1",
+        "noisy_images": 720,
+        "source_images": 144,
+        "clean_images_simulated": 0,
+        "native_repeats_per_image": 1,
+        "native_data_paths": 720,
+        "full_presented_stimulus_coverage": true,
+        "final_R10_confirmation": false
+      },
+      "maximum_notebook_seconds": 2700,
+      "prior_account_seconds": 13075.455963346,
+      "hardware_usage": "Actual TeslaT4 telemetry captured; phase and measurement timestamp govern interpretation, not RUNNING status.",
+      "last_progress": {
+        "schema": "connected_bridge_progress_v1",
+        "phase": "locked_noisy_evaluation",
+        "measured_at": "2026-11-01T18:45:38.792795+00:00",
+        "condition": "case-baseline/batch10",
+        "pooling": "regional_sum",
+        "gain_multiplier": 8.0,
+        "batches_done": 10,
+        "batches_total": 38,
+        "remaining_work_seconds": 1629.0836766120003,
+        "elapsed_seconds": 744.0968856019999
+      },
+      "last_recorded_gpu": {
+        "schema": "wang_gpu_telemetry_v1",
+        "ref": "yasharrshahir/wang-pool-4c-r1-20261101t183114z",
+        "version_number": 1,
+        "measured_at": "2026-11-01T18:45:34.395078+00:00",
+        "source": "notebook_nvidia_smi",
+        "gpus": [
+          {
+            "index": 0,
+            "name": "Tesla T4",
+            "utilization_percent": 85,
+            "memory_used_bytes": 502267904,
+            "memory_total_bytes": 16106127360
+          },
+          {
+            "index": 1,
+            "name": "Tesla T4",
+            "utilization_percent": 0,
+            "memory_used_bytes": 3145728,
+            "memory_total_bytes": 16106127360
+          }
+        ]
+      },
+      "retained_log_manifest": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-pool-full-20261101t183114z\\artifact_backups\\wang-pool-4c\\1c79fa69059a\\v1\\live-log.json",
+        "sha256": "184569578c0c780b15382b2b41165cb8009eced1b30d5070017d105f9caeb204"
+      }
+    }
+  ],
+  "next_action": "Monitor exact two current trained full-stimulus R1 pilots, preserve all published files and independently verify neuronal/evidence/readout/coverage identity. Then calibrate the current-model full bank under protocol_01 within retained local allowances. No further remote retry or model change before reviewing these results.",
+  "goal_revision": 7
+}
