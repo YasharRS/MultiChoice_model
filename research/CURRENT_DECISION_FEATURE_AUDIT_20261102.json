@@ -1,0 +1,56 @@
+{
+  "schema": "registered_current_native_decision_feature_replay_v1",
+  "registered_at": "2026-11-02T16:20:02.172834+00:00",
+  "previous_goal_turn_classification": "progress:currentconfidenceM0M1fit/review/heldcomparisonpreserved,sourceCMAEimprovedbutchoice/noimagecriteriafail",
+  "current_confidence_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\MEAN_CONFIDENCE_TRANSFER_20261102.json",
+    "sha256": "191c1060b016439654777a93d3ba766f3ec458f25e0211882b6628a716f6d3ea"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\MEAN_CONFIDENCE_TRANSFER_HUMAN_REVIEW_20261102.json",
+    "sha256": "bfdf446b7000adce3745ed00ed01938deaa4e6581ca2cf42281b8015f0311e5d"
+  },
+  "native_runs": [
+    "20261031t201300z-current-r10-20261101t213001z",
+    "20261031t201300z-human-bridge-20261102t094400z",
+    "20261031t201300z-human-head-contrast-20261102t125721z",
+    "20261031t201300z-native-link-20261102t115055z"
+  ],
+  "origin_jobs": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-human-bridge-20261102t094400z\\jobs_manifest.json",
+      "sha256": "734727dbb522e12c31bcc3b729961a3caebba0cd1f675ad55fbfdf365002d060"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-native-link-20261102t115055z\\jobs_manifest.json",
+      "sha256": "5df0828e44847bb9edc2da487059e220c9973a373be975fe0f5699a997d52b04"
+    }
+  },
+  "features": "Replayexactdecisions/enddwellclock/gapfrompublishedspikecounts;saveallKcausal50msratesatthatclockand(relative_top1_top2gap)/sum_allK. No futurewindow,noBayesianposteriorclaim. Exact30binphysicalexposureprefixes5/10/15/20/25/30andinputconsumedbydecisionareseparatediagnosticoracles,notcausaldecisionpredictors.",
+  "scope": "Allcurrentreference/newhumanheadpathsusedbythelockedconfidencecomparison;6K3fallbacksreuseidenticalphysicalpaths. No newhumanfit orneuralrepetition; nextdiagnosticmustfiltereachoriginalownTRAIN.",
+  "source_sha256": {
+    "tools/extract_current_decision_features.py": "7a6fdd2bef2372f8018d3652dec2a6e692763e6e34e24e77c538fa6af6a41956",
+    "tools/confidence_transfer_common.py": "45ba959588ac3572c73930a2d9b5e8eee4128c73650b357d8e30b173a171a8d9",
+    "tools/derive_lower_readout_views.py": "dd4ec77bc0e020bdbeaf458e75dc41f2585d5f42666afd14d6fba0b1431de95e",
+    "behavioral/research/case_locked_readout.py": "e058cec513ee3cff0449fe882a25d22b739d31365fe1a4745a1eb7353b48ddbe",
+    "behavioral/research/gated_sustained_readout.py": "627e942cf356b00b0c2bee1423492a61da410acfbfb9be55702e943aabc8e050",
+    "decision/readout.py": "56417384a7ff548db3d63f419fb68c2ecfb135ed21b6d042ec90b2baa45202dc",
+    "bridge/human_bridge_capsule.py": "79624f85f7db15bd18a714dd4cda392580bef7efbafb0a02c9874180b5ffd4ef",
+    "bridge/native_link_capsule.py": "e7e3cc018a153298c5619778891e8c5a22ea281de38b4992aa20fdd070f5823a",
+    "bridge/input_compression_capsule.py": "6f2a4edfd6a2fafde36d51d45891f629b9a42c6687079cdd7f4e5387c9a4f6cf"
+  },
+  "operational_watchdog_seconds": 3600,
+  "max_CPU_processes": 2,
+  "threads_per_process": 1,
+  "output_forecast_bytes": 67108864,
+  "save_reserve_bytes": 536870912,
+  "free_bytes": 891146240,
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_decision_feature_tests_01\\results.xml",
+    "sha256": "d8f4a4150246426de99668c5fdbf0364318403b4e71196862f8a3af735dbab28"
+  },
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
