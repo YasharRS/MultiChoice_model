@@ -1,0 +1,100 @@
+{
+  "schema": "registered_matched_drive_time_human_connector_v1",
+  "registered_at": "2026-11-02T17:26:49.163436+00:00",
+  "previous_goal_turn_classification": "progress: fitted and independently qualified native response control 6c2f432; not accepted humanfit",
+  "original_inputs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\manifest.json",
+    "sha256": "a017d20c03a54a27c6cb77f33fcdae834a92e54ca46036edaad39026e2370c04"
+  },
+  "original_feature_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_TRAIN_review_02\\TRAIN_verification.json",
+    "sha256": "78c1a5dcde30fa9e9c855d57b0a4bf5d1a28fab3f1dd16bc46ab5def7985a4a6"
+  },
+  "native_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\onpolicy_native_fit_review_01.json",
+    "sha256": "5bdca6c83c9d7cdf5064c53464d9f541e8971a9fe6e4c21e53ee18455583fa81"
+  },
+  "native_inputs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\onpolicy_native_inputs_01\\manifest.json",
+    "sha256": "89dd967fe9cae33ba867b908404957e63cbfddac77a258d6747635aa60b973be"
+  },
+  "authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOCAL_FITTING_AUTHORIZATION_20261102.json",
+    "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\onpolicy_native_fit_review_01.json",
+    "sha256": "5bdca6c83c9d7cdf5064c53464d9f541e8971a9fe6e4c21e53ee18455583fa81"
+  },
+  "old_fit_banks": {
+    "3class": [
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_fit_01\\3class\\result.json",
+        "sha256": "c8dafd11b017beb7dbab1f0dcb589ce9f2fbb18bd0fd2d6ea4f569959521f898"
+      }
+    ],
+    "4class": [
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_control_01\\result.json",
+        "sha256": "2bf6d7ee049bdc05bfec9da39beb4d7d2cb0d34b2091179d4f101a1ddb5d492a"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_subjects_01\\result.json",
+        "sha256": "73940d452d9d9e07253d55ab7063caa3d63a2bd08c68414ac0eda091871b36eb"
+      }
+    ]
+  },
+  "old_TRAIN_reviews": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_LIKELIHOOD_REVIEW_20261102.json",
+      "sha256": "6a90e340c93f128a2ecd8d62ce528b30ef8e5cd73a9a1435751c35d97b1b28b3"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_NATIVE_LINK_REVIEW_20261102.json",
+      "sha256": "3d91272126e162e936e94f5e07af5e6b41aed9254662b1ac30f7048aa9495bf7"
+    }
+  ],
+  "question": "Same frozen spike features, physical scale, old ownTRAIN regularization and starts: compare connector supervision through matched full-input native predictor versus independently qualified physical-drive/early-input native predictor.",
+  "scope": "Original5source+5subject outerhumanTRAIN contexts perTask; fractional TRAIN choice counts only; no held target file or response used for new fits, diagnostics or selection. Same25200original rows/taskcohorts retained.",
+  "constants": "Frozen SNN/preprocessing/zeroanchoredcausalregionalRFF,30orderedbins,full2000nativeWang,1000msprogram50to1050ms,dt.1ms,Euler,float64. No new intrinsic parameters or SNN learning.",
+  "scale": "EXACT feature.baseline_scale95 from original frozen VISUAL-head cleanTRAIN for each TASK, unchanged across folds/classes/noises/images and both objective families. Optimize/export40*nativegain/q95 identically. Newhead clean95 is diagnostic only and MUST NOT replace the anchor. Newexplicitcapsule provenance required before GPU.",
+  "objectives": [
+    "full one-coefficient conditional native link",
+    "drive_time three-coefficient conditional native link"
+  ],
+  "parameters": "Only shared256xK linear outputweights; nointercept, no altered frozenRFFbasis or sensorynoise. Rawrelu(phi@W), never classprobabilities, drives futureWang.",
+  "regularizer": "Reuse EXACT independently valid previous ownTRAIN alpha for each context:K3 .001,K4 .01; no new lambda grid or data-driven hyperparameter selection. Same visualprior penalty for both families.",
+  "starts": [
+    "exact_visual_prior",
+    "exact_valid_previous_ownTRAIN_human_head"
+  ],
+  "start_selection": "Lowest penalizedTRAINobjective among strictly valid attempts;1e-12 ties favor visualstart; not a new nestedhumanCV claim.",
+  "fit_guard": "solver_success,finite,no worse thanstart+1e-12,gradient_inf<=1e-4; strictftol1e-14/gtol1e-7/maxiter2000/maxls50. Invalid/deadlineiterates saved and excluded; no unchanged failure loop.",
+  "preliminary_native_probe_gate": "Valid selectedfit; physicalmaxrate*dt<1, conditionJSD/accuracyMAE nonworse than same-link frozenvisualreference,BA>chance/allrecallpositive/>=80%nonemptyuniqueevidence. CPUgate is only eligibility for a prospective native probe, not humanfit.",
+  "native_promotion_rule": "Independent objective/gradient/source/scale review mandatory. Any family/setting selection locks on ownTRAIN native/observer gates before held comparison, with reference fallback; no chosen winner from held scores. Original5source-block stability and original all-endpoint/noimage controls remain. At most a bounded paired fullspiking confirmation of supportedheads; no broadgrid.",
+  "attempt_watchdog_seconds": 180.0,
+  "worker_watchdog_seconds": 10800,
+  "max_fit_processes": 2,
+  "threads_per_process": 1,
+  "output_forecast_bytes": 5242880,
+  "fit_output_forecast_bytes": 41943040,
+  "save_reserve_bytes": 536870912,
+  "free_bytes": 829317120,
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_bridge_tests_02\\results.xml",
+    "sha256": "c8652da977cdda61ab459e9e2dec5c4651aa8c828628c93955e1fd52103e9f2c"
+  },
+  "mathematical_preflight": "Syntheticanalyticgradients/physicalunitlinkidentity/zero/causality/permutation/knownteacherrecovery6testsPASS; actualinput/directionalproofnext before first realfit.",
+  "human_raw_upload": false,
+  "held_human_outcomes_allowed": false,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "source_sha256": {
+    "behavioral/research/drive_time_bridge.py": "f313063b85414f3e63fe8bfa06378de032bb645b3ae0a421345ea34160495275",
+    "tools/prepare_drive_time_bridge.py": "7711023974e213bbc8eb21e8745ebc2c7462d38abe93854f7fb22aa9276f6a1b",
+    "tools/check_drive_time_bridge_inputs.py": "ecb7de8f67cec746baa1ae8d555290f88e72d9286252bf9496ae8880fced1dd7",
+    "tools/run_drive_time_bridge.py": "dbb6d53fe06488cb1b2e1364d00d36a15bc64d5fe0cb8a3614adfcfba01a4ce1",
+    "behavioral/research/human_spike_bridge.py": "ccd5cfceb60c145a521753252549a3ad2e7cad4c2843deea5dd7f8936391fdbf"
+  }
+}

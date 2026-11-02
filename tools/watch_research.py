@@ -699,6 +699,38 @@ def onpolicy_native_transfer_progress(workspace,execution_path=None):
     return rows
 
 
+def drive_time_connector_progress(workspace,execution_path=None):
+    """Report actual human-TRAIN head fits without claiming native acceptance."""
+    base=Path(workspace).resolve()/'pooled_human_fit_20261101'
+    path=Path(execution_path) if execution_path else ROOT/'research/DRIVE_TIME_BRIDGE_EXECUTION_20261102.json'
+    try:
+        cfg=json.loads(path.read_text(encoding='utf-8-sig'));folder=Path(cfg['output_directory']).resolve()
+        if not folder.is_relative_to(base):return []
+    except (OSError,ValueError,KeyError,TypeError):return []
+    proof=None
+    try:
+        spec=cfg['independent_TRAIN_review'];p=Path(spec['path']).resolve()
+        if p.is_relative_to(base) and hashlib.sha256(p.read_bytes()).hexdigest()==spec['sha256']:
+            v=json.loads(p.read_text())
+            if v.get('status')=='verified' and v.get('fit_plan',{}).get('sha256')==hashlib.sha256((folder/'plan.json').read_bytes()).hexdigest():proof=v
+    except (OSError,ValueError,KeyError,TypeError):pass
+    rows=[]
+    for task in ('3class','4class'):
+        try:
+            rp=folder/task/'task_result.json';pp=folder/task/'progress.json'
+            r=json.loads(rp.read_text()) if rp.exists() else {};p=json.loads(pp.read_text()) if pp.exists() else {}
+            done=r.get('status')=='connector_attempts_terminal' and len(r.get('records',[]))==20
+            phase=cfg.get('status','Preparation') if not p else 'Matched human TRAIN connector optimization progress recorded'
+            if done:phase='CPU connector fits ended; independent TRAIN review pending'
+            if proof:
+                s=proof['summary'][task];phase=f"Reviewed TRAIN heads:full {s['full']['source_contexts_qualified']}/5,drive/time {s['drive_time']['source_contexts_qualified']}/5 source gates; native pilot not yet verified"
+            rows.append(dict(task=task,stage='Human TRAIN connector / matched native drive-time loss / CPU',status='verified' if proof else 'complete' if done else r.get('status','progress_recorded'),phase=phase,
+                context=None if done else p.get('context'),inner_fold=None if done else p.get('start'),outer_folds_complete=20 if done else p.get('contexts_complete',0),outer_folds_total=20,
+                fit_complete=done,independent_review_verified=bool(proof),held_outcomes_evaluated=False,new_neural_paths=0,human_fit_accepted=False,goal_complete=False,process_liveness_verified=False))
+        except (OSError,ValueError,KeyError,TypeError):continue
+    return rows
+
+
 def mean_confidence_progress(workspace,execution_path=None):
     """Read confidence fit snapshots; no GPU/process/fit-acceptance inference."""
     base=Path(workspace).resolve()/'pooled_human_fit_20261101'
@@ -964,6 +996,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(background_drive_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(human_spike_bridge_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(onpolicy_native_transfer_progress(base.parent))
+    values.extend(drive_time_connector_progress(base.parent))
     values.extend(mean_confidence_progress(base.parent))
     values.extend(human_bridge_native_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(native_choice_link_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))

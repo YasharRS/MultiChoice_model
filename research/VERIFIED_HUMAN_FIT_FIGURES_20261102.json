@@ -1,0 +1,152 @@
+{
+  "schema": "sealed_existing_human_fit_figure_delivery_v1",
+  "recorded_at": "2026-11-02T17:57:07.478990+00:00",
+  "status": "completed_actual_Wang_comparison_partial_not_accepted",
+  "figures": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\verified_fit_snapshot_figures_20261102_01\\manifest.json",
+    "sha256": "5ea7fe70c458e99177a9348c7b539a081a11a5f1a1a274cdd334420ac495f47b",
+    "bytes": 4647
+  },
+  "archive": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\verified_fit_snapshot_figures_20261102_01.zip",
+    "sha256": "06784277246f8361a8270b0686beb1ed355fea1699c57cdb0a3a7b3bda0566d1",
+    "bytes": 717300
+  },
+  "comparison": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_human_comparison_01\\comparison.json",
+    "sha256": "9457608f44e463e79e14844622751e605804cb91126f70e76f9c7318fb5c316b",
+    "bytes": 6079370
+  },
+  "plots": [
+    "psychometric",
+    "arithmetic_mean_DT_RT_confidence",
+    "confusion_response_bias",
+    "original_human_human_margin_ratios"
+  ],
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "new_selection": false,
+  "grouping": "original source-held fivefold internal same-cohort comparison",
+  "human_observations": 25200,
+  "subjects_per_task": 20,
+  "all540_720presented_noisy_stimuli": true,
+  "native_repeats_per_image_per_head": 1,
+  "final_single_identity_R10": false,
+  "confidence_intervals_shown": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "interpretation": "No single completed joint winner: K3 candidate reduces response-pattern JSD while accuracy error remains; K4 candidate improves mean endpoints but worsens choices vs matched reference. No-image mean-confidence control remains better. Newly fitted CPU heads not yet simulated are excluded.",
+  "composition": {
+    "3class": {
+      "SNN_identity": {
+        "task": "3class",
+        "classes": [
+          "cow",
+          "dog",
+          "horse"
+        ],
+        "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+        "checkpoint_metadata_sha256": "4f0fe9f1615a41775a1a61f6c07f0ae68341fbd62742b53b5b721d4d4750441c",
+        "parameter_sha256": "66957485e25c1fa64fd783add9a826420401f26b9a024242b695ee7876ea08e3",
+        "profile": "gray_background",
+        "model_settings": {
+          "conv1_t": 5.0,
+          "conv2_t": 5.0,
+          "conv3_t": 10.0
+        },
+        "channel_threshold_sha256": "c5b035b856e8c3bf5bb830cac82ddc539fd831909a9a212fd2bfc0c29bd302a1",
+        "activation_sha256": "3405730d44f26ec33a0edc971d63feb8180fed7b5bcc9eb6a13b0cc1c120bbf7"
+      },
+      "learning_variant": "multiwinner_class_modulated",
+      "learning_family": "rstdp",
+      "learning_winners_max": 8,
+      "Conv1_Conv2_frozen": true,
+      "Conv3_learned_previously_and_frozen_during_Wang": true,
+      "learning_metadata": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-multiwinner-snn\\artifact_backups\\snn-3c-k8teach\\6185e0a43c0e\\v1\\best-c6869a78471c05.json",
+        "sha256": "4f0fe9f1615a41775a1a61f6c07f0ae68341fbd62742b53b5b721d4d4750441c"
+      },
+      "learning_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\learning_review_K8_3class\\comparison.json",
+        "sha256": "db9a1e993fcabe97b95fb4f173bc2a93fbd73a13c0ec568a103d824cf7d346d9"
+      },
+      "frozen_baseline": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\modal_baseline_3class_01.json",
+        "sha256": "f5c80b754f95e0a4ead51aac412b55e00ef3dcb35d5fb8f8c4511264a62c7974"
+      },
+      "pooling": "first-spike regional3x3 sums with30orderedbins",
+      "feature_map": "causal cumulative zero-anchored RFF256",
+      "native_neurons": 2000,
+      "gain": 16,
+      "evidence_window_ms": [
+        50,
+        1050
+      ],
+      "simulation_ms": 3000,
+      "readout_threshold_hz": 20,
+      "causal_window_ms": 50,
+      "dwell_ms": 50,
+      "gate_fraction": 0.25,
+      "reference_curve": "Same trained SNN with previous visually trained output head",
+      "candidate_curve": "OwnhumanTRAIN supervised likelihood head plus ownTRAIN contrast selection and reference fallback",
+      "confidence": "OwnTRAIN-selected M0 gap or M1 gap+native-latency reporting map",
+      "DT_RT": "Saved ownTRAIN empirical reporting maps; not raw Wang latency"
+    },
+    "4class": {
+      "SNN_identity": {
+        "task": "4class",
+        "classes": [
+          "car",
+          "cow",
+          "cup",
+          "pear"
+        ],
+        "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+        "checkpoint_metadata_sha256": "cd709aa28454255c89f0d98d3398ba3ea30de870204e3de05bc95a051da97d6c",
+        "parameter_sha256": "df8096ac5974d5ee28740a47d879b0a25129a8e6526819ffbdc592f1600c2b1b",
+        "profile": "gray_background",
+        "model_settings": {
+          "conv1_t": 5.0,
+          "conv2_t": 5.0,
+          "conv3_t": 2.0
+        },
+        "channel_threshold_sha256": "28df293fdd3fae95fcbc226fb882db6e533bc8b272446409626db0c0a7e6c210",
+        "activation_sha256": "d143fcb9806fe7d400f166c154051544cf743bd691fdc700c640167f5c4666e2"
+      },
+      "learning_variant": "multiwinner_class_modulated",
+      "learning_family": "rstdp",
+      "learning_winners_max": 8,
+      "Conv1_Conv2_frozen": true,
+      "Conv3_learned_previously_and_frozen_during_Wang": true,
+      "learning_metadata": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-multiwinner-4c-snn\\artifact_backups\\snn-4c-k8teach\\3eba3fc5d9b8\\v1\\best-c6869a78471c05.json",
+        "sha256": "cd709aa28454255c89f0d98d3398ba3ea30de870204e3de05bc95a051da97d6c"
+      },
+      "learning_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\learning_review_K8_4class\\comparison.json",
+        "sha256": "0d7a46f217fe5db91a8cca941225374bdfbff7b245b8f6f8123f9859e12e212d"
+      },
+      "frozen_baseline": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\modal_baseline_4class_01.json",
+        "sha256": "3033d9d8c4d7b153fbfdcfc1783ee8446d6678c7756b6bcc3c10b21552733fc6"
+      },
+      "pooling": "first-spike regional3x3 sums with30orderedbins",
+      "feature_map": "causal cumulative zero-anchored RFF256",
+      "native_neurons": 2000,
+      "gain": 8,
+      "evidence_window_ms": [
+        50,
+        1050
+      ],
+      "simulation_ms": 3000,
+      "readout_threshold_hz": 20,
+      "causal_window_ms": 50,
+      "dwell_ms": 50,
+      "gate_fraction": 0,
+      "reference_curve": "Same trained SNN with previous visually trained output head",
+      "candidate_curve": "OwnhumanTRAIN native-response-link head at unchanged full gain",
+      "confidence": "OwnTRAIN-selected M0 gap or M1 gap+native-latency reporting map",
+      "DT_RT": "Saved ownTRAIN empirical reporting maps; not raw Wang latency"
+    }
+  }
+}
