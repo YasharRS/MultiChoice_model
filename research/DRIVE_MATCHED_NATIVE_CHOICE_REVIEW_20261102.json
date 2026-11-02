@@ -1,0 +1,81 @@
+{
+  "schema": "prospective_drive_matched_native_TRAIN_choice_review_v1",
+  "registered_at": "2026-11-02T20:29:24.275245+00:00",
+  "question": "Does the one registered TRAINmean gain change improve actual native transfer and timing, with the same head/image/seed/slot controls?",
+  "control_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\DRIVE_MATCHED_INPUT_CONTROL_20261102.json",
+    "sha256": "3b48c850d6e30f3a46f9e9c2204d7057d5374cfc6445c4aedf500099d921031b"
+  },
+  "native_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-drive-matched-20261102t200229z\\jobs_manifest.json",
+    "sha256": "567f5a252dd48a03bff03022b5615341b2e654f3660a0f4a9e948368610f230d"
+  },
+  "original_choice_policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\DRIVE_TIME_NATIVE_CHOICE_REVIEW_20261102.json",
+    "sha256": "8a63144f9429b8984ec30defa45228e1d696a5d507e75787ca6ced0381f8a961"
+  },
+  "inputs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_bridge_inputs_01\\manifest.json",
+    "sha256": "cbdae2aa814e9d5885775b0638f9ce9a79d817f50b9593be15f8eff5f2501af2"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "reference_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+    "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+  },
+  "same_head_original_gain_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-drive-time-native-20261102t182724z\\verified_01\\comparison.json",
+    "sha256": "54d9d0092f07b470f9b0822d81f30262af6709b2a7ab1f6b22910d42e690849f"
+  },
+  "independent_native_input_preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-drive-matched-20261102t200229z\\independent_submission_preflight_02.json",
+    "sha256": "4771200e8dac3742a298a1d872f9e679eed0cd482e9bd68e92be2c46fa214c29"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_transfer_diagnostic_01.json",
+    "sha256": "897c3bc348ca561d7dba6add07d4b8c2b5e797fd370e1d1b4c8e47b5b4bdf1a9"
+  },
+  "family_by_task": {
+    "3class": "drive_time",
+    "4class": "full"
+  },
+  "expected_contexts": {
+    "3class": 9,
+    "4class": 10
+  },
+  "scope": "Exactly19frozenheads/1005newpairedR1paths,3SHA-ranked ownTRAINsources/class/all5noises. Original-gain controls are already preserved actual paths, not new repetitions.",
+  "outcome_access": "No new native endpoints or held human outcomes opened by this reviewer before registration. Actual native access requires full independently verified six-shard bank and the prospective preflight proof. No raw human table or held-target file is opened.",
+  "pairing": "Same head weights, staticvisualq95, stimulus/source/class/noise, repeat0 physicalseed2026110201/slots/readout. Only positive globalgain and its descriptive ID may differ; extra parameter or changed mapping/circuit/clock is rejected.",
+  "pilot_gate": "Control-eligible actual native model: JSD and accuracyMAE nonworse than paired reference within1e-12; balancedaccuracy>1/K, everyclassrecall>0 and>=80%unique decisions. This is a TRAIN screening gate, not human-fit acceptance.",
+  "source_stability": "Original five urgency-inner-seed0 hash source blocks and>=3 blocks with>=5%JSD gain/nonworseaccuracy remain. A block is score-eligible ONLY when ALL its original ownTRAIN noisy images have new actual native outcomes. Partial/missing blocks are pending, not wins, losses or fabricated reference replacements.",
+  "larger_TRAIN_followup": "Reuse original>=3of5sourcecontext/5percentJSD/nondeterioratedaccuracy pilot question gate for the preregistered singlefamily/task only. This permits at most a largerTRAIN question; no automatic job or gain/head/heldwinner selection. Original complete five-source-block gates remain pending.",
+  "causal_comparison": "Report matched-gain, same-head/original-gain, matching visualreference and noise-only noimage metrics separately. Original-gain deltas are causal diagnostics, not hidden replacement of the registered visualreference screening gate. No gain-variant winner selected here.",
+  "metrics": "Original base2JSD response distributions and absolute accuracy error equally weighted across observed class x noise conditions; per-class recall, unique/tie/timeout fractions and confusion/response frequencies retained separately. No new time/confidence fit here.",
+  "neural_diagnostics": "Conditional actual unique decisions only: class/noise-balanced TRAINweighted neural L_s and gap_hz; also the identical images with unique decisions in all three actual models. Missing/tied/timed-out responses remain missing, never filled. Neural quantities are not humanDT/RT/C or confidence-fit results.",
+  "new_native_outcomes_read_before_registration": false,
+  "held_human_outcomes_read": false,
+  "human_raw_upload": false,
+  "new_fits": 0,
+  "new_parameter_grid": false,
+  "source_sha256": {
+    "tools/review_drive_matched_native_choices.py": "dd3bbd24cc59936642a640cefaad1ab98d8a1aa507ac70f547fbf9d558551757",
+    "tools/review_drive_time_native_choices.py": "3486cdb05b99e9c1b301c4bfaeb1c0c748191af54df3b2b01a70a6cf9b7f01df",
+    "behavioral/research/drive_time_native_choice.py": "97e75a6437a5669c84aa2e6370b204febced1dfed336f92b7bd15d2e6f5b8934",
+    "tools/collect_drive_matched_native.py": "043d89600f85afab5ea57a34a818078b578e20b8a7fa4682796830de3f081a84",
+    "tools/collect_drive_time_native.py": "57a2ed4331ff26a0e7386ac4ff6d35fc02acdcd8bc1d776a4e75125a0595764c",
+    "tools/fit_pooled_observation.py": "dba0d385c17567f1861693a19a1e0ab90923f0a8c44b373b66e14c841d89f27f",
+    "behavioral/research/case_locked_readout.py": "e058cec513ee3cff0449fe882a25d22b739d31365fe1a4745a1eb7353b48ddbe",
+    "behavioral/pilot/common.py": "c0222597a396d42235aa9be81927cafce99f3c80dbd9663c341d1258520907be"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_choice_tests_01.xml",
+    "sha256": "8663857961eb6b4a7328320a031737685369fe7d324aecc4d9a201970dfe1dfe"
+  },
+  "local_output_forecast_bytes": 3145728,
+  "save_reserve_bytes": 536870912,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
