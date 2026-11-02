@@ -1,0 +1,57 @@
+{
+  "schema": "prospective_fixed_parameter_source_TRAIN_R3_choice_review_v1",
+  "registered_at": "2026-11-02T21:35:16.339394+00:00",
+  "design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_PRECISION_R3_DESIGN_20261103.json",
+    "sha256": "287038ac54e1f44cf09f445658f9814ea1b725a838b6e584599934497b71d64f"
+  },
+  "native_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-native-precision-20261102t212946z\\jobs_manifest.json",
+    "sha256": "b8762d02f20828b4bd9197a8e884aa7427685ea9b25b2b78ffdaf0a6aeebf27a"
+  },
+  "independent_input_preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-precision-20261102t212946z\\independent_input_preflight_01.json",
+    "sha256": "42e613b5a1bed0a92c969206ef03d0acd98132a8539253731575e7a725728a71"
+  },
+  "original_choice_policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\DRIVE_TIME_NATIVE_CHOICE_REVIEW_20261102.json",
+    "sha256": "8a63144f9429b8984ec30defa45228e1d696a5d507e75787ca6ced0381f8a961"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "inputs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_bridge_inputs_01\\manifest.json",
+    "sha256": "cbdae2aa814e9d5885775b0638f9ce9a79d817f50b9593be15f8eff5f2501af2"
+  },
+  "source_sha256": {
+    "tools/review_native_precision_choices.py": "db01f61575d345aca093bf0432e3a1b24a25b3364155513f8c5ac6b2b526cdc2",
+    "behavioral/research/native_precision_choice.py": "e9368086980260241d7cb7197e54c6df573e29b2b67627c1be07687d8993cebd",
+    "behavioral/research/drive_time_native_choice.py": "97e75a6437a5669c84aa2e6370b204febced1dfed336f92b7bd15d2e6f5b8934",
+    "tools/review_drive_time_native_choices.py": "3486cdb05b99e9c1b301c4bfaeb1c0c748191af54df3b2b01a70a6cf9b7f01df",
+    "tools/fit_pooled_observation.py": "dba0d385c17567f1861693a19a1e0ab90923f0a8c44b373b66e14c841d89f27f",
+    "behavioral/research/case_locked_readout.py": "e058cec513ee3cff0449fe882a25d22b739d31365fe1a4745a1eb7353b48ddbe",
+    "tools/collect_native_precision.py": "26c6d168e51d50168a7989c552787afeaf01a70b2b68b518420d4ae2331512cf"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_precision_choice_tests_02.xml",
+    "sha256": "55aad2bf8e5e75ab6bab67a5efd733ae4577e10f1c6e066e725ca21e7984a3ce"
+  },
+  "objective": "Fixed sampling precision, not a new model setting or a repetition-until-success rule. Exactly cachedR1 plus two actual new streams/image, paired reference actual repeats0/1/2.",
+  "outcome_policy": "Class/tie/timeout from actual native rows only; three distinct(seed,slot) streams/image and unique physical paths. No native probability predictor or fabricated row; empirical frequencies are scoring-only, never Wang input.",
+  "metrics": "Original base2JSD and accuracyMAE on equally weighted class/noise groups. Preserve legacy argmax recall diagnostically; separately report actual repeat-level expected recall/balancedaccuracy and require both legacy gate and actual repeat-level >chance/allclassrecall>0. This tightens, never loosens, the old pilot guard.",
+  "gate": "All5sourcecontexts/rule, original >=3 contexts each >=5percentJSD gain/nonworseaccuracy and valid nativecontrols/recall/unique>=80percent. No failed context dropped. Original FULL five-source blocks remain pending where incomplete. At most one largerTRAIN question/task; K3 tied within.001 meanJSD prefers originalgain. No held-family winner or finalidentity selected.",
+  "noimage_control": "Frozen ownTRAIN noise-only analytic distribution, explicitly not a Monte Carlo Wang model. Do not call its argmax diagnostic recall measured native accuracy or interpret sampling differences as proven model fit.",
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-precision-20261102t212946z\\independent_input_preflight_01.json",
+    "sha256": "42e613b5a1bed0a92c969206ef03d0acd98132a8539253731575e7a725728a71"
+  },
+  "raw_human_upload": false,
+  "new_fits": 0,
+  "new_native_outcomes_read": false,
+  "held_human_outcomes_read": false,
+  "human_fit_accepted": false,
+  "final_R10_confirmation": false,
+  "goal_complete": false
+}

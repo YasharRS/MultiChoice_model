@@ -1,0 +1,127 @@
+{
+  "schema": "registered_fixed_parameter_TRAIN_precision_R3_design_v1",
+  "registered_at": "2026-11-02T21:21:47.957283+00:00",
+  "question": "Is the observed native response mismatch a stable model bias or primarily the low precision of three images/class/noise withR1? Test exactly two additional previously registered native streams, not new parameters.",
+  "gain_control_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\DRIVE_MATCHED_NATIVE_REVIEW_20261102.json",
+    "sha256": "34b1010c76aa28c592201a154457b348c0404d7439b98f0b76b1f89fa3997caf"
+  },
+  "sampling_reference": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\TRAIN_R1_oracle_sampling_reference_01.json",
+    "sha256": "d6a4ed138d3b2102cfa790a2c1c042069d3faae2759817c6fb94257b08974b7f"
+  },
+  "capsule_preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_control_inputs_01\\preparation.json",
+    "sha256": "23864c6a478acb22854a5a7215bf8c92565e131d532fb8c3889fb89b447045a5"
+  },
+  "connector_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_bridge_TRAIN_review_01.json",
+    "sha256": "5caa3b55cbb550861eecca20b9d77c1c81d7d77db270cc83ba907f21d795fa26"
+  },
+  "reference_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+    "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+  },
+  "original_gain_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-drive-time-native-20261102t182724z\\verified_01\\comparison.json",
+    "sha256": "54d9d0092f07b470f9b0822d81f30262af6709b2a7ab1f6b22910d42e690849f"
+  },
+  "matched_gain_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-drive-matched-20261102t200229z\\verified_01\\comparison.json",
+    "sha256": "a5543a80a2ab9aed0446e7b5a513efff3d4d77f7f509a138009d96619fef2dd8"
+  },
+  "family_by_task": {
+    "3class": "drive_time",
+    "4class": "full"
+  },
+  "transported_contexts": {
+    "3class": 9,
+    "4class": 10
+  },
+  "executed_source_contexts_per_task": 5,
+  "allocation": [
+    {
+      "account": "yasharrs",
+      "profile": "yasharrs",
+      "task": "3class",
+      "gain_rule": "original",
+      "repeat": 1
+    },
+    {
+      "account": "yshahir",
+      "profile": "yshahir",
+      "task": "3class",
+      "gain_rule": "original",
+      "repeat": 2
+    },
+    {
+      "account": "aahm18766",
+      "profile": "aahm18766",
+      "task": "3class",
+      "gain_rule": "mean_matched",
+      "repeat": 1
+    },
+    {
+      "account": "barekati77",
+      "profile": "barekati77",
+      "task": "3class",
+      "gain_rule": "mean_matched",
+      "repeat": 2
+    },
+    {
+      "account": "yasharrshahir",
+      "profile": "personal",
+      "task": "4class",
+      "gain_rule": "mean_matched",
+      "repeat": 1
+    },
+    {
+      "account": "ibrainbytes",
+      "profile": "ibrainbytes",
+      "task": "4class",
+      "gain_rule": "mean_matched",
+      "repeat": 2
+    }
+  ],
+  "new_native_paths": 1500,
+  "cached_R1_paths_reused": 750,
+  "combined_actual_R3_model_paths": 2250,
+  "parameters": "Frozen SNN/head/RFFbasis/q95/Wang2000/Euler/float64/dt.1ms/NMDA/delay/refractory; unchanged1000msinput50-1050,20Hz50mscausal50msdwell,gate.25K3/0K4. K3same original and mean-matched gains; K4same mean-matched gains. No new gain/contrast/threshold/circuit point.",
+  "physical_streams": "Reuse actual reference repeat0 and generate ONLY reference repeats1/2. All share native seed2026110201; each image rotates to three distinct physical replica slots from exact cachedR10. Never infer index%20, invent seeds or count common-stream conditions/replays/padding as independent repetitions. Different images reuse(seed,slot), so preserve clustering.",
+  "paired_reference": "Use exact cached visualreference repeats0,1,2 with matching stream and policy, not all10 averaged. All newR1historical controls remain separate and retained.",
+  "selection": "This is a fixed precision question, including all five sourcecontexts and negative cases of each named rule. No fullTEST promotion is inferred from R1failure. AfterR3 preserve original>=3sourcecontext/5percentJSD/nonworseaccuracy pilot gate to ask at most one largerTRAINfamily/rule per task; original full five-source-block and all human endpoints/margins remain unchanged. Fixed trial countR3, no extra repeats until a desired result.",
+  "tie_policy": "For an eventual largerTRAIN question among eligible frozen K3rules only: equal-context responseJSD first, accuracyMAE nonworse versus pairedreference; within.001 prefer original fixedgain. No held outcomes/gainvariant winner here before independent TRAIN review.",
+  "raw_human_upload": false,
+  "human_supervision_used": true,
+  "new_training": false,
+  "new_numerical_fits": 0,
+  "held_human_outcomes_read": false,
+  "prepare_source_sha256": "fa01cdd2f3fc2d265b0ba6e06a0a235dbed9f34105f5ceaabd09ac6d93c24490",
+  "worker_generator_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\native_precision_source.py",
+    "sha256": "c025e95cbad62687b5a0bb7478cb6a87d2623b1d7b5e4cfaf8890f892502d2ad"
+  },
+  "plan_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\native_precision_plan.py",
+    "sha256": "5ed348814c2427670a8211e958f2ec160f3d20cbf3ceb2eb557f779373daec19"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_precision_plan_tests_01.xml",
+    "sha256": "09f978b3ad7518aea82e23ddc76d944114cba5e226db225e22bb161f9e7343d6"
+  },
+  "prior_GPU_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_drive_matched_native_01.json",
+    "sha256": "7fdc7a603064ca35ccb4ffbb7698cb35b372e74796441b6bb5cf06daf35331ad"
+  },
+  "source_accounts": "Reuse existing same-account private immutable bases; barekati77 K3 may require an own-account private byte-identical K3base clone, never an access grant or publication. Reconcile exact refs before create.",
+  "storage_resolution": {
+    "user_reported_space_freed": true,
+    "checked_at": "2026-11-02T21:21:47.970290+00:00",
+    "actual_free_bytes": 5744463872,
+    "combined_exact_forecast_still_required_before_upload": true
+  },
+  "no_automatic_next_grid": true,
+  "human_fit_accepted": false,
+  "final_R10_confirmation": false,
+  "goal_complete": false
+}
