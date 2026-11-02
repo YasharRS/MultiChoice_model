@@ -1,7 +1,7 @@
 {
   "schema": "human_bridge_execution_current_v1",
   "recorded_at": "2026-11-02T10:56:43.308394+00:00",
-  "status": "native_and_human_comparison_reviewed_not_accepted",
+  "status": "K4_native_link_TRAIN_verified_actual_native_preparation_pending",
   "registration": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_LIKELIHOOD_20261102.json",
     "sha256": "52b4c3dc63a55a413062beb5e9eef700c4ac18098c85bb9e0392bb8d1924d930"
@@ -15,8 +15,8 @@
     "sha256": "a017d20c03a54a27c6cb77f33fcdae834a92e54ca46036edaad39026e2370c04"
   },
   "latest_local_ledger": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_observers_01\\outer_ledger.json",
-    "sha256": "75d8586e66b800006d89b1437cae9f0a358da92091ad352bb3fcaeb1b4b427e1"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_subjects_01\\outer_ledger.json",
+    "sha256": "3ca91f86cc3c7cd33c0fc51bc4f9b0542b596df3ee98e32ff96b011f093568f5"
   },
   "previous_MSE_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_CPU_REVIEW_20261102.json",
@@ -51,14 +51,24 @@
       },
       "source_gates_independently_verified": 0,
       "numeric_control_valid_cells": 2,
-      "full_context_refits_performed": false
+      "full_context_refits_performed": false,
+      "native_choice_link": {
+        "status": "independently_verified_CPU_proxy_only",
+        "source_gates": 5,
+        "subject_gates": 5,
+        "native_benefit_verified": false,
+        "review": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_NATIVE_LINK_REVIEW_20261102.json",
+          "sha256": "3d91272126e162e936e94f5e07af5e6b41aed9254662b1ac30f7048aa9495bf7"
+        }
+      }
     }
   },
-  "active_jobs": 0,
-  "active_fitting_processes": 0,
+  "active_jobs": [],
+  "active_fitting_processes": [],
   "human_fit_accepted": false,
   "goal_complete": false,
-  "next_action": "PrepareoneboundednativecontrastcontrolfornewK3humanheadsfromactualTRAINtradeoff;forecaststoragebeforeGPU. InparallelonejustifiedK4TRAINobjective-alignmentcontrol. No currentfinalwinner or acceptedhumanfit.",
+  "next_action": "Prepare and independently preflight the registered K4 native transfer of all10TRAIN-qualified human heads, with disjoint source/subject shards; independently prepare the registered K3 contrast control. No new submissions before exact storage/source/CUDA/quota checks.",
   "independent_likelihood_TRAIN_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_TRAIN_review_01\\TRAIN_verification.json",
     "sha256": "f15b25cfc38f3d89b8ae565971a92c13364796e993658922c790deec93dfcdb9"
@@ -135,7 +145,7 @@
   "goal_revision": 25,
   "priority_queue": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_PRIORITY_QUEUE_20261102_v25.json",
-    "sha256": "2bec1418238a90910716ea955a9b6928c757166b4f89bfd1fc87dc6669e04cf8"
+    "sha256": "b30012a530e4e0c04c7c4ca1becd1d5e359afacc8259b8be738f918ed277c623"
   },
   "fourclass_TRAIN_tradeoff": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_fourclass_tradeoff_01.json",
@@ -156,5 +166,35 @@
   "next_native_control": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_NATIVE_CONTRAST_CONTROL_20261102.json",
     "sha256": "e1cec44d9d0f72c630f10fb0332939cb2df0d9bcca134fedd35b6956672762c0"
-  }
+  },
+  "updated_at": "2026-11-02T11:38:19.922295+00:00",
+  "native_choice_link": {
+    "source_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_TRAIN_review_02\\TRAIN_verification.json",
+      "sha256": "4c76d2e9a56b651019f58a08f4821338eaddb74d4d78d3badaa65bd110ec41c0"
+    },
+    "subject_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_subject_TRAIN_review_01\\TRAIN_verification.json",
+      "sha256": "ed7c88186ab958bdb169fd16285086cee0a738348498711a82b487199a6b004f"
+    },
+    "seal": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_NATIVE_LINK_REVIEW_20261102.json",
+      "sha256": "3d91272126e162e936e94f5e07af5e6b41aed9254662b1ac30f7048aa9495bf7"
+    },
+    "source_fit_folder": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_control_01",
+    "subject_fit_folder": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_subjects_01",
+    "latest_ledger": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_subjects_01\\outer_ledger.json",
+      "sha256": "3ca91f86cc3c7cd33c0fc51bc4f9b0542b596df3ee98e32ff96b011f093568f5"
+    },
+    "next_native_registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_NATIVE_LINK_K4_NATIVE_20261102.json",
+      "sha256": "cb1bbca88548fc77ba21bb1015a1f4f08b4d37a5dfd078849d98c982bd90b526"
+    }
+  },
+  "storage_preservation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\wheel_archive_storage_01.json",
+    "sha256": "7756fcdbfcf02f2cf56f7e089b268e503805a1f4ad39f729ae465417aa537b0d"
+  },
+  "free_disk_bytes": 2181500928
 }

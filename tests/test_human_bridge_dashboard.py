@@ -83,3 +83,23 @@ def test_verified_R1_and_passing_means_do_not_turn_failed_choices_into_accepted_
     assert '6.75x' in rows[0]['phase'] and not rows[0]['final_R10_confirmation']
     report.write_text('{}')
     assert human_bridge_native_progress(config,tmp_path/'work')==[]
+
+
+def test_native_choice_surrogate_qualification_is_not_actual_native_fit(tmp_path):
+    import hashlib
+    from tools.watch_research import native_choice_link_progress
+    base=tmp_path/'work/pooled_human_fit_20261101'
+    digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+    config={}
+    for scope in ('source','subject'):
+        result=base/scope/'result.json';save(result,dict(status='complete'))
+        path=base/scope/'review.json';proof=dict(status='verified',fitted_result=dict(path=str(result),sha256=digest(result)))
+        proof[scope+'_gates']=5
+        if scope=='subject':proof['ready_for_registered_native_preparation']=True
+        save(path,proof);config[scope+'_review']=dict(path=str(path),sha256=digest(path))
+    section=dict(human_spike_bridge=dict(native_choice_link=config))
+    rows=native_choice_link_progress(section,tmp_path/'work')
+    assert len(rows)==1 and rows[0]['native_preparation_qualified']
+    assert rows[0]['new_neural_paths']==0 and not rows[0]['human_fit_accepted'] and not rows[0]['actual_native_benefit_verified']
+    result.write_text('{}')
+    assert native_choice_link_progress(section,tmp_path/'work')==[]

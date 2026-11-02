@@ -1,0 +1,78 @@
+{
+  "schema": "registered_native_choice_link_K4_subject_extension_v1",
+  "registered_at": "2026-11-02T11:28:12.097075+00:00",
+  "status": "registered_not_fitted",
+  "goal_revision": 25,
+  "authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOCAL_FITTING_AUTHORIZATION_20261102.json",
+    "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
+  },
+  "source_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_NATIVE_LINK_CONTROL_20261102.json",
+    "sha256": "12906504de6c3cb80fac3b4fc283cddd5ef2272d8ac6b1859bbf57a85d129b2f"
+  },
+  "source_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_TRAIN_review_02\\TRAIN_verification.json",
+    "sha256": "4c76d2e9a56b651019f58a08f4821338eaddb74d4d78d3badaa65bd110ec41c0"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_control_01\\outer_ledger.json",
+    "sha256": "561dfb46fe8fa3df7a222f420eb64b3d9dd8c77651d9d471160a85d7ed4733ec"
+  },
+  "feature_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_fit_01\\4class_worker_plan.json",
+    "sha256": "5116d3b8bb30c436f01a1757803da595dc3863d40f2dcfa7d42c4303c77dc7c2"
+  },
+  "neural_table": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_neural_inputs_01\\neural_table.npz",
+    "sha256": "86980a2cadde118455ee0ca778716b53f571f32e94baacbc7966617a50c41e43"
+  },
+  "grouping": "subject",
+  "contexts": 5,
+  "inner_folds": 3,
+  "alpha": 0.01,
+  "regularizer_search": false,
+  "model_scope": "Same source-qualified native choice link, unchanged fixed spike/RFF basis, L2 visual prior, ReLU evidence and no bias. No new model/parameter grid.",
+  "temperature_scope": "One scalar calibrated only to already preserved full-Wang choices on all720stimuli. Every ownTRAIN subject fold contains those same720sources. No human responses or validation-subject identities calibrate this scalar. Independent source-grouped neural prediction validation already passed; subject neural rows are not treated as disjoint or independent validation.",
+  "solver": {
+    "method": "L-BFGS-B",
+    "ftol": 1e-14,
+    "gtol": 1e-07,
+    "maxiter": 2000,
+    "maxls": 50,
+    "per_attempt_watchdog_seconds": 60,
+    "gradient_inf_acceptance": 0.0001,
+    "require_success_finite_no_worse_warm": true,
+    "warm": "Exact previous alpha.01 Ridge inner heads and full alpha.01 Ridge normal equations."
+  },
+  "subject_gate": "Both inner choiceJSD and accuracy-matchingMAE strictly improve against the same-temperature visual head; chance/recall/domain/cleanTRAIN95 gates unchanged. A valid but unqualified context retains cached referenceR1 in any later native pipeline.",
+  "stopping": "Preserve invalid heads and non-improving contexts; no unchanged retry or relaxed convergence. Source result is not changed by subject outcome.",
+  "acceptance": "Source5+subject5 head/provenance review before native preparation. CPU link scores are not simulated neural choices or human DT/RT/confidence fitting.",
+  "source_sha256": {
+    "tools/run_native_link_subjects.py": "bce99136563b9c3959f6dd7fcf9f3d766e399fb835357dd29207835b527ea3e1",
+    "tools/run_native_link_control.py": "b4728a354538d6b05078e39219e6024988bb7231ee6f09d86c331fb2bd372efd",
+    "behavioral/research/native_choice_link.py": "1f038b3999e07e8dc5e1ba5bb9dc347c546e41026ee5683ca9d2e567083a5cde",
+    "behavioral/research/human_spike_bridge.py": "ccd5cfceb60c145a521753252549a3ad2e7cad4c2843deea5dd7f8936391fdbf",
+    "tools/run_human_spike_bridge.py": "cdb7bea2d8f5afeb2f9d6357924c3b1f11314d24b6af9a9b1a2495f75dbc50a5"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_tests_04\\results.xml",
+    "sha256": "c8115e59bbd7cf80779213729c5a5adfbc2f84148fb3ed7d975bfd62cf4f1954"
+  },
+  "operational": {
+    "max_processes": 2,
+    "requested_processes": 1,
+    "threads": 1,
+    "worker_save_watchdog_seconds": 3000,
+    "local_numerical_ceiling": null,
+    "free_bytes_before": 0,
+    "output_forecast_bytes": 10485760,
+    "save_reserve_bytes": 536870912
+  },
+  "raw_humans_upload": false,
+  "new_native_jobs": 0,
+  "new_observer_fits": 0,
+  "held_human_outcomes_scored": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

@@ -40,15 +40,19 @@
     {
       "priority": 3,
       "key": "fourclass_TRAIN_objective_alignment_diagnosis",
-      "status": "verified_tradeoff_localized_control_not_yet_registered",
+      "status": "completed_K4_source5_subject5_independently_verified_native_surrogate_only",
       "parallel_when_independent": true,
       "why": "All4validK4sourcecontexts improve responseJSD while accuracy-matchingMAE worsens; this is not a zero-recall or Poisson-domain failure.",
       "evidence": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_fourclass_tradeoff_01.json",
         "sha256": "aba90795a00c0adaff6f7ffd0edb08cea0d92d051a4eed28224b22143e6b1ecf"
       },
-      "next_gate": "Register and test one justified objective/link control onTRAIN;unchangedCPUgate beforeGPU",
-      "scope_note": "K4CPUtradeoffandK3actualnativeTRAINtradeoffnowbothlocalized. Nextcontrolmustalignpooledchoice/accuracyoractualnativecompetition;nochangeofheldacceptance."
+      "next_gate": "Actual full-Wang comparison under registered native input/seed/slot policy; CPU proxy is not a human-fit result.",
+      "scope_note": "K4CPUtradeoffandK3actualnativeTRAINtradeoffnowbothlocalized. Nextcontrolmustalignpooledchoice/accuracyoractualnativecompetition;nochangeofheldacceptance.",
+      "review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_NATIVE_LINK_REVIEW_20261102.json",
+        "sha256": "3d91272126e162e936e94f5e07af5e6b41aed9254662b1ac30f7048aa9495bf7"
+      }
     },
     {
       "priority": 4,
@@ -75,5 +79,47 @@
   "scientific_acceptance_unchanged": true,
   "all_prior_costs_preserved": true,
   "goal_complete": false,
-  "updated_at": "2026-11-02T10:56:43.308394+00:00"
+  "updated_at": "2026-11-02T11:38:19.922295+00:00",
+  "current_next_actions": [
+    {
+      "priority": 1,
+      "key": "actual_K4_native_transfer_of_verified_link_heads",
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_NATIVE_LINK_K4_NATIVE_20261102.json",
+        "sha256": "cb1bbca88548fc77ba21bb1015a1f4f08b4d37a5dfd078849d98c982bd90b526"
+      },
+      "status": "registered_not_prepared_or_submitted",
+      "why": "All5sourceand5subjectgates independently pass; actual native transfer is the nearest decisive test."
+    },
+    {
+      "priority": 2,
+      "key": "K3_newhumanhead_fixed_total_drive_contrast",
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_NATIVE_CONTRAST_CONTROL_20261102.json",
+        "sha256": "e1cec44d9d0f72c630f10fb0332939cb2df0d9bcca134fedd35b6956672762c0"
+      },
+      "status": "registered_not_prepared_or_submitted",
+      "parallel_when_independent": true
+    },
+    {
+      "priority": 3,
+      "key": "matched_TRAIN_observers_and_separate_held_endpoints",
+      "status": "await_verified_new_native_banks"
+    },
+    {
+      "priority": 4,
+      "key": "small_justified_Wang_input_readout_intrinsic_block",
+      "status": "conditional_on_new_native_sensitivity"
+    },
+    {
+      "priority": 5,
+      "key": "visual_retraining_if_information_bottleneck",
+      "status": "conditional_not_automatic"
+    },
+    {
+      "priority": 6,
+      "key": "single_identity_actual_R10_all20_group_refit",
+      "status": "pending_acceptance_of_both_tasks"
+    }
+  ]
 }

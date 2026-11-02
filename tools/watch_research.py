@@ -678,6 +678,29 @@ def human_bridge_native_progress(section,workspace):
     except (OSError,ValueError,KeyError,TypeError):return []
 
 
+def native_choice_link_progress(section,workspace):
+    """Reviewed surrogate heads are proposals for an actual native comparison."""
+    base=Path(workspace).resolve()/'pooled_human_fit_20261101'
+    config=section.get('human_spike_bridge',{}).get('native_choice_link',{})
+    try:
+        proofs=[]
+        for name in ('source_review','subject_review'):
+            spec=config[name];path=Path(spec['path']).resolve()
+            if not path.is_relative_to(base) or hashlib.sha256(path.read_bytes()).hexdigest()!=spec['sha256']:return []
+            proof=json.loads(path.read_text());target=Path(proof['fitted_result']['path']).resolve()
+            if proof.get('status')!='verified' or not target.is_relative_to(base):return []
+            if hashlib.sha256(target.read_bytes()).hexdigest()!=proof['fitted_result']['sha256']:return []
+            proofs.append(proof)
+        source,subject=proofs
+        return [dict(task='4class',stage='Human TRAIN / native-choice surrogate / CPU',status='verified_CPU_proxy',
+            phase=f"Reviewed source gate {source['source_gates']}/5; subject gate {subject['subject_gates']}/5; full Wang comparison pending",
+            outer_folds_complete=10,outer_folds_total=10,fit_complete=True,independent_review_verified=True,
+            new_neural_paths=0,native_preparation_qualified=bool(subject['ready_for_registered_native_preparation']),
+            actual_native_benefit_verified=False,human_fit_accepted=False,full_human_fit_acceptance_met=False,
+            final_R10_confirmation=False,goal_complete=False,process_liveness_verified=False)]
+    except (OSError,ValueError,KeyError,TypeError):return []
+
+
 def lower_readout_progress(section,workspace):
     """Offline spike views, TRAIN calibration and acceptance are separate facts."""
     base=Path(workspace).resolve()/'pooled_human_fit_20261101';link=section.get('lower_readout_followup',{})
@@ -832,6 +855,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(background_drive_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(human_spike_bridge_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(human_bridge_native_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(native_choice_link_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(lower_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(collapsing_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values

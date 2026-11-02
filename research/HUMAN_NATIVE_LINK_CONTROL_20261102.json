@@ -1,0 +1,124 @@
+{
+  "schema": "registered_native_choice_surrogate_K4_control_v1",
+  "registered_at": "2026-11-02T11:23:02.413908+00:00",
+  "status": "registered_not_fitted",
+  "adaptive_study": true,
+  "goal_revision": 25,
+  "hypothesis": "The normalized evidence-share diagnostic differs from the categorical full-Wang choice operator. Fit one temperature to preserved native TRAIN paths, then train the frozen spike output head through this matched surrogate. Test improvement in both JSD and accuracy-matching MAE before any subject extension or actual new Wang paths.",
+  "authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOCAL_FITTING_AUTHORIZATION_20261102.json",
+    "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
+  },
+  "feature_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_fit_01\\4class_worker_plan.json",
+    "sha256": "5116d3b8bb30c436f01a1757803da595dc3863d40f2dcfa7d42c4303c77dc7c2"
+  },
+  "prior_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "f15b25cfc38f3d89b8ae565971a92c13364796e993658922c790deec93dfcdb9"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_observers_01\\outer_ledger.json",
+    "sha256": "75d8586e66b800006d89b1437cae9f0a358da92091ad352bb3fcaeb1b4b427e1"
+  },
+  "TRAIN_trigger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_fourclass_tradeoff_01.json",
+    "sha256": "aba90795a00c0adaff6f7ffd0edb08cea0d92d051a4eed28224b22143e6b1ecf"
+  },
+  "neural_reference": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+    "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+  },
+  "neural_compression": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\verified_01\\comparison.json",
+    "sha256": "35a4cad3f51d8d6b24dbd950290e8973db73813c6038ad457bf3ae76fff4bd25"
+  },
+  "neural_table": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_neural_inputs_01\\neural_table.npz",
+    "sha256": "86980a2cadde118455ee0ca778716b53f571f32e94baacbc7966617a50c41e43"
+  },
+  "neural_table_provenance": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_neural_inputs_01\\neural_table_provenance.json",
+    "sha256": "ea35c5642cbc7eeafa8b1bb0021383353eae5a26e14b0506d5131704dd42e965"
+  },
+  "scope": {
+    "task": "4class",
+    "grouping": "source",
+    "contexts": 5,
+    "inner_folds": 3,
+    "alpha": 0.01,
+    "regularizer_search": false,
+    "subject_contexts": 0,
+    "source_only_screen": true,
+    "subject_extension_requires": "All5sourcefinalheadsvalid and >=3sourcegates, independent TRAIN verification, then a new subject-stage registration before fitting those contexts.",
+    "native_promotion_requires": "Both source and subject complete TRAIN review plus registered context-fallback native comparison; this control alone never authorizes native promotion."
+  },
+  "temperature": {
+    "formula": "softmax(tau * (S+1e-9)/(sum(S)+K*1e-9))",
+    "range": [
+      0,
+      64
+    ],
+    "features": "Actual recorded class mean sensory Hz from exact frozen-K4 reference R10 and three contrast conditions, conditional on unique decisions/positive total input.",
+    "actual_preserved_paths": 9360,
+    "old_native_controls_are_not_rerun": true,
+    "no_new_native_repetitions": true,
+    "weighting": "Equal condition, class/noise, source; equal repeats within stimulus/condition. Shared random streams are not independent replicates.",
+    "inner_scope": "Only source groups in each inner human TRAIN for temperature; neural holdout from inner human validation groups, entirely inside outer TRAIN.",
+    "qualification": "Finite positive tau, scalar derivative root/boundary KKT<=1e-8, no worse conditional CE than tau1 and uniform; mean inner-held neural CE strictly better than the old evidence-share model.",
+    "omissions": "Ties/timeouts/zero input remain separately recorded. A conditional native surrogate does not model omission probability or count as a Wang fit."
+  },
+  "head_objective": "Mean weighted human-TRAIN fractional-choice crossentropy of the calibrated softmax evidence link + alpha||W-W_visual||^2. ReLU evidence, 30 ordered bins and no intercept remain. No extra pooled-loss weights or hyperparameter search.",
+  "head_solver": {
+    "method": "L-BFGS-B",
+    "ftol": 1e-14,
+    "gtol": 1e-07,
+    "maxiter": 2000,
+    "maxls": 50,
+    "attempt_watchdog_seconds": 60,
+    "acceptance": "Solver success, finite values, objective no worse than exact registered Ridge warm start, independently replayed gradient_inf <=1e-4.",
+    "warm_start": "Byte-exact previous alpha.01 Ridge inner heads; alpha.01 full Ridge normal equations with the same fixed visual prior."
+  },
+  "evidence_scope": "Head learns human TRAIN only; raw nonnegative evidence and one fixed cleanvisualTRAIN95 scale would enter any later native Wang job. The softmax is a local loss/surrogate diagnostic only; no probability sensory input.",
+  "CPU_gate": "Mean inner validation JSD and accuracy-matching MAE both strictly improve over matched visual head under the identical calibrated link; above-chance class-balanced argmax, every class recall positive, static cleanTRAIN95>0 and maximum per-step sensory Poisson probability <=1.",
+  "invariants": {
+    "SNN_fixed": true,
+    "RFF_basis_fixed": true,
+    "clean_visual_TRAIN_scale_only": true,
+    "zero_input_zero_evidence": true,
+    "causal_all30bins": true,
+    "labels_noise_source_alignment": true,
+    "own_context_held_human_outcomes_unread": true,
+    "raw_humans_remain_local": true
+  },
+  "scientific_acceptance_unchanged": true,
+  "reference_link_matched": true,
+  "selection_by_held_human": false,
+  "independent_TRAIN_review_required": true,
+  "operational": {
+    "max_fitting_processes": 2,
+    "requested_processes": 1,
+    "threads": 1,
+    "worker_save_watchdog_seconds": 3000,
+    "local_numerical_ceiling": null,
+    "output_forecast_bytes": 10485760,
+    "save_reserve_bytes": 536870912,
+    "free_bytes_before": 709332992
+  },
+  "stopping": "If source screen fails, preserve negative/invalid results and close this new objective control without repeating settings or loosening convergence/choice gates. No subject fits or new GPU jobs from an unqualified screen.",
+  "source_sha256": {
+    "behavioral/research/native_choice_link.py": "1f038b3999e07e8dc5e1ba5bb9dc347c546e41026ee5683ca9d2e567083a5cde",
+    "behavioral/research/human_spike_bridge.py": "ccd5cfceb60c145a521753252549a3ad2e7cad4c2843deea5dd7f8936391fdbf",
+    "tools/run_native_link_control.py": "b4728a354538d6b05078e39219e6024988bb7231ee6f09d86c331fb2bd372efd",
+    "tools/run_human_spike_bridge.py": "cdb7bea2d8f5afeb2f9d6357924c3b1f11314d24b6af9a9b1a2495f75dbc50a5",
+    "tests/test_native_choice_link.py": "1d4dea3f6cd2a479b2128e3e54c2246a6e215d0b79679549c41375748711b3ba"
+  },
+  "test_report": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_tests_02\\results.xml",
+    "sha256": "902af8eaf92b3aeaa7d4a5b8cae0f2b1bfe82d9e2e767dcc96daa633c0a3fdb5"
+  },
+  "new_native_jobs": 0,
+  "new_observer_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

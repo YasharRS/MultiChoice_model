@@ -1,0 +1,32 @@
+{
+  "schema": "registered_native_link_independent_review_repair_v1",
+  "registered_at": "2026-11-02T11:26:24.049131+00:00",
+  "cause": "Frozen producer neural_nll floors diagnostic probabilities at1e-9; first reviewer compared exact log-softmax CE, differing by0.00337831 in one source0 inner validation cell. This is a diagnostic accounting mismatch; training used stable exact log-softmax and head/scalar weights are unchanged.",
+  "repair": "Independently replay floored producer diagnostic AND apply the original stricter exact unfloored CE improvement gate. Preserve first failure and source. No refitting or held human scoring.",
+  "failed_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_TRAIN_review_01\\failure.json",
+    "sha256": "e639bfc9c3bca7da01b6d02aec28dcb39b7fe2a0c843be636f34b24d45440ba4"
+  },
+  "failed_review_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_TRAIN_review_01\\reviewer_source_at_failure.py",
+    "sha256": "e1ee41cae2d194b87c7bfd2c74e0f4391faf6ace1f4651e7a751b2572653b977"
+  },
+  "fitted_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_control_01\\result.json",
+    "sha256": "2bf6d7ee049bdc05bfec9da39beb4d7d2cb0d34b2091179d4f101a1ddb5d492a"
+  },
+  "frozen_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_NATIVE_LINK_CONTROL_20261102.json",
+    "sha256": "12906504de6c3cb80fac3b4fc283cddd5ef2272d8ac6b1859bbf57a85d129b2f"
+  },
+  "repaired_reviewer_sha256": "1106c5f5f98424bdb488650775fa10d127b5ea1eec45612b7bcb1fbdf6d93680",
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_choice_link_tests_04\\results.xml",
+    "sha256": "c8115e59bbd7cf80779213729c5a5adfbc2f84148fb3ed7d975bfd62cf4f1954"
+  },
+  "acceptance_tolerance_unchanged": true,
+  "exact_CE_gate_not_loosened": true,
+  "new_fit_attempts": 0,
+  "new_native_paths": 0,
+  "goal_complete": false
+}
