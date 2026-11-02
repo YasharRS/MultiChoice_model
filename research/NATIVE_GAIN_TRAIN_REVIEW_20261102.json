@@ -1,0 +1,77 @@
+{
+  "schema": "sealed_K4_quartergain_singlefactor_TRAIN_result_v1",
+  "status": "verified_closed_negative_single_factor",
+  "recorded_at": "2026-11-02T15:31:51.344706+00:00",
+  "scientific_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_LINK_QUARTER_GAIN_CONTROL_20261102.json",
+    "sha256": "0c1137ab7f8b934325b0b0351ebb66ea11011d7fe65ccb0983e2680d944a91f8"
+  },
+  "screen": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_gain_TRAIN_screen_01.json",
+    "sha256": "c33eaa2067ea1964a5992cbd495912d9f5c7581e2ecc92162604044615ce023b"
+  },
+  "independent_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_gain_TRAIN_review_01.json",
+    "sha256": "bcc4b2191defb75dbb88fd13169c9a30f7cc2038a0c04533247a6617b6a6cf00"
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\verified_01\\comparison.json",
+    "sha256": "b2687e8f39a2f6e4411917d4406364c887ad78b17af37fcfcef4ded9fd6530dd"
+  },
+  "terminal_controller": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\native_controller.json",
+    "sha256": "b513c8f1d4111ce4c4878cea495b650f1017be1c8a9b309bc6424061baded0ae"
+  },
+  "backups": [
+    {
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\artifact_inventory\\wang-ng-4c-source.json",
+        "sha256": "c156cdc30bcb9b0e9b1a71ba684b3a07378e69d05fa387ee1dd29a2d263e7e00"
+      },
+      "ref": "yasharrshahir/wang-ng-4c-source-20261102t134730z",
+      "version": 1,
+      "published_files": 1160,
+      "payload_bytes": 334311165
+    },
+    {
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\artifact_inventory\\wang-ng-4c-subject.json",
+        "sha256": "460a715c89c666a0477b2ad44f34de275d6610c3ddbe7b1073137236c45518b7"
+      },
+      "ref": "ibrainbytes/wang-ng-4c-subject-20261102t134730z",
+      "version": 1,
+      "published_files": 1160,
+      "payload_bytes": 334475785
+    }
+  ],
+  "total_published_files": 2320,
+  "total_payload_bytes": 668786950,
+  "actual_native_data_paths": 7200,
+  "source_qualified": 0,
+  "subject_qualified": 0,
+  "conclusion": "Quartergain reducesTRAINaccuracyMAEbut worsensnativechoiceJSDagainstmatchedreferenceinall10contexts. No context passesbothcontrols. Closefactorwithoutnewobserverfittingorheldscoring;retainallnegativeoutputs.",
+  "new_observer_fits": 0,
+  "new_native_jobs": 0,
+  "held_scoring_performed": false,
+  "all_prior_costs_retained": true,
+  "current_cpu_costs": {
+    "producer": {
+      "3class": 0.0,
+      "4class": 5.046875
+    },
+    "independent_review": {
+      "3class": 0.0,
+      "4class": 9.890625
+    }
+  },
+  "sources": {
+    "tools/screen_native_gain_train.py": "22c946a3e2f33308e8a22e97177a9a0bfbb04750ed2d87d532cb3429b50f4573",
+    "tools/review_native_gain_train.py": "540d68d9d52f86dd3a7f0ca6fb5d25ebd78a5c2de8cde8456d17fe9a5b7ce4bd"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\quartergain_TRAIN_screen_tests_01\\results.xml",
+    "sha256": "6c2689f8d6c900a27aaae7e68f22ef1f189ca55c1747c607aea1c73d42165f53"
+  },
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

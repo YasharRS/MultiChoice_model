@@ -1,0 +1,50 @@
+{
+  "schema": "registered_K4_quartergain_ownTRAIN_screen_v1",
+  "status": "registered_before_screen",
+  "registered_at": "2026-11-02T15:27:34.209521+00:00",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\verified_01\\comparison.json",
+    "sha256": "b2687e8f39a2f6e4411917d4406364c887ad78b17af37fcfcef4ded9fd6530dd"
+  },
+  "fullgain_native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-link-20261102t115055z\\verified_01\\comparison.json",
+    "sha256": "9e3316fb7618902633eb23f06c96703f816f13d2f17422c5fe507235f20e129c"
+  },
+  "observer_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_LINK_OBSERVER_COMPARISON_20261102.json",
+    "sha256": "0ac9e1a52243d2938d398ed62ddb5d089f474ff7d2f830be72c004a6888458b3"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "scientific_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_LINK_QUARTER_GAIN_CONTROL_20261102.json",
+    "sha256": "0c1137ab7f8b934325b0b0351ebb66ea11011d7fe65ccb0983e2680d944a91f8"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_link_late_gate_control_01\\result.json",
+    "sha256": "32f65822508779646cf45cca755dc633dcc096be08048ea589e1b86b0c1ca85a"
+  },
+  "source_sha256": {
+    "tools/screen_native_gain_train.py": "22c946a3e2f33308e8a22e97177a9a0bfbb04750ed2d87d532cb3429b50f4573",
+    "tools/screen_native_link_late_gate.py": "c1c255d23dfa42f36d0604cf44dee131ab7c34629a45837813968004f7dcbb53",
+    "tools/screen_collapsing_readout.py": "d55c087759d3946876df62775347fc8c8e9ff898f7b3a081f184eb062ed57906",
+    "tools/audit_native_link_human_result.py": "e31f93aa2a1040553ff7ab9b9a83d789a05c0a7f61f7ddf395f3bf368bd76a52",
+    "tools/fit_native_link_observers.py": "4adede790741ddb94f13453dc97d2330599b1c5421de9f8fb90deb58fae51977",
+    "behavioral/research/human_native_comparison.py": "338ede4713123205b9536c70fb49bdc8907bc2c0a0cd30472cbf8a7cd8f80f68",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450"
+  },
+  "guard": "For each originalcontext compare quartergain separately against matchedvisualreference AND sameheadfullgain. Each needs nonworse nativeJSD+accuracyMAE,>=3of5originalinnerSourceblocks with>=5%jointnormalizedchoiceimprovement,BA>.25,allclassrecallpositive,>=.8unique. Control eligibility and exact720image/seed/slot/readout/headpairing mandatory. Ties retaincachedpolicy.",
+  "original_registration_unchanged": true,
+  "held_outcomes_used_for_screen": false,
+  "new_parameters": 0,
+  "new_observer_fits": 0,
+  "new_native_jobs": 0,
+  "operational_watchdog_seconds": 300,
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\quartergain_TRAIN_screen_tests_01\\results.xml",
+    "sha256": "6c2689f8d6c900a27aaae7e68f22ef1f189ca55c1747c607aea1c73d42165f53"
+  },
+  "goal_complete": false
+}
