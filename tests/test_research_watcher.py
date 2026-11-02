@@ -362,6 +362,17 @@ def test_current_R10_calibrations_are_distinct_and_do_not_claim_human_acceptance
     assert not second['fit_complete'] and second['status']=='failed_or_incomplete'
 
 
+def test_TRAIN_input_optimizer_completion_does_not_claim_held_validation_or_human_fit(tmp_path):
+    base=tmp_path/'work/pooled_human_fit_20261101/fit';folder=base/'3class';folder.mkdir(parents=True)
+    result=dict(status='initial_TRAIN_screen_complete',contexts=[dict(cases={}) for _ in range(10)])
+    (folder/'result.json').write_text(json.dumps(result))
+    section=dict(shared_input_variability=dict(fit_folder=str(base)))
+    row=watch.shared_variability_progress(section,tmp_path/'work')[0]
+    assert row['outer_folds_complete']==10 and row['status']=='complete'
+    assert not row['held_outcomes_evaluated'] and not row['human_fit_accepted']
+    assert 'native confirmation' in row['phase']
+
+
 def test_repeated_reference_and_actual_intrinsic_changes_have_distinct_roles(tmp_path):
     root=tmp_path/'repo';job,state=fixture(root,'repeat','yasharrs')
     circuit=dict(w_plus=1.6,inhibition_scale=1.,tau_nmda_ms=100.,background_scale=1.,selective_recurrence_scale=1.,excitatory_tau_ms=20.)

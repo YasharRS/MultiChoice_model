@@ -466,6 +466,35 @@ def current_R10_progress(section,workspace):
     return values
 
 
+def shared_variability_progress(section,workspace):
+    """TRAIN-only fitting progress; it never claims held prediction acceptance."""
+    config=section.get('shared_input_variability',{});base=Path(workspace).resolve()/'pooled_human_fit_20261101'
+    if not config.get('fit_folder'):return []
+    folder=Path(config['fit_folder']).resolve()
+    if not folder.is_relative_to(base):return []
+    rows=[]
+    for task in ('3class','4class'):
+        result_path=folder/task/'result.json';progress_path=folder/task/'progress.json'
+        if not result_path.is_file() and not progress_path.is_file():continue
+        try:
+            result=json.loads(result_path.read_text()) if result_path.is_file() else {}
+            p=json.loads(progress_path.read_text()) if progress_path.is_file() else {}
+            contexts=result.get('contexts',[]);calibrations=0
+            for context in contexts:
+                for case in context['cases'].values():
+                    path=Path(case['path']).resolve()
+                    if not path.is_relative_to(folder) or hashlib.sha256(path.read_bytes()).hexdigest()!=case['sha256']:continue
+                    value=json.loads(path.read_text());calibrations+=sum(c.get('status')=='converged' for c in value.get('calibrations',{}).values())
+            done=result.get('status')=='initial_TRAIN_screen_complete' and len(contexts)==10
+            rows.append(dict(p,task=task,stage='Pooled20 / input variability: TRAIN observer and GP proposals',
+                status='complete' if done else 'failed_or_incomplete' if result.get('status')=='failed_or_incomplete' else 'progress_recorded',
+                phase='TRAIN proposals ready; native confirmation and held scoring pending' if done else p.get('stage','TRAIN fitting'),
+                outer_folds_complete=len(contexts),outer_folds_total=10,calibrations_complete=calibrations,calibrations_total=80,
+                fit_complete=done,held_outcomes_evaluated=False,process_liveness_verified=False,human_fit_accepted=False))
+        except (OSError,ValueError,KeyError,TypeError):continue
+    return rows
+
+
 def linked_readout_progress(round_id,root=ROOT):
     """Show explicitly linked local studies without inferring process liveness."""
     base=Path(root).parent/'work/iterative_human_fit';values=[]
@@ -558,6 +587,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(pooled_mean_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(staged_pooled_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(current_R10_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(shared_variability_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values
 
 

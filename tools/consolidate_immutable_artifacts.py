@@ -12,31 +12,41 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 from tools.kaggle_parallel_vision import write_json
+from tools.vision_artifacts import _io_path
 
 
 def digest(path):
     h=hashlib.sha256()
-    with Path(path).open('rb') as f:
+    with _io_path(path).open('rb') as f:
         for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
     return h.hexdigest()
 
 
+def logical(path):
+    value=str(Path(path).resolve())
+    if os.name=='nt':
+        if value.startswith('\\\\?\\UNC\\'):value='\\\\'+value[8:]
+        elif value.startswith('\\\\?\\'):value=value[4:]
+    return Path(value)
+
+
 def candidates(workspace,minimum_bytes):
     groups=defaultdict(set);inventories=[]
-    for inventory in workspace.glob('**/artifact_inventory/*.json'):
+    for inventory_io in _io_path(workspace).glob('**/artifact_inventory/*.json'):
         try:
-            data=json.loads(inventory.read_text(encoding='utf-8-sig'))
+            inventory=logical(inventory_io)
+            data=json.loads(_io_path(inventory).read_text(encoding='utf-8-sig'))
             if (data.get('schema')!='vision_artifact_inventory_v1' or data.get('status')!='backed_up'
                     or not data.get('backup_complete') or data.get('session_status') not in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED')):continue
-            allowed=(inventory.parent.parent/'artifact_backups').resolve()
+            allowed=logical(inventory.parent.parent/'artifact_backups')
             if not allowed.is_relative_to(workspace):continue
             inventories.append(dict(path=str(inventory.resolve()),sha256=digest(inventory)))
             for item in data['files']:
                 if item.get('backup_status') not in ('downloaded','verified'):continue
-                p=Path(item['local_path']).resolve();value=item.get('sha256','')
+                p=logical(item['local_path']);value=item.get('sha256','')
                 size=item.get('downloaded_bytes')
-                if (not p.is_relative_to(allowed) or not p.is_relative_to(workspace) or not p.is_file()
-                        or type(size) is not int or size<minimum_bytes or p.stat().st_size!=size
+                if (not p.is_relative_to(allowed) or not p.is_relative_to(workspace) or not _io_path(p).is_file()
+                        or type(size) is not int or size<minimum_bytes or _io_path(p).stat().st_size!=size
                         or len(value)!=64 or any(c not in '0123456789abcdef' for c in value)):continue
                 groups[value,size].add(p)
         except (OSError,ValueError,KeyError,TypeError):continue
@@ -44,50 +54,50 @@ def candidates(workspace,minimum_bytes):
 
 
 def consolidate(workspace,output,*,apply=False,minimum_bytes=1024*1024,target_free_bytes=3*1024**3):
-    workspace,output=Path(workspace).resolve(),Path(output).resolve()
-    if not workspace.is_dir() or not output.is_relative_to(workspace):raise ValueError('Explicit workspace and an in-workspace receipt required')
-    if output.exists():raise FileExistsError('Keep each storage-preservation receipt')
+    workspace,output=logical(workspace),logical(output)
+    if not _io_path(workspace).is_dir() or not output.is_relative_to(workspace):raise ValueError('Explicit workspace and an in-workspace receipt required')
+    if _io_path(output).exists():raise FileExistsError('Keep each storage-preservation receipt')
     if minimum_bytes<1:raise ValueError('Positive minimum size required')
-    before=shutil.disk_usage(workspace).free;groups,inventories=candidates(workspace,minimum_bytes)
+    before=shutil.disk_usage(_io_path(workspace)).free;groups,inventories=candidates(workspace,minimum_bytes)
     records=[];potential=0;changed=0;verified={}
     ordered=sorted(groups.items(),key=lambda row:row[0][1]*(len(row[1])-1),reverse=True)
     for (expected,size),paths in ordered:
         if len(paths)<2:continue
-        paths=sorted(paths,key=lambda p:(-p.stat().st_nlink,str(p)))
+        paths=sorted(paths,key=lambda p:(-_io_path(p).stat().st_nlink,str(p)))
         canonical=None
         for p in paths:
             if digest(p)==expected:canonical=p;break
             records.append(dict(path=str(p),status='skipped_changed_bytes',expected_sha256=expected))
         if canonical is None:continue
         for p in paths:
-            if p==canonical or os.path.samefile(canonical,p):continue
+            if p==canonical or os.path.samefile(_io_path(canonical),_io_path(p)):continue
             potential+=size
             record=dict(path=str(p),canonical=str(canonical),bytes=size,sha256=expected,status='proposed')
             if not apply:records.append(record);continue
-            if shutil.disk_usage(workspace).free>=target_free_bytes:break
-            temporary=p.with_name(p.name+'.storage-link-'+uuid.uuid4().hex);created=False
+            if shutil.disk_usage(_io_path(workspace)).free>=target_free_bytes:break
+            temporary=p.with_name('.storage-link-'+uuid.uuid4().hex);created=False
             try:
                 if not p.is_relative_to(workspace) or not canonical.is_relative_to(workspace):raise ValueError('Resolved path escaped workspace')
                 if digest(p)!=expected or digest(canonical)!=expected:raise ValueError('Immutable bytes changed before consolidation')
-                os.link(canonical,temporary);created=True
+                os.link(_io_path(canonical),_io_path(temporary));created=True
                 if digest(temporary)!=expected:raise ValueError('Hardlink bytes differ')
-                old_links=p.stat().st_nlink
-                os.replace(temporary,p);created=False
-                if not os.path.samefile(p,canonical) or digest(p)!=expected:raise ValueError('Final identity/hash verification failed')
+                old_links=_io_path(p).stat().st_nlink
+                os.replace(_io_path(temporary),_io_path(p));created=False
+                if not os.path.samefile(_io_path(p),_io_path(canonical)) or digest(p)!=expected:raise ValueError('Final identity/hash verification failed')
                 record.update(status='linked_and_hash_verified',prior_link_count=old_links);changed+=1
             except (OSError,ValueError) as exc:record.update(status='skipped_error',error=str(exc))
             finally:
-                if created:temporary.unlink()
+                if created:_io_path(temporary).unlink()
             records.append(record)
-        if apply and shutil.disk_usage(workspace).free>=target_free_bytes:break
-    after=shutil.disk_usage(workspace).free
+        if apply and shutil.disk_usage(_io_path(workspace)).free>=target_free_bytes:break
+    after=shutil.disk_usage(_io_path(workspace)).free
     result=dict(schema='immutable_backup_storage_preservation_v1',created_at=datetime.now(timezone.utc).isoformat(),
         mode='applied' if apply else 'preview',workspace=str(workspace),inventories=inventories,records=records,
         replaced_logical_files=changed,proposed_logical_duplicate_bytes=potential,free_bytes_before=before,free_bytes_after=after,
         measured_free_byte_change=after-before,logical_paths_removed=0,unique_payloads_removed=0,
         scope='Only SHA-identical completed artifact_backups; each retained path has the same bytes. Future edits must create a new version, not mutate immutable backups.',
         code_sha256=digest(__file__))
-    write_json(output,result);return result
+    write_json(_io_path(output),result);return result
 
 
 if __name__=='__main__':

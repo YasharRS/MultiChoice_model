@@ -1,14 +1,15 @@
 import hashlib,json,os
 from pathlib import Path
 from tools.consolidate_immutable_artifacts import consolidate
+from tools.vision_artifacts import _io_path
 
 
 def inventory(work,job,payload,recorded=None,outside=None):
-    root=work/job;folder=root/'artifact_backups'/job/'v1';folder.mkdir(parents=True)
-    file=outside or folder/'data.bin';file.write_bytes(payload)
-    inv=root/'artifact_inventory/job.json';inv.parent.mkdir()
+    root=work/job;folder=root/'artifact_backups'/job/'v1';_io_path(folder).mkdir(parents=True)
+    file=outside or folder/'data.bin';_io_path(file).write_bytes(payload)
+    inv=root/'artifact_inventory/job.json';_io_path(inv.parent).mkdir()
     sha=hashlib.sha256(payload if recorded is None else recorded).hexdigest()
-    inv.write_text(json.dumps(dict(schema='vision_artifact_inventory_v1',status='backed_up',backup_complete=True,session_status='COMPLETE',
+    _io_path(inv).write_text(json.dumps(dict(schema='vision_artifact_inventory_v1',status='backed_up',backup_complete=True,session_status='COMPLETE',
         files=[dict(local_path=str(file),backup_status='verified',downloaded_bytes=len(payload),sha256=sha)])))
     return file
 
@@ -28,3 +29,14 @@ def test_changed_or_outside_bytes_are_never_consolidated(tmp_path):
     r=consolidate(work,work/'receipt.json',apply=True,minimum_bytes=1,target_free_bytes=10**20)
     assert r['replaced_logical_files']==0 and bad.read_bytes()==b'bad_ data'
     assert not os.path.samefile(a,outside)
+
+
+def test_deep_windows_backup_paths_keep_both_payloads(tmp_path):
+    work=tmp_path/('long-workspace-'+'x'*100);_io_path(work).mkdir()
+    a=inventory(work,'a'+'x'*35,b'unchanged immutable source')
+    b=inventory(work,'b'+'x'*35,b'unchanged immutable source')
+    assert len(str(a))>260
+    r=consolidate(work,work/'receipt.json',apply=True,minimum_bytes=1,target_free_bytes=10**20)
+    assert r['replaced_logical_files']==1 and not any(x['status']=='skipped_error' for x in r['records'])
+    assert os.path.samefile(_io_path(a),_io_path(b))
+    assert _io_path(a).read_bytes()==_io_path(b).read_bytes()==b'unchanged immutable source'
