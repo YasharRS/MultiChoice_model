@@ -1,0 +1,156 @@
+{
+  "schema": "lower_causal_readout_scientific_review_v1",
+  "recorded_at": "2026-11-02T02:57:17.076714+00:00",
+  "status": "available_results_verified_no_accepted_human_fit",
+  "bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\lower_readout_views_01\\manifest.json",
+    "sha256": "cdeb2cf8e40f72eb60662999980c66c173e41bae036e868ea74f47702f693fa3"
+  },
+  "comparison": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\lower_readout_comparison_01\\comparison.json",
+    "sha256": "def9879977b32d7048f86bfc5c1d65512582f25dfa21addfff851dba86692f85"
+  },
+  "fit_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\lower_readout_fit_01\\outer_ledger.json",
+    "sha256": "ae3aa8bee02eb56a8b06f612af3b3c8fa1b671c1d9d70ed3154e8d87f6e36523"
+  },
+  "independent_selection_contexts": 20,
+  "unchanged_calibrations_preserved": 160,
+  "new_TRAIN_calibrations_replayed": 53,
+  "held_arithmetic": {
+    "status": "verified_available_only",
+    "calibrations_replayed": 91,
+    "maximum_absolute_mean_error": 2.8421709430404007e-13
+  },
+  "tasks": {
+    "3class": {
+      "selected_settings_by_grouping": {
+        "source": {
+          "unchanged": 3,
+          "lower-h10-ic-g0.5-c1": 2
+        },
+        "subject": {
+          "unchanged": 4,
+          "lower-h10-ic-g0.5-c1": 1
+        }
+      },
+      "source_selected_metrics": {
+        "choice_jsd": 0.1121624002359052,
+        "accuracy_mae": 0.15472222222222232,
+        "DT_mean_mae_s": 0.06776678829771311,
+        "RT_mean_mae_s": 0.08729307659888977,
+        "C_mean_mae": 9.670706834686738
+      },
+      "source_comparison": {
+        "paired_comparison_valid": true,
+        "no_worse_than_reference": {
+          "choice_jsd": false,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": false,
+          "RT_mean_mae_s": false,
+          "C_mean_mae": false
+        },
+        "better_than_noimage": {
+          "choice_jsd": false,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": false,
+          "RT_mean_mae_s": false,
+          "C_mean_mae": false
+        },
+        "selected_joint_score": 2.9460461292848024,
+        "reference_joint_score": 2.807386031155367,
+        "relative_joint_improvement": -0.049391176201147635
+      },
+      "separate_acceptance": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "invalid_calibrations": [],
+      "figure": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\lower_readout_comparison_01\\3class_lower_readout_R1.png",
+        "sha256": "84335ef594220134a209851a056c064de245760ac46c6050c445dbcb97cdee0f"
+      }
+    },
+    "4class": {
+      "selected_settings_by_grouping": {
+        "source": {
+          "unchanged": 5
+        },
+        "subject": {
+          "unchanged": 5
+        }
+      },
+      "source_selected_metrics": {
+        "choice_jsd": 0.07879569413875064,
+        "accuracy_mae": 0.11638888888888829,
+        "DT_mean_mae_s": 0.08286903024181129,
+        "RT_mean_mae_s": 0.10911350410204755,
+        "C_mean_mae": 7.3621538079061235
+      },
+      "source_comparison": {
+        "paired_comparison_valid": true,
+        "no_worse_than_reference": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": true,
+          "RT_mean_mae_s": true,
+          "C_mean_mae": true
+        },
+        "better_than_noimage": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": false,
+          "RT_mean_mae_s": false,
+          "C_mean_mae": false
+        },
+        "selected_joint_score": 1.6216795516406193,
+        "reference_joint_score": 1.6216795516406193,
+        "relative_joint_improvement": 0.0
+      },
+      "separate_acceptance": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "invalid_calibrations": [
+        {
+          "grouping": "subject",
+          "fold": 1,
+          "candidate": "lower-h10-unchanged",
+          "status": "failed_calibration"
+        },
+        {
+          "grouping": "subject",
+          "fold": 1,
+          "candidate": "lower-h10-unchanged",
+          "confidence": "parametric",
+          "status": "confidence_fit_failed"
+        }
+      ],
+      "figure": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\lower_readout_comparison_01\\4class_lower_readout_R1.png",
+        "sha256": "7943b48999a65b9352c11479c8ce6cbd1699f6dc27bfcb570bf96df627d9d03e"
+      }
+    }
+  },
+  "retained_local_fit_seconds": {
+    "3class": 120.85866510001142,
+    "4class": 79.34853270003805
+  },
+  "new_native_paths": 0,
+  "failed_calibrations_retried": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "conclusions": [
+    "3class source-held joint error worsens4.939percent and responseJSDworsens despite smaller accuracyMAE. No improvement promoted.",
+    "4class unchanged model retained in all10contexts. An unselected H10referenceconfidence fit failed in subjectfold1; no valid failed-fit score or retry.",
+    "Available selected/reference source and subject means replay correctly. Overall comparison ispartial because one optional H10controlcalibration failed, not because selected/ref coverage is missing.",
+    "Stop expanding fixed lowering/attenuation: two targeted controls provide no credible total improvement. Preserve all negative results.",
+    "Next conditional technical test: one predeclared time-dependent threshold, not a new grid. Do not retrain SNN or rerun Wang before cheap actual-spike checks."
+  ]
+}

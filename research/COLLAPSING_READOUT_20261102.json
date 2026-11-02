@@ -1,0 +1,82 @@
+{
+  "schema": "single_causal_collapsing_bound_followup_v1",
+  "recorded_at": "2026-11-02T02:57:17.076714+00:00",
+  "status": "registered_before_technical_probe_or_fitting",
+  "motivation": "Attenuation produces omissions; an always-low bound can promote premature wrong responses. Test one delayed lowering rule on actual saved full-Wang trajectories, instead of expanding fixed-threshold grids.",
+  "prior_evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOWER_READOUT_REVIEW_20261102.json",
+    "sha256": "a2d681194bac1900c8b1b7525f3ebb70f054c4e36a7ca4cf2f4355105fff96be"
+  },
+  "physical_banks": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\verified_01\\comparison.json",
+    "sha256": "35a4cad3f51d8d6b24dbd950290e8973db73813c6038ad457bf3ae76fff4bd25"
+  },
+  "reference_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+    "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+  },
+  "parameters": {
+    "rule": "linear_collapse_gated_same_winner",
+    "start_hz": 20.0,
+    "floor_hz": 10.0,
+    "plateau_fraction": 0.5,
+    "floor_fraction": 1.0,
+    "causal_rate_window_ms": 50.0,
+    "same_winner_dwell_ms": 50.0,
+    "input_window_ms": 1000.0,
+    "stimulus_on_ms": 50.0,
+    "task_gate_fractions": {
+      "3class": 0.25,
+      "4class": 0.0
+    }
+  },
+  "schedule": "20Hz until550ms, linear fall to10Hz at1050ms, then10Hz through3000ms. Same winner must remain above the contemporaneous bound for50ms after the task gate. Report dwell end; never backdate.",
+  "unchanged": [
+    "SNN",
+    "connector",
+    "physicalinputs",
+    "full2000neurons/recurrentphysics",
+    "nativepaths",
+    "humans/protocol01folds/norms/margins"
+  ],
+  "technical_gates": [
+    "Constant-bound parity with preserved gated readout",
+    "Causality: future rates cannot alter earlier decisions",
+    "No stimulus background crossings<=1/20; preferred response criterion unchanged",
+    "Variable bound never below10Hz; equal maxima never manufacture a choice",
+    "SourceH20decisions reproduced before derived alternative exports"
+  ],
+  "new_native_paths": 0,
+  "new_GPU_jobs": 0,
+  "neural_repeat_count_increased": false,
+  "source_inputs": "Unchanged and all3existing input-compression physical conditions/task, actualR1repeat0 only.",
+  "TRAIN_screen": {
+    "metric": "0.5*(choiceJSD/originalTRAINchoiceScale+accuracyMAEfraction)",
+    "guard": "Both choice metrics<=H20reference+.001",
+    "minimum_relative_choice_improvement": 0.05,
+    "minimum_source_folds_showing_gain": 3,
+    "source_folds_total": 5,
+    "rule": "If fewer than3sourceTRAINfolds show>=5percent choice-score gain, stop that task before observer fitting; no held outcomes used."
+  },
+  "conditional_local_fit": {
+    "budget_source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\lower_readout_fit_01\\outer_ledger.json",
+      "sha256": "ae3aa8bee02eb56a8b06f612af3b3c8fa1b671c1d9d70ed3154e8d87f6e36523"
+    },
+    "retained_before": {
+      "3class": 120.85866510001142,
+      "4class": 79.34853270003805
+    },
+    "worker_seconds": 35.0,
+    "reserve_final_R10_seconds": 35.0,
+    "maximum_processes": 2,
+    "threads_per_process": 1,
+    "attempts": 1,
+    "scope": "At most one screened collapsed-input candidate plus unchanged-input collapsing control/context; reuse old H20calibrations unchanged. No repeat of failed fixed-H10fit."
+  },
+  "acceptance": "Original per-endpoint margins and fair reference/noimage comparisons unchanged; no synthetic replacement for missing neural choices; no early final-fit claim.",
+  "stop_rule": "One fixed schedule only. Ineligible controls, insufficient TRAINgain or no validation improvement ends this family; no automatic numerical/neural retry.",
+  "human_data_uploaded": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

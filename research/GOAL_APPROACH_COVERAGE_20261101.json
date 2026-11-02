@@ -1,6 +1,6 @@
 {
-  "schema": "prioritized_goal_approach_coverage_v2",
-  "date": "2026-11-01",
+  "schema": "prioritized_goal_approach_coverage_v3",
+  "date": "2026-11-02T02:57:17.076714+00:00",
   "goal_state": "active",
   "source_goal_revision": 7,
   "source_goal_sha256": "11f57ce67630a7049396c540489ccc7869dc8bab915c41aef024403a1f8c321b",
@@ -8,12 +8,16 @@
   "cases": [
     {
       "id": "sensory_shared_variability",
-      "status": "conditional_after_mean_matched_timing_and_choice_diagnosis",
+      "status": "completed_unaccepted_no_expansion",
       "previous_coverage": "explicit",
       "scope": "Shared sensory-rate fluctuations beforePoisson, deterministic mean-matched control, within/between-pool covariance.",
-      "history": "Source and unit tests exist; no adopted native human-fit experiment.",
+      "history": "Initial and adaptive actualfullWang R1 comparisons completed; limited3classgain,4classworse.",
       "stage": 3,
-      "priority_rule": "Only if identifiable variability mismatch remains after the fixed-bank baseline; no automatic new native experiment."
+      "priority_rule": "Only if identifiable variability mismatch remains after the fixed-bank baseline; no automatic new native experiment.",
+      "review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_VARIABILITY_REVIEW_20261102.json",
+        "sha256": "e1b00f0a2aaad2d48c849ac6a2053529c2de926768ac9772daf9cde9d9052270"
+      }
     },
     {
       "id": "independent_t0",
@@ -40,12 +44,20 @@
     },
     {
       "id": "time_varying_readout_bound",
-      "status": "conditional_on_readout_timing_failure",
+      "status": "technical_controls_passed_TRAIN_stability_screen_pending",
       "previous_coverage": "missing_explicit_case",
       "scope": "Registered constant versus time-dependent readout bound/urgency, using the same neural trajectories if their sampling/clock coverage suffices.",
       "conditions": "Require a timing/conditional-accuracy motivation, specify decision rules before validation, control late false crossings without sensory stimulation, and account for censoring/ties. Different from previously tested fixedthreshold/dwell/gate/gap-integral variants.",
       "stage": 3,
-      "priority_rule": "One bounded rule after fixed-path controls; no-input false-crossing and censoring checks required."
+      "priority_rule": "One bounded rule after fixed-path controls; no-input false-crossing and censoring checks required.",
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\COLLAPSING_READOUT_20261102_v2.json",
+        "sha256": "5ef89ed04b2b925ca173af5d2ea27850e12fd38b9decf7b6fdf6f8d1918364e1"
+      },
+      "technical_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\COLLAPSING_READOUT_CONTROL_REVIEW_20261102.json",
+        "sha256": "f71b30c987339d6b235cbcaf30c64e9a527a9cb48eba1873abe01ac67e383ad3"
+      }
     },
     {
       "id": "sg_four_class_and_lower_layers",
@@ -95,13 +107,13 @@
     },
     {
       "id": "full_native_repeat_confirmation",
-      "status": "required_for_selected_final_model",
+      "status": "current_reference_R10_complete_final_winner_pending",
       "previous_coverage": "explicit",
       "scope": "Full presented540/720noisy stimuli and retained clean controls; target>=10actual independent native repeats per final human stimulus, with exact coverage/streams/slots.",
-      "history": "Historical frozen_gray_activation has fullR10. Both current trained identities now have verified full540/720noisy R1 coverage; final selected-model R10 remains outstanding.",
+      "history": "Exact currenttrainedSNN/connector full540/720noisyR10 independently verified;12600paths. No new accepted winner yet.",
       "conditions": "Preflight cost forecast; report incomplete coverage explicitly, do not replace neural repetitions with views/Sobol/replay.",
       "stage": 5,
-      "priority_rule": "Historical full R10 already exists for frozen_gray_activation. Current trained controls have only150/200 noisy R1; historical coverage cannot validate a new identity.",
+      "priority_rule": "Do not rerun unchanged currentR10; confirm a genuinely improved locked identity only.",
       "latest_full_R1_review": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_POOLED_FIT_20261101.json",
         "sha256": "09cb7cdbe3683f8e1330a03359df00dfe16f87bb8dc5ffa314ed17872761ea9b"
@@ -160,13 +172,13 @@
     "Existing gain/window/recurrent/fixedthreshold/dwell/gate/gap-integral comparisons",
     "Histogram/parametric maps and simple gap+time/incomingmargin+time extensions"
   ],
-  "scheduling": "Completed historical fullR10 primary calibration; two fixed-current full-noisy R1 pilots are running. Review full-current coverage before selecting one targeted change; retain all deferred approaches and previous costs.",
-  "new_model_runs": 2,
-  "new_fits": 40,
+  "scheduling": "All current fullR10, input-variability and compression jobs are terminal/preserved. One cheap time-varying readout control is registered; no active GPUjob.",
+  "new_model_runs": 0,
+  "new_fits": 54,
   "raw_human_data_modified": 0,
   "manuscript_preparation": false,
-  "application_goal_state": "paused",
-  "target_goal_revision": 8,
+  "application_goal_state": "active",
+  "target_goal_revision": 14,
   "ordered_priorities": [
     {
       "stage": 1,
@@ -179,12 +191,12 @@
     },
     {
       "stage": 2,
-      "status": "authorized_pending_results",
+      "status": "complete_current_reference_unaccepted",
       "scope": "Fixed historical fullR10 pooled arithmetic-mean calibration; five source plus five subject folds, parametric/histogram TRAIN-only, retained local budget."
     },
     {
       "stage": 3,
-      "status": "conditional",
+      "status": "active_single_causal_readout_control",
       "scope": "Exactly one endpoint-specific improvement with matched controls and predeclared stopping."
     },
     {
@@ -194,20 +206,24 @@
     },
     {
       "stage": 5,
-      "status": "pending_selected_model",
+      "status": "current_reference_R10_complete_accepted_winner_pending",
       "scope": "Full actualR10 for selected identity and all20refit; pooled reconstruction clearly labelled."
     }
   ],
-  "execution_guard": "No newGPUjob in this turn; all prior local/GPU costs retained. The application Goal remains paused; explicit user instruction authorizes manual project execution.",
+  "execution_guard": "No newGPUjob; preserve all prior costs, failures and current local allowance. No automatic retries.",
   "source_goal_snapshot": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\goal_v6_before_staged_Wang_optimization.json",
     "sha256": "11f57ce67630a7049396c540489ccc7869dc8bab915c41aef024403a1f8c321b"
   },
   "source_goal_sha256_note": "The snapshot is the preceding revision6 definition; current revision7 binds the register without a cyclic hash.",
-  "execution_summary": "Current fullR1 and40human mean fits independently reviewed; cached E/I contrasts audited; next bounded native recurrence/NMDA block registered with unchanged success criteria.",
+  "execution_summary": "Full currentR10 verified but humanfitunaccepted; fixedinput/noise/threshold controls insufficient. Single causal urgency test registered, all original acceptance requirements retained.",
   "new_snn_training_jobs": 0,
   "explicit_staged_native_optimization": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_OPTIMIZATION_STRATEGY_20261101.json",
     "sha256": "d42e848ad3f0fc215658282583453f55db31be4f103f4d5278304581ebb404d9"
+  },
+  "previous_register": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\before_lower_readout_review_GOAL_APPROACH_COVERAGE_20261101.json",
+    "sha256": "fa0c78a0df40a1a328024d526133e5924574b67b73e28af37dc84a6b6fdbc413"
   }
 }

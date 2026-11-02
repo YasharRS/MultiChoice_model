@@ -1,0 +1,73 @@
+{
+  "schema": "lower_causal_readout_registered_followup_v1",
+  "recorded_at": "2026-11-02T02:46:12.405464+00:00",
+  "hypothesis": "Compressed evidence can remain informative while failing20Hz. Test a lower technically-qualified causal readout on existing paths before new GPU sampling.",
+  "previous_evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_COMPRESSION_REVIEW_20261102.json",
+    "sha256": "ba881eaaa043d9d51f7e0736e62a8c82622f4ab82ade4dc48353fb642ec9ad6f"
+  },
+  "technical_control_selection": {
+    "thresholds_hz": [
+      10,
+      15
+    ],
+    "rule": "Lowest threshold with<=1/20backgroundfalsecrossings and unchanged preferred_response eligibility; no human outcomes.",
+    "keep": [
+      "50mscausalwindow",
+      "50mssame-winnerdwell",
+      "taskgatefraction"
+    ]
+  },
+  "source_runs": [
+    "20261031t201300z-current-r10-20261101t213001z",
+    "20261031t201300z-input-cmp-20261102t014756z"
+  ],
+  "derivation_output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\lower_readout_views_01",
+  "fit_output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\lower_readout_fit_01",
+  "comparison_output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\lower_readout_comparison_01",
+  "unchanged": [
+    "SNN",
+    "connector",
+    "neuralinput",
+    "full2000neuroncircuit",
+    "humanrawvalues",
+    "protocol01folds/norms/margins"
+  ],
+  "new_native_paths": 0,
+  "held_outcomes_used_to_select": false,
+  "local_fit": {
+    "budget_source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\input_compression_fit_01\\outer_ledger.json",
+      "sha256": "0162823b36bddd2e47315bc08c299b6b4a2ae6398d8967cbbcdbf06f55ce1fb3"
+    },
+    "retained_before": {
+      "3class": 138.68666510000548,
+      "4class": 100.80153270003211
+    },
+    "worker_seconds": 55.0,
+    "reserve_final_R10_seconds": 35.0,
+    "maximum_processes": 2,
+    "threads_per_process": 1,
+    "old_H20_cases": "Reuse all4converged casefiles/context byte-identically; no refits/retries.",
+    "H10_new_cases": "At most one compression point plus unchanged-input H10 control per context.",
+    "H10_compression_screen": "OwnTRAIN only: require JSD and accuracyMAE<=H20reference+.001, then minimize mean TRAIN-normalized choice errors; ties prefer less compression.",
+    "selection": "Same registered joint arithmetic-mean objective and choiceguards; select among oldcached4 and at most2new cases. Ties prefer old unchanged then smaller intervention.",
+    "histogram_limit": 0.35,
+    "parametric_limit": 1.65
+  },
+  "controls": [
+    "sameH20reference",
+    "same-inputH20matched",
+    "unchangedinputH10",
+    "TRAIN-onlynoimage"
+  ],
+  "acceptance": "Original per-endpoint human-human margins and fair reference/noimage controls unchanged; R1isnotR10confirmation.",
+  "stop_rule": "No credible gain: retain negative result; no automatic expansion/retry.",
+  "derivation_code": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\derive_lower_readout_views.py",
+    "sha256": "dd4ec77bc0e020bdbeaf458e75dc41f2585d5f42666afd14d6fba0b1431de95e"
+  },
+  "technical_tests": "2passed test_lower_readout_views.py; wrong class stays wrong, silence stays omitted, corrupt source clock rejected.",
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

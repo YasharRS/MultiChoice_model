@@ -1,5 +1,5 @@
 {
-  "schema": "pooled_human_fit_goal_v13",
+  "schema": "pooled_human_fit_goal_v14",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
@@ -15,7 +15,7 @@
     "objective_text_updated_this_revision": false,
     "objective_text_edit_supported": false,
     "definition_revision_requested_by_user": true,
-    "display_note": "Goal ACTIVE. Authoritative revision11 retains user removal of old GPU time caps; API objective text cannot be edited. Actual platform limits and preserved prior costs remain.",
+    "display_note": "Goal ACTIVE. Authoritative revision14 preserves user removal of oldGPUcaps, all charged costs and original human-fit acceptance. App objective text is historical and not editable.",
     "previous_record": {
       "requested": true,
       "created": true,
@@ -335,9 +335,9 @@
     "restart": "After interruption validate exact source/version and resume hashes before reusing outputs.",
     "preprocessing": "Preserve immutable originals and per-row/per-endpoint correction/exclusion reasons, pipeline version, train-only learned rules, hashes and sensitivity comparisons."
   },
-  "next_action": "Monitor the existing exactv1inputcompressionjobs and controller9180/session3308. Preservealloutputs; independentfullnativeverification precedes bounded ownTRAINobserver fits and held comparison. No further submission/retry, newSNNtraining or duplicate finalizer.",
-  "revision": 13,
-  "revision_date": "2026-11-02T01:44:07.302625+00:00",
+  "next_action": "Technical controls for one fixed urgency schedule on existing spikes; no newGPU and no observer fit unless stable own-TRAIN choice gain is demonstrated.",
+  "revision": 14,
+  "revision_date": "2026-11-02T02:57:17.076714+00:00",
   "supersedes": {
     "revision": 5,
     "sha256": "d3c536a0a347f4f7f13026f7560bb650d8484bd9d16df11313335514dbee4827",
@@ -505,14 +505,14 @@
     }
   },
   "current_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\execution_01.json",
-    "sha256": "c73f295dbb79c2e67c1f8e065abf1d4317372e93afb8f3a4ceefc64140119c8e"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\execution_05.json",
+    "sha256": "5f1b7aec810a147f2c6a6dc6b022443e4e1f3d81d5ad0dfe4980a4fe570d09ec"
   },
   "staged_Wang_optimization": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_OPTIMIZATION_STRATEGY_20261101.json",
     "sha256": "845c9c5d5ca37e169b9528315ab05d34b7ce76332469e5980f9782b227c28a38"
   },
-  "last_execution_update": "2026-11-02T01:59:08.802466+00:00",
+  "last_execution_update": "2026-11-02T02:46:43.960795+00:00",
   "staged_timescale_design": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\STAGED_WANG_TIMESCALE_20261101.json",
     "sha256": "5b7419fa0b44dc1d93fd8a7a424be8a5c345b59eeebfde7c619db2e04b96c3ad"
@@ -594,7 +594,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_05.json",
     "sha256": "e4262a6de0e0586af138af2616a4b4879d1bc6183a0d7aa4a3130bc05c44ec19"
   },
-  "updated_at": "2026-11-02T01:59:08.802466+00:00",
+  "updated_at": "2026-11-02T03:00:12.492832+00:00",
   "input_variability_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_VARIABILITY_REVIEW_20261102.json",
     "sha256": "e1b00f0a2aaad2d48c849ac6a2053529c2de926768ac9772daf9cde9d9052270"
@@ -604,7 +604,40 @@
     "sha256": "58f8a4c93eed3fafe34e7c85f8ee16faf1b04a5b3f1444f92f37f341d8812cee"
   },
   "current_input_compression_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\execution_01.json",
-    "sha256": "c73f295dbb79c2e67c1f8e065abf1d4317372e93afb8f3a4ceefc64140119c8e"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\execution_03.json",
+    "sha256": "3ef0d5289343ec653f496eff2038814ed871e5166e99ee349a42160eb0f5dade"
+  },
+  "input_compression_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_COMPRESSION_REVIEW_20261102.json",
+    "sha256": "ba881eaaa043d9d51f7e0736e62a8c82622f4ab82ade4dc48353fb642ec9ad6f"
+  },
+  "lower_readout_followup": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOWER_READOUT_20261102.json",
+    "sha256": "8fda97a38c254658e6c637901ba79550e7aa68a2e2b38a0a2bb4b8846dd7c327"
+  },
+  "lower_readout_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOWER_READOUT_REVIEW_20261102.json",
+    "sha256": "a2d681194bac1900c8b1b7525f3ebb70f054c4e36a7ca4cf2f4355105fff96be"
+  },
+  "collapsing_readout_followup": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\COLLAPSING_READOUT_20261102_v2.json",
+    "sha256": "5ef89ed04b2b925ca173af5d2ea27850e12fd38b9decf7b6fdf6f8d1918364e1"
+  },
+  "retained_local_fit_seconds": {
+    "3class": 120.85866510001142,
+    "4class": 79.34853270003805
+  },
+  "current_stage": "one_offline_time_dependent_readout_control_before_further_model_changes",
+  "revision_14_evidence": {
+    "previous": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\before_lower_readout_review_HUMAN_FIT_GOAL_20261101.json",
+      "sha256": "a337d6e6e2a2f3a2249044be45569e9320beaf258de3237e28797d8a26c1cfa7"
+    },
+    "fixed_threshold_family": "No credible benefit; stop expansion.",
+    "new_scope": "One already-conditional time-varying readout test, with upfront technical/TRAINGates; no success criterion relaxed."
+  },
+  "collapsing_readout_controls": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\COLLAPSING_READOUT_CONTROL_REVIEW_20261102.json",
+    "sha256": "f71b30c987339d6b235cbcaf30c64e9a527a9cb48eba1873abe01ac67e383ad3"
   }
 }

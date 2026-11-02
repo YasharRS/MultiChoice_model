@@ -16,3 +16,15 @@ tools/finalize_input_compression.py -text whitespace=blank-at-eol,blank-at-eof,s
 tools/audit_current_R10_transfer.py -text
 research/INPUT_COMPRESSION_20261102.json -text
 research/INPUT_VARIABILITY_REVIEW_20261102.json -text
+# Local causal-readout experiments bind these exact source/registration bytes.
+tools/derive_lower_readout_views.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/fit_lower_readout.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/review_lower_readout.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+behavioral/research/collapsing_readout.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/INPUT_COMPRESSION_REVIEW_20261102.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/LOWER_READOUT_20261102.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/LOWER_READOUT_PREFLIGHT_20261102.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/LOWER_READOUT_REVIEW_20261102.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/COLLAPSING_READOUT_20261102.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/COLLAPSING_READOUT_20261102_v2.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/COLLAPSING_READOUT_CONTROL_REVIEW_20261102.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

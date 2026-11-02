@@ -1,0 +1,75 @@
+{
+  "schema": "single_collapsing_readout_control_review_v1",
+  "recorded_at": "2026-11-02T03:00:12.492832+00:00",
+  "technical_evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\collapsing_readout_controls_01.json",
+    "sha256": "d520a42bfacde7f1bbe4275d6ae3ca8b0fde3f819d797c4a609cc5ed3d8827df"
+  },
+  "parameters_identical_to_registration_v1": true,
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\COLLAPSING_READOUT_20261102_v2.json",
+    "sha256": "5ef89ed04b2b925ca173af5d2ea27850e12fd38b9decf7b6fdf6f8d1918364e1"
+  },
+  "code": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\collapsing_readout.py",
+    "sha256": "aac5be2e14dece949cc72e1722b511b4e472e197aca7896621c7d570fe86daeb"
+  },
+  "tests": "3passed: exact constant-bound parity, causal dwell-end timing/future changes, variable-window boundaries and silence.",
+  "new_native_paths": 0,
+  "new_human_fits": 0,
+  "TRAIN_screen_started": false,
+  "tasks": {
+    "3class": {
+      "ref": "yasharrs/wang-r10-3c-s0-20261101t213001z",
+      "version": 1,
+      "control_sources": {
+        "0": "7332624290e21d990690b1158d2053b32259b0f34fc65d300a7ee78b6f010610",
+        "1": "09836e19ced361e53349c83f2cb4040227ca39ea80df9d7344f61bc784078e65"
+      },
+      "source_policy_parity": true,
+      "source_class_order": null,
+      "background_crossings": 0,
+      "preferred": {
+        "n": 15,
+        "unique_fraction": 1.0,
+        "preferred_accuracy": 1.0,
+        "recall": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eligible": true,
+        "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+      },
+      "eligible": true
+    },
+    "4class": {
+      "ref": "yasharrshahir/wang-r10-4c-s0-20261101t213001z",
+      "version": 1,
+      "control_sources": {
+        "0": "d913b429655bf3ac6bded40894b2d61a255fc270d8f599fe970bb2860b128c65",
+        "1": "a9910555a8ccd8403c495318c586d148bc33e30aaa8c02b9bbc5a4173273d2b3"
+      },
+      "source_policy_parity": true,
+      "source_class_order": null,
+      "background_crossings": 0,
+      "preferred": {
+        "n": 16,
+        "unique_fraction": 0.8125,
+        "preferred_accuracy": 0.8125,
+        "recall": [
+          1.0,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "eligible": true,
+        "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+      },
+      "eligible": true
+    }
+  },
+  "no_spontaneous_crossings": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

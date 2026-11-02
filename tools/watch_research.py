@@ -546,6 +546,41 @@ def input_compression_progress(section,workspace):
     return rows
 
 
+def lower_readout_progress(section,workspace):
+    """Offline spike views, TRAIN calibration and acceptance are separate facts."""
+    base=Path(workspace).resolve()/'pooled_human_fit_20261101';link=section.get('lower_readout_followup',{})
+    try:
+        path=Path(link['path']).resolve()
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=link['sha256']:return []
+        config=json.loads(path.read_text());folder=Path(config['fit_output']).resolve()
+        if not folder.is_relative_to(base):return []
+        report=Path(config['comparison_output']).resolve()/'comparison.json';review=None
+        if report.is_relative_to(base) and report.is_file():
+            value=json.loads(report.read_text());ledger=folder/'outer_ledger.json'
+            if (value.get('schema')=='lower_causal_readout_human_R1_comparison_v1'
+                    and ledger.is_file()
+                    and value.get('binding',{}).get('ledger_sha256')==hashlib.sha256(ledger.read_bytes()).hexdigest()
+                    and value.get('independent_selection_review',{}).get('status')=='verified'):
+                review=value
+        rows=[]
+        for task in ('3class','4class'):
+            result_path=folder/task/'result.json';progress=folder/task/'progress.json'
+            if not result_path.exists() and not progress.exists():continue
+            result=json.loads(result_path.read_text()) if result_path.exists() else {}
+            p=json.loads(progress.read_text()) if progress.exists() else {};contexts=result.get('contexts',[])
+            done=result.get('status')=='own_TRAIN_selection_locked' and len(contexts)==10
+            p.update(task=task,stage='Pooled20 / lower causal readout of saved Wang spikes',
+                status='complete' if done else 'failed_or_incomplete' if result.get('status')=='failed_or_incomplete' else 'progress_recorded',
+                phase=('Held comparison saved; human acceptance reviewed separately' if review else 'TRAIN selection locked; held scoring pending') if done else p.get('stage','Own-TRAIN fitting'),
+                outer_folds_complete=len(contexts),outer_folds_total=10,fit_complete=done,
+                held_outcomes_evaluated=review is not None,new_neural_paths=0,human_fit_accepted=False,
+                process_liveness_verified=False)
+            if review:p['remaining_seconds']=review['retained_local_fit_seconds'][task]
+            rows.append(p)
+        return rows
+    except (OSError,ValueError,KeyError,TypeError):return []
+
+
 def linked_readout_progress(round_id,root=ROOT):
     """Show explicitly linked local studies without inferring process liveness."""
     base=Path(root).parent/'work/iterative_human_fit';values=[]
@@ -640,6 +675,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(current_R10_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(shared_variability_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(input_compression_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(lower_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values
 
 

@@ -1,0 +1,204 @@
+{
+  "schema": "input_compression_scientific_review_v1",
+  "recorded_at": "2026-11-02T02:46:12.405464+00:00",
+  "status": "reviewed_no_accepted_human_fit",
+  "evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\input_compression_comparison_01\\comparison.json",
+    "sha256": "0573ae2c869248e0cec18e907213e57b331aeea1ca76dacc3fd82ebfebad6665"
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\verified_01\\comparison.json",
+    "sha256": "35a4cad3f51d8d6b24dbd950290e8973db73813c6038ad457bf3ae76fff4bd25"
+  },
+  "fit_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\input_compression_fit_01\\outer_ledger.json",
+    "sha256": "0162823b36bddd2e47315bc08c299b6b4a2ae6398d8967cbbcdbf06f55ce1fb3"
+  },
+  "all_published_files": 2100,
+  "published_bytes": 766681508,
+  "preservation": [
+    {
+      "job": "wang-cmp-4c-2",
+      "files": 411,
+      "bytes": 156485770,
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\artifact_inventory\\wang-cmp-4c-2.json",
+        "sha256": "be25cb0af35030fea91c73ed33afd979c6cf184b7fec354154423d4aadafeebf"
+      },
+      "exact_ref": "yasharrshahir/wang-cmp-4c-2-20261102t014756z",
+      "version": 1
+    },
+    {
+      "job": "wang-cmp-3c-0",
+      "files": 501,
+      "bytes": 167961991,
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\artifact_inventory\\wang-cmp-3c-0.json",
+        "sha256": "f750de89c4392b6829036d4c5970bce45af80adaa2547f30bdcd9f2b56f95b54"
+      },
+      "exact_ref": "yasharrs/wang-cmp-3c-0-20261102t014756z",
+      "version": 1
+    },
+    {
+      "job": "wang-cmp-3c-1",
+      "files": 366,
+      "bytes": 135966159,
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\artifact_inventory\\wang-cmp-3c-1.json",
+        "sha256": "bb6e2d4653637d02bc62a0e2c1a73dd0ef1f847a9b5b67ccab3c9e54b0d47b5e"
+      },
+      "exact_ref": "yshahir/wang-cmp-3c-1-20261102t014756z",
+      "version": 1
+    },
+    {
+      "job": "wang-cmp-4c-4",
+      "files": 411,
+      "bytes": 150784216,
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\artifact_inventory\\wang-cmp-4c-4.json",
+        "sha256": "555a637f03b5fe694b11ed88dc6103e42f5d833e95508c7634a76f6b410c7667"
+      },
+      "exact_ref": "ibrainbytes/wang-cmp-4c-4-20261102t014756z",
+      "version": 1
+    },
+    {
+      "job": "wang-cmp-4c-3",
+      "files": 411,
+      "bytes": 155483372,
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\artifact_inventory\\wang-cmp-4c-3.json",
+        "sha256": "22348899c0e9459f601de86648d20ebf1b91ccb094286ff0ff01b74839594c4c"
+      },
+      "exact_ref": "aahm18766/wang-cmp-4c-3-20261102t014756z",
+      "version": 1
+    }
+  ],
+  "all_published_payload_hashes_rechecked": true,
+  "independent_TRAIN_review": {
+    "status": "verified",
+    "calibrations_replayed": 160
+  },
+  "independent_arithmetic_review": {
+    "status": "verified",
+    "calibrations_replayed": 40,
+    "maximum_absolute_mean_error": 2.8421709430404007e-13
+  },
+  "tasks": {
+    "3class": {
+      "selected_settings_by_grouping": {
+        "source": {
+          "unchanged": 5
+        },
+        "subject": {
+          "unchanged": 5
+        }
+      },
+      "source_selected_metrics": {
+        "choice_jsd": 0.10663221145665203,
+        "accuracy_mae": 0.17212962962962974,
+        "DT_mean_mae_s": 0.0664273408268833,
+        "RT_mean_mae_s": 0.08427124775420047,
+        "C_mean_mae": 9.435047999979476
+      },
+      "source_comparison": {
+        "paired_comparison_valid": true,
+        "no_worse_than_reference": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": true,
+          "RT_mean_mae_s": true,
+          "C_mean_mae": true
+        },
+        "better_than_noimage": {
+          "choice_jsd": false,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": false,
+          "RT_mean_mae_s": false,
+          "C_mean_mae": false
+        },
+        "selected_joint_score": 2.807386031155367,
+        "reference_joint_score": 2.807386031155367,
+        "relative_joint_improvement": 0.0,
+        "no_worse_than_gain_control": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": true,
+          "RT_mean_mae_s": true,
+          "C_mean_mae": true
+        }
+      },
+      "separate_acceptance": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "invalid_calibrations": []
+    },
+    "4class": {
+      "selected_settings_by_grouping": {
+        "source": {
+          "unchanged": 5
+        },
+        "subject": {
+          "unchanged": 5
+        }
+      },
+      "source_selected_metrics": {
+        "choice_jsd": 0.07879569413875064,
+        "accuracy_mae": 0.11638888888888829,
+        "DT_mean_mae_s": 0.08286903024181129,
+        "RT_mean_mae_s": 0.10911350410204755,
+        "C_mean_mae": 7.3621538079061235
+      },
+      "source_comparison": {
+        "paired_comparison_valid": true,
+        "no_worse_than_reference": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": true,
+          "RT_mean_mae_s": true,
+          "C_mean_mae": true
+        },
+        "better_than_noimage": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": false,
+          "RT_mean_mae_s": false,
+          "C_mean_mae": false
+        },
+        "selected_joint_score": 1.6216795516406193,
+        "reference_joint_score": 1.6216795516406193,
+        "relative_joint_improvement": 0.0,
+        "no_worse_than_gain_control": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": true,
+          "RT_mean_mae_s": true,
+          "C_mean_mae": true
+        }
+      },
+      "separate_acceptance": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "invalid_calibrations": []
+    }
+  },
+  "retained_local_fit_seconds": {
+    "3class": 138.68666510000548,
+    "4class": 100.80153270003211
+  },
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "conclusions": [
+    "All20own-TRAIN selections retain unchanged; no improvement promoted.",
+    "Strong attenuation increases omissions up to43.5percent/31.4percent; matching accuracy through omission is not a successful human choice fit.",
+    "Next re-read actual saved spikes at a technically qualified10/15Hz threshold with50mscausalwindow/dwell and unchanged gates. No new neural runs or SNN learning.",
+    "Same20people/task and previously inspected stimuli; adaptive grouped internal validation, not independent final test."
+  ]
+}
