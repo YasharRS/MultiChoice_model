@@ -9,7 +9,7 @@
     {
       "priority": 1,
       "key": "finish_current_K3_contrast_and_K4_quarter_gain",
-      "status": "K3_eight_TRAIN_calibrations_reviewed_selection_locked_held_comparison_pending_K4_running",
+      "status": "K3_locked_held_comparison_produced_independent_acceptance_review_pending_K4_running",
       "parallel": true,
       "actions": [
         "K3 fit only4eligibleconditions x2confidencefamilies, reuse original28maps exactly, then independentTRAINselection before held comparisons.",
@@ -22,6 +22,7 @@
       "status": "TRAIN_support_independently_verified_control_implementation_pending",
       "parallel": true,
       "actions": [
+        "Audit existing gap+time/incoming-time identities and quantile objectives before transfer; do not claim a wholly untested method or rerun identical fits.",
         "Register matched gap-only geometry and nested gap+native-latency readouts; common coefficients across classes/noises.",
         "Use original grouped outer folds and grouped innerTRAIN selection, matched reference/noimage/histogram controls; no actual held human times as inputs.",
         "Guard old choices/time predictions; compare meanC, correct/error and timing/image relationships separately."
@@ -61,5 +62,263 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SIX_ACCOUNT_ALLOCATION_20261102_v27.json",
     "sha256": "5df19b3c9c42d9aa90f4ed6245a3b4a1bcd368bdd3d71e8188a4210581dec7f0"
   },
-  "updated_at": "2026-11-02T14:57:25.940202+00:00"
+  "updated_at": "2026-11-02T15:14:41.574627+00:00",
+  "coverage_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261102_v27.json",
+    "sha256": "8382207c856be241397bcf565310b1bbedc706d72346347ee070239d3e1018be"
+  },
+  "conditional_backlog": [
+    {
+      "id": "sensory_shared_variability",
+      "priority": 3,
+      "status": "closed_negative",
+      "activation_or_reuse_rule": "Only a genuinely changed model identity and new variability evidence can justify reopening; no unchanged native rerun.",
+      "previous_status": "completed_unaccepted_no_expansion",
+      "legacy_scope": "Shared sensory-rate fluctuations beforePoisson, deterministic mean-matched control, within/between-pool covariance.",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "independent_t0",
+      "priority": 3,
+      "status": "conditional_time_failure",
+      "activation_or_reuse_rule": "Unexplained DT/RT residual and identifiable empirical offset; paired t0=0 control, not physiological nondecision time.",
+      "previous_status": "conditional_on_time_endpoint_failure",
+      "legacy_scope": "Empirical independent additive t0 versus t0=0 control on identical frozen native paths; retain matched confidence mapping.",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "existing_task_sequence_embedding",
+      "priority": 3,
+      "status": "conditional_time_provenance",
+      "activation_or_reuse_rule": "Actual session image/ISI/mask provenance identifies a defensible schedule; no invented500ms monitor duration.",
+      "previous_status": "conditional_on_time_endpoint_failure_and_provenance",
+      "legacy_scope": "Compare current assumed neural evidence embedding with a registered time-varying schedule constrained by available actual image/ISI/mask records.",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "time_varying_readout_bound",
+      "priority": 3,
+      "status": "closed_registered_rule_failed",
+      "activation_or_reuse_rule": "Previous collapsing-bound rule failed TRAIN stability; reopen only a genuinely different evidence-supported rule.",
+      "previous_status": "single_registered_rule_TRAIN_stability_failed_no_observer_fits",
+      "legacy_scope": "Registered constant versus time-dependent readout bound/urgency, using the same neural trajectories if their sampling/clock coverage suffices.",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "sg_four_class_and_lower_layers",
+      "priority": 4,
+      "status": "conditional_visual_information_bottleneck",
+      "activation_or_reuse_rule": "Conv3 versus lower-layer audit; K3Conv3 pilot is not proof K4/all-layer SG was completed.",
+      "previous_status": "deferred_until_visual_bottleneck",
+      "legacy_scope": "Explicitly include SG for four classes; compare Conv3-only versus lower/all-layer training if a TRAIN-layer audit supports it.",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "clean_noisy_and_train_volume",
+      "priority": 4,
+      "status": "conditional_visual_information_bottleneck",
+      "activation_or_reuse_rule": "Bounded clean/noisy and TRAIN-volume comparison with matched data/compute, no full factorial.",
+      "previous_status": "conditional_on_visual_bottleneck",
+      "legacy_scope": "Registered clean-versus-noisy training and class-balanced TRAIN-size subsets under comparable source selection and compute; include unchanged-weight controls.",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "independent_cumulative_training_noise",
+      "priority": 4,
+      "status": "conditional_noise_generation_bottleneck",
+      "activation_or_reuse_rule": "Match actual corruption provenance, preserve human images; stable source seeds/masks/JPEG.",
+      "previous_status": "conditional_on_noise_generation_bottleneck",
+      "legacy_scope": "Matched independent versus cumulative gray-pixel-noise TRAIN generation, with clean control and stable source seeds/masks/JPEG settings.",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "conv1_width_4_to_16",
+      "priority": 4,
+      "status": "deferred_structural",
+      "activation_or_reuse_rule": "Demonstrated early-layer capacity bottleneck after simpler corrections stagnate.",
+      "previous_status": "deferred_structural",
+      "legacy_scope": "Explicit Conv1 channel count4→16 within the same three-layer architecture.",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "larger_wang_circuits",
+      "priority": 4,
+      "status": "deferred_structural",
+      "activation_or_reuse_rule": "Clear evidence still fails through circuitcapacity; distinguish4000total from1000/selectivepool plus nonselective/inhibitory populations, audit conductance scaling.",
+      "previous_status": "deferred_structural",
+      "legacy_scope": "Explicit4000-total-neuron comparison with preserved E/I ratio and audited conductance scaling; separately retain the user-deferred1000-neuron/selective-population idea.",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "full_native_repeat_confirmation",
+      "priority": 5,
+      "status": "required_selected_identity_pending",
+      "activation_or_reuse_rule": "Select one identity/task then all540/720stimuli with>=10actual native repeats; reuse exact unchangedR10 only.",
+      "previous_status": "current_reference_R10_complete_final_winner_pending",
+      "legacy_scope": "Full presented540/720noisy stimuli and retained clean controls; target>=10actual independent native repeats per final human stimulus, with exact coverage/streams/slots.",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "instantaneous/leaky/cumulative temporalbridge",
+      "priority": 3,
+      "status": "conditional_temporal_bridge_bottleneck",
+      "activation_or_reuse_rule": "Differentiate available-before-commitment evidence from total evidence; previously tested identities are not rerun.",
+      "previous_status": "conditional_backlog_not_mandatory",
+      "legacy_scope": "instantaneous/leaky/cumulative temporalbridge",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "global/presence/regional3x3/full15x15Conv3 pooling",
+      "priority": 4,
+      "status": "conditional_representation_bottleneck",
+      "activation_or_reuse_rule": "Global/presence/regional work already exists; fullspatial15x15 only if needed, temporal bins preserved and storage forecasted.",
+      "previous_status": "conditional_backlog_not_mandatory",
+      "legacy_scope": "global/presence/regional3x3/full15x15Conv3 pooling",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "raw/reliability-normalized confidence",
+      "priority": 2,
+      "status": "prioritized_limited_readout_control",
+      "activation_or_reuse_rule": "First audit oldgap+time/incoming-time study identities/objectives; calibrate one justified current-model/mean-objective control, not a novel-time claim.",
+      "previous_status": "conditional_backlog_not_mandatory",
+      "legacy_scope": "raw/reliability-normalized confidence",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "histogram/parametric calibration",
+      "priority": 2,
+      "status": "completed_controls_reuse",
+      "activation_or_reuse_rule": "Exact valid reference/c1 maps reused; fourK3contrastcases now8converged maps independently reviewed; no repeat fit.",
+      "previous_status": "conditional_backlog_not_mandatory",
+      "legacy_scope": "histogram/parametric calibration",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "concurrent/delayed confidence",
+      "priority": 2,
+      "status": "old_simple_delay_closed_new_hypothesis_conditional",
+      "activation_or_reuse_rule": "Registered early-plus-postdecision score only with new timing evidence; old delayedrawgap diagnostics closed.",
+      "previous_status": "current_R10_fixed_delay_information_audit_complete_no_new_calibration",
+      "legacy_scope": "concurrent/delayed confidence",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "staged numerical fitting with joint acceptance",
+      "priority": 3,
+      "status": "ongoing_execution_policy",
+      "activation_or_reuse_rule": "Native input/readout/intrinsic changes separate from observer fitting, convergence and recovery checks; retain all endpoints/costs.",
+      "previous_status": "conditional_backlog_not_mandatory",
+      "legacy_scope": "staged numerical fitting with joint acceptance",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "motor-report layer",
+      "priority": 2,
+      "status": "conditional_reporting_and_trajectory_bottleneck",
+      "activation_or_reuse_rule": "Unexplained reporting residual and valid trajectory resolution/provenance; no actual held trajectory/time inputs.",
+      "previous_status": "conditional_backlog_not_mandatory",
+      "legacy_scope": "motor-report layer",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "same-evidenceWang-versus-race/LCA",
+      "priority": 3,
+      "status": "conditional_decision_diagnostic",
+      "activation_or_reuse_rule": "Useful evidence failsWang: same-evidence calibrated comparison as diagnostic, not silent main-model replacement.",
+      "previous_status": "conditional_backlog_not_mandatory",
+      "legacy_scope": "same-evidenceWang-versus-race/LCA",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "subject/state variability",
+      "priority": 2,
+      "status": "conditional_stable_reporting_heterogeneity",
+      "activation_or_reuse_rule": "Within-TRAIN evidence of stable subject/state differences supports limited partialpooling; protect subject-held validation.",
+      "previous_status": "conditional_backlog_not_mandatory",
+      "legacy_scope": "subject/state variability",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "behavioral noise holdout",
+      "priority": 5,
+      "status": "conditional_robustness",
+      "activation_or_reuse_rule": "Fit4noiselevels/predict5th with source holdout after stable model; distinguish behavioral from unseen-visual-noise generalization.",
+      "previous_status": "conditional_backlog_not_mandatory",
+      "legacy_scope": "behavioral noise holdout",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    },
+    {
+      "id": "valid subject preprocessing",
+      "priority": 1,
+      "status": "completed_minimum_cleaning_conditional_sensitivity",
+      "activation_or_reuse_rule": "All25200rows valid in currentaudit; further correction only from recording/protocol evidence, no outcome-based trimming.",
+      "previous_status": "conditional_backlog_not_mandatory",
+      "legacy_scope": "valid subject preprocessing",
+      "legacy_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261101.json",
+        "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92"
+      }
+    }
+  ]
 }
