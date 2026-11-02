@@ -1,6 +1,6 @@
 {
   "schema": "active_pooled_goal_execution_v1",
-  "updated_at": "2026-11-02T00:31:05.122971+00:00",
+  "updated_at": "2026-11-02T01:02:46.752815+00:00",
   "goal_api_status": "active",
   "goal_complete": false,
   "previous_fixed_reference": {
@@ -8,8 +8,8 @@
     "sha256": "95e54553459d1e09bf54d1578fefe1aeab3b6132aebd75b0bca217f129a1bfea"
   },
   "current_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_02.json",
-    "sha256": "429a5a9b696c2e307caf7149eb8d1666b4996cfc8886a227ac7e012668ec8f4b"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_03.json",
+    "sha256": "3c129ad66aac8ae61beb276d840f36d5b81ab5b71ac3cfc8414b1fe042d45c3e"
   },
   "run_id": "20261031t201300z-input-gp-20261102t002128z",
   "jobs_manifest": {
@@ -17,14 +17,14 @@
     "sha256": "866a474094aa41790f3690adf79ad218a05a35ad7577ae2985e93c224d50cfbd"
   },
   "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\deployment.json",
-  "status": "five_exact_v1_RUNNING_native_validation_and_compile",
+  "status": "three_class_native_COMPLETE_four_class_RUNNING_preservation_active",
   "jobs": [
     {
       "task": "3class",
       "account": "yasharrs",
       "ref": "yasharrs/wang-vgp-3c-0-20261102t002128z",
       "version": 1,
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "planned_batches": 84,
       "conditions": [
         {
@@ -42,14 +42,15 @@
           "relative_sigma": 1.388671875,
           "seed": 20261102
         }
-      ]
+      ],
+      "latest_observed_stage": "Paired input pilot finished; verify spikes and fit TRAIN observer locally; not R10 or accepted human fit"
     },
     {
       "task": "3class",
       "account": "yshahir",
       "ref": "yshahir/wang-vgp-3c-1-20261102t002128z",
       "version": 1,
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "planned_batches": 84,
       "conditions": [
         {
@@ -67,7 +68,8 @@
           "relative_sigma": 1.39453125,
           "seed": 20261102
         }
-      ]
+      ],
+      "latest_observed_stage": "Paired input pilot finished; verify spikes and fit TRAIN observer locally; not R10 or accepted human fit"
     },
     {
       "task": "4class",
@@ -97,7 +99,8 @@
           "relative_sigma": 1.388671875,
           "seed": 20261102
         }
-      ]
+      ],
+      "latest_observed_stage": "shared_variability_noisy_R1 | 83/147 batches | two physical GPUs / 83/147 canonical batches | 40623s platform budget"
     },
     {
       "task": "4class",
@@ -122,7 +125,8 @@
           "relative_sigma": 0.169921875,
           "seed": 20261102
         }
-      ]
+      ],
+      "latest_observed_stage": "shared_variability_noisy_R1 | 87/111 batches | two physical GPUs / 87/111 canonical batches | 40633s platform budget"
     },
     {
       "task": "4class",
@@ -147,7 +151,8 @@
           "relative_sigma": 0.205078125,
           "seed": 20261102
         }
-      ]
+      ],
+      "latest_observed_stage": "shared_variability_noisy_R1 | 79/111 batches | two physical GPUs / 79/111 canonical batches | 40634s platform budget"
     }
   ],
   "raw_human_uploaded": false,
@@ -169,5 +174,11 @@
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\submission_validation.json",
       "sha256": "ca75af3c973fe1bab73afb0d51db73306edb3600720a5d426f10a6660fc9d038"
     }
+  },
+  "active_finalization_controller": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\parameter_controller.json",
+    "pid": 13028,
+    "exec_session_id": 35815,
+    "source_sha256": "845a913f77f9eede940a61802b92168e459437ea29bee5466032fe767022c221"
   }
 }
