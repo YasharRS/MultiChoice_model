@@ -1,11 +1,12 @@
 """Share storage of SHA-identical terminal backups; retain every logical file.
 
-Only completed, hash-recorded immutable files inside artifact_backups are
-eligible. No source data, working model or directory is removed. Replacements
+Completed, hash-recorded artifact_backups are eligible. Explicitly named old
+linear-probe input caches can also share storage if their complete NPY bytes
+match such a backup. No working model or directory is removed. Replacements
 are atomic hardlinks after verifying both complete byte streams.
 """
 from __future__ import annotations
-import argparse,hashlib,json,os,shutil,sys,uuid
+import argparse,hashlib,json,os,re,shutil,sys,uuid
 from collections import defaultdict
 from datetime import datetime,timezone
 from pathlib import Path
@@ -53,12 +54,39 @@ def candidates(workspace,minimum_bytes):
     return groups,inventories
 
 
-def consolidate(workspace,output,*,apply=False,minimum_bytes=1024*1024,target_free_bytes=3*1024**3):
+def include_array_caches(workspace,roots,groups,minimum_bytes):
+    """Only immutable, content-addressed x inputs read by vision.fit_worker.
+
+    The caller explicitly scopes quiescent old probe folders. A cache cannot
+    serve as evidence for another cache: every byte digest must already occur
+    in the completed published-backup index.
+    """
+    index=set(groups);records=[]
+    for root in roots:
+        root=logical(root)
+        if not root.is_relative_to(workspace) or not _io_path(root).is_dir():
+            raise ValueError('Array cache root must stay inside the explicit workspace')
+        for candidate in _io_path(root).glob('**/_arrays/x_*.npy'):
+            path=logical(candidate)
+            if not path.is_relative_to(root) or not re.fullmatch(r'x_[a-f0-9]{24}\.npy',path.name):continue
+            size=_io_path(path).stat().st_size
+            if size<minimum_bytes:continue
+            with _io_path(path).open('rb') as stream:
+                if stream.read(6)!=b'\x93NUMPY':continue
+            value=digest(path);key=value,size
+            if key not in index:continue
+            groups[key].add(path);records.append(dict(path=str(path),bytes=size,sha256=value,
+                scope='Immutable read-only linear-probe input; exact published terminal backup equivalent'))
+    return records
+
+
+def consolidate(workspace,output,*,apply=False,minimum_bytes=1024*1024,target_free_bytes=3*1024**3,array_cache_roots=()):
     workspace,output=logical(workspace),logical(output)
     if not _io_path(workspace).is_dir() or not output.is_relative_to(workspace):raise ValueError('Explicit workspace and an in-workspace receipt required')
     if _io_path(output).exists():raise FileExistsError('Keep each storage-preservation receipt')
     if minimum_bytes<1:raise ValueError('Positive minimum size required')
     before=shutil.disk_usage(_io_path(workspace)).free;groups,inventories=candidates(workspace,minimum_bytes)
+    caches=include_array_caches(workspace,array_cache_roots,groups,minimum_bytes)
     records=[];potential=0;changed=0;verified={}
     ordered=sorted(groups.items(),key=lambda row:row[0][1]*(len(row[1])-1),reverse=True)
     for (expected,size),paths in ordered:
@@ -93,9 +121,10 @@ def consolidate(workspace,output,*,apply=False,minimum_bytes=1024*1024,target_fr
     after=shutil.disk_usage(_io_path(workspace)).free
     result=dict(schema='immutable_backup_storage_preservation_v1',created_at=datetime.now(timezone.utc).isoformat(),
         mode='applied' if apply else 'preview',workspace=str(workspace),inventories=inventories,records=records,
+        array_cache_roots=[str(logical(p)) for p in array_cache_roots],verified_array_cache_equivalents=caches,
         replaced_logical_files=changed,proposed_logical_duplicate_bytes=potential,free_bytes_before=before,free_bytes_after=after,
         measured_free_byte_change=after-before,logical_paths_removed=0,unique_payloads_removed=0,
-        scope='Only SHA-identical completed artifact_backups; each retained path has the same bytes. Future edits must create a new version, not mutate immutable backups.',
+        scope='SHA-identical completed artifact_backups and explicitly scoped immutable probe x arrays with a matching published backup; every path retains its bytes. Future edits must create new versions.',
         code_sha256=digest(__file__))
     write_json(_io_path(output),result);return result
 
@@ -103,5 +132,6 @@ def consolidate(workspace,output,*,apply=False,minimum_bytes=1024*1024,target_fr
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--workspace',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--apply',action='store_true');p.add_argument('--minimum-bytes',type=int,default=1024*1024);p.add_argument('--target-free-bytes',type=int,default=3*1024**3)
-    a=p.parse_args();r=consolidate(a.workspace,a.output,apply=a.apply,minimum_bytes=a.minimum_bytes,target_free_bytes=a.target_free_bytes)
+    p.add_argument('--array-cache-root',type=Path,action='append',default=[],help='Explicit old, quiescent linear-probe input cache; never a working model')
+    a=p.parse_args();r=consolidate(a.workspace,a.output,apply=a.apply,minimum_bytes=a.minimum_bytes,target_free_bytes=a.target_free_bytes,array_cache_roots=a.array_cache_root)
     print(json.dumps({n:r[n] for n in ('mode','replaced_logical_files','proposed_logical_duplicate_bytes','free_bytes_before','free_bytes_after','logical_paths_removed','unique_payloads_removed')}))
