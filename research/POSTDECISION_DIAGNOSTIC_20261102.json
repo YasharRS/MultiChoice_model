@@ -1,0 +1,86 @@
+{
+  "schema": "current_R10_postdecision_diagnostic_registration_v1",
+  "status": "registered_descriptive_only",
+  "registered_at": "2026-11-02T05:45:52.307792+00:00",
+  "inputs": {
+    "reference_comparison": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_reference_R10_comparison_01\\comparison.json",
+      "sha256": "5bbb29c1c1d7c21583c481b2ffb52de41c9781121de7c7f13dc57a29da8f351b"
+    },
+    "protocol": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+      "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+    },
+    "bank": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+      "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+    },
+    "native_jobs": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\jobs_manifest.json",
+      "sha256": "b299fcf57e347c100d36c15f80c196f08e54544875152b960bfb02de430b70e7"
+    },
+    "allowance": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\input_reliability_fit_01\\outer_ledger.json",
+      "sha256": "3ef7f3ae5485c3070b2356dcf25701b1fcac4cea1dde5035fb7887d0a5a753e6"
+    }
+  },
+  "hypothesis": "The current full-R10 attractor may preserve or lose information related to human confidence after commitment. Measure the original chosen pool without changing its choice or neural latency.",
+  "delays_ms": [
+    0.0,
+    100.0,
+    250.0
+  ],
+  "causal_window_ms": 50.0,
+  "same_native_subset_across_delays": true,
+  "fixed_native_paths": {
+    "3class": 5400,
+    "4class": 7200
+  },
+  "data_processing_limit_seconds": 300,
+  "code_sha256": {
+    "tools/audit_current_postdecision_information.py": "70de75c2984e6367158ae10124ae7f06bcf39b5f8bfc34dfde31eff9f49e555e",
+    "behavioral/research/current_postdecision_features.py": "39bdd93ec201550732608b3a4e8ad40e161b587469a43872252331fb194ea22f",
+    "tools/audit_current_confidence_constraints.py": "a1374b5dcda44d122fde64c80c99622320c2a7f736ab516dac734d186fa6e412",
+    "tools/fit_current_R10_human.py": "08de706faac912ac269aa8d1dec0e7fc49c6cf6e86000b5d2db12822face9106",
+    "behavioral/research/current_R10_fit.py": "55369be6d703da6666095b6052d045c544652c07b450f081e616082cd1a938a3",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450",
+    "decision/readout.py": "56417384a7ff548db3d63f419fb68c2ecfb135ed21b6d042ec90b2baa45202dc"
+  },
+  "historical_precedent": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LITERATURE_HUMAN_FIT.json",
+    "sha256": "24fb0e62bd54817b41dd83e50cb880adfbec26de5a42d45bd2aabfcbd4d9fc99"
+  },
+  "reuse_original_current_gap_constraint_report": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_confidence_constraints_01.json",
+    "sha256": "3ba6b00bdeda0673edfff632a3c0f0799f1864e6140fc0b57b01242c2cab8bcb"
+  },
+  "own_TRAIN_only": true,
+  "held_outcomes_evaluated": false,
+  "new_human_fits": 0,
+  "new_native_paths": 0,
+  "candidate_selected": false,
+  "calibration_or_model_changed": false,
+  "raw_human_upload": false,
+  "local_numerical_allowance_reset": false,
+  "retained_local_fit_seconds": {
+    "3class": 96.56266510000933,
+    "4class": 49.84853270003805
+  },
+  "conditional_purpose": "Inform a future confidence-score decision only after the current choice problem is addressed; no existing acceptance condition is relaxed.",
+  "metrics": [
+    "class/noise TRAIN confidence versus signed gap rank association",
+    "image-level and within-class/noise TRAIN confidence association",
+    "finite empirical monotone-score order reversals",
+    "TRAIN image DT/RT association with unchanged native latency",
+    "late availability and original-choice switching"
+  ],
+  "sampling_or_optimizer_calls": 0,
+  "tests": {
+    "passed": 6,
+    "failed": 0,
+    "stdout": "6 passed in 0.41s"
+  },
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

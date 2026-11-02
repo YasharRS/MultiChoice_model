@@ -1,0 +1,144 @@
+{
+  "schema": "reviewed_current_R10_postdecision_information_v1",
+  "status": "reviewed_descriptive_only_no_calibration_selected",
+  "reviewed_at": "2026-11-02T05:52:06.498552+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POSTDECISION_DIAGNOSTIC_20261102.json",
+    "sha256": "ffab0758fb782c7b5b3e29ddb6636f5c0317e5502b4511569f4a6f9a643d7c20"
+  },
+  "comparison": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_R10_postdecision_information_01\\comparison.json",
+    "sha256": "e760393b91b606aa83b1bbb28934228fee6328f87cb6edde8d9c3c0d077ef23e"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_R10_postdecision_information_01\\independent_review_02.json",
+    "sha256": "86dd86869bc6b09d0567d778802830f1c43f112d7058eabbdce30b471c79c1ae"
+  },
+  "review_disposition": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_R10_postdecision_information_01\\review_disposition.json",
+    "sha256": "d4a737b2a3c2e0de77686000b64da7101e1d2b7fb83743e29f2dc46952ce872c"
+  },
+  "tasks": {
+    "3class": {
+      "native_paths": 5400,
+      "selected_metadata_only_paths": 12,
+      "independently_checked_causal_rate_samples": 36,
+      "TRAIN_contexts_recomputed": 10,
+      "original_choice_gap_all_paths_verified": true,
+      "mean_source_TRAIN_image_C_rho": [
+        0.24287676159951838,
+        0.20542047551282386,
+        0.19345204056038626
+      ],
+      "source_TRAIN_folds_with_lower_image_C_rho_at_100ms": 5,
+      "source_TRAIN_folds_with_lower_image_C_rho_at_250ms": 5,
+      "native_identity": {
+        "task": "3class",
+        "classes": [
+          "cow",
+          "dog",
+          "horse"
+        ],
+        "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+        "checkpoint_metadata_sha256": "4f0fe9f1615a41775a1a61f6c07f0ae68341fbd62742b53b5b721d4d4750441c",
+        "parameter_sha256": "66957485e25c1fa64fd783add9a826420401f26b9a024242b695ee7876ea08e3",
+        "profile": "gray_background",
+        "model_settings": {
+          "conv1_t": 5.0,
+          "conv2_t": 5.0,
+          "conv3_t": 10.0
+        },
+        "channel_threshold_sha256": "c5b035b856e8c3bf5bb830cac82ddc539fd831909a9a212fd2bfc0c29bd302a1",
+        "activation_sha256": "3405730d44f26ec33a0edc971d63feb8180fed7b5bcc9eb6a13b0cc1c120bbf7"
+      },
+      "locked_candidate": {
+        "gain": 16.0,
+        "contrast": 1.0,
+        "window_ms": 1000.0,
+        "evidence_case": "causal-kernel",
+        "id": "case-gain",
+        "circuit": {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        "mapping_sha256": "5ffa78db6547a7ff901ca5dfc5dcf4091ecf6da2a2b2f945a61b69ef8ea50d67"
+      }
+    },
+    "4class": {
+      "native_paths": 7200,
+      "selected_metadata_only_paths": 16,
+      "independently_checked_causal_rate_samples": 48,
+      "TRAIN_contexts_recomputed": 10,
+      "original_choice_gap_all_paths_verified": true,
+      "mean_source_TRAIN_image_C_rho": [
+        0.3302180205747435,
+        0.3117485921679939,
+        0.2955577487412923
+      ],
+      "source_TRAIN_folds_with_lower_image_C_rho_at_100ms": 5,
+      "source_TRAIN_folds_with_lower_image_C_rho_at_250ms": 5,
+      "native_identity": {
+        "task": "4class",
+        "classes": [
+          "car",
+          "cow",
+          "cup",
+          "pear"
+        ],
+        "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+        "checkpoint_metadata_sha256": "cd709aa28454255c89f0d98d3398ba3ea30de870204e3de05bc95a051da97d6c",
+        "parameter_sha256": "df8096ac5974d5ee28740a47d879b0a25129a8e6526819ffbdc592f1600c2b1b",
+        "profile": "gray_background",
+        "model_settings": {
+          "conv1_t": 5.0,
+          "conv2_t": 5.0,
+          "conv3_t": 2.0
+        },
+        "channel_threshold_sha256": "28df293fdd3fae95fcbc226fb882db6e533bc8b272446409626db0c0a7e6c210",
+        "activation_sha256": "d143fcb9806fe7d400f166c154051544cf743bd691fdc700c640167f5c4666e2"
+      },
+      "locked_candidate": {
+        "gain": 8.0,
+        "contrast": 1.0,
+        "window_ms": 1000.0,
+        "evidence_case": "causal-kernel",
+        "id": "case-baseline",
+        "circuit": {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        "mapping_sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+      }
+    }
+  },
+  "native_paths": 12600,
+  "own_TRAIN_contexts": 20,
+  "new_fits": 0,
+  "new_neural_runs": 0,
+  "held_outcomes_evaluated": false,
+  "raw_human_data_uploaded": false,
+  "observation_parameters_changed": false,
+  "endpoint_acceptance_changed": false,
+  "retained_local_fit_seconds": {
+    "3class": 96.56266510000933,
+    "4class": 49.84853270003805
+  },
+  "finding": "In each source TRAIN fold, both fixed delayed raw-gap scores have lower image-level confidence rank association than the original decision-time gap. This does not establish confidence fit quality or reject every post-decision mechanism.",
+  "decision": "Do not spend new calibration budget on these two fixed-delay raw-gap variants now. Keep the registered native background-control trial as the next choice-directed correction; its two corrected notebooks still require the pending explicit retry approval.",
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
