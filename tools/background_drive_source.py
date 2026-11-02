@@ -86,7 +86,8 @@ SAVE_BATCH='''def save_batch(folder,batch,raw,e,gain,valid,parameters,capsule,cf
         anchor=Path(__file__).resolve().parents[2]/job['baseline_anchor']['relative_path']
         if sha(anchor)!=job['baseline_anchor']['sha256']:raise ValueError('Reference anchor changed')
         with np.load(anchor,allow_pickle=False) as z:old={n:z[n] for n in z.files}
-        check=native_equal(old,raw)
+        from decision.runner import _array_payload
+        check=native_equal(old,_array_payload(raw))
         if (not np.array_equal(old['input_evidence'],e) or float(old['gain_hz'])!=gain
                 or check['passed'] or check['checks']['pool_counts'] or not check['checks']['time_ms']):
             raise ValueError('Actual background parameter has no verified native response effect on identical input')

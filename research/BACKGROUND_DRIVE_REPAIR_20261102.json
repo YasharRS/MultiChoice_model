@@ -1,0 +1,83 @@
+{
+  "schema": "prepared_native_background_serialization_repair_v1",
+  "status": "ready_awaiting_explicit_user_retry_approval",
+  "recorded_at": "2026-11-02T05:37:48.606145+00:00",
+  "failure_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-20261102t050209z\\failure_review_01\\review.json",
+    "sha256": "53b47ef52befb200debb092633a67af6bcbac62fc62ba6625f72d33c2588224b"
+  },
+  "preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\preparation.json",
+    "sha256": "80c6602476841dfecc5c01957455ca7e3af098d5a0fc1bd1fa1150fc4912177e"
+  },
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\jobs_manifest.json",
+    "sha256": "45b0d78343131cc46d3f16eed82a7925a4cba597450c84e95d522771f5f78f06"
+  },
+  "pre_submission_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\pre_submission_review_01.json",
+    "sha256": "c4ff581bf3811b162e45e9f11e0517509faaafcaf88e730d9e8e4e51c4708c4e"
+  },
+  "local_preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\background_drive_repaired_preflight_01.json",
+    "sha256": "26ebacfd41d8f8e02c11e34009c031c221269e6a53ebd0c0bc61128434468ce6"
+  },
+  "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\deployment.json",
+  "retry_approval_granted": false,
+  "new_remote_jobs": 0,
+  "new_fits": 0,
+  "repair": "Use the existing numeric serializer before comparing nested Brian raster output with the flat saved reference.",
+  "numerical_and_sensory_code_changed": false,
+  "full_neurons_per_replica": 2000,
+  "fixed_SNN_connector_seed_slots_and_native_plan": true,
+  "actual_parameter_values": [
+    0.975,
+    1.025
+  ],
+  "tasks": [
+    {
+      "task": "3class",
+      "account": "yasharrs",
+      "profile": "yasharrs",
+      "ref": "yasharrs/wang-bgfix-3c-20261102t053440z",
+      "source_sha256": "bb62fe4f616b28c0bf77f1789ac8920fbcab7371ef2a00c7c10d8155e0172b9e",
+      "batches": 63,
+      "noisy_images_per_condition": 540,
+      "changed_source_files": [
+        "behavioral/research/background_drive_gpu.py"
+      ]
+    },
+    {
+      "task": "4class",
+      "account": "yasharrshahir",
+      "profile": "personal",
+      "ref": "yasharrshahir/wang-bgfix-4c-20261102t053440z",
+      "source_sha256": "6f9527a78d6042a7cb2fcd0a0428db89ce2c131ca5eb6b8c5a2b4bb9825786ab",
+      "batches": 81,
+      "noisy_images_per_condition": 720,
+      "changed_source_files": [
+        "behavioral/research/background_drive_gpu.py"
+      ]
+    }
+  ],
+  "prior_costs_retained": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-20261102t050209z\\failure_review_01\\account_costs.json",
+    "sha256": "7ba728c67ddf408d62cf7588242c480a1e947092dfc77f9a51a8df8ebacec9b8"
+  },
+  "retained_local_fit_seconds": {
+    "3class": 96.56266510000933,
+    "4class": 49.84853270003805
+  },
+  "local_final_reserve_seconds_per_task": 35.0,
+  "tests": {
+    "passed": 25,
+    "failed": 0,
+    "observed_output": "25 passed in 4.43s",
+    "folder": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\background_drive_repair_tests_02"
+  },
+  "old_partial_paths_preserved_but_not_included_in_complete_bank": true,
+  "next_action": "Await explicit user approval for exactly the two prepared corrected notebooks. No automatic retry. On approval recheck live quota, submit once, preserve all outputs and independently verify the complete native bank before the already bounded ownTRAIN selector. Keep failed partial paths out of the comparison; never count repeated old streams as extra neural repeats.",
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "source_sha256": "61e820360c5a4140e15de90fb06760954f6689295f556eb7acc5a2cc3c81f8e9"
+}

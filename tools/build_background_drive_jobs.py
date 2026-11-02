@@ -93,15 +93,41 @@ print('BACKGROUND_PORTABLE_PLAN_PASS')
     if check.returncode or 'BACKGROUND_PORTABLE_PLAN_PASS' not in check.stdout:raise ValueError('Portable actual plan failed: '+check.stderr)
 
 
-def build(stamp,quota_path,preflight):
+def checked_repair(path):
+    """Prepare a reviewed repair; this function grants no retry authorization."""
+    if path is None:return None
+    path=Path(path).resolve();review=read(path)
+    if (review['status']!='reviewed_technical_failure_repair_verified_not_resubmitted'
+            or not review['published_payloads_rehashed'] or not review['local_budget_unchanged']
+            or review['new_fits'] or not review['no_retry_submitted']):
+        raise ValueError('A preserved, independently reviewed serialization failure is required')
+    for name in ('jobs_manifest','terminal_state','retained_cost_snapshot'):
+        if sha(review[name]['path'])!=review[name]['sha256']:raise ValueError('Repair prerequisite changed: '+name)
+    if sorted(r['task'] for r in review['jobs'])!=['3class','4class']:
+        raise ValueError('Exactly the two failed scientific tasks are permitted')
+    for row in review['jobs']:
+        if (not row['real_container_failure_reproduced'] or not row['real_saved_payload_repair_verified']
+                or not row['source_repair_is_serialization_only'] or row['complete_bank']
+                or sha(ROOT/ADDITIONS[1])!=row['repaired_executor_sha256']):
+            raise ValueError('Only the demonstrated output-serialization repair may be prepared')
+        if sha(row['inventory']['path'])!=row['inventory']['sha256']:
+            raise ValueError('Failed-version backup inventory changed')
+    return dict(path=str(path),sha256=sha(path),review=review)
+
+
+def build(stamp,quota_path,preflight,*,repair_review=None):
     if len(stamp)!=16 or any(c not in '0123456789tz' for c in stamp):raise ValueError('Explicit UTC identity required')
     preflight=Path(preflight).resolve();reg_path,reg,auth_path,cost_path=checked_registration(preflight)
+    repair=checked_repair(repair_review)
+    if repair is not None:
+        cost_path=Path(repair['review']['retained_cost_snapshot']['path'])
     quota_path=Path(quota_path).resolve();quota=read(quota_path)
     if (datetime.now(timezone.utc)-datetime.fromisoformat(quota['measured_at'])).total_seconds()>1800:raise ValueError('Fresh isolated official quota required')
     for task,account,profile in ASSIGNMENTS:
         q=next(v for v in quota['accounts'] if v['account']==account)
         if q['status']!='available' or q['remaining_hours']<1:raise ValueError('Account allowance is insufficient or unknown')
-    run=PHASE+'-background-'+stamp;target=ROOT/'dist/kaggle_parallel_vision'/run;work=ROOT.parent/'work/kaggle_parallel_vision'/run
+    run=PHASE+('-background-repair-' if repair is not None else '-background-')+stamp
+    target=ROOT/'dist/kaggle_parallel_vision'/run;work=ROOT.parent/'work/kaggle_parallel_vision'/run
     if target.exists() or work.exists():raise FileExistsError('Preserve every preparation and do not retry automatically')
     parents={t:checked_reference(t) for t,_,_ in ASSIGNMENTS};plans={}
     for task in parents:plans[task]=make_plan(parents[task][1],task,parents[task][2])
@@ -121,7 +147,7 @@ def build(stamp,quota_path,preflight):
         overlay=source_overlay(parent,anchor);private=Path(parent['pilot_base_bundle_path'])
         raw=assemble(private.read_bytes(),sha(private),overlay);bundle=target/f'source_{task}.zip';bundle.write_bytes(raw)
         portable=work/(task+'_portable');sm=isolated_check(raw,portable)
-        name=f'wang-bg-{task[0]}c';folder=target/name;folder.mkdir()
+        name=f"wang-{'bgfix' if repair is not None else 'bg'}-{task[0]}c";folder=target/name;folder.mkdir()
         job=copy.deepcopy(parent);job.pop('notebook_sha256',None)
         job.update(job=name,account=account,profile=profile,kernel_slug=f'{account}/{name}-{stamp}',directory=str(folder),
             run_id=run,round_id=PHASE,stage='research_background_drive_R1',operation='native_background_drive',
@@ -143,6 +169,23 @@ def build(stamp,quota_path,preflight):
             scientific_preflight=dict(eligible=True,meaning='CPU input/parameter/source checks only; actual CUDA gates and native effect verification mandatory'),
             execution_time_authorization=dict(path=str(auth_path),sha256=sha(auth_path)),
             new_round_reason='One registered intrinsic background factor after closed weak sensory branches; not a notebook retry')
+        if repair is not None:
+            failed=next(r for r in repair['review']['jobs'] if r['task']==task)
+            old_jobs=read(repair['review']['jobs_manifest']['path'])
+            old=next(j for j in old_jobs['jobs'] if j['tasks']==[task])
+            with zipfile.ZipFile(old['bundle_path']) as previous,zipfile.ZipFile(bundle) as corrected:
+                old_source=json.loads(previous.read('source_manifest.json'))
+                new_source=json.loads(corrected.read('source_manifest.json'))
+                changes=[n for n in old_source['files'] if old_source['files'][n]!=new_source['files'].get(n)]
+                if changes!=[ADDITIONS[1]] or set(old_source['files'])!=set(new_source['files']):
+                    raise ValueError('Repair changes more than the demonstrated output-serialization check')
+            if plans[task]!=old['native_plan'] or job['native_seed']!=old['native_seed']:
+                raise ValueError('A technical repair must preserve the entire original native experiment')
+            job.update(technical_repair=dict(review=dict(path=repair['path'],sha256=repair['sha256']),
+                failed_ref=failed['ref'],failed_version=1,failed_bundle_sha256=failed['bundle_sha256'],
+                changed_source_files=changes,previous_costs_retained=True),
+                submission_requires_explicit_retry_approval=True,
+                new_round_reason='Correct only nested-versus-flat spike comparison; explicit user retry approval required before submission.')
         if reconstruct_plan(job,cap)!=plans[task]:raise ValueError('Packaged canonical plan changed')
         isolated_plan_check(portable,job)
         header=literal_header(job,overlay,private);boot,execute=notebook_code()
@@ -164,7 +207,7 @@ def build(stamp,quota_path,preflight):
         jobs.append(job)
     manifest=target/'jobs_manifest.json'
     write(manifest,dict(schema='parallel_vision_jobs_v1',run_id=run,round_id=PHASE,stage='research_background_drive_R1',jobs=jobs,source_manifests=proofs))
-    result=dict(status='prepared_not_submitted',run_id=run,jobs=str(manifest),state=str(work/'deployment.json'),
+    result=dict(status='prepared_awaiting_explicit_retry_approval' if repair is not None else 'prepared_not_submitted',run_id=run,jobs=str(manifest),state=str(work/'deployment.json'),
         scientific_conditions=4,new_native_image_paths=2520,new_human_fits=0,new_snn_training=False,new_source_uploads=0,
         raw_human_uploaded=False,source_proofs=proofs,forecast_all_published_bytes=published,preparation_bytes=preparation,
         disk_free_before_bytes=free,required_bytes=needed,disk_reserve_bytes=reserve,no_automatic_retry=True,goal_complete=False)
@@ -174,4 +217,5 @@ def build(stamp,quota_path,preflight):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     for key in ('stamp','quota','preflight'):parser.add_argument('--'+key,required=True)
-    a=parser.parse_args();print(json.dumps(build(a.stamp,a.quota,a.preflight)))
+    parser.add_argument('--repair-review',type=Path)
+    a=parser.parse_args();print(json.dumps(build(a.stamp,a.quota,a.preflight,repair_review=a.repair_review)))
