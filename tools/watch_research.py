@@ -665,6 +665,42 @@ def human_spike_bridge_progress(section,workspace):
     return rows
 
 
+def mean_confidence_progress(workspace,execution_path=None):
+    """Read confidence fit snapshots; no GPU/process/fit-acceptance inference."""
+    base=Path(workspace).resolve()/'pooled_human_fit_20261101'
+    path=Path(execution_path) if execution_path else ROOT/'research/MEAN_CONFIDENCE_TRANSFER_EXECUTION_20261102.json'
+    try:
+        config=json.loads(path.read_text(encoding='utf-8-sig'));folder=Path(config['output_directory']).resolve()
+        if not folder.is_relative_to(base):return []
+    except (OSError,ValueError,KeyError,TypeError):return []
+    verified=False;held=False
+    try:
+        spec=config['independent_TRAIN_review'];p=Path(spec['path']).resolve()
+        if p.is_relative_to(base) and hashlib.sha256(p.read_bytes()).hexdigest()==spec['sha256']:
+            proof=json.loads(p.read_text());verified=proof.get('status')=='verified' and proof.get('all40context_arm_views_verified') is True
+    except (OSError,ValueError,KeyError,TypeError):pass
+    try:
+        spec=config['held_comparison'];p=Path(spec['path']).resolve()
+        if p.is_relative_to(base) and hashlib.sha256(p.read_bytes()).hexdigest()==spec['sha256']:
+            report=json.loads(p.read_text());held=verified and report.get('status')=='complete' and report.get('all_original_human_observations')==25200
+    except (OSError,ValueError,KeyError,TypeError):pass
+    values=[]
+    for task in ('3class','4class'):
+        try:
+            rp=folder/task/'TRAIN_task.json';pp=folder/task/'progress.json'
+            r=json.loads(rp.read_text()) if rp.exists() else {};p=json.loads(pp.read_text()) if pp.exists() else {}
+            done=r.get('status')=='TRAIN_confidence_bank_locked' and len(r.get('records',[]))==20
+            phase='Held confidence comparison saved; choices/times fixed; overall human fit unaccepted' if done and held else 'Independent TRAIN review passed; held comparison separate' if done and verified else 'TRAIN models locked; independent review pending' if done else p.get('phase','Awaiting progress')
+            values.append(dict(task=task,stage='Current mean-confidence geometry / native-latency control / CPU',
+                status='verified' if done and verified else 'complete' if done else r.get('status','progress_recorded'),phase=phase,
+                context=None if done else p.get('context'),arm=None if done else p.get('arm'),inner_fold=None if done else p.get('inner'),
+                confidence=None if done else p.get('family'),outer_folds_complete=20 if done else p.get('contexts_complete',0),outer_folds_total=20,
+                fit_complete=done,independent_review_verified=verified,held_outcomes_evaluated=held,
+                process_liveness_verified=False,new_neural_paths=0,choices_and_old_times_fixed=True,human_fit_accepted=False,goal_complete=False))
+        except (OSError,ValueError,KeyError,TypeError):continue
+    return values
+
+
 def human_bridge_native_progress(section,workspace):
     """A sealed R1 comparison is distinct from CPU gates and final acceptance."""
     base=Path(workspace).resolve()/'pooled_human_fit_20261101'
@@ -893,6 +929,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(input_reliability_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(background_drive_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(human_spike_bridge_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(mean_confidence_progress(base.parent))
     values.extend(human_bridge_native_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(native_choice_link_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(native_link_observer_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))

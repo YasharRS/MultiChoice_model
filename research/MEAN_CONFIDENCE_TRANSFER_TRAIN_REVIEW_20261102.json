@@ -1,0 +1,492 @@
+{
+  "schema": "sealed_current_mean_confidence_TRAIN_models_v1",
+  "status": "independently_verified_TRAIN_selection_locked",
+  "recorded_at": "2026-11-02T15:54:52.756029+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\MEAN_CONFIDENCE_TRANSFER_20261102.json",
+    "sha256": "191c1060b016439654777a93d3ba766f3ec458f25e0211882b6628a716f6d3ea"
+  },
+  "fit_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\plan.json",
+    "sha256": "db8534850c8fa26f6a9deed1a566731f8bbef809951b8b63700a04f7fe7e6481"
+  },
+  "fit_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\outer_ledger.json",
+    "sha256": "16278b6d53980e59a457499394a1b1b36cf79b872c103f776e3c04c374cd7e14"
+  },
+  "independent_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_TRAIN_review_02.json",
+    "sha256": "b3bb8e2f0e53a42b91bc85f33686e34f13507203ff2fa097b3d7755628d01c83"
+  },
+  "failed_review": {
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_TRAIN_review_failed_01\\review_source.py",
+      "sha256": "da6f307140084a9fdb717720aa5e9026c97f8e4a58d541de9215e7578811d04d"
+    },
+    "failure": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_TRAIN_review_failed_01\\failure.json",
+      "sha256": "2d3f01a7ba100891c1000131b901b1a8f405a70ea36bbe8ae261012385ec8c48"
+    },
+    "repair": "Independentrecountdifferedby4.44e-16;useexisting1e-10arithmeticreplaytoleranceinsteadofdictionaryequality. Nooptimizer/selection/convergenceboundchangedandnofitsrerun."
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_tests_04\\results.xml",
+    "sha256": "67c60e1b39664c51e83471a22a09003f249fed861d429071b54a797d5945a39e"
+  },
+  "failed_test_environment": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_tests_03\\results.xml",
+    "sha256": "91393d676d3ee9f9a4c1af0b3c54e6025c19ae3c2c01aee6a1c55d726ead8e52"
+  },
+  "numerical_models_replayed": 266,
+  "invalid_starts_retained": 10,
+  "real_human_rows": 25200,
+  "selection": [
+    {
+      "task": "3class",
+      "context": "source_0",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\source_0\\reference\\TRAIN_result.json",
+        "sha256": "c847f19b4ecd9f0b53d197fcb6f0027686c761929b3f072600495cd18a28a7d2"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "source_0",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\source_0\\pipeline\\TRAIN_result.json",
+        "sha256": "a4baa43632758490d2b510f34c1678f216dfd5d97e273424f55567b564c60fe9"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "source_1",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\source_1\\reference\\TRAIN_result.json",
+        "sha256": "2d2bf12c9c92b9e3df5a454f7f8efedc1d54a981460be6aae682b80de30af70d"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "source_1",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": true,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\source_1\\pipeline\\TRAIN_result.json",
+        "sha256": "4bf606368795c34cdf31138392b6e70d587a617100d9bca586fc8ec9ebc175db"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "source_2",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\source_2\\reference\\TRAIN_result.json",
+        "sha256": "f71c252eb1636be192a93c06daeaa43b5682e327154c9b57519c6217cd7fa1e8"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "source_2",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\source_2\\pipeline\\TRAIN_result.json",
+        "sha256": "2daa30aa8277d7156372e492d28af926d2bb7383d257f3f5130727916eaaf8c4"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "source_3",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\source_3\\reference\\TRAIN_result.json",
+        "sha256": "3493297a8c4d3bd2cd9b6d62a6fe1cd7e055e2b2520680b0bc68963a083ce00a"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "source_3",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\source_3\\pipeline\\TRAIN_result.json",
+        "sha256": "5965d84cae237b615f546302a56de2c1d481e14a0b71da3e428de0d6b43b8d5c"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "source_4",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\source_4\\reference\\TRAIN_result.json",
+        "sha256": "c1d973c0c2793e47063a928322d7e1757fd275dd3eba16e72a5f1b84d11e3930"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "source_4",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": true,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\source_4\\pipeline\\TRAIN_result.json",
+        "sha256": "25d42731ff9688f39159952ba14683d5b61285986e002ebc2934fd457fdf5eb2"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "subject_0",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\subject_0\\reference\\TRAIN_result.json",
+        "sha256": "aad206cce498c9d585e857df0225077f77abd4046d02b6966a198b33017f84d2"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "subject_0",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": true,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\subject_0\\pipeline\\TRAIN_result.json",
+        "sha256": "ccc7c13f2bb3f2c36c9fd2495edbc85c3e5269037292d984d50ff875c9124f39"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "subject_1",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\subject_1\\reference\\TRAIN_result.json",
+        "sha256": "4075fb7a278b9c0a5c01d3f676fdab1fe976640f495504788ed034e8c6ecc7b8"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "subject_1",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": true,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\subject_1\\pipeline\\TRAIN_result.json",
+        "sha256": "8f5f0136bee41932afe3e6e99811394c1f85c6f8592d70861d28d4a453778d47"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "subject_2",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\subject_2\\reference\\TRAIN_result.json",
+        "sha256": "6a42a02c36298331e3e025c94719d01b036f6de0fbaa0396e64eea86478f95d2"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "subject_2",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": true,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\subject_2\\pipeline\\TRAIN_result.json",
+        "sha256": "e90c7570fc30240b4e1552e33c0688318743115f236723c11ab64ef6c130b551"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "subject_3",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\subject_3\\reference\\TRAIN_result.json",
+        "sha256": "578e0d3b0c5664b9a535065adcce361e89984a459e87c67be73e4a467daa6432"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "subject_3",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": true,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\subject_3\\pipeline\\TRAIN_result.json",
+        "sha256": "bf7bf97f805e620cb4cead13b0f5b7f6f6308427b25bdbf53030aa1d70f13a02"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "subject_4",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\subject_4\\reference\\TRAIN_result.json",
+        "sha256": "ae841a7d0e2348a39bb0709773a8035aa9c7f62f1cca949b191e5d6019a6e879"
+      }
+    },
+    {
+      "task": "3class",
+      "context": "subject_4",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\3class\\subject_4\\pipeline\\TRAIN_result.json",
+        "sha256": "5f73a5e34c340bf78900e136792d14f162b4016b620cb14625e144aeca2ac6f7"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "source_0",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\source_0\\reference\\TRAIN_result.json",
+        "sha256": "150c3cdcb7baaebde90cc17bfbdcd915e36176a725302ec984860a80ffaed526"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "source_0",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\source_0\\pipeline\\TRAIN_result.json",
+        "sha256": "15c372db2cf38c04d8b72638b04efac7c163be1b6d17682c770a44164473304d"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "source_1",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\source_1\\reference\\TRAIN_result.json",
+        "sha256": "37aaddba6f96ea4974d7476ee397185a8b6b4cd0d3e5a8392318ccf00e83f800"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "source_1",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\source_1\\pipeline\\TRAIN_result.json",
+        "sha256": "384c426b25e143a709f1cdeb3914bee6943c3a9d68550a13cfc07ac204ea1c2c"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "source_2",
+      "arm": "reference",
+      "selected": "M0",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\source_2\\reference\\TRAIN_result.json",
+        "sha256": "2cc0b2139db08041e5e69310e93fd32c3fe78043438a08e215e1782510ad6d6e"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "source_2",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\source_2\\pipeline\\TRAIN_result.json",
+        "sha256": "a924631214d6c9b8b50af924c102557e91216e260dbffeaf3e6262022a1937ba"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "source_3",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\source_3\\reference\\TRAIN_result.json",
+        "sha256": "d6338854d2ac2ca77d155798c01ac7844d77017a645dc1d9f81a62805e483e9b"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "source_3",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\source_3\\pipeline\\TRAIN_result.json",
+        "sha256": "ea6350c77444d848a998956e5ad15e9d33583bbca948475502f3abb241342b78"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "source_4",
+      "arm": "reference",
+      "selected": "M0",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\source_4\\reference\\TRAIN_result.json",
+        "sha256": "d4d6560662527f8bf518351bec064d47eaa3d114b5363c9d2c5b398f4b181120"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "source_4",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\source_4\\pipeline\\TRAIN_result.json",
+        "sha256": "232094de592d3edac9962dc4ae34637e85a7d82c76b25393fa8d3f472d825d4f"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "subject_0",
+      "arm": "reference",
+      "selected": "M0",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\subject_0\\reference\\TRAIN_result.json",
+        "sha256": "024b1cbe4d0139f986df6a0dce51255942415be1409ab5ba3f5f9fc399847627"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "subject_0",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\subject_0\\pipeline\\TRAIN_result.json",
+        "sha256": "b5d252d2baaa8af3e0ebaf7cbf6e8d2a58b8cdb9b10ba45fe64ea781b54309c7"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "subject_1",
+      "arm": "reference",
+      "selected": "M0",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\subject_1\\reference\\TRAIN_result.json",
+        "sha256": "184fefa2433bc807e5edff7c63073a71865ab23014d13d5b3bb18b40347f00bc"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "subject_1",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\subject_1\\pipeline\\TRAIN_result.json",
+        "sha256": "bfe398f81aa66a62a00d043c9232f9ecef6f1495798dbee444379cb81b8748e5"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "subject_2",
+      "arm": "reference",
+      "selected": "M0",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\subject_2\\reference\\TRAIN_result.json",
+        "sha256": "95e2b0dd323c8fd27cd9ebb6d06cf91aa87b126ae84ce3313254e8b933440f48"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "subject_2",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\subject_2\\pipeline\\TRAIN_result.json",
+        "sha256": "c7c2caaf9e12141dace1f67249e35141dec04386cf2b728ffa93a3066a36b058"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "subject_3",
+      "arm": "reference",
+      "selected": "M0",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\subject_3\\reference\\TRAIN_result.json",
+        "sha256": "e8b16a237b24da3dec1dc3dea509ff5ea9e9b43a7a9421f8a88f68b41874b7cf"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "subject_3",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\subject_3\\pipeline\\TRAIN_result.json",
+        "sha256": "e18336637139914ea6d825164acc9176141f02a179638029cdeedc99097c009a"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "subject_4",
+      "arm": "reference",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\subject_4\\reference\\TRAIN_result.json",
+        "sha256": "19276b293f93ba1dc8f08f9c4ff97f4236337f111f5735a44503139981276279"
+      }
+    },
+    {
+      "task": "4class",
+      "context": "subject_4",
+      "arm": "pipeline",
+      "selected": "M1",
+      "reused_reference_exactly": false,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\mean_confidence_transfer_fit_01\\4class\\subject_4\\pipeline\\TRAIN_result.json",
+        "sha256": "5accb137b6c6b526c1e1115a00046f81bcbaa135826bcafaac298ff7518c3362"
+      }
+    }
+  ],
+  "calibration_only": true,
+  "choices_and_old_DT_RT_unchanged": true,
+  "held_evaluation_performed": false,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "all_prior_costs_retained": true
+}
