@@ -558,7 +558,16 @@ def input_reliability_progress(section,workspace):
     for row in rows:
         row['stage']='Pooled20 / causal input reliability: TRAIN stability and report fitting'
         row['calibrations_total']=40
-        row['calibration_scope']='At most20cached plus20new converged report mappings; not neural repetitions'
+        if row.get('fit_complete'):
+            try:
+                result=json.loads((Path(config['fit_folder'])/row['task']/'result.json').read_text())
+                # A rejected neural candidate never needs an observation fit.
+                # Count the two confidence arms for actual saved cases, including
+                # cached references, rather than the unused search capacity.
+                row['calibrations_total']=2*sum(len(c['cases']) for c in result['contexts'])
+            except (OSError,ValueError,KeyError,TypeError):
+                row['calibrations_total']=None
+        row['calibration_scope']='Saved cached/new report mappings; rejected candidates need no fit; not neural repetitions'
     return rows
 
 

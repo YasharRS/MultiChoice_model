@@ -176,13 +176,13 @@
     "Existing gain/window/recurrent/fixedthreshold/dwell/gate/gap-integral comparisons",
     "Histogram/parametric maps and simple gap+time/incomingmargin+time extensions"
   ],
-  "scheduling": "All current fullR10, input-variability and compression jobs are terminal/preserved. One cheap time-varying readout control is registered; no active GPUjob.",
+  "scheduling": "All tracked GPU jobs and numerical workers terminal; no new remote job submitted by this transition.",
   "new_model_runs": 0,
   "new_fits": 54,
   "raw_human_data_modified": 0,
   "manuscript_preparation": false,
   "application_goal_state": "active",
-  "target_goal_revision": 14,
+  "target_goal_revision": 17,
   "ordered_priorities": [
     {
       "stage": 1,
@@ -200,7 +200,7 @@
     },
     {
       "stage": 3,
-      "status": "active_single_causal_readout_control",
+      "status": "active_failure_driven_intrinsic_coverage_audit",
       "scope": "Exactly one endpoint-specific improvement with matched controls and predeclared stopping."
     },
     {
@@ -220,7 +220,7 @@
     "sha256": "11f57ce67630a7049396c540489ccc7869dc8bab915c41aef024403a1f8c321b"
   },
   "source_goal_sha256_note": "The snapshot is the preceding revision6 definition; current revision7 binds the register without a cyclic hash.",
-  "execution_summary": "CurrentR10 remains unaccepted. FixedH10and one time-varying threshold did not improve primary human-choice prediction. No further readout grid; localize evidence calibration and existing stimulus-identity uncertainty first.",
+  "execution_summary": "Current R10 and four sensory-reliability R1 tests fully preserved/reviewed, no accepted fit. Weak input branch closed; intrinsic coverage audit next.",
   "new_snn_training_jobs": 0,
   "explicit_staged_native_optimization": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_OPTIMIZATION_STRATEGY_20261101.json",
@@ -230,9 +230,13 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\before_lower_readout_review_GOAL_APPROACH_COVERAGE_20261101.json",
     "sha256": "fa0c78a0df40a1a328024d526133e5924574b67b73e28af37dc84a6b6fdbc413"
   },
-  "updated_at": "2026-11-02T03:10:47.051226+00:00",
+  "updated_at": "2026-11-02T04:44:35.569617+00:00",
   "next_evidence_localization": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NEXT_EVIDENCE_LOCALIZATION_20261102.json",
     "sha256": "5c1f2be261e0d8d083d6d9ac59a2766e89f36c00b6f16b7de74db55e4672348c"
+  },
+  "input_reliability_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_RELIABILITY_REVIEW_20261102.json",
+    "sha256": "2f566a24372516db557a8bfd3f10f366b4bf1697fd776fd1047199b94460edeb"
   }
 }
