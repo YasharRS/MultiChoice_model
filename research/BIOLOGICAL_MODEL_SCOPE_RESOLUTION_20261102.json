@@ -1,0 +1,58 @@
+{
+  "schema": "user_biological_model_and_external_fitting_scope_v1",
+  "recorded_at": "2026-11-02T18:09:48.009557+00:00",
+  "status": "resolved_external_numerical_fit_allowed_vision_RSTDP_retained",
+  "user_reply": "برای مدل بینایی اگه RSTDP به سبک خردپیشه هست کاملا خوبه. برای ونگ و فیت شدن هم هر روشی بشه مشکلی نداره. اینطوری bio plausible میمونه؟",
+  "supersedes_pending_scope": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BIOLOGICAL_LEARNING_SCOPE_AUDIT_20261102.json",
+    "sha256": "fe496733edd36ac6db81a470106040facce85e97046d96d90c995c36d756e9fe"
+  },
+  "scope_interpretation": {
+    "vision": "Retain current local timing-dependent class-modulated R-STDP SNN; Conv1/2 frozen, trained Conv3 frozen during connected comparison. No newly authorized backpropagation SNN retraining.",
+    "connector_and_Wang": "Numerical external model fitting allowed, including already authorized human-TRAIN bridge learning; explicitly not presented as biological online synaptic learning.",
+    "biological_claim": "Bio-inspired sensory plasticity and full spiking decision dynamics with external parameter estimation; not a complete proof of biological realism or an exact original-paper implementation."
+  },
+  "current_SNN_rule": {
+    "variant": "multiwinner_class_modulated",
+    "at_most_real_winning_channels": 8,
+    "visual_class_label_used_for_per_winner_reward": true,
+    "label_selects_winner": false,
+    "frozen_lower_layers": [
+      1,
+      2
+    ],
+    "exact_original_published_single_global_reward_replication": false
+  },
+  "evidence": {
+    "rule": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\vision\\multiwinner_learning.py",
+      "sha256": "f1b2644fc4f45e254cafa50f859ec3463bfa40787d627c0a9dd39ae476565e30"
+    },
+    "plotted_model_identities": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\VERIFIED_HUMAN_FIT_FIGURES_20261102.json",
+      "sha256": "73ba6e0b4d4dac72c4d99f7a0c9dd5ef9ed12b4334be37ff1a7aa43bcadeba8f"
+    },
+    "existing_human_TRAIN_fit_authorization": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOCAL_FITTING_AUTHORIZATION_20261102.json",
+      "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
+    }
+  },
+  "primary_sources": [
+    {
+      "title": "STDP-based spiking deep convolutional neural networks for object recognition",
+      "url": "https://arxiv.org/abs/1611.01421",
+      "scope": "Original unsupervised STDP visual feature model"
+    },
+    {
+      "title": "First-Spike-Based Visual Categorization Using Reward-Modulated STDP",
+      "url": "https://arxiv.org/abs/1705.09132",
+      "scope": "Category-assigned first-spike reward/anti-STDP approach; current multiwinner teaching is an explicit adaptation"
+    }
+  ],
+  "all_original_scientific_acceptance_unchanged": true,
+  "no_held_training_or_selection_allowed": true,
+  "raw_human_upload_allowed": false,
+  "new_native_jobs_started": 0,
+  "goal_complete": false,
+  "next_action": "Continue numerical connector native transfer after source/publication/storage/independent collector/fresh quota preflights; do not retain a resolved approval/learning-scope blocker."
+}
