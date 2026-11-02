@@ -1,5 +1,5 @@
 {
-  "schema": "pooled_human_fit_goal_v12",
+  "schema": "pooled_human_fit_goal_v13",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
@@ -75,12 +75,12 @@
       "3class": {
         "human_rows": 10800,
         "noisy_images": 540,
-        "native_repeats_per_image": 1
+        "native_repeats_per_image": 10
       },
       "4class": {
         "human_rows": 14400,
         "noisy_images": 720,
-        "native_repeats_per_image": 1
+        "native_repeats_per_image": 10
       }
     },
     "caveat": "Best internal families choose different SNN/physical/readout configurations across folds; they are not one final locked validated model.",
@@ -121,7 +121,7 @@
       "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518",
       "label": "New arithmetic-mean protocol on adaptively inspected existing stimuli; old quantile outcomes unchanged. Not an independent final test."
     },
-    "current_fit_coverage_label": "Full current trained R1 baseline; latest matched intrinsic screen is separately limited to150/200 images withR1.",
+    "current_fit_coverage_label": "Fixed current trained fullR10 is verified; newinput-variabilitycomparisons are separately R1, not a singlelockedwinner.",
     "staged_timescale_review": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\STAGED_WANG_TIMESCALE_REVIEW_20261101.json",
       "sha256": "0504b8f7a19aa4361b12e624bbc1021afd35396171379723a1b2e8a65b0e2a7c"
@@ -188,7 +188,7 @@
     {
       "id": 3,
       "name": "یک اصلاح پربازده بر اساس محل شکست",
-      "status": "fixed_current_full_noisy_R10_running",
+      "status": "input_variability_reviewed_deterministic_input_compression_CPU_checked",
       "actions": [
         "Before a new intervention, close the full540/720 native coverage gap for the already locked trained models using existing full evidence caches. Start with an explicit cost-bounded pilot; reserveR10 confirmation for the selected final identity. Historical failure is not current-model failure.",
         "After the full-current baseline, prioritize a registered staged native Wang optimization: small2–4parameter block, then add one parameter/block only with improved grouped validation and no meaningful worsening of choices. Keep observation/report calibration separate from native-circuit optimization.",
@@ -321,6 +321,10 @@
     "latest_retained_gpu_costs": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_timescale_complete_01.json",
       "sha256": "5f38110360184bff3358696b4ef4d62de5e2381435c4736977e2870af05e9103"
+    },
+    "latest_local_retained_seconds": {
+      "3class": 154.93666510000548,
+      "4class": 127.47353270003805
     }
   },
   "provenance_and_records": {
@@ -331,9 +335,9 @@
     "restart": "After interruption validate exact source/version and resume hashes before reusing outputs.",
     "preprocessing": "Preserve immutable originals and per-row/per-endpoint correction/exclusion reasons, pipeline version, train-only learned rules, hashes and sensitivity comparisons."
   },
-  "next_action": "Implement the registered shared-input-variability native executor/builder and TRAIN-only joint optimizer. Keep the full current model fixed except this explicit input intervention; prove paired reference slots, physical rates, source/clock fidelity, privacy, actual quotas, disk and carried CPU budget before any private submission. Do not repeat fixedR10or the rejected unchanged five-point intrinsic screen.",
-  "revision": 12,
-  "revision_date": "2026-11-01T22:55:19.416115+00:00",
+  "next_action": "Prepare the registered deterministic contrast-compression native source/independent collector, then pass private-source, actualquota, disk and carriedCPU-budget gates before new private GPU jobs. No more sigma proposals or unchanged prior screens.",
+  "revision": 13,
+  "revision_date": "2026-11-02T01:44:07.302625+00:00",
   "supersedes": {
     "revision": 5,
     "sha256": "d3c536a0a347f4f7f13026f7560bb650d8484bd9d16df11313335514dbee4827",
@@ -424,7 +428,7 @@
     "scheduling": "Behavioral-noise holdout and new prospective data are conditional/deferred robustness controls, not prerequisites that force this turn into an exhaustive study."
   },
   "readable_definition": "research/HUMAN_FIT_GOAL_FINAL_FA.txt",
-  "readable_definition_sha256": "5c809563236603e68c74301cedaa6dc6493de3377b1d5954109d3ce65cef798e",
+  "readable_definition_sha256": "a373474d70fad0f21e8683f79b1825f53f7a3554948e25d9f5720b1327ace80d",
   "out_of_scope": [
     "Manuscript drafting, journal selection, submission preparation and article formatting.",
     "Automatic external publication, sharing private raw human data or contacting journals/collaborators.",
@@ -496,14 +500,14 @@
     }
   },
   "current_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_EXECUTION_20261101.json",
-    "sha256": "95e54553459d1e09bf54d1578fefe1aeab3b6132aebd75b0bca217f129a1bfea"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_05.json",
+    "sha256": "e4262a6de0e0586af138af2616a4b4879d1bc6183a0d7aa4a3130bc05c44ec19"
   },
   "staged_Wang_optimization": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_OPTIMIZATION_STRATEGY_20261101.json",
     "sha256": "845c9c5d5ca37e169b9528315ab05d34b7ce76332469e5980f9782b227c28a38"
   },
-  "last_execution_update": "2026-11-01T22:55:19.416115+00:00",
+  "last_execution_update": "2026-11-02T01:44:07.302625+00:00",
   "staged_timescale_design": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\STAGED_WANG_TIMESCALE_20261101.json",
     "sha256": "5b7419fa0b44dc1d93fd8a7a424be8a5c345b59eeebfde7c619db2e04b96c3ad"
@@ -554,7 +558,7 @@
     "actual_GPU_gate_passed": true,
     "final_R10_confirmation": true,
     "goal_complete": false,
-    "numerical_progress": "All five exactv1 notebook executions complete. Full R10/native correctness remains pending independent raw verification. File backups continue; currentR10 human fitting not started.",
+    "numerical_progress": "Full actualR10, all publishedfiles and40observationcalibrations independently verified; primarychoice acceptance unmet.",
     "latest_live_snapshot": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\live_snapshot_04.json",
       "sha256": "490e02507bea7fd2a7c69ee04f59cc41526ff95ac5d8bc6ecadad89715d85c7a"
@@ -582,8 +586,16 @@
     "sha256": "a2cd0a78f8345862e0bff3b3b6441d0999f634d04374171193715075db5e770c"
   },
   "current_input_variability_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-var-20261101t231815z\\execution.json",
-    "sha256": "626f1f97021318990a9370c8e5fd9113dfe88f5ea27dd7c9f4988f2434926b36"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_05.json",
+    "sha256": "e4262a6de0e0586af138af2616a4b4879d1bc6183a0d7aa4a3130bc05c44ec19"
   },
-  "updated_at": "2026-11-01T23:28:17.523962+00:00"
+  "updated_at": "2026-11-02T01:44:07.302625+00:00",
+  "input_variability_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_VARIABILITY_REVIEW_20261102.json",
+    "sha256": "e1b00f0a2aaad2d48c849ac6a2053529c2de926768ac9772daf9cde9d9052270"
+  },
+  "input_compression_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_COMPRESSION_20261102.json",
+    "sha256": "58f8a4c93eed3fafe34e7c85f8ee16faf1b04a5b3f1444f92f37f341d8812cee"
+  }
 }
