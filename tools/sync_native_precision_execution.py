@@ -33,6 +33,8 @@ def sync():
     prepared=read(local/'native_precision_build_pointer_01.json');jobs=read(prepared['jobs']);root=Path(prepared['state']).parent
     state=read(prepared['state']) if Path(prepared['state']).exists() else dict(jobs={})
     controller=read(root/'native_controller.json') if (root/'native_controller.json').exists() else None
+    finite_path=root/'precision_stage_controller.json'
+    finite=read(finite_path) if finite_path.exists() else None
     active=[dict(job=j['job'],account=j['account'],profile=j['profile'],ref=j['kernel_slug'],version=state['jobs'].get(j['job'],{}).get('version_number'),
         status=state['jobs'].get(j['job'],{}).get('status','NOT_SUBMITTED')) for j in jobs['jobs']]
     submitted=all(x['version']==1 for x in active)
@@ -50,6 +52,8 @@ def sync():
         jobs=active,controller=controller,session_id=None,planned_new_native_paths=1500,cached_R1_paths_reused=750,
         combined_R3_requires_all_exact_streams=True,combined_R3_model_paths=2250,new_model_parameter_points=0,new_fits=0,
         held_human_outcomes_read=False,raw_human_uploaded=False,storage_blocker_resolved=True,free_disk_bytes=shutil.disk_usage(ROOT.anchor).free,
+        finite_stage_controller=dict(path=str(finite_path),pid=finite['pid'],status_at_sync=finite['status'],phase_at_sync=finite['phase']) if finite else None,
+        recurring_scheduler_status='PAUSED',recurring_scheduler_user_authorized_disable=True,
         prior_GPU_costs=read(ROOT/'research/NATIVE_PRECISION_R3_DESIGN_20261103.json')['prior_GPU_costs'],all_prior_costs_retained=True,
         next_action=action,human_fit_accepted=False,final_R10_confirmation=False,goal_complete=False)
     if path.exists():
@@ -63,7 +67,8 @@ def sync():
         if 'before_native_precision' not in x:x['before_native_precision']={k:x.get(k) for k in ('status','next_action','current_execution','jobs')}
         x.update(status=status,updated_at=now,next_action=action,current_next_action=action,current_execution=ref,native_precision=ref,
             active_jobs=[r for r in active if r['version']==1 and r['status'] not in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED')],
-            active_finalization_controller=controller,active_fitting_processes=[],storage_blocker_resolved=True,
+            active_finalization_controller=controller or value['finite_stage_controller'],active_fitting_processes=[],storage_blocker_resolved=True,
+            finite_stage_controller=value['finite_stage_controller'],recurring_scheduler_status='PAUSED',
             pending_user_input=None,human_fit_accepted=False,goal_complete=False)
         if name=='GOAL_EXECUTION_20261101.json':x.update(run_id=jobs['run_id'],jobs_manifest=binding(prepared['jobs']),state_path=prepared['state'],jobs=active)
         write_json(p,x)
@@ -89,6 +94,7 @@ def sync():
             'برازش زمان/اطمینان منصفانه و بررسی کنارگذاشته‌شده فقط برای نامزد واجد شرایط.',
             'هویت نهایی واحد، تمام محرک‌ها با حداقل۱۰تکرار واقعی و بازبرازش گروهی.'],
         native_precision=ref,storage_blocker_resolved=True,current_execution=binding(ROOT/'research/GOAL_EXECUTION_20261101.json'),
+        recurring_scheduler_status='PAUSED',finite_stage_controller=value['finite_stage_controller'],
         readable_definition_sha256=sha(readable),readable_current_copy=binding(version))
     write_json(p,g)
     p=ROOT.parent/'work/iterative_human_fit/20261031t201300z/continuation.json';c=read(p);v=c['current_pooled_human_fit_goal_20261101']
@@ -96,6 +102,7 @@ def sync():
     v.update(status='active_unachieved',next_action=action,current_next_action=action,pending_user_input=None,updated_at=now,
         native_precision=ref,active_jobs=[r for r in active if r['version']==1 and r['status'] not in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED')],
         current_native_controller=controller,active_fitting_processes=[],current_priority_order=nextorder,
+        finite_stage_controller=value['finite_stage_controller'],recurring_scheduler_status='PAUSED',
         current_execution=ref,goal_execution=binding(ROOT/'research/GOAL_EXECUTION_20261101.json'),goal_definition=binding(ROOT/'research/HUMAN_FIT_GOAL_20261101.json'),
         storage_blocker_resolved=True,human_fit_accepted=False,goal_complete=False)
     c['updated_at']=now;compressed_replace(p,c)
