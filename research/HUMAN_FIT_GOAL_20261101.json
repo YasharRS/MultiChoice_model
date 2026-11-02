@@ -1,5 +1,5 @@
 {
-  "schema": "pooled_human_fit_goal_v25",
+  "schema": "pooled_human_fit_goal_v27",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
@@ -9,21 +9,22 @@
     "created": true,
     "status": "active",
     "thread_id": "01a177c0-efe4-76a0-aa2f-f7774f47c17d",
-    "created_at_unix": 1793615156,
+    "created_at_unix": 1793631108,
     "objective_text_updated_this_revision": true,
     "registered_new_goal_after_user_cleared": true,
     "definition_revision_requested_by_user": true,
     "registration": {
-      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_API_REGISTRATION_20261102_v25.json",
-      "sha256": "7dfac170a60b4ef13233ef1980e59ca82d661a2efd394a8453271e7014e788fd"
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_API_REGISTRATION_20261102_v27.json",
+      "sha256": "7cbb7d3fda0137b00a24dc382f5891b93fb792fff9ed4c1a5f86646f9664f94b"
     },
     "previous_registration_snapshot": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\goal_before_revision25\\HUMAN_FIT_GOAL_20261101.json",
       "sha256": "df53bacf5937421b50b9df3874c6930ff7fa08141318fda2792de383eefc11e3"
     },
-    "display_note": "ActualnewGoalAPIregistrationisactive; historicalblocked/pauseddisplaylimitationsare superseded by this successfulregistration."
+    "display_note": "Actual new appGoal27 registered ACTIVE after user cleared priorGoal; full scientific text is versioned separately.",
+    "scientific_definition_revision": 27
   },
-  "objective": "برازش مدل متصل SNN–Wang سه‌کلاسه و چهارکلاسه به رفتار تجمیعی همان ۲۰ نفر در هر مسئله: توزیع انتخاب‌ها و دقت، میانگین decisionTimes، میانگین reactionTimes و میانگین اطمینان، به تفکیک کلاس و نویز. همهٔ ۲۵٬۲۰۰ مشاهده و ۵۴۰/۷۲۰ محرک نویزی واقعی حفظ شوند. آماده‌سازی مقاله جزو هدف نیست.\n\nتجربهٔ فعلی: داده و خط پایه تأیید شده‌اند. اتصال انسانی سه‌کلاسه بررسی مستقل و شرط بهبود TRAIN در ۳ از ۵ بخش منبع تصویر را گذرانده و آزمون ونگ کامل آن جاری است. چهارکلاسه هنوز شرط علمی بهبود ندارد. کنترل عددی همگراشده، جای مدل کامل و معتبر نیست. نتایج منفی و همهٔ هزینه‌ها حفظ شوند.\n\nاولویت‌ها:\n۱. تکمیل و حفظ اجرای جاری سه‌کلاسه و بررسی مستقل مدار، ورودی، اسپایک‌ها و پوشش محرک‌ها. نگاشت‌های مختص fold با قاعدهٔ ازپیش‌ثبت‌شدهٔ بازگشت به مرجع، مدل نهایی واحد یا تأیید R10 نیستند.\n۲. پس از تأیید بانک عصبی، برازش TRAIN-only نگاشت زمان و اطمینان با آزادی برابر برای نامزد و مرجعِ دارای همان تکرار و جریان تصادفی. ابتدا کالیبراسیون TRAIN مستقل بررسی و قفل، سپس انتخاب‌ها، DT، RT، اطمینان و بایاس با دادهٔ کنارگذاشته‌شده و کنترل بدون اطلاعات تصویر مقایسه شوند. نگاشت پارامتری و histogram matching جدا گزارش شوند.\n۳. عیب‌یابی محدود چهارکلاسه در کارهای مستقل، موازی: ضعف شواهد، تناسب تابع آموزش اتصال و شکست عددی جدا شوند. فقط یک اصلاح توجیه‌شده و ازپیش‌ثبت‌شده روی TRAIN آزمایش شود؛ اتصال فاقد بهبود معتبر وارد جست‌وجوی پرهزینهٔ GPU نشود.\n۴. اگر شواهد مفید ولی پاسخ ونگ نامناسب است، ورودی و خوانش و سپس چند پارامتر حساس ونگ مرحله‌ای بهینه شوند. شدت/کنتراست/مدت شواهد و آستانه از بازگشت/مهار/ثابت‌های زمانی جدا بررسی شوند. پارامتر بیشتر فقط با بهبود اعتبارسنجی و حفظ انتخاب‌ها آزاد شود.\n۵. فقط با اثبات گلوگاه بینایی، ابتدا نمایش/اتصال و Conv3 اصلاح و سپس آموزش STDP، R-STDP یا surrogate gradients و لایه‌های اولیه بررسی شود. افزایش کانال یا نورون مشروط به شاهد بماند. پتانسیل، PCA، SVM و LogReg تشخیصی‌اند؛ احتمال طبقه‌بند ورودی ونگ نشود.\n۶. یک هویت نهایی برای هر مسئله قفل، همهٔ محرک‌ها با حداقل ۱۰ تکرار عصبی واقعی همان هویت تأیید، سپس نگاشت گروهی روی همهٔ ۲۰ نفر بازبرازش شود. پلات‌ها، ماتریس پاسخ و عدم‌قطعیت انسانی و عصبی جدا تحویل شوند.\n\nمعیار پذیرش: همان پنج fold منبع و پنج fold فرد و دامنه‌های اولیهٔ انسان–انسانِ مبتنی بر ۲۰۰ بازنمونه‌گیری TRAIN حفظ شوند. همهٔ یادگیری و انتخاب‌ها داخل TRAIN مربوط باشد. انتخاب‌ها/دقت، میانگین DT، میانگین RT و میانگین اطمینان جداگانه پذیرش بگیرند و با مرجع و کنترل بدون اطلاعات تصویر مقایسهٔ منصفانه شوند. کاهش امتیاز کلی، پایان Kaggle یا تطبیق هیستوگرام کافی نیست. این اعتبارسنجی داخلی و تطبیقی همان جمعیت است. تا پذیرش هر دو مسئله و R10، هدف کامل نیست.\n\nکنترل‌ها: مدار اصلی ۲۰۰۰ نورونی، ۲۰ مدار مستقل در هر دسته، dt=0.1ms، Euler و float64 حفظ شود مگر تغییر ثبت‌شده با کنترل CPU–CUDA. تساوی/بی‌تصمیمی پاسخ یا زمان ساختگی نگیرد. زمان عصبی و پنجرهٔ شواهد معادل مستقیم زمان انسانی یا مدت نمایش نیستند؛ RT−DT زمان فیزیولوژیک شناسایی‌شده نیست. پیش‌پردازش معتبر انسان مجاز، حذف انتخابی برای بهترشدن fit ممنوع. تفاوت سابقهٔ آموزش سه/چهارکلاسه گزارش شود.\n\nاجرا: کد، روش، شکست‌ها، هزینه، وزن‌ها، کش‌ها و همهٔ خروجی‌ها با هش، changelog و Git حفظ شوند؛ انسان خام محلی بماند. سقف قراردادی محاسبه برداشته شده؛ سهمیهٔ واقعی سرویس، کنترل زمان هر تلاش، ذخیرهٔ میانی و حداکثر دو فرایند برازش تک‌رشته‌ای برقرارند. حساب‌های GPU معتبر براساس وابستگی کار موازی شوند. retry فنی علت‌یابی‌شده مجاز؛ تکرار بی‌تغییر شکست علمی یا شل‌کردن معیار پذیرش ممنوع. دو دور متوالی با کمتر از ۵٪ بهبود معتبر، تغییر مسیر مبتنی بر محل شکست را فعال کند. ادامه از وضعیت موجود، بدون تکرار مطالعات بسته؛ تعریف تفصیلی و وضعیت در research/HUMAN_FIT_GOAL_20261101.json و HUMAN_BRIDGE_EXECUTION_20261102.json.",
+  "objective": "Goal نسخهٔ ۲۷ — برازش انتخاب، زمان و اطمینان انسان با شش حساب GPU\nتاریخ: ۲ نوامبر ۲۰۲۶؛ منطقهٔ زمانی: Asia/Tehran\n\nهدف\nمدل متصل SNN–Wang سه‌کلاسه و چهارکلاسه رفتار تجمیعی همان ۲۰ نفر در هر مسئله را بازسازی کند: الگوی انتخاب و دقت، میانگین decisionTimes، میانگین reactionTimes و میانگین اطمینان، به تفکیک کلاس و نویز. هر چهار خروجی باید جداگانه ارزیابی شوند؛ نزدیک‌شدن میانگین زمان یا هیستوگرام اطمینان جای درست‌شدن انتخاب‌ها را نمی‌گیرد.\nهمهٔ ۲۵٬۲۰۰ مشاهده و ۵۴۰/۷۲۰ تصویر نویزی واقعاً ارائه‌شده حفظ شوند. آماده‌سازی مقاله جزو این Goal نیست. نتیجهٔ فعلی هنوز برازش انسانی پذیرفته‌شده نیست.\n\nنقطهٔ شروع\n۱. داده‌ها، پروتکل، خط پایه و خروجی‌های اجرای قبلی تأیید و حفظ شده‌اند؛ مطالعات بسته تکرار نشوند.\n۲. سه‌کلاسه: کنترل کنتراست اتصال انسانی پایان یافته و ۴۳۲۰ مسیر عصبی تأیید شده است. چهار شرط در source_0 و source_2 برای کالیبراسیون TRAIN واجد شرایط‌اند؛ مقایسهٔ جدید زمان و اطمینان هنوز انجام نشده است.\n۳. چهارکلاسه: انتقال قبلی اتصال انسانی، زمان‌ها را بهتر کرد ولی انتخاب‌ها و اطمینان را بدتر کرد. کنترلِ یک‌چهارم‌کردن gain اکنون روی دو حساب اجرا می‌شود؛ ابتدا همین کنترل جمع‌آوری و مستقل بررسی شود.\n۴. اطمینان: بررسی مستقل TRAIN نشان داد افت انسانی با افزایش نویز حدود ۲۴ تا ۳۱ نقطه است، ولی نگاشت فعلی حدود ۳ نقطه افت دارد. زمان تصمیم عصبی در هر پنج بخش منبع تصویرِ هر دو مسئله با اطمینان رابطهٔ منفی دارد؛ این شاهد برای آزمون یک خوانش جدید است، نه نتیجهٔ فیت جدید.\n\nاولویت ۱ — بستن کارهای جاری و حفظ مقایسهٔ منصفانه\nکنترل چهارکلاسه را با همان دو اجرای دقیق v1 تمام، همهٔ خروجی‌ها را دانلود و با هش بررسی کنیم. کاهش gain تنها عامل متغیر آن است؛ تنظیم تازه با نتیجهٔ TEST انتخاب نشود.\nهم‌زمان برای سه‌کلاسه فقط چهار شرط واجد شرایط، کالیبراسیون زمان و اطمینان انجام شود؛ نگاشت‌های مرجع و c=1 که قبلاً معتبرند عیناً بازاستفاده شوند. ابتدا بررسی و قفل‌کردن TRAIN، سپس مقایسهٔ دادهٔ کنارگذاشته‌شده. نتایج هر مسئله مستقل جلو برود.\n\nاولویت ۲ — اصلاح کم‌پارامترِ خوانش اطمینان، موازی با انتخاب‌ها\nسه کنترل مشخص و محدود داشته باشیم: نگاشت فعلی gap به‌عنوان مرجع؛ کنترلِ بهبود هندسه/مقیاس کالیبراسیون همان gap؛ و افزودن یک ضریب زمان تصمیم عصبی به gap. تفاوت عددیِ برازش با اثر واقعیِ اضافه‌شدن زمان اشتباه نشود.\nضریب‌ها برای هر مسئله و TRAIN مربوط، میان تمام کلاس‌ها و نویزها مشترک باشند. از زمان واقعی انسانِ کنارگذاشته‌شده به‌عنوان ورودی پیش‌بینی استفاده نشود؛ زمان ورودی این خوانش، خروجی خود مدار است.\nHistogram matching کنترل باقی بماند. اگر خوانش gap+زمان سود معتبر نداشت، تنها یک کنترلِ قابلیت اعتماد/عدم‌قطعیت شواهد بررسی شود. آنتروپی و احتمال گزینهٔ برنده کنترل‌های رقیب‌اند؛ خودکار بهترین روش فرض نشوند. خوانش شواهد اولیه و پس از تصمیم فقط با فرضیهٔ تازه و شاهد زمانی؛ کنترل تأخیر سادهٔ بسته‌شده تکرار نشود.\nخروجی اصلی، خطای میانگین اطمینان کلاس×نویز باشد؛ اطمینان در پاسخ درست/غلط، رابطه با زمان و تصویر و توزیع گزارش‌ها نیز بررسی شوند. بهبود کالیبراسیون اطمینان، شکست انتخاب‌ها را پنهان نکند.\n\nاولویت ۳ — بهینه‌سازی مرحله‌ای خودِ ونگ، بر اساس محل شکست\nاگر شواهد مفیدند ولی انتخاب یا زمان نامناسب است، ابتدا ورودی و خوانش، سپس یک بلوک کوچک از پارامترهای حساس بازگشتی/مهاری/زمانی بررسی شود. پارامتر بیشتر فقط با بهبود اعتبارسنجی و حفظ انتخاب‌ها آزاد شود.\nجست‌وجوی جانشین یا بیزی فقط نامزد پیشنهاد کند؛ نتیجهٔ پذیرفتنی از مدار اسپایکی کامل تأیید شود. مطالعات منفیِ قبلی با همان هویت و تنظیم، دوباره گسترش نیابند. دو دورِ کمتر از ۵٪ بهبود معتبر، تغییر پرسش بر اساس گلوگاه را فعال کند.\nSNN، اتصال و مدار ابتدا ثابت بمانند مگر عامل مشخصِ همان آزمایش؛ هر تغییر، شناسه، کد، هش، کش و کنترل مستقل داشته باشد.\n\nاولویت ۴ — اصلاح اتصال یا بینایی فقط با شاهد\nاطلاعات Conv3، اطلاعاتی که اتصال منتقل می‌کند و شواهدی که پیش از تصمیم واقعاً به ونگ می‌رسد جدا سنجیده شوند. وجود اسپایک یا دقت بالای یک طبقه‌بند به‌تنهایی کافی نیست.\nاگر اتصال گلوگاه است، همان بخش با TRAIN مربوط اصلاح شود. اگر اطلاعات بینایی واقعاً از بین رفته، ابتدا نمایش و Conv3 و سپس، در صورت نیاز، آموزش نویزی STDP/R-STDP/surrogate gradients مقایسه شوند. تصاویر آموزشی نویزی فقط از TRAIN تصویری و با ثبت seed، ماسک و مسیر مستقل/تجمعی تولید شوند؛ تصاویر انسانی موجود تغییر نکنند.\nافزایش Conv1، تعداد نورون یا جمعیت انتخابی ۱۰۰۰تایی تنها پس از اثبات نیاز بررسی شود؛ لایهٔ چهارم خودکار اضافه نشود. آزمون‌های انجام‌شده و رویکردهای مشروط در صف حفظ شوند.\n\nاولویت ۵ — تأیید مدل منتخب و تحویل نهایی\nپس از انتخاب خانواده و تنظیم، یک هویت نهایی برای هر مسئله قفل شود. ابتدا تأیید محدود نامزدهای برتر، سپس حداقل ۱۰ تکرار عصبی واقعی روی همهٔ ۵۴۰/۷۲۰ تصویر برای همان هویت؛ تکرارهای مدل قدیمی فقط با تطابق کامل هویت قابل بازاستفاده‌اند.\nنگاشت‌های مختص fold، یک مدل نهایی واحد نیستند. انتخاب روش با اعتبارسنجی انجام شود؛ بازبرازش نهایی روی همهٔ ۲۰ نفر، بازسازی همین جمعیت نامیده شود. تأیید عصبی و بازبرازش گروهی با پیش‌بینی کنارگذاشته‌شده مخلوط نشوند.\nپلات‌های سایکومتریک، کرونومتریک، اطمینان، ماتریس پاسخ، بایاس، تساوی/بی‌تصمیمی و عدم‌قطعیت انسانی و عصبی جدا تحویل شوند؛ همهٔ کدها، وزن‌ها، پارامترها، کش‌ها، پیش‌بینی‌ها و لاگ‌های منتشرشده حفظ شوند.\n\nتقسیم شش حساب\n۱. yasharrshahir / personal: اجرای جاری کنترل چهارکلاسهٔ gain، بخش منبع تصویر؛ سپس تأیید چهارکلاسه.\n۲. ibrainbytes: اجرای جاری همان کنترل، بخش فرد؛ سپس دسته‌های مکمل و تکرارهای چهارکلاسه.\n۳. yasharrs: تأیید عصبی نامزد منتخب سه‌کلاسه، پس از قفل انتخاب TRAIN.\n۴. yshahir: دسته‌های مکمل و کنترل‌های جفت‌شدهٔ سه‌کلاسه، با seed/slot ثبت‌شده.\n۵. aahm18766: تکرارهای مستقل و برآورد عدم‌قطعیت نامزد واجد شرایط، متناسب با صف دو مسئله.\n۶. barekati77: کنترل‌های مستقل مدار و دسته‌های مکمل/تکرارهای مسئله‌ای که زودتر آماده است.\nنقش‌ها صف اولیه‌اند، نه ادعای شش اجرای فعال. چهار حساب آزاد بعد از آماده‌شدن ورودی معتبر کار می‌گیرند؛ همهٔ حساب‌ها پس از پایان نقش اولیه به صف مشترک برمی‌گردند. کار CPU روی CPU و حداکثر دو فرایند تک‌رشته‌ای انجام شود. برای پرکردن حساب‌ها، مطالعهٔ تکراری یا نامزدِ فاقد شاهد اجرا نشود.\n\nقواعد پذیرش و اعتبار\nهمان پنج fold منبع تصویر و پنج fold فرد و دامنه‌های اولیهٔ انسان–انسانِ حاصل از ۲۰۰ بازنمونه‌گیری TRAIN حفظ شوند. انتخاب اتصال، تنظیم مدار، مقیاس‌ها، خانوادهٔ خوانش و کالیبراسیون در TRAIN مربوط؛ بررسی مستقل TRAIN پیش از خواندن نتایج کنارگذاشته‌شده.\nانتخاب‌ها/دقت، میانگین DT، میانگین RT و میانگین اطمینان جداگانه باید معیارهای ثبت‌شده را بگذرانند و با مرجعِ همتای جریان/تکرار و کنترل بدون اطلاعات تصویر منصفانه مقایسه شوند. کاهش امتیاز کل، پایان Kaggle یا شبیه‌شدن یک هیستوگرام کافی نیست.\nاین پروژه اعتبارسنجی داخلیِ تطبیقی همان جمعیت است. حذف انتخابی مشاهده‌ها، تغییر پاسخ انسان، پاسخ/زمان/اطمینان ساختگی برای سکوت یا تساوی ممنوع. تفاوت سابقهٔ آموزش سه‌کلاسه و چهارکلاسه حفظ شود.\nزمان عصبی معادل مستقیم DT/RT یا مدت نمایش نیست. RT−DT و offset برازش‌شده زمان فیزیولوژیک شناسایی‌شده نیستند.\n\nاجرای بهینه و قابل‌ردیابی\nاحراز هویت، سهمیه، دسترسی خصوصی و CUDA واقعی برای اجرای دقیق هر حساب بررسی شود؛ سهمیه یا Running اثبات استفادهٔ GPU نیست. از دو GPU فقط با برابری سری/موازی، جداسازی مدارها و اندازه‌گیری واقعی استفاده شود.\nمدار اصلی ۲۰۰۰نورونی، ۲۰ مدار مستقل در هر دسته، dt=0.1ms، Euler، float64، NMDA، تأخیر و refractory حفظ شوند مگر تغییر ثبت‌شده و کنترل‌شده. احتمال طبقه‌بند ورودی ونگ نشود.\nکش و بستهٔ کد خصوصی بازاستفاده شوند. قبل از هر ارسال، نبود اجرای فعال/مبهمِ همسان و ظرفیت واقعی دیسک برای مجموع خروجی‌های جاری و برنامه‌ریزی‌شده با ذخیرهٔ ایمن بررسی شود. همهٔ فایل‌های منتشرشده دانلود و هش شوند؛ فقط نسخه‌های فیزیکیِ تکراریِ تأییدشده ادغام/پاک‌سازی شوند.\nسقف قراردادی قدیمی محاسبه برداشته شده است؛ سهمیه و محدودیت واقعی Kaggle برقرار است. هر تلاش، زمان‌سنج عملیاتی، ذخیرهٔ میانی و لاگ دارد و هزینه‌های قبلی حفظ می‌شوند. retry فنی فقط پس از علت‌یابی و اصلاح معتبر؛ نتیجهٔ علمی ضعیف، خطای فنی محسوب نشود.\nدادهٔ خام انسان و credential محلی بمانند. داشبورد هر شش حساب، اجرای دقیق، مرحله/دسته، سهمیهٔ زمان‌دار، تازگی نمونهٔ GPU، دانلود و وضعیت اعتبارسنجی را نشان دهد. کد، روش، شکست و نتیجه در changelog و Git ثبت شود.\nGoal فقط پس از پذیرش هر دو مسئله و تأیید هویت و پوشش نهایی کامل است؛ نتیجهٔ منفی یا ناتمام صریح گزارش شود و معیار موفقیت برای بهتر دیده‌شدن نتیجه تغییر نکند.\n",
   "scope": {
     "tasks": {
       "3class": {
@@ -181,12 +182,13 @@
     {
       "id": 3,
       "name": "اتصال، پاسخ ونگ و برازش انسانی",
-      "status": "active_choice_objective_and_native_transfer_alignment",
+      "status": "active_current_native_controls_parallel_confidence_readout",
       "actions": [
-        "The independently qualified K3head has the clearest current TRAIN support and an existing full-Wang run; its actual transfer must be checked before further tuning. Next:Exactv1terminal,allpublishedfilespreserved,independentnativeproofverified",
-        "Determine whether the actual circuit improves choices,DT,RT,confidence under unchanged margins; observer calibration cannot repair wrong choices. Next:Freeze independentTRAINobserverreview before held scoring;compare matchedreferenceR1/noimage",
-        "All4validK4sourcecontexts improve responseJSD while accuracy-matchingMAE worsens; this is not a zero-recall or Poisson-domain failure. Next:Register and test one justified objective/link control onTRAIN;unchangedCPUgate beforeGPU",
-        "Only tune sensitive decision parameters after distinguishing informative evidence from circuit/input/readout failure. Next:SmallTRAIN-onlyblock improves validation and protectschoices;retain actualspikingcontrols"
+        "K3 fit only4eligibleconditions x2confidencefamilies, reuse original28maps exactly, then independentTRAINselection before held comparisons.",
+        "K4 existing7200path single-factor quartergain bank, no duplicate submission; full preservation and native verification first.",
+        "Register matched gap-only geometry and nested gap+native-latency readouts; common coefficients across classes/noises.",
+        "Use original grouped outer folds and grouped innerTRAIN selection, matched reference/noimage/histogram controls; no actual held human times as inputs.",
+        "Guard old choices/time predictions; compare meanC, correct/error and timing/image relationships separately."
       ],
       "exit": "One controlled relevant improvement or explicit failure localization; no held-out/model-based deletion of human outcomes.",
       "evidence": {
@@ -202,23 +204,32 @@
         "sha256": "f70299e3fc3e05d251e3286d229b10eb08d7066c1163caffe76085f0fe11acc3"
       },
       "priority_order": [
-        "finish_preserve_verify_current_K3_native",
-        "matched_TRAIN_observers_and_held_human_comparison",
-        "fourclass_TRAIN_objective_alignment_diagnosis",
-        "failure_directed_Wang_input_readout_intrinsic_optimization"
-      ]
+        "finish_current_K3_contrast_and_K4_quarter_gain",
+        "confidence_geometry_then_gap_plus_native_latency"
+      ],
+      "latest_K4_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_LINK_HUMAN_REVIEW_20261102.json",
+        "sha256": "be3555032570dd451d4592a739b04c7cd756f6301ebd5aed064716b15c16554f"
+      },
+      "scope_clarification": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_LINK_SCOPE_CLARIFICATION_20261102.json",
+        "sha256": "65ccbea159fc3a2155ed805d0e51845840210458ceb02adab4d07ce2824e02df"
+      },
+      "latest_confidence_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CONFIDENCE_MULTICLASS_REVIEW_20261102.json",
+        "sha256": "93ab66b1b458b840ce5e4db9c3263cfc61e02a4abecc0c2a0edf51b74d190563"
+      }
     },
     {
       "id": 4,
       "name": "اصلاح مشروط بینایی یا ساختار",
-      "status": "conditional_on_localized_failure",
+      "status": "conditional_native_parameters_and_bottleneck_directed_visual_repair",
       "actions": [
-        "Follow WANG_OPTIMIZATION_STRATEGY_20261101.json for progressive native parameter freedom; do not interpret a flexible observation fit as optimized Wang dynamics.",
-        "Start with frozenSNN and full2000-neuronWang; dt0.1ms Euler float64 and validated nonlinearNMDA/delay/refractory remain controls.",
-        "Only if visualTRAIN layer audit locates weak information: one matched Conv3-first frozen/STDP/R-STDP/SG comparison; lower/all-layer or4classSG work conditional.",
-        "Only if clear evidence fails inWang: one small identifiable recurrent/readout change or same-evidence race/LCA diagnostic; full spiking verification required.",
-        "Keep temporalbridges,pooling,sharedvariability,postdecisionconfidence,motor/subjectstate andnoiseholdout as ordered triggered backlog.",
-        "Defer Conv1width4→16,4000-totalneurons and1000/selective-population; no fourthconv or unbudgeted structural study."
+        "Small identifiable input/readout block, then intrinsic parameters only when justified.",
+        "Reuse rejected historical branches as negative evidence; no expanded unchanged grids.",
+        "Only actual full-spiking outcomes confirm suggested surrogate/Bayesian-search candidates.",
+        "Separate Conv3 information, connector information and evidence available before commitment.",
+        "Conv3/noisySTDP/RSTDP/SG/lowerlayers/structural changes only on demonstrated bottleneck, with lawful TRAIN scope and independent identity."
       ],
       "exit": "Matched behavioral validation benefit identifies a component change; visual accuracy alone is insufficient."
     },
@@ -227,10 +238,9 @@
       "name": "تأیید هویت نهایی و بازبرازش گروهی",
       "status": "pending_selected_identity",
       "actions": [
-        "Lock one final identity/task; verify full540/720 presented noisy stimuli with>=10 actual independent native repetitions for that same identity, forecasting disk/time before any new run.",
-        "Reuse existing fullR10 only if every relevantSNN/bridge/circuit/input/readoutidentity matches; historical fullcoverage is not currenttrained confirmation.",
-        "Refit selected observation/calibration on all20 subjects after selection; keep pooled reconstruction distinct from cross-validation and independent-population claims.",
-        "Deliver primarypsychometric/chronometric/confidence/confusionplots, separate human/neural uncertainty, secondarymechanisticlimitations, allstates/caches/code/logs/hashes."
+        "Limited native confirmation before R10; distribute eligible disjoint tasks across six accounts.",
+        "At least10actual independent native repeats for every540/720stimulus under a single finalidentity/task.",
+        "All20grouprefit reconstruction remains separate from original grouped internal validation and fresh-population claims."
       ],
       "exit": "Both tasks separately pass all registered primary endpoints and selected-model coverage; otherwise deliver explicit best valid/incomplete result. No manuscript preparation."
     }
@@ -239,33 +249,65 @@
     "gpu_accounts": [
       {
         "account": "yasharrs",
-        "initial_role": "Three-class temporal-bridge and decision experiments"
+        "profile": "yasharrs",
+        "gpu_hours_remaining_snapshot": 16.931916666666666,
+        "authenticated": true,
+        "role": "K3 selected native confirmation",
+        "current_status": "Ready after TRAIN selection"
       },
       {
         "account": "yasharrshahir",
         "profile": "personal",
-        "initial_role": "Four-class temporal-bridge and decision experiments"
+        "gpu_hours_remaining_snapshot": 16.374215084166668,
+        "authenticated": true,
+        "role": "K4 source-quartergain then K4 confirmation",
+        "current_status": "RUNNING exactv1"
       },
       {
         "account": "yshahir",
-        "initial_role": "Matched temporal/volatility controls and movement/readout verification when actual neural simulation is needed"
+        "profile": "yshahir",
+        "gpu_hours_remaining_snapshot": 18.003329444444443,
+        "authenticated": true,
+        "role": "K3 complementary paired batches and controls",
+        "current_status": "Ready after TRAIN selection"
       },
       {
         "account": "aahm18766",
-        "initial_role": "Layerwise/feature audit and conditional matched SNN training"
+        "profile": "aahm18766",
+        "gpu_hours_remaining_snapshot": 21.881464166666664,
+        "authenticated": true,
+        "role": "Independent repeats and neural uncertainty for eligible task",
+        "current_status": "Dependency ready queue"
       },
       {
         "account": "ibrainbytes",
-        "initial_role": "Independent native repeats and replication controls; suitable race/LCA/motor/calibration work runs on CPU"
+        "profile": "ibrainbytes",
+        "gpu_hours_remaining_snapshot": 21.04801162638889,
+        "authenticated": true,
+        "role": "K4 subject-quartergain then complementary repeats",
+        "current_status": "RUNNING exactv1"
+      },
+      {
+        "account": "barekati77",
+        "profile": "barekati77",
+        "gpu_hours_remaining_snapshot": 29.98622111111111,
+        "authenticated": true,
+        "role": "Independent circuit controls and whichever task qualifies first",
+        "current_status": "Dependency ready queue"
       }
     ],
-    "scheduling": "Dependency-driven native simulation across authorized accounts; prior contractual GPU account/notebook time caps removed by latest user instruction. Preserve all costs and actual platform limits.",
-    "backup_account": "thisisyrs; not one of the five research GPU slots",
+    "scheduling": "At most one planned scientific notebook per account initially; disjoint condition/repeat/image shards; no duplicate active or ambiguous submission. Any available account can take the next eligible shard.",
+    "backup_account": "thisisyrs; outside the six GPU research slots",
     "qualification": "Verify actual CUDA and tools for the exact submitted job; account verification or quota is not proof of GPU access.",
     "efficiency": "GPU for SNN/fullWang native simulation; cache reuse and CPU single-thread subprocesses for suitable fitting. Do not reserve idle GPUs for CPU-only sklearn work.",
     "batching": "20 independent2000-neuron replicas; verified isolation and native GPU telemetry. Only adopt multiple devices after serial/concurrent parity and actual-input replay checks.",
-    "dashboard": "All five accounts, exact ref/version, current stage/condition/batch, budget remaining, actual fresh GPU sample age and artifact/validation status. Show unavailable readings as unavailable.",
-    "privacy": "No raw human trial table or credentials in Kaggle payloads, logs or repository."
+    "dashboard": "All six research accounts plus explicit backup profile; exactref/version,stage/batches,quota snapshot age,fresh actualGPU sample age,artifact/verification status.",
+    "privacy": "No raw human trial table or credentials in Kaggle payloads, logs or repository.",
+    "account_count": 6,
+    "allocation": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SIX_ACCOUNT_ALLOCATION_20261102_v27.json",
+      "sha256": "5df19b3c9c42d9aa90f4ed6245a3b4a1bcd368bdd3d71e8188a4210581dec7f0"
+    }
   },
   "budgets": {
     "new_budget_created": false,
@@ -279,8 +321,8 @@
     "approval_sha256": "519cb8336f7ae2c7b3cc6de15cd2d46289bca9f2b9e75b62b0f4769785b48def",
     "snapshot_policy": "Recompute from actual common ledgers before scheduling. Definition of a new Goal, family, timestamp or account role does not reset costs.",
     "exhaustion": "Only actual Kaggle quota/runtime/resource constraints apply; prior costs remain auditable, not reset.",
-    "submissions_this_turn": 2,
-    "execution_status": "CurrentK3nativeandmatchedhumancomparisonreviewed;notaccepted.Fullypreserved780filesand2160paths.All28TRAINobserversconverged. Nextfailure-directedchoicealignmentcontrol.",
+    "submissions_this_turn": 0,
+    "execution_status": "Newv27 user-authorized continuation; nativeK3contrast verified, K4quartergain running, confidence diagnostic reviewed; no accepted humanfit.",
     "retained_cost_ledger_sha256": "c572afe9495e9a5ae229feb9a86851779b813e7d52f9ee83142dfce5875a2c4e",
     "snapshot_source_workspace_relative": "work/pooled_human_fit_20261101/phase1_coverage/audit_02.json",
     "new_fit_costs_evidence": {
@@ -302,28 +344,19 @@
       "sha256": "a3127388675619b434170ebab0f71c1fe7b6d05b98e3e7fab7984fe062d1b5d4"
     },
     "platform_notebook_limit_seconds": 43200,
-    "local_remaining_after_staged_review_seconds": {
-      "3class": 210.46866509999745,
-      "4class": 223.53553270002885
-    },
     "latest_retained_gpu_costs": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_background_drive_01.json",
       "sha256": "1d1f73d2daada432fe15f9ea8a3151790052fd2f363b8986df6cea5cab9b9cd0"
     },
-    "latest_local_retained_seconds": {
-      "3class": 94.718665100012,
-      "4class": 47.87953270004073
-    },
     "automatic_technical_retries_authorized": true,
-    "local_fit_retry_policy": "Any technical numerical replacement must use a genuinely unspent carried allowance and retain35s/task final reserve; authorization does not reset or increase budgets.",
     "local_numerical_cap_seconds_per_task": null,
     "local_fitting_authorization": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOCAL_FITTING_AUTHORIZATION_20261102.json",
       "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
     },
     "latest_local_actual_fit_ledger": {
-      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_fit_01\\outer_ledger.json",
-      "sha256": "b99331bf61c961c47d69879dbbea390b83b479462627f5997a24685980085784"
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CONFIDENCE_MULTICLASS_REVIEW_20261102.json",
+      "sha256": "93ab66b1b458b840ce5e4db9c3263cfc61e02a4abecc0c2a0edf51b74d190563"
     },
     "historical_snapshots_before_cap_removal": {
       "local_fit_remaining_snapshot_seconds": {
@@ -334,7 +367,19 @@
         "3class": 218.98466509998616,
         "4class": 240.58253270002024
       }
-    }
+    },
+    "historical_numeric_limits_not_current_authority": {
+      "local_remaining_after_staged_review_seconds": {
+        "3class": 210.46866509999745,
+        "4class": 223.53553270002885
+      },
+      "latest_local_retained_seconds": {
+        "3class": 94.718665100012,
+        "4class": 47.87953270004073
+      },
+      "local_fit_retry_policy": "Any technical numerical replacement must use a genuinely unspent carried allowance and retain35s/task final reserve; authorization does not reset or increase budgets."
+    },
+    "local_fit_retry_policy": "No separate numerical ceiling; keep per-attempt watchdogs, all failed costs, convergence/start guards and maximum2single-thread processes."
   },
   "provenance_and_records": {
     "immutable": "Each intervention has independent protocol, code/checkpoint/threshold/connector hashes, caches, manifests and outputs.",
@@ -344,9 +389,9 @@
     "restart": "After interruption validate exact source/version and resume hashes before reusing outputs.",
     "preprocessing": "Preserve immutable originals and per-row/per-endpoint correction/exclusion reasons, pipeline version, train-only learned rules, hashes and sensitivity comparisons."
   },
-  "next_action": "Current K4 native two-shard comparison is running; verify actual CUDA and native paths before matched human observer fitting. Prepare the distinct registered K3 human-head contrast control when storage/quota preflight permits.",
-  "revision": 25,
-  "revision_date": "2026-11-02T10:31:21.958112+00:00",
+  "next_action": "Complete K3 eligible TRAIN observer preparation/calibration and independent selection while existing K4 quartergain jobs continue; implement one matched gap-plus-neural-latency confidence control locally.",
+  "revision": 27,
+  "revision_date": "2026-11-02",
   "supersedes": {
     "revision": 5,
     "sha256": "d3c536a0a347f4f7f13026f7560bb650d8484bd9d16df11313335514dbee4827",
@@ -384,9 +429,17 @@
       "sha256": "dbe175fe1016dcfcfb36444fc74a2743db7a4d8eb6e9751fd15be1191baffc9a"
     },
     "current_experiment_guard": "Existing compression native comparison and all4bound numericalcontroller sources remainunchanged; thisauditneitherselectsnewparametersnorchangesacceptance.",
-    "next_conditional_candidate": "Aftervalidnativepaths,oneTRAIN-supportedgap-plus-neurallatencyconfidencecontrolwithmatchedcalibration;do notassumelateconfidencehelpsorcallneuralLhumanRT."
+    "next_conditional_candidate": "One explicit gap-only calibration-geometry control and nested gap-plus-native-latency readout, supported by independent ownTRAIN audit; not fitted yet.",
+    "latest_TRAIN_timing_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\confidence_gap_latency_TRAIN_review_01\\review.json",
+      "sha256": "ef629fb10ec6ba1f3439cb462109f28663c5fd854d5eb38b50383cb9d6647526"
+    },
+    "methods_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CONFIDENCE_MULTICLASS_REVIEW_20261102.json",
+      "sha256": "93ab66b1b458b840ce5e4db9c3263cfc61e02a4abecc0c2a0edf51b74d190563"
+    }
   },
-  "revision_summary": "FreshGoalcreatedafteruserclearedoldone;actualappAPIactive. Evidence-rankedexecution:finishcurrentK3native,matchedhumancomparison,K4objectivealignmentdiagnosis,conditionalstagedWangandvision,finalsingleidentityR10. Originalendpoints/cohort/protocol/marginsunchanged.",
+  "revision_summary": "Complete current paired input controls and prioritize a matched low-parameter time-aware confidence readout; six dependency-scheduled GPU accounts, no redundant reruns or relaxed success.",
   "research_questions": [
     "Does the temporal form of spike evidence, rather than only image classification accuracy, account for choice/time differences?",
     "Does confidence depend on uncertainty-normalized evidence beyond a monotone marginal calibration?",
@@ -442,8 +495,8 @@
     "not_scope_creep": "New participant recruitment or task data collection is optional and separately authorized, not a mandatory condition silently added to the existing25200-observation target.",
     "scheduling": "Behavioral-noise holdout and new prospective data are conditional/deferred robustness controls, not prerequisites that force this turn into an exhaustive study."
   },
-  "readable_definition": "research/HUMAN_FIT_GOAL_FINAL_FA.txt",
-  "readable_definition_sha256": "68ee91947bd315c9fbc68c7ae165ce99d4ac212e85571945f82670125e472022",
+  "readable_definition": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261102_v27_FA.txt",
+  "readable_definition_sha256": "4dad5750dc13003c18d31ab526870295e89f5a0689acfe14b622985c5507523a",
   "out_of_scope": [
     "Manuscript drafting, journal selection, submission preparation and article formatting.",
     "Automatic external publication, sharing private raw human data or contacting journals/collaborators.",
@@ -604,7 +657,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_05.json",
     "sha256": "e4262a6de0e0586af138af2616a4b4879d1bc6183a0d7aa4a3130bc05c44ec19"
   },
-  "updated_at": "2026-11-02T12:15:38.966251+00:00",
+  "updated_at": "2026-11-02T14:51:03.499975+00:00",
   "input_variability_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_VARIABILITY_REVIEW_20261102.json",
     "sha256": "e1b00f0a2aaad2d48c849ac6a2053529c2de926768ac9772daf9cde9d9052270"
@@ -783,16 +836,15 @@
     "sha256": "52b4c3dc63a55a413062beb5e9eef700c4ac18098c85bb9e0392bb8d1924d930"
   },
   "current_stage_priority_order": [
-    "actual_K4_native_transfer_of_verified_link_heads",
-    "K3_newhumanhead_fixed_total_drive_contrast",
-    "matched_TRAIN_observers_and_separate_held_endpoints",
-    "small_justified_Wang_input_readout_intrinsic_block",
-    "visual_retraining_if_information_bottleneck",
-    "single_identity_actual_R10_all20_group_refit"
+    "finish_current_K3_contrast_and_K4_quarter_gain",
+    "confidence_geometry_then_gap_plus_native_latency",
+    "failure_directed_progressive_native_Wang_optimization",
+    "bridge_or_visual_repair_only_at_demonstrated_bottleneck",
+    "lock_identity_confirm_R10_refit_all20_and_deliver"
   ],
   "readable_versioned_copy": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261102_v25_FA.txt",
-    "sha256": "9cea3f9c86927ad723afc6d1c4302583bf2dc929f839946b4dfb66a7c2095237"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261102_v27_FA.txt",
+    "sha256": "4dad5750dc13003c18d31ab526870295e89f5a0689acfe14b622985c5507523a"
   },
   "latest_human_bridge_execution": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_EXECUTION_20261102.json",
@@ -812,8 +864,8 @@
     "sha256": "f374130f08465f053f69c88194aad3c8decf60834d1b9e262b4eb579ba04c7db"
   },
   "priority_queue": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_PRIORITY_QUEUE_20261102_v25.json",
-    "sha256": "eef65998a7baa6c56dace4dcd43d7c685b1a737da9aed00dda3e4e75418ef3d8"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_PRIORITY_QUEUE_20261102_v27.json",
+    "sha256": "8ea721242393294ec440a64ba19e5a0a25785792048ab9a602cf6734709010ed"
   },
   "historical_records_policy": "Revision-specificolderexecution/budget/failurefieldsremainprovenance;currentauthorityisrevision25priorityqueue,currentexecutionandexplicituserauthorizations.Historicalnumericalceilingsarenotcurrentlimits.",
   "human_bridge_native_human_review": {
@@ -824,7 +876,10 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_NATIVE_CONTRAST_CONTROL_20261102.json",
     "sha256": "e1cec44d9d0f72c630f10fb0332939cb2df0d9bcca134fedd35b6956672762c0"
   },
-  "readable_current_copy": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261102_v25_CURRENT_FA.txt",
+  "readable_current_copy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_FINAL_FA.txt",
+    "sha256": "4a329e88882c3631b7becc884374fe80dac677172a6c268b5e50d4f2cdb0125f"
+  },
   "human_native_link_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_NATIVE_LINK_REVIEW_20261102.json",
     "sha256": "3d91272126e162e936e94f5e07af5e6b41aed9254662b1ac30f7048aa9495bf7"
@@ -837,5 +892,52 @@
   "K3_human_head_contrast_preparation": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_HEAD_CONTRAST_PREPARATION_20261102.json",
     "sha256": "3c0a0ecfbe2c885afcdeca8e65115e91ca1828d5aabe3c3843370d1076b94bb7"
+  },
+  "supersedes_revision25_snapshot": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261102_v25_before26.json",
+    "sha256": "fbf8dbd166191c9e3f242a0df1dfba85a9bee188553bf409c77036c9e3c08bce"
+  },
+  "revision26_evidence": {
+    "K4_native_human_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_LINK_HUMAN_REVIEW_20261102.json",
+      "sha256": "be3555032570dd451d4592a739b04c7cd756f6301ebd5aed064716b15c16554f"
+    },
+    "K4_scope_discrepancy": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_LINK_SCOPE_CLARIFICATION_20261102.json",
+      "sha256": "65ccbea159fc3a2155ed805d0e51845840210458ceb02adab4d07ce2824e02df"
+    },
+    "K4_TRAIN_timing": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_head_timing_audit_01.json",
+      "sha256": "b827b0a1595f7a730bbdf7505d80853b1fe29d0b9280178539531d481f42d437"
+    },
+    "closed_late_gate": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_link_late_gate_control_01\\result.json",
+      "sha256": "32f65822508779646cf45cca755dc633dcc096be08048ea589e1b86b0c1ca85a"
+    },
+    "next_registered_gain_control": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_LINK_QUARTER_GAIN_CONTROL_20261102.json",
+      "sha256": "0c1137ab7f8b934325b0b0351ebb66ea11011d7fe65ccb0983e2680d944a91f8"
+    },
+    "goal_success_criteria_changed": false,
+    "all_original25200rows_retained": true
+  },
+  "current_stage_priority_order_fa": [
+    "1 finish_current_K3_contrast_and_K4_quarter_gain",
+    "2 confidence_geometry_then_gap_plus_native_latency",
+    "3 failure_directed_progressive_native_Wang_optimization",
+    "4 bridge_or_visual_repair_only_at_demonstrated_bottleneck",
+    "5 lock_identity_confirm_R10_refit_all20_and_deliver"
+  ],
+  "supersedes_revision26_snapshot": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\goal_before_revision27\\HUMAN_FIT_GOAL_20261101.json",
+    "sha256": "afcd6123a61e7c6dd11e2162abae1056d1925aafafa3ea8a80d03f919e1e0bde"
+  },
+  "latest_confidence_methods_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CONFIDENCE_MULTICLASS_REVIEW_20261102.json",
+    "sha256": "93ab66b1b458b840ce5e4db9c3263cfc61e02a4abecc0c2a0edf51b74d190563"
+  },
+  "six_account_allocation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SIX_ACCOUNT_ALLOCATION_20261102_v27.json",
+    "sha256": "5df19b3c9c42d9aa90f4ed6245a3b4a1bcd368bdd3d71e8188a4210581dec7f0"
   }
 }

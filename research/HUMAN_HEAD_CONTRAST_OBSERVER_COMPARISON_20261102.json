@@ -1,0 +1,79 @@
+{
+  "schema": "registered_four_qualified_K3_contrast_observers_v1",
+  "registered_at": "2026-11-02T14:54:31.293933+00:00",
+  "goal_revision": 27,
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-human-head-contrast-20261102t125721z\\verified_01\\comparison.json",
+    "sha256": "2aa47626afc6e514ae5df247c72dc8dee44e9190efaae6bfd1e2078b09c1503a"
+  },
+  "TRAIN_guard": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_head_contrast_TRAIN_guard_01.json",
+    "sha256": "1c20b02f933ecc54939e71cb9e813f82688ff440ab0a07dcc6021a7dab6df41b"
+  },
+  "baseline_native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-human-bridge-20261102t094400z\\verified_01\\comparison.json",
+    "sha256": "d9e77bf05b002a89f0222bf5cb5f73c2d40cca6a75e8a4556ba4a2b80a64206e"
+  },
+  "baseline_observer_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_OBSERVER_COMPARISON_20261102.json",
+    "sha256": "0a4aa71f6d4076128ee759865bf205ee4cc450de10ad85dacde9a2cff6e682d2"
+  },
+  "baseline_observer_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_observers_01\\outer_ledger.json",
+    "sha256": "75d8586e66b800006d89b1437cae9f0a358da92091ad352bb3fcaeb1b4b427e1"
+  },
+  "baseline_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_observers_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "ef469d438befbb2e9db4a8d15c24a523d1d80e0b0c6e13228080d979d7e6f7b7"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CONFIDENCE_MULTICLASS_REVIEW_20261102.json",
+    "sha256": "93ab66b1b458b840ce5e4db9c3263cfc61e02a4abecc0c2a0edf51b74d190563"
+  },
+  "source_sha256": {
+    "tools/fit_human_contrast_cases.py": "5f1bdd3064e58b0cedb9cda20ec3660e5d802a532f50f96f06df6247419d0c03",
+    "behavioral/research/human_native_comparison.py": "338ede4713123205b9536c70fb49bdc8907bc2c0a0cd30472cbf8a7cd8f80f68",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/research/pooled_confidence_support.py": "de247a0e38d5198701d00d7dba7a839c87cdd2160f8699f18c9e845426d9c2ab",
+    "behavioral/pilot/observation.py": "e7d7645634d473482e4e61bf6068f454fb1b079ff3a3e31dc21bcdc1d18b1b42",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450"
+  },
+  "expected_cases": [
+    "source_0_c0p5",
+    "source_0_c0p25",
+    "source_2_c0p5",
+    "source_2_c0p25"
+  ],
+  "per_fit_watchdog_seconds": {
+    "histogram": 10.0,
+    "parametric": 120.0
+  },
+  "output_forecast_bytes": 16777216,
+  "remaining_remote_output_forecast_bytes": 804762447,
+  "save_reserve_bytes": 536870912,
+  "max_processes": 2,
+  "threads_per_process": 1,
+  "worker_operational_watchdog_seconds": 600,
+  "primary_confidence": "parametric",
+  "secondary_confidence": "histogram",
+  "selection": "After independentTRAIN calibration review, minimize original ownTRAIN jointscore only among c1 plus conditions passing both registered native-choice guards. Preferc1 within1e-12tie; amongnewties preferclosertoc1. One contrast/context is locked for bothconfidencefamilies. Source3/subject4stayc1; sixothercontextsreusevisualreference. No held model selection.",
+  "existing_reference_or_c1_observers_refitted": false,
+  "TRAIN_review_required_before_held": true,
+  "comparison_arms": [
+    "matched_visual_reference_R1",
+    "old_c1_human_head_pipeline_R1",
+    "TRAIN_selected_contrast_pipeline_R1",
+    "no_image_control"
+  ],
+  "invalid_calibration_policy": "Preserve/exclude nonconverged fits. Invalidprimarycannotselectcontrast; do not synthesize accuracy or reports. Invalidsecondaryisnotreplacedwitha different neuralidentity.",
+  "new_SNN_training": false,
+  "new_native_jobs": false,
+  "raw_human_upload": false,
+  "final_R10_confirmation": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

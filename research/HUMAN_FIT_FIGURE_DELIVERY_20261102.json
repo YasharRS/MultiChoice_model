@@ -1,0 +1,88 @@
+{
+  "schema": "human_fit_figure_delivery_v1",
+  "status": "exported_and_visually_reviewed",
+  "updated_at": "2026-11-02T14:21:45.756424+00:00",
+  "scientific_goal_revision": 26,
+  "manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_fit_progress_figures_20261102_01\\manifest.json",
+    "sha256": "903f6f92a12e0be68a6533ca75ae5339c2a06c99de7224b59d7af2c5d1a67663"
+  },
+  "export_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\export_human_fit_progress_figures.py",
+    "sha256": "50bde08c05ef0897573fa723a6e43f30caf25f447d38bacc700da17ff7e6754a"
+  },
+  "archive": {
+    "path": "C:\\Users\\YRS\\Downloads\\human_fit_progress_20261102.zip",
+    "sha256": "f904ca96bcf123591292661463e6a4eafb43d4d7ebc06161aca939c0057f922d",
+    "bytes": 1638821
+  },
+  "figures": [
+    {
+      "name": "01_recent_fit_curves",
+      "title": "منحنی‌های فیت فعلی",
+      "caption": "دقت، DT، RT و اطمینان؛ مرجع و اتصال انسانی با تکرار عصبی یکسان و کنترلِ فقط‌نویز. نقاط، میانگین‌اند و نوار عدم‌قطعیت R1 نمایش داده نشده است."
+    },
+    {
+      "name": "02_response_matrices",
+      "title": "ماتریس‌های پاسخ و خطا",
+      "caption": "سطر: کلاس واقعی؛ ستون: پاسخ. درصدها شامل تساوی و بی‌تصمیمی‌اند؛ صرف نزدیک‌بودن دقت کل کافی نیست."
+    },
+    {
+      "name": "03_class_response_bias",
+      "title": "بایاس پاسخ به کلاس‌ها",
+      "caption": "فراوانی پاسخ مدل را با انسان مقایسه می‌کند؛ هدف، برابرکردن اجباری تعداد پاسخ کلاس‌ها نیست."
+    },
+    {
+      "name": "04_fit_acceptance_margins",
+      "title": "معیار پذیرش هر مؤلفه",
+      "caption": "مقادیر بالاتر از ۱ از دامنهٔ اولیهٔ تغییرپذیری انسان–انسان بیرون‌اند. بخش منبع تصویر و بخش فرد جدا گزارش شده‌اند."
+    },
+    {
+      "name": "05_class_noise_residuals",
+      "title": "خطا به تفکیک کلاس و نویز",
+      "caption": "قرمز: پیش‌بینی بالاتر از انسان؛ آبی: پایین‌تر. واحد دقت درصد-نقطه، زمان میلی‌ثانیه و اطمینان نقطه است."
+    },
+    {
+      "name": "06_confidence_time_relationships",
+      "title": "رابطهٔ اطمینان با زمان",
+      "caption": "رابطهٔ میانگین‌های کلاس×نویز را نشان می‌دهد؛ این نمودار همبستگی سطح تک‌آزمایش یا قانون فیت‌شدهٔ RT→اطمینان نیست."
+    },
+    {
+      "name": "07_reference_R10_uncertainty",
+      "title": "عدم‌قطعیت عصبی مرجع ده‌تکراری",
+      "caption": "بازهٔ عصبی از تحلیل قبلیِ مرجع R10 بازاستفاده شده؛ عدم‌قطعیت انسان یا پارامترها و عدم‌قطعیت مدل‌های جدید R1 نیست."
+    }
+  ],
+  "visual_review": {
+    "all_seven_PNGs_inspected": true,
+    "labels_and_legends_readable": true,
+    "no_plotted_values_clipped": true,
+    "R1_and_historical_R10_uncertainty_scopes_separate": true,
+    "row_denominators_keep_ties_and_missing_choices": true,
+    "focused_shared_time_axes_explicit": true
+  },
+  "verification": {
+    "all_18_payload_hashes_verified": true,
+    "ZIP_CRC_and_19_members_verified": true,
+    "source_reviews_bound_by_SHA256": true
+  },
+  "new_fits": 0,
+  "new_neural_simulations": 0,
+  "new_bootstraps": 0,
+  "raw_subject_rows_exported": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "excluded_pending_results": [
+    "K3 human-head contrast: native bank verified, four conditions TRAIN-qualified, observation calibration and held comparison pending",
+    "K4 single quarter-gain: exact-v1 native notebooks running, no human results yet"
+  ],
+  "interpretation": [
+    "Mean times can be close while class-conditional choice errors and confidence-by-noise still fail.",
+    "K3 horse response frequency is 47.2% versus human36.4% (matched reference50.9%).",
+    "K4 new-head meanDT/RT errors improve, but choices and confidence worsen versus matched reference."
+  ],
+  "scientific_scope_note": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_LINK_SCOPE_CLARIFICATION_20261102.json",
+    "sha256": "65ccbea159fc3a2155ed805d0e51845840210458ceb02adab4d07ce2824e02df"
+  }
+}

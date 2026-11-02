@@ -1,0 +1,83 @@
+{
+  "schema": "multiclass_confidence_evidence_review_v1",
+  "recorded_at": "2026-11-02T14:51:03.499975+00:00",
+  "status": "reviewed_TRAIN_diagnostic_not_a_new_fit",
+  "TRAIN_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\confidence_gap_latency_TRAIN_audit_01\\report.json",
+    "sha256": "c9c706045f3f9682d8053d43ddaf73ecdcbe6b0f76909ed50c45e9bf09b6f859"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\confidence_gap_latency_TRAIN_review_01\\review.json",
+    "sha256": "ef629fb10ec6ba1f3439cb462109f28663c5fd854d5eb38b50383cb9d6647526"
+  },
+  "summary": {
+    "3class": {
+      "source_contexts": 5,
+      "negative_neural_latency_association_contexts": 5,
+      "median_C_log_gap_spearman": 0.6214285714285712,
+      "median_C_log_neural_latency_spearman": -0.7214285714285712,
+      "median_human_noise_C_change": -30.67287064018126,
+      "median_model_noise_C_change": -2.939037887921657,
+      "TRAIN_support_for_registered_latency_control": true
+    },
+    "4class": {
+      "source_contexts": 5,
+      "negative_neural_latency_association_contexts": 5,
+      "median_C_log_gap_spearman": 0.3924812030075188,
+      "median_C_log_neural_latency_spearman": -0.7473684210526315,
+      "median_human_noise_C_change": -24.163335905999908,
+      "median_model_noise_C_change": -2.5956472239592756,
+      "TRAIN_support_for_registered_latency_control": true
+    }
+  },
+  "papers": [
+    {
+      "authors": "Li and Ma",
+      "year": 2020,
+      "doi": "10.1038/s41467-020-15581-6",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7181620/",
+      "finding": "Top-two posterior difference outperformed maximum-posterior and entropy in their three-choice experiments; a rate gap is not automatically a posterior gap."
+    },
+    {
+      "authors": "Kiani, Corthell and Shadlen",
+      "year": 2014,
+      "doi": "10.1016/j.neuron.2014.12.015",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25521381/",
+      "finding": "Evidence and elapsed decision time both informed confidence; binary-task evidence does not by itself validate a multiclass extension."
+    },
+    {
+      "authors": "Calder-Travis et al.",
+      "year": 2024,
+      "doi": "10.1037/rev0000472",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7617410/",
+      "finding": "A time-dependent Bayesian readout of accumulated evidence motivates a limited latency control rather than an automatic neural mechanism claim."
+    },
+    {
+      "authors": "Le Denmat, Verguts and Desender",
+      "year": 2024,
+      "doi": "10.1371/journal.pcbi.1012273",
+      "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1012273",
+      "finding": "Binary DDM-based low-dimensional confidence separates reliability weighting and general bias; multi-choice adaptation requires validation."
+    },
+    {
+      "authors": "Miyoshi and Sakamoto",
+      "year": 2025,
+      "doi": "10.1037/xge0001809",
+      "url": "https://doi.org/10.1037/xge0001809",
+      "finding": "Registered three-choice study motivates early and immediate postdecision evidence windows; our failed delayed-gap control is not to be repeated unchanged."
+    }
+  ],
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "new_bootstraps": 0,
+  "held_outcomes_used": false,
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_head_contrast_TRAIN_guard_01.json",
+    "sha256": "1c20b02f933ecc54939e71cb9e813f82688ff440ab0a07dcc6021a7dab6df41b"
+  },
+  "new_actual_process_seconds": {
+    "diagnostic": 7.578125,
+    "independent_review": 6.421875
+  },
+  "all_prior_costs_retained": true
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "registered_new_K4_head_late_gate_TRAIN_control_v1",
+  "registered_at": "2026-11-02T13:34:02.641808+00:00",
+  "task": "4class",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-link-20261102t115055z\\verified_01\\comparison.json",
+    "sha256": "9e3316fb7618902633eb23f06c96703f816f13d2f17422c5fe507235f20e129c"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "observer_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_LINK_OBSERVER_COMPARISON_20261102.json",
+    "sha256": "0ac9e1a52243d2938d398ed62ddb5d089f474ff7d2f830be72c004a6888458b3"
+  },
+  "TRAIN_trigger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_head_timing_audit_01.json",
+    "sha256": "b827b0a1595f7a730bbdf7505d80853b1fe29d0b9280178539531d481f42d437"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_head_timing_audit_01.json",
+    "sha256": "b827b0a1595f7a730bbdf7505d80853b1fe29d0b9280178539531d481f42d437"
+  },
+  "scope_clarification": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_LINK_SCOPE_CLARIFICATION_20261102.json",
+    "sha256": "65ccbea159fc3a2155ed805d0e51845840210458ceb02adab4d07ce2824e02df"
+  },
+  "hypothesis": "ActualTRAINmedian human-head commitments~0.204s while~85percentofinputexposure arrivesaftercommitment; testonegateaftertheentire1000msinput frompreservedspikes beforechanginggain/SNN.",
+  "native_runs": [
+    "20261031t201300z-current-r10-20261101t213001z",
+    "20261031t201300z-native-link-20261102t115055z"
+  ],
+  "old_policy": {
+    "rule": "gated_sustained_same_winner",
+    "threshold_hz": 20.0,
+    "margin_hz": 0.0,
+    "dwell_ms": 50.0,
+    "gate_fraction": 0.0
+  },
+  "new_policy": {
+    "rule": "gated_sustained_same_winner",
+    "threshold_hz": 20.0,
+    "margin_hz": 0.0,
+    "dwell_ms": 50.0,
+    "gate_fraction": 1.0
+  },
+  "selection": "OriginalownTRAINonly. Equalgate0/gate1freedomforpairedvisualreferenceandhumanheads. Requirevalidbackground/preferredcontrols,BA>chance,everyclasspositive,>=80percentunique,nonworseJSDANDaccuracyMAE,>=5percentrelativechoice-scoregainin>=3of5fixedinnerSourceblocks. Newheadgate1mustalsopassagainstitsownheadgate0;prefercachedgate0/referenceonties. Neverselectusingheldhuman.",
+  "stopping": "If no sourcegate1head/reference qualifies,closefixedlate-gatecontrol without wideningtime/thresholdgrid orclaimingtechnicalfailure. This isnewhead/readoutquestion,notthererunofclosedoldvisualtemporalstudies.",
+  "derived_views_are_not_new_independent_native_repeats": true,
+  "new_GPU_jobs": 0,
+  "new_observer_fits": 0,
+  "held_human_evaluation_allowed": false,
+  "source_sha256": {
+    "tools/screen_native_link_late_gate.py": "c1c255d23dfa42f36d0604cf44dee131ab7c34629a45837813968004f7dcbb53",
+    "tools/audit_native_link_human_result.py": "e31f93aa2a1040553ff7ab9b9a83d789a05c0a7f61f7ddf395f3bf368bd76a52",
+    "tools/derive_lower_readout_views.py": "dd4ec77bc0e020bdbeaf458e75dc41f2585d5f42666afd14d6fba0b1431de95e",
+    "tools/screen_collapsing_readout.py": "d55c087759d3946876df62775347fc8c8e9ff898f7b3a081f184eb062ed57906",
+    "behavioral/research/case_locked_readout.py": "e058cec513ee3cff0449fe882a25d22b739d31365fe1a4745a1eb7353b48ddbe",
+    "behavioral/research/gated_sustained_readout.py": "627e942cf356b00b0c2bee1423492a61da410acfbfb9be55702e943aabc8e050",
+    "behavioral/research/sustained_readout.py": "5f0962b38b3b7cbb9bb9cf63694d551ebfbb1b42cd3c0f8e5c3c966caea3b810",
+    "behavioral/research/control_eligibility.py": "4fbbcc984759a1c33a6c660f356f1b183aee4ef8ac9a4ad9f2ca3a027738623f",
+    "decision/readout.py": "56417384a7ff548db3d63f419fb68c2ecfb135ed21b6d042ec90b2baa45202dc"
+  },
+  "test_report": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_link_late_gate_tests_01\\results.xml",
+    "sha256": "1f25185fb683c50df2e53bdf5770601bf3965ba8ffe7fa569a619fcd36d270cf"
+  },
+  "goal_complete": false
+}
