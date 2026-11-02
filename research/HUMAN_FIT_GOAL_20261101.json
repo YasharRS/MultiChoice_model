@@ -1,5 +1,5 @@
 {
-  "schema": "pooled_human_fit_goal_v23",
+  "schema": "pooled_human_fit_goal_v24",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
@@ -66,7 +66,7 @@
     "human_training": "All actually presented noisy stimuli may enter pooled behavioral fitting through registered grouped internal validation. Visual TEST used in behavioral fitting is no longer an independent behavioral test.",
     "clean_images": "Vision quality and numerical controls, not substitutes for presented human stimuli.",
     "population_claim": "Final all-20 refit reconstructs this cohort. Do not describe it as prediction in a new independent population.",
-    "per_task_parameters": "Separate task parameters; within each task shared across classes and noise unless a separately registered subject-heterogeneity control is justified.",
+    "per_task_parameters": "Task-specificinput/readout/reportparameterssharedacrossclassesandnoise. Learnedfeature-to-classweightsareclass-specificoutputsbydesign,trainedonlyinsidepermittedhumanTRAINfolds;noclass/noise-specificneural/reportknobsorper-imagelookups.",
     "missing_data": "Track all raw rows with endpoint-specific validity flags and explicit usable/excluded counts. No fabricated missing choices, times or confidence; missing trajectory/confidence does not automatically invalidate other valid outcomes.",
     "clocks": "Audit timer origins and historical provenance. Neural time is not directly human DT/RT; RT-DT and empirical offsets are not identified physiological nondecision time.",
     "bias_target": "Reproduce supported human response biases, rather than forcing equal class response frequencies. Excess model bias must be distinguished from real cohort bias.",
@@ -193,7 +193,7 @@
     {
       "id": 3,
       "name": "یک اصلاح پربازده بر اساس محل شکست",
-      "status": "human_spike_bridge_forward_objective_refinement_ready",
+      "status": "priority_3class_independent_verification_4class_numeric_diagnosis",
       "actions": [
         "Before a new intervention, close the full540/720 native coverage gap for the already locked trained models using existing full evidence caches. Start with an explicit cost-bounded pilot; reserveR10 confirmation for the selected final identity. Historical failure is not current-model failure.",
         "After the full-current baseline, prioritize a registered staged native Wang optimization: small2–4parameter block, then add one parameter/block only with improved grouped validation and no meaningful worsening of choices. Keep observation/report calibration separate from native-circuit optimization.",
@@ -215,7 +215,14 @@
       "current_native_repeat_registration": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_REFERENCE_R10_REGISTRATION_20261101.json",
         "sha256": "f70299e3fc3e05d251e3286d229b10eb08d7066c1163caffe76085f0fe11acc3"
-      }
+      },
+      "priority_order": [
+        "independent3classhumanbridgeverification",
+        "bounded4classnumerical_and_bridge_diagnosis",
+        "nativefullWangtest_ofqualifiedhead",
+        "failure_directed_Wang_input_readout_intrinsicoptimization",
+        "matchedtime_and_confidence_reportfit"
+      ]
     },
     {
       "id": 4,
@@ -293,7 +300,7 @@
     "snapshot_policy": "Recompute from actual common ledgers before scheduling. Definition of a new Goal, family, timestamp or account role does not reset costs.",
     "exhaustion": "Only actual Kaggle quota/runtime/resource constraints apply; prior costs remain auditable, not reset.",
     "submissions_this_turn": 2,
-    "execution_status": "No newGPUjob.20CPUheadsfitandindependentlyreviewed;3class2/5,4class0/5sourcegates. Oneprospectiveobjectivecorrectionready.",
+    "execution_status": "CPUlikelihoodterminal:3class10validheads/3sourcegatespendingindependentreview;4class8validand2invalid/0gates. No newGPUjob. ActualnewCPUchargesrecorded.",
     "retained_cost_ledger_sha256": "c572afe9495e9a5ae229feb9a86851779b813e7d52f9ee83142dfce5875a2c4e",
     "snapshot_source_workspace_relative": "work/pooled_human_fit_20261101/phase1_coverage/audit_02.json",
     "local_fit_remaining_after_execution_seconds": {
@@ -339,8 +346,8 @@
       "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
     },
     "latest_local_actual_fit_ledger": {
-      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_fit_01\\outer_ledger.json",
-      "sha256": "00a25c1d8665d277a5cd8885ee07bd0eb66d34e42ec8ee197667dfce0e3755b7"
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_fit_01\\outer_ledger.json",
+      "sha256": "b99331bf61c961c47d69879dbbea390b83b479462627f5997a24685980085784"
     }
   },
   "provenance_and_records": {
@@ -351,9 +358,9 @@
     "restart": "After interruption validate exact source/version and resume hashes before reusing outputs.",
     "preprocessing": "Preserve immutable originals and per-row/per-endpoint correction/exclusion reasons, pipeline version, train-only learned rules, hashes and sensitivity comparisons."
   },
-  "next_action": "Run the registered ownTRAIN forward-likelihood refinement from existingexactRidgewarmheads; independently verify convergence/selection before anyheldreview orGPUpreparation. The3of5sourcegateandalloriginalhumanendpointsstayfixed.",
-  "revision": 23,
-  "revision_date": "2026-11-02T08:40:45.774597+00:00",
+  "next_action": "Independently verify3classfullTRAINlikelihoodheadsandpartial4class.3classnativepreparationonlyafterindependentgate;4classnoteligible. Preserveinvalidfits. Noheldlabelsfornewchoices.",
+  "revision": 24,
+  "revision_date": "2026-11-02T09:00:39.250183+00:00",
   "supersedes": {
     "revision": 5,
     "sha256": "d3c536a0a347f4f7f13026f7560bb650d8484bd9d16df11313335514dbee4827",
@@ -390,9 +397,10 @@
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CONFIDENCE_CONSTRAINT_REVIEW_20261102.json",
       "sha256": "dbe175fe1016dcfcfb36444fc74a2743db7a4d8eb6e9751fd15be1191baffc9a"
     },
-    "current_experiment_guard": "Existing compression native comparison and all4bound numericalcontroller sources remainunchanged; thisauditneitherselectsnewparametersnorchangesacceptance."
+    "current_experiment_guard": "Existing compression native comparison and all4bound numericalcontroller sources remainunchanged; thisauditneitherselectsnewparametersnorchangesacceptance.",
+    "next_conditional_candidate": "Aftervalidnativepaths,oneTRAIN-supportedgap-plus-neurallatencyconfidencecontrolwithmatchedcalibration;do notassumelateconfidencehelpsorcallneuralLhumanRT."
   },
-  "revision_summary": "After independentTRAIN-onlyreview of20human-trainedheads, keep acceptance gates unchanged and refine the bridge training objective to the actual rectified/time-integrated response diagnostic. No newWangparameter grid, pooling change orSNNretraining. User-approvedlocalceilingremovalretainsallcosts.",
+  "revision_summary": "User requested evidence-rankednewGoal. Keep sameobjective/endpoints/cohort. HighestROI:independent3classhumanbridgequalificationthenfullWang;4classboundednumerical/forward-linkdiagnosisinparallel;stagedWangoptimizationandtime/confidenceonlyonvalidpaths;SNN/structuralchangeconditional.",
   "research_questions": [
     "Does the temporal form of spike evidence, rather than only image classification accuracy, account for choice/time differences?",
     "Does confidence depend on uncertainty-normalized evidence beyond a monotone marginal calibration?",
@@ -449,7 +457,7 @@
     "scheduling": "Behavioral-noise holdout and new prospective data are conditional/deferred robustness controls, not prerequisites that force this turn into an exhaustive study."
   },
   "readable_definition": "research/HUMAN_FIT_GOAL_FINAL_FA.txt",
-  "readable_definition_sha256": "2b837700161b774b33812da255b718bb7c0e9a7461eda3202f712e4f7f8e78bc",
+  "readable_definition_sha256": "647a8e3c09a0dd4ce7a54bbbfcedc60f903395ea03248ba36ba090a64e992d16",
   "out_of_scope": [
     "Manuscript drafting, journal selection, submission preparation and article formatting.",
     "Automatic external publication, sharing private raw human data or contacting journals/collaborators.",
@@ -489,7 +497,7 @@
   },
   "approach_coverage": {
     "register": "research/GOAL_APPROACH_COVERAGE_20261101.json",
-    "sha256": "1d34ae2ab509b7729d27bf701404ba8286779501339b8b01800d18c165a3d2e7",
+    "sha256": "e152be31bf4067257521a09366d6ebe613ebbb32527604327c96a06c0bc29c92",
     "cases": 10,
     "states": "Stage3:closednativebackground;humanTRAINRidgeCPUreviewednegative;forward-objectiverefinenmentready. OriginalR10andallendpointsretained.",
     "rule": "Preserve every prior approach in the backlog, but execute only a justified highest-value intervention after the fixed historical fullR10 baseline. No mandatory all-methods grid."
@@ -521,8 +529,8 @@
     }
   },
   "current_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\execution_02.json",
-    "sha256": "1a0548c9aa0e13c245de445c5aef7db1869c44e2d81ba72e78ddf50c9e49c6bc"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_EXECUTION_20261102.json",
+    "sha256": "d17c6964f9de56155c47f4819f41c89df7d07555fb0753cbc2912c730ea8487d"
   },
   "staged_Wang_optimization": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_OPTIMIZATION_STRATEGY_20261101.json",
@@ -610,7 +618,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_05.json",
     "sha256": "e4262a6de0e0586af138af2616a4b4879d1bc6183a0d7aa4a3130bc05c44ec19"
   },
-  "updated_at": "2026-11-02T08:40:45.774597+00:00",
+  "updated_at": "2026-11-02T09:00:39.250183+00:00",
   "input_variability_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_VARIABILITY_REVIEW_20261102.json",
     "sha256": "e1b00f0a2aaad2d48c849ac6a2053529c2de926768ac9772daf9cde9d9052270"
@@ -787,5 +795,21 @@
   "human_guided_bridge_likelihood": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_LIKELIHOOD_20261102.json",
     "sha256": "52b4c3dc63a55a413062beb5e9eef700c4ac18098c85bb9e0392bb8d1924d930"
-  }
+  },
+  "current_stage_priority_order": [
+    "independent3classhumanbridgeverification",
+    "bounded4classnumerical_and_bridge_diagnosis",
+    "nativefullWangtest_ofqualifiedhead",
+    "failure_directed_Wang_input_readout_intrinsicoptimization",
+    "matchedtime_and_confidence_reportfit"
+  ],
+  "readable_versioned_copy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261102_v24_FA.txt",
+    "sha256": "647a8e3c09a0dd4ce7a54bbbfcedc60f903395ea03248ba36ba090a64e992d16"
+  },
+  "latest_human_bridge_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_EXECUTION_20261102.json",
+    "sha256": "d17c6964f9de56155c47f4819f41c89df7d07555fb0753cbc2912c730ea8487d"
+  },
+  "native_promotion_rule": "CurrentCPUgateunchanged;3of5sourcecontextsandindependentvalidityrequired. NoCPUprobabilityorunreviewedproducerresultisafullWanghumanfit."
 }
