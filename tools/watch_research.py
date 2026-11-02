@@ -712,6 +712,34 @@ def native_choice_link_progress(section,workspace):
     except (OSError,ValueError,KeyError,TypeError):return []
 
 
+def native_link_observer_progress(section,workspace):
+    """Local calibration progress never implies native or human-fit acceptance."""
+    base=Path(workspace).resolve()/'pooled_human_fit_20261101';config=section.get('native_link_observers',{})
+    try:
+        controller=Path(config['controller']).resolve();fits=Path(config['fits']).resolve()
+        if not controller.is_relative_to(base) or not fits.is_relative_to(base):return []
+        state=json.loads(controller.read_text());rows=[]
+        for grouping in ('source','subject'):
+            folder=fits/grouping;progress=folder/'progress.json';result=folder/'TRAIN_task.json'
+            p=json.loads(progress.read_text()) if progress.is_file() else {}
+            r=json.loads(result.read_text()) if result.is_file() else {}
+            contexts=r.get('contexts',[]);calibrations=0
+            for c in contexts:
+                for model in c.get('models',{}).values():
+                    spec=model.get('TRAIN_result',{});path=Path(spec.get('path','')).resolve()
+                    if not path.is_relative_to(base) or not path.is_file():continue
+                    fitted=json.loads(path.read_text());calibrations+=sum(a.get('status')=='converged' for a in fitted.get('calibrations',[]))
+            rows.append(dict(task='4class',stage=f'Matched reference / human-head DT, RT, confidence / {grouping}',
+                status=r.get('status',state.get('status','progress_recorded')),phase=p.get('phase',state.get('phase')),
+                context=p.get('context'),arm=p.get('arm'),confidence=p.get('confidence'),
+                calibrations_complete=calibrations,calibrations_total=20,outer_folds_complete=len(contexts),outer_folds_total=5,
+                fit_complete=r.get('status')=='TRAIN_observers_locked',held_evaluation_performed=False,
+                independent_review_verified=False,human_fit_accepted=False,full_human_fit_acceptance_met=False,
+                final_R10_confirmation=False,goal_complete=False,process_liveness_verified=False))
+        return rows
+    except (OSError,ValueError,KeyError,TypeError):return []
+
+
 def lower_readout_progress(section,workspace):
     """Offline spike views, TRAIN calibration and acceptance are separate facts."""
     base=Path(workspace).resolve()/'pooled_human_fit_20261101';link=section.get('lower_readout_followup',{})
@@ -867,6 +895,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(human_spike_bridge_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(human_bridge_native_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(native_choice_link_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(native_link_observer_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(lower_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(collapsing_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values
