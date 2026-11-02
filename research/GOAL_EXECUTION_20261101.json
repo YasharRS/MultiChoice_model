@@ -1,6 +1,6 @@
 {
   "schema": "active_pooled_goal_execution_v1",
-  "updated_at": "2026-11-02T01:44:07.302625+00:00",
+  "updated_at": "2026-11-02T01:59:08.802466+00:00",
   "goal_api_status": "active",
   "goal_complete": false,
   "previous_fixed_reference": {
@@ -8,156 +8,110 @@
     "sha256": "95e54553459d1e09bf54d1578fefe1aeab3b6132aebd75b0bca217f129a1bfea"
   },
   "current_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_05.json",
-    "sha256": "e4262a6de0e0586af138af2616a4b4879d1bc6183a0d7aa4a3130bc05c44ec19"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\execution_01.json",
+    "sha256": "c73f295dbb79c2e67c1f8e065abf1d4317372e93afb8f3a4ceefc64140119c8e"
   },
-  "run_id": "20261031t201300z-input-gp-20261102t002128z",
+  "run_id": "20261031t201300z-input-cmp-20261102t014756z",
   "jobs_manifest": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\jobs_manifest.json",
-    "sha256": "866a474094aa41790f3690adf79ad218a05a35ad7577ae2985e93c224d50cfbd"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\jobs_manifest.json",
+    "sha256": "35c690de8fb1f864de8bc5b670e0e6fd77ee6c5fb3c086c0ae80835bb87f1def"
   },
-  "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\deployment.json",
-  "status": "complete_preserved_independently_reviewed_no_accepted_human_fit",
+  "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\deployment.json",
+  "status": "five_exact_v1_private_native_jobs_RUNNING",
   "jobs": [
     {
+      "job": "wang-cmp-3c-0",
       "task": "3class",
       "account": "yasharrs",
-      "ref": "yasharrs/wang-vgp-3c-0-20261102t002128z",
+      "profile": "yasharrs",
+      "ref": "yasharrs/wang-cmp-3c-0-20261102t014756z",
       "version": 1,
-      "status": "COMPLETE",
-      "planned_batches": 84,
+      "status": "RUNNING",
+      "native_batches": 57,
       "conditions": [
         {
-          "condition": "bounded_normal_per_trial",
-          "relative_sigma": 0.3515625,
-          "seed": 20261102
+          "contrast_fraction": 1.0,
+          "gain_fraction": 0.5
         },
         {
-          "condition": "bounded_normal_per_trial",
-          "relative_sigma": 1.39453125,
-          "seed": 20261102
-        },
-        {
-          "condition": "mean_matched",
-          "relative_sigma": 1.388671875,
-          "seed": 20261102
+          "contrast_fraction": 0.25,
+          "gain_fraction": 0.5
         }
       ],
-      "latest_observed_stage": "Paired input pilot finished; verify spikes and fit TRAIN observer locally; not R10 or accepted human fit"
+      "source_sha256": "9e7ffc0b4eeefb0c51a25461454ea7b1cb456621c22fd7536ae8e1e766e9161d"
     },
     {
+      "job": "wang-cmp-3c-1",
       "task": "3class",
       "account": "yshahir",
-      "ref": "yshahir/wang-vgp-3c-1-20261102t002128z",
+      "profile": "yshahir",
+      "ref": "yshahir/wang-cmp-3c-1-20261102t014756z",
       "version": 1,
-      "status": "COMPLETE",
-      "planned_batches": 84,
+      "status": "RUNNING",
+      "native_batches": 30,
       "conditions": [
         {
-          "condition": "bounded_normal_per_trial",
-          "relative_sigma": 1.388671875,
-          "seed": 20261102
-        },
-        {
-          "condition": "mean_matched",
-          "relative_sigma": 0.3515625,
-          "seed": 20261102
-        },
-        {
-          "condition": "mean_matched",
-          "relative_sigma": 1.39453125,
-          "seed": 20261102
+          "contrast_fraction": 0.0625,
+          "gain_fraction": 0.5
         }
       ],
-      "latest_observed_stage": "Paired input pilot finished; verify spikes and fit TRAIN observer locally; not R10 or accepted human fit"
+      "source_sha256": "9e7ffc0b4eeefb0c51a25461454ea7b1cb456621c22fd7536ae8e1e766e9161d"
     },
     {
+      "job": "wang-cmp-4c-2",
       "task": "4class",
       "account": "yasharrshahir",
-      "ref": "yasharrshahir/wang-vgp-4c-2-20261102t002128z",
+      "profile": "personal",
+      "ref": "yasharrshahir/wang-cmp-4c-2-20261102t014756z",
       "version": 1,
-      "status": "COMPLETE",
-      "planned_batches": 147,
+      "status": "RUNNING",
+      "native_batches": 39,
       "conditions": [
         {
-          "condition": "bounded_normal_per_bin",
-          "relative_sigma": 0.12890625,
-          "seed": 20261102
-        },
-        {
-          "condition": "bounded_normal_per_bin",
-          "relative_sigma": 0.205078125,
-          "seed": 20261102
-        },
-        {
-          "condition": "mean_matched",
-          "relative_sigma": 0.140625,
-          "seed": 20261102
-        },
-        {
-          "condition": "mean_matched",
-          "relative_sigma": 1.388671875,
-          "seed": 20261102
+          "contrast_fraction": 0.5,
+          "gain_fraction": 1.0
         }
       ],
-      "latest_observed_stage": "shared_variability_noisy_R1 | 83/147 batches | two physical GPUs / 83/147 canonical batches | 40623s platform budget"
+      "source_sha256": "869457d6fabfebfce2d007f527e56a87ec37c1e5d9e148d41924051548d7177f"
     },
     {
+      "job": "wang-cmp-4c-3",
       "task": "4class",
       "account": "aahm18766",
-      "ref": "aahm18766/wang-vgp-4c-3-20261102t002128z",
+      "profile": "aahm18766",
+      "ref": "aahm18766/wang-cmp-4c-3-20261102t014756z",
       "version": 1,
-      "status": "COMPLETE",
-      "planned_batches": 111,
+      "status": "RUNNING",
+      "native_batches": 39,
       "conditions": [
         {
-          "condition": "bounded_normal_per_bin",
-          "relative_sigma": 0.140625,
-          "seed": 20261102
-        },
-        {
-          "condition": "bounded_normal_per_trial",
-          "relative_sigma": 1.388671875,
-          "seed": 20261102
-        },
-        {
-          "condition": "mean_matched",
-          "relative_sigma": 0.169921875,
-          "seed": 20261102
+          "contrast_fraction": 0.25,
+          "gain_fraction": 1.0
         }
       ],
-      "latest_observed_stage": "shared_variability_noisy_R1 | 87/111 batches | two physical GPUs / 87/111 canonical batches | 40633s platform budget"
+      "source_sha256": "869457d6fabfebfce2d007f527e56a87ec37c1e5d9e148d41924051548d7177f"
     },
     {
+      "job": "wang-cmp-4c-4",
       "task": "4class",
       "account": "ibrainbytes",
-      "ref": "ibrainbytes/wang-vgp-4c-4-20261102t002128z",
+      "profile": "ibrainbytes",
+      "ref": "ibrainbytes/wang-cmp-4c-4-20261102t014756z",
       "version": 1,
-      "status": "COMPLETE",
-      "planned_batches": 111,
+      "status": "RUNNING",
+      "native_batches": 39,
       "conditions": [
         {
-          "condition": "bounded_normal_per_bin",
-          "relative_sigma": 0.169921875,
-          "seed": 20261102
-        },
-        {
-          "condition": "mean_matched",
-          "relative_sigma": 0.12890625,
-          "seed": 20261102
-        },
-        {
-          "condition": "mean_matched",
-          "relative_sigma": 0.205078125,
-          "seed": 20261102
+          "contrast_fraction": 0.0625,
+          "gain_fraction": 1.0
         }
       ],
-      "latest_observed_stage": "shared_variability_noisy_R1 | 79/111 batches | two physical GPUs / 79/111 canonical batches | 40634s platform budget"
+      "source_sha256": "869457d6fabfebfce2d007f527e56a87ec37c1e5d9e148d41924051548d7177f"
     }
   ],
   "raw_human_uploaded": false,
   "new_SNN_training": false,
-  "local_fit_started": true,
+  "local_fit_started": false,
   "retained_local_fit_seconds": {
     "3class": 154.93666510000548,
     "4class": 127.47353270003805
@@ -166,7 +120,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-var-20261101t231815z\\execution_02.json",
     "sha256": "fd0eea66a2740c143299a162f6e35084fbdcbd22ac6cc87b5930205c8d27815d"
   },
-  "held_outcomes_evaluated": true,
+  "held_outcomes_evaluated": false,
   "progress_audit": {
     "previous_turn": "no_new_goal_progress_status_request",
     "current_turn": "progress",
@@ -176,9 +130,13 @@
     }
   },
   "active_finalization_controller": {
-    "status": "terminal_report_ready",
-    "process_live": false,
-    "liveness_checked_at": "2026-11-02T01:44:07.302625+00:00"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-cmp-20261102t014756z\\parameter_controller.json",
+    "pid": 9180,
+    "exec_session_id": 3308,
+    "process_live": true,
+    "liveness_checked_at": "2026-11-02T01:59:08.802466+00:00",
+    "source_sha256": "849ba6de528aba6eac2666504410bb0b091cfc46b8d6f47f93a9335d7eb4faeb",
+    "note": "Poll the existing handle/process first; do not duplicate backups, numerical fits, submission or cancellation."
   },
   "storage_preservation": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\artifact_storage_preservation_05.json",
@@ -187,5 +145,9 @@
   "next_action_registration": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_COMPRESSION_20261102.json",
     "sha256": "58f8a4c93eed3fafe34e7c85f8ee16faf1b04a5b3f1444f92f37f341d8812cee"
+  },
+  "previous_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_05.json",
+    "sha256": "e4262a6de0e0586af138af2616a4b4879d1bc6183a0d7aa4a3130bc05c44ec19"
   }
 }

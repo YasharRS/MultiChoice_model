@@ -106,7 +106,7 @@ def measured_batch_eta(history,now):
     """Recent observed batch throughput; never confuse a deadline with an ETA."""
     points={}
     for p in history:
-        if p.get('phase')!='full_repeated_evaluation':continue
+        if p.get('phase') not in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1'):continue
         try:
             done,total=p['batches_done'],p['batches_total'];stamp=datetime.fromisoformat(p['measured_at'].replace('Z','+00:00'))
             if type(done) is int and type(total) is int and 2<done<=total and 0<=(now-stamp).total_seconds():
@@ -177,6 +177,10 @@ def enrich(row,entry,now):
         c=repeated['coverage'];conditions=', '.join(s['sensory_variability']['condition'] for s in repeated['candidates'])
         row['role']=(f"{entry['job']['n_choices']}-choice shared-input variability | {conditions} | "
             f"all{c['noisy_images']} noisy images | pairedR1 | full2000-neuron Wang | two GPUs")
+    if entry['job'].get('current_compression_R1'):
+        c=repeated['coverage'];settings=', '.join(f"g{x['input_compression']['gain_fraction']:g}/c{x['input_compression']['contrast_fraction']:g}" for x in repeated['candidates'])
+        row['role']=(f"{entry['job']['n_choices']}-choice deterministic input compression | {settings} | "
+            f"all{c['noisy_images']} noisy images | pairedR1 | full2000-neuron Wang | two GPUs; no SNN training")
     if entry['job'].get('stage')=='research_paired_learning_wang':
         row['role']='3class '+str(entry['job'].get('snn_case'))+' evidence -> full Wang; two GPUs; R1 screen; human fit follows locally'
     row['gpu']=None;row['stage_line']='Waiting for progress logs';row['progress_history']=[]
@@ -214,15 +218,15 @@ def enrich(row,entry,now):
                 if 'condition' in p:row['stage_line']+=' | '+str(p['condition'])
                 if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s left"
                 elif 'remaining_work_seconds' in p:
-                    label='platform budget' if entry['job'].get('current_trained_R10') or entry['job'].get('current_variability_R1') else 'left'
+                    label='platform budget' if any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1')) else 'left'
                     row['stage_line']+=f" | {int(p['remaining_work_seconds'])}s {label}"
                 if paired and row.get('paired_training'):
                     arms=row['paired_training']['arms']
                     row['stage_line']+=f" | matched pairs {row['paired_training']['matched_completed_pairs']} | SG {arms['sg']['updates']} / class-STDP {arms['stdp']['updates']} updates"
             except (ValueError,TypeError):pass
     row.pop('batch_eta',None)
-    if ((entry['job'].get('current_trained_R10') or entry['job'].get('current_variability_R1')) and row.get('status')=='RUNNING'
-            and row.get('progress',{}).get('phase') in ('full_repeated_evaluation','shared_variability_noisy_R1')):
+    if (any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1')) and row.get('status')=='RUNNING'
+            and row.get('progress',{}).get('phase') in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1')):
         eta=measured_batch_eta(row['progress_history'],now)
         if eta:
             row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
@@ -231,6 +235,7 @@ def enrich(row,entry,now):
         row['stage_line']='GPU circuit bank finished; human fitting is separate' if entry['job'].get('operation')=='wang_intrinsic_search' else 'Finished; published results available'
         if entry['job'].get('current_trained_R10'):row['stage_line']='Native shard finished; complete R10 union and local human-fit validation still required'
         if entry['job'].get('current_variability_R1'):row['stage_line']='Paired input pilot finished; verify spikes and fit TRAIN observer locally; not R10 or accepted human fit'
+        if entry['job'].get('current_compression_R1'):row['stage_line']='Input compression pilot finished; verify actual native paths before TRAIN fitting; not R10 or accepted human fit'
     elif row.get('status')=='ERROR':
         exceptions=[safe_message(line.strip()) for line in captured
                     if re.match(r'^(?:[A-Za-z_][\w.]*Error|[A-Za-z_][\w.]*Exception):',line.strip())]
@@ -488,13 +493,56 @@ def shared_variability_progress(section,workspace):
                         if not path.is_relative_to(folder) or hashlib.sha256(path.read_bytes()).hexdigest()!=case['sha256']:continue
                         value=json.loads(path.read_text());calibrations+=sum(c.get('status')=='converged' for c in value.get('calibrations',{}).values())
                 done=result.get('status')==('own_TRAIN_selection_locked' if adaptive else 'initial_TRAIN_screen_complete') and len(contexts)==10
+                reviewed=False
+                if adaptive and config.get('adaptive_review_folder'):
+                    report=Path(config['adaptive_review_folder']).resolve()/'comparison.json'
+                    try:reviewed=report.is_relative_to(base) and json.loads(report.read_text()).get('status')=='complete'
+                    except (OSError,ValueError):pass
+                finished_phase=('Held comparison saved; scientific acceptance reviewed separately' if reviewed else
+                    'TRAIN selections locked; held scoring pending' if adaptive else
+                    'Initial TRAIN cache archived; adaptive pilot reviewed separately' if config.get('held_outcomes_evaluated') else
+                    'TRAIN proposals ready; native confirmation and held scoring pending')
                 rows.append(dict(p,task=task,stage='Pooled20 / input variability: '+('own-TRAIN GP confirmation fits' if adaptive else 'TRAIN observer and GP proposals'),
                     status='complete' if done else 'failed_or_incomplete' if result.get('status')=='failed_or_incomplete' else 'progress_recorded',
-                    phase=('TRAIN selections locked; held scoring pending' if adaptive else 'TRAIN proposals ready; native confirmation and held scoring pending') if done else p.get('stage','TRAIN fitting'),
+                    phase=finished_phase if done else p.get('stage','TRAIN fitting'),
                     outer_folds_complete=len(contexts),outer_folds_total=10,calibrations_complete=calibrations,
                     calibrations_total=plan.get('expected_calibrations',{}).get(task,120 if adaptive else 80),
-                    fit_complete=done,held_outcomes_evaluated=False,process_liveness_verified=False,human_fit_accepted=False))
+                    fit_complete=done,held_outcomes_evaluated=reviewed,process_liveness_verified=False,human_fit_accepted=False))
             except (OSError,ValueError,KeyError,TypeError):continue
+    return rows
+
+
+def input_compression_progress(section,workspace):
+    """Only report actual local fit/review artifacts; files are not liveness."""
+    config=section.get('input_compression',{});base=Path(workspace).resolve()/'pooled_human_fit_20261101'
+    if not config.get('fit_folder'):return []
+    folder=Path(config['fit_folder']).resolve()
+    if not folder.is_relative_to(base):return []
+    reviewed=False
+    if config.get('review_folder'):
+        report=Path(config['review_folder']).resolve()/'comparison.json'
+        try:reviewed=report.is_relative_to(base) and json.loads(report.read_text()).get('status')=='complete'
+        except (OSError,ValueError):pass
+    rows=[]
+    for task in ('3class','4class'):
+        result_path=folder/task/'result.json';progress_path=folder/task/'progress.json'
+        if not result_path.exists() and not progress_path.exists():continue
+        try:
+            result=json.loads(result_path.read_text()) if result_path.exists() else {}
+            p=json.loads(progress_path.read_text()) if progress_path.exists() else {}
+            contexts=result.get('contexts',[]);calibrations=0
+            for context in contexts:
+                for item in context['cases'].values():
+                    path=Path(item['path']).resolve()
+                    if not path.is_relative_to(folder) or hashlib.sha256(path.read_bytes()).hexdigest()!=item['sha256']:continue
+                    value=json.loads(path.read_text());calibrations+=sum(c.get('status')=='converged' for c in value.get('calibrations',{}).values())
+            done=result.get('status')=='own_TRAIN_selection_locked' and len(contexts)==10
+            rows.append(dict(p,task=task,stage='Pooled20 / deterministic input compression: own-TRAIN fitting',
+                status='complete' if done else 'failed_or_incomplete' if result.get('status')=='failed_or_incomplete' else 'progress_recorded',
+                phase=('Held comparison saved; scientific acceptance reviewed separately' if reviewed else 'TRAIN selections locked; held scoring pending') if done else p.get('stage','TRAIN fitting'),
+                outer_folds_complete=len(contexts),outer_folds_total=10,calibrations_complete=calibrations,calibrations_total=80,
+                fit_complete=done,held_outcomes_evaluated=reviewed,process_liveness_verified=False,human_fit_accepted=False))
+        except (OSError,ValueError,KeyError,TypeError):continue
     return rows
 
 
@@ -591,6 +639,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(staged_pooled_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(current_R10_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(shared_variability_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(input_compression_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values
 
 
