@@ -4,6 +4,8 @@ Completed, hash-recorded artifact_backups are eligible. Explicitly named old
 linear-probe input caches can also share storage if their complete NPY bytes
 match such a backup. No working model or directory is removed. Replacements
 are atomic hardlinks after verifying both complete byte streams.
+An explicit option also admits frozen input checkpoints from terminal,
+completed inventories; every weight path and byte is retained.
 """
 from __future__ import annotations
 import argparse,hashlib,json,os,re,shutil,sys,uuid
@@ -31,7 +33,7 @@ def logical(path):
     return Path(value)
 
 
-def candidates(workspace,minimum_bytes):
+def candidates(workspace,minimum_bytes,include_frozen_inputs=False):
     groups=defaultdict(set);inventories=[]
     for inventory_io in _io_path(workspace).glob('**/artifact_inventory/*.json'):
         try:
@@ -50,6 +52,21 @@ def candidates(workspace,minimum_bytes):
                         or type(size) is not int or size<minimum_bytes or _io_path(p).stat().st_size!=size
                         or len(value)!=64 or any(c not in '0123456789abcdef' for c in value)):continue
                 groups[value,size].add(p)
+            if include_frozen_inputs:
+                weights=data.get('input_weights',{})
+                if (weights.get('role')!='frozen_input' or weights.get('generated') is not False
+                        or not weights.get('backup_complete')):continue
+                expected=weights.get('checkpoint_sha256',{})
+                input_root=logical(inventory.parent.parent/'input_weights')
+                for item in weights.get('files',[]):
+                    p=logical(item.get('local_path',''));value=item.get('sha256','');size=item.get('size_bytes')
+                    if (item.get('role')!='frozen_input' or item.get('generated') is not False
+                            or item.get('backup_status')!='verified' or expected.get(item.get('task'))!=value
+                            or not p.is_relative_to(input_root) or not p.is_relative_to(workspace)
+                            or type(size) is not int or size<minimum_bytes or not _io_path(p).is_file()
+                            or _io_path(p).stat().st_size!=size or len(value)!=64
+                            or any(c not in '0123456789abcdef' for c in value)):continue
+                    groups[value,size].add(p)
         except (OSError,ValueError,KeyError,TypeError):continue
     return groups,inventories
 
@@ -80,12 +97,12 @@ def include_array_caches(workspace,roots,groups,minimum_bytes):
     return records
 
 
-def consolidate(workspace,output,*,apply=False,minimum_bytes=1024*1024,target_free_bytes=3*1024**3,array_cache_roots=()):
+def consolidate(workspace,output,*,apply=False,minimum_bytes=1024*1024,target_free_bytes=3*1024**3,array_cache_roots=(),include_frozen_inputs=False):
     workspace,output=logical(workspace),logical(output)
     if not _io_path(workspace).is_dir() or not output.is_relative_to(workspace):raise ValueError('Explicit workspace and an in-workspace receipt required')
     if _io_path(output).exists():raise FileExistsError('Keep each storage-preservation receipt')
     if minimum_bytes<1:raise ValueError('Positive minimum size required')
-    before=shutil.disk_usage(_io_path(workspace)).free;groups,inventories=candidates(workspace,minimum_bytes)
+    before=shutil.disk_usage(_io_path(workspace)).free;groups,inventories=candidates(workspace,minimum_bytes,include_frozen_inputs)
     caches=include_array_caches(workspace,array_cache_roots,groups,minimum_bytes)
     records=[];potential=0;changed=0;verified={}
     ordered=sorted(groups.items(),key=lambda row:row[0][1]*(len(row[1])-1),reverse=True)
@@ -122,9 +139,10 @@ def consolidate(workspace,output,*,apply=False,minimum_bytes=1024*1024,target_fr
     result=dict(schema='immutable_backup_storage_preservation_v1',created_at=datetime.now(timezone.utc).isoformat(),
         mode='applied' if apply else 'preview',workspace=str(workspace),inventories=inventories,records=records,
         array_cache_roots=[str(logical(p)) for p in array_cache_roots],verified_array_cache_equivalents=caches,
+        includes_verified_terminal_frozen_input_checkpoints=include_frozen_inputs,
         replaced_logical_files=changed,proposed_logical_duplicate_bytes=potential,free_bytes_before=before,free_bytes_after=after,
         measured_free_byte_change=after-before,logical_paths_removed=0,unique_payloads_removed=0,
-        scope='SHA-identical completed artifact_backups and explicitly scoped immutable probe x arrays with a matching published backup; every path retains its bytes. Future edits must create new versions.',
+        scope='SHA-identical completed artifact_backups, explicitly scoped immutable probe x arrays, and opt-in verified terminal frozen input checkpoints; every path retains its bytes. Future edits must create new versions.',
         code_sha256=digest(__file__))
     write_json(_io_path(output),result);return result
 
@@ -133,5 +151,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--workspace',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--apply',action='store_true');p.add_argument('--minimum-bytes',type=int,default=1024*1024);p.add_argument('--target-free-bytes',type=int,default=3*1024**3)
     p.add_argument('--array-cache-root',type=Path,action='append',default=[],help='Explicit old, quiescent linear-probe input cache; never a working model')
-    a=p.parse_args();r=consolidate(a.workspace,a.output,apply=a.apply,minimum_bytes=a.minimum_bytes,target_free_bytes=a.target_free_bytes,array_cache_roots=a.array_cache_root)
+    p.add_argument('--include-frozen-inputs',action='store_true',help='Opt in to SHA-verified, immutable input checkpoints in terminal backup inventories')
+    a=p.parse_args();r=consolidate(a.workspace,a.output,apply=a.apply,minimum_bytes=a.minimum_bytes,target_free_bytes=a.target_free_bytes,array_cache_roots=a.array_cache_root,include_frozen_inputs=a.include_frozen_inputs)
     print(json.dumps({n:r[n] for n in ('mode','replaced_logical_files','proposed_logical_duplicate_bytes','free_bytes_before','free_bytes_after','logical_paths_removed','unique_payloads_removed')}))

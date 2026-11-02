@@ -1,0 +1,51 @@
+{
+  "schema": "registered_same_objective_numeric_control_v1",
+  "registered_at": "2026-11-02T09:46:09.968691+00:00",
+  "worker_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_fit_01\\4class_worker_plan.json",
+    "sha256": "5116d3b8bb30c436f01a1757803da595dc3863d40f2dcfa7d42c4303c77dc7c2"
+  },
+  "original_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_fit_01\\outer_ledger.json",
+    "sha256": "b99331bf61c961c47d69879dbbea390b83b479462627f5997a24685980085784"
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\check_human_bridge_numeric_stops.py",
+    "sha256": "5943daca410df5498c69c98979c4e13eb6934da1610673d6a13cf04bb3e0da87"
+  },
+  "authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOCAL_FITTING_AUTHORIZATION_20261102.json",
+    "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
+  },
+  "cells": [
+    {
+      "context": "source_4",
+      "inner_fold": 2,
+      "original_gradient_inf": 0.0001478433056426
+    },
+    {
+      "context": "subject_2",
+      "inner_fold": 0,
+      "original_gradient_inf": 0.0001026325305343
+    }
+  ],
+  "same_objective": true,
+  "same_data_and_alpha": true,
+  "alpha": 0.01,
+  "optimizer_options": {
+    "maxiter": 2000,
+    "maxls": 50,
+    "ftol": 1e-14,
+    "gtol": 1e-07
+  },
+  "acceptance_gradient_inf": 0.0001,
+  "attempt_seconds": 30,
+  "max_processes": 1,
+  "automatic_unchanged_retry": false,
+  "original_failed_iterates_not_available": true,
+  "cold_start": "Exact original Ridge warm heads; never zero invalid placeholders",
+  "final_head_fitting_allowed": false,
+  "native_promotion_allowed": false,
+  "reason": "Two strong-alpha inner ftol stops violate the unchanged gradient acceptance. Test strict stopping only; weak-alpha grid is not repeated. Even successful repair yields at most1of5sourcegates, below3required.",
+  "held_outcomes_used": false
+}

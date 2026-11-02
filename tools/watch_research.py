@@ -615,6 +615,16 @@ def human_spike_bridge_progress(section,workspace):
     folder=next((Path(p).resolve() for p in choices if p and Path(p).resolve().is_relative_to(base)
         and Path(p).is_dir()),None)
     if folder is None:return []
+    independent=None
+    try:
+        spec=config.get('likelihood_TRAIN_review',{})
+        path=Path(spec['path']).resolve()
+        if path.is_relative_to(base) and hashlib.sha256(path.read_bytes()).hexdigest()==spec['sha256']:
+            value=json.loads(path.read_text())
+            ledger=folder/'outer_ledger.json'
+            if (value.get('status')=='verified' and value['fitted_ledger']['path']==str(ledger)
+                    and value['fitted_ledger']['sha256']==hashlib.sha256(ledger.read_bytes()).hexdigest()):independent=value
+    except (OSError,ValueError,KeyError,TypeError):pass
     rows=[]
     for task in ('3class','4class'):
         try:
@@ -626,12 +636,19 @@ def human_spike_bridge_progress(section,workspace):
             done=status in ('TRAIN_heads_locked','TRAIN_likelihood_heads_locked') and len(contexts)==10
             phase=progress.get('phase_detail','Own-TRAIN bridge fitting')
             if done:phase=f"TRAIN heads locked; source gate {result.get('source_contexts_qualified',0)}/5; native comparison pending"
+            checked=independent.get('tasks',{}).get(task) if independent else None
+            if checked:
+                valid=sum(c.get('status')=='verified' for c in checked['contexts'])
+                gates=sum(c.get('ownTRAIN_gate_qualified',False) and c.get('grouping')=='source' for c in checked['contexts'])
+                phase=f"Independently reviewed {valid}/10 valid heads; source gate {gates}/5; "+('qualified for native transfer' if checked['ready_for_native_preparation'] else 'not qualified for native transfer')
             rows.append(dict(task=task,stage='Human TRAIN / causal spike bridge / CPU',
-                status='complete' if done else status,phase=phase,
+                status=('verified' if done else 'reviewed_with_invalid_contexts') if checked else 'complete' if done else status,phase=phase,
                 context=progress.get('context'),alpha=progress.get('alpha'),inner_fold=progress.get('inner_fold'),
                 outer_folds_complete=len(contexts),outer_folds_total=10,fit_complete=done,
                 held_outcomes_evaluated=False,new_neural_paths=0,human_fit_accepted=False,
-                native_preparation_qualified=result.get('ready_for_native_preparation',False),
+                independent_TRAIN_review_verified=bool(checked),
+                independent_review_verified=bool(checked),
+                native_preparation_qualified=checked['ready_for_native_preparation'] if checked else False,
                 process_liveness_verified=False))
         except (OSError,ValueError,TypeError):continue
     return rows
@@ -1001,8 +1018,8 @@ def local_label(progress):
     detail=progress.get('phase',str(progress.get('cases_done',progress.get('candidates_done',0)))+' cases')
     for field,label in (('candidate','candidate'),('selected','selected'),('readout_id','readout'),('view','view'),('inner_candidates_done','screened'),('threshold','Conv3 threshold'),('threshold_hz','decision Hz'),('alpha','Ridge alpha'),('grouping','groups'),('family','mapping'),('mode','drive')):
         if field in progress:detail+=' | '+label+' '+str(progress[field])
-    if 'fold' in progress:detail+=f" | fold {progress['fold']+1}/5"
-    if 'inner_fold' in progress:detail+=f" | inner fold {progress['inner_fold']+1}/3"
+    if isinstance(progress.get('fold'),int):detail+=f" | fold {progress['fold']+1}/5"
+    if isinstance(progress.get('inner_fold'),int):detail+=f" | inner fold {progress['inner_fold']+1}/3"
     if 'outer_folds_total' in progress:detail+=f" | outer folds {progress.get('outer_folds_complete',0)}/{progress['outer_folds_total']}"
     if 'calibrations_total' in progress:detail+=f" | calibrations {progress.get('calibrations_complete',0)}/{progress['calibrations_total']}"
     if 'remaining_seconds' in progress:detail+=f" | {progress.get('remaining_seconds_scope','')} {int(progress['remaining_seconds'])}s left".replace('|  ','| ')

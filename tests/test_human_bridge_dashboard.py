@@ -33,3 +33,33 @@ def test_outside_workspace_and_invalid_json_are_not_displayed(tmp_path):
     root=tmp_path/'outside'
     save(root/'3class/result.json',dict(status='TRAIN_heads_locked',contexts=[{}]*10))
     assert human_spike_bridge_progress(dict(human_spike_bridge=dict(fit_folder=str(root))),tmp_path/'work')==[]
+
+
+def test_independent_review_distinguishes_native_qualification_from_human_fit(tmp_path):
+    import hashlib
+    base=tmp_path/'work/pooled_human_fit_20261101';fit=base/'likelihood'
+    save(fit/'outer_ledger.json',dict(status='incomplete_or_invalid'))
+    save(fit/'3class/result.json',dict(status='TRAIN_likelihood_heads_locked',contexts=[{}]*10))
+    save(fit/'4class/result.json',dict(status='incomplete_or_invalid',contexts=[{}]*10))
+    tasks={}
+    for task,valid,gates in [('3class',10,3),('4class',8,0)]:
+        tasks[task]=dict(ready_for_native_preparation=task=='3class',contexts=[
+            dict(status='verified' if i<valid else 'invalid',grouping='source' if i<5 else 'subject',ownTRAIN_gate_qualified=i<gates)
+            for i in range(10)])
+    review=base/'review/TRAIN_verification.json'
+    save(review,dict(status='verified',tasks=tasks,fitted_ledger=dict(path=str(fit/'outer_ledger.json'),
+        sha256=hashlib.sha256((fit/'outer_ledger.json').read_bytes()).hexdigest())))
+    spec=dict(path=str(review),sha256=hashlib.sha256(review.read_bytes()).hexdigest())
+    config=dict(human_spike_bridge=dict(fit_folder=str(fit),likelihood_folder=str(fit),likelihood_TRAIN_review=spec))
+    rows=human_spike_bridge_progress(config,tmp_path/'work')
+    assert len(rows)==2 and all(r['independent_TRAIN_review_verified'] for r in rows)
+    assert rows[0]['native_preparation_qualified'] and not rows[1]['native_preparation_qualified']
+    assert rows[1]['status']=='reviewed_with_invalid_contexts'
+    assert all(not r['human_fit_accepted'] and r['new_neural_paths']==0 for r in rows)
+
+
+def test_terminal_progress_can_have_no_active_inner_fold():
+    from tools.watch_research import local_label
+    label=local_label(dict(phase='Independently reviewed TRAIN heads',fold=None,inner_fold=None,
+        fit_complete=True,independent_review_verified=True))
+    assert 'inner fold' not in label and 'independent review verified' in label
