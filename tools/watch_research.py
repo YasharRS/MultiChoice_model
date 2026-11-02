@@ -607,6 +607,36 @@ def background_drive_progress(section,workspace):
     return rows
 
 
+def human_spike_bridge_progress(section,workspace):
+    """Show local bridge fitting separately from native Wang/human acceptance."""
+    config=section.get('human_spike_bridge',{});base=Path(workspace).resolve()/'pooled_human_fit_20261101'
+    if not config.get('fit_folder'):return []
+    choices=[config.get('likelihood_folder'),config.get('fit_folder')]
+    folder=next((Path(p).resolve() for p in choices if p and Path(p).resolve().is_relative_to(base)
+        and Path(p).is_dir()),None)
+    if folder is None:return []
+    rows=[]
+    for task in ('3class','4class'):
+        try:
+            rp=folder/task/'result.json';pp=folder/task/'progress.json'
+            if not rp.exists() and not pp.exists():continue
+            result=json.loads(rp.read_text()) if rp.exists() else {}
+            progress=json.loads(pp.read_text()) if pp.exists() else {}
+            contexts=result.get('contexts',[]);status=result.get('status','progress_recorded')
+            done=status in ('TRAIN_heads_locked','TRAIN_likelihood_heads_locked') and len(contexts)==10
+            phase=progress.get('phase_detail','Own-TRAIN bridge fitting')
+            if done:phase=f"TRAIN heads locked; source gate {result.get('source_contexts_qualified',0)}/5; native comparison pending"
+            rows.append(dict(task=task,stage='Human TRAIN / causal spike bridge / CPU',
+                status='complete' if done else status,phase=phase,
+                context=progress.get('context'),alpha=progress.get('alpha'),inner_fold=progress.get('inner_fold'),
+                outer_folds_complete=len(contexts),outer_folds_total=10,fit_complete=done,
+                held_outcomes_evaluated=False,new_neural_paths=0,human_fit_accepted=False,
+                native_preparation_qualified=result.get('ready_for_native_preparation',False),
+                process_liveness_verified=False))
+        except (OSError,ValueError,TypeError):continue
+    return rows
+
+
 def lower_readout_progress(section,workspace):
     """Offline spike views, TRAIN calibration and acceptance are separate facts."""
     base=Path(workspace).resolve()/'pooled_human_fit_20261101';link=section.get('lower_readout_followup',{})
@@ -759,6 +789,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(input_compression_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(input_reliability_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(background_drive_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(human_spike_bridge_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(lower_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(collapsing_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values

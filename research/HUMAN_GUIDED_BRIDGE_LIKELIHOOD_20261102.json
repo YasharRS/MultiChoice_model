@@ -1,0 +1,53 @@
+{
+  "schema": "registered_human_spike_bridge_forward_objective_refinement_v1",
+  "registered_at": "2026-11-02T08:30:35.948359+00:00",
+  "authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOCAL_FITTING_AUTHORIZATION_20261102.json",
+    "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
+  },
+  "parent_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_20261102.json",
+    "sha256": "b8ce7d8c6877e2c7263abb79bc4f0594e57aa95f9a3ddcd7972bace9bcaaec6f"
+  },
+  "parent_fitting": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_fit_01\\outer_ledger.json",
+    "sha256": "00a25c1d8665d277a5cd8885ee07bd0eb66d34e42ec8ee197667dfce0e3755b7"
+  },
+  "TRAIN_only_trigger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_TRAIN_review_02\\TRAIN_verification.json",
+    "sha256": "78c1a5dcde30fa9e9c855d57b0a4bf5d1a28fab3f1dd16bc46ab5def7985a4a6"
+  },
+  "finding": "Positive-proportion Ridge improved3classresponseJSD but qualifiedonly2of5sourcecontexts;4classqualified0. The raw-prefix-MSE proxy is not the actual rectified/time-integrated diagnostic response objective. No held human outcomes have been read for this decision.",
+  "intervention": "Keep identical frozen SNN,regionalspikeRFFbasis,outputheadarchitecture,visualprior,rateconversion andCPUgate; change only the supervised objective. Start each innerfit from its existing exact Ridge head, not a new SNN/model initialization.",
+  "evidence": "e_itk=max(0,phi_it W_k),nointercept,all30causalbins",
+  "integrated": "S_ik=sum_t dt_t e_itk on unchanged50-1050ms boundaries",
+  "objective": "-sum_ik balancedTRAINcount_ik*log((S_ik+1e-9)/(sum_j S_ij+K*1e-9))+lambda*||W-W_visual||_F^2",
+  "numerical_floor": "1e-9 in loss only; no spikes/rates/probabilities created for zeroinput. ActualCPUdiagnostics retain exact ties/zero as omissions; actual Wang receives raw e.",
+  "lambdas": [
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "inner_folds": 3,
+  "outer_protocol_unchanged": true,
+  "select": "Minimum ownTRAIN-inner-held crossentropy withoutpenalty; require all3innerfits of an alpha to converge; ties1e-12 favorstrongerregularization.",
+  "solver": {
+    "method": "L-BFGS-B",
+    "analytic_gradient": true,
+    "maxiter": 500,
+    "maxls": 50,
+    "ftol": 1e-11,
+    "gtol": 1e-06,
+    "maximum_accepted_gradient_inf": 0.0001,
+    "seconds_per_fit": 30.0,
+    "worker_watchdog_seconds": 1200.0
+  },
+  "invalid": "Solverfailure,nonfinite,worse-start,gradientabove1e-4 ordeadline invalidates thatfit. No scored accuracy may be assigned to an invalid finalhead; recordfailedalphaattempts. No unchangednumericretryloop.",
+  "CPU_gate_unchanged": "BothinnerchoiceJSDandaccuracyMAEimproveovermatchedvisualdiagnostic,abovechanceargmax,positiverecallallclasses,validfixedcleanTRAINscaleandPoissonHz. Atleast3of5sourceoutercontextsqualifybeforetasknativeprep.",
+  "current_comparison": "InitialMSEheadsretainednegative; this isone failure-directed objective refinement,not a newpooling/nativegrid orchangedacceptance. Freeze this stage before anyheldoutcomesread.",
+  "new_SNN_training": false,
+  "new_Wang_runs": 0,
+  "held_outcomes_used": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

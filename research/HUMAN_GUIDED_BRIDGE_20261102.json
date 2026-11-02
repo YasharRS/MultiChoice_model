@@ -1,0 +1,58 @@
+{
+  "schema": "registered_human_supervised_causal_spike_bridge_v1",
+  "registered_at": "2026-11-02T08:07:06.524783+00:00",
+  "status": "registered_before_fitting",
+  "authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOCAL_FITTING_AUTHORIZATION_20261102.json",
+    "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
+  },
+  "previous_proposal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_PROPOSAL_20261102.json",
+    "sha256": "36a1b0bdc61f153b51d671c92b219140a522deb01e96ddad3f7c1a1b12b1ea4a"
+  },
+  "trigger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BACKGROUND_DRIVE_REVIEW_20261102.json",
+    "sha256": "e9cef367408a0d7fa639d0772398f976a2e8b826ced6e6a2054515a9de5453bc"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "fixed": [
+    "SNN/checkpoint/gray preprocessing/channel thresholds",
+    "Current regional3x3 spike representation",
+    "Current zero-anchored cumulative RFF basis,RMS,bandwidth,128frequencies/256features,seed0",
+    "Full2000-neuronWang and its recurrent dynamics",
+    "Nativegain16/8,50-1050ms evidence,3000ms simulation,readout20Hz/50mscausal/50msdwell/gates.25/0"
+  ],
+  "refinement_from_proposal": "Keep the exact current spike-derived regionalRFF basis rather than changing pooling concurrently. Learn only its temporally shared output weights. This isolates the supervised bridge intervention from representation changes.",
+  "target": "Balanced human TRAIN response proportions per source/noise, positiveK-vector summing1; no imputation.",
+  "objective": "Weighted mean squared error of causal signed linear output at prefixes5/10/15/20/25/30 versus human TRAIN response proportions, plus lambda*||W-W_visual||_F^2. The fixed prior is the original visual-label head; no intercept. Exact normal-equation residual<=1e-8.",
+  "lambdas": [
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "inner_folds": 3,
+  "inner_grouping": "Match the outer grouping: source with allnoiseversions together, or subject. Groups balanced/deterministicallySHA256ranked seed0; folds contain only outerTRAIN.",
+  "select": "Minimum balanced inner-held prediction MSE to human proportions; ties1e-12 favor stronger regularization.",
+  "bridge_output": "max(0,phi_t@W) at all30orderedbins; unnormalized evidence, not classifierprobability. phi(0)=0; no future bins.",
+  "rate_scale": "One static positive95percentile on clean VISUAL TRAIN transformed by that fold-specific head. No image/noise-specific rate normalization. Native Hz/domain guards unchanged.",
+  "CPU_diagnostic": "For scoringonly, normalize positive integrated class evidence to a distribution; exact ties/zero remain explicit. Apply the same diagnostic rule to the old visual head. These diagnostic probabilities never enterWang and do not constitute neuralchoices.",
+  "CPU_gate": "Select lambda inside outerTRAIN only. Cross-fitted ownTRAIN choiceJSD andaccuracyMAE must both improve over the matched visual-head diagnostic, above-chance argmax accuracy, positive recall allclasses, finitepositivecleanTRAINscale and validHz. Require at least3of5 source-outer contexts gatequalified before task-level nativepreparation. Do not use outerheld responses for this gate.",
+  "evaluation": "Save model/selectionlocks before heldresponse review. Original5source+5subject outerfolds; all10800/14400rows tracked. Adaptiveinternal estimates, not an independent finaltest. Full Wang and all choice/time/confidence/noimage criteria remain required.",
+  "compute": {
+    "maximum_processes": 2,
+    "threads_per_process": 1,
+    "worker_watchdog_seconds": 900.0,
+    "user_total_numerical_cap_seconds": null,
+    "technical_retry_authorized": true,
+    "prior_costs_retained": true
+  },
+  "next": "Implement and independently test feature replay,weightednormal equations,zero/causal/held-label invariance,then bounded CPUqualification. Nativejobs only after qualified TRAIN gates and separate quota/storage/provenancepreflight.",
+  "raw_human_uploaded": false,
+  "SNN_retrained": false,
+  "native_Wang_simulated": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
