@@ -1,0 +1,123 @@
+{
+  "schema": "registered_single_native_transfer_calibration_control_v1",
+  "registered_at": "2026-11-02T17:05:25.311523+00:00",
+  "previous_goal_turn_classification": "progress: carryover recheck synchronized all21 approaches/current execution, committed50185f1",
+  "TRAIN_trigger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_CHOICE_RELIABILITY_REVIEW_20261102.json",
+    "sha256": "5711487d43f847f8040ff4522e33a219f18a76896c7f0963404b56641cf35516"
+  },
+  "reference_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+    "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+  },
+  "origin_jobs": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-human-bridge-20261102t094400z\\jobs_manifest.json",
+      "sha256": "734727dbb522e12c31bcc3b729961a3caebba0cd1f675ad55fbfdf365002d060"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-native-link-20261102t115055z\\jobs_manifest.json",
+      "sha256": "5df0828e44847bb9edc2da487059e220c9973a373be975fe0f5699a997d52b04"
+    }
+  },
+  "human_banks": {
+    "3class": [
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-human-bridge-20261102t094400z\\verified_01\\comparison.json",
+        "sha256": "d9e77bf05b002a89f0222bf5cb5f73c2d40cca6a75e8a4556ba4a2b80a64206e"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-human-head-contrast-20261102t125721z\\verified_01\\comparison.json",
+        "sha256": "2aa47626afc6e514ae5df247c72dc8dee44e9190efaae6bfd1e2078b09c1503a"
+      }
+    ],
+    "4class": [
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-link-20261102t115055z\\verified_01\\comparison.json",
+        "sha256": "9e3316fb7618902633eb23f06c96703f816f13d2f17422c5fe507235f20e129c"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\verified_01\\comparison.json",
+        "sha256": "b2687e8f39a2f6e4411917d4406364c887ad78b17af37fcfcef4ded9fd6530dd"
+      }
+    ]
+  },
+  "expected_paths": {
+    "3class": 11880,
+    "4class": 21600
+  },
+  "gate_fraction": {
+    "3class": 0.25,
+    "4class": 0.0
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOCAL_FITTING_AUTHORIZATION_20261102.json",
+    "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_choice_reliability_TRAIN_review_01.json",
+    "sha256": "bc9d755649bf370545b3a9733ac9c070190d2e60480df57da6e3f0a53345984e"
+  },
+  "scope": "Native-only conditional response calibration for fixed original own-human-TRAIN heads, allsource/noise/repeats preserved. No human outcomes in loss; original human held source/subject contexts stay excluded. No other-context head may enter a context.",
+  "question": "Does one 3-coefficient physical-drive/early-vs-full surrogate generalize better than a fairly refitted 1-coefficient full-fraction surrogate, under BOTH source-held and physical-stream-held native validation?",
+  "model": {
+    "full": "betaF*qFull",
+    "drive_time": "betaF*qFull+betaE*qEarly+betaA*log1p(total_full_input_Hz/(40*K))*qEarly",
+    "q": "centred class fractions with fixed numericalEPS1e-9; first5orderedbins or all30bins on fixed1000ms window",
+    "bounds": [
+      0.0,
+      128.0
+    ],
+    "L2": 0.01,
+    "coefficient_scale": 32.0,
+    "prior": [
+      30.0,
+      0.0,
+      0.0
+    ],
+    "intercept": false,
+    "class_equivariant": true,
+    "family_grid": false
+  },
+  "validation": "Within each original outerhuman TRAIN scope:5 balanced source folds plus5 physical(seed,slot) stream folds; all noise/profile/repeats of group stay together. These are conditional native-response tests of frozen heads, not new nested human validation.",
+  "weighting": "Conditional on real unique choices only; equal reference/ownhuman family, then profile, class×noise, source and actual repeats. Preserve omissions/ties separately. Actual R10 ref repeats do not dominate R1 head profiles.",
+  "qualification": "Both axes meanheldNLL relativeimprovement>=5percent AND>=3of5foldwins; every requiredfitvalid; ties/invalid retainbaseline. At least3of5originalsourcecontexts/task needed for futureproposals. No acceptance threshold changed after scoring.",
+  "minimum_relative_gain": 0.05,
+  "required_fold_wins": 3,
+  "required_source_contexts": 3,
+  "fit_guard": "Solver success, finite,inbounds,no worse start+1e-12,projected KKTgradient_inf<=1e-4. Strict convexL2 fixed start30; enhanced warmstart validbaseline+[0,0]. Singleattempt, no unchangedretrygrid.",
+  "attempt_watchdog_seconds": 30.0,
+  "worker_watchdog_seconds": 7200,
+  "max_fit_processes": 2,
+  "threads_per_process": 1,
+  "output_forecast_bytes": 83886080,
+  "fit_output_forecast_bytes": 31457280,
+  "save_reserve_bytes": 536870912,
+  "free_bytes": 857944064,
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\onpolicy_native_tests_01\\results.xml",
+    "sha256": "f1323593044ade56ba9431196912bb53b41a8334563d569cdebde28e5f3cc7ce"
+  },
+  "human_outcomes_allowed": false,
+  "new_native_paths": 0,
+  "raw_humans_uploaded": false,
+  "causal_scope": "Full planned-program summaries are surrogate proposal features only, not causal decision/readout signals. Never feed conditional probabilities into Wang. CPU improvement is not humanfit.",
+  "all_original_scientific_acceptance_and_R10_requirements_preserved": true,
+  "goal_complete": false,
+  "source_sha256": {
+    "behavioral/research/onpolicy_native_link.py": "f9e5e0463f4c1a6475e012c7aa1334efc345584886df1a8a02ab6ba23368042b",
+    "behavioral/research/neural_transfer_cv.py": "fb5c4f19e7ab3827e240b4f5dd773308c612147f1879c392d509c57102313fc8",
+    "tools/prepare_onpolicy_neural_link.py": "d91813b351c610fc60f176a2276ceb07717021621abcee042f22c7437c06ecab",
+    "tools/fit_onpolicy_neural_link.py": "f9080c0ba592102adcdfe5b36cd136d8cc51a73aa6611349b2f8eb242e28b357",
+    "tools/review_onpolicy_neural_link.py": "2c3d52e0659d23532eda0721b906231651605262fad6a873fdeb03064e693304",
+    "tools/extract_current_decision_features.py": "7a6fdd2bef2372f8018d3652dec2a6e692763e6e34e24e77c538fa6af6a41956",
+    "tools/confidence_transfer_common.py": "45ba959588ac3572c73930a2d9b5e8eee4128c73650b357d8e30b173a171a8d9",
+    "bridge/human_bridge_capsule.py": "79624f85f7db15bd18a714dd4cda392580bef7efbafb0a02c9874180b5ffd4ef",
+    "bridge/native_link_capsule.py": "e7e3cc018a153298c5619778891e8c5a22ea281de38b4992aa20fdd070f5823a",
+    "bridge/input_compression_capsule.py": "6f2a4edfd6a2fafde36d51d45891f629b9a42c6687079cdd7f4e5387c9a4f6cf"
+  }
+}

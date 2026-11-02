@@ -1,0 +1,84 @@
+{
+  "schema": "sealed_onpolicy_native_response_control_v1",
+  "status": "verified_native_prediction_gain_not_human_fit",
+  "recorded_at": "2026-11-02T17:14:53.906744+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\ONPOLICY_NATIVE_TRANSFER_FIT_20261102.json",
+    "sha256": "7107529870cb93e45d9708a1708d2d98dd5069223f7730bbc5132204b769778a"
+  },
+  "input_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\onpolicy_native_input_review_01.json",
+    "sha256": "0438e853bb2d0e2991e822a24f732d6fc55aa6606d4b828280b6e68e9dde4dfa"
+  },
+  "fit_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\onpolicy_native_fit_01\\outer_ledger.json",
+    "sha256": "9c955cac9f46f29c906c74d2a994c53d4dbad480e1cdb1885595b225ce32f7bd"
+  },
+  "independent_fit_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\onpolicy_native_fit_review_01.json",
+    "sha256": "5bdca6c83c9d7cdf5064c53464d9f541e8971a9fe6e4c21e53ee18455583fa81"
+  },
+  "artifact_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\onpolicy_native_artifacts_01.json",
+    "sha256": "d0d9e7c06acb8b6cf1c1d26035284fe1ed664d61f067f2ad4cab2637ea1d6796"
+  },
+  "figures": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\onpolicy_native_figures_02\\manifest.json",
+    "sha256": "a8fa09dab58b7e1d3c0a7e50c1df1d06343502fa3e4e707a26e065be36f0a27a"
+  },
+  "next_design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\DRIVE_TIME_HUMAN_BRIDGE_PROPOSAL_20261102.json",
+    "sha256": "dcbc99f5e68a44a4d8c577c30bb657d60d5d21f0cffac459825a43e5f6aa5aaa"
+  },
+  "summary": {
+    "3class": {
+      "source": {
+        "baseline_nll": 0.5075206938467066,
+        "enhanced_nll": 0.3385670258454069,
+        "relative_gain": 0.33858679166227496
+      },
+      "stream": {
+        "baseline_nll": 0.5044148841689768,
+        "enhanced_nll": 0.332639188688843,
+        "relative_gain": 0.3468737600318364
+      },
+      "source_contexts": 5,
+      "qualified_source_contexts": 5,
+      "eligible_for_proposals": true
+    },
+    "4class": {
+      "source": {
+        "baseline_nll": 0.38567926855512286,
+        "enhanced_nll": 0.2571206852814182,
+        "relative_gain": 0.3332549587345378
+      },
+      "stream": {
+        "baseline_nll": 0.38160864891337754,
+        "enhanced_nll": 0.2543360656956211,
+        "relative_gain": 0.33351560459866353
+      },
+      "source_contexts": 5,
+      "qualified_source_contexts": 5,
+      "eligible_for_proposals": true
+    }
+  },
+  "accepted_fits_independently_replayed": 440,
+  "actual_process_seconds": {
+    "prepare": 8.6875,
+    "input_review": 188.359375,
+    "fit_3class": 10.125,
+    "fit_4class": 14.1875,
+    "fit_review": 14.53125
+  },
+  "scope_limit": "Conditional native-choice predictive NLL, not human discrepancy, mechanistic identification, new Wang paths or final R10. Frozen heads were not re-learned inside these native CV folds. Full planned inputs are surrogate features only, not causal decision readout.",
+  "interpretation": "The one registered drive/time response predictor generalizes better than matched full-fraction calibration in all5sourcecontexts for both tasks. It is qualified for proposing a controlled connector correction. Human choice/DT/RT/confidence values have not improved in this stage.",
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\onpolicy_native_fit_review_01.json",
+    "sha256": "5bdca6c83c9d7cdf5064c53464d9f541e8971a9fe6e4c21e53ee18455583fa81"
+  },
+  "all_prior_costs_retained": true,
+  "new_native_paths": 0,
+  "human_outcomes_used": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
