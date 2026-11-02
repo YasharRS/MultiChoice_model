@@ -197,6 +197,10 @@ def enrich(row,entry,now):
         c=repeated['coverage'];settings=', '.join(f"{s['evidence_case']}:c{s['input_compression']['contrast_fraction']:g}" for s in repeated['candidates'])
         row['role']=(f"3-choice human-head contrast | {settings} | all540 noisy images/head | "
             'pairedR1 | full2000neurons | two GPUs; total drive fixed; human fit pending')
+    if entry['job'].get('current_drive_time_connector_TRAIN_pilot'):
+        c=repeated['coverage']
+        row['role']=(f"{entry['job']['n_choices']}-choice TRAIN connector probe | {len(c['contexts'])} heads / {c['native_data_paths']} paths | "
+            'pairedR1 | full2000neurons | two GPUs; R-STDP vision fixed; not final human fit')
     if entry['job'].get('stage')=='research_paired_learning_wang':
         row['role']='3class '+str(entry['job'].get('snn_case'))+' evidence -> full Wang; two GPUs; R1 screen; human fit follows locally'
     row['gpu']=None;row['stage_line']='Waiting for progress logs';row['progress_history']=[]
@@ -234,7 +238,7 @@ def enrich(row,entry,now):
                 if 'condition' in p:row['stage_line']+=' | '+str(p['condition'])
                 if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s left"
                 elif 'remaining_work_seconds' in p:
-                    label=('worker time limit' if any(entry['job'].get(k) for k in ('current_native_link_R1','current_human_head_contrast_R1')) else
+                    label=('worker time limit' if any(entry['job'].get(k) for k in ('current_native_link_R1','current_human_head_contrast_R1','current_drive_time_connector_TRAIN_pilot')) else
                         'platform budget' if any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1')) else 'left')
                     row['stage_line']+=f" | {int(p['remaining_work_seconds'])}s {label}"
                 if paired and row.get('paired_training'):
@@ -242,8 +246,8 @@ def enrich(row,entry,now):
                     row['stage_line']+=f" | matched pairs {row['paired_training']['matched_completed_pairs']} | SG {arms['sg']['updates']} / class-STDP {arms['stdp']['updates']} updates"
             except (ValueError,TypeError):pass
     row.pop('batch_eta',None)
-    if (any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1','current_native_link_R1','current_human_head_contrast_R1')) and row.get('status')=='RUNNING'
-            and row.get('progress',{}).get('phase') in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1','input_reliability_noisy_R1','background_drive_noisy_R1','native_link_noisy_R1','human_head_contrast_noisy_R1')):
+    if (any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1','current_native_link_R1','current_human_head_contrast_R1','current_drive_time_connector_TRAIN_pilot')) and row.get('status')=='RUNNING'
+            and row.get('progress',{}).get('phase') in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1','input_reliability_noisy_R1','background_drive_noisy_R1','native_link_noisy_R1','human_head_contrast_noisy_R1','drive_time_TRAIN_pilot_R1')):
         eta=measured_batch_eta(row['progress_history'],now)
         if eta:
             row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
@@ -257,6 +261,7 @@ def enrich(row,entry,now):
         if entry['job'].get('current_background_R1'):row['stage_line']='Native parameter pilot finished; verify rate arguments/spikes and ownTRAIN selection; not R10 or accepted human fit'
         if entry['job'].get('current_native_link_R1'):row['stage_line']='Native-link shard finished; preserve and verify both shards before ownTRAIN behavioral calibration; not accepted human fit'
         if entry['job'].get('current_human_head_contrast_R1'):row['stage_line']='Human-head contrast shard finished; verify all three shards before ownTRAIN choice selection; not accepted human fit'
+        if entry['job'].get('current_drive_time_connector_TRAIN_pilot'):row['stage_line']='TRAIN connector shard finished; verify all six shards and paired ownTRAIN choices; not full coverage/R10 or accepted human fit'
     elif row.get('status')=='ERROR':
         exceptions=[safe_message(line.strip()) for line in captured
                     if re.match(r'^(?:[A-Za-z_][\w.]*Error|[A-Za-z_][\w.]*Exception):',line.strip())]
