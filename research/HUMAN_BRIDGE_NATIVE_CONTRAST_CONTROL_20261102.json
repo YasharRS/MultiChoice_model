@@ -1,0 +1,88 @@
+{
+  "schema": "registered_new_human_head_native_contrast_control_v1",
+  "registered_at": "2026-11-02T11:04:54.499568+00:00",
+  "status": "scientific_control_registered_not_prepared_or_submitted",
+  "task": "3class",
+  "basis": {
+    "review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_NATIVE_HUMAN_REVIEW_20261102.json",
+      "sha256": "4d71d9f7e67ac4d871fe4ca07916addecbd98addda225e9bc8526b85d9ca070c"
+    },
+    "used_field": "ownTRAIN_native_transfer",
+    "finding": "All4qualifiedheads improve actualnativeTRAINresponseJSDbutworsenaccuracy-matchingMAE. CPUprobabilitydecoderisnotthenativechoiceoperator."
+  },
+  "adaptive_study": true,
+  "registered_after_prior_held_report": true,
+  "held_metrics_used_to_select_settings": false,
+  "hypothesis": "Reduce between-population sensory contrast while keeping each bin total drive unchanged; test whether intrinsic full-circuit variability translates the human-trained evidence into better-calibrated choices.",
+  "intervention": {
+    "formula": "e_prime_k=mean_class(e)+contrast*(e_k-mean_class(e))",
+    "new_contrasts": [
+      0.5,
+      0.25
+    ],
+    "cached_reference_contrast": 1.0,
+    "gain": 16.0,
+    "window_ms": 1000.0,
+    "scale95": "Keep each exacthumanhead originalcleanvisualTRAINq95; do not recompute aftercompression.",
+    "neuron_count": 2000,
+    "replicas_per_device": 20,
+    "physical_GPUs": 2,
+    "dt_ms": 0.1,
+    "method": "euler",
+    "dtype": "float64",
+    "threshold_hz": 20.0,
+    "causal_window_ms": 50.0,
+    "dwell_ms": 50.0,
+    "gate_fraction": 0.25,
+    "simulation_ms": 3000.0
+  },
+  "contexts": [
+    "source_0",
+    "source_2",
+    "source_3",
+    "subject_4"
+  ],
+  "head_identity_sha256": {
+    "source_0": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591",
+    "source_2": "ceb7e6a9270cf405d097042c4ef430fbff663e7022517174bca5c82d81cd8b8f",
+    "source_3": "6450e825fed1e21f2bbf94552e42bfb22d863d1798363e70c028489994048aa8",
+    "subject_4": "89f67fe442248dd26ba53e8d9397c4e8440844a05d91d2009f63878357659371"
+  },
+  "changed_identity_note": "Thesehuman-trainedoutputheadsare different from the oldclosedvisualheadcontraststudies. Do not rerun oldbasis/oldheadcontrols.",
+  "guard": {
+    "zero_input_remains_zero": true,
+    "bin_order_preserved": true,
+    "common_drive_sum_preserved_per_bin": true,
+    "no_constant_image_normalization": true,
+    "no_classifier_probabilities_as_sensory_input": true,
+    "no_added_Gaussian_noise": true,
+    "weights_and_SNN_fixed": true,
+    "readout_and_recurrence_fixed": true
+  },
+  "native_plan": {
+    "noisy_images_per_head": 540,
+    "new_settings_per_head": 2,
+    "new_native_image_paths": 4320,
+    "repeats_per_condition_per_image": 1,
+    "baseline": "Reuse correspondingverifiedc1headR1 andunqualifiedfoldreferencefallbacks,notnewbaselinepaths.",
+    "native_seed": 2026110201,
+    "paired_physical_slots": true,
+    "raw_human_upload": false,
+    "old_visual_anchor_replay_required": true,
+    "CPU_CUDA_and_concurrent_replay_required": true
+  },
+  "selection": "OwnTRAIN original folds only; require nonworse responseJSD AND pooledaccuracyMAE before considering calibratedjointscore. Prefer existingc1 on ties. No winner selected by heldscores. Unqualifiedfolds retain preregisteredreferencefallback.",
+  "stopping": "If neithercontrastpassesnativeTRAINchoiceguard,closecontrolwithoutwideninggridorcallingittechnicalfailure. Preserveallnegativeoutputs.",
+  "execution": "Prepare immutable source and CPUinput/domain/causalitytests,verify freshaccountquota/CUDA/privateinputaccess and exactstorageforecast beforeanysubmit. Reuseprivatebasecapsule andsmallcodeoverlay ifvalid. Parallelizeonlyindependentchunks onqualifiedaccounts;neverduplicateunknownsubmissions.",
+  "storage": "Current freeC~724MBafterverifiedhardlinkconsolidation. This is not yet enough evidence of capacity for thisnewnativebank; forecastallsource,raw/ZIPpublishedoutputs and512MiBsave reserve. No newGPUjobuntilthispasses.",
+  "authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOCAL_FITTING_AUTHORIZATION_20261102.json",
+    "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
+  },
+  "scientific_goal_acceptance_unchanged": true,
+  "new_Wang_jobs_started": 0,
+  "new_observer_fits": 0,
+  "final_R10_confirmation": false,
+  "goal_complete": false
+}
