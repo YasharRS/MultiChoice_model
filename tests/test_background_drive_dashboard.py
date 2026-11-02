@@ -1,6 +1,6 @@
 import json
 from datetime import datetime,timezone
-from tools.watch_research import enrich
+from tools.watch_research import enrich,background_drive_progress
 
 
 def test_native_background_role_and_terminal_state_do_not_claim_a_successful_fit(tmp_path):
@@ -16,3 +16,12 @@ def test_native_background_role_and_terminal_state_do_not_claim_a_successful_fit
     assert 'platform budget' in row['stage_line'] and row['gpu'] is None
     row['status']='COMPLETE';enrich(row,entry,now)
     assert 'not R10 or accepted human fit' in row['stage_line']
+
+
+def test_native_parameter_selection_does_not_claim_a_new_report_fit_or_live_process(tmp_path):
+    base=tmp_path/'pooled_human_fit_20261101';fit=base/'fit';task=fit/'3class';task.mkdir(parents=True)
+    (task/'result.json').write_text(json.dumps(dict(status='ownTRAIN_native_parameter_selection_locked',contexts=[{} for _ in range(10)])))
+    rows=background_drive_progress({'background_drive':{'fit_folder':str(fit)}},tmp_path)
+    assert len(rows)==1 and rows[0]['fit_complete'] and rows[0]['outer_folds_complete']==10
+    assert rows[0]['new_observation_fits']==0 and not rows[0]['held_outcomes_evaluated']
+    assert not rows[0]['process_liveness_verified'] and not rows[0]['human_fit_accepted']

@@ -576,6 +576,37 @@ def input_reliability_progress(section,workspace):
     return rows
 
 
+def background_drive_progress(section,workspace):
+    """Native coefficient selection is distinct from new observation fitting."""
+    config=section.get('background_drive',{});base=Path(workspace).resolve()/'pooled_human_fit_20261101'
+    if not config.get('fit_folder'):return []
+    folder=Path(config['fit_folder']).resolve()
+    if not folder.is_relative_to(base):return []
+    reviewed=False
+    if config.get('review_folder'):
+        path=Path(config['review_folder']).resolve()/'comparison.json'
+        try:
+            value=json.loads(path.read_text());ledger=folder/'outer_ledger.json'
+            reviewed=(path.is_relative_to(base) and value.get('schema')=='background_drive_human_R1_comparison_v1'
+                and value.get('status')=='complete' and ledger.is_file()
+                and value.get('binding',{}).get('ledger_sha256')==hashlib.sha256(ledger.read_bytes()).hexdigest())
+        except (OSError,ValueError,TypeError):pass
+    rows=[]
+    for task in ('3class','4class'):
+        path=folder/task/'result.json'
+        if not path.exists():continue
+        try:
+            value=json.loads(path.read_text());n=len(value.get('contexts',[]))
+            done=value.get('status')=='ownTRAIN_native_parameter_selection_locked' and n==10
+            rows.append(dict(task=task,stage='Native Wang background coefficient / ownTRAIN selection; report maps fixed',
+                status='complete' if done else value.get('status','progress_recorded'),
+                phase='Independent held comparison saved' if reviewed else 'TRAIN parameter choices locked; held comparison pending' if done else 'TRAIN selection progress recorded',
+                outer_folds_complete=n,outer_folds_total=10,fit_complete=done,held_outcomes_evaluated=reviewed,
+                new_observation_fits=0,process_liveness_verified=False,human_fit_accepted=False))
+        except (OSError,ValueError,TypeError):continue
+    return rows
+
+
 def lower_readout_progress(section,workspace):
     """Offline spike views, TRAIN calibration and acceptance are separate facts."""
     base=Path(workspace).resolve()/'pooled_human_fit_20261101';link=section.get('lower_readout_followup',{})
@@ -727,6 +758,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(shared_variability_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(input_compression_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(input_reliability_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(background_drive_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(lower_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(collapsing_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values
