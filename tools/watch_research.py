@@ -1232,7 +1232,8 @@ def local_label(progress):
     if isinstance(progress.get('inner_fold'),int):detail+=f" | inner fold {progress['inner_fold']+1}/3"
     if 'outer_folds_total' in progress:detail+=f" | outer folds {progress.get('outer_folds_complete',0)}/{progress['outer_folds_total']}"
     if 'calibrations_total' in progress:detail+=f" | calibrations {progress.get('calibrations_complete',0)}/{progress['calibrations_total']}"
-    if 'remaining_seconds' in progress:detail+=f" | {progress.get('remaining_seconds_scope','')} {int(progress['remaining_seconds'])}s left".replace('|  ','| ')
+    terminal=progress.get('status') in ('complete','verified','failed','needs_review','review_pending','invalid','stopped','incomplete_or_invalid','incomplete_or_nonconverged')
+    if 'remaining_seconds' in progress and not terminal:detail+=f" | {progress.get('remaining_seconds_scope','last recorded budget')} {int(progress['remaining_seconds'])}s left".replace('|  ','| ')
     if 'progress_age_seconds' in progress:detail+=f" | saved {int(progress['progress_age_seconds'])}s ago"
     if progress.get('fit_complete'):detail+=' | fit complete; independent review '+('verified' if progress.get('independent_review_verified') else 'pending')
     if progress.get('full_human_fit_acceptance_met') is False:detail+=' | human fit not accepted'

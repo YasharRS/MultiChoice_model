@@ -11,6 +11,14 @@ from tools.kaggle_parallel_vision import write_json
 def binding(p):return dict(path=str(Path(p).resolve()),sha256=sha(p))
 
 
+def stage_label(status):
+    label={'precision_native_submitted':'fixed-parameter TRAIN R3 native streams running;1500newpaths; human fit not accepted',
+        'precision_sources_and_preflight_in_progress':'fixed-parameter TRAIN R3 input preparation; not submitted or accepted human fit',
+        'precision_bank_verified_requires_ownTRAIN_R3_union':'native streams preserved/verified; registered TRAIN R3 comparison pending; not finalR10 or accepted fit',
+        'precision_TRAIN_review_requires_independent_metric_audit':'TRAIN R3 review ready; independent raw-count audit pending; not finalR10 or accepted fit'}
+    return 'Stage3/5: '+label[status]
+
+
 def compressed_replace(path,value):
     path=Path(path).resolve();workspace=(ROOT.parent/'work').resolve()
     if not path.is_relative_to(workspace):raise ValueError('Continuation outside intended work directory')
@@ -40,6 +48,7 @@ def sync():
     submitted=all(x['version']==1 for x in active)
     status='precision_native_submitted' if submitted else 'precision_sources_and_preflight_in_progress'
     if controller and controller['status']=='native_bank_verified':status='precision_bank_verified_requires_ownTRAIN_R3_union'
+    if finite and finite['status']=='R3_review_ready_requires_independent_metric_audit':status='precision_TRAIN_review_requires_independent_metric_audit'
     action=('Fixed-parameter source-TRAIN sampling precision is first: preserve and independently verify all six exact versions, then join cachedR1 with actual new reference repeats1/2, three distinct native slots/image. '
         'K3 compares frozen original and existing mean-matched gains; K4 existing mean-matched only. Exactly1500new paths plus750cachedR1, not full coverage or finalR10. '
         'No new parameter point, training, held scoring or observer fitting. Unchanged original full source-block/subject validation,25200observations/endpoints/margins/finalsingleidentity/R10 remain. '
@@ -49,7 +58,7 @@ def sync():
     value=dict(schema='native_precision_execution_v1',status=status,updated_at=now,run_id=jobs['run_id'],scientific_goal_revision=27,
         registration=binding(ROOT/'research/NATIVE_PRECISION_R3_DESIGN_20261103.json'),preparation=binding(root/'preparation.json'),
         jobs_manifest=binding(prepared['jobs']),state_path=prepared['state'],independent_input_preflight=binding(root/'independent_input_preflight_01.json'),
-        jobs=active,controller=controller,session_id=None,planned_new_native_paths=1500,cached_R1_paths_reused=750,
+        jobs=active,controller=controller,session_id=None,active_stage=stage_label(status),planned_new_native_paths=1500,cached_R1_paths_reused=750,
         combined_R3_requires_all_exact_streams=True,combined_R3_model_paths=2250,new_model_parameter_points=0,new_fits=0,
         held_human_outcomes_read=False,raw_human_uploaded=False,storage_blocker_resolved=True,free_disk_bytes=shutil.disk_usage(ROOT.anchor).free,
         finite_stage_controller=dict(path=str(finite_path),pid=finite['pid'],status_at_sync=finite['status'],phase_at_sync=finite['phase']) if finite else None,
@@ -65,7 +74,7 @@ def sync():
     for name in ('HUMAN_BRIDGE_EXECUTION_20261102.json','DRIVE_TIME_BRIDGE_EXECUTION_20261102.json','GOAL_EXECUTION_20261101.json'):
         p=ROOT/'research'/name;x=read(p)
         if 'before_native_precision' not in x:x['before_native_precision']={k:x.get(k) for k in ('status','next_action','current_execution','jobs')}
-        x.update(status=status,updated_at=now,next_action=action,current_next_action=action,current_execution=ref,native_precision=ref,
+        x.update(status=status,updated_at=now,active_stage=stage_label(status),next_action=action,current_next_action=action,current_execution=ref,native_precision=ref,
             active_jobs=[r for r in active if r['version']==1 and r['status'] not in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED')],
             active_finalization_controller=controller or value['finite_stage_controller'],active_fitting_processes=[],storage_blocker_resolved=True,
             finite_stage_controller=value['finite_stage_controller'],recurring_scheduler_status='PAUSED',
@@ -99,7 +108,7 @@ def sync():
     write_json(p,g)
     p=ROOT.parent/'work/iterative_human_fit/20261031t201300z/continuation.json';c=read(p);v=c['current_pooled_human_fit_goal_20261101']
     if v.get('pending_user_input'):v['resolved_storage_user_input_before_native_precision']=v['pending_user_input']
-    v.update(status='active_unachieved',next_action=action,current_next_action=action,pending_user_input=None,updated_at=now,
+    v.update(status='active_unachieved',active_stage=stage_label(status),next_action=action,current_next_action=action,pending_user_input=None,updated_at=now,
         native_precision=ref,active_jobs=[r for r in active if r['version']==1 and r['status'] not in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED')],
         current_native_controller=controller,active_fitting_processes=[],current_priority_order=nextorder,
         finite_stage_controller=value['finite_stage_controller'],recurring_scheduler_status='PAUSED',
