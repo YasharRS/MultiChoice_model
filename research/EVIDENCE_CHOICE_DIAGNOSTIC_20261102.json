@@ -1,0 +1,77 @@
+{
+  "schema": "two_shared_weight_evidence_choice_diagnostic_registration_v1",
+  "recorded_at": "2026-11-02T03:27:15.882613+00:00",
+  "registered_before_real_fitting": true,
+  "scope": "Failure-localization control only, not a full-Wang fit, physical connector change or Goal success.",
+  "prepared": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\evidence_choice_features_01\\manifest.json",
+    "sha256": "f771b7d5d0eaead3dfe034fa92b3b6e9e75c613e4dc60dbcaa77f7253b60a923"
+  },
+  "budget_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\lower_readout_fit_01\\outer_ledger.json",
+    "sha256": "ae3aa8bee02eb56a8b06f612af3b3c8fa1b671c1d9d70ed3154e8d87f6e36523"
+  },
+  "retained_before": {
+    "3class": 120.85866510001142,
+    "4class": 79.34853270003805
+  },
+  "parameters": {
+    "names": [
+      "early5_weight",
+      "full30_weight"
+    ],
+    "bounds": [
+      [
+        0,
+        100
+      ],
+      [
+        0,
+        100
+      ]
+    ],
+    "initial": [
+      1,
+      1
+    ],
+    "shared_across_classes_and_noise": true,
+    "separate_tasks": true
+  },
+  "features": "Means of frozen rectified class evidence on actual0.1ms bin boundaries, divided only by original visualTRAINq95. Full30feature is retrospective; no early causal claim.",
+  "optimization": "One bounded L-BFGS-B start with analytic gradient; balanced human-TRAIN choice cross-entropy. This analytic diagnostic likelihood is not a Wang likelihood. Accept only converged, finite and no-worse-than-start fits.",
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "validation": "Same5source+5subjectfolds/task, no held-response fitting or cross-fold candidate sharing; original TRAINhuman-human margins retained.",
+  "report": [
+    "class/noise responseJSD and accuracyMAE",
+    "per-image responseJSD",
+    "expected one-hot Brier score",
+    "confusion/responsefrequency/psychometric",
+    "fair original fullR10Wang and TRAIN-onlynoimagecontrols"
+  ],
+  "no_final_fit_claim": true,
+  "raw_human_uploaded": false,
+  "SNN_connector_or_neural_dynamics_changed": false,
+  "new_native_paths": 0,
+  "worker_seconds": 35.0,
+  "reserve_final_R10_seconds_per_task": 35.0,
+  "maximum_fitting_processes": 2,
+  "threads_per_process": 1,
+  "automatic_retry": false,
+  "times_or_confidence_fitted": false,
+  "pixel_evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PIXEL_EVIDENCE_RECONCILIATION_20261102.json",
+    "sha256": "d5ed0451b1bce3edbef4f790a7eab9a0142c4e741863649c56c95a6a9e5c8243"
+  },
+  "source_files": {
+    "behavioral/research/evidence_choice_diagnostic.py": "a5ef4d9ff032d95f8bb89afde3321c580332c61d388f64717b46bbd1f64bb94c",
+    "tools/fit_evidence_choice_diagnostic.py": "8b09757c80f85827c3ce6de7347f8cc49daf6739491e354cb8017228f2112e81",
+    "tools/review_evidence_choice_diagnostic.py": "5e049a246aa74058ba1694d7d27bf0a30301ce66bb15c2ef0488cf09752bc309"
+  },
+  "preflight": "3synthetic tests passed; actual fixedR10 and no-image fold0 choice scores reproduced for both tasks/groupings.",
+  "interpretation": "Improvement establishes diagnostic adequacy of a small evidence decoder, not improved neuronal decisions. Failure of one small decoder cannot prove absence of information in Conv3.",
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

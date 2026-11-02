@@ -1,0 +1,125 @@
+{
+  "schema": "frozen_input_reliability_registration_v1",
+  "registered_at": "2026-11-02T03:49:44.582695+00:00",
+  "status": "registered_before_GPU_submission",
+  "trigger_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EVIDENCE_CHOICE_REVIEW_20261102.json",
+    "sha256": "7cb6b026008691c92045c0f230fad05de155be33c73adb06fbacc0322616f099"
+  },
+  "candidate_specifications": {
+    "3class": [
+      {
+        "condition": "cumulative",
+        "absolute_sigma": 0.0
+      },
+      {
+        "condition": "ramp",
+        "absolute_sigma": 0.0
+      }
+    ],
+    "4class": [
+      {
+        "condition": "absolute_trial",
+        "absolute_sigma": 1.0
+      },
+      {
+        "condition": "absolute_mean",
+        "absolute_sigma": 1.0
+      }
+    ]
+  },
+  "CPU_input_preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\input_reliability_actual_preflight_02.json",
+    "sha256": "80aa06a4a8373d14d209944110954bfb09609edc35f35a8422344d6776a73b34"
+  },
+  "hypotheses": {
+    "3class": "Causal fixed-denominator cumulative class evidence may delay commitment to biased early evidence. A ramp of instantaneous evidence is the equal-constant-input control; original gain16 stays fixed. Memory can persist across an empty later bin, but an entirely empty trajectory stays empty.",
+    "4class": "Constant absolute population-shared per-trial noise in original visualTRAINq95 units may restore weak-stimulus variability missed by rejected instantaneous-mean-relative noise. Fixed sigma1 and its exact rectified conditional-mean control; original gain8 stays fixed."
+  },
+  "controls": [
+    "Cached exact paired referenceR1 including same native seed/slots",
+    "Unchanged source-bound old input/count/spike/raster anchor",
+    "Actual background/equal/preferred controls bypass transforms",
+    "Per-device full2000-neuron CPU/CUDA fixture and actual concurrent-spike gates"
+  ],
+  "fixed": [
+    "Conv1-3",
+    "preprocessing",
+    "causal-kernel connector",
+    "visualTRAINpositiveq95",
+    "class order",
+    "all30orderedbins",
+    "modeled50-1050ms window",
+    "2000neurons/circuit",
+    "20isolatedcircuits/device",
+    "Euler.1msfloat64",
+    "recurrentparameters",
+    "nativebackground",
+    "20Hz/50mscausal/50msdwell readout"
+  ],
+  "selection": {
+    "protocol": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+      "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+    },
+    "scope": "All25200human observations through original5source+5subject folds; only ownTRAIN outcomes may nominate a setting.",
+    "gate": "Screen choice improvement inside ownTRAIN with5class-balanced source blocks: at least5%lower normalized choiceJSD in3/5blocks, no worse pooled TRAINaccuracyMAE andchoiceJSD within.001; unchanged is always eligible. Stop expansion if neither physical condition qualifies.",
+    "observer": "Fit only the ownTRAIN nominated new candidate per context; reuse unchanged observers byte-exactly. Compare both confidence arms with original arithmetic-mean endpoints. No held-out outcome tuning.",
+    "promotion": "No accepted model or R10claim from this pairedR1 screen; any eventual native-R10 confirmation needs the same locked identity and fresh scientific review."
+  },
+  "native_scope": {
+    "tasks": {
+      "3class": 540,
+      "4class": 720
+    },
+    "new_settings_per_task": 2,
+    "repeats_per_setting": 1,
+    "actual_native_paths": 2520,
+    "independent_final_test": false
+  },
+  "allocation": [
+    {
+      "task": "3class",
+      "condition": "cumulative",
+      "account": "yasharrs"
+    },
+    {
+      "task": "3class",
+      "condition": "ramp",
+      "account": "yshahir"
+    },
+    {
+      "task": "4class",
+      "condition": "absolute_trial",
+      "account": "yasharrshahir",
+      "profile": "personal"
+    },
+    {
+      "task": "4class",
+      "condition": "absolute_mean",
+      "account": "aahm18766"
+    }
+  ],
+  "local_fit": {
+    "budget_source": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_probability_control_fit_01\\outer_ledger.json",
+    "budget_source_sha256": "27da14e052cc55ad64cc332ea38fe9899d29aba28847c9f473c34587ee57622f",
+    "retained_before": {
+      "3class": 111.79666510000607,
+      "4class": 68.2865327000327
+    },
+    "worker_seconds": 25.0,
+    "final_R10_calibration_reserve_seconds": 35.0,
+    "maximum_processes": 2,
+    "threads_per_process": 1,
+    "maximum_new_observers_per_context": 1,
+    "histogram_limit_seconds": 0.25,
+    "parametric_limit_seconds": 1.25,
+    "automatic_retry": false
+  },
+  "GPU_budget": "User removed old project GPU caps; preserve every charged attempt and actual Kaggle quotas/platform limits; five-minute save reserve remains.",
+  "automatic_retry": false,
+  "SNN_retraining": false,
+  "raw_human_uploaded": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "frozen_evidence_localization_review_v1",
+  "recorded_at": "2026-11-02T03:49:44.582695+00:00",
+  "status": "verified_diagnostic_only",
+  "evidence_diagnostic": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\evidence_choice_comparison_01\\comparison.json",
+    "sha256": "b9169a2f1b76cb5b3d28c1ef88c90d62ae6a3c9de0e7c65c171e12d442b66651"
+  },
+  "smoothing_control": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_probability_control_comparison_01\\comparison.json",
+    "sha256": "8e8efd5b735116b71e19a9a7415fbfec31612660cb9dbf253f2e53851328a075"
+  },
+  "full_Wang_fitted": false,
+  "goal_complete": false,
+  "findings": {
+    "3class": {
+      "source": {
+        "control": {
+          "choice_jsd": 0.043198994898676034,
+          "accuracy_mae": 0.19065103452126755,
+          "per_image_jsd": 0.08839547361500395,
+          "one_hot_brier": 0.64887448490975
+        },
+        "evidence_diagnostic": {
+          "choice_jsd": 0.02511946226986448,
+          "accuracy_mae": 0.13997799201634567,
+          "per_image_jsd": 0.07012811448646186,
+          "one_hot_brier": 0.6186488806653938
+        },
+        "Wang_R10": {
+          "choice_jsd": 0.1035578347429673,
+          "accuracy_mae": 0.16768518518518538,
+          "per_image_jsd": 0.37134333981726897,
+          "one_hot_brier": 1.0563888888888888
+        }
+      },
+      "subject": {
+        "control": {
+          "choice_jsd": 0.04474709824839516,
+          "accuracy_mae": 0.1921139473527989,
+          "per_image_jsd": 0.197239506044275,
+          "one_hot_brier": 0.6491136200606155
+        },
+        "evidence_diagnostic": {
+          "choice_jsd": 0.027307592310380064,
+          "accuracy_mae": 0.14630373138997307,
+          "per_image_jsd": 0.1782895939412033,
+          "one_hot_brier": 0.6191956521791344
+        },
+        "Wang_R10": {
+          "choice_jsd": 0.056658320835151,
+          "accuracy_mae": 0.13731481481481497,
+          "per_image_jsd": 0.4110552075182184,
+          "one_hot_brier": 1.056388888888889
+        }
+      }
+    },
+    "4class": {
+      "source": {
+        "control": {
+          "choice_jsd": 0.046766460776465485,
+          "accuracy_mae": 0.13052106072924807,
+          "per_image_jsd": 0.11434990654992619,
+          "one_hot_brier": 0.3587773196001219
+        },
+        "evidence_diagnostic": {
+          "choice_jsd": 0.03464436132959004,
+          "accuracy_mae": 0.10126229565039646,
+          "per_image_jsd": 0.09187154884387205,
+          "one_hot_brier": 0.32380715936012466
+        },
+        "Wang_R10": {
+          "choice_jsd": 0.07774617954864775,
+          "accuracy_mae": 0.11944444444444392,
+          "per_image_jsd": 0.14092864569415994,
+          "one_hot_brier": 0.41119444444444436
+        }
+      },
+      "subject": {
+        "control": {
+          "choice_jsd": 0.047613669589325204,
+          "accuracy_mae": 0.13466692208802017,
+          "per_image_jsd": 0.17114770746101407,
+          "one_hot_brier": 0.35952333650523655
+        },
+        "evidence_diagnostic": {
+          "choice_jsd": 0.03694498778500529,
+          "accuracy_mae": 0.1105609204070568,
+          "per_image_jsd": 0.1456852151991858,
+          "one_hot_brier": 0.32391776155436147
+        },
+        "Wang_R10": {
+          "choice_jsd": 0.05821064522777237,
+          "accuracy_mae": 0.10083333333333327,
+          "per_image_jsd": 0.1536044929575974,
+          "one_hot_brier": 0.41119444444444436
+        }
+      }
+    }
+  },
+  "interpretation": [
+    "Generic softening alone lowers responseJSD substantially but worsens accuracyMAE on both source-grouped tasks.",
+    "Two-weight early/full evidence diagnostic improves remaining source metrics beyond this conservative Brier control, but objectives and parameter counts differ; no causal mechanism proved.",
+    "Do not substitute analytic probabilities for native decisions or use them as Wang input.",
+    "Next physical hypotheses are task-specific; no further rejected relative-noise, contrast-compression or threshold-grid expansion."
+  ],
+  "retained_local_fit_seconds": {
+    "3class": 111.79666510000607,
+    "4class": 68.2865327000327
+  }
+}

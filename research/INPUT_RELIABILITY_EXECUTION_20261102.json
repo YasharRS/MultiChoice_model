@@ -1,0 +1,83 @@
+{
+  "schema": "task_specific_sensory_reliability_execution_v1",
+  "updated_at": "2026-11-02T03:57:01.209706+00:00",
+  "status": "submitted_exact_v1_monitoring",
+  "run_id": "20261031t201300z-input-rel-20261102t035231z",
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-input-rel-20261102t035231z\\jobs_manifest.json",
+    "sha256": "f4eac57d0ce94829e5b7edd45d3156a496f87bbda285eb252516c037cbf46d4f"
+  },
+  "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-rel-20261102t035231z\\deployment.json",
+  "submitted_source_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-rel-20261102t035231z\\submitted_source_review_01.json",
+    "sha256": "08124b422cf507a28ecaabf3366e70d79b587ac3c7b7a266018db7cdc1beff0e"
+  },
+  "latest_snapshot": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-rel-20261102t035231z\\live_snapshot_01.json",
+    "sha256": "afbeb265901d554fbeb14237f5e17c4cf26f666c338de3922f22d719028b9a68"
+  },
+  "jobs": [
+    {
+      "job": "wang-rel-3c-0",
+      "account": "yasharrs",
+      "ref": "yasharrs/wang-rel-3c-0-20261102t035231z",
+      "version": 1,
+      "status": "RUNNING",
+      "condition": {
+        "condition": "cumulative",
+        "absolute_sigma": 0.0
+      },
+      "planned_batches": 30
+    },
+    {
+      "job": "wang-rel-3c-1",
+      "account": "yshahir",
+      "ref": "yshahir/wang-rel-3c-1-20261102t035231z",
+      "version": 1,
+      "status": "RUNNING",
+      "condition": {
+        "condition": "ramp",
+        "absolute_sigma": 0.0
+      },
+      "planned_batches": 30
+    },
+    {
+      "job": "wang-rel-4c-2",
+      "account": "yasharrshahir",
+      "ref": "yasharrshahir/wang-rel-4c-2-20261102t035231z",
+      "version": 1,
+      "status": "RUNNING",
+      "condition": {
+        "condition": "absolute_trial",
+        "absolute_sigma": 1.0
+      },
+      "planned_batches": 39
+    },
+    {
+      "job": "wang-rel-4c-3",
+      "account": "aahm18766",
+      "ref": "aahm18766/wang-rel-4c-3-20261102t035231z",
+      "version": 1,
+      "status": "RUNNING",
+      "condition": {
+        "condition": "absolute_mean",
+        "absolute_sigma": 1.0
+      },
+      "planned_batches": 39
+    }
+  ],
+  "prior_cost_snapshot": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_input_compression_01.json",
+    "sha256": "a0d03be25d82ce6929c5fdd75d59e29918bf3fa8b87809d33b589168e4369f82"
+  },
+  "retained_local_fit_seconds": {
+    "3class": 111.79666510000607,
+    "4class": 68.2865327000327
+  },
+  "new_human_fits": 0,
+  "new_SNN_training": false,
+  "raw_human_uploaded": false,
+  "actual_native_proofs_still_required": true,
+  "automatic_retry": false,
+  "goal_complete": false
+}

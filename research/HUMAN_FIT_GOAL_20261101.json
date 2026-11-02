@@ -1,5 +1,5 @@
 {
-  "schema": "pooled_human_fit_goal_v14",
+  "schema": "pooled_human_fit_goal_v16",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
@@ -15,7 +15,7 @@
     "objective_text_updated_this_revision": false,
     "objective_text_edit_supported": false,
     "definition_revision_requested_by_user": true,
-    "display_note": "Goal ACTIVE. Authoritative revision14 preserves user removal of oldGPUcaps, all charged costs and original human-fit acceptance. App objective text is historical and not editable.",
+    "display_note": "Goal ACTIVE. Authoritative revision16 preserves user removal of old GPU caps, all charged costs, unchanged human-fit acceptance and original protocols.",
     "previous_record": {
       "requested": true,
       "created": true,
@@ -335,9 +335,9 @@
     "restart": "After interruption validate exact source/version and resume hashes before reusing outputs.",
     "preprocessing": "Preserve immutable originals and per-row/per-endpoint correction/exclusion reasons, pipeline version, train-only learned rules, hashes and sensitivity comparisons."
   },
-  "next_action": "Inspect retained stimulus pixel-identity evidence; then one bounded own-TRAIN frozen-evidence diagnostic before more full-Wang proposals.",
-  "revision": 14,
-  "revision_date": "2026-11-02T02:57:17.076714+00:00",
+  "next_action": "Run the bounded two-weight ownTRAIN diagnostic, then independently compare held choices to actual fixedWangR10 and noimage. No physical model replacement.",
+  "revision": 15,
+  "revision_date": "2026-11-02T03:27:15.882613+00:00",
   "supersedes": {
     "revision": 5,
     "sha256": "d3c536a0a347f4f7f13026f7560bb650d8484bd9d16df11313335514dbee4827",
@@ -594,7 +594,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_05.json",
     "sha256": "e4262a6de0e0586af138af2616a4b4879d1bc6183a0d7aa4a3130bc05c44ec19"
   },
-  "updated_at": "2026-11-02T03:10:47.051226+00:00",
+  "updated_at": "2026-11-02T03:57:01.209706+00:00",
   "input_variability_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_VARIABILITY_REVIEW_20261102.json",
     "sha256": "e1b00f0a2aaad2d48c849ac6a2053529c2de926768ac9772daf9cde9d9052270"
@@ -624,10 +624,10 @@
     "sha256": "5ef89ed04b2b925ca173af5d2ea27850e12fd38b9decf7b6fdf6f8d1918364e1"
   },
   "retained_local_fit_seconds": {
-    "3class": 120.85866510001142,
-    "4class": 79.34853270003805
+    "3class": 111.79666510000607,
+    "4class": 68.2865327000327
   },
-  "current_stage": "evidence_calibration_vs_stimulus_identity_diagnosis_after_negative_readout_controls",
+  "current_stage": "native_input_reliability_pilots_running",
   "revision_14_evidence": {
     "previous": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\before_lower_readout_review_HUMAN_FIT_GOAL_20261101.json",
@@ -647,5 +647,49 @@
   "next_evidence_localization": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NEXT_EVIDENCE_LOCALIZATION_20261102.json",
     "sha256": "5c1f2be261e0d8d083d6d9ac59a2766e89f36c00b6f16b7de74db55e4672348c"
+  },
+  "pixel_evidence_reconciliation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PIXEL_EVIDENCE_RECONCILIATION_20261102.json",
+    "sha256": "d5ed0451b1bce3edbef4f790a7eab9a0142c4e741863649c56c95a6a9e5c8243"
+  },
+  "current_evidence_diagnostic_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EVIDENCE_CHOICE_DIAGNOSTIC_20261102.json",
+    "sha256": "eb88c8b532ae913d926950bdf8c06d945936326cd3932944a42853b4ba52d580"
+  },
+  "revision_15_evidence": {
+    "previous": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\before_evidence_diagnostic_HUMAN_FIT_GOAL_20261101.json",
+      "sha256": "56248d232a8f3c3294c689db2b152a94bc2608a53e5607898b3974d91b9676f8"
+    },
+    "pixel_correction": "Later existing pixel proof covers all20fourclasssessions and one3classsession; no repeated study.",
+    "diagnostic_only": true,
+    "success_criteria_unchanged": true
+  },
+  "evidence_choice_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EVIDENCE_CHOICE_REVIEW_20261102.json",
+    "sha256": "7cb6b026008691c92045c0f230fad05de155be33c73adb06fbacc0322616f099"
+  },
+  "input_reliability_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_RELIABILITY_20261102.json",
+    "sha256": "21aa97f6785d1ac5077ded79da9367231fc4388dc3408b72ed506428c1e0c275"
+  },
+  "native_probability_control": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_probability_control_comparison_01\\comparison.json",
+    "sha256": "8e8efd5b735116b71e19a9a7415fbfec31612660cb9dbf253f2e53851328a075"
+  },
+  "revision_16_evidence": {
+    "previous": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\before_input_reliability_HUMAN_FIT_GOAL_20261101.json",
+      "sha256": "e5719f578e1f97f36faad0e9ebc14195537e60f93c94b835a5fae32816c90d18"
+    },
+    "diagnostic": "Both20-context local diagnostics independently complete. Generic probability softening explains substantial responseJSD change but worsens accuracy; no actual Wang improvement claimed.",
+    "next": "Two task-specific physical contrasts with full frozen Wang: K3causal accumulation versus ramp; K4absolute TRAIN-scaled trial noise versus exact mean. Full pairedR1 coverage, actual GPU gates before data.",
+    "success_criteria_unchanged": true,
+    "local_budget_not_reset": true,
+    "automatic_retry": false
+  },
+  "current_input_reliability_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-rel-20261102t035231z\\execution_01.json",
+    "sha256": "5f6ff50d1906a3c3a72530d07d9b49cc2a4e05af556bee6fb09eee17050529f3"
   }
 }

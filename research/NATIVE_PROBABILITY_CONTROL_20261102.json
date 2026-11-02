@@ -1,0 +1,42 @@
+{
+  "schema": "native_probability_control_registration_v1",
+  "recorded_at": "2026-11-02T03:42:48.116904+00:00",
+  "registered_before_real_fitting": true,
+  "prepared": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\evidence_choice_features_01\\manifest.json",
+    "sha256": "f771b7d5d0eaead3dfe034fa92b3b6e9e75c613e4dc60dbcaa77f7253b60a923"
+  },
+  "budget_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\evidence_choice_fit_01\\outer_ledger.json",
+    "sha256": "3278edfe811439a9e25525825b74a5f135a539a0e0ee2e64a6b455a19b1813f2"
+  },
+  "retained_before": {
+    "3class": 115.23366510001142,
+    "4class": 72.33253270003479
+  },
+  "worker_seconds": 30.0,
+  "reserve_final_seconds_per_task": 35.0,
+  "maximum_processes": 2,
+  "threads_per_process": 1,
+  "automatic_retry": false,
+  "scope": "A cheap conservative calibration falsification; probabilities never enter Wang or replace native decisions.",
+  "model": "One task-shared lambda in[0,1]; mix only existing unique native class mass toward uniform; exact native tie/timeout probabilities remain unchanged on every image.",
+  "objective": "Closed-form balanced TRAIN expected one-hot Brier. Different from the two-weight evidence decoder cross-entropy: do not interpret a remaining difference as causal localization.",
+  "validation": "Original5source+5subject ownTRAIN contexts, all images retained, no held tuning, same original human-human acceptance margins.",
+  "compare": [
+    "actual fixed WangR10",
+    "two-weight evidence diagnostic"
+  ],
+  "source_files": {
+    "tools/fit_native_probability_control.py": "7a3aa1e6017743fa843c20f3552a83bbb99809eccb79514f6074927fec7e9047",
+    "behavioral/research/native_probability_control.py": "74d13fdc7ec3ae1c5f8300145e465964529f46b41b3f20d2c29e652f7bc26245",
+    "behavioral/research/evidence_choice_diagnostic.py": "a5ef4d9ff032d95f8bb89afde3321c580332c61d388f64717b46bbd1f64bb94c",
+    "tools/fit_evidence_choice_diagnostic.py": "8b09757c80f85827c3ce6de7347f8cc49daf6739491e354cb8017228f2112e81",
+    "tools/review_evidence_choice_diagnostic.py": "5e049a246aa74058ba1694d7d27bf0a30301ce66bb15c2ef0488cf09752bc309"
+  },
+  "tests": "2 synthetic checks passed: closed-form optimum vs grid on all images, native missing decisions preserved, class permutation invariance.",
+  "new_neural_paths": 0,
+  "new_GPU_jobs": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
