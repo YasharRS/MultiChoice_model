@@ -1,0 +1,71 @@
+{
+  "schema": "actual_learning_scope_and_biological_claim_audit_v1",
+  "recorded_at": "2026-11-02T18:04:36.403481+00:00",
+  "status": "verified_supervision_present_user_scope_clarification_pending",
+  "trigger": "User asks whether the process contains supervised learning and requires biological plausibility.",
+  "evidence": {
+    "SNN_rule": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\vision\\multiwinner_learning.py",
+      "sha256": "f1b2644fc4f45e254cafa50f859ec3463bfa40787d627c0a9dd39ae476565e30"
+    },
+    "original_human_connector": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\human_spike_likelihood.py",
+      "sha256": "f2cab0f6cb1ff8847e8175125721518f120295e23d60a67cad49eb752b9c9d04"
+    },
+    "drive_time_connector": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\drive_time_bridge.py",
+      "sha256": "f313063b85414f3e63fe8bfa06378de032bb645b3ae0a421345ea34160495275"
+    },
+    "actual_plotted_models": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\VERIFIED_HUMAN_FIT_FIGURES_20261102.json",
+      "sha256": "73ba6e0b4d4dac72c4d99f7a0c9dd5ef9ed12b4334be37ff1a7aa43bcadeba8f"
+    },
+    "prior_training_authorization": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOCAL_FITTING_AUTHORIZATION_20261102.json",
+      "sha256": "82f126a8df16c88d2f8211c017725672240ec49be6eaa54e7d1a8a5c25df23ae"
+    },
+    "completed_TRAIN_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\DRIVE_TIME_BRIDGE_TRAIN_REVIEW_20261102.json",
+      "sha256": "14348d0d2d812db1e74cf95b0fe4ca0da56950b8f46357451d62b8de69a6af50"
+    }
+  },
+  "components": [
+    {
+      "component": "SNN Conv3",
+      "learning": "multiwinner_class_modulated R-STDP",
+      "supervision": "Visual TRAIN class label determines per-winner reward or punishment against assigned channel class",
+      "local_timing_dependent_plasticity": true,
+      "uses_human_choices": false,
+      "Conv1_Conv2_frozen": true,
+      "unqualified_unsupervised_learning_claim_valid": false,
+      "exact_Mozafari_global_reward_replication": false
+    },
+    {
+      "component": "Human-trained connector",
+      "learning": "Fractional human TRAIN choice crossentropy plus L2 toward visual prior; L-BFGS-B analytic whole-head gradient",
+      "supervision": "OwnTRAIN aggregate human response counts",
+      "local_synaptic_rule": false,
+      "no_human_held_target_training": true,
+      "native_input": "raw nonnegative evidence, not normalized class probabilities",
+      "biologically_local_learning_claim_valid": false
+    },
+    {
+      "component": "Full Wang circuit",
+      "native_model": "2000 neurons, Euler float64 dt0.1ms, NMDA delay refractory retained",
+      "online_synaptic_learning_in_current_comparison": false,
+      "external_parameter_fitting_is_a_synaptic_learning_rule": false
+    },
+    {
+      "component": "Time/confidence reporting maps",
+      "learning": "OwnTRAIN empirical calibration",
+      "mechanistic_neural_learning_claim": false
+    }
+  ],
+  "conclusion": "Existing supervised connector results remain computational controls, not evidence for a biologically local connector learning mechanism. Full spiking equations do not establish biological plausibility of how connector weights were learned.",
+  "pending_question": "Must connector learning itself use local STDP/R-STDP, with current supervised bridge retained only as an engineering control, or is the supervised bridge allowed in the main mechanistic model?",
+  "new_native_jobs_submitted": 0,
+  "new_fits": 0,
+  "scientific_acceptance_changed": false,
+  "goal_status": "active_unachieved",
+  "dependent_action": "Do not submit the prepared new human-supervised connector pilot before resolving the newly raised learning-scope constraint; source/IO work independent of the learning rule may continue."
+}
