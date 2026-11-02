@@ -551,6 +551,17 @@ def input_compression_progress(section,workspace):
     return rows
 
 
+def input_reliability_progress(section,workspace):
+    """Sparse own-TRAIN fits; reused calibrations are not new neural repeats."""
+    config=section.get('input_reliability',{})
+    rows=input_compression_progress({'input_compression':config},workspace)
+    for row in rows:
+        row['stage']='Pooled20 / causal input reliability: TRAIN stability and report fitting'
+        row['calibrations_total']=40
+        row['calibration_scope']='At most20cached plus20new converged report mappings; not neural repetitions'
+    return rows
+
+
 def lower_readout_progress(section,workspace):
     """Offline spike views, TRAIN calibration and acceptance are separate facts."""
     base=Path(workspace).resolve()/'pooled_human_fit_20261101';link=section.get('lower_readout_followup',{})
@@ -701,6 +712,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(current_R10_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(shared_variability_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(input_compression_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(input_reliability_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(lower_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(collapsing_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values

@@ -1,0 +1,27 @@
+{
+  "schema": "sensory_reliability_local_implementation_v1",
+  "recorded_at": "2026-11-02T04:11:51.376562+00:00",
+  "status": "tested_waiting_for_independently_verified_native_bank",
+  "parent_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_RELIABILITY_20261102.json",
+    "sha256": "21aa97f6785d1ac5077ded79da9367231fc4388dc3408b72ed506428c1e0c275"
+  },
+  "source_files": {
+    "behavioral/research/input_reliability_fit.py": "4cfe8a05520b190d62a5f5ae7668f4dd1f644de0046b02c445b6e694b0071cf8",
+    "tools/fit_input_reliability.py": "acb3b481ca0157252d291fd00bdfb2a26bc8ee711d36c6c30d4d55c025e08a8d",
+    "tools/review_input_reliability.py": "b8db743d620ed566811e7c6a084ea518fd4af365188f3105274433d1c61c2562",
+    "tools/finalize_input_reliability.py": "3ed7e797239b05aa4b90979905869a805a54874dd1d9db529324be7c6270f26d"
+  },
+  "tests": "18scoped tests passed; includes true ownTRAIN block stability, omission preservation, time/C-independent nomination, failed/worse/tied calibration fallback, exact terminal-version/inventory gate.",
+  "maximum_fitting_processes": 2,
+  "threads_per_process": 1,
+  "worker_seconds_per_task": 25.0,
+  "reserve_final_R10_seconds_per_task": 35.0,
+  "new_observers_per_context_at_most": 1,
+  "reference_observer_files_reused_byte_exactly": true,
+  "held_data_never_nominate": true,
+  "paired_control": "The selected report mapping is held fixed on the paired native input control; no extra control-specific observation fitting.",
+  "automatic_numerical_retry": false,
+  "source_human_data_uploaded": false,
+  "goal_complete": false
+}
