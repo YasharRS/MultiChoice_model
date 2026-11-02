@@ -1,0 +1,69 @@
+{
+  "schema": "required_retry_approval_blocked_audit_v1",
+  "status": "blocked",
+  "recorded_at": "2026-11-02T05:55:16.701126+00:00",
+  "reason": "Explicit user retry approval is still pending for exactly two corrected notebooks; the user forbids automatic retries.",
+  "original_requirement": "هیچ retry یا افزایش بودجه خودکار نباشد.",
+  "prior_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\blocked_audit_20261102_01\\GOAL_EXECUTION_20261101.json",
+    "sha256": "2aedd089a8456fd60f679b0dc5b3335d37b72c66a302773c99e3f18af0ebd867"
+  },
+  "prepared_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BACKGROUND_DRIVE_REPAIR_20261102.json",
+    "sha256": "c519c9fcd5db62a2c984bed03ae14de59eed9c3623e41f9955c4ae9e5442cbb8"
+  },
+  "fresh_remote_checks": [
+    {
+      "ref": "yasharrs/wang-bgfix-3c-20261102t053440z",
+      "remote_version_exists": false
+    },
+    {
+      "ref": "yasharrshahir/wang-bgfix-4c-20261102t053440z",
+      "remote_version_exists": false
+    }
+  ],
+  "local_exact_states": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\deployment.json",
+    "sha256": "5c4eb098a5f9703634d773b127c0e31e31d3f31f625f97a8b5426c6555082732"
+  },
+  "native_or_fitting_process_live": false,
+  "consecutive_goal_turns_with_same_unresolved_approval": 3,
+  "turn_evidence": [
+    {
+      "turn": 1,
+      "classification": "progress",
+      "commit": "b2878af",
+      "event": "Failure repaired and two concrete tested notebooks prepared; explicit retry approval requested."
+    },
+    {
+      "turn": 2,
+      "classification": "progress",
+      "commit": "5ab6b38",
+      "event": "Independent12600path descriptive audit completed while the same approval remained pending."
+    },
+    {
+      "turn": 3,
+      "classification": "no_progress",
+      "event": "Revalidated state, missing worker handles and official API absence of both prepared versions; no approval response received."
+    }
+  ],
+  "no_remaining_meaningful_authorized_next_action": true,
+  "alternatives_checked": [
+    "Old scientific runs are terminal and all524published outputs are backed up.",
+    "Completed original folds, bootstraps, currentR10, weak branches and new descriptive audit must not be repeated unchanged.",
+    "The pending native-parameter comparison needs its corrected complete bank before ownTRAIN selection and validation.",
+    "Final whole-cohort calibration and winnerR10 require a genuinely selected improved identity; none exists yet."
+  ],
+  "retained_local_fit_seconds": {
+    "3class": 96.56266510000933,
+    "4class": 49.84853270003805
+  },
+  "new_jobs": 0,
+  "new_fits": 0,
+  "original_question_still_pending": true,
+  "question_not_repeated": true,
+  "resume_condition": "Explicit approval for the two prepared corrective runs, or an explicit user change of direction/constraint.",
+  "application_goal_update_returned_status": "blocked",
+  "goal_complete": false,
+  "human_fit_accepted": false
+}
