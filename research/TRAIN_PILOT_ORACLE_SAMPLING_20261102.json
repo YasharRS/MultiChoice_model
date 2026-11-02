@@ -1,0 +1,36 @@
+{
+  "schema": "registered_TRAIN_R1_oracle_sampling_reference_v1",
+  "registered_at": "2026-11-02T20:59:42.031484+00:00",
+  "question": "How much response JSD/accuracyMAE is expected purely from one hypothetical human-choice draw per each of the three pilot images/class/noise?",
+  "native_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_native_choice_review_01.json",
+    "sha256": "c6cb100081ac40f0d9e988d2d1852cc2441bc6baa5695ce378a6074d575fdc38"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_native_choice_independent_check_02.json",
+    "sha256": "f1c54af504a93300c26512d5d3473509bf26eb163abad04cce7e723909035123"
+  },
+  "inputs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_bridge_inputs_01\\manifest.json",
+    "sha256": "cbdae2aa814e9d5885775b0638f9ce9a79d817f50b9593be15f8eff5f2501af2"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_native_choice_independent_check_02.json",
+    "sha256": "f1c54af504a93300c26512d5d3473509bf26eb163abad04cce7e723909035123"
+  },
+  "method": "Exact enumeration K^3 states for the independently drawn ownTRAIN human-choice oracle; no Monte Carlo draws, native runs or model fitting. Same image/condition/mass weighting as paired pilot.",
+  "limits": "Diagnostic expected Monte Carlo error under independent hypothetical per-image draws, NOT a universal error lower bound, accepted model, new neural repetitions or an exemption from original source/held/human-human/noimage/R10 gates. No held-human target or raw table is read. No threshold/margin is changed.",
+  "purpose": "Avoid inferring representation loss from a three-image/R1 response discrepancy; choose a precision/coverage step only after inspecting this reference. Scientific negative studies are not technical retries.",
+  "source_sha256": {
+    "tools/check_train_pilot_sampling.py": "10d75df2566811dd594f1acba12729b1689ac949649c576d0fb603d94c8d76fd",
+    "tools/review_drive_time_native_choices.py": "3486cdb05b99e9c1b301c4bfaeb1c0c748191af54df3b2b01a70a6cf9b7f01df"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\train_pilot_sampling_tests_01.xml",
+    "sha256": "6c50f2596eb18bb69816bce95d2601a190b5cc44bc8247941dc748bd9d8893f3"
+  },
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

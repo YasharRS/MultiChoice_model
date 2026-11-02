@@ -1,0 +1,129 @@
+{
+  "schema": "sealed_native_TRAIN_mean_drive_control_review_v1",
+  "status": "verified_negative_promotion_result_preserved",
+  "sealed_at": "2026-11-02T21:08:32.711170+00:00",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-drive-matched-20261102t200229z\\verified_01\\comparison.json",
+    "sha256": "a5543a80a2ab9aed0446e7b5a513efff3d4d77f7f509a138009d96619fef2dd8"
+  },
+  "published_byte_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-drive-matched-20261102t200229z\\published_artifact_audit_01\\audit.json",
+    "sha256": "6301e2ba4f587d808c794f41f3820b9769fa61b3c3d884e917e2053978fb7b97"
+  },
+  "native_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_native_choice_review_01.json",
+    "sha256": "c6cb100081ac40f0d9e988d2d1852cc2441bc6baa5695ce378a6074d575fdc38"
+  },
+  "independent_metric_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_native_choice_independent_check_02.json",
+    "sha256": "f1c54af504a93300c26512d5d3473509bf26eb163abad04cce7e723909035123"
+  },
+  "independent_checker_failure": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_choice_check_failure_01.json",
+    "sha256": "0fcffc36fcba53b76a57bffff0e7311cc11fe4c3efab55fcf675a2e9709e5fda"
+  },
+  "recall_contract_fixture": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_choice_check_contract_fixture_02.json",
+    "sha256": "f23becd005f995903bbd24e965053626a20fa1694c510ea67815a9f53ca6c26d"
+  },
+  "sampling_reference": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\TRAIN_R1_oracle_sampling_reference_01.json",
+    "sha256": "d6a4ed138d3b2102cfa790a2c1c042069d3faae2759817c6fb94257b08974b7f"
+  },
+  "sampling_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\TRAIN_PILOT_ORACLE_SAMPLING_20261102.json",
+    "sha256": "bdb3ffa2ece843f55878581dce1076b2ab9eb749e7ca785f7bcc89c0ee4ffdc2"
+  },
+  "figures": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_native_figures_01\\manifest.json",
+    "sha256": "82a3e1fb16dc9ba44a4e3ce9e392f8b8667a1d04409cf889e18b5e8523378770"
+  },
+  "account_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_drive_matched_native_01.json",
+    "sha256": "7fdc7a603064ca35ccb4ffbb7698cb35b372e74796441b6bb5cf06daf35331ad"
+  },
+  "jobs": 6,
+  "published_files": 1002,
+  "published_bytes": 157960736,
+  "actual_new_native_data_paths": 1005,
+  "head_contexts": 19,
+  "all_source_CUDA_replay_anchors_and_physical_two_device_checks_verified": true,
+  "measured_two_device_replay_throughput_range": [
+    1.9425800668908553,
+    1.9756328643329033
+  ],
+  "source_context_summary": {
+    "3class": {
+      "registered_family": "drive_time",
+      "supporting_source_contexts": 2,
+      "required_supporting_source_contexts": 3,
+      "passes_larger_TRAIN_question": false,
+      "original_full_source_blocks_still_pending": true,
+      "JSD": {
+        "candidate": 0.17772913045150357,
+        "original_gain": 0.15952703686566308,
+        "reference": 0.18805686228493312,
+        "noimage": 0.05315755484296192
+      },
+      "accuracy_MAE": {
+        "candidate": 0.2317777777777778,
+        "original_gain": 0.23933333333333331,
+        "reference": 0.27711111111111114,
+        "noimage": 0.2186743295019157
+      },
+      "conditional_neural_latency_s": {
+        "matched_gain": 0.3771122222222222,
+        "original_gain": 0.30511866666666665,
+        "visual_reference": 0.3460359999999999
+      },
+      "hypothetical_R1_oracle": {
+        "expected_R1_choice_JSD": 0.16037928355514536,
+        "expected_R1_accuracy_MAE": 0.22146444444444446,
+        "actual_matched_gain_JSD": 0.17772913045150357,
+        "actual_original_gain_JSD": 0.1595270368656631,
+        "actual_reference_JSD": 0.1880568622849331,
+        "analytic_noimage_JSD": 0.05315755484296192
+      }
+    },
+    "4class": {
+      "registered_family": "full",
+      "supporting_source_contexts": 1,
+      "required_supporting_source_contexts": 3,
+      "passes_larger_TRAIN_question": false,
+      "original_full_source_blocks_still_pending": true,
+      "JSD": {
+        "candidate": 0.10233540379184067,
+        "original_gain": 0.17379257843800855,
+        "reference": 0.08678059427718413,
+        "noimage": 0.32336904260187704
+      },
+      "accuracy_MAE": {
+        "candidate": 0.11716666666666667,
+        "original_gain": 0.21983333333333333,
+        "reference": 0.10516666666666667,
+        "noimage": 0.5828333333333333
+      },
+      "conditional_neural_latency_s": {
+        "matched_gain": 0.5864725,
+        "original_gain": 0.16712766666666665,
+        "visual_reference": 0.3136313333333333
+      },
+      "hypothetical_R1_oracle": {
+        "expected_R1_choice_JSD": 0.09279889733847319,
+        "expected_R1_accuracy_MAE": 0.13795683333333336,
+        "actual_matched_gain_JSD": 0.10233540379184067,
+        "actual_original_gain_JSD": 0.17379257843800855,
+        "actual_reference_JSD": 0.08678059427718413,
+        "analytic_noimage_JSD": 0.32336904260187704
+      }
+    }
+  },
+  "global_mean_matching_alone_not_sufficient": true,
+  "new_matched_gain_promoted": false,
+  "sampling_interpretation": "Hypothetical independent human-choice oracle expectedR1JSD is .1604K3/.0928K4, close to original-gainK3 .1595/matched-gainK4 .1023. This identifies a resolution question, not proof of fitted native probabilities, a universal floor or relaxed acceptance. Physical stream reuse/overlapping images remain explicit.",
+  "new_observer_fits": 0,
+  "held_human_outcomes_read": false,
+  "human_fit_accepted": false,
+  "final_R10_confirmation": false,
+  "goal_complete": false
+}
