@@ -1,0 +1,69 @@
+{
+  "schema": "independent_drive_time_native_transfer_scientific_review_v1",
+  "status": "verified_not_accepted_human_fit",
+  "recorded_at": "2026-11-02T19:49:46.790642+00:00",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-drive-time-native-20261102t182724z\\verified_01\\comparison.json",
+    "sha256": "54d9d0092f07b470f9b0822d81f30262af6709b2a7ab1f6b22910d42e690849f"
+  },
+  "all_published_backup_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-drive-time-native-20261102t182724z\\published_artifact_audit_01\\audit.json",
+    "sha256": "345397e5aea187599d2ed7bf94ddf6cdadc4dffa788b349313ee6a57d0e22420"
+  },
+  "ownTRAIN_choice_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_choice_review_01.json",
+    "sha256": "9b2c20fdb0717361817f956d91e045997a059e3bd78b3253e1941a3b82c3f124"
+  },
+  "independent108score_views": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_choice_independent_check_01.json",
+    "sha256": "25cf16815eff36955d82501c1744ad07fecf57fdb106c4fcbb7bff971513cf88"
+  },
+  "failure_localization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_transfer_diagnostic_01.json",
+    "sha256": "897c3bc348ca561d7dba6add07d4b8c2b5e797fd370e1d1b4c8e47b5b4bdf1a9"
+  },
+  "terminal_controller": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-drive-time-native-20261102t182724z\\native_controller.json",
+    "sha256": "57d743995aa3e383e2600694d0325ef1c9c249f45c7427237ab80923dfbaf7c0"
+  },
+  "account_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_drive_time_native_01.json",
+    "sha256": "bcafff2d70d49017e200acd020feb8de02c04f00190f07d918f0e3bd873ae659"
+  },
+  "published_files": 1497,
+  "published_bytes": 291121888,
+  "native_data_paths": 1920,
+  "canonical_batches": 225,
+  "head_contexts": 36,
+  "all6CPU_CUDA_source_spike_parallel_controls_verified": true,
+  "readout_eligible_all6": true,
+  "observed_two_device_replay_speedup_range": [
+    1.9639814970224552,
+    1.988692735403034
+  ],
+  "findings": {
+    "K3": "drive_time actual ownTRAIN pilot passes4/5source+4/4available subject contexts; fullpasses1/4available sources. Not original full-source-block validation or a held human fit.",
+    "K4": "Bothfamilies0/5source and0/5subject improvement gates; preserve oldreference. Do not promote failed newhead/globalgain settings.",
+    "mechanism": "New inputs are much stronger and choices earlier; surrogate native NLL worsens, especiallyK4. Sensitivity to future program bins is elevatedK4. This is failure-directed evidence, not proof of noncausal spiking or absent SNN information."
+  },
+  "next_registered_control": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\DRIVE_MATCHED_INPUT_CONTROL_20261102.json",
+    "sha256": "3b48c850d6e30f3a46f9e9c2204d7057d5374cfc6445c4aedf500099d921031b"
+  },
+  "control_preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_control_inputs_01\\preparation.json",
+    "sha256": "23864c6a478acb22854a5a7215bf8c92565e131d532fb8c3889fb89b447045a5"
+  },
+  "control_static_preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_native_static_preflight_01.json",
+    "sha256": "38b3b4415a206101edec19a4356e89af90a2078c281a9132cfcab4547b0a60bd"
+  },
+  "next_priority": "Before fullcoverage, one explicit TRAINmean-matched global sensorygain/control for fixed heads, exactsameimages and pairedstreams; no gain grid and no visual q95 replacement.",
+  "new_observer_fits": 0,
+  "held_human_scoring": false,
+  "full_original_block_coverage": false,
+  "final_identity_selected": false,
+  "final_R10_confirmation": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

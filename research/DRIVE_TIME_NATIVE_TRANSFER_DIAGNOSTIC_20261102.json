@@ -1,0 +1,56 @@
+{
+  "schema": "registered_native_connector_transfer_diagnostic_v1",
+  "registered_at": "2026-11-02T19:32:55.175324+00:00",
+  "scope": "Post-pilot TRAIN-only failure localization; no refit, no neural resimulation, no held outcome access. Preserve all36context/family views, including scientific failures.",
+  "trigger": "Actual fixed-scale full-Wang pilot:K3drive_time improves4/5source contexts;K4bothfamilies improve0/5 and may degrade despite valid ownTRAINCPU objectives. Diagnose surrogate transfer instead of rerunning a rejected setting.",
+  "native_choice_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_choice_review_01.json",
+    "sha256": "9b2c20fdb0717361817f956d91e045997a059e3bd78b3253e1941a3b82c3f124"
+  },
+  "independent_scoring_check": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_choice_independent_check_01.json",
+    "sha256": "25cf16815eff36955d82501c1744ad07fecf57fdb106c4fcbb7bff971513cf88"
+  },
+  "inputs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_bridge_inputs_01\\manifest.json",
+    "sha256": "cbdae2aa814e9d5885775b0638f9ce9a79d817f50b9593be15f8eff5f2501af2"
+  },
+  "fit_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_bridge_fit_02\\plan.json",
+    "sha256": "5d2ee1281f79c0a880203db3344692a55227da0bf38781d0fc2e5764109bec77"
+  },
+  "native_teacher_inputs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\onpolicy_native_inputs_01\\manifest.json",
+    "sha256": "89dd967fe9cae33ba867b908404957e63cbfddac77a258d6747635aa60b973be"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "reference_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+    "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+  },
+  "questions": [
+    "Replay fixed surrogate conditional probabilities against its cached fitted diagnostics and observed actual native choices on the same ownTRAINpilotimages. Compare NLL and argmax agreement with the exact paired reference.",
+    "Quantify current-head inputs outside the marginal feature range of its ORIGINAL own-context native-teacher TRAIN scope; use reference/matchinghead only, never another context head or held sources. Marginal support is not proof of multivariate validity.",
+    "At the actual neural decision latency, compute how much scheduled sensory input remains in the future and how sensitive the offline surrogate prediction is to those future bins. Rates remain zero beyondactualwindow; time stays the0.1ms neural clock, not humanDT/RT. No assertion that the actual spiking circuit is noncausal."
+  ],
+  "no_new_hyperparameters": true,
+  "no_threshold_or_gain_tuning": true,
+  "conditional_on_unique_native_pilot": true,
+  "probabilities_as_Wang_input": false,
+  "source_sha256": "f379267c67d31d5999d720c12e260e1d226e1e474afcceb3fba31f985fb6f3bc",
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_transfer_diagnostic_tests_01.xml",
+    "sha256": "4209824d0313e5cb09dcc5d94a44de87e4510f159422c4378e0c7dda8d4ddf32"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_choice_independent_check_01.json",
+    "sha256": "25cf16815eff36955d82501c1744ad07fecf57fdb106c4fcbb7bff971513cf88"
+  },
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

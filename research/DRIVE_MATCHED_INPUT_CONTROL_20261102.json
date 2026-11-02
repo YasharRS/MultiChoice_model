@@ -1,0 +1,112 @@
+{
+  "schema": "registered_TRAIN_mean_drive_matched_input_control_v1",
+  "registered_at": "2026-11-02T19:41:27.915903+00:00",
+  "question": "Does restoring one global ownTRAIN mean physical input gain recover native transfer and neural timing range, without changing any learned head or SNN/Wang dynamics?",
+  "native_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_choice_review_01.json",
+    "sha256": "9b2c20fdb0717361817f956d91e045997a059e3bd78b3253e1941a3b82c3f124"
+  },
+  "independent_choice_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_choice_independent_check_01.json",
+    "sha256": "25cf16815eff36955d82501c1744ad07fecf57fdb106c4fcbb7bff971513cf88"
+  },
+  "transfer_diagnostic": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_transfer_diagnostic_01.json",
+    "sha256": "897c3bc348ca561d7dba6add07d4b8c2b5e797fd370e1d1b4c8e47b5b4bdf1a9"
+  },
+  "inputs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_bridge_inputs_01\\manifest.json",
+    "sha256": "cbdae2aa814e9d5885775b0638f9ce9a79d817f50b9593be15f8eff5f2501af2"
+  },
+  "capsule_preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_capsules_01\\preparation.json",
+    "sha256": "b920d9f0dfaf18e3e8eadfe5700540152325941899a57fef2aeca1fea48e97df"
+  },
+  "connector_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_bridge_TRAIN_review_01.json",
+    "sha256": "5caa3b55cbb550861eecca20b9d77c1c81d7d77db270cc83ba907f21d795fa26"
+  },
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_native_transfer_diagnostic_01.json",
+    "sha256": "897c3bc348ca561d7dba6add07d4b8c2b5e797fd370e1d1b4c8e47b5b4bdf1a9"
+  },
+  "reference_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+    "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+  },
+  "trigger": "Real pilot shows K3drive-time physical total input~12xpairedreference/near300msgatefloor;K4~6xinput/faster~160msneural decisions/pooreractual choices. Native predictiveNLL deteriorates. Input restoration is a targeted new control before costlyfullcoverage, not an unchanged negative retry.",
+  "objective_family_by_task": {
+    "3class": "drive_time",
+    "4class": "full"
+  },
+  "expected_contexts": {
+    "3class": 9,
+    "4class": 10
+  },
+  "family_selection": "TRAIN-only:K3drive_time has4/5actualsourcepilotgates;K4full is the simpler/less-degraded family. Use all CPU-qualified cases in each selectedfamily, including negative pilotcases, to test a common physical-cause hypothesis. No unqualified numerical head is introduced.",
+  "gain_rule": "Per original fold/model, g_new=g_ref*mean_balancedTRAIN(sum_k integral_t e_visual)/mean_balancedTRAIN(sum_k integral_t e_human). Equalclass xnoise, then equalsource weights. One gain shared by every class/bin/image/noise of that model. No response values/RT/confidence or held features determine gain. This is an explicit sensory gain parameter; originalvisualq95 is NEVER changed.",
+  "no_image_normalization": "Raw e(t,k) is unchanged for every image; all rates multiply by the one frozen TRAIN scalar. Total activity still varies by image/noise. Zero evidence remains zero. Never divide an individual image/noise by its total or create spikes.",
+  "frozen": "Same saved Conv1/2/3, preprocessing, RFFbasis, headweights, originalvisualq95,2000neurons,20circuits/device,dt.1ms,Euler,float64,NMDA/delay/refractory,50–1050msinput,3000mssim,20Hz50mscausal+50msdwell,gate.25K3/0K4.",
+  "native_pilot": "Exactly the same3SHA-ranked ownTRAINsourceimages/class and all5noises as prior pilot;405K3+600K4=1005new paths, paired repeat0seed2026110201/slots. Reuse existing samehead/originalgain endpoints as control; do not rerun them or count paired views/replays as independentreplicates. Frozenvisualreference also retained.",
+  "native_accounts": {
+    "3class": [
+      "yasharrs",
+      "yshahir",
+      "aahm18766"
+    ],
+    "4class": [
+      "yasharrshahir/personal",
+      "ibrainbytes",
+      "barekati77"
+    ]
+  },
+  "comparison": "ActualchoiceJSD/accuracy/recall/unique responses first; neural latency/gap/rate variability diagnosticonly, not humanDT/RT/C. Keep original full source-block/human-human/noimage criteria and finalsingleidentity/fullcoverage/R10; pilot never accepts fit. No new observerfit or heldhuman score here.",
+  "old_quarter_gain_scope_audit": {
+    "closed_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_GAIN_TRAIN_REVIEW_20261102.json",
+      "sha256": "ab8a27c5829a80bdd5439733cbb7d4240458e9fadf65148743a94d67c033f83e"
+    },
+    "closed_native_bank": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\verified_01\\comparison.json",
+      "sha256": "b2687e8f39a2f6e4411917d4406364c887ad78b17af37fcfcef4ded9fd6530dd"
+    },
+    "closed_mapping_hashes": [
+      "1a61eb185a030485e0344bbcbfd90dcbc48c0ca11caf3e22063a79418137b2ea",
+      "1c0eb31261994ccb1ec83a0402c4aa5772465ba2a843159e01b231e3a8e4554f",
+      "43b698925e5826188963b1f8845c063ce04f6b220d57abbd2792fd89d156758f",
+      "87bfba511fbb0c7f365cd6d7c82d726cb94ebba6edddb73d88c57debc85e0ceb",
+      "88b27bcfe2e7b511557fbd7df58a377fb91f606eeea7498bc10dbd3d8329759d",
+      "8c57fc0dee57e9a6d61527893153eb68620932559fbbd110904497372eaf7231",
+      "9c1c9512230a8b95cd2a24b35aa715dd80253a73934cd143072b1ff553c9dc88",
+      "b766164f2bc914d559266426eaa65e176dd0cb6830cc1106e34734d398c31114",
+      "b971c7190cca561542ce52efd0fbf0bc7378fc9a2cf1fa77fb7b551a6561d7eb",
+      "e62e0b6e5dc2ccb63d400e2ab031b96ae24c60176251b77706c808fbe39d57bb"
+    ],
+    "current_full_head_hashes": [
+      "02b7129f82d08aac4c6f48a3611e43d93a7ad05c6b7e5d9970eb035d93d75337",
+      "1a60fd8af0a0ea18fd90120263c1c5a113c6f90402437a5998cc675a5712a01e",
+      "1d3a0e8abd72719dd8124dcabdd2e927644d04e84dd87a1b0cfe0d0773e19be1",
+      "445bc984c034b386c89b2badde57276f49aa9e25232108710aaad9cd9f4578ba",
+      "58fd115e0281bd0088752f017340b0e24d2f46aca76428309b46f0f855006658",
+      "59edc8d917c6b65cb972034f9a7bc7c4c8db52daf7cf47e247759fda04fd8ea4",
+      "8bd6b56cb5941b18d867425e6654f7fa42532bee631b2f9cfe1a8d5fb63c051e",
+      "9d65ce4cf8be5d9358b3927be08262f4b67d05d997f250d21ff305d532012c00",
+      "a383f9bc574dd14b7b9dde8b43a568931b1f1e26fb8d42c3db0fad859002e887",
+      "db56b3f660e3934b751798c1429d83eaf29becdfa228fc6badb6e6852ea3e47a"
+    ],
+    "all_current_head_hashes_different": true,
+    "distinction": "Oldquartergain used different human-head weights. This control uses newly trained fixed-scale heads and a TRAINmean-derived absolute gain, not an expanded oldgain grid."
+  },
+  "source_sha256": "25528ff40117ac837c7e2a9228e9ec6ef27cbd17961db7f670129cf531806e20",
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_matched_control_tests_01.xml",
+    "sha256": "f71375a94078eeaf6459b504498f55036df7723c7148e6a68228bb5981670f07"
+  },
+  "guards": "Independentgain/source/zero/clock/alignment/Poissondomain proof, new immutable source/AST/CPU-CUDA/replay/quote/privateGPU/storage preflight required BEFORE any submission. Allsource/checkpoint/outputbytes retained. No automatic next Cartesian search; scientific negative is not technicalfailure.",
+  "new_fits": 0,
+  "new_native_jobs_submitted": 0,
+  "new_native_paths": 0,
+  "raw_human_upload": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
