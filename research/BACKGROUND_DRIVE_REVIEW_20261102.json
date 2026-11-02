@@ -1,0 +1,217 @@
+{
+  "schema": "background_drive_scientific_review_v1",
+  "recorded_at": "2026-11-02T07:44:45.701760+00:00",
+  "status": "reviewed_not_accepted_background_branch_closed",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\verified_01\\comparison.json",
+    "sha256": "4d0320b671ec55293e142f70ac6b63379123bf49c06ab42e9467598cc8c5c6be"
+  },
+  "human_comparison": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\background_drive_comparison_01\\comparison.json",
+    "sha256": "ae6620af15382a82cf55c456c659ba185a26cfab8607855d19e693ef82c7a830"
+  },
+  "local_fit_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\background_drive_fit_01\\outer_ledger.json",
+    "sha256": "d470936bfb739561926187c64b9a38a246be426c68a885961c3621a01fd323ec"
+  },
+  "local_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BACKGROUND_DRIVE_LOCAL_SELECTION_20261102.json",
+    "sha256": "dde77eb9a79cf0e31dad2df9c7299b147d172cf0382fac34df4fe5291f3caa1e"
+  },
+  "retained_local_fit_seconds": {
+    "3class": 94.718665100012,
+    "4class": 47.87953270004073
+  },
+  "final_calibration_reserve_seconds_per_task": 35.0,
+  "preservation": [
+    {
+      "job": "wang-bgfix-3c",
+      "task": "3class",
+      "account": "yasharrs",
+      "ref": "yasharrs/wang-bgfix-3c-20261102t053440z",
+      "version": 1,
+      "status": "COMPLETE",
+      "files": 601,
+      "bytes": 180570474,
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\artifact_inventory\\wang-bgfix-3c.json",
+        "sha256": "2fa7aa9c7b284bfafa13f052877a6881b207714149c02f9eb4c9576faed94ed8"
+      },
+      "frozen_input_checkpoint_hashes": [
+        "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966"
+      ],
+      "submission_to_terminal_snapshot_seconds": 2321.035323,
+      "actual_worker_wall_seconds": 1867.799867661,
+      "published_report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\artifact_backups\\wang-bgfix-3c\\5415c18dfaea\\v1\\report-519704df2efbc5.json",
+        "sha256": "6837c6c568c9d808f0ab2efabb3b539ff016ee70ef835e1358d341b92c5e7cf0"
+      }
+    },
+    {
+      "job": "wang-bgfix-4c",
+      "task": "4class",
+      "account": "yasharrshahir",
+      "ref": "yasharrshahir/wang-bgfix-4c-20261102t053440z",
+      "version": 1,
+      "status": "COMPLETE",
+      "files": 709,
+      "bytes": 207293513,
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\artifact_inventory\\wang-bgfix-4c.json",
+        "sha256": "2d11ba7b8fc17861fd90fb8fece1b594b56ae380d2c7c9b79c94f0d22c8ef319"
+      },
+      "frozen_input_checkpoint_hashes": [
+        "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b"
+      ],
+      "submission_to_terminal_snapshot_seconds": 2321.798375,
+      "actual_worker_wall_seconds": 2201.915962779,
+      "published_report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\artifact_backups\\wang-bgfix-4c\\ace98236f5ea\\v1\\report-519704df2efbc5.json",
+        "sha256": "18362fe7019935de309a3519902e7b21aad48ebe85599a7b906aef3bcc140779"
+      }
+    }
+  ],
+  "all_published_payload_hashes_rechecked": true,
+  "all_frozen_input_weights_hashes_rechecked": true,
+  "published_files": 1310,
+  "published_bytes": 387863987,
+  "actual_new_native_paths": 2520,
+  "conditions": 4,
+  "all_conditions_full_noisy_R1": true,
+  "independent_selection_contexts": 20,
+  "TRAIN_scores_replayed": 120,
+  "reference_observers_reused_byte_exactly": 40,
+  "new_observation_fits": 0,
+  "tasks": {
+    "3class": {
+      "human_rows": 10800,
+      "native_repeats_per_new_setting": 1,
+      "selected_settings_by_grouping": {
+        "source": {
+          "unchanged": 5
+        },
+        "subject": {
+          "unchanged": 5
+        }
+      },
+      "source_metrics": {
+        "choice_jsd": 0.10663221145665203,
+        "accuracy_mae": 0.17212962962962974,
+        "DT_mean_mae_s": 0.0664273408268833,
+        "RT_mean_mae_s": 0.08427124775420047,
+        "C_mean_mae": 9.435047999979476
+      },
+      "separate_acceptance": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "source_comparison": {
+        "paired_comparison_valid": true,
+        "no_worse_than_reference": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": true,
+          "RT_mean_mae_s": true,
+          "C_mean_mae": true
+        },
+        "better_than_noimage": {
+          "choice_jsd": false,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": false,
+          "RT_mean_mae_s": false,
+          "C_mean_mae": false
+        },
+        "selected_joint_score": 2.807386031155367,
+        "reference_joint_score": 2.807386031155367,
+        "relative_joint_improvement": 0.0
+      },
+      "invalid_calibrations": 0,
+      "new_observation_fits": 0,
+      "branch_expansion": false,
+      "human_fit_accepted": false
+    },
+    "4class": {
+      "human_rows": 14400,
+      "native_repeats_per_new_setting": 1,
+      "selected_settings_by_grouping": {
+        "source": {
+          "unchanged": 5
+        },
+        "subject": {
+          "unchanged": 5
+        }
+      },
+      "source_metrics": {
+        "choice_jsd": 0.07879569413875064,
+        "accuracy_mae": 0.11638888888888829,
+        "DT_mean_mae_s": 0.08286903024181129,
+        "RT_mean_mae_s": 0.10911350410204755,
+        "C_mean_mae": 7.3621538079061235
+      },
+      "separate_acceptance": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "source_comparison": {
+        "paired_comparison_valid": true,
+        "no_worse_than_reference": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": true,
+          "RT_mean_mae_s": true,
+          "C_mean_mae": true
+        },
+        "better_than_noimage": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "DT_mean_mae_s": false,
+          "RT_mean_mae_s": false,
+          "C_mean_mae": false
+        },
+        "selected_joint_score": 1.6216795516406193,
+        "reference_joint_score": 1.6216795516406193,
+        "relative_joint_improvement": 0.0
+      },
+      "invalid_calibrations": 0,
+      "new_observation_fits": 0,
+      "branch_expansion": false,
+      "human_fit_accepted": false
+    }
+  },
+  "retained_cost_snapshot": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_background_drive_01.json",
+    "sha256": "1d1f73d2daada432fe15f9ea8a3151790052fd2f363b8986df6cea5cab9b9cd0"
+  },
+  "figures": {
+    "psychometric_chronometric_confidence.png": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\background_drive_plots_01\\psychometric_chronometric_confidence.png",
+      "sha256": "12ae0c41678c7f80b8d6cb542ce2946c2643d4d34862049194d5658455755d63"
+    },
+    "confusion_matrices.png": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\background_drive_plots_01\\confusion_matrices.png",
+      "sha256": "be8a9801681e3317422356f441fb5195ca43122776bd0db89ae2b5dcd361fc48"
+    }
+  },
+  "figure_visual_review": "Both figures inspected: readable axes, all curves included, R1 and empirical-observation caveats explicit.",
+  "findings": [
+    "Both native background coefficients pass actual CPU/CUDA, batch isolation, unchanged image replay and no/preferred-input control gates.",
+    "Neither .975 nor 1.025 passes the prespecified ownTRAIN choice-stability selection; all20 contexts retain reference.",
+    "Joint improvement is zero for both tasks and both confidence calibration arms. This is a negative scientific result, not a technical failure.",
+    "Choice and accuracy fail original human-human acceptance. Mean DT/RT/parametric confidence remain within coarse human-human bounds but do not beat fair no-image controls.",
+    "Stop this background branch. Do not widen its grid or spend R10 confirmation on an unselected setting.",
+    "Original fullR10 and best reviewed three-class shared-variability results remain unchanged; goal not achieved."
+  ],
+  "no_new_fits_by_this_tool": true,
+  "no_new_neural_runs_by_this_tool": true,
+  "new_SNN_training": false,
+  "raw_human_data_uploaded": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "source_sha256": "b6aa26d21fd56e9110c035fa01bab5e56d733cdf9cde7ee693fdd51f15f66158"
+}

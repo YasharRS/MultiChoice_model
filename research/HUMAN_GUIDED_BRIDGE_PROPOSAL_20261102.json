@@ -1,0 +1,63 @@
+{
+  "schema": "proposed_human_supervised_spike_bridge_v1",
+  "recorded_at": "2026-11-02T07:55:22.490994+00:00",
+  "status": "proposed_not_executed",
+  "trigger_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\scientific_review_01.json",
+    "sha256": "e9cef367408a0d7fa639d0772398f976a2e8b826ced6e6a2054515a9de5453bc"
+  },
+  "coverage_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\post_background_scope_audit_01.json",
+    "sha256": "642afd6274515b03ab2e6692da0362352818c65ca57d7f75a823218c3f908834"
+  },
+  "evidence_diagnostic": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EVIDENCE_CHOICE_REVIEW_20261102.json",
+    "sha256": "7cb6b026008691c92045c0f230fad05de155be33c73adb06fbacc0322616f099"
+  },
+  "rationale": "Current mapping was learned for visual category labels, whereas the objective is human response distributions. Small registered native/input/readout changes have not repaired source-held human choice errors. A supervised human-response bridge is a distinct learning-objective intervention; it is not another native-parameter sweep or an accepted fit.",
+  "fixed": [
+    "Current Conv1-3 tensors and preprocessing",
+    "2000-neuron Wang recurrent dynamics, dt0.1ms Euler float64",
+    "Current native gain/window/readout for the initial matched test",
+    "Original25200observations,source/subject folds and human-human acceptance margins"
+  ],
+  "one_new_family": {
+    "representation": "Frozen spike events, global sums,30orderedbins,400channels; no potentials",
+    "map": "Zero-intercept shared-temporal linear class-evidence weights;TRAIN-only RMS scaling and nonnegative rectification",
+    "learning": "Balanced human TRAIN choice proportions are supervision for a regularized response objective. The readout may use softmax in its training loss; Wang receives unnormalized nonnegative time-varying evidence, never classifier probabilities.",
+    "restrictions": "No per-image lookup, no per-noise or subject intercepts, no TEST/held human targets in any weights or scales. Zero evidence remains zero; no future bins in earlier output.",
+    "regularization": "Exactly three prospectively registered L2 strengths, selected in source-grouped inner TRAIN folds; no unregistered feature/pooling grid"
+  },
+  "validation": {
+    "primary": "Original5source folds,5subject folds; same retained cohort; adaptive internal study, not an independent test",
+    "baseline": "Original frozen clean/augmented-visual-label connector; existing current fullR10 remains separate",
+    "CPU_gate": "Require improved ownTRAIN responseJSD without poorer ownTRAIN accuracyMAE, positive recall for everyclass and no zero-evidence pathology before full Wang simulation",
+    "neural": "Only a CPU-qualified family enters full unchanged Wang; log fold-specific mapping hashes, paired streams, all540/720stimuli and missing choices",
+    "final": "Same separate choice,accuracy,meanDT,meanRT,meanC and fair no-image tests. Final single locked identity still needs actualR10; no success promised"
+  },
+  "observation": "Reuse current report family, then refit each new model only inside its ownTRAIN fold. Keep histogram and parametric arms separate and report their convergence.",
+  "budget": {
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\background_drive_fit_01\\outer_ledger.json",
+      "sha256": "d470936bfb739561926187c64b9a38a246be426c68a885961c3621a01fd323ec"
+    },
+    "remaining": {
+      "3class": 94.718665100012,
+      "4class": 47.87953270004073
+    },
+    "final_reserve_seconds_per_task": 35.0,
+    "additional_local_seconds_requested_per_task": 600.0,
+    "maximum_processes": 2,
+    "threads_per_process": 1,
+    "previous_costs_retained": true,
+    "budget_increase_approved": false,
+    "new_remote_jobs_submitted": 0,
+    "note": "GPU caps were explicitly removed; this is the separate carried local fitting allowance. Reserve and all prior charges remain. No new numerical work starts under an unapproved budget increase."
+  },
+  "next_before_execution": "Confirm the change from visual-label-only connector training to TRAIN-restricted human supervision and the bounded additional local allowance; then finalize exact loss/ranges and run the CPU gate before any new GPU job.",
+  "raw_human_uploaded": false,
+  "new_SNN_training": false,
+  "new_numerical_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

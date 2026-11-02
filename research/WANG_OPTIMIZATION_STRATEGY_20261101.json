@@ -1,8 +1,8 @@
 {
   "schema": "staged_native_Wang_optimization_v1",
-  "status": "one_current_identity_background_drive_control_running",
+  "status": "background_drive_reviewed_no_promotion_branch_closed",
   "objective": "Optimize native Wang input/dynamics/readout against pooled human choice,meanDT,meanRT,meanC. Observation calibration alone is not native Wang optimization.",
-  "current_jobs": "Both fixed full-current R1 scientific notebooks are COMPLETE;582published files are preserved; all40pooled fits passed independent replay.",
+  "current_jobs": "Both exact-v1 repaired jobs COMPLETE;all1310filesverified;no tracked workeractive.",
   "stages": [
     {
       "id": 1,
@@ -51,7 +51,7 @@
     }
   ],
   "new_native_jobs_launched_by_this_update": 0,
-  "new_optimization_completed": false,
+  "new_optimization_completed": true,
   "goal_complete": false,
   "cached_native_sensitivity": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\cached_Wang_sensitivity_01.json",
@@ -76,13 +76,22 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\STAGED_WANG_TIMESCALE_20261101.json",
     "sha256": "5b7419fa0b44dc1d93fd8a7a424be8a5c345b59eeebfde7c619db2e04b96c3ad"
   },
-  "priority_update": "Prior w_plus/inhibition/NMDA and sensory branches remain closed. Current-identity background scale was never varied in submitted points: one small two-sided physical test, no six-dimensional restart. Fixed existing report mappings isolate native dynamics.",
+  "priority_update": "The native background test also failed ownTRAIN selection. Do not add intrinsic dimensions or duplicate mean-preserving contrast after these negative branches. The next proposed intervention changes the learned bridge objective, not all recurrent conductances.",
   "current_background_registration": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BACKGROUND_DRIVE_CONTROL_20261102.json",
     "sha256": "94a5be81cbbc5f057fd692e061a8382b2e06f648351d03428719493ae2dc4337"
   },
   "current_background_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-20261102t050209z\\execution_01.json",
-    "sha256": "85fe05be1a282a82f03df12f59aa99d65518e31d68f0d73180d9c7f6727804e4"
-  }
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\execution_02.json",
+    "sha256": "1a0548c9aa0e13c245de445c5aef7db1869c44e2d81ba72e78ddf50c9e49c6bc"
+  },
+  "background_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BACKGROUND_DRIVE_REVIEW_20261102.json",
+    "sha256": "e9cef367408a0d7fa639d0772398f976a2e8b826ced6e6a2054515a9de5453bc"
+  },
+  "next_proposal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_PROPOSAL_20261102.json",
+    "sha256": "36a1b0bdc61f153b51d671c92b219140a522deb01e96ddad3f7c1a1b12b1ea4a"
+  },
+  "human_fit_accepted": false
 }

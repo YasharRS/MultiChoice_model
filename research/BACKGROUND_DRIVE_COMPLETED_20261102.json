@@ -1,0 +1,173 @@
+{
+  "schema": "authorized_repaired_background_drive_execution_v1",
+  "status": "complete_preserved_reviewed_scientifically_unselected",
+  "recorded_at": "2026-11-02T06:42:29.793985+00:00",
+  "authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EXECUTION_RETRY_AUTHORIZATION_20261102.json",
+    "sha256": "a78c23e0b71aaa23aa42b77a6f8780d5e1dae6ff30f4c74bf5092246b241d0cb"
+  },
+  "automatic_technical_retry_enabled": true,
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\jobs_manifest.json",
+    "sha256": "45b0d78343131cc46d3f16eed82a7925a4cba597450c84e95d522771f5f78f06"
+  },
+  "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\deployment.json",
+  "submitted_source_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\submitted_source_review_01.json",
+    "sha256": "cfcb33e2f70aab51f0def35b94bad83b5a6e6ef869afca170431879f4be1177a"
+  },
+  "jobs": [
+    {
+      "job": "wang-bgfix-4c",
+      "account": "yasharrshahir",
+      "ref": "yasharrshahir/wang-bgfix-4c-20261102t053440z",
+      "version_number": 1,
+      "status": "COMPLETE",
+      "submitted_at": "2026-11-02T06:34:50.736326+00:00",
+      "source_fingerprint": "7a51b8e20ab1eb2b61989efd749601f36cb1c9b2ff39c8c2c742d3337a815b73",
+      "machine_shape": "NvidiaTeslaT4"
+    },
+    {
+      "job": "wang-bgfix-3c",
+      "account": "yasharrs",
+      "ref": "yasharrs/wang-bgfix-3c-20261102t053440z",
+      "version_number": 1,
+      "status": "COMPLETE",
+      "submitted_at": "2026-11-02T06:34:51.727105+00:00",
+      "source_fingerprint": "0e6d37ef732733860b2f822a3d4fbe0bec4c3a587a71712c26404d225fde5dbb",
+      "machine_shape": "NvidiaTeslaT4"
+    }
+  ],
+  "controller": {
+    "pid": 17264,
+    "exec_session_id": 42531,
+    "process_live_verified": true,
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\parameter_controller.json",
+    "source_sha256": {
+      "tools/finalize_background_drive.py": "294309a50a47cc8ee457b83b84eded3dd30b2e458efe7607ca853a6d6c3f412e",
+      "tools/collect_background_drive.py": "4cecc92f33df8bd4415255c42250c7794bfc0068761363cde8fcf64b56e7b93d",
+      "tools/fit_background_drive.py": "72ea97d09b14893e4e2f31277c65b79f94e09504c26aa0c1a6a9b2fcddbb2a04",
+      "tools/review_background_drive.py": "8cd0316a1967b4922f891f878f3f79d3d3db34a875b3226e2a316204ca984858"
+    }
+  },
+  "worker_start_snapshot": {
+    "yasharrs/wang-bgfix-3c-20261102t053440z": {
+      "stage": {
+        "schema": "connected_bridge_progress_v1",
+        "phase": "parallel_gpu_validation_and_compile",
+        "measured_at": "2026-11-02T06:39:05.275612+00:00",
+        "condition": "two physical GPUs / 0/63 canonical batches",
+        "batches_done": 0,
+        "batches_total": 63,
+        "remaining_work_seconds": 42668.782681465
+      },
+      "GPU": {
+        "schema": "wang_gpu_telemetry_v1",
+        "ref": "yasharrs/wang-bgfix-3c-20261102t053440z",
+        "version_number": 1,
+        "measured_at": "2026-11-02T06:39:07.744877+00:00",
+        "source": "notebook_nvidia_smi",
+        "gpus": [
+          {
+            "index": 0,
+            "name": "Tesla T4",
+            "utilization_percent": 0,
+            "memory_used_bytes": 0,
+            "memory_total_bytes": 16106127360
+          },
+          {
+            "index": 1,
+            "name": "Tesla T4",
+            "utilization_percent": 0,
+            "memory_used_bytes": 0,
+            "memory_total_bytes": 16106127360
+          }
+        ]
+      }
+    },
+    "yasharrshahir/wang-bgfix-4c-20261102t053440z": {
+      "stage": {
+        "schema": "connected_bridge_progress_v1",
+        "phase": "parallel_gpu_validation_and_compile",
+        "measured_at": "2026-11-02T06:39:14.796202+00:00",
+        "condition": "two physical GPUs / 0/81 canonical batches",
+        "batches_done": 0,
+        "batches_total": 81,
+        "remaining_work_seconds": 42681.952017514996
+      },
+      "GPU": {
+        "schema": "wang_gpu_telemetry_v1",
+        "ref": "yasharrshahir/wang-bgfix-4c-20261102t053440z",
+        "version_number": 1,
+        "measured_at": "2026-11-02T06:39:10.468832+00:00",
+        "source": "notebook_nvidia_smi",
+        "gpus": [
+          {
+            "index": 0,
+            "name": "Tesla T4",
+            "utilization_percent": 0,
+            "memory_used_bytes": 0,
+            "memory_total_bytes": 16106127360
+          },
+          {
+            "index": 1,
+            "name": "Tesla T4",
+            "utilization_percent": 0,
+            "memory_used_bytes": 0,
+            "memory_total_bytes": 16106127360
+          }
+        ]
+      }
+    }
+  },
+  "planned_native_image_paths": 2520,
+  "new_SNN_training": false,
+  "new_observation_fits_started": false,
+  "prior_failed_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-20261102t050209z\\failure_review_01\\account_costs.json",
+    "sha256": "7ba728c67ddf408d62cf7588242c480a1e947092dfc77f9a51a8df8ebacec9b8"
+  },
+  "retained_local_fit_seconds": {
+    "3class": 96.56266510000933,
+    "4class": 49.84853270003805
+  },
+  "automation": {
+    "id": "vision-kaggle",
+    "name": "پیگیری اجرا و برازش ونگ",
+    "status": "ACTIVE",
+    "interval_minutes": 10,
+    "target_thread_id": "01a177c0-efe4-76a0-aa2f-f7774f47c17d",
+    "prompt_sha256": "732865b9a9c8cceeb985c5281f80aa481a1b50b1cc00aa0187587d38002389c1",
+    "official_local_scheduling_reference": "https://learn.chatgpt.com/docs/automations"
+  },
+  "user_blocking_condition_resolved": true,
+  "app_goal_API_last_observed_status": "blocked",
+  "app_goal_API_note": "The available goal tool cannot resume a blocked app Goal. The user explicitly resumed and authorized scientific work; the local controller and resumed heartbeat provide continuation without changing the app control.",
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "updated_at": "2026-11-02T07:55:22.490994+00:00",
+  "active_jobs": 0,
+  "scientific_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BACKGROUND_DRIVE_REVIEW_20261102.json",
+    "sha256": "e9cef367408a0d7fa639d0772398f976a2e8b826ced6e6a2054515a9de5453bc"
+  },
+  "terminal_deployment": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\terminal_deployment_01.json",
+    "sha256": "5c0e93dcc3b61a723aff09a5e71b91dd51ad80f945f08242efae3ab8dfe2577f"
+  },
+  "comparison": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\background_drive_comparison_01\\comparison.json",
+    "sha256": "ae6620af15382a82cf55c456c659ba185a26cfab8607855d19e693ef82c7a830"
+  },
+  "fit_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\background_drive_fit_01\\outer_ledger.json",
+    "sha256": "d470936bfb739561926187c64b9a38a246be426c68a885961c3621a01fd323ec"
+  },
+  "retained_cost_snapshot": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_background_drive_01.json",
+    "sha256": "1d1f73d2daada432fe15f9ea8a3151790052fd2f363b8986df6cea5cab9b9cd0"
+  },
+  "published_files": 1310,
+  "actual_new_native_image_paths": 2520,
+  "next_action": "Current native background comparison is complete and reviewed negative: retain reference in all20ownTRAIN contexts. Do not retry/expand rejected native or contrast grids. A concrete human-supervised spike-bridge comparison is proposed, with frozen SNN/fullWang, but requires confirming the changed training scope and an additional600s/task local fitting allowance. Prepare only until this is answered; keep original acceptance/coverage/R10 requirements."
+}

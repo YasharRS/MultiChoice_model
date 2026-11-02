@@ -1,6 +1,6 @@
 {
   "schema": "active_pooled_goal_execution_v1",
-  "updated_at": "2026-11-02T06:44:12.096990+00:00",
+  "updated_at": "2026-11-02T07:55:22.490994+00:00",
   "goal_api_status": "blocked",
   "goal_complete": false,
   "previous_fixed_reference": {
@@ -8,8 +8,8 @@
     "sha256": "95e54553459d1e09bf54d1578fefe1aeab3b6132aebd75b0bca217f129a1bfea"
   },
   "current_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\execution_01.json",
-    "sha256": "1970b59c20c6f5945f26db601635be8ddca0163d7fb9bb85b6b12024c175216b"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\execution_02.json",
+    "sha256": "1a0548c9aa0e13c245de445c5aef7db1869c44e2d81ba72e78ddf50c9e49c6bc"
   },
   "run_id": "20261031t201300z-background-repair-20261102t053440z",
   "jobs_manifest": {
@@ -17,14 +17,14 @@
     "sha256": "45b0d78343131cc46d3f16eed82a7925a4cba597450c84e95d522771f5f78f06"
   },
   "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\deployment.json",
-  "status": "authorized_corrected_native_background_runs_running",
+  "status": "background_comparison_reviewed_next_scope_proposed",
   "jobs": [
     {
       "job": "wang-bgfix-4c",
       "account": "yasharrshahir",
       "ref": "yasharrshahir/wang-bgfix-4c-20261102t053440z",
       "version_number": 1,
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "submitted_at": "2026-11-02T06:34:50.736326+00:00",
       "source_fingerprint": "7a51b8e20ab1eb2b61989efd749601f36cb1c9b2ff39c8c2c742d3337a815b73",
       "machine_shape": "NvidiaTeslaT4"
@@ -34,7 +34,7 @@
       "account": "yasharrs",
       "ref": "yasharrs/wang-bgfix-3c-20261102t053440z",
       "version_number": 1,
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "submitted_at": "2026-11-02T06:34:51.727105+00:00",
       "source_fingerprint": "0e6d37ef732733860b2f822a3d4fbe0bec4c3a587a71712c26404d225fde5dbb",
       "machine_shape": "NvidiaTeslaT4"
@@ -42,45 +42,34 @@
   ],
   "raw_human_uploaded": false,
   "new_SNN_training": false,
-  "local_fit_started": false,
+  "local_fit_started": true,
   "retained_local_fit_seconds": {
-    "3class": 96.56266510000933,
-    "4class": 49.84853270003805
+    "3class": 94.718665100012,
+    "4class": 47.87953270004073
   },
   "previous_completed_execution": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-var-20261101t231815z\\execution_02.json",
     "sha256": "fd0eea66a2740c143299a162f6e35084fbdcbd22ac6cc87b5930205c8d27815d"
   },
-  "held_outcomes_evaluated": false,
+  "held_outcomes_evaluated": true,
   "progress_audit": {
-    "previous_goal_turn": "No progress: required retry approval absent; blocked recorded after third audit.",
-    "current_goal_turn": "Progress: explicit user approval and automatic technical retry policy recorded; fresh quota/source/disk checks passed, both exact-v1 private T4 runs submitted and source-verified; live controller and10minute heartbeat active."
+    "previous_goal_turn": "Both repaired native runs completed; preservation was ongoing.",
+    "current_goal_turn": "All1310payloads and frozenweights independently rehashed; bank2520paths and20selections/120TRAINscores verified; no newobserverfit; nativebackground rejectedscientifically. Figuresvisuallyreviewed; costsappended; duplicatecontrastavoided."
   },
-  "active_finalization_controller": {
-    "pid": 17264,
-    "exec_session_id": 42531,
-    "process_live_verified": true,
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\parameter_controller.json",
-    "source_sha256": {
-      "tools/finalize_background_drive.py": "294309a50a47cc8ee457b83b84eded3dd30b2e458efe7607ca853a6d6c3f412e",
-      "tools/collect_background_drive.py": "4cecc92f33df8bd4415255c42250c7794bfc0068761363cde8fcf64b56e7b93d",
-      "tools/fit_background_drive.py": "72ea97d09b14893e4e2f31277c65b79f94e09504c26aa0c1a6a9b2fcddbb2a04",
-      "tools/review_background_drive.py": "8cd0316a1967b4922f891f878f3f79d3d3db34a875b3226e2a316204ca984858"
-    }
-  },
+  "active_finalization_controller": null,
   "storage_preservation": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\artifact_storage_after_input_reliability_01.json",
     "sha256": "81dfff620904104f9f18a09e93348ea082be986c00c0be76bf4c4895b56b23c2"
   },
   "next_action_registration": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EVIDENCE_CHOICE_DIAGNOSTIC_20261102.json",
-    "sha256": "eb88c8b532ae913d926950bdf8c06d945936326cd3932944a42853b4ba52d580"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_PROPOSAL_20261102.json",
+    "sha256": "36a1b0bdc61f153b51d671c92b219140a522deb01e96ddad3f7c1a1b12b1ea4a"
   },
   "previous_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_05.json",
-    "sha256": "e4262a6de0e0586af138af2616a4b4879d1bc6183a0d7aa4a3130bc05c44ec19"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\execution_01.json",
+    "sha256": "1970b59c20c6f5945f26db601635be8ddca0163d7fb9bb85b6b12024c175216b"
   },
-  "active_jobs": 2,
+  "active_jobs": 0,
   "lower_readout_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOWER_READOUT_REVIEW_20261102.json",
     "sha256": "a2d681194bac1900c8b1b7525f3ebb70f054c4e36a7ca4cf2f4355105fff96be"
@@ -104,7 +93,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NEXT_EVIDENCE_LOCALIZATION_20261102.json",
     "sha256": "5c1f2be261e0d8d083d6d9ac59a2766e89f36c00b6f16b7de74db55e4672348c"
   },
-  "next_action": "Monitor both exact-v1 repaired native runs; preserve every output and technical proof, then run the original bounded ownTRAIN selection and held comparison. Automatically recover demonstrated technical failures under the standing user authorization; preserve every cost and all original success criteria.",
+  "next_action": "Current native background comparison is complete and reviewed negative: retain reference in all20ownTRAIN contexts. Do not retry/expand rejected native or contrast grids. A concrete human-supervised spike-bridge comparison is proposed, with frozen SNN/fullWang, but requires confirming the changed training scope and an additional600s/task local fitting allowance. Prepare only until this is answered; keep original acceptance/coverage/R10 requirements.",
   "pixel_evidence_reconciliation": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PIXEL_EVIDENCE_RECONCILIATION_20261102.json",
     "sha256": "d5ed0451b1bce3edbef4f790a7eab9a0142c4e741863649c56c95a6a9e5c8243"
@@ -134,21 +123,21 @@
     "sha256": "f9c3c657abc551f82d950bc4ff25709f9e0255f093659e473b6f5f5138ccd418"
   },
   "scientific_review": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_RELIABILITY_REVIEW_20261102.json",
-    "sha256": "2f566a24372516db557a8bfd3f10f366b4bf1697fd776fd1047199b94460edeb"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BACKGROUND_DRIVE_REVIEW_20261102.json",
+    "sha256": "e9cef367408a0d7fa639d0772398f976a2e8b826ced6e6a2054515a9de5453bc"
   },
   "retained_gpu_costs": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-20261102t050209z\\failure_review_01\\account_costs.json",
-    "sha256": "7ba728c67ddf408d62cf7588242c480a1e947092dfc77f9a51a8df8ebacec9b8"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_background_drive_01.json",
+    "sha256": "1d1f73d2daada432fe15f9ea8a3151790052fd2f363b8986df6cea5cab9b9cd0"
   },
   "completed_finalization_controller": {
-    "pid": 7520,
-    "exec_session_id": 23473,
+    "pid": 17264,
+    "exec_session_id": 42531,
     "process_live": false,
-    "exit_code": 1,
-    "status": "stopped_with_issue_preservation_complete",
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-20261102t050209z\\parameter_controller.json",
-    "checked_at": "2026-11-02T05:37:48.606145+00:00"
+    "handle_missing": true,
+    "status": "report_ready_and_independently_reviewed",
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\parameter_controller.json",
+    "checked_at": "2026-11-02T07:55:22.490994+00:00"
   },
   "background_drive_control": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BACKGROUND_DRIVE_CONTROL_20261102.json",
@@ -175,13 +164,14 @@
     "sha256": "ae430ba3adcb167ea6949052f84ea4ce8f0be5011381fe84dd2ef4b23fc2e5dd"
   },
   "pending_user_input": {
-    "status": "answered_user_approved_and_enabled_automatic_retries",
-    "authorization": {
-      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EXECUTION_RETRY_AUTHORIZATION_20261102.json",
-      "sha256": "a78c23e0b71aaa23aa42b77a6f8780d5e1dae6ff30f4c74bf5092246b241d0cb"
+    "status": "new_training_scope_and_local_budget_proposal_prepared_question_pending",
+    "proposal": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_PROPOSAL_20261102.json",
+      "sha256": "36a1b0bdc61f153b51d671c92b219140a522deb01e96ddad3f7c1a1b12b1ea4a"
     },
-    "unresolved_approval_goal_turns": 0,
-    "no_automatic_retry": false
+    "old_retry_approval_resolved": true,
+    "automatic_technical_retries_still_authorized": true,
+    "unresolved_new_scope_goal_turns": 0
   },
   "blocked_audit": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_BLOCKED_AUDIT_20261102.json",
@@ -215,5 +205,6 @@
       "sha256": "a78c23e0b71aaa23aa42b77a6f8780d5e1dae6ff30f4c74bf5092246b241d0cb"
     },
     "resolved_at": "2026-11-02T06:42:29.793985+00:00"
-  }
+  },
+  "human_fit_accepted": false
 }
