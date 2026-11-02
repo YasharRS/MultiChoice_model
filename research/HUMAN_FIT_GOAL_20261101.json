@@ -1,9 +1,9 @@
 {
-  "schema": "pooled_human_fit_goal_v19",
+  "schema": "pooled_human_fit_goal_v20",
   "title": "برازش مدل سه کلاسه و چهارکلاسه به رفتار تجمیعی انسان",
   "defined_date": "2026-11-01",
   "timezone": "Asia/Tehran",
-  "status": "blocked",
+  "status": "active",
   "goal_api": {
     "requested": true,
     "created": true,
@@ -15,7 +15,7 @@
     "objective_text_updated_this_revision": false,
     "objective_text_edit_supported": false,
     "definition_revision_requested_by_user": true,
-    "display_note": "Goal BLOCKED awaiting the already requested explicit retry approval; full objective and acceptance remain unchanged. No active scientific workers.",
+    "display_note": "User resumed work and enabled automatic technical retries. Scientific project active via local controller and current-chat heartbeat; app Goal API last observed blocked and no agent resume method exists. No accepted human fit.",
     "previous_record": {
       "requested": true,
       "created": true,
@@ -28,6 +28,11 @@
       "objective_text_edit_supported": false,
       "definition_revision_requested_by_user": true,
       "display_note": "Application Goal remains paused; the available API cannot resume/edit it. The latest user explicitly authorized prioritized execution, so project work proceeds manually without claiming an API-state change."
+    },
+    "user_resumed_scientific_work": true,
+    "user_authorization": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EXECUTION_RETRY_AUTHORIZATION_20261102.json",
+      "sha256": "a78c23e0b71aaa23aa42b77a6f8780d5e1dae6ff30f4c74bf5092246b241d0cb"
     }
   },
   "objective": "برازش و اعتبارسنجی مدل متصل SNN–Wang سه‌کلاسه و چهارکلاسه به رفتار pooled همان۲۰ نفر در هر مسئله، با ردیابی تمام۲۵٬۲۰۰ مشاهده و پذیرش جداگانهٔ انتخاب، میانگینDT، میانگینRT و میانگین اطمینان. پیش‌پردازش مستند و معتبر دادهٔ سابجکت‌ها برای بهبود برازش مجاز است. ابتدا اتصال،ورودی،خوانش و گزارش حرکتی با SNN و مدار کامل ثابت اصلاح شوند؛ تغییر بینایی یا مدار براساس محل شکست باشد. Histogram matching با نگاشت پارامتری مقایسه شود. هدف شامل آماده‌سازی مقاله نیست.",
@@ -188,7 +193,7 @@
     {
       "id": 3,
       "name": "یک اصلاح پربازده بر اساس محل شکست",
-      "status": "native_technical_repair_ready_awaiting_explicit_retry_approval",
+      "status": "authorized_corrected_native_background_runs_running",
       "actions": [
         "Before a new intervention, close the full540/720 native coverage gap for the already locked trained models using existing full evidence caches. Start with an explicit cost-bounded pilot; reserveR10 confirmation for the selected final identity. Historical failure is not current-model failure.",
         "After the full-current baseline, prioritize a registered staged native Wang optimization: small2–4parameter block, then add one parameter/block only with improved grouped validation and no meaningful worsening of choices. Keep observation/report calibration separate from native-circuit optimization.",
@@ -288,7 +293,7 @@
     "snapshot_policy": "Recompute from actual common ledgers before scheduling. Definition of a new Goal, family, timestamp or account role does not reset costs.",
     "exhaustion": "Only actual Kaggle quota/runtime/resource constraints apply; prior costs remain auditable, not reset.",
     "submissions_this_turn": 2,
-    "execution_status": "Two scientific background jobs terminal ERROR and preserved; no native or numerical process active; corrected notebooks not submitted.",
+    "execution_status": "Two exact-v1 repaired GPU runs RUNNING with one live controller; no numerical fitting has started.",
     "retained_cost_ledger_sha256": "c572afe9495e9a5ae229feb9a86851779b813e7d52f9ee83142dfce5875a2c4e",
     "snapshot_source_workspace_relative": "work/pooled_human_fit_20261101/phase1_coverage/audit_02.json",
     "local_fit_remaining_after_execution_seconds": {
@@ -325,7 +330,9 @@
     "latest_local_retained_seconds": {
       "3class": 96.56266510000933,
       "4class": 49.84853270003805
-    }
+    },
+    "automatic_technical_retries_authorized": true,
+    "local_fit_retry_policy": "Any technical numerical replacement must use a genuinely unspent carried allowance and retain35s/task final reserve; authorization does not reset or increase budgets."
   },
   "provenance_and_records": {
     "immutable": "Each intervention has independent protocol, code/checkpoint/threshold/connector hashes, caches, manifests and outputs.",
@@ -335,9 +342,9 @@
     "restart": "After interruption validate exact source/version and resume hashes before reusing outputs.",
     "preprocessing": "Preserve immutable originals and per-row/per-endpoint correction/exclusion reasons, pipeline version, train-only learned rules, hashes and sensitivity comparisons."
   },
-  "next_action": "Await explicit user approval for exactly the two prepared corrected notebooks. No automatic retry. On approval recheck live quota, submit once, preserve all outputs and independently verify the complete native bank before the already bounded ownTRAIN selector. Keep failed partial paths out of the comparison; never count repeated old streams as extra neural repeats.",
-  "revision": 19,
-  "revision_date": "2026-11-02T05:37:48.606145+00:00",
+  "next_action": "Monitor both exact-v1 repaired native runs; preserve every output and technical proof, then run the original bounded ownTRAIN selection and held comparison. Automatically recover demonstrated technical failures under the standing user authorization; preserve every cost and all original success criteria.",
+  "revision": 20,
+  "revision_date": "2026-11-02T06:42:29.793985+00:00",
   "supersedes": {
     "revision": 5,
     "sha256": "d3c536a0a347f4f7f13026f7560bb650d8484bd9d16df11313335514dbee4827",
@@ -376,7 +383,7 @@
     },
     "current_experiment_guard": "Existing compression native comparison and all4bound numericalcontroller sources remainunchanged; thisauditneitherselectsnewparametersnorchangesacceptance."
   },
-  "revision_summary": "Native jobs ended on an output-container comparison error. All524published files rehashed; actual CUDA fixtures/replays/control responses verified and minimal repair prepared. No automatic retry or acceptance change.",
+  "revision_summary": "User explicitly authorized both corrective notebooks and automatic technical retries; exact-v1 private GPU runs submitted and monitored. Scientific acceptance, all25200observations and carried numerical allowance unchanged.",
   "research_questions": [
     "Does the temporal form of spike evidence, rather than only image classification accuracy, account for choice/time differences?",
     "Does confidence depend on uncertainty-normalized evidence beyond a monotone marginal calibration?",
@@ -433,7 +440,7 @@
     "scheduling": "Behavioral-noise holdout and new prospective data are conditional/deferred robustness controls, not prerequisites that force this turn into an exhaustive study."
   },
   "readable_definition": "research/HUMAN_FIT_GOAL_FINAL_FA.txt",
-  "readable_definition_sha256": "080bad70a9aa8fe71e267b75b6e1160f24ca2e411f2334e7f689bc03d047ca90",
+  "readable_definition_sha256": "d603e39d0c5314dc84af4e45cf964732186fd435cafe8504445e6118664ef4ab",
   "out_of_scope": [
     "Manuscript drafting, journal selection, submission preparation and article formatting.",
     "Automatic external publication, sharing private raw human data or contacting journals/collaborators.",
@@ -512,7 +519,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_OPTIMIZATION_STRATEGY_20261101.json",
     "sha256": "7dd11edcb241c4a2641108f8f0c4c783675be534da0062723be2358f475b0011"
   },
-  "last_execution_update": "2026-11-02T05:55:16.701126+00:00",
+  "last_execution_update": "2026-11-02T06:42:29.793985+00:00",
   "staged_timescale_design": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\STAGED_WANG_TIMESCALE_20261101.json",
     "sha256": "5b7419fa0b44dc1d93fd8a7a424be8a5c345b59eeebfde7c619db2e04b96c3ad"
@@ -594,7 +601,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_05.json",
     "sha256": "e4262a6de0e0586af138af2616a4b4879d1bc6183a0d7aa4a3130bc05c44ec19"
   },
-  "updated_at": "2026-11-02T05:55:16.701126+00:00",
+  "updated_at": "2026-11-02T06:44:12.096990+00:00",
   "input_variability_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INPUT_VARIABILITY_REVIEW_20261102.json",
     "sha256": "e1b00f0a2aaad2d48c849ac6a2053529c2de926768ac9772daf9cde9d9052270"
@@ -731,5 +738,17 @@
   "blocked_audit": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_BLOCKED_AUDIT_20261102.json",
     "sha256": "608f689a42cc2f093e40fcbc7b22a719c7fec53fe74ba34e509356266e43c45e"
+  },
+  "execution_retry_authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EXECUTION_RETRY_AUTHORIZATION_20261102.json",
+    "sha256": "a78c23e0b71aaa23aa42b77a6f8780d5e1dae6ff30f4c74bf5092246b241d0cb"
+  },
+  "background_drive_retry_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BACKGROUND_DRIVE_RETRY_EXECUTION_20261102.json",
+    "sha256": "1970b59c20c6f5945f26db601635be8ddca0163d7fb9bb85b6b12024c175216b"
+  },
+  "continuation_monitor": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-background-repair-20261102t053440z\\automation_active_01.json",
+    "sha256": "5042774336a65ccce846d1fbe71d15d3af15c074aed50f52bccdb8082e040cf1"
   }
 }
