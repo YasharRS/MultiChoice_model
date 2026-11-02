@@ -1,0 +1,69 @@
+{
+  "schema": "human_fit_evidence_ranked_priority_queue_v25",
+  "recorded_at": "2026-11-02T10:31:21.958112+00:00",
+  "recorded_at_Tehran": "2026-11-02T14:01:22.018738+03:30",
+  "status": "active",
+  "goal_api_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_API_REGISTRATION_20261102_v25.json",
+    "sha256": "7dfac170a60b4ef13233ef1980e59ca82d661a2efd394a8453271e7014e788fd"
+  },
+  "stage": 3,
+  "total_stages": 5,
+  "priorities": [
+    {
+      "priority": 1,
+      "key": "finish_preserve_verify_current_K3_native",
+      "status": "running",
+      "why": "The independently qualified K3head has the clearest current TRAIN support and an existing full-Wang run; its actual transfer must be checked before further tuning.",
+      "next_gate": "Exactv1terminal,allpublishedfilespreserved,independentnativeproofverified",
+      "implementation": "tools/monitor_human_bridge_native.py"
+    },
+    {
+      "priority": 2,
+      "key": "matched_TRAIN_observers_and_held_human_comparison",
+      "status": "registered_code_ready_waiting_for_verified_native",
+      "why": "Determine whether the actual circuit improves choices,DT,RT,confidence under unchanged margins; observer calibration cannot repair wrong choices.",
+      "next_gate": "Freeze independentTRAINobserverreview before held scoring;compare matchedreferenceR1/noimage",
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_OBSERVER_COMPARISON_20261102.json",
+        "sha256": "0a4aa71f6d4076128ee759865bf205ee4cc450de10ad85dacde9a2cff6e682d2"
+      }
+    },
+    {
+      "priority": 3,
+      "key": "fourclass_TRAIN_objective_alignment_diagnosis",
+      "status": "verified_tradeoff_localized_control_not_yet_registered",
+      "parallel_when_independent": true,
+      "why": "All4validK4sourcecontexts improve responseJSD while accuracy-matchingMAE worsens; this is not a zero-recall or Poisson-domain failure.",
+      "evidence": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_fourclass_tradeoff_01.json",
+        "sha256": "aba90795a00c0adaff6f7ffd0edb08cea0d92d051a4eed28224b22143e6b1ecf"
+      },
+      "next_gate": "Register and test one justified objective/link control onTRAIN;unchangedCPUgate beforeGPU"
+    },
+    {
+      "priority": 4,
+      "key": "failure_directed_Wang_input_readout_intrinsic_optimization",
+      "status": "conditional_on_native_failure_localization",
+      "why": "Only tune sensitive decision parameters after distinguishing informative evidence from circuit/input/readout failure.",
+      "next_gate": "SmallTRAIN-onlyblock improves validation and protectschoices;retain actualspikingcontrols"
+    },
+    {
+      "priority": 5,
+      "key": "conditional_visual_representation_or_SNN_retraining",
+      "status": "conditional_on_visual_information_bottleneck",
+      "why": "Current evidence does not justify assuming that retraining or more neurons will repair human-fit errors.",
+      "next_gate": "Layer/representationauditdemonstratesinformationloss;matchedConv3-firstcontrol;STDP/RSTDP/SGasjustified"
+    },
+    {
+      "priority": 6,
+      "key": "lock_identity_confirm_full_R10_and_all20_refit",
+      "status": "pending_single_selected_identity_per_task",
+      "why": "Fold-specificheads/R1pilotcannotestablishonefinalvalidatedmodel.",
+      "next_gate": "Both tasks,separateoriginalendpointsaccepted,allstimuli>=10actualrepeatsforselectedidentity,all20grouprefit,plotsanduncertainties"
+    }
+  ],
+  "scientific_acceptance_unchanged": true,
+  "all_prior_costs_preserved": true,
+  "goal_complete": false
+}
