@@ -1,7 +1,7 @@
 {
   "schema": "controlled_sensory_variability_optimization_v1",
   "registered_at": "2026-11-01T22:55:19.416115+00:00",
-  "status": "initial_native_and_TRAIN_verified_own_TRAIN_GP_wave_prepared",
+  "status": "five_exact_v1_RUNNING_native_validation_and_compile",
   "trigger_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_REFERENCE_R10_REVIEW_20261101.json",
     "sha256": "e29be7d6c35c5ca994d4d1d03cd42ffc46c14574b0a098d64df5cc2eba12852f"
@@ -133,13 +133,13 @@
     "prospective_source_sha256": "9c57cb1555098c5999e9f84401e54081911ed1bfb26e0e8b39ffc3cea2fff188",
     "CPU_checks": "42tests passed; focused2tests also verify exact old schedules,padding,window,control semantics,common draws and task/gain guards. No GPU qualification claimed."
   },
-  "new_neural_jobs_submitted": 5,
+  "new_neural_jobs_submitted": 10,
   "goal_complete": false,
   "current_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution.json",
-    "sha256": "a42e9eea1aa098694ce2e67acd5890d28c4336fdbb60f787204336e5f1b2ceac"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\execution_02.json",
+    "sha256": "429a5a9b696c2e307caf7149eb8d1666b4996cfc8886a227ac7e012668ec8f4b"
   },
-  "updated_at": "2026-11-02T00:22:53.946773+00:00",
+  "updated_at": "2026-11-02T00:31:05.122971+00:00",
   "completed_initial_wave": {
     "schema": "controlled_variability_native_and_TRAIN_execution_v2",
     "updated_at": "2026-11-02T00:22:53.946773+00:00",
@@ -172,8 +172,8 @@
   },
   "adaptive_wave_prepared": {
     "schema": "own_TRAIN_GP_wave_execution_v1",
-    "updated_at": "2026-11-02T00:22:53.946773+00:00",
-    "status": "prepared_all_five_preflight_passed_not_submitted",
+    "updated_at": "2026-11-02T00:31:05.122971+00:00",
+    "status": "five_exact_v1_RUNNING_native_validation_and_compile",
     "run_id": "20261031t201300z-input-gp-20261102t002128z",
     "preparation": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\preparation.json",
@@ -199,6 +199,162 @@
     },
     "held_outcomes_evaluated": false,
     "human_fit_accepted": false,
-    "goal_complete": false
+    "goal_complete": false,
+    "submission_validation": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\submission_validation.json",
+      "sha256": "ca75af3c973fe1bab73afb0d51db73306edb3600720a5d426f10a6660fc9d038"
+    },
+    "frozen_input_preservation": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-input-gp-20261102t002128z\\frozen_inputs_preserved.json",
+      "sha256": "163f6b9e51e86c1fc7d93117c40347d61e95221be4f5df28066caa502725c52f"
+    },
+    "actual_TRAIN_objective_arithmetic": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\adaptive_objective_actual_replay_01.json",
+      "sha256": "980b580ce6c407cf2a042ced96cd407875ef1f7bb78f52a25c881d82d40d74ee"
+    },
+    "cpu_implementation": {
+      "fitter": "tools/fit_shared_variability_adaptive.py",
+      "reviewer": "tools/review_shared_variability_adaptive.py",
+      "stage": "implemented_tested_awaiting_native_outputs",
+      "maximum_processes": 2,
+      "threads_per_process": 1,
+      "worker_seconds": 52.5,
+      "final_R10_calibration_reserve_seconds": 35.0
+    },
+    "local_fitting_started": false,
+    "new_neural_jobs_submitted": 5,
+    "previous_turn_audit": "Previous user-requested best-fit display was a status-only turn, not new goal progress; this turn submitted the next actual registered native wave.",
+    "jobs": [
+      {
+        "task": "3class",
+        "account": "yasharrs",
+        "ref": "yasharrs/wang-vgp-3c-0-20261102t002128z",
+        "version": 1,
+        "status": "RUNNING",
+        "planned_batches": 84,
+        "conditions": [
+          {
+            "condition": "bounded_normal_per_trial",
+            "relative_sigma": 0.3515625,
+            "seed": 20261102
+          },
+          {
+            "condition": "bounded_normal_per_trial",
+            "relative_sigma": 1.39453125,
+            "seed": 20261102
+          },
+          {
+            "condition": "mean_matched",
+            "relative_sigma": 1.388671875,
+            "seed": 20261102
+          }
+        ]
+      },
+      {
+        "task": "3class",
+        "account": "yshahir",
+        "ref": "yshahir/wang-vgp-3c-1-20261102t002128z",
+        "version": 1,
+        "status": "RUNNING",
+        "planned_batches": 84,
+        "conditions": [
+          {
+            "condition": "bounded_normal_per_trial",
+            "relative_sigma": 1.388671875,
+            "seed": 20261102
+          },
+          {
+            "condition": "mean_matched",
+            "relative_sigma": 0.3515625,
+            "seed": 20261102
+          },
+          {
+            "condition": "mean_matched",
+            "relative_sigma": 1.39453125,
+            "seed": 20261102
+          }
+        ]
+      },
+      {
+        "task": "4class",
+        "account": "yasharrshahir",
+        "ref": "yasharrshahir/wang-vgp-4c-2-20261102t002128z",
+        "version": 1,
+        "status": "RUNNING",
+        "planned_batches": 147,
+        "conditions": [
+          {
+            "condition": "bounded_normal_per_bin",
+            "relative_sigma": 0.12890625,
+            "seed": 20261102
+          },
+          {
+            "condition": "bounded_normal_per_bin",
+            "relative_sigma": 0.205078125,
+            "seed": 20261102
+          },
+          {
+            "condition": "mean_matched",
+            "relative_sigma": 0.140625,
+            "seed": 20261102
+          },
+          {
+            "condition": "mean_matched",
+            "relative_sigma": 1.388671875,
+            "seed": 20261102
+          }
+        ]
+      },
+      {
+        "task": "4class",
+        "account": "aahm18766",
+        "ref": "aahm18766/wang-vgp-4c-3-20261102t002128z",
+        "version": 1,
+        "status": "RUNNING",
+        "planned_batches": 111,
+        "conditions": [
+          {
+            "condition": "bounded_normal_per_bin",
+            "relative_sigma": 0.140625,
+            "seed": 20261102
+          },
+          {
+            "condition": "bounded_normal_per_trial",
+            "relative_sigma": 1.388671875,
+            "seed": 20261102
+          },
+          {
+            "condition": "mean_matched",
+            "relative_sigma": 0.169921875,
+            "seed": 20261102
+          }
+        ]
+      },
+      {
+        "task": "4class",
+        "account": "ibrainbytes",
+        "ref": "ibrainbytes/wang-vgp-4c-4-20261102t002128z",
+        "version": 1,
+        "status": "RUNNING",
+        "planned_batches": 111,
+        "conditions": [
+          {
+            "condition": "bounded_normal_per_bin",
+            "relative_sigma": 0.169921875,
+            "seed": 20261102
+          },
+          {
+            "condition": "mean_matched",
+            "relative_sigma": 0.12890625,
+            "seed": 20261102
+          },
+          {
+            "condition": "mean_matched",
+            "relative_sigma": 0.205078125,
+            "seed": 20261102
+          }
+        ]
+      }
+    ]
   }
 }

@@ -469,29 +469,32 @@ def current_R10_progress(section,workspace):
 def shared_variability_progress(section,workspace):
     """TRAIN-only fitting progress; it never claims held prediction acceptance."""
     config=section.get('shared_input_variability',{});base=Path(workspace).resolve()/'pooled_human_fit_20261101'
-    if not config.get('fit_folder'):return []
-    folder=Path(config['fit_folder']).resolve()
-    if not folder.is_relative_to(base):return []
     rows=[]
-    for task in ('3class','4class'):
-        result_path=folder/task/'result.json';progress_path=folder/task/'progress.json'
-        if not result_path.is_file() and not progress_path.is_file():continue
-        try:
-            result=json.loads(result_path.read_text()) if result_path.is_file() else {}
-            p=json.loads(progress_path.read_text()) if progress_path.is_file() else {}
-            contexts=result.get('contexts',[]);calibrations=0
-            for context in contexts:
-                for case in context['cases'].values():
-                    path=Path(case['path']).resolve()
-                    if not path.is_relative_to(folder) or hashlib.sha256(path.read_bytes()).hexdigest()!=case['sha256']:continue
-                    value=json.loads(path.read_text());calibrations+=sum(c.get('status')=='converged' for c in value.get('calibrations',{}).values())
-            done=result.get('status')=='initial_TRAIN_screen_complete' and len(contexts)==10
-            rows.append(dict(p,task=task,stage='Pooled20 / input variability: TRAIN observer and GP proposals',
-                status='complete' if done else 'failed_or_incomplete' if result.get('status')=='failed_or_incomplete' else 'progress_recorded',
-                phase='TRAIN proposals ready; native confirmation and held scoring pending' if done else p.get('stage','TRAIN fitting'),
-                outer_folds_complete=len(contexts),outer_folds_total=10,calibrations_complete=calibrations,calibrations_total=80,
-                fit_complete=done,held_outcomes_evaluated=False,process_liveness_verified=False,human_fit_accepted=False))
-        except (OSError,ValueError,KeyError,TypeError):continue
+    for key,adaptive in (('fit_folder',False),('adaptive_fit_folder',True)):
+        if not config.get(key):continue
+        folder=Path(config[key]).resolve()
+        if not folder.is_relative_to(base):continue
+        for task in ('3class','4class'):
+            result_path=folder/task/'result.json';progress_path=folder/task/'progress.json'
+            if not result_path.is_file() and not progress_path.is_file():continue
+            try:
+                result=json.loads(result_path.read_text()) if result_path.is_file() else {}
+                p=json.loads(progress_path.read_text()) if progress_path.is_file() else {}
+                plan=json.loads((folder/'plan.json').read_text()) if (folder/'plan.json').is_file() else {}
+                contexts=result.get('contexts',[]);calibrations=0
+                for context in contexts:
+                    for case in context['cases'].values():
+                        path=Path(case['path']).resolve()
+                        if not path.is_relative_to(folder) or hashlib.sha256(path.read_bytes()).hexdigest()!=case['sha256']:continue
+                        value=json.loads(path.read_text());calibrations+=sum(c.get('status')=='converged' for c in value.get('calibrations',{}).values())
+                done=result.get('status')==('own_TRAIN_selection_locked' if adaptive else 'initial_TRAIN_screen_complete') and len(contexts)==10
+                rows.append(dict(p,task=task,stage='Pooled20 / input variability: '+('own-TRAIN GP confirmation fits' if adaptive else 'TRAIN observer and GP proposals'),
+                    status='complete' if done else 'failed_or_incomplete' if result.get('status')=='failed_or_incomplete' else 'progress_recorded',
+                    phase=('TRAIN selections locked; held scoring pending' if adaptive else 'TRAIN proposals ready; native confirmation and held scoring pending') if done else p.get('stage','TRAIN fitting'),
+                    outer_folds_complete=len(contexts),outer_folds_total=10,calibrations_complete=calibrations,
+                    calibrations_total=plan.get('expected_calibrations',{}).get(task,120 if adaptive else 80),
+                    fit_complete=done,held_outcomes_evaluated=False,process_liveness_verified=False,human_fit_accepted=False))
+            except (OSError,ValueError,KeyError,TypeError):continue
     return rows
 
 

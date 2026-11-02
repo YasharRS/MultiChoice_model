@@ -373,6 +373,17 @@ def test_TRAIN_input_optimizer_completion_does_not_claim_held_validation_or_huma
     assert 'native confirmation' in row['phase']
 
 
+def test_adaptive_TRAIN_selection_lock_remains_distinct_from_held_human_evaluation(tmp_path):
+    base=tmp_path/'work/pooled_human_fit_20261101/adaptive';folder=base/'4class';folder.mkdir(parents=True)
+    (base/'plan.json').write_text(json.dumps(dict(expected_calibrations={'4class':116})))
+    (folder/'result.json').write_text(json.dumps(dict(status='own_TRAIN_selection_locked',contexts=[dict(cases={}) for _ in range(10)])))
+    section=dict(shared_input_variability=dict(adaptive_fit_folder=str(base)))
+    row=watch.shared_variability_progress(section,tmp_path/'work')[0]
+    assert row['status']=='complete' and row['fit_complete'] and row['calibrations_total']==116
+    assert not row['held_outcomes_evaluated'] and not row['human_fit_accepted'] and not row['process_liveness_verified']
+    assert 'held scoring pending' in row['phase'] and 'own-TRAIN GP' in row['stage']
+
+
 def test_repeated_reference_and_actual_intrinsic_changes_have_distinct_roles(tmp_path):
     root=tmp_path/'repo';job,state=fixture(root,'repeat','yasharrs')
     circuit=dict(w_plus=1.6,inhibition_scale=1.,tau_nmda_ms=100.,background_scale=1.,selective_recurrence_scale=1.,excitatory_tau_ms=20.)
