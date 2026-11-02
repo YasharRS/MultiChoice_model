@@ -1,0 +1,39 @@
+{
+  "schema": "next_evidence_failure_localization_v1",
+  "recorded_at": "2026-11-02T03:10:47.051226+00:00",
+  "status": "investigation_registered_not_fitted",
+  "motivation": "Global deterministicdrive and fixed/onecollapsingreadout controls did not provide stable improvement. Localize evidence calibration versus observation of different stimulus pixels before another native search.",
+  "evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\COLLAPSING_READOUT_TRAIN_REVIEW_20261102.json",
+    "sha256": "b6b9b066d87aefe8d39ead3b69cc6a496361df9736c361a8290aa0724701ad63"
+  },
+  "priority": [
+    {
+      "step": 1,
+      "action": "Inspect retained task assets, original noise generator and existing match/source audits for available pixel-identity proof.",
+      "known_limitation": "Current stimulus_match_manifest explicitly matches source/noise/class only; it does not assert pixel equality. This is uncertainty, not proof of mismatched experimental stimuli.",
+      "avoid": "Do not alter historical human stimuli or re-label uncertain provenance as confirmed."
+    },
+    {
+      "step": 2,
+      "action": "Design a small own-TRAIN diagnostic decoder of frozen class evidence for pooled human choice probabilities, using the original source and subject folds.",
+      "constraints": "Class-equivariant shared parameters first; no true class or held responses as input. Reuse existing TRAINscale and temporalfeatures; no SNNtraining or neural sampling.",
+      "interpretation": "Diagnostic/surrogate only. Its probabilities are not Wang decisions, must never be substituted for full-circuit results, and cannot complete the Goal.",
+      "purpose": "If available evidence predicts human error structure but Wang fails, propose one physically explicit connector/input correction; if it fails, audit representation/source difficulty without claiming information absence from one decoder."
+    }
+  ],
+  "budgets": {
+    "retained": {
+      "3class": 120.85866510001142,
+      "4class": 79.34853270003805
+    },
+    "reserve_final_R10_seconds": 35.0,
+    "maximum_conditional_worker_seconds": 35.0,
+    "no_budget_reset": true
+  },
+  "acceptance_unchanged": true,
+  "new_fits_started": false,
+  "new_GPU_jobs_authorized_by_this_record": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

@@ -44,7 +44,7 @@
     },
     {
       "id": "time_varying_readout_bound",
-      "status": "technical_controls_passed_TRAIN_stability_screen_pending",
+      "status": "single_registered_rule_TRAIN_stability_failed_no_observer_fits",
       "previous_coverage": "missing_explicit_case",
       "scope": "Registered constant versus time-dependent readout bound/urgency, using the same neural trajectories if their sampling/clock coverage suffices.",
       "conditions": "Require a timing/conditional-accuracy motivation, specify decision rules before validation, control late false crossings without sensory stimulation, and account for censoring/ties. Different from previously tested fixedthreshold/dwell/gate/gap-integral variants.",
@@ -57,6 +57,10 @@
       "technical_review": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\COLLAPSING_READOUT_CONTROL_REVIEW_20261102.json",
         "sha256": "f71b30c987339d6b235cbcaf30c64e9a527a9cb48eba1873abe01ac67e383ad3"
+      },
+      "review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\COLLAPSING_READOUT_TRAIN_REVIEW_20261102.json",
+        "sha256": "b6b9b066d87aefe8d39ead3b69cc6a496361df9736c361a8290aa0724701ad63"
       }
     },
     {
@@ -216,7 +220,7 @@
     "sha256": "11f57ce67630a7049396c540489ccc7869dc8bab915c41aef024403a1f8c321b"
   },
   "source_goal_sha256_note": "The snapshot is the preceding revision6 definition; current revision7 binds the register without a cyclic hash.",
-  "execution_summary": "Full currentR10 verified but humanfitunaccepted; fixedinput/noise/threshold controls insufficient. Single causal urgency test registered, all original acceptance requirements retained.",
+  "execution_summary": "CurrentR10 remains unaccepted. FixedH10and one time-varying threshold did not improve primary human-choice prediction. No further readout grid; localize evidence calibration and existing stimulus-identity uncertainty first.",
   "new_snn_training_jobs": 0,
   "explicit_staged_native_optimization": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_OPTIMIZATION_STRATEGY_20261101.json",
@@ -225,5 +229,10 @@
   "previous_register": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\before_lower_readout_review_GOAL_APPROACH_COVERAGE_20261101.json",
     "sha256": "fa0c78a0df40a1a328024d526133e5924574b67b73e28af37dc84a6b6fdbc413"
+  },
+  "updated_at": "2026-11-02T03:10:47.051226+00:00",
+  "next_evidence_localization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NEXT_EVIDENCE_LOCALIZATION_20261102.json",
+    "sha256": "5c1f2be261e0d8d083d6d9ac59a2766e89f36c00b6f16b7de74db55e4672348c"
   }
 }

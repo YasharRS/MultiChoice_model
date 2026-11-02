@@ -581,6 +581,27 @@ def lower_readout_progress(section,workspace):
     except (OSError,ValueError,KeyError,TypeError):return []
 
 
+def collapsing_readout_progress(section,workspace):
+    """A verified TRAIN-only choice screen is not a behavioral fit."""
+    base=Path(workspace).resolve()/'pooled_human_fit_20261101';config=section.get('collapsing_readout_screen',{})
+    try:
+        link=config['independent_review'];path=Path(link['path']).resolve()
+        if not path.is_relative_to(base) or hashlib.sha256(path.read_bytes()).hexdigest()!=link['sha256']:return []
+        review=json.loads(path.read_text());bank_path=Path(review['bank']['path']).resolve()
+        if (not bank_path.is_relative_to(base) or review.get('status')!='verified'
+                or hashlib.sha256(bank_path.read_bytes()).hexdigest()!=review['bank']['sha256']):return []
+        bank=json.loads(bank_path.read_text());rows=[]
+        for task in ('3class','4class'):
+            contexts=bank['tasks'][task]['contexts'];source=review['eligible_contexts_by_task_and_grouping'][task]['source']
+            rows.append(dict(task=task,stage='Pooled20 / time-varying readout: TRAIN-only choice screen',
+                status='complete',phase=f'{source}/5 source-TRAIN folds qualified; no time/confidence fitting',
+                outer_folds_complete=len(contexts),outer_folds_total=10,fit_complete=False,
+                observation_fitting_performed=False,new_native_paths=0,held_outcomes_evaluated=False,
+                independent_review_verified=True,process_liveness_verified=False,human_fit_accepted=False))
+        return rows
+    except (OSError,ValueError,KeyError,TypeError):return []
+
+
 def linked_readout_progress(round_id,root=ROOT):
     """Show explicitly linked local studies without inferring process liveness."""
     base=Path(root).parent/'work/iterative_human_fit';values=[]
@@ -676,6 +697,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(shared_variability_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(input_compression_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(lower_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(collapsing_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values
 
 
