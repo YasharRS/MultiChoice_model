@@ -1,0 +1,24 @@
+{
+  "schema": "current_optimization_methods_clarification_v1",
+  "recorded_at": "2026-11-02T22:33:00.830957+00:00",
+  "current_native_parameters": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_WANG_PARAMETER_STATE_20261103.json",
+    "sha256": "ce0160bd7c6e44510d90db41b3c0e350d4123c6000824e6da4d9be507d1aa6cb"
+  },
+  "native_search": "Registered limited full-spiking parameter/input controls and ownTRAIN grouped gates; current R3 is sampling-precision validation, not a new intrinsic optimization.",
+  "connector": "Ridge initialization and L-BFGS-B on human ownTRAIN losses; frozen current drive-time heads.",
+  "observer": "Bounded TRAIN empirical time optimization and Powell confidence; external report calibration, not intrinsic Wang optimization.",
+  "existing_bayesian_code": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\intrinsic_search.py",
+    "sha256": "9f59d8d024ff293877527e6d7263f42e27361ae034b39da553648a166f68ca3d"
+  },
+  "existing_BO_scope": "GP/Matern and batched expected improvement code/history exists for older identities/objectives. No active fresh Bayesian search of current frozen human heads.",
+  "user_BO_question": "Bayesian optimization is a suitable expensive/noisy black-box search candidate. Use unchanged mean-endpoint objective and original TRAIN scales/acceptance; model noise and choice feasibility, freeze SNN/head identity, and never combine incompatible historical objective scores.",
+  "primary_sources": [
+    "https://proceedings.neurips.cc/paper_files/paper/2012/hash/05311655a15b75fab86956663e1819cd-Abstract.html",
+    "https://botorch.org/docs/next/tutorials/closed_loop_botorch_only"
+  ],
+  "Bayesian_jobs_submitted": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

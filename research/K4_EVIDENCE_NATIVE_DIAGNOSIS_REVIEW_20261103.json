@@ -1,0 +1,37 @@
+{
+  "schema": "K4_TRAIN_transfer_diagnosis_scoped_review_v1",
+  "status": "diagnostic_preserved_no_new_model_selected",
+  "recorded_at": "2026-11-02T22:33:00.830957+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\K4_EVIDENCE_NATIVE_DIAGNOSIS_20261103.json",
+    "sha256": "99ec5aa8604cdf3bbb77195ca828dd8e5ed7b6dca9bd20016c959bc9d1b54384"
+  },
+  "diagnosis": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\K4_evidence_native_diagnosis_01.json",
+    "sha256": "c758cd139321401baceee353a6f553c8387fc45dbe1338d2ab604a180c54eb78"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_coverage_and_K4_diagnosis_tests_01.xml",
+    "sha256": "4b545a9aca21d817e6c35c3de2a8e5021c17d5f907453ea36e300758f79975e3"
+  },
+  "summary": {
+    "mean_direct_full_evidence_JSD": 0.22303390845843016,
+    "mean_native_R3_JSD": 0.09239507127355898,
+    "mean_human_accuracy": 0.8328333333333333,
+    "mean_native_expected_accuracy": 0.9066666666666666
+  },
+  "findings": [
+    "Direct normalized evidence fractions have larger mean JSD .2230 than actual native R3 .0924 on the same TRAIN pilot. Bypassing Wang is not supported by this simple control.",
+    "Native expected accuracy .9067 versus human .8328 remains excessive on this small pilot. All five rejected contexts retained.",
+    "Native choice agrees with full evidence winner .920-.955; median neural latency546-577ms within assumed1000ms input. This is not human DT/RT or a causal proof of a readout problem."
+  ],
+  "limitations": [
+    "Analytic decoder has no finite native sampling noise; no replacement model, confidence/RT fit or held acceptance.",
+    "New R3 pilot heads differ from historical visual heads; past intrinsic search scores cannot be relabelled current-model objective."
+  ],
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "held_human_outcomes_read": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

@@ -264,7 +264,7 @@ def test_input_weights_require_manifest_hash_and_do_not_load_checkpoint(tmp_path
     job = {**JOB, "expected_checkpoint_sha256": {"4class": hashlib.sha256(expected).hexdigest()}}
     first = artifacts.backup_input_weights(job, tmp_path / "backup", source, reserve_bytes=0, disk_usage=FREE)
     assert first["backup_complete"] and first["files"][0]["backup_status"] == "downloaded"
-    assert Path(first["files"][0]["local_path"]).read_bytes() == expected
+    assert artifacts._io_path(first["files"][0]["local_path"]).read_bytes() == expected
     assert first["generated"] is False
     second = artifacts.backup_input_weights(job, tmp_path / "backup", source, reserve_bytes=0, disk_usage=FREE)
     assert second["files"][0]["backup_status"] == "verified"
@@ -282,7 +282,7 @@ def test_deep_dataset_mirror_path_can_be_read_for_frozen_checkpoint(tmp_path):
     job = {**JOB, "expected_checkpoint_sha256": {"3class": hashlib.sha256(data).hexdigest()}}
     result = artifacts.backup_input_weights(job, tmp_path / "backup", source, reserve_bytes=0, disk_usage=FREE)
     assert result["backup_complete"]
-    assert Path(result["files"][0]["local_path"]).read_bytes() == data
+    assert artifacts._io_path(result["files"][0]["local_path"]).read_bytes() == data
 
 
 def test_verified_shared_checkpoint_does_not_require_copy_lock(tmp_path, monkeypatch):

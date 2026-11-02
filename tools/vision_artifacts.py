@@ -204,17 +204,18 @@ def _connection(job, client):
 
 
 def _verified_local(item, old, path):
-    if old.get("backup_status") not in {"downloaded", "verified"} or not old.get("sha256") or not path.is_file():
+    local_io = _io_path(path)
+    if old.get("backup_status") not in {"downloaded", "verified"} or not old.get("sha256") or not local_io.is_file():
         return None
-    if old.get("local_path") != str(path) or path.stat().st_size != old.get("downloaded_bytes"):
+    if old.get("local_path") != str(path) or local_io.stat().st_size != old.get("downloaded_bytes"):
         return None
-    if item["size_bytes"] is not None and path.stat().st_size != item["size_bytes"]:
+    if item["size_bytes"] is not None and local_io.stat().st_size != item["size_bytes"]:
         return None
     actual = sha256_file(path)
     if actual != old["sha256"]:
         return None
-    return dict(backup_status="verified", local_path=str(path), downloaded_bytes=path.stat().st_size,
-                size_bytes=path.stat().st_size, size_source="verified_local_bytes",
+    return dict(backup_status="verified", local_path=str(path), downloaded_bytes=local_io.stat().st_size,
+                size_bytes=local_io.stat().st_size, size_source="verified_local_bytes",
                 sha256=actual, downloaded_at=old.get("downloaded_at"))
 
 
@@ -236,8 +237,10 @@ def _http_download(url, *, headers, http_get):
 
 
 def _download(item, url, path, binding, *, http_get=None, reserve_bytes=RESERVE_BYTES, disk_usage=shutil.disk_usage):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".part")
+    _io_path(path.parent).mkdir(parents=True, exist_ok=True)
+    # Keep canonical identity strings; temporary/sidecar suffixes can cross
+    # Windows MAX_PATH even when the final target itself fits.
+    temporary = _io_path(path.with_name(path.name + ".part"))
     partial_meta = temporary.with_name(temporary.name + ".json")
     offset = 0
     expected = item.get("size_bytes")
@@ -298,7 +301,7 @@ def _download(item, url, path, binding, *, http_get=None, reserve_bytes=RESERVE_
             if length is not None and received != length or expected is not None and size != expected:
                 raise ValueError("Artifact download ended with an unexpected byte count")
             digest = sha256_file(temporary)
-            os.replace(temporary, path)
+            os.replace(temporary, _io_path(path))
             if partial_meta.exists():
                 partial_meta.unlink()
             return dict(backup_status="downloaded", local_path=str(path), downloaded_bytes=size,
@@ -350,11 +353,12 @@ def backup_input_weights(job, run_root, source_root, *, reserve_bytes=RESERVE_BY
             result["files"].append(entry)
             continue
         folder = root / task
-        folder.mkdir(parents=True, exist_ok=True)
+        _io_path(folder).mkdir(parents=True, exist_ok=True)
         target = folder / f"checkpoint-{digest}{source.suffix.lower()}"
         entry.update(source_path=str(source.resolve()), local_path=str(target), size_bytes=source.stat().st_size)
         def target_verified():
-            return (target.is_file() and target.stat().st_size == entry["size_bytes"]
+            local_io = _io_path(target)
+            return (local_io.is_file() and local_io.stat().st_size == entry["size_bytes"]
                     and sha256_file(target) == digest)
         try:
             # Reading an already finalized immutable checkpoint needs no lock.
@@ -365,20 +369,20 @@ def backup_input_weights(job, run_root, source_root, *, reserve_bytes=RESERVE_BY
                 continue
             # Reference/gray jobs share an immutable input checkpoint. A
             # separate lock prevents their copies racing over one .part file.
-            with state_lock(target):
+            with state_lock(_io_path(target)):
                 if target_verified():
                     entry["backup_status"] = "verified"
                 elif source.stat().st_size + reserve_bytes > disk_usage(folder).free:
                     entry.update(backup_status="insufficient_space", error={"message": "Insufficient free disk space for the input checkpoint"})
                 else:
-                    temporary = target.with_name(target.name + ".part")
+                    temporary = _io_path(target.with_name(target.name + ".part"))
                     with source.open("rb") as original, temporary.open("wb") as copied:
                         shutil.copyfileobj(original, copied, 1024 * 1024)
                         copied.flush()
                         os.fsync(copied.fileno())
                     if sha256_file(temporary) != digest:
                         raise ValueError("Input checkpoint changed during backup")
-                    os.replace(temporary, target)
+                    os.replace(temporary, _io_path(target))
                     entry["backup_status"] = "downloaded"
         except Exception as exc:
             # A peer may have atomically published the complete file between

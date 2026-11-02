@@ -1,0 +1,105 @@
+{
+  "schema": "independently_sealed_fixed_parameter_R3_TRAIN_precision_v1",
+  "status": "verified_K3_larger_TRAIN_supported_K4_negative_preserved",
+  "created_at": "2026-11-02T22:25:26.886407+00:00",
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\seal_native_precision_result.py",
+    "sha256": "db2f2a4ee2456b61eb1d5803545368f16eb221df1530f84a08d4b1b712d06205"
+  },
+  "run_id": "20261031t201300z-native-precision-20261102t212946z",
+  "published_artifacts": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-precision-20261102t212946z\\published_artifact_audit_01\\audit.json",
+    "sha256": "bd054f888e3c7e0599663d888a353c94877fbc6392a32b2668d4e634e828287e"
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-precision-20261102t212946z\\verified_01\\comparison.json",
+    "sha256": "26099c996f0f7f8b6db68b3d3718367b901fee05d157b0dd120604b96b08563f"
+  },
+  "TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_precision_R3_TRAIN_review_01.json",
+    "sha256": "e9a6b08e105afca276dd329a30c517713b2dc4fb9b9ed180b5913ad012b14831"
+  },
+  "independent_metrics": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_precision_R3_TRAIN_independent_check_01.json",
+    "sha256": "b8ad8bc89524fb607c4e253bda468880bc3858daaeecceb84fb5af08f1239b1c"
+  },
+  "account_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_native_precision_01.json",
+    "sha256": "164782c97080f736d9212a35fed8d5af09a118b944bce173c7e71c0b0dbf7a1e"
+  },
+  "local_path_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-precision-20261102t212946z\\local_download_path_repair_01\\repair.json",
+    "sha256": "6422bf777813775eefbd1f344d18a4c0fb04fc96c63ba47a6335755e75d46f23"
+  },
+  "published_payload_files": 1262,
+  "published_payload_bytes": 202269145,
+  "all_captured_logs_retained": true,
+  "all_prior_costs_retained": true,
+  "new_actual_native_paths": 1500,
+  "cached_R1_paths_reused": 750,
+  "total_actual_R3_model_paths": 2250,
+  "summary": {
+    "3class": {
+      "rules": [
+        {
+          "gain_rule": "mean_matched",
+          "supporting_source_contexts": 5,
+          "eligible_for_larger_TRAIN_question": true,
+          "mean_choice_jsd": 0.10874014818110667,
+          "mean_relative_jsd_gain": 0.4037035448203996,
+          "mean_accuracy_mae": 0.20674074074074072,
+          "original_full_source_gates_passed": 0
+        },
+        {
+          "gain_rule": "original",
+          "supporting_source_contexts": 4,
+          "eligible_for_larger_TRAIN_question": true,
+          "mean_choice_jsd": 0.15121106934221276,
+          "mean_relative_jsd_gain": 0.1727109516214983,
+          "mean_accuracy_mae": 0.23785185185185184,
+          "original_full_source_gates_passed": 0
+        }
+      ],
+      "next_larger_TRAIN_rule": "mean_matched",
+      "held_selection_performed": false,
+      "final_identity_selected": false
+    },
+    "4class": {
+      "rules": [
+        {
+          "gain_rule": "mean_matched",
+          "supporting_source_contexts": 1,
+          "eligible_for_larger_TRAIN_question": false,
+          "mean_choice_jsd": 0.09239507127355899,
+          "mean_relative_jsd_gain": -0.10265141280468501,
+          "mean_accuracy_mae": 0.09838888888888889,
+          "original_full_source_gates_passed": 0
+        }
+      ],
+      "next_larger_TRAIN_rule": null,
+      "held_selection_performed": false,
+      "final_identity_selected": false
+    }
+  },
+  "decision": "Advance only K3 mean-matched frozen drive-time family to original full ownTRAIN gates. K4 failed 3/5 promotion; no unchanged retry or expanded parameter grid.",
+  "limitations": [
+    "R3 pilot is not full original source-block coverage or final R10.",
+    "Fold-specific heads are not one final identity.",
+    "About40percent K3 relative JSD reduction is not percent human fit; accuracy error and class bias remain.",
+    "No new DT, RT or confidence result, observer fitting or held human scoring.",
+    "Same-cohort adaptive internal validation; original margins and endpoints unchanged."
+  ],
+  "next_parallel_actions": [
+    "K3 frozen mean-matched full native coverage and original ownTRAIN source/subject gates, then matched observers only if qualified.",
+    "K4 TRAIN-only evidence-to-native fidelity diagnosis before any new model proposal."
+  ],
+  "original_observations": 25200,
+  "original_source_and_subject_protocol_unchanged": true,
+  "new_parameter_points": 0,
+  "new_fits": 0,
+  "held_human_outcomes_read": false,
+  "human_fit_accepted": false,
+  "final_identity_selected": false,
+  "final_R10_confirmation": false,
+  "goal_complete": false
+}
