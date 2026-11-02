@@ -654,6 +654,30 @@ def human_spike_bridge_progress(section,workspace):
     return rows
 
 
+def human_bridge_native_progress(section,workspace):
+    """A sealed R1 comparison is distinct from CPU gates and final acceptance."""
+    base=Path(workspace).resolve()/'pooled_human_fit_20261101'
+    try:
+        spec=section.get('human_spike_bridge',{}).get('native_human_review',{})
+        path=Path(spec['path']).resolve()
+        if not (path.is_relative_to(base) or path.is_relative_to(ROOT/'research')):return []
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=spec['sha256']:return []
+        seal=json.loads(path.read_text())
+        if seal.get('schema')!='sealed_human_TRAIN_bridge_native_human_comparison_v1' or seal.get('status')!='verified_not_accepted_human_fit':return []
+        report=Path(seal['comparison']['path']).resolve()
+        if not report.is_relative_to(base) or hashlib.sha256(report.read_bytes()).hexdigest()!=seal['comparison']['sha256']:return []
+        data=json.loads(report.read_text())
+        if data['status']!='complete' or seal['human_fit_accepted'] or seal['goal_complete']:return []
+        ratio=seal['primary_source_ratios']['choice_jsd']
+        return [dict(task='3class',stage='Human-trained bridge / full Wang R1 / held human comparison',
+            status='reviewed_not_accepted',phase=f'Native paths verified; choice JSD error {ratio:.2f}x human margin; mean DT/RT/C pass margins; matched controls not beaten',
+            outer_folds_complete=10,outer_folds_total=10,calibrations_complete=28,calibrations_total=28,
+            fit_complete=True,independent_review_verified=True,new_neural_paths=seal['actual_native_image_paths'],
+            human_fit_accepted=False,full_human_fit_acceptance_met=False,goal_complete=False,
+            final_R10_confirmation=seal['final_R10_confirmation'],process_liveness_verified=False)]
+    except (OSError,ValueError,KeyError,TypeError):return []
+
+
 def lower_readout_progress(section,workspace):
     """Offline spike views, TRAIN calibration and acceptance are separate facts."""
     base=Path(workspace).resolve()/'pooled_human_fit_20261101';link=section.get('lower_readout_followup',{})
@@ -807,6 +831,7 @@ def linked_readout_progress(round_id,root=ROOT):
     values.extend(input_reliability_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(background_drive_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(human_spike_bridge_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
+    values.extend(human_bridge_native_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(lower_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     values.extend(collapsing_readout_progress(continuation.get('current_pooled_human_fit_goal_20261101',{}),base.parent))
     return values

@@ -13,20 +13,28 @@
     {
       "priority": 1,
       "key": "finish_preserve_verify_current_K3_native",
-      "status": "running",
+      "status": "completed_independently_verified",
       "why": "The independently qualified K3head has the clearest current TRAIN support and an existing full-Wang run; its actual transfer must be checked before further tuning.",
       "next_gate": "Exactv1terminal,allpublishedfilespreserved,independentnativeproofverified",
-      "implementation": "tools/monitor_human_bridge_native.py"
+      "implementation": "tools/monitor_human_bridge_native.py",
+      "review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-human-bridge-20261102t094400z\\scientific_review_01.json",
+        "sha256": "0b4a112f5a6dd4dc36c81d8f7f376033c943c2d46e1c42985a60f94df8394e35"
+      }
     },
     {
       "priority": 2,
       "key": "matched_TRAIN_observers_and_held_human_comparison",
-      "status": "registered_code_ready_waiting_for_verified_native",
+      "status": "completed_independently_reviewed_human_fit_not_accepted",
       "why": "Determine whether the actual circuit improves choices,DT,RT,confidence under unchanged margins; observer calibration cannot repair wrong choices.",
       "next_gate": "Freeze independentTRAINobserverreview before held scoring;compare matchedreferenceR1/noimage",
       "registration": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_OBSERVER_COMPARISON_20261102.json",
         "sha256": "0a4aa71f6d4076128ee759865bf205ee4cc450de10ad85dacde9a2cff6e682d2"
+      },
+      "review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_NATIVE_HUMAN_REVIEW_20261102.json",
+        "sha256": "4d71d9f7e67ac4d871fe4ca07916addecbd98addda225e9bc8526b85d9ca070c"
       }
     },
     {
@@ -39,7 +47,8 @@
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_fourclass_tradeoff_01.json",
         "sha256": "aba90795a00c0adaff6f7ffd0edb08cea0d92d051a4eed28224b22143e6b1ecf"
       },
-      "next_gate": "Register and test one justified objective/link control onTRAIN;unchangedCPUgate beforeGPU"
+      "next_gate": "Register and test one justified objective/link control onTRAIN;unchangedCPUgate beforeGPU",
+      "scope_note": "K4CPUtradeoffandK3actualnativeTRAINtradeoffnowbothlocalized. Nextcontrolmustalignpooledchoice/accuracyoractualnativecompetition;nochangeofheldacceptance."
     },
     {
       "priority": 4,
@@ -65,5 +74,6 @@
   ],
   "scientific_acceptance_unchanged": true,
   "all_prior_costs_preserved": true,
-  "goal_complete": false
+  "goal_complete": false,
+  "updated_at": "2026-11-02T10:56:43.308394+00:00"
 }

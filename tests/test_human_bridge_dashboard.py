@@ -63,3 +63,23 @@ def test_terminal_progress_can_have_no_active_inner_fold():
     label=local_label(dict(phase='Independently reviewed TRAIN heads',fold=None,inner_fold=None,
         fit_complete=True,independent_review_verified=True))
     assert 'inner fold' not in label and 'independent review verified' in label
+
+
+def test_verified_R1_and_passing_means_do_not_turn_failed_choices_into_accepted_fit(tmp_path):
+    import hashlib
+    from tools.watch_research import human_bridge_native_progress
+    base=tmp_path/'work/pooled_human_fit_20261101'
+    report=base/'comparison/report.json';save(report,dict(status='complete'))
+    digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+    path=base/'review/seal.json'
+    save(path,dict(schema='sealed_human_TRAIN_bridge_native_human_comparison_v1',status='verified_not_accepted_human_fit',
+        comparison=dict(path=str(report),sha256=digest(report)),human_fit_accepted=False,goal_complete=False,
+        primary_source_ratios=dict(choice_jsd=6.75),actual_native_image_paths=2160,final_R10_confirmation=False))
+    config=dict(human_spike_bridge=dict(native_human_review=dict(path=str(path),sha256=digest(path))))
+    rows=human_bridge_native_progress(config,tmp_path/'work')
+    assert len(rows)==1 and rows[0]['status']=='reviewed_not_accepted'
+    assert rows[0]['new_neural_paths']==2160 and rows[0]['calibrations_complete']==28
+    assert not rows[0]['human_fit_accepted'] and not rows[0]['goal_complete']
+    assert '6.75x' in rows[0]['phase'] and not rows[0]['final_R10_confirmation']
+    report.write_text('{}')
+    assert human_bridge_native_progress(config,tmp_path/'work')==[]

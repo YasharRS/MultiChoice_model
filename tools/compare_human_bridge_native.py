@@ -33,7 +33,7 @@ def choice_record(human,native,k,fold):
         unique_decision_fraction=float(nm[:,:k].sum(1).mean()))
 
 
-def compare(fits,review_path,output):
+def compare(fits,review_path,output,*,technical_report_repair=None):
     fits,review_path,output=map(lambda p:Path(p).resolve(),(fits,review_path,output))
     if output.exists():raise FileExistsError('Retain every held comparison')
     reviewed=read(review_path);ledger=read(fits/'outer_ledger.json');plan=read(fits/'plan.json')
@@ -45,7 +45,17 @@ def compare(fits,review_path,output):
     reg=read(plan['registration']['path'])
     if binding(plan['registration']['path'])!=plan['registration']:raise ValueError('Prospective comparison changed')
     for name,digest in reg['review_source_sha256'].items():
-        if sha(ROOT/name)!=digest:raise ValueError('Registered held comparison source changed')
+        if sha(ROOT/name)!=digest:
+            if technical_report_repair is None:raise ValueError('Registered held comparison source changed')
+            repair=read(technical_report_repair)
+            if (name!='tools/compare_human_bridge_native.py' or repair['schema']!='registered_report_metadata_repair_v1'
+                    or repair['old_source_sha256']!=digest or repair['new_source_sha256']!=sha(ROOT/name)
+                    or repair['original_source']['sha256']!=digest or binding(repair['original_source']['path'])!=repair['original_source']
+                    or repair['observer_ledger']!=binding(fits/'outer_ledger.json')
+                    or repair['TRAIN_review']!=binding(review_path)
+                    or repair['registration']!=plan['registration'] or repair['new_model_fit_allowed']
+                    or binding(repair['authorization']['path'])!=repair['authorization']):
+                raise ValueError('Unbound report repair cannot alter a registered comparison')
     protocol=checked_protocol(reg['protocol']['path']);reference,heads=check_native(plan['native_bank']['path'],reg)
     human=[r for r in read_rows(protocol['dataset']['trials_path']) if r['task']=='3class'];results={};proof=[]
     verified={(r['context'],r['arm'],r['kind']):r for r in reviewed['checked']}
@@ -70,7 +80,7 @@ def compare(fits,review_path,output):
                     metrics=metrics_for_prediction(target,prediction)
                     controls.append(dict(status='converged',fold=int(fold['fold']),validation_rows=len(held),metrics=metrics,
                         ratios=ratios(metrics,fold),curves=score_curves(target,prediction),condition_groups=[list(g) for g in target.groups],
-                        native_response_matrix=prediction['matrix'].tolist(),human_response_matrix=target.matrix.tolist()))
+                        native_response_matrix=prediction['matrix'].tolist(),human_response_matrix=target.matrix.tolist(),human_valid_counts=target.counts))
                 for c in fitted['calibrations']:
                     kind=c['kind'];item=dict(status=c['status'],fold=int(fold['fold']),validation_rows=len(held))
                     check_arm='reference' if arm=='pipeline' and name not in CONTEXTS else arm
@@ -93,6 +103,7 @@ def compare(fits,review_path,output):
         context_specific_pipeline_not_final_identity=True,native_repeats_per_head_per_image=1,
         new_parameters_selected_by_held_outcomes=False,independent_final_test=False,
         final_R10_confirmation=False,overall_human_fit_goal_achieved=False,goal_complete=False,source_sha256=sha(__file__))
+    if technical_report_repair is not None:result['technical_report_repair']=binding(technical_report_repair)
     result['figure']=figure(result,output)
     write_json(output/'comparison.json',result);return result
 
@@ -138,4 +149,5 @@ def figure(result,output):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('fits','TRAIN-review','output'):p.add_argument('--'+key,type=Path,required=True)
-    a=p.parse_args();r=compare(a.fits,a.TRAIN_review,a.output);print(json.dumps(dict(status=r['status'],final_R10_confirmation=False)))
+    p.add_argument('--technical-report-repair',type=Path)
+    a=p.parse_args();r=compare(a.fits,a.TRAIN_review,a.output,technical_report_repair=a.technical_report_repair);print(json.dumps(dict(status=r['status'],final_R10_confirmation=False)))

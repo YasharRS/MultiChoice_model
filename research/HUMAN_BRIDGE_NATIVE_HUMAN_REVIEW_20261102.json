@@ -1,0 +1,189 @@
+{
+  "schema": "sealed_human_TRAIN_bridge_native_human_comparison_v1",
+  "recorded_at": "2026-11-02T10:56:43.308394+00:00",
+  "status": "verified_not_accepted_human_fit",
+  "native_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-human-bridge-20261102t094400z\\scientific_review_01.json",
+    "sha256": "0b4a112f5a6dd4dc36c81d8f7f376033c943c2d46e1c42985a60f94df8394e35"
+  },
+  "observer_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_observers_01\\outer_ledger.json",
+    "sha256": "75d8586e66b800006d89b1437cae9f0a358da92091ad352bb3fcaeb1b4b427e1"
+  },
+  "TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_observers_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "ef469d438befbb2e9db4a8d15c24a523d1d80e0b0c6e13228080d979d7e6f7b7"
+  },
+  "comparison": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_human_comparison_02\\comparison.json",
+    "sha256": "a7d8dcf049956a969cd37da3d2cbb3e6862d524a6c7b475972d51836586ab080"
+  },
+  "technical_report_failure_preserved": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_human_comparison_01\\failure.json",
+    "sha256": "db0b5c6f8e5af9bacba212cab6f78fc73fbeb3e7285797e137596086728421a5"
+  },
+  "report_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_REPORT_REPAIR_20261102.json",
+    "sha256": "e0f7fcc4407b211d9a49495bcb9b31028694af8902f8198b835b531853f2a440"
+  },
+  "independent_acceptance_arithmetic_checks": 40,
+  "all_original_input_bindings_verified": true,
+  "all_28_unique_TRAIN_calibrations_converged": true,
+  "actual_native_image_paths": 2160,
+  "fold_specific_pipeline_not_single_final_identity": true,
+  "primary_source_reference_metrics": {
+    "choice_jsd": 0.10663221145665203,
+    "accuracy_mae": 0.17212962962962974,
+    "DT_mean_mae_s": 0.0664273408268833,
+    "RT_mean_mae_s": 0.08427124775420047,
+    "C_mean_mae": 9.435047999979476
+  },
+  "primary_source_pipeline_metrics": {
+    "choice_jsd": 0.10108902923461216,
+    "accuracy_mae": 0.17194444444444457,
+    "DT_mean_mae_s": 0.061325253292875456,
+    "RT_mean_mae_s": 0.08731485693939363,
+    "C_mean_mae": 9.754224786769123
+  },
+  "primary_source_ratios": {
+    "choice_jsd": 6.7458667377510775,
+    "accuracy_mae": 1.9197646882289727,
+    "DT_mean_mae_s": 0.3942713635574913,
+    "RT_mean_mae_s": 0.34820847255701787,
+    "C_mean_mae": 0.9428632954090876
+  },
+  "primary_source_endpoint_acceptance": {
+    "choice_jsd": false,
+    "accuracy_mae": false,
+    "DT_mean_mae_s": true,
+    "RT_mean_mae_s": true,
+    "C_mean_mae": true
+  },
+  "primary_source_paired_controls": {
+    "paired_comparison_valid": true,
+    "no_worse_than_reference": {
+      "choice_jsd": true,
+      "accuracy_mae": true,
+      "DT_mean_mae_s": true,
+      "RT_mean_mae_s": false,
+      "C_mean_mae": false
+    },
+    "better_than_noimage": {
+      "choice_jsd": false,
+      "accuracy_mae": true,
+      "DT_mean_mae_s": false,
+      "RT_mean_mae_s": false,
+      "C_mean_mae": false
+    }
+  },
+  "source_model_accuracy": {
+    "reference": 0.6185185185185185,
+    "pipeline": 0.65
+  },
+  "source_human_accuracy": 0.5800925925925922,
+  "relative_choiceJSD_improvement": 0.05198412511863992,
+  "ownTRAIN_native_transfer": [
+    {
+      "context": "source_0",
+      "ownTRAIN_metrics": {
+        "reference": {
+          "choice_jsd": 0.05600585739819112,
+          "accuracy_mae": 0.12726190476190383,
+          "DT_mean_mae_s": 0.02871714863591508,
+          "RT_mean_mae_s": 0.04178287492786793,
+          "C_mean_mae": 8.952398116788991,
+          "total": 1.5379329470103877
+        },
+        "pipeline": {
+          "choice_jsd": 0.03262640258988088,
+          "accuracy_mae": 0.13416666666666238,
+          "DT_mean_mae_s": 0.049503411085171624,
+          "RT_mean_mae_s": 0.06725593263232206,
+          "C_mean_mae": 8.325983456459934,
+          "total": 1.0551201352247899
+        }
+      },
+      "response_JSD_improved": true,
+      "accuracy_matching_MAE_regressed": true,
+      "human_held_outcomes_used": false
+    },
+    {
+      "context": "source_2",
+      "ownTRAIN_metrics": {
+        "reference": {
+          "choice_jsd": 0.05419566990395661,
+          "accuracy_mae": 0.12689655172413786,
+          "DT_mean_mae_s": 0.030966051584435144,
+          "RT_mean_mae_s": 0.0514754060851536,
+          "C_mean_mae": 8.757593512855532,
+          "total": 1.6478307916831245
+        },
+        "pipeline": {
+          "choice_jsd": 0.051072278598010085,
+          "accuracy_mae": 0.1501149425287354,
+          "DT_mean_mae_s": 0.05351884741249387,
+          "RT_mean_mae_s": 0.06865126250649907,
+          "C_mean_mae": 8.562063377056782,
+          "total": 1.6021033485802576
+        }
+      },
+      "response_JSD_improved": true,
+      "accuracy_matching_MAE_regressed": true,
+      "human_held_outcomes_used": false
+    },
+    {
+      "context": "source_3",
+      "ownTRAIN_metrics": {
+        "reference": {
+          "choice_jsd": 0.05486873036254485,
+          "accuracy_mae": 0.12241379310344816,
+          "DT_mean_mae_s": 0.021934263349059933,
+          "RT_mean_mae_s": 0.04441958696663084,
+          "C_mean_mae": 8.756200076385467,
+          "total": 1.5635789315988626
+        },
+        "pipeline": {
+          "choice_jsd": 0.03332431702929284,
+          "accuracy_mae": 0.14379310344827562,
+          "DT_mean_mae_s": 0.04585835268862616,
+          "RT_mean_mae_s": 0.06803903726288639,
+          "C_mean_mae": 8.155994292069357,
+          "total": 1.1000706276378776
+        }
+      },
+      "response_JSD_improved": true,
+      "accuracy_matching_MAE_regressed": true,
+      "human_held_outcomes_used": false
+    },
+    {
+      "context": "subject_4",
+      "ownTRAIN_metrics": {
+        "reference": {
+          "choice_jsd": 0.0555057863834251,
+          "accuracy_mae": 0.13136574074074217,
+          "DT_mean_mae_s": 0.022673716197800727,
+          "RT_mean_mae_s": 0.03307881003429536,
+          "C_mean_mae": 9.285255070571623,
+          "total": 0.5617640865446801
+        },
+        "pipeline": {
+          "choice_jsd": 0.026994973431183494,
+          "accuracy_mae": 0.13391203703703905,
+          "DT_mean_mae_s": 0.0414143723454443,
+          "RT_mean_mae_s": 0.05816739036114361,
+          "C_mean_mae": 9.100784269676925,
+          "total": 0.3643999241428461
+        }
+      },
+      "response_JSD_improved": true,
+      "accuracy_matching_MAE_regressed": true,
+      "human_held_outcomes_used": false
+    }
+  ],
+  "full_native_TRAIN_accuracy_gate_passed": false,
+  "final_R10_confirmation": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "decision": "Do not promote as a final model. CPU diagnostic gate did not preserve native accuracy-calibration improvement. Prioritize objective/link-to-native-choice alignment; preserve current best baselines.",
+  "new_optimizations_in_this_review": 0
+}

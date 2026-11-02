@@ -1,7 +1,7 @@
 {
   "schema": "human_bridge_execution_current_v1",
-  "recorded_at": "2026-11-02T10:31:21.958112+00:00",
-  "status": "qualified_threeclass_native_submitted",
+  "recorded_at": "2026-11-02T10:56:43.308394+00:00",
+  "status": "native_and_human_comparison_reviewed_not_accepted",
   "registration": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_LIKELIHOOD_20261102.json",
     "sha256": "52b4c3dc63a55a413062beb5e9eef700c4ac18098c85bb9e0392bb8d1924d930"
@@ -15,8 +15,8 @@
     "sha256": "a017d20c03a54a27c6cb77f33fcdae834a92e54ca46036edaad39026e2370c04"
   },
   "latest_local_ledger": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_numeric_control_01\\report.json",
-    "sha256": "7401204aa4c7f8cea923261433f93ec874c4b2b111095769c2559b41b0320a5b"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_observers_01\\outer_ledger.json",
+    "sha256": "75d8586e66b800006d89b1437cae9f0a358da92091ad352bb3fcaeb1b4b427e1"
   },
   "previous_MSE_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_CPU_REVIEW_20261102.json",
@@ -24,18 +24,19 @@
   },
   "tasks": {
     "3class": {
-      "status": "independently_qualified_native_submitted",
+      "status": "native_reviewed_choice_fit_unaccepted",
       "valid_contexts": 10,
       "source_gates_producer": 3,
       "independently_verified_likelihood": true,
       "native_preparation_allowed": true,
-      "new_native_paths": 0,
+      "new_native_paths": 2160,
       "result": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_fit_01\\3class\\result.json",
         "sha256": "c8dafd11b017beb7dbab1f0dcb589ce9f2fbb18bd0fd2d6ea4f569959521f898"
       },
       "source_gates_independently_verified": 3,
-      "planned_native_paths": 2160
+      "planned_native_paths": 2160,
+      "human_fit_accepted": false
     },
     "4class": {
       "status": "reviewed_partial_not_native_eligible",
@@ -53,11 +54,11 @@
       "full_context_refits_performed": false
     }
   },
-  "active_jobs": 1,
+  "active_jobs": 0,
   "active_fitting_processes": 0,
   "human_fit_accepted": false,
   "goal_complete": false,
-  "next_action": "Preserve and independently collect exact3classv1nativepaths, then ownTRAIN-calibrated matched human comparison. Fourclass numerical stopping repaired in2innercells only; original0/5scientificgate remains. No repeat weak-alpha grid or SNNtraining.",
+  "next_action": "One registered TRAIN-only objective/native-response alignment control. Current candidate is not a final winner; do not launch unchangedR10,repeat oldclosedbranches,or claimmean-fitacceptancealone as human-fit success.",
   "independent_likelihood_TRAIN_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_TRAIN_review_01\\TRAIN_verification.json",
     "sha256": "f15b25cfc38f3d89b8ae565971a92c13364796e993658922c790deec93dfcdb9"
@@ -94,12 +95,18 @@
     "unified_exec_session": 16607,
     "ref": "yasharrs/wang-human-bridge-3c-20261102t094400z",
     "version": 1,
-    "status": "RUNNING",
+    "status": "COMPLETE",
     "planned_native_paths": 2160,
-    "verified_native_paths": 0
+    "verified_native_paths": 2160,
+    "controller_status": "native_bank_verified",
+    "unified_exec_session_terminal": true,
+    "scientific_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-human-bridge-20261102t094400z\\scientific_review_01.json",
+      "sha256": "0b4a112f5a6dd4dc36c81d8f7f376033c943c2d46e1c42985a60f94df8394e35"
+    }
   },
   "observer_preparation": {
-    "status": "registered_code_ready_not_fitted",
+    "status": "completed_independently_reviewed_unaccepted",
     "registration": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_OBSERVER_COMPARISON_20261102.json",
       "sha256": "0a4aa71f6d4076128ee759865bf205ee4cc450de10ad85dacde9a2cff6e682d2"
@@ -108,7 +115,21 @@
     "TRAIN_reviewer": "tools/review_human_bridge_observers.py",
     "held_comparator": "tools/compare_human_bridge_native.py",
     "requires_native_bank_status": "verified",
-    "new_human_observer_fits": 0
+    "new_human_observer_fits": 0,
+    "fits": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_observers_01\\outer_ledger.json",
+      "sha256": "75d8586e66b800006d89b1437cae9f0a358da92091ad352bb3fcaeb1b4b427e1"
+    },
+    "TRAIN_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_observers_TRAIN_review_01\\TRAIN_verification.json",
+      "sha256": "ef469d438befbb2e9db4a8d15c24a523d1d80e0b0c6e13228080d979d7e6f7b7"
+    },
+    "comparison": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_native_human_comparison_02\\comparison.json",
+      "sha256": "a7d8dcf049956a969cd37da3d2cbb3e6862d524a6c7b475972d51836586ab080"
+    },
+    "new_human_observer_calibrations": 28,
+    "held_outcomes_evaluated": true
   },
   "goal_api_status": "active",
   "goal_revision": 25,
@@ -119,5 +140,17 @@
   "fourclass_TRAIN_tradeoff": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_fourclass_tradeoff_01.json",
     "sha256": "aba90795a00c0adaff6f7ffd0edb08cea0d92d051a4eed28224b22143e6b1ecf"
+  },
+  "native_scientific_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-human-bridge-20261102t094400z\\scientific_review_01.json",
+    "sha256": "0b4a112f5a6dd4dc36c81d8f7f376033c943c2d46e1c42985a60f94df8394e35"
+  },
+  "native_human_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_BRIDGE_NATIVE_HUMAN_REVIEW_20261102.json",
+    "sha256": "4d71d9f7e67ac4d871fe4ca07916addecbd98addda225e9bc8526b85d9ca070c"
+  },
+  "native_account_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_human_bridge_native_01.json",
+    "sha256": "47c34fbf4e7bea6fd0b020236c8a9a2597347800ab7c870b6a1900508fd8561f"
   }
 }
