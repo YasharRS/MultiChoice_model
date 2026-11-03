@@ -1,0 +1,34 @@
+{
+  "schema": "prospective_true_recurrent_transmission_ablation_CPU_technical_v29",
+  "registered_at": "2026-11-03T18:15:22.885078+00:00",
+  "status": "registered_before_CPU_run",
+  "purpose": "Mandatory Wang added-value control implementation. Both recurrent EAMPA/NMDA and IGABA contributions can be set exactlyzero for everyE/I postsynaptic neuron; preservefull2000neurons/externalinput/clock/refractory/delays. Functional removal, not a lower nonzero selective coefficient.",
+  "retained_CPU_reference": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\nmda_charge_CPU_reference_01\\report.json",
+    "sha256": "c212e5f9be11ff09bffa169f3dc9ebe797c8db0306b7a8172ccaa8b2ae8b026d"
+  },
+  "source_sha256": {
+    "tools/recurrence_ablation_graph_source.py": "d64f25fcf5f76a204bed449e1b9b1a36b0a7b6e4e34c984cf2c017e3ec964f94",
+    "decision/recurrence_ablation_graph.py": "bf8721bc36663f19420e9fb46963cad085052f0a9cfd90eaebe1481c3e3d68e1",
+    "decision/recurrence_ablation.py": "e9022c87b9ac9294ae9ed44b3c0ef6cf095131c0e4375f79f7b425324d1a85fb",
+    "tools/validate_recurrence_ablation_cpu.py": "35498bbfa139e7ad0d83f181b7be9988669f98abced2c1dcc6678a36590e5bec"
+  },
+  "output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\true_recurrence_ablation_CPU_01",
+  "operational_watchdog_seconds": 1200,
+  "scope": "Technical10ms deterministic fullneuron fixtures only; source cases2replicas/taskK3,K4. Not a behavioral fit, responsiveness test or recurrence-necessity result.",
+  "checks": [
+    "all8retainedparametercases with switches1 reproduce originalCPUfixtures",
+    "truezeroNMDA/GABA contributions with respective switch0",
+    "independent densezero Eweights matchreducedpopulationcontrol",
+    "replicas isolate with unequalon/offparameters",
+    "NMDAdecay/amplitude have no voltage/spikeeffect whenrecurrentEtransmissioniszero",
+    "externalAMPAremainsnonzero"
+  ],
+  "future_requirement": "CUDA equality plus fair ownTRAIN tuning and matched reporting/nativecontrol comparison before any claim of Wang addedvalue. A failed unmatched operating point cannot establish recurrentnecessity.",
+  "new_GPU_jobs": 0,
+  "new_human_fits": 0,
+  "raw_human_data_used": false,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}

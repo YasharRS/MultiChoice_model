@@ -58,6 +58,9 @@ def observer_progress(root):
         prior=_bound_small(state.get('current_NMDA_image_result',{}))
         if prior:proof=verified_review(root,prior.get('run_id',''))
     if proof:rows.extend(progress_rows(proof))
+    from tools.nmda_full_TRAIN_dashboard_status import verified_review,progress_rows
+    proof=verified_review(root,state.get('run_id',''))
+    if proof:rows.extend(progress_rows(proof))
     return rows
 
 
@@ -314,6 +317,9 @@ def attach(value,root,categories):
         stage='Goal29: full2000-neuron NMDA decay/amplitude nominal controls; no images or new human-fit score'
     if any(r.get('job_spec',{}).get('current_NMDA_train_confirmation_v29') and r.get('job_spec',{}).get('run_id')==state.get('run_id') for r in rows):
         stage='Goal29: fixed K3 head / full ownTRAIN paired NMDA100/75 confirmation; 1710 new +810 cached R3 paths; human-fit review pending'
+        from tools.nmda_full_TRAIN_dashboard_status import verified_review,stage_label
+        proof=verified_review(root,state.get('run_id',''))
+        if proof and not has_pending_native:stage=stage_label(proof)
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',

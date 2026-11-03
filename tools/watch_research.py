@@ -1265,6 +1265,16 @@ def snapshot(round_id,root=ROOT,memory=None):
     try:
         if any(e['job'].get('current_NMDA_train_confirmation_v29') for e in entries):
             active_goal_stage='Goal29: fixed K3 head; paired NMDA100/75 full ownTRAIN confirmation; three shards / 1710 new plus810 cached R3 paths; behavioral review pending'
+            from tools.nmda_full_TRAIN_dashboard_status import verified_review,stage_label
+            newest=max((e for e in entries if e['job'].get('current_NMDA_train_confirmation_v29')),key=lambda e:e.get('stamp',''))
+            proof=verified_review(root,newest['job']['run_id'])
+            if proof and not any(r.get('status') in ACTIVE for r in rows):
+                active_goal_stage=stage_label(proof)
+                if controller and controller.get('status')=='full_TRAIN_bank_verified':
+                    controller=dict(controller,phase='full_TRAIN_reviewed_bias_guard_failed')
+                for row in rows:
+                    if row.get('job_spec',{}).get('current_NMDA_train_confirmation_v29'):
+                        row['stage_line']='All outputs preserved and full TRAIN native paths verified; class-bias guard failed; no new human time/confidence fit'
         elif any(e['job'].get('current_NMDA_area_image_v29') for e in entries):
             active_goal_stage='Goal29: frozen-input NMDA image comparison and matched K3 four-cell control; actual human-fit review pending'
             from tools.nmda_image_dashboard_status import verified_review,stage_label
@@ -1325,6 +1335,7 @@ def controller_label(value):
     phases.update(awaiting_prospective_choice_experiment_if_qualified='Nominal bank verified; qualification required before any image or human fitting',monitoring_exact_versions='Checking exact nominal-control versions; no human fitting')
     phases.update(independent_cached_and_complementary_union='Verifying disjoint cached and new full-TRAIN native paths',
         awaiting_full_ownTRAIN_choice_and_matched_reporting='Full-TRAIN native bank verified; choice and matched behavioral reports pending')
+    phases.update(full_TRAIN_reviewed_bias_guard_failed='Full TRAIN reviewed: choices closer, horse bias slightly worse; no new time/confidence fitting; protected best retained')
     phase=phases.get(value.get('phase'),str(value.get('phase','Unknown phase')))
     if value.get('schema')=='finite_NMDA_full_TRAIN_confirmation_controller_v29' and value.get('phase')=='monitoring_exact_versions':
         phase='Monitoring exact paired K3 full-TRAIN versions and preserving all published files'
