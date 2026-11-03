@@ -12,7 +12,7 @@ ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 
 def current_wang_bo(job):
-    return bool(job.get('current_Wang_BO_initial_v29') or job.get('current_Wang_BO_adaptive_v29') or job.get('current_rank1_native_residual_v29'))
+    return bool(job.get('current_Wang_BO_initial_v29') or job.get('current_Wang_BO_adaptive_v29') or job.get('current_rank1_native_residual_v29') or job.get('current_rank1_native_step_v29'))
 
 def submitted(root=ROOT,round_id=None):
     entries=[]
@@ -113,7 +113,7 @@ def measured_batch_eta(history,now):
     """Recent observed batch throughput; never confuse a deadline with an ETA."""
     points={}
     for p in history:
-        if p.get('phase') not in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1','input_reliability_noisy_R1','background_drive_noisy_R1','human_bridge_noisy_R1','native_link_noisy_R1','human_head_contrast_noisy_R1','drive_time_TRAIN_pilot_R1','drive_matched_TRAIN_pilot_R1','native_precision_TRAIN_R3_extension','Wang_BO_initial_R3_images','Wang_context_GP_R3_images','rank1_native_residual_TRAIN_R3'):continue
+        if p.get('phase') not in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1','input_reliability_noisy_R1','background_drive_noisy_R1','human_bridge_noisy_R1','native_link_noisy_R1','human_head_contrast_noisy_R1','drive_time_TRAIN_pilot_R1','drive_matched_TRAIN_pilot_R1','native_precision_TRAIN_R3_extension','Wang_BO_initial_R3_images','Wang_context_GP_R3_images','rank1_native_residual_TRAIN_R3','rank1_native_step_TRAIN_R3'):continue
         try:
             done,total=p['batches_done'],p['batches_total'];stamp=datetime.fromisoformat(p['measured_at'].replace('Z','+00:00'))
             if type(done) is int and type(total) is int and 2<done<=total and 0<=(now-stamp).total_seconds():
@@ -225,10 +225,11 @@ def enrich(row,entry,now):
         c=repeated['coverage']
         row['role']=(f"{entry['job']['n_choices']}-choice ownTRAIN Bayesian Wang fitting | {len(c['candidate_ids'])} physical settings / {c['native_data_paths']} pairedR3 paths | "
             'shared identical simulations retain separate context ownership; human choices/DT/RT/confidence acceptance pending')
-    if entry['job'].get('current_rank1_native_residual_v29'):
+    if entry['job'].get('current_rank1_native_residual_v29') or entry['job'].get('current_rank1_native_step_v29'):
         c=repeated['coverage']
         row['role']=(f"{entry['job']['n_choices']}-choice rank1 human-TRAIN connector transfer | {len(c['contexts'])} heads / {c['native_data_paths']} pairedR3 paths | "
             'full2000neurons/two GPUs; SNN/Wang/q95 fixed; actual human choice/DT/RT/confidence fit pending')
+        if entry['job'].get('current_rank1_native_step_v29'):row['role']=row['role'].replace('rank1 human-TRAIN connector transfer','native step-amplitude control gamma.25/.5')
     if entry['job'].get('stage')=='research_paired_learning_wang':
         row['role']='3class '+str(entry['job'].get('snn_case'))+' evidence -> full Wang; two GPUs; R1 screen; human fit follows locally'
     row['gpu']=None;row['stage_line']='Waiting for progress logs';row['progress_history']=[]
@@ -267,15 +268,15 @@ def enrich(row,entry,now):
                 if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s left"
                 elif 'remaining_work_seconds' in p:
                     label=('worker time limit' if any(entry['job'].get(k) for k in ('current_native_link_R1','current_human_head_contrast_R1','current_drive_time_connector_TRAIN_pilot','current_drive_matched_input_control','current_native_precision_R3')) else
-                        'platform budget' if any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1','current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29')) else 'left')
+                        'platform budget' if any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1','current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29','current_rank1_native_step_v29')) else 'left')
                     row['stage_line']+=f" | {int(p['remaining_work_seconds'])}s {label}"
                 if paired and row.get('paired_training'):
                     arms=row['paired_training']['arms']
                     row['stage_line']+=f" | matched pairs {row['paired_training']['matched_completed_pairs']} | SG {arms['sg']['updates']} / class-STDP {arms['stdp']['updates']} updates"
             except (ValueError,TypeError):pass
     row.pop('batch_eta',None)
-    if (any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1','current_native_link_R1','current_human_head_contrast_R1','current_drive_time_connector_TRAIN_pilot','current_drive_matched_input_control','current_native_precision_R3','current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29')) and row.get('status')=='RUNNING'
-            and row.get('progress',{}).get('phase') in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1','input_reliability_noisy_R1','background_drive_noisy_R1','native_link_noisy_R1','human_head_contrast_noisy_R1','drive_time_TRAIN_pilot_R1','drive_matched_TRAIN_pilot_R1','native_precision_TRAIN_R3_extension','Wang_BO_initial_R3_images','Wang_context_GP_R3_images','rank1_native_residual_TRAIN_R3')):
+    if (any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1','current_native_link_R1','current_human_head_contrast_R1','current_drive_time_connector_TRAIN_pilot','current_drive_matched_input_control','current_native_precision_R3','current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29','current_rank1_native_step_v29')) and row.get('status')=='RUNNING'
+            and row.get('progress',{}).get('phase') in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1','input_reliability_noisy_R1','background_drive_noisy_R1','native_link_noisy_R1','human_head_contrast_noisy_R1','drive_time_TRAIN_pilot_R1','drive_matched_TRAIN_pilot_R1','native_precision_TRAIN_R3_extension','Wang_BO_initial_R3_images','Wang_context_GP_R3_images','rank1_native_residual_TRAIN_R3','rank1_native_step_TRAIN_R3')):
         eta=measured_batch_eta(row['progress_history'],now)
         if eta:
             row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
@@ -290,7 +291,7 @@ def enrich(row,entry,now):
         if entry['job'].get('current_native_link_R1'):row['stage_line']='Native-link shard finished; preserve and verify both shards before ownTRAIN behavioral calibration; not accepted human fit'
         if entry['job'].get('current_human_head_contrast_R1'):row['stage_line']='Human-head contrast shard finished; verify all three shards before ownTRAIN choice selection; not accepted human fit'
         if entry['job'].get('current_drive_time_connector_TRAIN_pilot'):row['stage_line']='TRAIN connector shard finished; verify all six shards and paired ownTRAIN choices; not full coverage/R10 or accepted human fit'
-        if entry['job'].get('current_rank1_native_residual_v29'):row['stage_line']='Rank1 pairedR3 TRAIN transfer finished; verify all raw paths then compare actual behavior; not accepted human fit/R10'
+        if entry['job'].get('current_rank1_native_residual_v29') or entry['job'].get('current_rank1_native_step_v29'):row['stage_line']='Rank1 pairedR3 TRAIN transfer finished; verify all raw paths then compare actual behavior; not accepted human fit/R10'
         if entry['job'].get('current_drive_matched_input_control'):row['stage_line']='TRAIN mean-drive control finished; verify all six shards against paired original-gain controls; not full coverage/R10 or accepted human fit'
         if entry['job'].get('current_native_precision_R3'):row['stage_line']='Fixed-parameter stream extension finished; preserve/verify all six, then combine exact cachedR1 plus repeats1/2; not full coverage/finalR10 or accepted fit'
     elif row.get('status')=='ERROR':
@@ -1206,7 +1207,8 @@ def snapshot(round_id,root=ROOT,memory=None):
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
     try:
-        if any(e['job'].get('current_rank1_native_residual_v29') for e in entries):active_goal_stage='Goal29: human-TRAIN rank1 residual connector transfer in full Wang; actual choice/DT/RT/confidence review pending'
+        if any(e['job'].get('current_rank1_native_step_v29') for e in entries):active_goal_stage='Goal29: actual native connector-step amplitude control; human behavioral validation pending'
+        elif any(e['job'].get('current_rank1_native_residual_v29') for e in entries):active_goal_stage='Goal29: human-TRAIN rank1 residual connector transfer in full Wang; actual choice/DT/RT/confidence review pending'
         elif native_bo:active_goal_stage='Goal29: ownTRAIN Bayesian native Wang parameter fitting / pairedR3; human choice/DT/RT/confidence acceptance pending'
         else:
             continuation=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/'continuation.json').read_text())

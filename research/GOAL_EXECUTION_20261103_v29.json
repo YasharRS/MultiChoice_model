@@ -1,104 +1,88 @@
 {
   "schema": "joint_bridge_native_Wang_execution_v29",
   "revision": 29,
-  "status": "rank1_native_scientific_negative_preserved_stage3_active",
+  "status": "native_step_actual_paired_R3_running",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
     "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
   },
-  "updated_at": "2026-11-03T05:10:30.242301+00:00",
+  "updated_at": "2026-11-03T05:38:46.860768+00:00",
   "user_requested_pause": false,
   "automatic_next_step_allowed": true,
   "current_stage": 3,
   "total_stages": 5,
   "active_jobs": [
     {
-      "job": "wang-rank1-3c-yasharrs",
+      "job": "wang-step-3c-yasharrs",
       "account": "yasharrs",
       "profile": "yasharrs",
       "task": "3class",
-      "ref": "yasharrs/wang-rank1-3c-yasharrs-20261103t041511z",
+      "ref": "yasharrs/wang-step-3c-yasharrs-20261103t052301z",
       "version": 1,
-      "status": "COMPLETE",
-      "canonical_batches": 58,
-      "contexts": [
-        "source_0__native_residual_rank1",
-        "source_3__native_residual_rank1"
-      ],
-      "native_data_paths": 825
+      "status": "RUNNING",
+      "canonical_batches": 120,
+      "step_heads": 4,
+      "native_data_paths": 1710
     },
     {
-      "job": "wang-rank1-3c-yshahir",
+      "job": "wang-step-3c-yshahir",
       "account": "yshahir",
       "profile": "yshahir",
       "task": "3class",
-      "ref": "yshahir/wang-rank1-3c-yshahir-20261103t041511z",
+      "ref": "yshahir/wang-step-3c-yshahir-20261103t052301z",
       "version": 1,
-      "status": "COMPLETE",
-      "canonical_batches": 65,
-      "contexts": [
-        "source_1__native_residual_rank1",
-        "source_4__native_residual_rank1"
-      ],
-      "native_data_paths": 885
+      "status": "RUNNING",
+      "canonical_batches": 86,
+      "step_heads": 3,
+      "native_data_paths": 1275
     },
     {
-      "job": "wang-rank1-3c-aahm18766",
+      "job": "wang-step-3c-aahm18766",
       "account": "aahm18766",
       "profile": "aahm18766",
       "task": "3class",
-      "ref": "aahm18766/wang-rank1-3c-aahm18766-20261103t041511z",
+      "ref": "aahm18766/wang-step-3c-aahm18766-20261103t052301z",
       "version": 1,
-      "status": "COMPLETE",
-      "canonical_batches": 31,
-      "contexts": [
-        "source_2__native_residual_rank1"
-      ],
-      "native_data_paths": 450
+      "status": "RUNNING",
+      "canonical_batches": 93,
+      "step_heads": 3,
+      "native_data_paths": 1335
     },
     {
-      "job": "wang-rank1-4c-yasharrshahir",
+      "job": "wang-step-4c-yasharrshahir",
       "account": "yasharrshahir",
       "profile": "personal",
       "task": "4class",
-      "ref": "yasharrshahir/wang-rank1-4c-yasharrshahir-20261103t041511z",
+      "ref": "yasharrshahir/wang-step-4c-yasharrshahir-20261103t052301z",
       "version": 1,
-      "status": "COMPLETE",
-      "canonical_batches": 70,
-      "contexts": [
-        "source_0__native_residual_rank1",
-        "source_3__native_residual_rank1"
-      ],
-      "native_data_paths": 1080
+      "status": "RUNNING",
+      "canonical_batches": 138,
+      "step_heads": 4,
+      "native_data_paths": 2250
     },
     {
-      "job": "wang-rank1-4c-ibrainbytes",
+      "job": "wang-step-4c-ibrainbytes",
       "account": "ibrainbytes",
       "profile": "ibrainbytes",
       "task": "4class",
-      "ref": "ibrainbytes/wang-rank1-4c-ibrainbytes-20261103t041511z",
+      "ref": "ibrainbytes/wang-step-4c-ibrainbytes-20261103t052301z",
       "version": 1,
-      "status": "COMPLETE",
-      "canonical_batches": 71,
-      "contexts": [
-        "source_1__native_residual_rank1",
-        "source_4__native_residual_rank1"
-      ],
-      "native_data_paths": 1170
+      "status": "RUNNING",
+      "canonical_batches": 108,
+      "step_heads": 3,
+      "native_data_paths": 1710
     },
     {
-      "job": "wang-rank1-4c-barekati77",
+      "job": "wang-step-4c-barekati77",
       "account": "barekati77",
       "profile": "barekati77",
       "task": "4class",
-      "ref": "barekati77/wang-rank1-4c-barekati77-20261103t041511z",
+      "ref": "barekati77/wang-step-4c-barekati77-20261103t052301z",
       "version": 1,
-      "status": "COMPLETE",
-      "canonical_batches": 41,
-      "contexts": [
-        "source_2__native_residual_rank1"
-      ],
-      "native_data_paths": 630
+      "status": "RUNNING",
+      "canonical_batches": 109,
+      "step_heads": 3,
+      "native_data_paths": 1800
     }
   ],
   "active_fitting_processes": [],
@@ -114,7 +98,7 @@
   "current_app_Goal_objective_revision": 29,
   "app_tool_can_edit_objective_or_resume": false,
   "project_definition_revision": 29,
-  "next_action": "Prepare only the specifically justified gamma.25/.5 actual-native control from the unchanged ownTRAIN residual direction; new explicit capsule/source/slot/domain/storage/CPU-CUDA preflights are required before six-account submission. No extra job has been sent, no native interpolation/proxy used as a result. Preserve current incumbents and original behavioral endpoint gates.",
+  "next_action": "Monitor only the existing unique native step controller and preserve all published files; no duplicate jobs or boundsource edits. In parallel prepare choice-first ownTRAIN observer/comparison code against the frozen new policy. Full independent10080path bank required before fitting; exactreference maps reused; no held selection.",
   "human_fit_accepted": false,
   "Wang_added_value_established": false,
   "goal_complete": false,
@@ -126,30 +110,30 @@
   },
   "app_Goal_created_after_user_cleared_old": true,
   "jobs_manifest": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\jobs_manifest.json",
-    "sha256": "acd0886879f4d2a6c8c0cb6fc7a265ba0edce81e68d7383d4881a1caf72a81d8"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-rank1-step-20261103t052301z\\jobs_manifest.json",
+    "sha256": "d9f80cc75a66e81461142baec2153f6108b56f89f6832dd79835372a4e80976a"
   },
-  "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\deployment.json",
-  "run_id": "20261031t201300z-rank1-native-20261103t041511z",
-  "finite_controller": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\stage_controller.json",
-  "native_controller": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\native_controller.json",
+  "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-step-20261103t052301z\\deployment.json",
+  "run_id": "20261031t201300z-rank1-step-20261103t052301z",
+  "finite_controller": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-step-20261103t052301z\\stage_controller.json",
+  "native_controller": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-step-20261103t052301z\\native_controller.json",
   "uploader_terminal": true,
   "server_submission_validation": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\server_submission_validation_01.json",
-    "sha256": "04ad8301ccefa57bc06b183cce3637d39081b9956c967396a07ed8d95c685cf0"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-step-20261103t052301z\\server_submission_validation_01.json",
+    "sha256": "25f6b4904077dda8de31f95576484de30e875daa4c51599128954bf875b1d99f"
   },
   "input_preflight": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\independent_input_preflight_01.json",
-    "sha256": "374baf69200cec0501fbd540d50623c376820ec071a272a9279e94d111352b28"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-step-20261103t052301z\\independent_input_preflight_01.json",
+    "sha256": "e36cde7bb4e8ef964afcab40a86af7e7ae6fbccdb3a7ba2ea6f8b3bda0cedb78"
   },
   "added_value_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_ADDED_VALUE_REVIEW_20261103.json",
     "sha256": "afb1c073212503c28affa9d22569f82c5e41a5f9553271c33e3a07db6c204777"
   },
   "runtime_GPU_utilization_requires_fresh_worker_telemetry": true,
-  "finite_controller_pid": 17948,
-  "finite_controller_exec_session": 98383,
-  "source_upload_exec_session": 58233,
+  "finite_controller_pid": 3248,
+  "finite_controller_exec_session": 79294,
+  "source_upload_exec_session": 56360,
   "technical_failure_preserved": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-bo-init-20261103t004009z\\failure_review_01\\review.json",
     "sha256": "c08023935c6177d73db86a4995b99a6f7af041b3cfea670690ec4c67ace085b6"
@@ -169,23 +153,18 @@
     "sha256": "f1f7e3a26d1df94e92a525e48601275ae29ad1cbefb2e2a5ab49a7407af9f0a5"
   },
   "ownTRAIN_observer_stage": {
-    "folder": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_residual_observers_02",
-    "label": "Rank1 native human choices: all10notpromoted; exact reference reporting reuse",
-    "phase": "Choice-first independent review:0/5pass/task; new DT/RT/confidence calibration skipped",
+    "folder": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_step_observers_01",
+    "label": "Native step-amplitude choice-first ownTRAIN comparison (not run)",
+    "phase": "Waiting for full native proof; same original reference reporter reused",
     "outer_folds_total": 5,
-    "arms_per_context": 2,
+    "arms_per_context": 3,
     "TRAIN_review": {
-      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_residual_observers_TRAIN_review_03\\TRAIN_verification.json",
-      "sha256": "9f47977f87da43fd45957f29ee0be58fa714a05a87a66d2804bbb02f97e9f15a"
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_step_observers_TRAIN_review_01\\TRAIN_verification.json"
     },
-    "status": "TRAIN_verified_negative_preserved",
-    "registration": {
-      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_RESIDUAL_RANK1_OBSERVERS_REPAIR_20261103_v29.json",
-      "sha256": "028fdc9f153ca5b7330f61b6f1a46e527df73c35ccac7c6528a0c3dbb689be24"
-    }
+    "status": "native_pending_no_fitter"
   },
   "behavioral_priority": "Improve human choices, arithmetic meanDT, meanRT and meanconfidence by class/noise with original separate margins and matched controls. Every stage must target a measured behavioral residual; raw decoder/image accuracy, jobs complete, GPU use and lower totalJ alone are insufficient.",
-  "native_GPU_stage": "All six exactv1 rank1 jobs terminalCOMPLETE,2052publishedfiles/401047712bytes independentlyrehashed;336batches/5040actualR3paths and all10head technical/readout controls independentlyverified.",
+  "native_GPU_stage": "Six private exactv1 fullWang step-amplitude jobs submitted and RUNNING; officialprivacy/GPUrequest/T4/sourcefingerprint audit passed.20newheads/654canonicalbatches/10080plannedpairedR3paths. Actual runtimeGPU/native progress requires worker telemetry/proofs.",
   "ownTRAIN_GP_proposal_interface": {
     "status": "factored_proposals_registered_and_native_submitted",
     "registration": {
@@ -199,40 +178,33 @@
     "initial_v1_unmeasured_proposals_preserved": true
   },
   "next_local_stage": {
-    "status": "current_native_choice_review_complete_no_fitter",
-    "proposal": {
-      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\RANK1_NATIVE_STEP_PROPOSAL_20261103_v29.json",
-      "sha256": "ad62f0d3adf55aca1ce7f95ead45a2b84fc25b04f89540cf4c84af63b769a09b"
+    "status": "prospective_policy_registered_code_preparation_pending",
+    "policy": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_STEP_RANK1_BEHAVIORAL_POLICY_20261103_v29.json",
+      "sha256": "be9dae1a77f3dc16f746090c24c696978f3d481303dd1a434eccdb1eadb03dde"
     },
+    "native_bank_must_be_verified": true,
     "new_report_fits": 0
   },
   "current_optimization_methods": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_OPTIMIZATION_METHODS_20261103_v29_r8.json",
-    "sha256": "2bbc922702cbb3dd36c7fabfddbcca0f8f08cc6bdcb0421c15cf0b6089702bba"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_OPTIMIZATION_METHODS_20261103_v29_r9.json",
+    "sha256": "add98ee54c8d2e61690a49d11b81b290ae2163d63cad0031e8963fa01e0d1407"
   },
   "latest_local_cost_closure": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\rank1_native_behavioral_review_01\\cost_closure.json",
-    "sha256": "a02522f20ff26ad977a41367b103ab70b66111e741ddaec7e8d14cdfca18d6e6"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_step_preparation_closure_01.json",
+    "sha256": "17030d5b80af21d3bd43a2e29b289b0bc29ad7c6c9773704a7452da724a69c26"
   },
   "readonly_dashboard_process": {
-    "parent_pid": 3908,
-    "pid": 16028,
-    "status": "exact_readonly_command_revalidated_after_negative_review",
+    "parent_pid": 20648,
+    "pid": 5704,
+    "status": "new_stage_exact_readonly_command_verified",
     "scientific_processes_stopped": false
   },
   "last_goal_turn_classification": {
     "classification": "progress",
     "evidence": "FullWang worker AST retained;15pipeline/8dashboard-liveness checks pass; all336actualpackagedprograms/oldanchor/5040R3slots independentlypreflighted. Privateownedsource reuse plus6smallpatches verified; six exactv1submissions and officialsource/privacy/T4request auditpassed. Uniqueparent17948/native9760 live; no humanfitacceptance. Futurechoice/reportpolicy frozen before outcomes."
   },
-  "behavioral_stage_controller": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\behavioral_stage_controller.json",
-    "pid": 20940,
-    "exec_session": 78568,
-    "status": "terminal_after_preserved_technical_failure_replaced_by_fresh_manual_attempt02_and_review03",
-    "remote_API_polling": false,
-    "submits_jobs": false,
-    "actual_fitter_running": false
-  },
+  "behavioral_stage_controller": null,
   "native_controller_status": "running",
   "prior_native_initial_stage": {
     "run_id": "20261031t201300z-wang-bo-init-20261103t005211z",
@@ -366,8 +338,8 @@
     "sha256": "0d9f443974ad2bab6da859b0782c84bc00d09d5c88048a95573826bc5a912059"
   },
   "latest_dashboard_snapshot": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\dashboard_snapshot_03.json",
-    "sha256": "3a51871c503d7fbc7fc2aa8ea718c1e8697e610f20d4a09cb314688d5c67d9d4"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-step-20261103t052301z\\dashboard_snapshot_01.json",
+    "sha256": "171da8e901e1bc798f438be2a7a51fbd17cbbd043b9f6973991f57ec76d3cc2a"
   },
   "prior_adaptive_observer_stage": {
     "folder": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_adaptive_observers_01",
@@ -391,10 +363,154 @@
     "new_human_fits": 0
   },
   "latest_user_priority_reminder": "2026-11-03T04:57:22.798447+00:00",
-  "active_remote_jobs_count": 0,
-  "finite_controller_terminal": true,
+  "active_remote_jobs_count": 6,
+  "finite_controller_terminal": false,
   "next_step_proposal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\RANK1_NATIVE_STEP_PROPOSAL_20261103_v29.json",
     "sha256": "ad62f0d3adf55aca1ce7f95ead45a2b84fc25b04f89540cf4c84af63b769a09b"
+  },
+  "prior_rank1_native_stage": {
+    "run_id": "20261031t201300z-rank1-native-20261103t041511z",
+    "jobs_manifest": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\jobs_manifest.json",
+      "sha256": "acd0886879f4d2a6c8c0cb6fc7a265ba0edce81e68d7383d4881a1caf72a81d8"
+    },
+    "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\deployment.json",
+    "stage_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_RESIDUAL_RANK1_NATIVE_REVIEW_20261103_v29.json",
+      "sha256": "246b49b921b27da646db7a2e6f11232880cf8cea2096150eea454b49c41b279f"
+    },
+    "jobs": [
+      {
+        "job": "wang-rank1-3c-yasharrs",
+        "account": "yasharrs",
+        "profile": "yasharrs",
+        "task": "3class",
+        "ref": "yasharrs/wang-rank1-3c-yasharrs-20261103t041511z",
+        "version": 1,
+        "status": "COMPLETE",
+        "canonical_batches": 58,
+        "contexts": [
+          "source_0__native_residual_rank1",
+          "source_3__native_residual_rank1"
+        ],
+        "native_data_paths": 825
+      },
+      {
+        "job": "wang-rank1-3c-yshahir",
+        "account": "yshahir",
+        "profile": "yshahir",
+        "task": "3class",
+        "ref": "yshahir/wang-rank1-3c-yshahir-20261103t041511z",
+        "version": 1,
+        "status": "COMPLETE",
+        "canonical_batches": 65,
+        "contexts": [
+          "source_1__native_residual_rank1",
+          "source_4__native_residual_rank1"
+        ],
+        "native_data_paths": 885
+      },
+      {
+        "job": "wang-rank1-3c-aahm18766",
+        "account": "aahm18766",
+        "profile": "aahm18766",
+        "task": "3class",
+        "ref": "aahm18766/wang-rank1-3c-aahm18766-20261103t041511z",
+        "version": 1,
+        "status": "COMPLETE",
+        "canonical_batches": 31,
+        "contexts": [
+          "source_2__native_residual_rank1"
+        ],
+        "native_data_paths": 450
+      },
+      {
+        "job": "wang-rank1-4c-yasharrshahir",
+        "account": "yasharrshahir",
+        "profile": "personal",
+        "task": "4class",
+        "ref": "yasharrshahir/wang-rank1-4c-yasharrshahir-20261103t041511z",
+        "version": 1,
+        "status": "COMPLETE",
+        "canonical_batches": 70,
+        "contexts": [
+          "source_0__native_residual_rank1",
+          "source_3__native_residual_rank1"
+        ],
+        "native_data_paths": 1080
+      },
+      {
+        "job": "wang-rank1-4c-ibrainbytes",
+        "account": "ibrainbytes",
+        "profile": "ibrainbytes",
+        "task": "4class",
+        "ref": "ibrainbytes/wang-rank1-4c-ibrainbytes-20261103t041511z",
+        "version": 1,
+        "status": "COMPLETE",
+        "canonical_batches": 71,
+        "contexts": [
+          "source_1__native_residual_rank1",
+          "source_4__native_residual_rank1"
+        ],
+        "native_data_paths": 1170
+      },
+      {
+        "job": "wang-rank1-4c-barekati77",
+        "account": "barekati77",
+        "profile": "barekati77",
+        "task": "4class",
+        "ref": "barekati77/wang-rank1-4c-barekati77-20261103t041511z",
+        "version": 1,
+        "status": "COMPLETE",
+        "canonical_batches": 41,
+        "contexts": [
+          "source_2__native_residual_rank1"
+        ],
+        "native_data_paths": 630
+      }
+    ],
+    "observer_stage": {
+      "folder": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_residual_observers_02",
+      "label": "Rank1 native human choices: all10notpromoted; exact reference reporting reuse",
+      "phase": "Choice-first independent review:0/5pass/task; new DT/RT/confidence calibration skipped",
+      "outer_folds_total": 5,
+      "arms_per_context": 2,
+      "TRAIN_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_residual_observers_TRAIN_review_03\\TRAIN_verification.json",
+        "sha256": "9f47977f87da43fd45957f29ee0be58fa714a05a87a66d2804bbb02f97e9f15a"
+      },
+      "status": "TRAIN_verified_negative_preserved",
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_RESIDUAL_RANK1_OBSERVERS_REPAIR_20261103_v29.json",
+        "sha256": "028fdc9f153ca5b7330f61b6f1a46e527df73c35ccac7c6528a0c3dbb689be24"
+      }
+    }
+  },
+  "native_step_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_STEP_RANK1_EXECUTION_20261103_v29.json",
+    "sha256": "8d55d8460c4f6baab239c222ce901629f1f23b6d7ac12bd44ab13eb74c6bcdbd"
+  },
+  "old_behavioral_controller": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\behavioral_stage_controller.json",
+    "pid": 20940,
+    "exec_session": 78568,
+    "status": "terminal_after_preserved_technical_failure_replaced_by_fresh_manual_attempt02_and_review03",
+    "remote_API_polling": false,
+    "submits_jobs": false,
+    "actual_fitter_running": false
+  },
+  "current_quota_snapshot": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-step-20261103t052301z\\account_quota_running_step_01.json",
+    "sha256": "bd6f9dd0fc62e757e89e8f69ccf7063e8b518a112aa4469b9e7fe953e2d4001a"
+  },
+  "Git_byte_parity": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_step_Git_byte_parity_01.json",
+    "sha256": "d781f0d7522514b1ec8b3221e4b261f89631d63af63432618df392b452a34b2e"
+  },
+  "no_progress_audit": {
+    "previous_goal_turn": "progress",
+    "evidence": "Independent negative full-Wang comparison changed next scientific action; all files/costs preserved. Current turn prepared, independently preflighted and submitted the bounded smaller-amplitude native control; a real unique live controller is confirmed.",
+    "remaining_user_or_external_blocker": false
   }
 }

@@ -73,10 +73,12 @@ def attach(value,root,categories):
     value=dict(value);state=current(root);rows=value['rows']
     best=read_small(Path(root)/'research/CURRENT_BEST_FIT_DISPLAY_20261103.json')
     result=best.get('manifest',{}).get('path')
-    rank1=any(r.get('job_spec',{}).get('current_rank1_native_residual_v29') for r in rows)
+    rank1=any((r.get('job_spec',{}).get('current_rank1_native_residual_v29') or r.get('job_spec',{}).get('current_rank1_native_step_v29')) for r in rows)
     stage=('Goal29: paired native rank1 connector transfer; human endpoint validation pending' if rank1 else
         'Goal29: ownTRAIN Bayesian native Wang fitting; human choice/DT/RT/confidence acceptance pending')
-    if rank1 and state.get('status')=='rank1_native_scientific_negative_preserved_stage3_active':
+    if any(r.get('job_spec',{}).get('current_rank1_native_step_v29') for r in rows):
+        stage='Goal29: actual native connector-step control; human choice/DT/RT/confidence acceptance pending'
+    elif rank1 and state.get('status')=='rank1_native_scientific_negative_preserved_stage3_active':
         stage='Goal29: native rank1 block reviewed; no head promoted; behavioral fit goal remains unmet'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
