@@ -12,7 +12,7 @@ ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 
 def current_wang_bo(job):
-    return bool(job.get('current_Wang_BO_initial_v29') or job.get('current_Wang_BO_adaptive_v29') or job.get('current_rank1_native_residual_v29') or job.get('current_rank1_native_step_v29') or job.get('current_background_variance_v29') or job.get('current_native_critic_Wang_GP_v29') or job.get('current_incumbent_Wang_transfer_v29') or job.get('current_native_aware_coupling_v29') or job.get('current_Wang_time_scale_v29'))
+    return bool(job.get('current_Wang_BO_initial_v29') or job.get('current_Wang_BO_adaptive_v29') or job.get('current_rank1_native_residual_v29') or job.get('current_rank1_native_step_v29') or job.get('current_background_variance_v29') or job.get('current_native_critic_Wang_GP_v29') or job.get('current_incumbent_Wang_transfer_v29') or job.get('current_native_aware_coupling_v29') or job.get('current_Wang_time_scale_v29') or job.get('current_NMDA_charge_v29'))
 
 def time_scale_closed_review(root,entries):
     """A closure may describe only the newest exact submitted time-scale bank."""
@@ -251,6 +251,8 @@ def enrich(row,entry,now):
             'baseline vs relative gain/contrast/recurrence/inhibition perturbation; full2000neurons/two GPUs; human-fit improvement unverified')
     if entry['job'].get('current_native_aware_coupling_v29'):
         row['role']='3class bounded human-prior input link; SNN/Wang fixed; paired native R3; human fit pending'
+    if entry['job'].get('current_NMDA_charge_v29'):
+        row['role']=f"{entry['job']['n_choices']}-choice full2000-neuron NMDA decay/amplitude nominal controls; SNN unchanged; no images or human fit"
     if entry['job'].get('current_Wang_time_scale_v29'):
         points='/'.join(entry['job']['native_plan']['time_scale_point_ids'])
         row['role']='3class Wang membrane/NMDA '+points+'; qualified input fixed; full2000neurons/pairedR3; human fit pending'
@@ -1231,16 +1233,17 @@ def snapshot(round_id,root=ROOT,memory=None):
     controller_paths+=[e['state_path'].parent/'confirmation_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'control_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'parameter_controller.json' for e in entries]
-    if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json')]
+    if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json')]
     for path in controller_paths:
         try:
             candidate=json.loads(path.read_text())
-            current_native_controller=native_bo and path.parent in {e['state_path'].parent for e in entries if current_wang_bo(e['job'])} and candidate.get('status') in ('running','needs_review','requires_cause_review','native_bank_verified','ownTRAIN_proposals_ready_native_measurement_required')
+            current_native_controller=native_bo and path.parent in {e['state_path'].parent for e in entries if current_wang_bo(e['job'])} and candidate.get('status') in ('running','needs_review','requires_cause_review','native_bank_verified','nominal_bank_verified','ownTRAIN_proposals_ready_native_measurement_required')
             if candidate.get('round_id') in linked or current_native_controller:controllers.append((candidate.get('status')=='running',path.stat().st_mtime,candidate))
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
     try:
-        if any(e['job'].get('current_Wang_time_scale_v29') for e in entries):
+        if any(e['job'].get('current_NMDA_charge_v29') for e in entries):active_goal_stage='Goal29: full2000-neuron NMDA decay/amplitude nominal control on two accounts; human-fit scores unchanged'
+        elif any(e['job'].get('current_Wang_time_scale_v29') for e in entries):
             closed=time_scale_closed_review(root,entries)
             if closed:
                 active_goal_stage='Goal29: membrane/NMDA and neural-readout reviews complete; no qualified improvement; protected best unchanged'
@@ -1287,6 +1290,7 @@ def controller_label(value):
         one_GP_proposal_per_ownTRAIN='Proposing next Wang parameters from verified human-training losses',
         native_proposal_preflight_pending='New Wang parameter proposals prepared; native measurement still required')
     phases.update(reviewed_native_pilot_block_complete='Native block preserved and reviewed; previous local collector error resolved; full Goal remains unmet')
+    phases.update(awaiting_prospective_choice_experiment_if_qualified='Nominal bank verified; qualification required before any image or human fitting',monitoring_exact_versions='Checking exact nominal-control versions; no human fitting')
     phase=phases.get(value.get('phase'),str(value.get('phase','Unknown phase')))
     return phase+(' | '+value['part'] if value.get('part') else '')
 

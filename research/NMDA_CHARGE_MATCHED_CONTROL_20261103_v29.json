@@ -1,0 +1,99 @@
+{
+  "schema": "prospective_isolated_NMDA_area_matched_full_Wang_control_v29",
+  "recorded_at": "2026-11-03T15:30:18.421989+00:00",
+  "status": "registered_before_isolated_gate_values_and_full_CPU_run",
+  "goal_revision": 29,
+  "prior_negative_intrinsic_block": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_TIME_SCALE_RESULT_20261103_v29.json",
+    "sha256": "26148d41b369d359e6c1cca86acf5afbf7f955341663567a68fb39ff448ff8c9"
+  },
+  "archived_compensation_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\ARCHIVED_OPERATING_CONTROL_RESULT_20261103_v29.json",
+    "sha256": "b99185d07883d73ff51cee2f9a0eec9cd8b9a14a31fd4dc9d67744ee977b2343"
+  },
+  "scientific_hypothesis": "Test whether altering the slow NMDA decay while matching the isolated nonlinear gate integral avoids the operating-point shift of fixed-amplitude time-scale points. This is a new mechanistic model control, not a technical retry, an input normalization or an asserted human-fit improvement.",
+  "formula": {
+    "gate": "ds/dt=-s/tau+.5*x*(1-s), dx/dt=-x/2;unitsms",
+    "isolated_initial_state": {
+      "s": 0.0,
+      "x": 1.0
+    },
+    "dt_ms": 0.1,
+    "horizon_ms": 10000.0,
+    "area": "Q(tau)=dt*sum(s_before_update)",
+    "conductance": "gamma(tau)=Q(100ms)/Q(tau)",
+    "application": "Multiply NMDA conductance on both E and I postsynaptic cells by the same task-wide gamma, including nonselective E. AMPA,GABA,background,neuron counts and input rates unchanged."
+  },
+  "prospective_points": [
+    {
+      "tau_nmda_ms": 75.0,
+      "nmda_conductance_scale": "derived_Q100_over_Q75"
+    },
+    {
+      "tau_nmda_ms": 150.0,
+      "nmda_conductance_scale": "derived_Q100_over_Q150"
+    }
+  ],
+  "other_intrinsic_parameters": {
+    "w_plus": 1.6,
+    "inhibition_scale": 1.0,
+    "background_scale": 1.0,
+    "selective_recurrence_scale": 1.0,
+    "excitatory_tau_ms": 20.0
+  },
+  "fixed_physics": {
+    "neurons_per_circuit": 2000,
+    "n_e": 1600,
+    "n_i": 400,
+    "pool_size": 240,
+    "dt_ms": 0.1,
+    "method": "Euler",
+    "dtype": "float64",
+    "recurrent_delay_ms": 0.5,
+    "E_refractory_ms": 2.0,
+    "I_refractory_ms": 1.0
+  },
+  "CPU_stage": "BothK3/K4 originaldefault equality, allretained five short parameter cases plus charge_ab/charge_ba/amplitude_only, actual two independent replicas, dense independent NMDA weights, voltage/NMDA/count/spike checks and runtime parameter replacement.",
+  "GPU_stage": "Not submitted. Require immutable source/quota/storage/privacy preflight, both-device short CPU-CUDA and oldraw anchor/default equality, serial/concurrent isolation, then current20Hz nominal controls before any image scoring.",
+  "human_stage": "Only independently qualified actual native candidates may enter prospectively registered ownTRAIN pairedR3 image/choice comparison and equal-freedom time/confidence fitting. No new human targets or held outcomes in this control.",
+  "limitations": [
+    "Only isolated-gate area is matched, not recurrent-network steady-state charge, NMDA current or firing rates. Voltage dependence and nonlinear saturation remain independent per neuron.",
+    "New gamma is derived from a fixed reference, not fitted to human data. Biological learning or parameter identifiability is not established.",
+    "Successful short CPU/CUDA comparisons do not establish useful nominal responses or human fit."
+  ],
+  "source_sha256": {
+    "decision/nmda_charge.py": "9cb83fd57cafc6571084eccce38a71f99b8908edd208ac497bf7dda66a1ab319",
+    "decision/nmda_conductance_graph.py": "a0627dbfe7bd1120924794c2065370e9f54f1337478fa090a2b4e6e4a9fb8800",
+    "decision/nmda_charge_validation.py": "65fe90d568a0db0c84abdae42f0e84a7666be27356c38880ddb3d0a51ae42186",
+    "tools/nmda_charge_graph_source.py": "823df14a8bed1d9e8aaae692643a40738634ee373c2caf0d2c94a10bea3fdc45",
+    "decision/extended.py": "1a5b98ae00e827b117c21b1ff7f52d89716d3bce055dbaf16eaca63f783039a3",
+    "decision/extended_validation.py": "302badc2c10000b3127a10cc1556b59a76e7543d445b7c0d1a8dfaddb389b761",
+    "decision/tunable.py": "5b672c5ebf8f51f33b3ee0db40a859c8523aa6a685db3238e6a5e2ede896d8c3",
+    "decision/model.py": "8b72aaa2c00b651b676c937bdd0763a2d4f9a389e011855877806e8042698821",
+    "decision/validation.py": "be5210113b38d9ba84c1293831d4950594f13d70a4d1c0ba689881f5e368b2ef",
+    "decision/config.py": "2728f258c09da7fc0c726b68ff655b6d2ad8a8d4859491a5143bcd696f5ffa25",
+    "decision/inputs.py": "68313929aace7d81b725053128cb21b8fa9deb7b8cdd6f143fac91178fc32cb3"
+  },
+  "source_snapshot": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\nmda_charge_CPU_sources_01",
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\archived_operating_controls_costs_01.json",
+    "sha256": "43336e5d0bb1510b9ed009a844cfe40df86156979183ae2ccef940cb8fc900de"
+  },
+  "protected_incumbents": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\incumbent_registry_01.json",
+    "sha256": "743ec1fdb0542df14e4e2e3def265be5ee04c21f74813bf54037a32b27a2fc17"
+  },
+  "bibliography": [
+    {
+      "title": "Wang2002, Probabilistic Decision Making by Slow Reverberation in Cortical Circuits",
+      "url": "https://doi.org/10.1016/S0896-6273(02)01092-9",
+      "PDF": "https://cenl.ucsd.edu/Jclub/Wang-decision-making-2002.pdf",
+      "scope": "Figure7 and SlowReverberation section distinguish weak/strong recurrent dynamics and slow NMDA. Our exact isolated-area reparameterization is a newly proposed control, not claimed to be the paper protocol."
+    }
+  ],
+  "new_native_jobs": 0,
+  "new_human_fits": 0,
+  "held_evaluation_performed": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

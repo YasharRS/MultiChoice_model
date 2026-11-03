@@ -1,0 +1,112 @@
+{
+  "schema": "prospective_historical_nominal_control_transfer_registration_v29",
+  "recorded_at": "2026-11-03T15:25:12.098995+00:00",
+  "status": "registered_before_current_policy_replay",
+  "goal_revision": 29,
+  "reason": "Current positive-head time-scale points fail nominal controls. Archived coupled intrinsic controls may already establish specific compensation mechanisms without a new broad search. Nominal controls bypass old SNN/head and their physical core sources must exactly match current sources.",
+  "historical_eligibility_previously_inspected": true,
+  "prospective_scope": "New exact current20Hz gated/dwell policy on four predeclared archived control pairs. Old seed1729, not current-seed or new-head qualification. No threshold/model/human-outcome search.",
+  "tasks": {
+    "3class": {
+      "jobs": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t005400z-balance-3c\\jobs_manifest.json",
+        "sha256": "59548219e77f71efc37f48a64414f2eb8602f7865a6c3ebe93f64b659410d74b"
+      },
+      "terminal_state": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t005400z-balance-3c\\deployment.json",
+        "sha256": "2c31c1533dd7278d7adbe728321dfb10ae25c7100979ba3991376a13b05202df"
+      },
+      "prior_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t005400z-balance-3c\\verified\\comparison.json",
+        "sha256": "997cb19c7ee8d851f90ee5ec634bbf17fc113bfe6bae95b1f19df2e597ca0367"
+      },
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t005400z-balance-3c\\artifact_inventory\\wang-balance-3c.json",
+        "sha256": "d71f378b33511e25976ccb1ecc76338fea75c4aef224ae9692fd65f1cc0c7d3b"
+      },
+      "shortlist": [
+        "balance-01",
+        "balance-02"
+      ],
+      "current_readout": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.25
+      }
+    },
+    "4class": {
+      "jobs": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t005400z-balance-4c\\jobs_manifest.json",
+        "sha256": "84d00ba050dca062bddea9441609983a7f09da3da16de8e2617121331caf6ba6"
+      },
+      "terminal_state": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t005400z-balance-4c\\deployment.json",
+        "sha256": "21c5bfaf11ff096027656deaae19ec06c0ea8b1e563234a47f640057514a8625"
+      },
+      "prior_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t005400z-balance-4c\\verified\\comparison.json",
+        "sha256": "49ff004ddd8ab73bd4efec6911161630680a8e517c5c0018b566103a095fb666"
+      },
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t005400z-balance-4c\\artifact_inventory\\wang-balance-4c.json",
+        "sha256": "24bf05af1d21fb459f501288dc07bc37198b274ba1c7afd19ee305ab0f7a00d3"
+      },
+      "shortlist": [
+        "balance-00",
+        "balance-03"
+      ],
+      "current_readout": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.0
+      }
+    }
+  },
+  "acceptance": "Unchanged background non-timeouts<=1/20, preferred unique>=.5, preferred accuracy>1/K and positive recall for every class. This is minimal nominal responsiveness, not human fit acceptance.",
+  "selection": "No automatic human-fit promotion or dispatch. Preserve every result. Any later current-head/current-seed physical experiment needs its own immutable registration and preflight.",
+  "no_human_outcomes": true,
+  "no_image_trajectories": true,
+  "new_neural_paths": 0,
+  "new_human_fits": 0,
+  "all_past_failures_preserved": true,
+  "source_sha256": {
+    "tools/audit_archived_operating_controls.py": "2ebeb7e47e1a5a0990dbbc883350628bbb7d5409b7c20b78e0514afc22d57d4a",
+    "tools/review_archived_operating_controls.py": "6f7bc21c50abec875fd7dc56ec3d1cace8096948c150a9e9c513fa68d107293c",
+    "behavioral/research/case_locked_readout.py": "e058cec513ee3cff0449fe882a25d22b739d31365fe1a4745a1eb7353b48ddbe",
+    "behavioral/research/control_eligibility.py": "4fbbcc984759a1c33a6c660f356f1b183aee4ef8ac9a4ad9f2ca3a027738623f",
+    "behavioral/research/gated_sustained_readout.py": "627e942cf356b00b0c2bee1423492a61da410acfbfb9be55702e943aabc8e050",
+    "decision/readout.py": "56417384a7ff548db3d63f419fb68c2ecfb135ed21b6d042ec90b2baa45202dc",
+    "tools/windows_artifact_inventory.py": "031d91e884ebefcc525b12cf9b77bd9b4ce8686d6b81c6e4305e4bffd8ede21f",
+    "behavioral/research/connector_gpu.py": "ff5b5ae763c7842f87818e55cbb9acc4183790eea4bbf521374e4cac27ad2850",
+    "decision/config.py": "2728f258c09da7fc0c726b68ff655b6d2ad8a8d4859491a5143bcd696f5ffa25",
+    "decision/model.py": "8b72aaa2c00b651b676c937bdd0763a2d4f9a389e011855877806e8042698821",
+    "decision/tunable.py": "5b672c5ebf8f51f33b3ee0db40a859c8523aa6a685db3238e6a5e2ede896d8c3",
+    "decision/extended.py": "1a5b98ae00e827b117c21b1ff7f52d89716d3bce055dbaf16eaca63f783039a3",
+    "decision/inputs.py": "68313929aace7d81b725053128cb21b8fa9deb7b8cdd6f143fac91178fc32cb3",
+    "bridge/schedule.py": "6b93ca89ca1f2337ce5322891acf766a2f72d99f93f8901fe70416fa7e27554b",
+    "behavioral/research/intrinsic_plan.py": "266db25fbadc57e175b966d76be7d495feec5c9ff712528c1368c77c78d6fd33",
+    "behavioral/research/intrinsic_gpu.py": "93ca2d43da970d3ac2130dd564a766f3894068d300ca9b10df84c7f6dffce65c"
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\time_scale_neural_readout_closure_costs_01.json",
+    "sha256": "142dbde9d9ab3b5320ca7e6622f3969de18b9b0115c74c9f828ce9b4228d4eec"
+  },
+  "protected_incumbents": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\incumbent_registry_01.json",
+    "sha256": "743ec1fdb0542df14e4e2e3def265be5ee04c21f74813bf54037a32b27a2fc17"
+  },
+  "previous_goal_turn": {
+    "classification": "progress",
+    "evidence": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_TIME_SCALE_RESULT_20261103_v29.json",
+      "sha256": "26148d41b369d359e6c1cca86acf5afbf7f955341663567a68fb39ff448ff8c9"
+    },
+    "pushed_commit": "a0dc9b2"
+  },
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

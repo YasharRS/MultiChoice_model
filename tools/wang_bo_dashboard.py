@@ -299,6 +299,8 @@ def attach(value,root,categories):
             stage='Goal29: K3 source_0 TRAIN pilot reviewed; choice/time slightly better, confidence slightly worse; best fits retained, Goal unmet'
     if any(r.get('job_spec',{}).get('current_Wang_time_scale_v29') for r in rows):
         stage='Goal29: fixed qualified K3 link; four full-Wang membrane/NMDA sensitivity points on three accounts; native and human-fit review pending'
+    if any(r.get('job_spec',{}).get('current_NMDA_charge_v29') and r.get('job_spec',{}).get('run_id')==state.get('run_id') for r in rows):
+        stage='Goal29: full2000-neuron NMDA decay/amplitude nominal controls; no images or new human-fit score'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',
