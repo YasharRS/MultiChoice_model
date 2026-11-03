@@ -1,0 +1,62 @@
+{
+  "schema": "prospective_native_conditional_critic_execution_v29",
+  "registered_at": "2026-11-03T09:41:19.171721+00:00",
+  "proposal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_CONDITIONAL_CRITIC_PILOT_20261103_v29.json",
+    "sha256": "8f8bbadd2da42e3080209967ff9353d4d8c99769a212251d0c39836b71a35902"
+  },
+  "envelope_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_parameter_envelope_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "f3e2db1011d4d15b21a06763050d8b5e75f0c915c22e80076f95eada45ab8c4f"
+  },
+  "source_sha256": {
+    "tools/run_native_conditional_critic.py": "bdc1c1255d27c4b565306ca550d7cc3d3526a7147669f592baab72faf80c7bf0",
+    "behavioral/research/native_conditional_critic.py": "658ad942707fe810b4fe0327bb6d80b2d2708b1929d5942bfa770b812a6a6c43",
+    "tools/wang_bo_adaptive_observer_inputs.py": "6c8c4afc775c295452143c80deff81c8a5b53d4fed93fee026272fdd505618ac",
+    "tools/fit_wang_bo_observers.py": "afdc03ed37ccc8f118b492d8dd89eb1715568276508fa4c94e696d5a9f574000",
+    "tools/review_native_residual_observers.py": "446c2ae63a29c445df1970fc6eb50f0e51bd78fa350494d22e38ae35a8a89e38",
+    "tools/cpu_fit_slots.py": "1af0cd682d1456328388c9a9a98e9fcc34be63c192e93df015aec8a7a9bbe93e",
+    "bridge/frozen_case_capsule.py": "9b8000522aa6a02ae004032a92ec9074d1eef0c0e87bcad92566ff75096d5ed2"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_critic_tests_01.xml",
+    "sha256": "bfcdabdcc675af01fc11701ed495f853cce47db2639ba3f0372ff7dcf8adaf6b"
+  },
+  "feature_definition": "For each own class: log1p(time-weighted Hz/40) for first5/all30/last10 bins, max and mean rival logs, and own-minus-max logs (12features). Interact all12 with four centered physical parameters (48additional). Tie/timeout each have distinct8-coefficient shared global block (intercept,3mean input logs,4parameters). Total76conditional coefficients. Fixed0.1ms bin widths; no data-selected features.",
+  "physical_parameters": [
+    "log2(gain/referencegain)",
+    "contrast-1",
+    "w_plus-1.6",
+    "inhibition_scale-1"
+  ],
+  "baseline": "3coefficients: fullwindow meanHz/40 selective slope shared acrossclasses, tie intercept and timeout intercept. Negative fitted temperature is invalid; all accepted fits still require rawgradient_inf<=1e-4.",
+  "normalization": "RMS design scales computed only from corresponding native training split; zero RMS becomes1. No scaling of actual Wang input, no human-data normalization.",
+  "loss": "Class/point/source/noise-balanced fractional actualnative-R3 crossentropy +alpha/2*||scaled_coefficients||\u00b2. Uniform zero start. Smooth convex fit, L-BFGS-B ftol1e-14/gtol1e-7/maxls100/maxiter2000; originalgradient/finite/nonworse guards unchanged.",
+  "nested_validation": "Outer5source-fold and leaveonephysicalpoint-out. Within each outer training set:2fold native source orpoint groups respectively; four preregisteredalphas; bothinner fits valid required; lowest meaninnerNLL, ties1e-12 preferlargeralpha. Refit on outertraining only. All outerpredictions required before aggregate score.",
+  "native_weighting": "Equal represented point\u00d7trueclass groups, equal sources within each, equal noise rows within each source; each target keeps all3actual native outcome counts. Same weights forbaseline/conditional.",
+  "fit_reuse": "Exact (model,alpha,orderedtrainingrowindices) cache only. Same training weights/scales/model yields one actual fit and multiple explicit validation views; never condition reuse on validation outcomes.",
+  "final_refit": "Only ifboth native validation modes meet preregistered5percentNLLandnonworseBrier, selectalpha by2source innerfolds on allownTRAINnative rows and savefullnative-only finalemulator. Not a human-fitted SNN/Wangidentity.",
+  "random_group_assignment": "SHA256 seed0 strings, source grouping within imageclass; point grouping across physicalsetting identities. All source noise/repeat data remain together.",
+  "causality_scope": "Full/late input summaries are retrospective simulator-emulation features, not a causal human-choice model or a replacement Wang input/readout. Main native program remains unchanged.",
+  "native_probabilities": "Technical predictions only. Never upload as Wang input, fabricate neural decisions, fill original ties/timeouts, update GP with a surrogate score or claim human fit.",
+  "fit_budget": {
+    "contractual_local_seconds": null,
+    "max_fitting_processes": 2,
+    "threads_each": 1,
+    "operational_attempt_watchdog_seconds": 120
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\wang_evidence_deficits_closure_01.json",
+    "sha256": "2a2da0a71b8f883dabefe5e69528d3cbb93b13b6bb5bb379b3b16c76fde6bac4"
+  },
+  "charge_method": "ActualWindowsGetProcessTimes for bothchildhandles includingimports/failures; separate parent CPU/wall and recordedfit CPU subset, never doublecount. Unmeasuredtests/metadata notzero.",
+  "storage": {
+    "free_bytes": 6065414144,
+    "forecast_output_and_reserve_bytes": 589299712
+  },
+  "human_outcomes_used_as_fit_targets": false,
+  "new_native_paths": 0,
+  "held_human_evaluation_performed": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

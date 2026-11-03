@@ -1,0 +1,102 @@
+{
+  "schema": "independently_verified_conditional_native_emulator_pilot_v29",
+  "status": "verified_native_emulator_not_human_fit",
+  "recorded_at": "2026-11-03T09:56:07.155822+00:00",
+  "execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_CONDITIONAL_CRITIC_EXECUTION_20261103_v29.json",
+    "sha256": "6e36dc7d71b206952e67f9a1b2becfc8093ad33be1c4f960bfb06d31dc42fe74"
+  },
+  "TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_conditional_critic_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "aebf242a13787b3d9c5edccc4d3c0380846b044e0930c07734d503eb3c33a053"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_conditional_critic_pilot_01\\outer_ledger.json",
+    "sha256": "5c1fffa69950efa05a4ed92012e8c71028250600b958c7d59a083181b328000a"
+  },
+  "contexts": {
+    "3class": "source_0",
+    "4class": "source_0"
+  },
+  "tasks": {
+    "3class": {
+      "context": "source_0",
+      "status": "qualified_native_emulator",
+      "unique_fits_replayed": 136,
+      "invalid_fits_preserved": 0,
+      "validation": {
+        "source": {
+          "conditional": {
+            "NLL": 0.205362535619954,
+            "Brier": 0.10096706218166014
+          },
+          "temperature": {
+            "NLL": 0.5676903496473741,
+            "Brier": 0.26997427255428574
+          }
+        },
+        "point": {
+          "conditional": {
+            "NLL": 0.33421353066476234,
+            "Brier": 0.1539202668414808
+          },
+          "temperature": {
+            "NLL": 0.6018981373159228,
+            "Brier": 0.2807351631109594
+          }
+        }
+      },
+      "final_native_only_model_ids": {
+        "temperature": 126,
+        "conditional": 135
+      }
+    },
+    "4class": {
+      "context": "source_0",
+      "status": "qualified_native_emulator",
+      "unique_fits_replayed": 118,
+      "invalid_fits_preserved": 0,
+      "validation": {
+        "source": {
+          "conditional": {
+            "NLL": 0.11152828865142156,
+            "Brier": 0.039061832792313685
+          },
+          "temperature": {
+            "NLL": 0.3544562988822105,
+            "Brier": 0.09577123163329301
+          }
+        },
+        "point": {
+          "conditional": {
+            "NLL": 0.19594584831562112,
+            "Brier": 0.0745705055771243
+          },
+          "temperature": {
+            "NLL": 0.5308300932024054,
+            "Brier": 0.14553789654684196
+          }
+        }
+      },
+      "final_native_only_model_ids": {
+        "temperature": 108,
+        "conditional": 117
+      }
+    }
+  },
+  "scope": "OwnTRAIN actualnative response prediction; heldSOURCEandPOINT native validation only. Same frozen SNN/visualW0/nativeparams/readout; all original human outcomes and incumbent predictions unchanged. Not all20contexts and not a finally selected nativeR10identity.",
+  "use": "Technical surrogate may screen/interpolate proposals; every model outcome/human score still requires realfullWang and same choice/convergence/margin checks. No surrogate probability supplied to nativeinput or GP observations.",
+  "costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_conditional_critic_closure_01.json",
+    "sha256": "188090c72dbc652e4195fabdf32be45be385218c9b7773e11f9af15c703cf3f4"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_critic_proposal_tests_01.xml",
+    "sha256": "fc2466668a6285d18819811e80dd7ff2605e8fef674cbbc5f7bb889775804039"
+  },
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false,
+  "new_native_paths": 0,
+  "new_human_fits": 0
+}

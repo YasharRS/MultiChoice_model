@@ -1,0 +1,99 @@
+{
+  "schema": "native_emulator_assisted_Wang_GP_proposal_stage_v29",
+  "status": "two_owned_points_input_verified_require_native_preflight",
+  "recorded_at": "2026-11-03T10:00:31.814199+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_CRITIC_WANG_GP_PROPOSAL_20261103_v29.json",
+    "sha256": "e3b5b7a404b4f6a323ae0e1bb961cda5670fe86f3bd5e996f8cf1196341cd257"
+  },
+  "proposals": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_critic_Wang_GP_proposals_01\\proposals.json",
+    "sha256": "67e8fbcfa0966b00f8048cb3f91999e1c1f26098c4e2cc06f1d04761562e5704"
+  },
+  "independent_input_preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_critic_Wang_proposal_input_preflight_02.json",
+    "sha256": "3df4dc0ed8ab49e9717e78d9374c16a43736af829498de3c77fc4d8b64f9ff97"
+  },
+  "critic_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_conditional_critic_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "aebf242a13787b3d9c5edccc4d3c0380846b044e0930c07734d503eb3c33a053"
+  },
+  "points": [
+    {
+      "task": "3class",
+      "context": "source_0",
+      "candidate": {
+        "gain": 16.20567764861068,
+        "contrast": 0.9936507559491389,
+        "window_ms": 1000.0,
+        "evidence_case": "causal-kernel",
+        "id": "bo-v29-3class-source_0-critic-f2",
+        "circuit": {
+          "w_plus": 1.6056978104979571,
+          "inhibition_scale": 0.9984326238129482,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "w_minus": 0.8931121510885958,
+          "effective_w_plus": 1.6056978104979571,
+          "effective_w_minus": 0.8931121510885958
+        },
+        "mapping_sha256": "5ffa78db6547a7ff901ca5dfc5dcf4091ecf6da2a2b2f945a61b69ef8ea50d67"
+      },
+      "maximum_Bernoulli_probability": 0.09742403812125805,
+      "required_images": 135,
+      "required_repeats": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "task": "4class",
+      "context": "source_0",
+      "candidate": {
+        "gain": 7.748942830576469,
+        "contrast": 0.9413305677779455,
+        "window_ms": 1000.0,
+        "evidence_case": "causal-kernel",
+        "id": "bo-v29-4class-source_0-critic-f2",
+        "circuit": {
+          "w_plus": 1.6197432608872653,
+          "inhibition_scale": 1.0180546329095876,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "w_minus": 0.8906335421963649,
+          "effective_w_plus": 1.6197432608872653,
+          "effective_w_minus": 0.8906335421963649
+        },
+        "mapping_sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+      },
+      "maximum_Bernoulli_probability": 0.038791321917351795,
+      "required_images": 170,
+      "required_repeats": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "objective_history": "Only actualoldreference/Sobol/ownf1 fullWangJ andconditionalR3jackknife. No emulatorvalues appended asobservations. SameownTRAINhumanmargins/5choiceguards.",
+  "search": "Nativeemulator onlyscreens interpolationpool; constrainednoise-awareMatérnGPnoisyEI selectsnewpoints. Both usedlowestproxyviolationquartile; neither is assertedtofit humans orpassactualchoiceguards.",
+  "costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_critic_Wang_proposal_closure_01.json",
+    "sha256": "3502edb1a3312c088a352d3dd7a9771c8f42ddc8c8a8632fddbddb1e8f096753"
+  },
+  "native_uploaded": false,
+  "native_submitted": false,
+  "new_native_paths": 0,
+  "new_reporter_fits": 0,
+  "held_evaluation_performed": false,
+  "incumbents_unchanged": true,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false,
+  "next_action": "Prepare a fresh immutable two-task source_0 native comparison for the generated simulator-informed GPpoints. Independently verify source/oldrawanchor, exact paired actualreferenceR3slots/seed, all20x2000neuron invariants, inputHz/q95 and fixedreadout; query realcurrent accountquota and forecast fullbackup+reserve. Then submit each once on qualifiedtask accounts, collect/preserve everyoutput and score originalownTRAINJ/choiceguards with matchedcachedreference and unchangedobserver. No newGPUjob exists yet; do not duplicate oldcontrollers or dispatch unrelated unmeasuredf2points. Extend otheroriginalcontexts onlyafter this usefulpilot is reviewed; allgoalendpoints/R10/addedvalue requirements remain."
+}

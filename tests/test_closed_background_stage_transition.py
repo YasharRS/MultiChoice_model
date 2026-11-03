@@ -35,3 +35,17 @@ def test_unbound_result_cannot_mark_a_new_run_rejected(tmp_path,monkeypatch):
              job_spec=dict(current_background_variance_v29=True,kernel_slug='account/job',run_id='new'))
     result=dashboard.attach(dict(rows=[row]),tmp_path,lambda files:{})
     assert 'stage_line' not in result['rows'][0]
+
+
+def test_verified_emulator_is_not_displayed_as_running_Wang_or_human_fit(tmp_path,monkeypatch):
+    path=tmp_path/'native_critic.json'
+    path.write_text(json.dumps(dict(status='verified_native_emulator_not_human_fit')))
+    state=dict(current_native_critic_review=dict(path=str(path),sha256=hashlib.sha256(path.read_bytes()).hexdigest()),
+               active_jobs=[],active_fitting_processes=[])
+    monkeypatch.setattr(dashboard,'current',lambda root:state)
+    value=dashboard.attach(dict(rows=[]),tmp_path,lambda files:{})
+    assert 'await native preflight' in value['context']['research_stage']['name']
+    assert value['context']['research_stage']['human_goal_complete'] is False
+    state['active_jobs']=['a_real_new_job']
+    other=dashboard.attach(dict(rows=[]),tmp_path,lambda files:{})
+    assert 'await native preflight' not in other['context']['research_stage']['name']

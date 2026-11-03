@@ -136,8 +136,13 @@ def attach(value,root,categories):
     elif rank1 and state.get('status')=='rank1_native_scientific_negative_preserved_stage3_active':
         stage='Goal29: native rank1 block reviewed; no head promoted; behavioral fit goal remains unmet'
     diagnostic=_bound_small(state.get('current_evidence_deficit_review',{}))
-    if diagnostic.get('status')=='independently_verified_diagnostic_not_fit':
+    has_pending_native=any(r.get('status') in ('RUNNING','QUEUED') for r in rows)
+    if diagnostic.get('status')=='independently_verified_diagnostic_not_fit' and not has_pending_native:
         stage='Goal29: input/native choice deficits independently localized on TRAIN; no new human fit'
+    native_critic=_bound_small(state.get('current_native_critic_review',{}))
+    if (native_critic.get('status')=='verified_native_emulator_not_human_fit'
+            and not has_pending_native and not state.get('active_jobs') and not state.get('active_fitting_processes')):
+        stage='Goal29: native-response emulator verified; new Wang proposals await native preflight; no new human fit'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',

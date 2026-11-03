@@ -1,0 +1,83 @@
+{
+  "schema": "prospective_native_emulator_screened_ownTRAIN_Wang_GP_v29",
+  "registered_at": "2026-11-03T09:56:07.155822+00:00",
+  "critic_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_conditional_critic_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "aebf242a13787b3d9c5edccc4d3c0380846b044e0930c07734d503eb3c33a053"
+  },
+  "critic_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_CONDITIONAL_CRITIC_RESULT_20261103_v29.json",
+    "sha256": "3c4bbc08ca80a9d009c2b838e2bb7aa2f552fc8ae597291f8e9c504788f89d95"
+  },
+  "initial_GP_proposals": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_factored_ownTRAIN_GP_proposals_01\\proposals.json",
+    "sha256": "b73cea4bf832fe817860e48b256b30755ea18871e7dacdb2a3f212f50a3ce724"
+  },
+  "f1_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_adaptive_observers_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "b6eb1a1359cce9a65407fdc5ba880a7901a406a2e651d154cbc44dc30efe4d1e"
+  },
+  "source_sha256": {
+    "tools/propose_native_critic_wang.py": "64b61025e2ff58b9c3742b588af69e657da4265eea6794c85d320df8d1374c95",
+    "behavioral/research/native_conditional_critic.py": "658ad942707fe810b4fe0327bb6d80b2d2708b1929d5942bfa770b812a6a6c43",
+    "behavioral/research/wang_bo_search.py": "ab2350c43a5f4bc5707419df56ad8a0a5df31e572d6de6f7de518c4e10ebf7ad",
+    "behavioral/research/wang_bo_search_v2.py": "ccedf165633f297c8b75134a2fddaef7a5bf6b092c9567d7989b1fd7154dab15",
+    "behavioral/research/wang_bo_plan.py": "0586733d1921d46da2131233049249a413d698722c6a8005ce8c2262b6140f70",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246",
+    "tools/wang_bo_adaptive_observer_inputs.py": "6c8c4afc775c295452143c80deff81c8a5b53d4fed93fee026272fdd505618ac"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_critic_proposal_tests_01.xml",
+    "sha256": "fc2466668a6285d18819811e80dd7ff2605e8fef674cbbc5f7bb889775804039"
+  },
+  "contexts": {
+    "3class": "source_0",
+    "4class": "source_0"
+  },
+  "actual_history": "Original9common reference+Sobol ownTRAINrecords plus exact independently sealed ownedf1. Reuse actual originalJ and lockedobserverR3jackknife; no reporter refits, no foreigncontext proposals or losses. Ineligible native/observers get no J.",
+  "pool": "4096seed0Sobol exponentialbarycentric points in the convexhull of actual native-control-eligible4D unitsettings. Firsthalf .75reference+.25hullpoint; secondhalf fullhullpoints. Parameter-mixture weights never mix model trials or normalize sensoryimages. Reject within1e-3 of any measuredpoint.",
+  "support": "Reject candidate if any ownTRAIN input design component outside original nativeemulator training globalfeature min/max(+/-1e-12), or if immutablefullnoisy sensorysource exceedsPoissonp1. No clipping or domain expansion.",
+  "screen": "Compute predicted choice discrepancies against ownTRAIN human means with originalbalancedsource/class/noise masks. Reference is the same emulator on actualreference input to form a screening delta, not a newbehavioral observation. If any candidate nonworsens allfiveproxydeltas retainallthose; otherwise retainlowest25percent summedpositiveviolation. Forecast-only normalizers: originalHHJSD/accuracy margins, max(actualreferencebias,.01),max(reftie,.01),max(reftimeout,.01). These never change actual acceptance.",
+  "selection": "Among screened supportedpoints, original noise-aware constrained GP acquisition from ACTUALoriginalJ:64latentnoisyEI times marginal GPfivechoice-feasibility and factored technicalnative/observerprobabilities. Matérn5/2/heteroscedastic conditionalR3variance unchanged. This is a simulator-informed acquisition heuristic, not an exact jointposterior or globaloptimum guarantee.",
+  "Wang_dimensions": [
+    "sensory_gain",
+    "mean_preserving_contrast",
+    "w_plus",
+    "inhibition_scale"
+  ],
+  "Wang_domain_unchanged": {
+    "log2gain_relative_reference": [
+      -2,
+      1
+    ],
+    "contrast": [
+      0.0625,
+      1
+    ],
+    "w_plus": [
+      1.4,
+      1.9
+    ],
+    "inhibition": [
+      0.75,
+      1.25
+    ]
+  },
+  "max_new_proposals": {
+    "3class": 1,
+    "4class": 1
+  },
+  "no_supported_positive_acquisition": "Save scientificnegative; do not loosen support/acceptance or automatically broaden grid.",
+  "candidate_training_scope": "Only originalownTRAINhumanresponses and nativepaths source_0/task. No heldhuman metrics. Singlepilot is not a finalmodel or replacement forall5source+5subjectcontexts.",
+  "native_execution": "No GPU submission by this proposer. Any selectedpoint requires newimmutable source/realquota/storage/physics/oldanchor/pairedslot CPU-CUDA checks and fullbackups. ActualoriginalJ/choiceguards only after measurement.",
+  "forecasts_are_observed_scores": false,
+  "new_reporter_fits": 0,
+  "new_native_paths": 0,
+  "held_evaluation_performed": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_conditional_critic_closure_01.json",
+    "sha256": "188090c72dbc652e4195fabdf32be45be385218c9b7773e11f9af15c703cf3f4"
+  }
+}
