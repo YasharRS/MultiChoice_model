@@ -1,0 +1,85 @@
+{
+  "schema": "prospective_bounded_coupling_same_input_counters_v29",
+  "registered_at": "2026-11-03T13:03:14.192410+00:00",
+  "native_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_AWARE_NATIVE_EXECUTION_20261103_v29.json",
+    "sha256": "e2486e837702f7dbfdbd60192c9103655485ea8621f6d6e9cc2c862e4d207acd"
+  },
+  "native_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-bounded-coupling-20261103t123456z\\jobs_manifest.json",
+    "sha256": "2bdaf82459a85a245f8ea463de4002ff792bd8d554af2646677559855257a8ae"
+  },
+  "capsule": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-bounded-coupling-20261103t123456z\\portable\\human_evidence\\manifest.json",
+    "sha256": "6dea6d71660810c74a6aa2839c2b4a597fbdbc56f9766e0f5c130f551f351bb4"
+  },
+  "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+  "extra_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-bounded-coupling-20261103t123456z\\portable\\coupling_evidence\\manifest.json",
+    "sha256": "89855bec1234abba35e43886ffd6c0fb30bf238eb157541529ea654e2e810cb0"
+  },
+  "original_counter_stage": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SIMPLE_TEMPORAL_RACE_REVIEW_20261103_v29.json",
+    "sha256": "f1f7e3a26d1df94e92a525e48601275ae29ad1cbefb2e2a5ab49a7407af9f0a5"
+  },
+  "original_counter_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_initial_01\\manifest.json",
+    "sha256": "371255e1aa3c34da38fa5887c903a72df5a57db27664ee42dd2d9e706f6fc98a"
+  },
+  "original_counter_scalar_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_initial_review_03.json",
+    "sha256": "f8202a488fc50531b0bc97010be39cd2747a3138f6abfcb318f7a464cb910aaf"
+  },
+  "source_sha256": {
+    "tools/bounded_coupling_counter.py": "18afa8b3a31be7eddd49615478d0971a92969f27963e15046b8e0db8d2c43c46",
+    "tools/check_bounded_coupling_counter.py": "895611da3d9db5f92c38a82641711e01f24ab2caa52c94e4abb989e848d071b3",
+    "behavioral/research/bernoulli_race.py": "4737441f871c2f67fb1a6368597bfe808e7d19f69af7fbad10422030fcbb74a2",
+    "tools/check_simple_race_control.py": "447fe9bcb6bfa390f06e3ba65fa134bf829fdd50f926a6b2c448ecb077b03586",
+    "bridge/native_aware_capsule.py": "dfe82474df743dd9f57f8b1b4bd767982b742c7c783a1cfba4bf696f404e2a7c"
+  },
+  "cases": [
+    "source_0",
+    "coupling_positive",
+    "coupling_negative"
+  ],
+  "expected_counter_paths": 14580,
+  "settings_per_case": 12,
+  "free_settings": "Exactly the previous eight human-blind Sobol initial counter points, not old outcome-selected settings.",
+  "fixed_input_settings": [
+    {
+      "gain": 16.0,
+      "contrast": 0.25,
+      "bound": 8
+    },
+    {
+      "gain": 16.0,
+      "contrast": 0.25,
+      "bound": 32
+    },
+    {
+      "gain": 16.0,
+      "contrast": 0.25,
+      "bound": 64
+    },
+    {
+      "gain": 16.0,
+      "contrast": 0.25,
+      "bound": 128
+    }
+  ],
+  "stream_seed": 2026110307,
+  "stream_generator": "Original PCG64 full template, paired across all three heads/settings; not claimed equal to CUDA randomness.",
+  "input_scope": "Same 135 source_0 ownTRAIN images/all5noise, raw first-spike/RFF head evidence, fixed cleanTRAIN q95, 30 ordered bins, 50-1050ms window and actual native R3 slot matrix.",
+  "head_supervision": "Parent H uses human-TRAIN supervision. Two bounded directions add no new human fit; neither is visual-only STDP learning.",
+  "interpretation": "Independent Bernoulli event-counter comparator, not full/light Wang, exact LBA/LCA or a causal recurrence ablation. Gap is counter-event rate, not neuronal firing.",
+  "fairness": "Raw initial data only. Equal ownTRAIN calibration and own-head tuning are still required before any human-fit/added-value comparison. No winner or necessity claim from this bank.",
+  "forecast_bytes": 41943040,
+  "save_reserve_bytes": 536870912,
+  "new_Wang_paths": 0,
+  "new_human_fits": 0,
+  "raw_human_outcomes_read": false,
+  "held_evaluation_performed": false,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}

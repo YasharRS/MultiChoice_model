@@ -1,0 +1,39 @@
+{
+  "schema": "prospective_H_counter_choice_diagnostic_v29",
+  "registered_at": "2026-11-03T13:04:59.113638+00:00",
+  "choice_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_AWARE_CHOICE_REVIEW_20261103_v29.json",
+    "sha256": "49a3a4505634220f9dca9d57be9ba9228a0dfbe84a515eaf589bb6acdaa10e8f"
+  },
+  "counter_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\bounded_coupling_counter_01\\manifest.json",
+    "sha256": "e2e7ef75f7cc5c0f049a7fb1e2e9336f0962d5cc6211b2594d4473c258f785d7"
+  },
+  "counter_scalar_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\bounded_coupling_counter_review_01.json",
+    "sha256": "865f77cf2f226c2d7f51ba8161f61f3337735a2a482260165af3d50fb49e2d91"
+  },
+  "source_sha256": {
+    "tools/diagnose_bounded_counter_choices.py": "dd054a6c9dd82afa5cdcc78b3e66c8911779ecf76183a344e399a95dfc85dd80",
+    "tools/screen_native_aware_choices.py": "b56e3ea9c2ad0a6a7f6ccae7fd2af9ffea795effbd90f370ddf9520032b06ff8",
+    "tools/review_native_aware_choices.py": "e03c2cb8ca9b4e9e6aaaac3ca1cc7c6a9f492e746eaad8c673751d0580196893"
+  },
+  "scope": "Only the source_0 protected H baseline: same 135 images/2700 human ownTRAIN rows, 405 actual native paths versus 12 already scalar-verified independent counters. Do not yet compare the new couplings to an unmeasured native arm.",
+  "questions": "Do raw same-input independent counters lessen the measured choice mismatch? Report all fixed models/failed gates. No hypothesis, setting or reporter selected from held scores.",
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "interpretation": "Raw choices only, neither equal-tuned human-fit comparison nor evidence that Wang recurrence is necessary. CPU and CUDA randomness are not claimed identical.",
+  "new_human_parameter_fits": 0,
+  "observer_calibration": false,
+  "winner_selection": false,
+  "held_evaluation_performed": false,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}

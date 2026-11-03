@@ -47,7 +47,24 @@ def observer_progress(root):
     if physical:rows.extend(_physical_critic_progress(physical))
     coupling=state.get('native_aware_coupling_stage',{})
     if coupling:rows.extend(_coupling_stage_progress(coupling))
+    counter=state.get('bounded_coupling_counter_control',{})
+    if counter:rows.extend(_bounded_counter_progress(counter))
     return rows
+
+
+def _bounded_counter_progress(config):
+    seal=_bound_small(config.get('review',{}))
+    replay=_bound_small(seal.get('independent_scalar_replay',{}))
+    if (seal.get('actual_counter_paths_replayed')!=14580 or replay.get('status')!='verified'
+            or replay.get('actual_counter_paths_replayed')!=14580
+            or replay.get('bank')!=seal.get('raw_counter_bank')):
+        return []
+    return [dict(task='3class',stage='Same-input independent counters / protected H and two couplings',
+        status='raw_counter_verified_no_human_fits',
+        phase='36 counter models / 14580 scalar-replayed paths; 0/12 H settings pass all choice guards; not Wang or a human fit',
+        outer_folds_total=1,outer_folds_complete=0,calibrations_total=0,calibrations_complete=0,
+        fit_complete=False,independent_review_verified=True,full_human_fit_acceptance_met=False,
+        process_liveness_verified=False,new_native_paths=0,actual_counter_paths=14580)]
 
 
 def _coupling_stage_progress(config):
