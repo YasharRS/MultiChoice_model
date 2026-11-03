@@ -14,6 +14,22 @@ ACTIVE={'RUNNING','QUEUED'}
 def current_wang_bo(job):
     return bool(job.get('current_Wang_BO_initial_v29') or job.get('current_Wang_BO_adaptive_v29') or job.get('current_rank1_native_residual_v29') or job.get('current_rank1_native_step_v29') or job.get('current_background_variance_v29') or job.get('current_native_critic_Wang_GP_v29') or job.get('current_incumbent_Wang_transfer_v29') or job.get('current_native_aware_coupling_v29') or job.get('current_Wang_time_scale_v29'))
 
+def time_scale_closed_review(root,entries):
+    """A closure may describe only the newest exact submitted time-scale bank."""
+    current=[e for e in entries if e['job'].get('current_Wang_time_scale_v29')]
+    if not current:return None
+    latest=max(current,key=lambda e:e.get('stamp',''))
+    try:
+        review=json.loads((Path(root)/'research/WANG_TIME_SCALE_RESULT_20261103_v29.json').read_text(encoding='utf-8'))
+        bank=Path(review['native_bank']['path'])
+        expected=Path(latest['state_path']).parent/'verified_01/comparison.json'
+        if (bank.resolve()!=expected.resolve()
+                or review.get('status')!='verified_scientific_negative_protected_best_unchanged'
+                or not review.get('all_current_native_jobs_terminal')
+                or hashlib.sha256(bank.read_bytes()).hexdigest()!=review['native_bank']['sha256']):return None
+        return review
+    except (OSError,ValueError,KeyError,TypeError):return None
+
 def submitted(root=ROOT,round_id=None):
     entries=[]
     for path in (Path(root)/'dist/kaggle_parallel_vision').glob('*/jobs_manifest.json'):
@@ -1224,7 +1240,13 @@ def snapshot(round_id,root=ROOT,memory=None):
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
     try:
-        if any(e['job'].get('current_Wang_time_scale_v29') for e in entries):active_goal_stage='Goal29: fixed qualified K3 link; actual full-Wang membrane/NMDA sensitivity on three accounts; human choice/time/confidence review pending'
+        if any(e['job'].get('current_Wang_time_scale_v29') for e in entries):
+            closed=time_scale_closed_review(root,entries)
+            if closed:
+                active_goal_stage='Goal29: membrane/NMDA and neural-readout reviews complete; no qualified improvement; protected best unchanged'
+                if controller and controller.get('status')=='native_bank_verified':
+                    controller=dict(controller,phase='reviewed_native_pilot_block_complete')
+            else:active_goal_stage='Goal29: fixed qualified K3 link; actual full-Wang membrane/NMDA sensitivity on three accounts; human choice/time/confidence review pending'
         elif any(e['job'].get('current_background_variance_v29') for e in entries):active_goal_stage='Goal29: actual mean-preserving Wang background variance control; human fit pending'
         elif any(e['job'].get('current_rank1_native_step_v29') for e in entries):active_goal_stage='Goal29: actual native connector-step amplitude control; human behavioral validation pending'
         elif any(e['job'].get('current_rank1_native_residual_v29') for e in entries):active_goal_stage='Goal29: human-TRAIN rank1 residual connector transfer in full Wang; actual choice/DT/RT/confidence review pending'

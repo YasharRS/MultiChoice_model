@@ -1,0 +1,63 @@
+{
+  "schema": "prospective_neural_only_time_scale_readout_calibration_v29",
+  "registered_at": "2026-11-03T15:05:13.281157+00:00",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-time-scale-20261103t140957z\\verified_01\\comparison.json",
+    "sha256": "b007535a041c17927a2a1733ee9ddb018f3a8fbbca3ec48bd4614f8c2c69e58f"
+  },
+  "jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-wang-time-scale-20261103t140957z\\jobs_manifest.json",
+    "sha256": "bdc15e51e3389ea58cc73c3f2d853e56d0d56384ba6cbdecb144516cdd54e78f"
+  },
+  "terminal_state": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-time-scale-20261103t140957z\\terminal_deployment_01.json",
+    "sha256": "0946dfdf66971582abbd9180305395ff55defad9eb0a7841aa89ecb9772f6072"
+  },
+  "original_fixed20_choice_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\time_scale_choice_TRAIN_review_01.json",
+    "sha256": "e7813f7150089c46cfaddff9379e185aa35017683acadd96964b7d1fd5c47c97"
+  },
+  "baseline_native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-bounded-coupling-20261103t123456z\\verified_02\\comparison.json",
+    "sha256": "db733e132c5fca1fd00c8d65c0a1f4f0b284af3d093812f2ab9a459f500a0078"
+  },
+  "baseline_id": "native-aware-K3-source0-positive",
+  "thresholds_hz": [
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0
+  ],
+  "reference_threshold_hz": 20.0,
+  "fixed_policy": {
+    "rule": "gated_sustained_same_winner",
+    "margin_hz": 0.0,
+    "dwell_ms": 50.0,
+    "gate_fraction": 0.25
+  },
+  "fixed_window_ms": 1000.0,
+  "control_criteria": "Unchanged: background non-timeouts<=1 of20; preferred_response existing unique>=.5,accuracy>1/3,positive recall in all3classes. These are minimal nominal controls, not a statistical human-fit proof.",
+  "selection": "Per intrinsic point, keep only thresholds passing unchanged controls; closest to20Hz, ties higher threshold. Baseline returns20 because its already independently checked20Hz control is eligible. No human outcome or image trajectory is read for this choice.",
+  "scientific_scope": "NEW circuit+readout combinations, not a technical retry or reversal of the original four fixed20Hz failures. All old failures retained, no new neural simulation/repetition. Reuse160existing nominal-control trajectories; seven decoder views are not independent trials.",
+  "evidence": "All4intrinsic points independently physically valid but fixed20Hz controls fail: E15/N150 spontaneous crossings20/19; E30/N75 no unique preferred responses. Distinguish readout-rate mismatch from intrinsic operating-point failure before new GPU search.",
+  "stopping": "If no10-40Hz threshold is eligible, preserve the failure without widening the range. New image endpoint replay and human choice/observer comparison require a separate independently sealed neural-control selection first.",
+  "model_identity": "Each selected combination receives a distinct immutable policy/model identifier. FrozenSNN/head/input rates/recurrent source/dt/Euler/float64 and native streams remain unchanged.",
+  "source_sha256": {
+    "tools/calibrate_time_scale_control_readout.py": "776caac390499d6409dc614b680df3aa6ff91c26b579ab1ea4c907bb545dfe3b",
+    "tools/review_time_scale_control_readout.py": "fc8e44d50f92f082c08880625b36ea779c37df577e765dd8444c88fc23ea6e93",
+    "behavioral/research/case_locked_readout.py": "e058cec513ee3cff0449fe882a25d22b739d31365fe1a4745a1eb7353b48ddbe",
+    "behavioral/research/gated_sustained_readout.py": "627e942cf356b00b0c2bee1423492a61da410acfbfb9be55702e943aabc8e050",
+    "behavioral/research/sustained_readout.py": "5f0962b38b3b7cbb9bb9cf63694d551ebfbb1b42cd3c0f8e5c3c966caea3b810",
+    "behavioral/research/control_eligibility.py": "4fbbcc984759a1c33a6c660f356f1b183aee4ef8ac9a4ad9f2ca3a027738623f",
+    "decision/readout.py": "56417384a7ff548db3d63f419fb68c2ecfb135ed21b6d042ec90b2baa45202dc"
+  },
+  "raw_human_outcomes_used_for_selection": false,
+  "new_neural_jobs": 0,
+  "new_neural_paths": 0,
+  "new_observer_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

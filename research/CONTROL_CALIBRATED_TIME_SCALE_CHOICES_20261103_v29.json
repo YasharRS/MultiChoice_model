@@ -1,0 +1,38 @@
+{
+  "schema": "prospective_neural_control_selected_time_scale_human_choice_v29",
+  "registered_at": "2026-11-03T15:10:32.651081+00:00",
+  "base_context_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_TIME_SCALE_CHOICE_REVIEW_20261103_v29.json",
+    "sha256": "906895ce3bd744add9b905e6315eabf83cd51d5da06ed5f84b4c7dcf221effe5"
+  },
+  "replay": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\control_calibrated_time_scale_replay_01\\comparison.json",
+    "sha256": "806a6dcfeee3354644b135c2c3365973bcd36ef6be972323c67c97e92ea24de9"
+  },
+  "replay_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\control_calibrated_time_scale_replay_review_01.json",
+    "sha256": "c10592b1519a05ca74fe0d46309bbc5d5ec59b25db263eecc71f7504ebbe6ad7"
+  },
+  "source_sha256": {
+    "tools/review_control_calibrated_time_scale.py": "435799a5beb1a3e60eba6cdf60cb4cc1c8c2bd9b583bd865455159871b385505",
+    "tools/screen_time_scale_choices.py": "d3ae53ca5800fe8b889987824f7e6c601557161a5105e47b22275682f15f607c",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246",
+    "tools/review_native_aware_choices_repair01.py": "a157eeabfcd326108fa5f8ff9e14c6e8fcc11e9972277c92187d40100e1e1e81"
+  },
+  "scope": "Only the independently neural-control-selected N150+40Hz derived identity, same135source0ownTRAINimages/2700rows and405actualR3 trajectories. Baseline positivehead/defaultWang20Hz unchanged. Human outcomes did not choose40Hz.",
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "inference": "Distinct new circuit+readout hypothesis, not reversal of original4fixed20Hz failures. Actual full-neuron trajectories reused, no fake extra repetitions.",
+  "observer_policy": "Only original5nonworseguards and frozen nominal-control eligibility allow a fresh same-family M1/time calibration. Reference cached exactR3 reporter and original6free empirical coefficients,2TRAINmoment dispersions,confidence scale100 retained; no reporter rescue of choices.",
+  "no_held_outcome_selection": true,
+  "new_neural_paths": 0,
+  "new_observer_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
