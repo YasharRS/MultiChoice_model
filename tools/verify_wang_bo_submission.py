@@ -12,7 +12,10 @@ def verify(jobs,state,output):
     jobs,state,output=map(lambda p:Path(p).resolve(),(jobs,state,output))
     if output.exists():raise FileExistsError('Preserve every server audit')
     manifest=json.loads(jobs.read_text());deployment=json.loads(state.read_text());results=[]
-    if len(manifest['jobs'])!=6 or not all(j.get('current_Wang_BO_initial_v29') for j in manifest['jobs']):raise ValueError('Six registered prospective TRAIN shards required')
+    flags=('current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29')
+    if (len(manifest['jobs'])!=6 or not any(all(j.get(flag) for j in manifest['jobs']) for flag in flags)
+            or any(sum(bool(j.get(flag)) for flag in flags)!=1 for j in manifest['jobs'])):
+        raise ValueError('Six homogeneous registered initial or adaptive TRAIN shards required')
     for job in manifest['jobs']:
         saved=deployment['jobs'][job['job']];_,_,fingerprint=prepare_job(job)
         if saved['version_number']!=1 or saved['ref']!=job['kernel_slug']:raise ValueError('Exact v1 submission state required')

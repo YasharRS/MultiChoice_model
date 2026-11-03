@@ -1,0 +1,72 @@
+{
+  "schema": "ownTRAIN_factored_noise_aware_constrained_Wang_GP_v29",
+  "registered_at": "2026-11-03T02:11:08.472880+00:00",
+  "source_sha256": {
+    "tools/propose_wang_bo_contexts_v2.py": "ba3f30a5466f599cafee1e9a8bc3d12bbf0f1fadbeb4818d65ea331ea799146f",
+    "behavioral/research/wang_bo_search_v2.py": "ccedf165633f297c8b75134a2fddaef7a5bf6b092c9567d7989b1fd7154dab15",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246",
+    "behavioral/research/wang_bo_search.py": "ab2350c43a5f4bc5707419df56ad8a0a5df31e572d6de6f7de518c4e10ebf7ad"
+  },
+  "observation_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_OBSERVER_SCORE_20261103_v29.json",
+    "sha256": "79ab6a7b27d49e21b0ffc70948d5ae5ea33e41af786ad7e88c5056e66e03b0f9"
+  },
+  "observation_review_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_OBSERVER_REVIEW_20261103_v29.json",
+    "sha256": "350c12b1c2bbd3360c68de767a54f1ba9547cc025b84f1833d43284923263593"
+  },
+  "scope": "One proposal/task/original outerTRAIN context; fixed visual-only connector and original4D domain. No mixing outcomes or outcome-adaptive proposals across contexts.",
+  "required_history": "Exact independently verified matchedreference R3 plus common outcome-independent8initialpoints in the same context.",
+  "covariance": "Heteroscedastic Matérn5/2, marginal-likelihood hyperparameters; manually standardized objective and alpha variance.",
+  "acquisition": "64fixedSobol integration of latent noisy-incumbent expected improvement times product of marginal choice-feasibility probabilities and technical eligibility probability; 4096Sobol pool, seed0.",
+  "constraints": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "constraint_direction": "Each raw ownTRAIN discrepancy/rate <= matching reference; constraints guide acquisition, do not replace endpoint acceptance.",
+  "variance": "Paired delete-one-physical-repeat jackknife with lockedR3 observers; (2/3)sum((Tminus-mean(Tminus))**2). Conditional MC proxy, not full uncertainty.",
+  "unavailable_variance_proxy": 1.0,
+  "minimum_scaled_GP_alpha": 1e-06,
+  "invalid_observation": "No joint score for failed native controls/nonconverged observer/missing endpoint group. Binary technical feasibility only; no invented discrepancy penalty.",
+  "physical_domain": "Reject p>1; exact mean-preserving compression on frozen input features, no human outcomes used by Hz guard. No hidden clipping.",
+  "minimum_eligible_history_points_including_reference": 4,
+  "max_new_proposals_per_context": 1,
+  "native_measurement_required": true,
+  "held_evaluation_performed": false,
+  "surrogate_predictions_are_not_results": true,
+  "old_or_other_identity_losses_allowed": false,
+  "raw_human_uploaded": false,
+  "goal_complete": false,
+  "parent_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_CONTEXT_GP_20261103_v29.json",
+    "sha256": "5a87085352c642758005bed5595cbec4d6d152ea4a060bd8a89eb07749bc9fd3"
+  },
+  "control_input_invariance": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_control_input_invariance_01.json",
+    "sha256": "3278430b733fbc76ac2233ea6d85b3024748229af7fff1299c72771901fc5ba8"
+  },
+  "retained_first_proposal_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_ownTRAIN_GP_proposals_01\\proposals.json",
+    "sha256": "06dce40b52571b924eef4b6df34d74eba31e2aea034878432a25ce1463365326"
+  },
+  "scientific_search_model_revision": 2,
+  "technical_retry": false,
+  "rationale": "Actual44nominalcontrolbatches have identical sensory rates at every gain/contrast. Model physical native-control eligibility using only varied recurrent parameters; separately model conditional observer support with all4dimensions. Avoid treating accidental Sobol sensory/control correlations as physical dependence.",
+  "technical_feasibility": "P(nativecontrolvalid|w_plus,inhibition)*P(observercomplete|gain,contrast,w_plus,inhibition,ownTRAIN,nativecontrolvalid)",
+  "unchanged": [
+    "all native outcomes",
+    "all observer fits",
+    "ownTRAIN targets and signatures",
+    "objective and original margins",
+    "noise proxy",
+    "choice constraints",
+    "EI quadrature/pool/seed",
+    "native equations and acceptance"
+  ],
+  "physics_mask_cache": "Task-local exact same Sobol-pool/rate mask reused; it contains no human outcomes and changes no proposal probabilities.",
+  "first_proposals_actually_measured": false,
+  "held_outcomes_used": false
+}

@@ -33,3 +33,16 @@ def test_saved_observer_verification_is_not_live_process_or_human_acceptance(tmp
     assert r['status']=='TRAIN_verified_not_held_evaluated' and r['process_liveness_verified'] is False
     assert r['full_human_fit_acceptance_met'] is False and r['outer_folds_complete']==1
     assert rows[1]['independent_review_verified'] is False
+
+
+def test_adaptive_settings_keep_context_ownership_and_do_not_claim_a_new_fit(tmp_path):
+    from tools.watch_research import current_wang_bo
+    run='20261031t201300z-wang-gp-f1-20261103t022656z'
+    m=read(ROOT/'dist/kaggle_parallel_vision'/run/'jobs_manifest.json')
+    for j in m['jobs']:
+        assert current_wang_bo(j) and not j['current_Wang_BO_initial_v29']
+        row=dict(job=j['job'],account=j['account'],version=1,status='RUNNING',lines=[])
+        entry=dict(round_id=m['round_id'],job=j,saved={},state_path=tmp_path/'deployment.json')
+        enriched=enrich(row,entry,datetime.now(timezone.utc))
+        assert 'physical settings' in enriched['role'] and 'context ownership' in enriched['role']
+        assert 'acceptance pending' in enriched['role'] and enriched['gpu'] is None

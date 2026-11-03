@@ -47,7 +47,7 @@ def attach(value,root,categories):
         incumbent_review=best,result_directory=str(Path(result).parent) if result else None,
         backup_directory=str(Path(state['state_path']).parent) if state.get('state_path') else None,
         report_is_previous_stage=True,
-        research_stage=dict(name='Goal29: native Wang BO initialization; behavioral fit follows verified paths',human_goal_complete=False),
+        research_stage=dict(name='Goal29: ownTRAIN Bayesian native Wang fitting; human choice/DT/RT/confidence acceptance pending',human_goal_complete=False),
         Wang_added_value_established=False,current_objective='Human choices, DT, RT and confidence; no new accepted fit')
     for row in rows:
         folder=row.get('state_directory');job=row.get('job_spec',{})
