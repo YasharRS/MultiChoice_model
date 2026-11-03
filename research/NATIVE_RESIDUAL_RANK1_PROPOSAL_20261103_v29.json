@@ -1,0 +1,74 @@
+{
+  "schema": "conditional_native_residual_rank1_connector_CPU_probe_v29",
+  "status": "prospective_scope_inputs_and_code_not_prepared",
+  "registered_at": "2026-11-03T03:52:12.130601+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+    "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+  },
+  "trigger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_ADAPTIVE_REVIEW_20261103_v29.json",
+    "sha256": "106f01fca111b28cdc5335917496f7613e65fa0fbf6e1ea87f116225d9f35fa5"
+  },
+  "algorithm_contract": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\JOINT_BRIDGE_WANG_ALGORITHM_20261103_v28.json",
+    "sha256": "243189eeece7aef0ea813acee480fd287232e75c29fc767f31c441d9b3d4bcb8"
+  },
+  "hypothesis": "A small class-relative correction predicted from frozen causal spike features may repair nativechoice residuals where globalgain/recurrence/inhibition did not. This is a hypothesis, not evidence that SNNinformation is missing.",
+  "difference_from_closed_methods": "Old full256xK Ridge/fractionalCE/temperature-softmax heads remain closed. This control proposes a rank1 correction from ACTUALreferenceWang humanTRAINresiduals, class-centered and constrained to originalheadnorm; it does not rerun those completeheads or claim CPUdecoder improvements are Wangfits.",
+  "fixed": [
+    "SNN/checkpoints/physicalthresholds/referencepreprocessing",
+    "30firsteventbins/regional3x3/RFFbasis/RMS",
+    "referenceq95",
+    "referenceWangfull2000neurons/dt.1ms/Euler/float64/NMDA/delay/refractory",
+    "alloriginalhumanobservations/folds/margins"
+  ],
+  "inputs": "Reuse old verified phi features only after byte-exact reconstruction of currentW0 raw evidence and feature/source/noise/clock hashes; do not reuse oldhumantrainedheadweights. Samepreselected12sources/class/all5noises as nativeBOpilot.",
+  "formulas": {
+    "Z": "time-width weighted temporal mean of the frozen causal phi(t)",
+    "target": "R_i=(humanTRAINchoicefrequencies_i - actualreferenceR3classfrequencies_i)*(I-11^T/K)",
+    "ridge": "min_rank(D)<=1 sum_i a_i*||Z_i D-R_i||^2 + alpha*||D||_F^2; nointercept; rank1 reduced-rankRidge via whitenedcrosscovariance SVD",
+    "head": "Wtilde=W0+gamma*q95_ref*D; W=||W0||_F*Wtilde/||Wtilde||_F; rejectzero/nonfinite. Rank1 is the PRE-normalization correction, not necessarily the finalW-W0.",
+    "sensory": "e(t)=ReLU(phi(t)W); same raw Hz conversion. No probability injected, no input/image/noise normalization."
+  },
+  "CPU_selection": {
+    "first_contexts": "fiveoriginalsourcecontexts/task only, notsubjects yet",
+    "inner_folds": 3,
+    "grouping": "sourcegroups within each ownsourceTRAIN; all5noises together; deterministicseed0",
+    "alpha": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "rank": 1,
+    "tie": "preferstrongeralpha",
+    "gate": "Independently valid algebraicsolution and lower innerheld residualMSE thanzero correction; >=3of5sourcecontexts/task before anynativepromotion. No actualWang or behavioraltime/confidence improvement claim from proxy."
+  },
+  "proposal_domain": {
+    "first_gamma": 1.0,
+    "maximum_pre_norm_relative_update": 0.25,
+    "outside_domain": "explicitinvalid/excluded, neverclipped",
+    "native_complexity_penalty": "eta1 times ||W-W0||_F^2/||W0||_F^2 duringadapterblock only; separate penalizedhistory; referencepenalty0"
+  },
+  "causal_and_scope_checks": [
+    "zero phi -> zero additionalinput",
+    "same fixed head for everyimage/class/noise andall30bins",
+    "futureinputbins do notchangeearlieroutput",
+    "globalmodelweightnorm only; q95referenceunchanged",
+    "heldhumanlabels cannotenterweight/alpha/proposal",
+    "classcentered target residuals are forlearning, not runtime image normalization",
+    "all invaliddirections/contexts retained withnoclaimedvalidscore"
+  ],
+  "supervision": "HumanownTRAINsupervised numerical correction, NOT STDP/R-STDP. SNNtrainingrule/checkpoint unchanged. New explicit evidence-capsule/source role must encode human-trainedhead andfixedreferenceq95; do not fool oldvisual-onlyguards.",
+  "before_first_fit": "Implement closedform/independentreview, verify feature identities and originalTRAIN partitions, register concreteinput bindings and source hashes. This file alone starts nofit orjob.",
+  "native_next": "Only independentlyqualifiedsourceheads get paired realfullWang comparison withcachedgamma0reference; private6account jobs require freshquota/storage/CUDA/sourcepreflight. No rawhumanrows/targets uploaded. One scoped step before moreWangparameters orSNNtraining.",
+  "max_local_fitters": 2,
+  "threads_per_fitter": 1,
+  "contractual_CPU_GPU_caps": null,
+  "actual_quotas_and_watchdogs_remain": true,
+  "new_fits": 0,
+  "new_GPU_jobs": 0,
+  "held_outcomes_used": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "current_optimization_methods_v29",
+  "recorded_at": "2026-11-03T03:54:38.995275+00:00",
+  "goal_revision": 29,
+  "native_stage": "All six exact-v1 first GP jobs terminal/fully preserved/independently verified:14 physical settings,9000 actual R3 paths.15 valid new ownTRAIN reporters;5 control-ineligible logical models have no score. No own f1point improves joint behavioral loss over its reference.",
+  "proposal_method": "Actual ownTRAIN noisy constrained Matern5/2 BO; initial16nativepoints and100ownTRAINreportmaps independently verified. Physical control feasibility depends only(wplus,inhibition), observer support remains4D. NoisyEI x marginalchoicefeasibility x factoredtechnicalfeasibility; proposals are not measured fits.",
+  "observer": "Same7parameter empirical family;2dispersions fixed by ownTRAINmoments,2boundedL1mean-time coefficients and3boundedPowellconfidence parameters. No source/noise/class-specific freedom, no physiological NDT claim.",
+  "scientific_priority": "Only retain stages that diagnose or improve human choice, DT, RT or confidence; image accuracy, GPU completion and lower joint loss alone are not acceptance.",
+  "reference_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_reference_observers_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "b62d9b6b9d45ffc73794850fb69411fa881e6584e84a642ebc6bea1a3dcd33ba"
+  },
+  "GP_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_CONTEXT_GP_FACTORED_20261103_v29.json",
+    "sha256": "593b605db85e9e2094ba0aa876379914b70e02d8922d05184270b8f2c5b995e5"
+  },
+  "held_evaluation_performed": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "prior_method_declaration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_OPTIMIZATION_METHODS_20261103_v29_r3.json",
+    "sha256": "a411bead9a5cd705689b63a3eb8d75c2f01399f3a0c363f93a64513de4d9ca9e"
+  },
+  "varied_Wang_dimensions": {
+    "log2_gain_relative_to_reference": [
+      -2,
+      1
+    ],
+    "mean_preserving_contrast": [
+      0.0625,
+      1
+    ],
+    "w_plus": [
+      1.4,
+      1.9
+    ],
+    "inhibition_scale": [
+      0.75,
+      1.25
+    ]
+  },
+  "actual_GP_suggestions": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_factored_ownTRAIN_GP_proposals_01\\proposals.json",
+    "sha256": "b73cea4bf832fe817860e48b256b30755ea18871e7dacdb2a3f212f50a3ce724"
+  },
+  "next_scoring_stage": "First native GP scoring completed; no new held evaluation or promoted incumbent.",
+  "next_GP_stage": "Twenty second proposals preserved. One independently proposed exact cached simulation measured without new GPU; J1.352004 versus1.293994 reference. Remaining19 unmeasured, not automatically dispatched after stagnation gate.",
+  "control_progress": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SIMPLE_TEMPORAL_RACE_OBSERVER_REVIEW_20261103_v29.json",
+    "sha256": "83d27d633e687a1d3b7e0ab872bccdcb21c429c7618bb5b1c42e3e00b46e58b3"
+  },
+  "TRAIN_component_diagnostic": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\initial_behavioral_TRAIN_components_01.json",
+    "sha256": "e978075410e775d70c8377e0ab26ec746de04c0534fb7f279b34a2cd2c4ffb66"
+  },
+  "TRAIN_choice_guard_diagnostic": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\initial_behavioral_TRAIN_choice_guards_01.json",
+    "sha256": "3dbff56e19ce3e4cb79fd23a79aa735b2bf36ba787742323d5587aec224a3301"
+  },
+  "Wang_added_value_established": false,
+  "counter_parameter_search": "Separate3D owncontext GP: log2gain, mean-preservingcontrast, log2actualintegercountbound.8commoninitialcounterpoints +1adaptivepoint/context. Restore choice feasibility first while nonefeasible, then noisyEI after feasiblecounterexists. ActualWangbaseline supplies thresholds only, never a fake counter-parameter observation.",
+  "counter_gp_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SIMPLE_RACE_CONTEXT_GP_20261103_v29.json",
+    "sha256": "78a2f7c8c70ea360672e7753d6fafa164aa2358a614873500efffa404ce0b799"
+  },
+  "counter_adaptive_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SIMPLE_RACE_ADAPTIVE_REVIEW_20261103_v29.json",
+    "sha256": "e16ba4eea7837de4df5793ea035aab51b6f74d59810667a996fd40335553a4f6"
+  },
+  "counter_measured": "12distinctsettings/7380actualcounterpaths/12600logicalviews, scalarreplayed.20newownedreportmaps/40parametric+histogramreplays independentlyverified;160initialmaps byteexactreused. OnlyK4source_4passesallrelativechoiceguards onownTRAIN; no held/finalfit/recurrenceclaim.",
+  "acquisition_primary_source": "https://arxiv.org/pdf/1403.5607",
+  "native_stage_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_ADAPTIVE_REVIEW_20261103_v29.json",
+    "sha256": "106f01fca111b28cdc5335917496f7613e65fa0fbf6e1ea87f116225d9f35fa5"
+  },
+  "bottleneck_review": "19of20contexts below5percent admitted improvement in both initial and firstadaptive blocks. Inspect restricted native-residual connector correction before more intrinsic dimensions or SNNtraining.",
+  "conditional_connector_probe": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_RESIDUAL_RANK1_PROPOSAL_20261103_v29.json",
+    "sha256": "ae8f075089b7f8a0e51c5c662533f295fcc201d1ec5b4b713d877f0b2b17e432"
+  }
+}
