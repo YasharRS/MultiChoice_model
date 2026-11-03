@@ -59,6 +59,11 @@ def parameter_vectors_background_variance(config, parameters):
 
 @dataclass
 class BackgroundVarianceNetwork(ExtendedNetwork):
+    # Standalone devices retain weak owner proxies for queued connect objects.
+    # Keep replaced Synapses alive for code generation, outside the active
+    # Network: retaining them must never re-enable the old AMPA arrivals.
+    retired_connections: tuple = ()
+
     def run_args(self, stimulus_rates_hz, parameters=None):
         import brian2 as br
         if parameters is None:
@@ -113,6 +118,7 @@ def build_background_variance_network(config, parameters=None, **kwargs):
     for label, target in (("background_e", model.E), ("background_i", model.I)):
         original = model.objects[label + "_connection"]
         model.network.remove(original)
+        model.retired_connections += (original,)
         # Keep background arrivals ordered before the original sensory pathway,
         # as in the literal-jump graph, without editing the immutable base code.
         synapse = br.Synapses(model.objects[label], target, model="w : 1 (constant)",

@@ -76,7 +76,9 @@ def attach(value,root,categories):
     rank1=any((r.get('job_spec',{}).get('current_rank1_native_residual_v29') or r.get('job_spec',{}).get('current_rank1_native_step_v29')) for r in rows)
     stage=('Goal29: paired native rank1 connector transfer; human endpoint validation pending' if rank1 else
         'Goal29: ownTRAIN Bayesian native Wang fitting; human choice/DT/RT/confidence acceptance pending')
-    if any(r.get('job_spec',{}).get('current_rank1_native_step_v29') for r in rows):
+    if any(r.get('job_spec',{}).get('current_background_variance_v29') for r in rows):
+        stage='Goal29: mean-preserving native Wang background variance; actual human endpoint fit pending'
+    elif any(r.get('job_spec',{}).get('current_rank1_native_step_v29') for r in rows):
         stage='Goal29: actual native connector-step control; human choice/DT/RT/confidence acceptance pending'
     elif rank1 and state.get('status')=='rank1_native_scientific_negative_preserved_stage3_active':
         stage='Goal29: native rank1 block reviewed; no head promoted; behavioral fit goal remains unmet'
