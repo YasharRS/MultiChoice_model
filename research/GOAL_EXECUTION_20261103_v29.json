@@ -6,7 +6,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
     "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
   },
-  "updated_at": "2026-11-03T02:41:52.497223+00:00",
+  "updated_at": "2026-11-03T02:56:29.598954+00:00",
   "user_requested_pause": false,
   "automatic_next_step_allowed": true,
   "current_stage": 2,
@@ -196,34 +196,48 @@
     "initial_v1_unmeasured_proposals_preserved": true
   },
   "next_local_stage": {
-    "status": "initial_fits_and_review_and_GP_terminal",
-    "script": "tools/run_wang_bo_behavioral_stage.py",
+    "status": "waiting_existing_native_parent_no_fit_started",
+    "script": "tools/run_wang_bo_post_native.py",
+    "controller": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-gp-f1-20261103t022656z\\behavioral_stage_controller.json",
+    "pid": 13600,
+    "exec_session": 81832,
+    "source_hashes_frozen": true,
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_ADAPTIVE_OBSERVERS_20261103_v29.json",
+      "sha256": "553e9e386396d4e931d5d3565b0e6b1bf279c506f757fd59d58987d40f184d0c"
+    },
+    "GP_update_registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_AFTER_NATIVE_GP_20261103_v29.json",
+      "sha256": "71b56e04b9fd84bf9688f7dc0962a17578d0011fe3a543a896d8abaa4c5c8b62"
+    },
+    "required_barrier": "original native parent terminal and native_bank_verified before any fit",
     "submits_remote_jobs": false
   },
   "current_optimization_methods": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_OPTIMIZATION_METHODS_20261103_v29.json",
-    "sha256": "98f32cd1adac9a8d6ce06a44030cb2e7dabd2647e5e00f2e8fd4818cb6f8dbfb"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_OPTIMIZATION_METHODS_20261103_v29_r2.json",
+    "sha256": "d75cee0d8e3fbb4267edd836a19d97fd34b572982d9a6873831ab5eeb0aa215a"
   },
   "latest_local_cost_closure": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_observers_closure_01.json",
     "sha256": "28c2e5ebf063f011c388b4e3ea2d26d6ff5aabe0c3a7f81c2f3c449f9f2aa337"
   },
   "readonly_dashboard_process": {
-    "parent_pid": 1992,
+    "parent_pid": 12236,
     "interpreter": "Python313 API",
     "scientific_processes_stopped": false,
     "old_viewer_6716_only_replaced": true,
-    "status": "restarted_after_counter_progress_support; revalidate actual viewer PID"
+    "status": "last_exact_command_revalidated",
+    "pid": 12732
   },
   "last_goal_turn_classification": {
     "classification": "progress",
-    "evidence": "Six ownTRAIN Bayesian full-Wang native jobs running with audited immutable source. Independent same-reporter simpler-control branch closed:146validcomplete/4missingsupport/10nonconverged;300reporterreplays; allcosts preserved, noheldevaluation/acceptance claim."
+    "evidence": "Prepared/registered owner-restricted newnative reporting + independent TRAIN-only arithmetic review + same-acquisition actual-history GP extension;7observer/4GP/5barrier scopedtestsPASS. One bounded local controller13600 waits exact live nativeparent15760 and never polls/submits remotely. Initial TRAIN component/160counter-choice guard diagnostic shows lower joint may hide worsebias/C; no counterpoint passesallguards. Native worker entered actualimagebatches, no terminal fit claim."
   },
   "behavioral_stage_controller": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-bo-init-20261103t005211z\\behavioral_stage_controller.json",
-    "pid": 4704,
-    "exec_session": 34536,
-    "status": "terminal"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-gp-f1-20261103t022656z\\behavioral_stage_controller.json",
+    "pid": 13600,
+    "exec_session": 81832,
+    "status": "running_waiting_existing_native_parent"
   },
   "native_controller_status": "running_full_bank_independent_proof_pending",
   "prior_native_initial_stage": {
@@ -263,5 +277,17 @@
       "sha256": "83d27d633e687a1d3b7e0ab872bccdcb21c429c7618bb5b1c42e3e00b46e58b3"
     }
   },
-  "parallel_control_stage": "Counter fits/review terminal;146validcomplete,4missingsupport,10invalid. Noheldcomparison/Wangbenefitclaim."
+  "parallel_control_stage": "Counter fits/review terminal;146validcomplete,4missingsupport,10invalid. Noheldcomparison/Wangbenefitclaim.",
+  "current_TRAIN_diagnostic": {
+    "components": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\initial_behavioral_TRAIN_components_01.json",
+      "sha256": "e978075410e775d70c8377e0ab26ec746de04c0534fb7f279b34a2cd2c4ffb66"
+    },
+    "guards": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\initial_behavioral_TRAIN_choice_guards_01.json",
+      "sha256": "3dbff56e19ce3e4cb79fd23a79aa735b2bf36ba787742323d5587aec224a3301"
+    },
+    "scope": "ownTRAIN_only_not_held_or_model_selection",
+    "finding": "Choice mismatch remains principal normalized component; lower counter joint scores coexist with worse class bias/confidence.0of20countercontexts satisfy every matching-referencechoiceguard. No recurrence necessity claim."
+  }
 }

@@ -1,0 +1,44 @@
+{
+  "schema": "prospective_owned_adaptive_Wang_observers_v29",
+  "registered_at": "2026-11-03T02:45:33.098716+00:00",
+  "policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_ADAPTIVE_OBSERVER_POLICY_20261103_v29.json",
+    "sha256": "6fee62fcf71e7ab45f7ed7d92be731e1080f403a96e17c8bf9e042a66d168b9a"
+  },
+  "source_sha256": {
+    "tools/fit_wang_bo_adaptive_observers.py": "7f9d707b70ad188c3f210b901c6a23cdb56944aa99e6fb4d8a65fa36c064083b",
+    "tools/wang_bo_adaptive_observer_inputs.py": "6c8c4afc775c295452143c80deff81c8a5b53d4fed93fee026272fdd505618ac",
+    "tools/review_wang_bo_adaptive_observers.py": "8e24861d4c9a1a9b086795a8ffac9bde6e4f6964d954f014ad741bbfffb5f87d",
+    "tools/observer_replay_roundoff.py": "c6e3561a2761cfb0c7dd09ff7b9e57d111bd5eecb854c2c4a8e7eed7d901bb5f",
+    "behavioral/research/wang_bo_observation.py": "48c5124208cd59d2284bc91f1c658ccd0ea47e60ba497e7d15fff3b839075423",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/research/pooled_confidence_support.py": "de247a0e38d5198701d00d7dba7a839c87cdd2160f8699f18c9e845426d9c2ab",
+    "behavioral/pilot/observation.py": "e7d7645634d473482e4e61bf6068f454fb1b079ff3a3e31dc21bcdc1d18b1b42",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450"
+  },
+  "native_source_sha256": {
+    "tools/collect_wang_bo_adaptive.py": "a2ddbb9c4921b6b189a142a6d6373bd3f17d16aa7df2817a9bd331937a1f97b9",
+    "behavioral/research/wang_bo_adaptive_validation.py": "3f38e6e50558aefb485691a689e0149deb3efac373fd982b82688008c2368a31",
+    "behavioral/research/wang_bo_adaptive_plan.py": "4d62d5c8137d90086340df1ab269ad5f97a43c3429310eb5b53c9af2393548b0",
+    "behavioral/research/wang_bo_adaptive_gpu.py": "eaba9cb4f791ab0ccde439806e642cf995f8b71edc3740ed3a18a2fb143e62f9"
+  },
+  "collector_sha256": "a2ddbb9c4921b6b189a142a6d6373bd3f17d16aa7df2817a9bd331937a1f97b9",
+  "per_fit_watchdog_seconds": {
+    "histogram": 10.0,
+    "parametric": 120.0
+  },
+  "confidence_max_nfev": 2000,
+  "report_family": "Same7parameter empirical observer as initial/reference; primaryparametric/secondaryhistogram; originalfullownTRAINmargins and pilot signatures.",
+  "review_reduction": "Independently replay every start with unchanged1e-9 arithmetic tolerance, separately enforce exact producer tie-break and independent near-minimum. This is the demonstrated machine-reduction issue, not relaxed optimizer acceptance.",
+  "maximum_processes": 2,
+  "threads_per_process": 1,
+  "local_numerical_total_cap_seconds": null,
+  "new_calibrations_maximum": 20,
+  "initial_reuse": "Byte-exact all9commonreference/initial model records/context. Original independent TRAIN seal remains binding. Never optimize an unchanged initial model again.",
+  "ownership": "Only the independently proposed matching logical view enters each context; identical physical paths stayR3, notR6/moredata. New outcome-dependent points never become common initial history.",
+  "forecast_local_bytes": 83886080,
+  "save_reserve_bytes": 536870912,
+  "held_evaluation_performed": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
