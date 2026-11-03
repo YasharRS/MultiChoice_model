@@ -52,6 +52,9 @@ def observer_progress(root):
     rows.extend(_bounded_native_observer_progress(state.get('current_bounded_native_review',{})))
     rows.extend(_time_scale_preparation_progress(state.get('bounded_time_scale_preparation',{})))
     rows.extend(_positive_counter_progress(state.get('qualified_positive_counter_review',{})))
+    from tools.nmda_image_dashboard_status import verified_review,progress_rows
+    proof=verified_review(root,state.get('run_id',''))
+    if proof:rows.extend(progress_rows(proof))
     return rows
 
 
@@ -301,6 +304,9 @@ def attach(value,root,categories):
         stage='Goal29: fixed qualified K3 link; four full-Wang membrane/NMDA sensitivity points on three accounts; native and human-fit review pending'
     if any(r.get('job_spec',{}).get('current_NMDA_area_image_v29') and r.get('job_spec',{}).get('run_id')==state.get('run_id') for r in rows):
         stage='Goal29: fixed-input NMDA image tests / pairedR3; best-fit refinement and matched visual/human-head controls; human fit unverified'
+        from tools.nmda_image_dashboard_status import verified_review,stage_label
+        proof=verified_review(root,state.get('run_id',''))
+        if proof and not has_pending_native:stage=stage_label(proof)
     elif any(r.get('job_spec',{}).get('current_NMDA_charge_v29') and r.get('job_spec',{}).get('run_id')==state.get('run_id') for r in rows):
         stage='Goal29: full2000-neuron NMDA decay/amplitude nominal controls; no images or new human-fit score'
     value['context']=dict(focus_run_id=state.get('run_id'),

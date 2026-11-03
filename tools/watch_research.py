@@ -1259,7 +1259,15 @@ def snapshot(round_id,root=ROOT,memory=None):
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
     try:
-        if any(e['job'].get('current_NMDA_area_image_v29') for e in entries):active_goal_stage='Goal29: frozen-input NMDA image comparison and matched K3 four-cell control; actual human-fit review pending'
+        if any(e['job'].get('current_NMDA_area_image_v29') for e in entries):
+            active_goal_stage='Goal29: frozen-input NMDA image comparison and matched K3 four-cell control; actual human-fit review pending'
+            from tools.nmda_image_dashboard_status import verified_review,stage_label
+            newest=max((e for e in entries if e['job'].get('current_NMDA_area_image_v29')),key=lambda e:e.get('stamp',''))
+            proof=verified_review(root,newest['job']['run_id'])
+            if proof and not any(r.get('status') in ACTIVE for r in rows):
+                active_goal_stage=stage_label(proof)
+                if controller and controller.get('status')=='image_bank_verified':
+                    controller=dict(controller,phase='reviewed_native_pilot_block_complete')
         elif any(e['job'].get('current_NMDA_charge_v29') for e in entries):active_goal_stage='Goal29: full2000-neuron NMDA decay/amplitude nominal control on two accounts; human-fit scores unchanged'
         elif any(e['job'].get('current_Wang_time_scale_v29') for e in entries):
             closed=time_scale_closed_review(root,entries)
