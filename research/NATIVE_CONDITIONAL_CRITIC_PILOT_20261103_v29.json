@@ -1,0 +1,61 @@
+{
+  "schema": "prospective_ownTRAIN_native_choice_surrogate_pilot_v29",
+  "registered_at": "2026-11-03T09:32:36.901343+00:00",
+  "status": "registered_not_executed",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+    "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+  },
+  "motivating_evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_EVIDENCE_DEFICITS_RESULT_20261103_v29.json",
+    "sha256": "b44cddc85a5fd57f22a929269a5f8b550f3266548f733c0f4bb6054c158d9350"
+  },
+  "pilot_contexts": {
+    "3class": "source_0",
+    "4class": "source_0"
+  },
+  "context_rule": "First original source context by fixed index, never chosen from held human results. This small optimizer pilot is not a replacement for all20context/finalR10requirements. Expand only if technically useful.",
+  "input_scope": "Each context ownTRAIN pilot sources/all5noises only; common outcome-independent8points+reference+its own GPf1. Only native-control-eligible actual R3 paths; no other-context human-trained heads or adaptive points. Freeze SNN, visualW0, RFF, q95, readout and physical simulator.",
+  "targets": "Actual native choice/tie/timeout counts only. No human choice/time/confidence target in surrogate fitting; human row access only verifies ownTRAIN membership.",
+  "model": "Class-permutation-equivariant conditional softmax with shared linear coefficients on fixed nonlinear input features. Feature candidates fixed in code before execution: early5/full30/late10 time-weighted log1p rawHz input, own and max/mean competitor values, common circuit parameters and their preregistered interactions. Distinct tie/timeout heads remain technical probability predictions, never fabricated native outcomes.",
+  "regularization": [
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "regularization_selection": "Inner grouped native-data CV within each outer native validation split. RMS feature scales learned only within that native training split.",
+  "native_validation": [
+    "Five grouped source folds, with every noise level/repeat of a source together",
+    "Leave one eligible physical parameter point out; keep all its source paths together"
+  ],
+  "fair_baseline": "Three-parameter shared-temperature evidence softmax with tie and timeout intercepts; same support, class symmetry, masks, nested regularizer selection and actual native path weights.",
+  "acceptance": "Finite converged/no-worse-than-start fits with gradient_inf<=1e-4. Out-of-sample nativeNLL improves>=5percent vs baseline in BOTHsource-held and point-held validation and nativeBrier does not worsen. No retrospective acceptance changes. Retain all failures.",
+  "proposal_use": "Only if qualified: restrict to supported input/parameter geometry and suggest one specifically bounded actual-full-Wang probe per ownTRAINcontext. No surrogate loss may become a GP observation, final model score or human-fit evidence. Actual native path/choice guards and originalJ still mandatory.",
+  "main_model_unchanged": true,
+  "class_probabilities_to_Wang": false,
+  "neural_time_human_identity_claim": false,
+  "operational_limits": {
+    "max_single_thread_processes": 2,
+    "per_attempt_watchdog_seconds": 120,
+    "solver_max_iterations": 2000,
+    "total_contractual_local_cap_seconds": null
+  },
+  "costs": {
+    "prior": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\wang_evidence_deficits_closure_01.json",
+      "sha256": "2a2da0a71b8f883dabefe5e69528d3cbb93b13b6bb5bb379b3b16c76fde6bac4"
+    },
+    "preserve_all_attempts": true
+  },
+  "storage": {
+    "free_bytes_at_registration": 6052294656,
+    "forecast_local_output_and_reserve_bytes": 589299712
+  },
+  "raw_human_upload": false,
+  "GPU_submissions_authorized_by_this_registration": 0,
+  "held_human_evaluation_performed": false,
+  "fit_started": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

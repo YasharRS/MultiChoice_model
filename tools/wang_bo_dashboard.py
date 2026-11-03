@@ -13,6 +13,15 @@ def current(root):
     return read_small(Path(root)/'research/GOAL_EXECUTION_20261103_v29.json')
 
 
+def _bound_small(spec):
+    value=read_small(spec.get('path',''))
+    if not value:return {}
+    try:
+        with Path(spec['path']).open('rb') as stream:
+            return value if hashlib.file_digest(stream,'sha256').hexdigest()==spec.get('sha256') else {}
+    except OSError:return {}
+
+
 def observer_progress(root):
     """Read saved behavioral fitting state, never infer live processes."""
     state=current(root);config=state.get('ownTRAIN_observer_stage',{})
@@ -105,16 +114,30 @@ def attach(value,root,categories):
     best=read_small(Path(root)/'research/CURRENT_BEST_FIT_DISPLAY_20261103.json')
     result=best.get('manifest',{}).get('path')
     rank1=any((r.get('job_spec',{}).get('current_rank1_native_residual_v29') or r.get('job_spec',{}).get('current_rank1_native_step_v29')) for r in rows)
+    background_review=_bound_small(state.get('current_background_variance_review',{}))
+    closed_background_refs=set()
+    if (background_review.get('status')=='scientific_negative_independently_verified'
+            and background_review.get('actual_CPU_CUDA_old_anchor_concurrent_native_checks_passed_both_tasks')):
+        closed_background_refs={r['ref'] for r in background_review.get('all_published_payloads_rehashed',{}).get('inventories',[])}
+    def background_closed(row):
+        job=row.get('job_spec',{})
+        return (row.get('status')=='COMPLETE' and job.get('current_background_variance_v29')
+            and (job.get('kernel_slug') in closed_background_refs
+                 or (state.get('status')=='background_variance_scientific_negative_preserved_stage3_active'
+                     and job.get('run_id')==state.get('run_id'))))
     stage=('Goal29: paired native rank1 connector transfer; human endpoint validation pending' if rank1 else
         'Goal29: ownTRAIN Bayesian native Wang fitting; human choice/DT/RT/confidence acceptance pending')
     if any(r.get('job_spec',{}).get('current_background_variance_v29') for r in rows):
         stage=('Goal29: background variance block rejected; incumbent retained; human-fit goal unmet'
-            if state.get('status')=='background_variance_scientific_negative_preserved_stage3_active' else
+            if any(background_closed(r) for r in rows) else
             'Goal29: mean-preserving native Wang background variance; actual human endpoint fit pending')
     elif any(r.get('job_spec',{}).get('current_rank1_native_step_v29') for r in rows):
         stage='Goal29: actual native connector-step control; human choice/DT/RT/confidence acceptance pending'
     elif rank1 and state.get('status')=='rank1_native_scientific_negative_preserved_stage3_active':
         stage='Goal29: native rank1 block reviewed; no head promoted; behavioral fit goal remains unmet'
+    diagnostic=_bound_small(state.get('current_evidence_deficit_review',{}))
+    if diagnostic.get('status')=='independently_verified_diagnostic_not_fit':
+        stage='Goal29: input/native choice deficits independently localized on TRAIN; no new human fit'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',
@@ -125,9 +148,7 @@ def attach(value,root,categories):
         Wang_added_value_established=False,current_objective='Human choices, DT, RT and confidence; no new accepted fit')
     for row in rows:
         folder=row.get('state_directory');job=row.get('job_spec',{})
-        if (state.get('status')=='background_variance_scientific_negative_preserved_stage3_active'
-                and job.get('current_background_variance_v29') and row.get('status')=='COMPLETE'
-                and job.get('run_id')==state.get('run_id')):
+        if background_closed(row):
             row['stage_line']='Registered control rejected; all published files preserved; no new human fit'
         if not folder:continue
         inv=read_small(Path(folder)/'artifact_inventory'/(row.get('job','')+'.json'))
