@@ -51,7 +51,22 @@ def observer_progress(root):
     if counter:rows.extend(_bounded_counter_progress(counter))
     rows.extend(_bounded_native_observer_progress(state.get('current_bounded_native_review',{})))
     rows.extend(_time_scale_preparation_progress(state.get('bounded_time_scale_preparation',{})))
+    rows.extend(_positive_counter_progress(state.get('qualified_positive_counter_review',{})))
     return rows
+
+
+def _positive_counter_progress(spec):
+    proof=_bound_small(spec)
+    report=_bound_small(proof.get('report',{}))
+    if (proof.get('status')!='all12raw_controls_fail_at_least_one_original_guard'
+            or report.get('status')!='independent_scalar_and_vector_replayed'
+            or len(report.get('cases',[]))!=12 or report.get('raw_counter_models_passing_guards')!=0):return []
+    return [dict(task='3class',stage='Qualified positive head / independent counter choice control',
+        status='raw_choice_controls_reviewed_no_reporter_fit',
+        phase='12 existing controls / 4860 reused counter paths: 0 pass all5 guards; bound128 improves JSD/accuracy but worsens bias/timeouts; no Wang-necessity claim',
+        calibrations_total=0,calibrations_complete=0,fit_complete=False,
+        independent_review_verified=True,full_human_fit_acceptance_met=False,
+        process_liveness_verified=False,new_native_paths=0,new_counter_simulations=0)]
 
 
 def _time_scale_preparation_progress(config):

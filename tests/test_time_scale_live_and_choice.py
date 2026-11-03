@@ -42,7 +42,8 @@ def test_four_time_points_use_original_training_support_and_unchanged_response_m
     assert not reg['held_evaluation_performed']
 
 
-def test_live_time_scale_stage_does_not_claim_utilization_or_human_acceptance():
+def test_live_time_scale_stage_does_not_claim_utilization_or_human_acceptance(monkeypatch):
+    monkeypatch.setattr('tools.watch_research.retained_lines',lambda entry:[])
     manifest,state=prepared();job=manifest['jobs'][0]
     assert current_wang_bo(job)
     raw=dict(job=job['job'],account=job['account'],version=1,status='RUNNING',
