@@ -1,0 +1,71 @@
+{
+  "schema": "prospective_real_NMDA_input_transport_audit_v29",
+  "recorded_at": "2026-11-03T16:20:50.289033+00:00",
+  "status": "registered_before_actual_input_replay",
+  "nominal_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NMDA_CHARGE_NOMINAL_RESULT_20261103_v29.json",
+    "sha256": "0ceaae49c42727fcc3bd9c309d96e4c6483c0f7b72adfafcf8c7350617e2ad2c"
+  },
+  "scope": "Only exact frozen sensory-program transport on existing model caches. No native simulation, human targets, behavioral scoring, normalization fitting or candidate selection.",
+  "interfaces": [
+    {
+      "task": "3class",
+      "interface": "bounded_human_TRAIN",
+      "job": "wang-time3-0",
+      "jobs_manifest": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-wang-time-scale-20261103t140957z\\jobs_manifest.json",
+        "sha256": "bdc15e51e3389ea58cc73c3f2d853e56d0d56384ba6cbdecb144516cdd54e78f"
+      },
+      "capsule_root": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-time-scale-20261103t140957z\\portable\\human_evidence",
+      "batch_indices": [
+        0,
+        2,
+        5,
+        64
+      ],
+      "new_parameters": {
+        "tau_nmda_ms": 75.0,
+        "nmda_conductance_scale": 1.3294215237444917
+      }
+    },
+    {
+      "task": "4class",
+      "interface": "visual_TRAIN_only",
+      "job": "wang-r10-4c-s0",
+      "jobs_manifest": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\jobs_manifest.json",
+        "sha256": "b299fcf57e347c100d36c15f80c196f08e54544875152b960bfb02de430b70e7"
+      },
+      "capsule_root": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\4class_portable\\evidence_inputs",
+      "batch_indices": [
+        0,
+        2,
+        121
+      ],
+      "new_parameters": {
+        "tau_nmda_ms": 75.0,
+        "nmda_conductance_scale": 1.3294215237444917
+      }
+    }
+  ],
+  "source_sha256": {
+    "bridge/nmda_charge_capsule.py": "b27db4e1305c258c933e8bd6ec3757c1b67f2bc96b31eaf4c6d31b04dfdd4f9a",
+    "tools/review_nmda_charge_input_transport.py": "100556ede604fd9061da685a4708d865b130dadc3638f40229de340f30d95eeb",
+    "bridge/frozen_case_capsule.py": "9b8000522aa6a02ae004032a92ec9074d1eef0c0e87bcad92566ff75096d5ed2",
+    "bridge/native_aware_capsule.py": "dfe82474df743dd9f57f8b1b4bd767982b742c7c783a1cfba4bf696f404e2a7c",
+    "bridge/incumbent_wang_capsule.py": "4d6b84623716677eb6cacefa7cc510ca8e6770325b7e1f87151ad9dd18ad2241",
+    "bridge/wang_bo_capsule_v2.py": "9517669523e539ee53855af90a51939897debb8d55f5148c14e3104474ef4c9c",
+    "decision/nmda_charge.py": "9cb83fd57cafc6571084eccce38a71f99b8908edd208ac497bf7dda66a1ab319",
+    "decision/extended.py": "1a5b98ae00e827b117c21b1ff7f52d89716d3bce055dbaf16eaca63f783039a3"
+  },
+  "input_synthetic_guard_tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\nmda_capsule_tests_02.xml",
+    "sha256": "1c661f2c116758215669df7271b00bf9f04e6a5d4e8358f2d03fc105cde7dba3"
+  },
+  "new_GPU_jobs": 0,
+  "new_human_fits": 0,
+  "held_human_outcomes_read": false,
+  "original_actual_image_GPU_anchor_remains_mandatory": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

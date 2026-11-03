@@ -1,0 +1,121 @@
+{
+  "schema": "independently_sealed_nominal_NMDA_charge_result_v29",
+  "recorded_at": "2026-11-03T16:19:27.193785+00:00",
+  "status": "verified_nominal_controls_only",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NMDA_CHARGE_MATCHED_CONTROL_20261103_v29.json",
+    "sha256": "fa466e1a97d8cb705d5b977670219bd1486ced25e12ecffd004e3fe3a474a8f9"
+  },
+  "execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NMDA_CHARGE_NOMINAL_CHILD_PATH_REPAIR_20261103_v29.json",
+    "sha256": "9d3dd5a978d7e7f57fc4d13abdb90a4b123fde5e1ff5f8b99c54ba3f4daaac1c"
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-nmda-charge-path-20261103t155430z\\verified_01\\comparison.json",
+    "sha256": "27e4cd077c3c74965369e87ca810dd9ace4075fe3cd6c837fd7edf08904c74b4"
+  },
+  "all_published_rehash": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-nmda-charge-path-20261103t155430z\\all_published_rehash_01.json",
+    "sha256": "84828a033002e96efa0a4bd21f91c1f25faff8b51dde4f5ff8c6dffd3c9e6e10"
+  },
+  "published_files": 710,
+  "published_bytes": 21682116,
+  "new_native_controls": 160,
+  "new_native_image_paths": 0,
+  "new_human_fits": 0,
+  "cases": [
+    {
+      "task": "3class",
+      "tau_nmda_ms": 75.0,
+      "nmda_conductance_scale": 1.3294215237444917,
+      "eligible": true,
+      "background_crossings": 0,
+      "preferred": {
+        "n": 15,
+        "unique_fraction": 1.0,
+        "preferred_accuracy": 1.0,
+        "recall": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "task": "3class",
+      "tau_nmda_ms": 150.0,
+      "nmda_conductance_scale": 0.6686569472355784,
+      "eligible": false,
+      "background_crossings": 0,
+      "preferred": {
+        "n": 15,
+        "unique_fraction": 0.0,
+        "preferred_accuracy": 0.0,
+        "recall": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "eligible": false
+      }
+    },
+    {
+      "task": "4class",
+      "tau_nmda_ms": 75.0,
+      "nmda_conductance_scale": 1.3294215237444917,
+      "eligible": true,
+      "background_crossings": 0,
+      "preferred": {
+        "n": 16,
+        "unique_fraction": 1.0,
+        "preferred_accuracy": 0.875,
+        "recall": [
+          0.75,
+          1.0,
+          0.75,
+          1.0
+        ],
+        "eligible": true
+      }
+    },
+    {
+      "task": "4class",
+      "tau_nmda_ms": 150.0,
+      "nmda_conductance_scale": 0.6686569472355784,
+      "eligible": false,
+      "background_crossings": 0,
+      "preferred": {
+        "n": 16,
+        "unique_fraction": 0.0,
+        "preferred_accuracy": 0.0,
+        "recall": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "eligible": false
+      }
+    }
+  ],
+  "physical_CPU_CUDA_and_two_device_overlap_passed": true,
+  "interpretation": "The75ms area-matched point passes the fixed20Hz nominal gates in both tasks;150ms does not. Isolated area equality does not imply equal recurrent firing. No actual-image or behavioral improvement has been established.",
+  "next_action": "Register and validate exact frozen-input transfer before any prospective75ms ownTRAIN native image comparison; reject unchanged150ms branch. Preserve incumbents.",
+  "protected_incumbents": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\incumbent_registry_01.json",
+    "sha256": "743ec1fdb0542df14e4e2e3def265be5ee04c21f74813bf54037a32b27a2fc17"
+  },
+  "local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\nmda_charge_nominal_closure_costs_01.json",
+    "sha256": "1fd08ff3dc9c5c9a34cd960d89de24ca3c85ee920f45ac863546d1cb7b4401a6"
+  },
+  "GPU_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\account_costs_after_nmda_charge_nominal_01.json",
+    "sha256": "2f123c8573dfce3c80a5111f53257b1abfd469e694c9c9c88d13dd801b726cd0"
+  },
+  "human_fit_accepted": false,
+  "best_replaced": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}
