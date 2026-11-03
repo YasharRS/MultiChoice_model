@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 from datetime import datetime,timezone
 from rich.console import Console
 from behavioral.pilot.common import read
@@ -18,3 +19,17 @@ def test_current_parameters_and_previous_incumbents_are_not_new_fit_results():
     assert v['context']['fit_report_kind']=='previous_reviewed_incumbents' and v['context']['Wang_added_value_established'] is False
     console=Console(record=True,width=180,height=55);console.print(build_dashboard(v,width=180,height=55,now=now,overview=True))
     text=console.export_text();assert 'yasharrs' in text and 'ibrainbytes' in text
+
+
+def test_saved_observer_verification_is_not_live_process_or_human_acceptance(tmp_path):
+    from tools.wang_bo_dashboard import observer_progress
+    research=tmp_path/'research';research.mkdir();folder=tmp_path/'fits';folder.mkdir()
+    task=folder/'3class';task.mkdir()
+    (task/'TRAIN_task.json').write_text(json.dumps(dict(status='TRAIN_attempts_terminal',contexts=[dict(models={'reference':{'status':'TRAIN_calibration_locked'}})])))
+    review=tmp_path/'review.json';review.write_text(json.dumps(dict(status='verified',observer_ledger={'path':str((folder/'outer_ledger.json').resolve())},checked=[{'task':'3class'}])))
+    state=dict(ownTRAIN_observer_stage=dict(folder=str(folder),TRAIN_review={'path':str(review)},arms_per_context=1))
+    (research/'GOAL_EXECUTION_20261103_v29.json').write_text(json.dumps(state))
+    rows=observer_progress(tmp_path);r=rows[0]
+    assert r['status']=='TRAIN_verified_not_held_evaluated' and r['process_liveness_verified'] is False
+    assert r['full_human_fit_acceptance_met'] is False and r['outer_folds_complete']==1
+    assert rows[1]['independent_review_verified'] is False

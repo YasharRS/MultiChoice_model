@@ -1176,7 +1176,8 @@ def snapshot(round_id,root=ROOT,memory=None):
                 except (OSError,ValueError):pass
     native_bo=any(e['job'].get('current_Wang_BO_initial_v29') for e in entries)
     if native_bo:
-        local=[dict(task=t,status='awaiting_verified_native_bank',stage='Goal29 ownTRAIN behavioral calibration / BO update pending; no active fitter',process_liveness_verified=False) for t in ('3class','4class')]
+        from tools.wang_bo_dashboard import observer_progress
+        local=observer_progress(root)
     else:local.extend(linked_readout_progress(round_id,root))
     controller=None
     controllers=[]

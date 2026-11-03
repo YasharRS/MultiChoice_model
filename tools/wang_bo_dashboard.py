@@ -1,6 +1,6 @@
 """Small current-stage indexes; avoid parsing the88MB historical continuation."""
 from pathlib import Path
-import json
+import json,time
 
 def read_small(path):
     try:
@@ -11,6 +11,30 @@ def read_small(path):
 
 def current(root):
     return read_small(Path(root)/'research/GOAL_EXECUTION_20261103_v29.json')
+
+
+def observer_progress(root):
+    """Read saved behavioral fitting state, never infer live processes."""
+    config=current(root).get('ownTRAIN_observer_stage',{});folder=config.get('folder')
+    review=read_small(config.get('TRAIN_review',{}).get('path',''))
+    if not folder:return [dict(task=t,status='awaiting_verified_native_bank',stage='Goal29 ownTRAIN reporting / BO update pending',process_liveness_verified=False) for t in ('3class','4class')]
+    rows=[]
+    for task in ('3class','4class'):
+        base=Path(folder)/task;p=read_small(base/'progress.json');terminal=read_small(base/'TRAIN_task.json')
+        contexts=terminal.get('contexts',[]);models=[m for c in contexts for m in c.get('models',{}).values()]
+        fitted=[m for m in models if m.get('status')=='TRAIN_calibration_locked']
+        finished=terminal.get('status')=='TRAIN_attempts_terminal'
+        seal_matches=review.get('observer_ledger',{}).get('path')==str((Path(folder)/'outer_ledger.json').resolve())
+        sealed=seal_matches and review.get('status') in ('verified','verified_available_invalid_preserved') and any(c.get('task')==task for c in review.get('checked',[]))
+        record=dict(p,task=task,stage=config.get('label','Goal29 ownTRAIN reporting calibration'),
+            status='TRAIN_verified_not_held_evaluated' if finished and sealed else 'TRAIN_review_pending' if finished else terminal.get('status','recorded_progress'),
+            phase='reporting only; native Wang choices are unchanged',outer_folds_total=10,outer_folds_complete=len(contexts),
+            calibrations_total=2*config.get('arms_per_context',1)*10,calibrations_complete=2*len(fitted),
+            fit_complete=finished,independent_review_verified=sealed,full_human_fit_acceptance_met=False,process_liveness_verified=False)
+        path=base/('TRAIN_task.json' if finished else 'progress.json')
+        if path.exists():record['progress_age_seconds']=max(0.,time.time()-path.stat().st_mtime)
+        rows.append(record)
+    return rows
 
 def attach(value,root,categories):
     value=dict(value);state=current(root);rows=value['rows']
