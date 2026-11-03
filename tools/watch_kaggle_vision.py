@@ -836,7 +836,7 @@ def main(argv=None):
         research_round=None
         if args.jobs:
             manifest=json.loads(Path(args.jobs).read_text(encoding='utf-8-sig'))
-            if manifest.get('stage','').startswith('research_'):research_round=manifest['round_id']
+            if manifest.get('stage','').startswith('research_'):research_round=watch_research.research_round_id(manifest)
         else:
             try:research_round=watch_research.latest_round(ROOT)
             except ValueError:pass

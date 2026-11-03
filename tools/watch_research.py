@@ -12,7 +12,7 @@ ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 
 def current_wang_bo(job):
-    return bool(job.get('current_Wang_BO_initial_v29') or job.get('current_Wang_BO_adaptive_v29') or job.get('current_rank1_native_residual_v29') or job.get('current_rank1_native_step_v29') or job.get('current_background_variance_v29') or job.get('current_native_critic_Wang_GP_v29') or job.get('current_incumbent_Wang_transfer_v29') or job.get('current_native_aware_coupling_v29') or job.get('current_Wang_time_scale_v29') or job.get('current_NMDA_charge_v29'))
+    return bool(job.get('current_Wang_BO_initial_v29') or job.get('current_Wang_BO_adaptive_v29') or job.get('current_rank1_native_residual_v29') or job.get('current_rank1_native_step_v29') or job.get('current_background_variance_v29') or job.get('current_native_critic_Wang_GP_v29') or job.get('current_incumbent_Wang_transfer_v29') or job.get('current_native_aware_coupling_v29') or job.get('current_Wang_time_scale_v29') or job.get('current_NMDA_charge_v29') or job.get('current_NMDA_area_image_v29'))
 
 def time_scale_closed_review(root,entries):
     """A closure may describe only the newest exact submitted time-scale bank."""
@@ -30,11 +30,23 @@ def time_scale_closed_review(root,entries):
         return review
     except (OSError,ValueError,KeyError,TypeError):return None
 
+def research_round_id(manifest):
+    if manifest.get('round_id'):
+        return manifest['round_id']
+    # A read-only compatibility view; the submitted manifest bytes stay fixed.
+    if (manifest.get('stage')=='research_NMDA_area_fixed_images'
+            and manifest.get('jobs')
+            and all(j.get('current_NMDA_area_image_v29') is True for j in manifest['jobs'])):
+        value=manifest.get('run_id','').split('-',1)[0]
+        if re.fullmatch(r'[0-9]{8}t[0-9]{6}z',value):return value
+    return None
+
+
 def submitted(root=ROOT,round_id=None):
     entries=[]
     for path in (Path(root)/'dist/kaggle_parallel_vision').glob('*/jobs_manifest.json'):
         try:
-            manifest=json.loads(path.read_text());rid=manifest.get('round_id')
+            manifest=json.loads(path.read_text());rid=research_round_id(manifest)
             stage=manifest.get('stage','')
             if not (stage.startswith('research_') or stage=='gpu_account_qualification') or not rid or round_id and rid!=round_id:continue
             state_path=Path(root).parent/'work/kaggle_parallel_vision'/manifest['run_id']/'deployment.json'
@@ -192,7 +204,7 @@ def enrich(row,entry,now):
         if entry['job'].get('kernel_repeated_comparison'):
             setting=repeated['candidates'][0]
             row['role']+=' | '+entry['job']['component']+' '+setting['evidence_case']+f" gain{setting['gain']:g}"
-    if entry['job'].get('current_trained_R10'):
+    if entry['job'].get('current_trained_R10') and not entry['job'].get('current_NMDA_area_image_v29'):
         c=repeated['coverage']
         row['role']=(f"{entry['job']['n_choices']}-choice fixed current model | full{c['noisy_images']} noisy images | plannedR10 "
             f"shard{c['shard_index']+1}/{c['shard_count']} | two GPUs | no SNN training")
@@ -251,6 +263,11 @@ def enrich(row,entry,now):
             'baseline vs relative gain/contrast/recurrence/inhibition perturbation; full2000neurons/two GPUs; human-fit improvement unverified')
     if entry['job'].get('current_native_aware_coupling_v29'):
         row['role']='3class bounded human-prior input link; SNN/Wang fixed; paired native R3; human fit pending'
+    if entry['job'].get('current_NMDA_area_image_v29'):
+        c=repeated['coverage'];s=repeated['candidates'][0];p=s['circuit']
+        scope='human-TRAIN frozen head' if entry['job']['human_supervised_connector'] else 'visual-TRAIN frozen head'
+        row['role']=(f"{entry['job']['n_choices']}-choice {scope} | NMDA {p['tau_nmda_ms']:g}ms/gamma{p['nmda_conductance_scale']:.4g} | "
+            f"{c['native_data_paths']} pairedR3 image paths | full2000neurons/two GPUs; human fit pending")
     if entry['job'].get('current_NMDA_charge_v29'):
         row['role']=f"{entry['job']['n_choices']}-choice full2000-neuron NMDA decay/amplitude nominal controls; SNN unchanged; no images or human fit"
     if entry['job'].get('current_Wang_time_scale_v29'):
@@ -317,7 +334,7 @@ def enrich(row,entry,now):
     if entry['job'].get('operation')=='audit' and row['stage_line']=='Waiting for progress logs':row['stage_line']='CPU source/mask audit; detailed log published at completion'
     if row.get('status')=='COMPLETE':
         row['stage_line']='GPU circuit bank finished; human fitting is separate' if entry['job'].get('operation')=='wang_intrinsic_search' else 'Finished; published results available'
-        if entry['job'].get('current_trained_R10'):row['stage_line']='Native shard finished; complete R10 union and local human-fit validation still required'
+        if entry['job'].get('current_trained_R10') and not entry['job'].get('current_NMDA_area_image_v29'):row['stage_line']='Native shard finished; complete R10 union and local human-fit validation still required'
         if entry['job'].get('current_variability_R1'):row['stage_line']='Paired input pilot finished; verify spikes and fit TRAIN observer locally; not R10 or accepted human fit'
         if entry['job'].get('current_compression_R1'):row['stage_line']='Input compression pilot finished; verify actual native paths before TRAIN fitting; not R10 or accepted human fit'
         if entry['job'].get('current_reliability_R1'):row['stage_line']='Sensory-reliability pilot finished; preserve and verify native paths before TRAIN fitting; not R10 or accepted human fit'
@@ -1233,16 +1250,17 @@ def snapshot(round_id,root=ROOT,memory=None):
     controller_paths+=[e['state_path'].parent/'confirmation_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'control_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'parameter_controller.json' for e in entries]
-    if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json')]
+    if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json','image_controller.json')]
     for path in controller_paths:
         try:
             candidate=json.loads(path.read_text())
-            current_native_controller=native_bo and path.parent in {e['state_path'].parent for e in entries if current_wang_bo(e['job'])} and candidate.get('status') in ('running','needs_review','requires_cause_review','native_bank_verified','nominal_bank_verified','ownTRAIN_proposals_ready_native_measurement_required')
+            current_native_controller=native_bo and path.parent in {e['state_path'].parent for e in entries if current_wang_bo(e['job'])} and candidate.get('status') in ('running','needs_review','requires_cause_review','native_bank_verified','nominal_bank_verified','image_bank_verified','ownTRAIN_proposals_ready_native_measurement_required')
             if candidate.get('round_id') in linked or current_native_controller:controllers.append((candidate.get('status')=='running',path.stat().st_mtime,candidate))
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
     try:
-        if any(e['job'].get('current_NMDA_charge_v29') for e in entries):active_goal_stage='Goal29: full2000-neuron NMDA decay/amplitude nominal control on two accounts; human-fit scores unchanged'
+        if any(e['job'].get('current_NMDA_area_image_v29') for e in entries):active_goal_stage='Goal29: frozen-input NMDA image comparison and matched K3 four-cell control; actual human-fit review pending'
+        elif any(e['job'].get('current_NMDA_charge_v29') for e in entries):active_goal_stage='Goal29: full2000-neuron NMDA decay/amplitude nominal control on two accounts; human-fit scores unchanged'
         elif any(e['job'].get('current_Wang_time_scale_v29') for e in entries):
             closed=time_scale_closed_review(root,entries)
             if closed:
