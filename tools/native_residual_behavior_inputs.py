@@ -60,6 +60,13 @@ def penalty_for_head(prior,head):
     return float(np.sum((head-prior)**2)/np.sum(prior**2))
 
 
+def native_readout_policy(bank,task):
+    policies=[j['decision_readout'] for j in bank['jobs'] if j['task']==task]
+    if not policies or any(p!=policies[0] for p in policies):
+        raise ValueError('The verified per-task native readout must be identical across shards')
+    return dict(policies[0])
+
+
 def checked_inputs(reg,task,bank_path):
     check_sources(reg);policy=bound(reg['policy']);geometry=bound(policy['original_observer_geometry'])
     reference_ledger=bound(policy['reference_reporting_ledger']);reference_seal=bound(policy['reference_reporting_TRAIN_review'])
@@ -108,7 +115,7 @@ def context_inputs(task,fold,human,all_pilot_ids,samples,ref,oldtask,bank,CPU_in
     setting=dict(entry['candidate'])
     for field in ('id','mapping_sha256','evidence_case'):setting[field]=ref['candidate'][field]
     if setting!=ref['candidate']:raise ValueError('A Wang parameter changed in a connector-only test')
-    policy=dict(rule='gated_sustained_same_winner',threshold_hz=20.,margin_hz=0.,dwell_ms=50.,gate_fraction=.25)
+    policy=native_readout_policy(bank,task)
     p,lookup,_=frequencies(new,ids,samples,k,policy);rp,old_lookup,_=frequencies(baseline,ids,samples,k,policy)
     for key,row in lookup.items():
         oldrow=old_lookup[key]

@@ -63,3 +63,15 @@ def test_live_parent_prevents_fitter_even_with_stale_complete_records():
     assert ready(done,done,None)
     with pytest.raises(ValueError):ready(dict(status='needs_review'),done,None)
     with pytest.raises(ValueError):ready(done,dict(status='running'),None)
+
+
+def test_readout_comes_from_original_task_policy_not_a_shared_gate_assumption():
+    from tools.native_residual_behavior_inputs import native_readout_policy
+    three=dict(rule='gated_sustained_same_winner',threshold_hz=20.,margin_hz=0.,dwell_ms=50.,gate_fraction=.25)
+    four=dict(three,gate_fraction=0.)
+    bank=dict(jobs=[dict(task='3class',decision_readout=three),dict(task='4class',decision_readout=four),
+                    dict(task='4class',decision_readout=dict(four))])
+    assert native_readout_policy(bank,'3class')==three
+    assert native_readout_policy(bank,'4class')==four
+    bank['jobs'][-1]['decision_readout']['gate_fraction']=.25
+    with pytest.raises(ValueError,match='across shards'):native_readout_policy(bank,'4class')

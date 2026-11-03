@@ -102,6 +102,20 @@ def run(registration,bank,output):
         candidate_bank=bind(bank),output=str(output),maximum_processes=2,threads_per_process=1,held_evaluation_performed=False)
     write_json(output/'plan.json',plan)
     def one(task):
+        reuse=reg.get('reuse_terminal_tasks',{}).get(task)
+        if reuse is not None:
+            old=bound(reuse['ledger']);prior=next(a for a in old['attempts'] if a['task']==task)
+            saved=bound(prior['result'])
+            if (prior['returncode']!=0 or prior['result']!=reuse['result']
+                    or saved['status']!='TRAIN_attempts_terminal' or len(saved['contexts'])!=5
+                    or any(c['models']['rank1-native-residual']['status']!='choice_guard_failed'
+                           or c['models']['rank1-native-residual']['calibration_performed'] for c in saved['contexts'])):
+                raise ValueError('Only an exact terminal negative choice task may be reused')
+            destination=output/task/'TRAIN_task.json';destination.parent.mkdir()
+            shutil.copyfile(prior['result']['path'],destination)
+            return dict(task=task,returncode=0,status='terminal_reused_exactly',result=bind(destination),
+                terminal_task_reused_exactly=True,source_ledger=reuse['ledger'],source_result=reuse['result'],
+                new_fitting_processes=0,new_worker_process_seconds=0.)
         tick=time.monotonic();log=output/(task+'.log')
         with log.open('x',encoding='utf8') as stream:
             child=subprocess.Popen([sys.executable,'-X','utf8','-u',__file__,'--worker-plan',str(output/'plan.json'),'--task',task],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT)

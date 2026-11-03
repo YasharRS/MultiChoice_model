@@ -70,6 +70,13 @@ def review(fits,output):
     try:
         for attempt in ledger['attempts']:
             task=attempt['task'];k=int(task[0]);saved=bound(attempt['result'])
+            if attempt.get('terminal_task_reused_exactly'):
+                reuse=reg['reuse_terminal_tasks'][task];prior=bound(reuse['ledger'])
+                original=next(a for a in prior['attempts'] if a['task']==task)
+                need(attempt['source_ledger']==reuse['ledger'] and attempt['source_result']==reuse['result']==original['result']
+                    and attempt['result']['sha256']==original['result']['sha256'] and original['returncode']==0
+                    and saved==bound(original['result']) and attempt['new_fitting_processes']==0
+                    and attempt['new_worker_process_seconds']==0.,'Terminal task reuse changed old bytes or costs')
             need(attempt['returncode']==0 and saved['status']=='TRAIN_attempts_terminal'
                 and len(saved['contexts'])==5 and {c['name'] for c in saved['contexts']}==CONTEXTS,'Exactly five original source contexts/task required')
             protocol,pilot_ids,samples,ref,oldtask,bank,CPU_input,capsule=checked_inputs(reg,task,plan['candidate_bank']['path'])
@@ -90,6 +97,12 @@ def review(fits,output):
                 indices=[i for i in pilot_ids if samples[i]['source_id'] in set(proof['source_ids'])]
                 need(native['image_indices']==indices,'OwnTRAIN native coverage differs')
                 new=read_native(native['endpoint_path']);baseline=[r for r in ref['rows'] if r['index'] in set(indices)]
+                policies=[j['decision_readout'] for j in bank['jobs'] if j['task']==task]
+                need(bool(policies) and all(p==policies[0] for p in policies),'Native task readout differs across shards')
+                policy=policies[0]
+                fields=dict(threshold_hz=policy['threshold_hz'],readout_gate_fraction=policy['gate_fraction'],
+                    readout_rule=policy['rule'],readout_dwell_ms=policy['dwell_ms'],readout_margin_hz=policy['margin_hz'])
+                need(all(all(row[n]==v for n,v in fields.items()) for row in new+baseline),'Original per-task readout changed')
                 p,lookup=direct_probabilities(new,indices,samples,k);rp,ref_lookup=direct_probabilities(baseline,indices,samples,k)
                 for key,row in lookup.items():
                     need(all(row[n]==ref_lookup[key][n] for n in ('slot','index','repeat','source_id','label','noise_level','native_seed')),'Actual paired stream differs')

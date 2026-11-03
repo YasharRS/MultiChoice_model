@@ -29,6 +29,8 @@ def _residual_stage_progress(config):
     folder=config.get('folder');review=read_small(config.get('TRAIN_review',{}).get('path',''))
     if not folder:return []
     matches=review.get('ledger',{}).get('path')==str((Path(folder)/'outer_ledger.json').resolve())
+    native_review=read_small(config.get('native_review',{}).get('path',''))
+    native_rejected=native_review.get('status')=='scientific_negative_independently_verified'
     rows=[]
     for task in ('3class','4class'):
         terminal=read_small(Path(folder)/task/'TRAIN_task.json');contexts=terminal.get('contexts',[])
@@ -36,8 +38,8 @@ def _residual_stage_progress(config):
         done=terminal.get('status')=='TRAIN_attempts_terminal'
         qualified=review.get('tasks',{}).get(task,{}).get('qualified_source_contexts',0) if sealed else None
         rows.append(dict(task=task,stage='Rank1 residual CPU proxy (not native Wang)',
-            status='CPU_proxy_TRAIN_verified_native_pending' if done and sealed else 'CPU_proxy_review_pending',
-            phase=f'{qualified}/5 source-head proxy gates; no new DT/RT/confidence result; native transfer pending' if sealed else 'Saved CPU progress only',
+            status='CPU_proxy_verified_native_transfer_rejected' if done and sealed and native_rejected else 'CPU_proxy_TRAIN_verified_native_pending' if done and sealed else 'CPU_proxy_review_pending',
+            phase=(f'{qualified}/5 CPU proxy gates; native choice test failed; no new DT/RT/confidence fit' if native_rejected else f'{qualified}/5 source-head proxy gates; no new DT/RT/confidence result; native transfer pending') if sealed else 'Saved CPU progress only',
             outer_folds_total=5,outer_folds_complete=len(contexts),calibrations_total=0,calibrations_complete=0,
             proxy_heads_qualified=qualified,fit_complete=done,independent_review_verified=sealed,
             full_human_fit_acceptance_met=False,process_liveness_verified=False,new_native_paths=0))
@@ -74,6 +76,8 @@ def attach(value,root,categories):
     rank1=any(r.get('job_spec',{}).get('current_rank1_native_residual_v29') for r in rows)
     stage=('Goal29: paired native rank1 connector transfer; human endpoint validation pending' if rank1 else
         'Goal29: ownTRAIN Bayesian native Wang fitting; human choice/DT/RT/confidence acceptance pending')
+    if rank1 and state.get('status')=='rank1_native_scientific_negative_preserved_stage3_active':
+        stage='Goal29: native rank1 block reviewed; no head promoted; behavioral fit goal remains unmet'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',
