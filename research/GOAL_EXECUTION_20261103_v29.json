@@ -6,7 +6,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
     "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
   },
-  "updated_at": "2026-11-03T02:34:26.721459+00:00",
+  "updated_at": "2026-11-03T02:36:33.538132+00:00",
   "user_requested_pause": false,
   "automatic_next_step_allowed": true,
   "current_stage": 2,
@@ -105,7 +105,29 @@
       "input_program_version": 2
     }
   ],
-  "active_fitting_processes": [],
+  "active_fitting_processes": [
+    {
+      "task": "3class",
+      "pid": 18840,
+      "returncode": 0,
+      "status": "terminal",
+      "worker_wall_seconds": 24.84399999998277,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_observers_01\\3class\\TRAIN_task.json",
+        "sha256": "61a9ddecec4c77762b0db86da42d668dabf14bbecd580964d321d96204ba4e01"
+      },
+      "log": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_observers_01\\3class.log",
+        "sha256": "97aa33e2077ac6a9ec30f04a7ad0eab3ebb2f7b0a23194aed72a7bd0404a4703"
+      }
+    },
+    {
+      "pid": 15100,
+      "status": "running",
+      "script": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_simple_race_observers.py",
+      "task": "4class"
+    }
+  ],
   "protected_incumbents": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\incumbent_registry_01.json",
     "sha256": "743ec1fdb0542df14e4e2e3def265be5ee04c21f74813bf54037a32b27a2fc17"
@@ -212,7 +234,8 @@
     "parent_pid": 1992,
     "interpreter": "Python313 API",
     "scientific_processes_stopped": false,
-    "old_viewer_6716_only_replaced": true
+    "old_viewer_6716_only_replaced": true,
+    "pid": 18016
   },
   "last_goal_turn_classification": {
     "classification": "progress",
@@ -239,5 +262,20 @@
     "behavioral_controller_terminal": true,
     "fitters_terminal": true
   },
-  "native_controller_pid": 2564
+  "native_controller_pid": 2564,
+  "simpler_temporal_observer_stage": {
+    "folder": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_observers_01",
+    "label": "Independent counter control: ownTRAIN human reporter (not Wang)",
+    "phase": "Same time/confidence report freedom; counter choices fixed per setting; no recurrence claim",
+    "arms_per_context": 8,
+    "status": "running",
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SIMPLE_TEMPORAL_RACE_OBSERVERS_20261103_v29.json",
+      "sha256": "d3457a37a48fed8f9f26b41c1f394c57d706ac0407c4a72102cddc92fba0c9d3"
+    },
+    "exec_session": 31685,
+    "parent_pid": 4900,
+    "base_parent_pid": 7216,
+    "TRAIN_review": {}
+  }
 }

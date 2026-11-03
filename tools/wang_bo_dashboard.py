@@ -15,7 +15,15 @@ def current(root):
 
 def observer_progress(root):
     """Read saved behavioral fitting state, never infer live processes."""
-    config=current(root).get('ownTRAIN_observer_stage',{});folder=config.get('folder')
+    state=current(root);config=state.get('ownTRAIN_observer_stage',{})
+    rows=_observer_stage_progress(config)
+    extra=state.get('simpler_temporal_observer_stage')
+    if extra:rows.extend(_observer_stage_progress(extra))
+    return rows
+
+
+def _observer_stage_progress(config):
+    folder=config.get('folder')
     review=read_small(config.get('TRAIN_review',{}).get('path',''))
     if not folder:return [dict(task=t,status='awaiting_verified_native_bank',stage='Goal29 ownTRAIN reporting / BO update pending',process_liveness_verified=False) for t in ('3class','4class')]
     rows=[]
@@ -29,7 +37,7 @@ def observer_progress(root):
         invalid=sum(c.get('task')==task for c in review.get('invalid',[]))
         record=dict(p,task=task,stage=config.get('label','Goal29 ownTRAIN reporting calibration'),
             status='TRAIN_verified_available_invalid_preserved' if finished and sealed and invalid else 'TRAIN_verified_not_held_evaluated' if finished and sealed else 'TRAIN_review_pending' if finished else terminal.get('status','recorded_progress'),
-            phase='reporting only; native choices unchanged'+(f'; {invalid} invalid models preserved' if invalid else ''),outer_folds_total=10,outer_folds_complete=len(contexts),
+            phase=config.get('phase','reporting only; native choices unchanged')+(f'; {invalid} invalid models preserved' if invalid else ''),outer_folds_total=10,outer_folds_complete=len(contexts),
             calibrations_total=2*config.get('arms_per_context',1)*10,calibrations_complete=2*len(fitted),
             fit_complete=finished,independent_review_verified=sealed,full_human_fit_acceptance_met=False,process_liveness_verified=False)
         path=base/('TRAIN_task.json' if finished else 'progress.json')
