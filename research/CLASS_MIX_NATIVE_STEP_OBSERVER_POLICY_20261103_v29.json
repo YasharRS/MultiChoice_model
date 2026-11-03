@@ -1,0 +1,60 @@
+{
+  "schema": "prospective_native_mix_step_matched_M1_observer_policy_v29",
+  "registered_at": "2026-11-03T20:45:02.131730+00:00",
+  "status": "registered_before_real_calibration_and_native_choice_scores",
+  "choice_policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CLASS_MIX_NATIVE_STEP_CHOICE_POLICY_20261103_v29.json",
+    "sha256": "2b151d8ba250598e2c0dd574c6c513ad1668c866446ada27238a2b627238108e"
+  },
+  "native_design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CLASS_MIX_NATIVE_STEP_SEARCH_20261103_v29.json",
+    "sha256": "57632cc707fe1b91a068e5ee45ad947e016c51cb61b5bc10423d1ee97b3355a0"
+  },
+  "primary_confidence": "M1",
+  "max_fit_processes": 2,
+  "threads_per_process": 1,
+  "worker_watchdog_seconds": 1200,
+  "attempt_watchdogs_seconds": {
+    "histogram": 10,
+    "confidence": 120
+  },
+  "maximum_evaluations_per_attempt": 2000,
+  "maximum_new_reporter_cells": 4,
+  "candidate_cells": [
+    "K4_STEP0",
+    "K4_STEP1",
+    "K4_STEP2"
+  ],
+  "matched_reference_cell": "K4_W100",
+  "same_raw_native_R3_and_4000human_rows": true,
+  "prior_local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\class_mix_step_preparation_costs_01.json",
+    "sha256": "e6d0f9c8b95df7694d1ffb6527233f6da199e87f603f7c58f24d6cc26f2ac8b3"
+  },
+  "fit_authorization": "Only after independent1800-path native review and all five original nonworse choice/control guards for each admitted candidate. Zero qualified candidates stops before target reconstruction or fitting.",
+  "confidence_histogram_and_M0_secondary_only": true,
+  "matched_free_time_coefficients": 2,
+  "TRAIN_moment_time_dispersion_coefficients": 2,
+  "matched_free_M1_coefficients": 4,
+  "observation_noise_not_neural_repetitions": true,
+  "reference_not_reused_from_different_R10_or_image_support": true,
+  "numerical_math_startguards_watchdogs_and_independent_mean_verification_unchanged": true,
+  "original_protocol_folds_and_200TRAIN_margins_unchanged": true,
+  "source_sha256": {
+    "tools/fit_class_mix_step_observers.py": "6b5f86e0feec572ca684bb42819ea3563c8c98b6ce663092f8998a90aee2c834",
+    "tools/review_class_mix_step_observers.py": "b138a4896eb1ecb71edde11fea15dbdcc61d030bc618890defea5fa5b61ff9d0",
+    "tools/class_mix_step_observer_source.py": "5b330ef5a6f4115aa9cad36e303b72ef8642f2599cde83a47ab3c085dd95b86e",
+    "tools/screen_class_mix_step_native.py": "8f11680be86c9ffc386a1cb8c1fa549e85f64f2170d4074319a2c76bc08281df",
+    "tools/review_class_mix_step_native.py": "a293dd0f828177baf830f75bcbc1386a8774df80f58b3777df9396ec6d02793b",
+    "behavioral/research/nmda_charge_reporting.py": "f68db5dd99454109de7a58f478fa5d6be9542bf1f1a2b4f65d8f633164d037b0",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/research/mean_confidence_transfer.py": "54f39b0ea7aecb636be09a48fbee787a17819d1af5cb121dfb02e77d14d5bb37",
+    "behavioral/research/wang_bo_observation.py": "48c5124208cd59d2284bc91f1c658ccd0ea47e60ba497e7d15fff3b839075423",
+    "tools/review_wang_bo_observers.py": "c833240e144a8f7a8f128ea3ca9225d896f5301477d19c504116606ace47cc23",
+    "tools/review_mean_confidence_transfer.py": "f4402dbf47fe7d1d7030261faf8b1085911dd299c8c79f04b82ea5e94c185049"
+  },
+  "held_outcomes_used": false,
+  "human_fit_accepted": false,
+  "best_replaced": false,
+  "goal_complete": false
+}
