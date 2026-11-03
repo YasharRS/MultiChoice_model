@@ -71,13 +71,16 @@ def attach(value,root,categories):
     value=dict(value);state=current(root);rows=value['rows']
     best=read_small(Path(root)/'research/CURRENT_BEST_FIT_DISPLAY_20261103.json')
     result=best.get('manifest',{}).get('path')
+    rank1=any(r.get('job_spec',{}).get('current_rank1_native_residual_v29') for r in rows)
+    stage=('Goal29: paired native rank1 connector transfer; human endpoint validation pending' if rank1 else
+        'Goal29: ownTRAIN Bayesian native Wang fitting; human choice/DT/RT/confidence acceptance pending')
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',
         incumbent_review=best,result_directory=str(Path(result).parent) if result else None,
         backup_directory=str(Path(state['state_path']).parent) if state.get('state_path') else None,
         report_is_previous_stage=True,
-        research_stage=dict(name='Goal29: ownTRAIN Bayesian native Wang fitting; human choice/DT/RT/confidence acceptance pending',human_goal_complete=False),
+        research_stage=dict(name=stage,human_goal_complete=False),
         Wang_added_value_established=False,current_objective='Human choices, DT, RT and confidence; no new accepted fit')
     for row in rows:
         folder=row.get('state_directory');job=row.get('job_spec',{})
@@ -99,4 +102,4 @@ def incumbent_panel(value):
         table.add_column(name)
     for task,record in best.get('selected',{}).items():
         m=record['metrics'];table.add_row(task,f"{m['choice_jsd']:.3f}",f"{1000*m['DT_mean_mae_s']:.1f}",f"{1000*m['RT_mean_mae_s']:.1f}",f"{m['C_mean_mae']:.2f}/100")
-    return Panel(table,title='Preserved reviewed fits — previous stage, neither fully accepted',subtitle='Current GPU points are not new human-fit results')
+    return Panel(table,title='Preserved reviewed fits — previous stage, neither fully accepted',subtitle='Current experiments still require human-endpoint validation')

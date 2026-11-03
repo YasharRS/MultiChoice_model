@@ -1,0 +1,53 @@
+{
+  "schema": "prospective_rank1_native_residual_ownTRAIN_behavioral_policy_v29",
+  "registered_at": "2026-11-03T04:22:26.947136+00:00",
+  "native_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_RESIDUAL_RANK1_EXECUTION_20261103_v29.json",
+    "sha256": "b10bbd115b1be2d627f815ceda312aff692b1bce1957d8186bec84e5dc00a866"
+  },
+  "native_design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_RESIDUAL_RANK1_TRANSFER_20261103_v29.json",
+    "sha256": "8df5af9b699021c12d8e53470dd1f34a25c82c6afec1152706092af1a13f68d9"
+  },
+  "prospective_native_bank": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-rank1-native-20261103t041511z\\verified_01\\comparison.json",
+  "CPU_source_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_residual_rank1_TRAIN_review_01.json",
+    "sha256": "bb3a45bd501503bc3e6c0970ba52347d9dc63da838663123cd4680c69a21b341"
+  },
+  "reference_reporting_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_reference_observers_01\\outer_ledger.json",
+    "sha256": "d923edbb1a8fe37cb8f9aa308e2cc7eaf7a93e9f19dc4fa58ba5b4e10d1fb8eb"
+  },
+  "reference_reporting_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_reference_observers_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "b62d9b6b9d45ffc73794850fb69411fa881e6584e84a642ebc6bea1a3dcd33ba"
+  },
+  "original_observer_geometry": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_OBSERVER_SCORE_20261103_v29.json",
+    "sha256": "79ab6a7b27d49e21b0ffc70948d5ae5ea33e41af786ad7e88c5056e66e03b0f9"
+  },
+  "scope": "Five original source contexts per task, ownTRAIN intersection of the identical12source/class pilot. Subject contexts and full/held/R10 remain required later; no final identity from these fold heads.",
+  "choice_first_constraints": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "choice_gate": "Every metric <= matching actual reference R3 +1e-12; native controls independently valid. Failed gate keeps all choices/negative records but gets no favorable joint promotion. Do not fabricate response/time or tune on held outcomes.",
+  "report_fitting": "At most10new matched seven-parameter ownTRAIN maps (primaryparametric/secondaryhistogram); only eligible choice-nonworsening heads. Original reference maps reused byte-exact with exact TRAIN signature/native seed/slot support. No report refitting to hide failed choices.",
+  "objective": "OriginalGoal29 J unchanged and reported separately. During this adapter block add fixed eta1*||W-W0||F²/||W0||F² to J in a separate penalized history; reference penalty0.",
+  "report_family": "Original7parameter empirical family, TRAINmoment dispersions/two bounded L1 mean-time coefficients/three bounded Powell confidence starts. Same fixed model for candidate and reference. No physiological nondecision time claim.",
+  "acceptance": "OwnTRAIN benefit alone is not a successful human fit. Require independent native/observer review before any further selection or held comparison. Existing all-endpoint/HHmargin/noimage/Wang-added-value/final-singleidentity/R10 obligations unchanged.",
+  "per_attempt_watchdogs": {
+    "histogram_seconds": 10,
+    "parametric_seconds": 120,
+    "max_nfev": 2000
+  },
+  "max_local_single_thread_processes": 2,
+  "contractual_numerical_cap": null,
+  "no_observer_executed": true,
+  "outer_held_outcomes_used": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
