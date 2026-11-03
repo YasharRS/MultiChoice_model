@@ -49,7 +49,39 @@ def observer_progress(root):
     if coupling:rows.extend(_coupling_stage_progress(coupling))
     counter=state.get('bounded_coupling_counter_control',{})
     if counter:rows.extend(_bounded_counter_progress(counter))
+    rows.extend(_bounded_native_observer_progress(state.get('current_bounded_native_review',{})))
+    rows.extend(_time_scale_preparation_progress(state.get('bounded_time_scale_preparation',{})))
     return rows
+
+
+def _time_scale_preparation_progress(config):
+    proof=_bound_small(config.get('CPU_review',{}))
+    if (proof.get('status')!='verified_saved_CPU_arrays_CUDA_pending'
+            or len(proof.get('checked',[]))!=8
+            or proof.get('CUDA_parity_verified') is not False):return []
+    return [dict(task='3class',stage='Protected-fit refinement / Wang intrinsic time scales',
+        status='CPU_preparation_verified_CUDA_pending',
+        phase='8 saved full-neuron CPU cases reviewed; CUDA/native runs not submitted; preserved best unchanged',
+        outer_folds_total=0,outer_folds_complete=0,calibrations_total=0,calibrations_complete=0,
+        fit_complete=False,independent_review_verified=True,full_context_coverage=False,
+        full_human_fit_acceptance_met=False,process_liveness_verified=False,new_native_paths=0)]
+
+
+def _bounded_native_observer_progress(spec):
+    seal=_bound_small(spec)
+    proof=_bound_small(seal.get('observer_TRAIN_review',{}))
+    if (proof.get('status')!='verified' or proof.get('ledger')!=seal.get('observer_ledger')
+            or not proof.get('candidate_minus_reference')):return []
+    delta=proof['candidate_minus_reference'];reference=next((v for v in proof.get('checked',[]) if v.get('arm')=='reference'),{})
+    base=reference.get('families',{}).get('M1',{}).get('components',{}).get('total')
+    if not base or base<=0:return []
+    phase=(f"source_0 TRAIN pilot / J {100*delta['components']['total']/base:+.2f}%; "
+        f"DT {1000*delta['raw']['DT_mean_mae_s']:+.2f}ms; RT {1000*delta['raw']['RT_mean_mae_s']:+.2f}ms; "
+        f"C {delta['raw']['C_mean_mae']:+.2f}points; no best-model promotion")
+    return [dict(task='3class',stage='Qualified bounded input link / matched actual-R3 M1 observers',
+        status='TRAIN_verified_not_held_evaluated',phase=phase,outer_folds_total=1,outer_folds_complete=1,
+        calibrations_total=2,calibrations_complete=2,fit_complete=True,independent_review_verified=True,
+        full_context_coverage=False,full_human_fit_acceptance_met=False,process_liveness_verified=False)]
 
 
 def _bounded_counter_progress(config):
@@ -245,6 +277,10 @@ def attach(value,root,categories):
         stage='Goal29: native-response emulator verified; new Wang proposals await native preflight; no new human fit'
     if any(r.get('job_spec',{}).get('current_native_aware_coupling_v29') for r in rows):
         stage='Goal29: two bounded K3 input-link controls on frozen full Wang; actual native/human endpoint validation pending'
+        bounded=_bound_small(state.get('current_bounded_native_review',{}))
+        verified=_bound_small(bounded.get('observer_TRAIN_review',{}))
+        if verified.get('status')=='verified' and not has_pending_native:
+            stage='Goal29: K3 source_0 TRAIN pilot reviewed; choice/time slightly better, confidence slightly worse; best fits retained, Goal unmet'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',

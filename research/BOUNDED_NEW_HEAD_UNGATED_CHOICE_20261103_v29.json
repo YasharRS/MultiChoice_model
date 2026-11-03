@@ -1,0 +1,37 @@
+{
+  "schema": "prospective_new_bounded_head_ungated_choice_control_v29",
+  "registered_at": "2026-11-03T13:43:45.548281+00:00",
+  "choice_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_AWARE_CHOICE_REVIEW_20261103_v29_repair01.json",
+    "sha256": "bbe4283fc221468f36ec5443a27df86deab9d1a3bee181889daa0a644161519b"
+  },
+  "cached_profile": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\bounded_native_readout_profile_01\\report.json",
+    "sha256": "e1e8e5707e263f6c7742d432ee35cc65a86e2e10e91327cd19abf6586b5d166a"
+  },
+  "source_sha256": {
+    "tools/check_bounded_gate_choice.py": "e988e5e463b0704bdc74bfa4c8dbb0c335083df7ce282720fdd915f2fc0d81c4",
+    "tools/profile_bounded_native_readout.py": "7f36663aec29a726331cff0b31ec4af86e70cf50b49c4001cfbc7121aeb5c1fc",
+    "tools/screen_native_aware_choices_repair01.py": "0a5c25bc055e79493a300ac3e3ac89a1975cb9e021abeda4bace6e427358d17d",
+    "tools/review_native_aware_choices.py": "e03c2cb8ca9b4e9e6aaaac3ca1cc7c6a9f492e746eaad8c673751d0580196893",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246"
+  },
+  "model": "Same qualified positive coupling/full native Wang; change only availability.25 to0, threshold20Hz/dwell50ms/clock unchanged.",
+  "rationale": "Current new-head raw latencies cluster at imposed300ms gate+dwell floor; removing availability reveals noise-dependent native first passages. This is a single mechanistic control on a different new head, not a repeat of closed old-H gate searches.",
+  "scope": "Same135ownTRAINimages/2700humanrows/405actualR3paths. First check unchanged five nonworse choice/control gates vs locked new-head readout. No new neuron simulation or neural repetition.",
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "observer_policy": "Only if all guards and nominal controls pass, register the same matched time/M1 family. Reuse the already sealed same-support positive-head baseline calibration byte-exactly; no calibrating away failed choices.",
+  "new_neural_paths": 0,
+  "extra_independent_repetitions": 0,
+  "new_fits": 0,
+  "held_evaluation_performed": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

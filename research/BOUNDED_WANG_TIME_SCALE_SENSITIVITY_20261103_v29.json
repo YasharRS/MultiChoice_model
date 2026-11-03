@@ -1,0 +1,121 @@
+{
+  "schema": "prospective_qualified_head_Wang_time_scale_sensitivity_v29",
+  "registered_at": "2026-11-03T13:50:51.665810+00:00",
+  "status": "registered_not_prepared_or_submitted",
+  "prior_verified_block": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_AWARE_NATIVE_REVIEW_20261103_v29.json",
+    "sha256": "047af888f65d47b4e1356a9ff932dd10b6ae43677f8ba131dd11441943538c58"
+  },
+  "qualification": "Positive bounded K3 source_0 head passes all original five actual-native choice guards. J improves2.67percent, but confidence slightly worsens and choice remains outside original HH margin.",
+  "timing_evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\bounded_native_readout_profile_01\\report.json",
+    "sha256": "e1e8e5707e263f6c7742d432ee35cc65a86e2e10e91327cd19abf6586b5d166a"
+  },
+  "choice_timing_tradeoff": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\bounded_new_head_ungated_choice_01.json",
+    "sha256": "57a1bb1f107c0ac07580eca77ccb78fea3b0a06342f0db1f55ffc3dd9ee3e71e"
+  },
+  "scientific_reason": "61percent cow and79percent dog paths lie at imposed300ms availability+dwell floor. Removing availability reveals native noise-dependent first passages but worsensJSD/accuracy/bias. Change actual integration time scales instead of loosening choice gates or retuning the rejected availability control.",
+  "fixed_model": {
+    "task": "3class",
+    "context": "source_0",
+    "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+    "head_sha256": "80dac5c591ea3201765031cd3f090da826952cc6c764b9999ab938924a483405",
+    "gain": 16.0,
+    "contrast": 0.25,
+    "static_clean_TRAIN_q95": 1.0730018794008156,
+    "input_ms": [
+      50,
+      1050
+    ],
+    "simulation_ms": 3000.0,
+    "neurons_per_circuit": 2000,
+    "replicas_per_device": 20,
+    "dt_ms": 0.1,
+    "method": "Euler",
+    "dtype": "float64",
+    "readout": {
+      "rule": "gated_sustained_same_winner",
+      "threshold_hz": 20.0,
+      "margin_hz": 0.0,
+      "dwell_ms": 50.0,
+      "gate_fraction": 0.25
+    }
+  },
+  "points": [
+    {
+      "id": "E15",
+      "excitatory_tau_ms": 15.0,
+      "tau_nmda_ms": 100.0
+    },
+    {
+      "id": "E30",
+      "excitatory_tau_ms": 30.0,
+      "tau_nmda_ms": 100.0
+    },
+    {
+      "id": "N75",
+      "excitatory_tau_ms": 20.0,
+      "tau_nmda_ms": 75.0
+    },
+    {
+      "id": "N150",
+      "excitatory_tau_ms": 20.0,
+      "tau_nmda_ms": 150.0
+    }
+  ],
+  "baseline": {
+    "excitatory_tau_ms": 20.0,
+    "tau_nmda_ms": 100.0,
+    "actual_cached_R3_paths": 405
+  },
+  "every_other_intrinsic_parameter_fixed": true,
+  "exact_identity_scope_audit_required": "Check every prior sealed point for this exact positive head/physical-rate program/seed/policy before dispatch. Do not repeat a covered point or transfer old W0/H0 human losses into this new identity.",
+  "native_scope": "Same135ownTRAINimages, actualR3 per point, paired originalseed2026110201 and exact physicalslots. Fourpoints1620new paths; cachedbaseline is not another repetition.",
+  "available_accounts": [
+    "yasharrs",
+    "yshahir",
+    "aahm18766"
+  ],
+  "profiles": [
+    "yasharrs",
+    "yshahir",
+    "aahm18766"
+  ],
+  "parallelism": "Only after official quota/storage/source/privacy preflight; distribute4points across at most3ready K3 accounts. No unrelated work or unqualifiedK4 run; raw human data remain local.",
+  "required_gates": [
+    "new-value short CPU/CUDA voltage/NMDA/spike fixtures",
+    "2000neuron full-native graph and physicaldevice isolation",
+    "exact oldrawanchor",
+    "same slots/noise/labels/input clock",
+    "background/preference controls",
+    "all available outputs SHA-preserved"
+  ],
+  "selection": "Original ownTRAIN HH-scaled jointJ and separate choice/meanDT/meanRT/meanC with sameM1 family. Failed choice/control points have no valid reporter score. Native and independentTRAIN review precede any held evaluation.",
+  "continuation": "Use measured sensitivity and independent improvement to decide whether these dimensions enter subsequent noise-aware BO. No broad head grid, SNN retraining, unsupported final-best promotion or unchanged gate retry.",
+  "source_domains": {
+    "excitatory_tau_ms": [
+      5,
+      60
+    ],
+    "tau_nmda_ms": [
+      20,
+      300
+    ]
+  },
+  "source_files": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\extended.py",
+      "sha256": "1a5b98ae00e827b117c21b1ff7f52d89716d3bce055dbaf16eaca63f783039a3"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\tunable.py",
+      "sha256": "5b672c5ebf8f51f33b3ee0db40a859c8523aa6a685db3238e6a5e2ede896d8c3"
+    }
+  ],
+  "new_neural_paths_already_run": 0,
+  "new_jobs_already_submitted": 0,
+  "held_evaluation_performed": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
