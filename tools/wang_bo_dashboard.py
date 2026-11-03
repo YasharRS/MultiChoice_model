@@ -127,7 +127,9 @@ def attach(value,root,categories):
                      and job.get('run_id')==state.get('run_id'))))
     stage=('Goal29: paired native rank1 connector transfer; human endpoint validation pending' if rank1 else
         'Goal29: ownTRAIN Bayesian native Wang fitting; human choice/DT/RT/confidence acceptance pending')
-    if any(r.get('job_spec',{}).get('current_background_variance_v29') for r in rows):
+    if any(r.get('job_spec',{}).get('current_native_critic_Wang_GP_v29') for r in rows):
+        stage='Goal29: two owned source_0 Wang GP proposals in native validation; incumbent K3 refinement inputs prepared separately; no new accepted human fit'
+    elif any(r.get('job_spec',{}).get('current_background_variance_v29') for r in rows):
         stage=('Goal29: background variance block rejected; incumbent retained; human-fit goal unmet'
             if any(background_closed(r) for r in rows) else
             'Goal29: mean-preserving native Wang background variance; actual human endpoint fit pending')
