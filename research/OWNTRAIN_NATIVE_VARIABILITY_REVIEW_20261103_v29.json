@@ -1,0 +1,69 @@
+{
+  "schema": "sealed_ownTRAIN_native_variability_evidence_v29",
+  "recorded_at": "2026-11-03T06:35:24.961873+00:00",
+  "status": "independently_verified_diagnostic_not_fit",
+  "audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\ownTRAIN_native_variability_audit_03.json",
+    "sha256": "c8725e0fc9f0fac0e1b7532b554fd890b2fcfe0684787250e393c7d7d9b419f7"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\ownTRAIN_native_variability_TRAIN_review_01.json",
+    "sha256": "cc60b11b35019878ae7229e7bef1ba9a9d6eb9de2adacb524bc843d40630616a"
+  },
+  "tasks": {
+    "3class": {
+      "source_contexts": 5,
+      "valid_context_point_views": 29,
+      "excluded_native_views": 21,
+      "all_valid_views_lower_pair_diversity_than_human": true,
+      "paired_reference_descriptive_overlapping_fold_means": {
+        "human_pair_disagreement": 0.5271488418014734,
+        "native_pair_disagreement": 0.025709796376463045,
+        "choice_jsd": 0.06324495587490782,
+        "accuracy_mae": 0.10710339907006575
+      },
+      "measured_diversity_range": [
+        0.008484848484848486,
+        0.08691358024691359
+      ]
+    },
+    "4class": {
+      "source_contexts": 5,
+      "valid_context_point_views": 28,
+      "excluded_native_views": 22,
+      "all_valid_views_lower_pair_diversity_than_human": true,
+      "paired_reference_descriptive_overlapping_fold_means": {
+        "human_pair_disagreement": 0.24343960659223818,
+        "native_pair_disagreement": 0.010927609427609428,
+        "choice_jsd": 0.08482339272035772,
+        "accuracy_mae": 0.13740492424242426
+      },
+      "measured_diversity_range": [
+        0.0,
+        0.061111111111111116
+      ]
+    }
+  },
+  "eligible_actual_context_point_views": 57,
+  "excluded_native_control_views": 43,
+  "actual_process_seconds": {
+    "audit": 5.078125,
+    "review": 6.046875
+  },
+  "preserved_failures": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\ownTRAIN_native_variability_failure_01\\failure.json",
+      "sha256": "d0621fc453860979e13290258b9aa8ba8df8a31924cca1ac6eb082d493c7c6e9"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\ownTRAIN_native_variability_failure_02\\failure.json",
+      "sha256": "936e2224fd1c485514af7f8a4804a581a7644974fc5dcab7dc231e3640380ef2"
+    }
+  ],
+  "interpretation": "Same-image native response diversity remains lower than between-person human diversity in every eligible measured reference/initial/f1 source-TRAIN view. This does not identify intrinsic versus sensorynoise/heterogeneity, SNNinformation loss, or a parameter that improves humanfit.",
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "held_outcomes_used": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "saved_data_diagnostic_failure_v29",
+  "recorded_at": "2026-11-03T06:18:04.059727+00:00",
+  "status": "failed_before_statistic",
+  "returncode": 1,
+  "error": "ValueError: Frozen counts must be actual integer observations",
+  "demonstrated_cause": "Verified saved head targets are subject/class/noise-balanced fractional masses summing to one, not raw integer response counts. They remain correct for the original learning/choice objective, but cannot be substituted in an integer-pair estimator.",
+  "failed_source_sha256": "83938a7a68ff8f3f5807eabd2fc4fffed4910be50f92493f07fbd46fccbc44d5",
+  "failed_registration_sha256": "bf6589507ecb74ad08f8fcd342977667c005d655859485d0fec7dfbd16314304",
+  "wall_seconds": 1.8387855,
+  "actual_process_seconds": null,
+  "CPU_unmeasured_not_claimed_zero": true,
+  "model_or_objective_changed": false,
+  "held_outcomes_used": false,
+  "new_fits": 0,
+  "new_native_paths": 0
+}
