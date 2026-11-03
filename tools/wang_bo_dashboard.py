@@ -61,6 +61,14 @@ def observer_progress(root):
     from tools.nmda_full_TRAIN_dashboard_status import verified_review,progress_rows
     proof=verified_review(root,state.get('run_id',''))
     if proof:rows.extend(progress_rows(proof))
+    anchor=_bound_small(state.get('current_full_TRAIN_reference_anchor',{}))
+    if anchor.get('status')=='verified_reference_objective':
+        raw=anchor['reference']['families']['M1']['raw']
+        rows.append(dict(task='3class',stage='Full source0 TRAIN reference objective / not a new candidate',
+            status='TRAIN_reference_calibration_verified',
+            phase=f"420 images/R3: meanDT error {1000*raw['DT_mean_mae_s']:.1f}ms, meanRT {1000*raw['RT_mean_mae_s']:.1f}ms, C {raw['C_mean_mae']:.2f}/100; choices remain unaccepted",
+            independent_review_verified=True,process_liveness_verified=False,fit_complete=True,
+            full_context_coverage=False,full_human_fit_acceptance_met=False))
     return rows
 
 
@@ -320,6 +328,8 @@ def attach(value,root,categories):
         from tools.nmda_full_TRAIN_dashboard_status import verified_review,stage_label
         proof=verified_review(root,state.get('run_id',''))
         if proof and not has_pending_native:stage=stage_label(proof)
+    if any(r.get('job_spec',{}).get('current_recurrence_ablation_v29') and r.get('job_spec',{}).get('run_id')==state.get('run_id') for r in rows):
+        stage='Goal29: true recurrence ON/OFF CUDA/nominal controls; full2000neurons, two accounts; no new image/human fit or recurrent-necessity claim'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',

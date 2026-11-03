@@ -12,6 +12,7 @@ ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 
 def current_wang_bo(job):
+    if job.get('current_recurrence_ablation_v29'):return True
     return bool(job.get('current_Wang_BO_initial_v29') or job.get('current_Wang_BO_adaptive_v29') or job.get('current_rank1_native_residual_v29') or job.get('current_rank1_native_step_v29') or job.get('current_background_variance_v29') or job.get('current_native_critic_Wang_GP_v29') or job.get('current_incumbent_Wang_transfer_v29') or job.get('current_native_aware_coupling_v29') or job.get('current_Wang_time_scale_v29') or job.get('current_NMDA_charge_v29') or job.get('current_NMDA_area_image_v29') or job.get('current_NMDA_train_confirmation_v29'))
 
 def time_scale_closed_review(root,entries):
@@ -266,6 +267,8 @@ def enrich(row,entry,now):
     if entry['job'].get('current_NMDA_train_confirmation_v29'):
         plan=entry['job']['native_plan']
         row['role']=f"3-choice frozen human-TRAIN head | paired NMDA100/75 shared graph | {plan['coverage']['native_data_paths']} new R3 paths | full ownTRAIN confirmation, not held/final fit"
+    if entry['job'].get('current_recurrence_ablation_v29'):
+        row['role']=f"{entry['job']['n_choices']}-choice full2000-neuron recurrence ON/OFF | 200 label-free nominal paths / two physical GPUs | no image or human fitting"
     if entry['job'].get('current_NMDA_area_image_v29'):
         c=repeated['coverage'];s=repeated['candidates'][0];p=s['circuit']
         scope='human-TRAIN frozen head' if entry['job']['human_supervised_connector'] else 'visual-TRAIN frozen head'
@@ -339,6 +342,7 @@ def enrich(row,entry,now):
         row['stage_line']='GPU circuit bank finished; human fitting is separate' if entry['job'].get('operation')=='wang_intrinsic_search' else 'Finished; published results available'
         if entry['job'].get('current_trained_R10') and not entry['job'].get('current_NMDA_area_image_v29'):row['stage_line']='Native shard finished; complete R10 union and local human-fit validation still required'
         if entry['job'].get('current_NMDA_train_confirmation_v29'):row['stage_line']='Complement shard ended; verify all raw paths and cached full TRAIN union before human fitting; not finalR10/accepted fit'
+        if entry['job'].get('current_recurrence_ablation_v29'):row['stage_line']='On/off canary ended; preserve and independently replay all CUDA/nominal paths before fair behavioral tuning; no recurrence-necessity claim'
         if entry['job'].get('current_variability_R1'):row['stage_line']='Paired input pilot finished; verify spikes and fit TRAIN observer locally; not R10 or accepted human fit'
         if entry['job'].get('current_compression_R1'):row['stage_line']='Input compression pilot finished; verify actual native paths before TRAIN fitting; not R10 or accepted human fit'
         if entry['job'].get('current_reliability_R1'):row['stage_line']='Sensory-reliability pilot finished; preserve and verify native paths before TRAIN fitting; not R10 or accepted human fit'
@@ -1254,16 +1258,18 @@ def snapshot(round_id,root=ROOT,memory=None):
     controller_paths+=[e['state_path'].parent/'confirmation_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'control_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'parameter_controller.json' for e in entries]
-    if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json','image_controller.json')]
+    if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json','image_controller.json','recurrence_controller.json')]
     for path in controller_paths:
         try:
             candidate=json.loads(path.read_text())
-            current_native_controller=native_bo and path.parent in {e['state_path'].parent for e in entries if current_wang_bo(e['job'])} and candidate.get('status') in ('running','needs_review','requires_cause_review','native_bank_verified','nominal_bank_verified','image_bank_verified','full_TRAIN_bank_verified','ownTRAIN_proposals_ready_native_measurement_required')
+            current_native_controller=native_bo and path.parent in {e['state_path'].parent for e in entries if current_wang_bo(e['job'])} and candidate.get('status') in ('running','needs_review','requires_cause_review','native_bank_verified','nominal_bank_verified','image_bank_verified','full_TRAIN_bank_verified','recurrence_bank_verified','ownTRAIN_proposals_ready_native_measurement_required')
             if candidate.get('round_id') in linked or current_native_controller:controllers.append((candidate.get('status')=='running',path.stat().st_mtime,candidate))
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
     try:
-        if any(e['job'].get('current_NMDA_train_confirmation_v29') for e in entries):
+        if any(e['job'].get('current_recurrence_ablation_v29') for e in entries):
+            active_goal_stage='Goal29: full2000-neuron recurrence ON/OFF CUDA + label-free drive controls on two accounts; fair human tuning/contribution comparison still pending'
+        elif any(e['job'].get('current_NMDA_train_confirmation_v29') for e in entries):
             active_goal_stage='Goal29: fixed K3 head; paired NMDA100/75 full ownTRAIN confirmation; three shards / 1710 new plus810 cached R3 paths; behavioral review pending'
             from tools.nmda_full_TRAIN_dashboard_status import verified_review,stage_label
             newest=max((e for e in entries if e['job'].get('current_NMDA_train_confirmation_v29')),key=lambda e:e.get('stamp',''))
@@ -1336,6 +1342,7 @@ def controller_label(value):
     phases.update(independent_cached_and_complementary_union='Verifying disjoint cached and new full-TRAIN native paths',
         awaiting_full_ownTRAIN_choice_and_matched_reporting='Full-TRAIN native bank verified; choice and matched behavioral reports pending')
     phases.update(full_TRAIN_reviewed_bias_guard_failed='Full TRAIN reviewed: choices closer, horse bias slightly worse; no new time/confidence fitting; protected best retained')
+    phases.update(awaiting_preregistered_fair_behavioral_tuning='Recurrence on/off technical bank verified; fair ownTRAIN behavioral tuning and contribution audit still required')
     phase=phases.get(value.get('phase'),str(value.get('phase','Unknown phase')))
     if value.get('schema')=='finite_NMDA_full_TRAIN_confirmation_controller_v29' and value.get('phase')=='monitoring_exact_versions':
         phase='Monitoring exact paired K3 full-TRAIN versions and preserving all published files'
@@ -1373,7 +1380,7 @@ def render(value,plain=False):
         print('Pooled 20 subjects/task; internal validation; no independent final test')
         if len(value.get('related_rounds',[]))>1:print('Linked phases: '+', '.join(value['related_rounds']))
         if value.get('active_goal_stage'):print('CURRENT GOAL: '+value['active_goal_stage'])
-        if value.get('controller'):print(('EARLIER SEARCH: ' if value.get('active_goal_stage') else 'SEARCH: ')+controller_label(value['controller']))
+        if value.get('controller'):print('CONTROLLER: '+controller_label(value['controller']))
         for row in value['rows']:
             backup=row.get('backup',{});version='v'+str(row['version']) if row.get('version') else '—';print(f"\n{row['account']} | {row['role']} | {version} | {row['status']}\n  {row['stage_line']}\n  {gpu_label(row)}")
             print(f"  Backup {backup.get('downloaded_files',0)}/{backup.get('available_files',0)} published files | {row.get('url','')}")

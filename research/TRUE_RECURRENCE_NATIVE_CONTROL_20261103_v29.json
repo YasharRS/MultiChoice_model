@@ -1,0 +1,90 @@
+{
+  "schema": "prospective_full_Wang_true_recurrence_CUDA_nominal_control_v29",
+  "registered_at": "2026-11-03T18:42:55.430274+00:00",
+  "status": "registered_before_GPU_preparation",
+  "purpose": "Validate real removal of EAMPA/NMDA and IGABA recurrent transmission against original full2000-neuron on dynamics, then measure label-free responsiveness over a symmetric input-drive range. Mandatory contribution audit; not a human-fitting result or proof of recurrence necessity.",
+  "CPU_independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\true_recurrence_ablation_CPU_review_01\\review.json",
+    "sha256": "f270dc59121b7ed50cd0eac28f3f5f8451235cfabb2795e1c444132f3e2b3e5d"
+  },
+  "CPU_producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\true_recurrence_ablation_CPU_01\\report.json",
+    "sha256": "bfdfef4dbf63d6dad646c9b6f19214b750bf5a95eac0f16a00ed014eb27d8f62"
+  },
+  "source_sha256": {
+    "decision/recurrence_ablation.py": "e9022c87b9ac9294ae9ed44b3c0ef6cf095131c0e4375f79f7b425324d1a85fb",
+    "decision/recurrence_ablation_graph.py": "bf8721bc36663f19420e9fb46963cad085052f0a9cfd90eaebe1481c3e3d68e1",
+    "decision/recurrence_ablation_validation.py": "47a380726f3eea1d1cca3df560028ddc577f853f323910a325698ee9a1b5e57f",
+    "behavioral/research/recurrence_nominal.py": "2ccdf84fe1092a3202a2e6f626d5f37c4597e2edab70fa412879a4ba36e8d984",
+    "tools/recurrence_nominal_source.py": "fc986859158dae52f6890335b3176a3af23b5aa3fe4d02926a50d3c639307649",
+    "tools/recurrence_canary_sources.py": "27ae675bcfb5641d955b5047b3290f531c887624c66d36058ce4fc202a8f2f68",
+    "tools/build_recurrence_nominal_jobs.py": "4e86e44a5f7f7d524df046eecdacc30b68156dac9f52642e7bc7d3b08c6c4342",
+    "tools/collect_recurrence_nominal.py": "a53cc8012eea7d6ef094e3f4d150ec9fb902738250653997624fcb24d70819cf",
+    "tools/monitor_recurrence_nominal.py": "40510632bb3776d6804bf5b9129be1dad77fd0656c72eaa02651af94dd774a5a",
+    "tools/recurrence_execution.py": "3c1217ea19d3d35ab62079678befd7e983e42bcd088fb0a792db629f704217f1"
+  },
+  "accounts": {
+    "3class": {
+      "account": "yasharrs",
+      "profile": "yasharrs"
+    },
+    "4class": {
+      "account": "yasharrshahir",
+      "profile": "personal"
+    }
+  },
+  "full_neurons_per_replica": 2000,
+  "replicas_per_device": 20,
+  "devices_per_task": 2,
+  "dt_ms": 0.1,
+  "method": "euler",
+  "precision": "float64",
+  "native_seed": 1729,
+  "input_window_ms": [
+    50,
+    1050
+  ],
+  "simulation_ms": 3000,
+  "arms": [
+    "recurrent_E=1,I=1",
+    "recurrent_E=0,I=0"
+  ],
+  "nominal_gains": [
+    1.0,
+    4.0,
+    16.0,
+    64.0
+  ],
+  "nominal_contrast": 0.256,
+  "maximum_nominal_Hz": 3215.36,
+  "native_nominal_paths_per_task": 200,
+  "total_new_nominal_paths": 400,
+  "old_anchor_replays_not_new_data": true,
+  "new_image_paths": 0,
+  "new_human_fits": 0,
+  "source_has_raw_humans": false,
+  "source_has_SNN_weights": false,
+  "primary_readout": {
+    "threshold_hz": 20,
+    "causal_ms": 50,
+    "dwell_ms": 50,
+    "gate_K3": 0.25,
+    "gate_K4": 0
+  },
+  "failures_preserved_without_technical_retry_for_scientific_failure": true,
+  "future_requirement": "Same-ownTRAIN optimized on/off and simpler controls, matched empirical reporter freedom, source/subject validation and uncertainty required before a contribution claim. Untuned silence is not proof of necessity.",
+  "GPU_platform_watchdog_seconds": 43200,
+  "software_contractual_cap_seconds": null,
+  "save_reserve_seconds": 300,
+  "prior_GPU_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\account_costs_after_nmda_fulltrain_01.json",
+    "sha256": "3e9a6927471a10504aad3c978e58cb16880b6f10cad07c9c1c2fef291fd48fe3"
+  },
+  "prior_local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\nmda_fullTRAIN_finalization_costs_01.json",
+    "sha256": "59e69f1050e7d10662c3b0877f13c78c3c8e548eca191e064a392024d6b3cf1e"
+  },
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}
