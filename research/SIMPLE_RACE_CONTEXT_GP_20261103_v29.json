@@ -1,0 +1,88 @@
+{
+  "schema": "prospective_same_input_counter_context_GP_v29",
+  "registered_at": "2026-11-03T03:01:30.042704+00:00",
+  "source_sha256": {
+    "tools/propose_simple_race_contexts.py": "f04b3ee044ac2b8b2f23f1cd230465bde9d4576bdc61b618a2909a0a96441292",
+    "behavioral/research/counter_context_gp.py": "3389b3be77cd5588d9e95d31eaa42edbb0062b23f3129ca721d17e2b1d1cdd18",
+    "behavioral/research/wang_bo_search.py": "ab2350c43a5f4bc5707419df56ad8a0a5df31e572d6de6f7de518c4e10ebf7ad",
+    "behavioral/research/wang_bo_search_v2.py": "ccedf165633f297c8b75134a2fddaef7a5bf6b092c9567d7989b1fd7154dab15",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246",
+    "tools/simple_race_observer_inputs.py": "f189e2b5209a26db9fee933e87e219c7f4935141fb1b1792876eb77b71a956a8"
+  },
+  "counter_observer_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SIMPLE_TEMPORAL_RACE_OBSERVERS_20261103_v29.json",
+    "sha256": "d3457a37a48fed8f9f26b41c1f394c57d706ac0407c4a72102cddc92fba0c9d3"
+  },
+  "counter_observer_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_observers_01\\outer_ledger.json",
+    "sha256": "8effe455be06a7836d9791986cfc48aa182b3d9c6bf1aa42a3ab81150706d776"
+  },
+  "counter_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_observers_TRAIN_review_02\\TRAIN_verification.json",
+    "sha256": "91fd94ed2dda5379f09b8796aa91e5ef7422d0a2e4d8d341d6731c15df32faab"
+  },
+  "reference_observer_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_reference_observers_01\\outer_ledger.json",
+    "sha256": "d923edbb1a8fe37cb8f9aa308e2cc7eaf7a93e9f19dc4fa58ba5b4e10d1fb8eb"
+  },
+  "reference_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_reference_observers_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "b62d9b6b9d45ffc73794850fb69411fa881e6584e84a642ebc6bea1a3dcd33ba"
+  },
+  "demonstrated_no_feasible_counter": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\initial_behavioral_TRAIN_choice_guards_01.json",
+    "sha256": "3dbff56e19ce3e4cb79fd23a79aa735b2bf36ba787742323d5587aec224a3301"
+  },
+  "scope": "One proposal in each original ownTRAIN context/task;3counterparameters,8actualoutcomeindependentinitialcounterpoints. Actual Wang reference supplies only fixed fair choice thresholds, never a fake counter GP observation.",
+  "objective": "Unchanged Goal29 choice/meanDT/meanRT/meanC with original200ownTRAINhuman-human margins; only converged complete reporter gets J.",
+  "constraints": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "constraint_direction": "Counter raw ownTRAIN discrepancy/rate <= matching cached referenceR3; all equalities retain original1e-12 numeric guard.",
+  "acquisition": "If no actually feasible measured counter: maximize product of marginal GP constraint probabilities x observer-support probability; no invented EI incumbent. Then same64point noisyEI when feasiblecounterexists.4096Sobol3Dseed0.",
+  "primary_source": {
+    "title": "Bayesian Optimization with Unknown Constraints",
+    "authors": "Gelbart, Snoek, Adams",
+    "year": 2014,
+    "url": "https://arxiv.org/pdf/1403.5607",
+    "section": "3.2, Eq9",
+    "relation": "Feasibility-first acquisition principle only. Our empirical-BayesMLE kernels, product approximation and conditionalR3variance are explicit; not a fullMCMC/entropy-search reproduction."
+  },
+  "history": "Use only this ownTRAIN human target, samecontext counter maps and actual counter choices. No foreign adaptive proposals/labels or reference-model parameters in the counter GP.",
+  "observation_noise": "Delete repeat0/1/2 with lockedR3reporter. Constraint differences use correspondingly indexed reference repeats with distinctRNGalgorithm; this is not bit-identicalCRN or fullmodeluncertainty.",
+  "failed_reporter": "Actual counter choices still inform choice constraints; no jointobjective for failed/missing report support. No fitretry or surrogate score substitution.",
+  "parameter_order": [
+    "log2_gain_relative",
+    "contrast",
+    "log2_actual_integer_bound"
+  ],
+  "bounds": [
+    [
+      -2.0,
+      1.0
+    ],
+    [
+      0.0625,
+      1.0
+    ],
+    [
+      0.0,
+      7.0
+    ]
+  ],
+  "integer_bound": "Canonicalize log2(round(2**z)) before kernel and duplicate exclusion.",
+  "maximum_new_logical_points": 20,
+  "local_numerical_cap_seconds": null,
+  "maximum_single_thread_fitters": 2,
+  "held_evaluation_performed": false,
+  "actual_new_counter_paths": 0,
+  "new_Wang_paths": 0,
+  "remote_submissions": 0,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}

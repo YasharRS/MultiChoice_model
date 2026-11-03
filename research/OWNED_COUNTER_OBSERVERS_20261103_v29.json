@@ -1,0 +1,104 @@
+{
+  "schema": "prospective_owned_counter_ownTRAIN_reporting_v29",
+  "registered_at": "2026-11-03T03:07:10.875630+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+    "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+  },
+  "observation_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_OBSERVER_SCORE_20261103_v29.json",
+    "sha256": "79ab6a7b27d49e21b0ffc70948d5ae5ea33e41af786ad7e88c5056e66e03b0f9"
+  },
+  "counter_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_initial_01\\manifest.json",
+    "sha256": "371255e1aa3c34da38fa5887c903a72df5a57db27664ee42dd2d9e706f6fc98a"
+  },
+  "counter_bank_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_initial_review_03.json",
+    "sha256": "f8202a488fc50531b0bc97010be39cd2747a3138f6abfcb318f7a464cb910aaf"
+  },
+  "source_sha256": {
+    "tools/fit_owned_counter_observers.py": "e54235bf158187add4fa2fa73133fee816e43d96127de5484a86b469674242f7",
+    "tools/review_owned_counter_observers.py": "a074c18c5c82685af38b9b475005f5eaa40efb36e1eb8efb89581590b8a3c2cc",
+    "tools/owned_counter_observer_inputs.py": "e15394e0388b4174137bbec512fa425a6684bc5351ca68c9114e59956990036d",
+    "tools/observer_replay_roundoff.py": "c6e3561a2761cfb0c7dd09ff7b9e57d111bd5eecb854c2c4a8e7eed7d901bb5f",
+    "behavioral/research/wang_bo_observation.py": "48c5124208cd59d2284bc91f1c658ccd0ea47e60ba497e7d15fff3b839075423",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/research/pooled_confidence_support.py": "de247a0e38d5198701d00d7dba7a839c87cdd2160f8699f18c9e845426d9c2ab",
+    "behavioral/pilot/observation.py": "e7d7645634d473482e4e61bf6068f454fb1b079ff3a3e31dc21bcdc1d18b1b42"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "objective": {
+    "choice": "mean(JSD/original_TRAIN_margin,accuracyMAE/original_TRAIN_margin)",
+    "time": "mean(arithmeticDT_MAE/original_TRAIN_margin,arithmeticRT_MAE/original_TRAIN_margin)",
+    "confidence": "arithmeticConfidence_MAE/original_TRAIN_margin",
+    "joint": "(choice+time+confidence)/3",
+    "weights_frozen_before_new_outcomes": true,
+    "old_joint_scores_not_comparable": true,
+    "acceptance_of_all_five_endpoints_unchanged": true,
+    "joint_with_adapter_penalty": "BaseJ+preregistered complexity penalty only while the adapter block is active; never mix penalized and unpenalized GP histories."
+  },
+  "primary_confidence": "parametric",
+  "secondary_confidence": "histogram",
+  "same_seven_parameter_observer": true,
+  "per_fit_watchdog_seconds": {
+    "histogram": 10.0,
+    "parametric": 120.0
+  },
+  "confidence_max_nfev": 2000,
+  "max_processes": 2,
+  "threads_per_process": 1,
+  "local_numerical_total_cap_seconds": null,
+  "counter_readout": "Positive K-independent Bernoulli counts, first bound crossing. This is not neural firing, Wang, or physiological DT. Counter gap uses its explicit causal50msrate and the same empirical report mapping.",
+  "fairness": "Same visual evidence/pilot identities/folds/original TRAIN margins/report freedom. Initial counter settings require subsequent owncontext tuning and locked held comparison before Wang added-value claims. Counter noise is not bit-identical to CUDA.",
+  "missing_support": "No fake response/time/confidence; missing observed groups or failed calibration have no valid objective.",
+  "candidate_scope": "Only matching owncontext newlogicalcounter plus byteexact8commoninitial maps; no ownTRAIN leakage from another context; no rawhuman/held data in counter generation.",
+  "prior_local_ledgers": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_observers_closure_01.json",
+      "sha256": "28c2e5ebf063f011c388b4e3ea2d26d6ff5aabe0c3a7f81c2f3c449f9f2aa337"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_counter_context_GP_01\\proposals.json",
+      "sha256": "cf3a989a72b4449b907b4404a2fe3e8698586f22b0faa2ed86129e938695164a"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_counter_adaptive_measurements_review_01.json",
+      "sha256": "79933b8cff879af14e9f6e8ffe370da0495966ff21437afa3450f0bc62ae6215"
+    }
+  ],
+  "forecast_local_bytes": 104857600,
+  "save_reserve_bytes": 536870912,
+  "full_native_Wang": false,
+  "new_Wang_paths": 0,
+  "raw_human_uploaded": false,
+  "held_evaluation_performed": false,
+  "Wang_added_value_established": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "original_observer_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SIMPLE_TEMPORAL_RACE_OBSERVERS_20261103_v29.json",
+    "sha256": "d3457a37a48fed8f9f26b41c1f394c57d706ac0407c4a72102cddc92fba0c9d3"
+  },
+  "initial_observer_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_observers_01\\outer_ledger.json",
+    "sha256": "8effe455be06a7836d9791986cfc48aa182b3d9c6bf1aa42a3ab81150706d776"
+  },
+  "initial_observer_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_temporal_race_observers_TRAIN_review_02\\TRAIN_verification.json",
+    "sha256": "91fd94ed2dda5379f09b8796aa91e5ef7422d0a2e4d8d341d6731c15df32faab"
+  },
+  "adaptive_counter_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_counter_adaptive_measurements_01\\manifest.json",
+    "sha256": "928cc731cfee6570f4ddd28b269ddea2d014c780dbba4a21b46b07b81e92982a"
+  },
+  "adaptive_counter_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\simple_counter_adaptive_measurements_review_01.json",
+    "sha256": "79933b8cff879af14e9f6e8ffe370da0495966ff21437afa3450f0bc62ae6215"
+  },
+  "actual_counter_paths": 7380,
+  "maximum_new_report_models": 20
+}
