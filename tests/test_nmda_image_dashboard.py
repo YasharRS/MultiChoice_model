@@ -29,3 +29,21 @@ def test_native_image_rows_do_not_claim_measured_GPU_or_human_fit(tmp_path,monke
     view=attach(dict(rows=[value],controller=None),tmp_path,lambda files:{})
     assert 'human fit unverified' in view['context']['research_stage']['name']
     assert view['context']['research_stage']['human_goal_complete'] is False
+
+
+def test_full_TRAIN_confirmation_has_distinct_role_and_no_live_GPU_inference(tmp_path,monkeypatch):
+    monkeypatch.setattr('tools.watch_research.retained_lines',lambda entry:[])
+    monkeypatch.setattr('tools.wang_bo_dashboard.current',lambda root:dict(run_id='confirmation'))
+    job=dict(job='confirmation-test',account='yasharrs',tasks=['3class'],n_choices=3,
+        kernel_slug='yasharrs/confirmation-test',run_id='confirmation',
+        current_NMDA_train_confirmation_v29=True,current_NMDA_area_image_v29=False,
+        native_plan=dict(coverage=dict(native_data_paths=570)))
+    entry=dict(job=job,saved=dict(version_number=1,ref=job['kernel_slug'],status='RUNNING'),
+               state_path=tmp_path/'deployment.json')
+    row=dict(job=job['job'],account='yasharrs',version=1,status='RUNNING',lines=[])
+    value=enrich(row,entry,datetime.now(timezone.utc))
+    assert current_wang_bo(job) and not value['gpu_fresh']
+    assert '570 new R3 paths' in value['role'] and 'not held/final fit' in value['role']
+    view=attach(dict(rows=[value],controller=None),tmp_path,lambda files:{})
+    assert 'full ownTRAIN paired NMDA100/75 confirmation' in view['context']['research_stage']['name']
+    assert view['context']['research_stage']['human_goal_complete'] is False

@@ -55,4 +55,5 @@ def progress_rows(proof):
         calibrations_total=1, calibrations_complete=1, reused_reference_maps=1,
         fit_complete=True, independent_review_verified=True, full_context_coverage=False,
         full_human_fit_acceptance_met=False, process_liveness_verified=False,
-        new_native_paths=1725, full_model_or_R10_promotion=False)]
+        new_native_paths=405, reused_reference_paths=405, complete_prior_block_paths=1725,
+        full_model_or_R10_promotion=False)]

@@ -1,0 +1,91 @@
+{
+  "schema": "prospective_full_ownTRAIN_NMDA_choice_and_matched_observer_policy_v29",
+  "recorded_at": "2026-11-03T17:51:17.174389+00:00",
+  "status": "prepared_not_scored_or_fitted",
+  "design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NMDA_FULL_TRAIN_CONFIRMATION_20261103_v29.json",
+    "sha256": "dc04a9cd57e57412f88df9020d8ccc5fd8be54cc1c1d9e64f627547fe4e6a884"
+  },
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-nmda-fulltrain-20261103t173607z\\jobs_manifest.json",
+    "sha256": "5670afd4d5de089cba119780c985a2555fcbebded417bc23f2b6a692a04fb079"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "expected_native_bank_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-nmda-fulltrain-20261103t173607z\\full_TRAIN_verified_01\\comparison.json",
+  "source_sha256": {
+    "tools/screen_nmda_full_TRAIN_choices.py": "8068c8ecb7740d76e429158f0a4616b3a818af334877494acde40e9ea6412a43",
+    "tools/review_nmda_full_TRAIN_choices.py": "b61747c4b39c4bee2c5f0bfd0bffdf2fc96520aee9d1f81a58c29fd5593f2cef",
+    "tools/fit_nmda_full_TRAIN_observers.py": "3921bd6cfc0131a8411702965dd3e8d2327a971f55db9e30953fa37c434093ad",
+    "tools/review_nmda_full_TRAIN_observers.py": "0dec15c756623e79ed231e35930c9e8a0f8e2228ccf1e8ad18d0ab75d5ac9ada",
+    "tools/assemble_nmda_full_TRAIN_confirmation.py": "e0df40ce65907775923cb11ef63c55e267dad8050ddf8ee23bc7789d1ddf2163",
+    "tools/preflight_nmda_train_confirmation.py": "7128c25701df33cdf3523f74aae94fdef6de1e2ca7b7e101c412fccf7de4d65e",
+    "tools/screen_nmda_charge_choices.py": "b0c6039d7e0d27b1900a7e56a4861c2cef70d4336b918eb95e87957231433e51",
+    "tools/review_native_aware_choices_repair01.py": "a157eeabfcd326108fa5f8ff9e14c6e8fcc11e9972277c92187d40100e1e1e81",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/pilot/observation.py": "e7d7645634d473482e4e61bf6068f454fb1b079ff3a3e31dc21bcdc1d18b1b42",
+    "behavioral/research/nmda_charge_reporting.py": "f68db5dd99454109de7a58f478fa5d6be9542bf1f1a2b4f65d8f633164d037b0",
+    "behavioral/research/mean_confidence_transfer.py": "54f39b0ea7aecb636be09a48fbee787a17819d1af5cb121dfb02e77d14d5bb37",
+    "tools/fit_time_scale_observers.py": "a7bd7db8d86e79d5f47af6ea068a0c18b6a5108e2bdb794ec2edde6d7c05c0fa",
+    "tools/review_wang_bo_observers.py": "c833240e144a8f7a8f128ea3ca9225d896f5301477d19c504116606ace47cc23",
+    "tools/review_mean_confidence_transfer.py": "f4402dbf47fe7d1d7030261faf8b1085911dd299c8c79f04b82ea5e94c185049"
+  },
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "comparisons": [
+    [
+      "K3_H75",
+      "K3_H100"
+    ]
+  ],
+  "context": "Originalsource0 fullownTRAIN:84sources/420images/all8400observations from20people, no held scoring; all10contexts/fullGoal still required",
+  "primary_confidence": "M1",
+  "confidence_contract": "Same bounded M1 gap-plus-neurallatency family for each pair, task-local coefficients only. K3 has earlier ownTRAIN family support; K4 is a newly preregistered equal-freedom control, not transferred K3 parameters or a held-selected family.",
+  "time_contract": "Same original two-free-coefficient mean-time LP, fixed ownTRAINmoment dispersions; neural time not humanDT/RT. RT-DT not identified physiologicalNDT.",
+  "secondary_confidence": [
+    "M0",
+    "histogram"
+  ],
+  "secondary_not_selected_by_held": true,
+  "candidate_fit_gate": "Independent all-published backup, full complementary native proof and cached+new2520-path union, then independent five nonworse choice guards before any reporting fit.",
+  "matched_native_support": "Bothpoints all420images x3actualstreams; 1710new +810cached nativepaths. Fresh matched full-support100/75 reporters, never reuse135-image pilot maps or R10 maps.",
+  "attempt_watchdogs_seconds": {
+    "histogram": 10,
+    "confidence": 120
+  },
+  "max_nfev": 2000,
+  "worker_watchdog_seconds": 1200,
+  "max_fit_processes": 2,
+  "threads_per_process": 1,
+  "local_total_numerical_ceiling": null,
+  "objective": "Original v29J and all separate original200TRAINhuman-human margins; no-image/reference faircontrols and conditionaltime/confidence checks remain required.",
+  "prior_local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\nmda_fulltrain_preparation_costs_01.json",
+    "sha256": "bdbc4f09967c8eaf2472d47e00ccd4fd0280d5c4fa0b2f4dffb53582ebcb6d1a"
+  },
+  "choice_math_tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\nmda_choice_math_tests_03.xml",
+    "sha256": "ab59cad8c963bba83df433fb3951ad17be89219c89ce2a4800547cade05a51b8"
+  },
+  "incomplete_fourcell_time_confidence_if_choices_fail": true,
+  "true_recurrence_ablation_still_required": true,
+  "best_replaced": false,
+  "new_human_fits": 0,
+  "held_human_outcomes_read": false,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false,
+  "cached_reference_reporter_reuse": false,
+  "full_source0_ownTRAIN_images": 420,
+  "full_source0_ownTRAIN_rows": 8400
+}
