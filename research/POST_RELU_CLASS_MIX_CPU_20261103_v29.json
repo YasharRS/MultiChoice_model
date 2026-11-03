@@ -1,0 +1,78 @@
+{
+  "schema": "prospective_K4_ownTRAIN_post_ReLU_low_parameter_bridge_pilot_v29",
+  "registered_at": "2026-11-03T19:22:05.102220+00:00",
+  "status": "registered_before_numerical_fit",
+  "purpose": "Failure-directed connector control after repeated K4 native parameter negatives and missing human Pear-to-Cup choices. Learn one static nonnegative row-stochastic4x4 matrix after the frozen visual-head ReLU, not another high-dimensional RFF head.",
+  "TRAIN_trigger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NMDA_K4_BIAS_REVIEW_20261103_v29.json",
+    "sha256": "ffe3515ab3a96b6312304116d9451f71a6fedae0a8e7ddde736c2b1f55ee8979"
+  },
+  "earlier_closed_evidence_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_EVIDENCE_DEFICITS_RESULT_20261103_v29.json",
+    "sha256": "b44cddc85a5fd57f22a929269a5f8b550f3266548f733c0f4bb6054c158d9350"
+  },
+  "feature_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\4class\\worker_plan.json",
+    "sha256": "dd5525376303dbf1a0ccf45d0d90405f08bcf45b02b112e5036251911025e604"
+  },
+  "fixed_case_identity": {
+    "task": "4class",
+    "classes": [
+      "car",
+      "cow",
+      "cup",
+      "pear"
+    ],
+    "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+    "checkpoint_metadata_sha256": "cd709aa28454255c89f0d98d3398ba3ea30de870204e3de05bc95a051da97d6c",
+    "parameter_sha256": "df8096ac5974d5ee28740a47d879b0a25129a8e6526819ffbdc592f1600c2b1b",
+    "profile": "gray_background",
+    "model_settings": {
+      "conv1_t": 5.0,
+      "conv2_t": 5.0,
+      "conv3_t": 2.0
+    },
+    "channel_threshold_sha256": "28df293fdd3fae95fcbc226fb882db6e533bc8b272446409626db0c0a7e6c210",
+    "activation_sha256": "d143fcb9806fe7d400f166c154051544cf743bd691fdc700c640167f5c4666e2"
+  },
+  "fixed_visual_mapping": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\4class_portable\\evidence_inputs\\mapping.npz",
+    "sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+  },
+  "fixed_scale95": 1.1304641207245285,
+  "context": "source_0",
+  "human_TRAIN_rows": 11200,
+  "original_inner_groups": 3,
+  "alphas": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "minimum_inner_improvement": 0.05,
+  "attempt_seconds": 30.0,
+  "KKT_tolerance": 1e-05,
+  "row_feasibility_tolerance": 1e-09,
+  "solver": "SLSQP analytic gradient; convex fractional-choice CE plus alpha Frobenius squared distance to identity",
+  "free_bridge_parameters": 12,
+  "full_M_entries": 16,
+  "scale_identifiability": "Nonnegative rows sum1, a global model constraint; no per-image or per-noise rate normalization",
+  "initializer": ".99I+.01/K, start guard also compares exact identity loss",
+  "selection": "Every inner cell must converge with KKT/feasibility/no-worse guard; select ownTRAIN inner validation CE, ties strongeralpha. Pilot only; source/subject validation still incomplete.",
+  "raw_Wang_interface": "e_nonnegative(t) @ M; original gain,contrast,30bins,TRAINq95 andSNN unchanged. CPU probability fractions are only a loss/diagnostic.",
+  "zero_and_causality_required": true,
+  "supervision": "Human ownTRAIN fractional choices, explicitly numerical; this is not STDP/R-STDP learning.",
+  "no_claim_of_native_human_fit": true,
+  "no_held_outcomes": true,
+  "no_SNN_retraining": true,
+  "no_Wang_simulation": true,
+  "output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\K4_class_mix_CPU_pilot_01",
+  "source_sha256": {
+    "behavioral/research/class_mix_bridge.py": "1f1937b3de7e1603394160104857718b55be573ca9954b636c3f6aaf1e9e3b39",
+    "tools/fit_class_mix_bridge.py": "2c5a0bfedd216362853e7cae41d2493ea2195cd4d8907f57f1790de21e35f545"
+  },
+  "later_requirements": "Independent scalar/KKT/count/partition review before native proposal; actual fullWang paired streams and all original choice guards before matched time/confidence fitting. A CPU decoder gain is not a neural/human-fit result. Other4source+5subject contexts and finalidentity/R10 remain required.",
+  "best_replaced": false,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}

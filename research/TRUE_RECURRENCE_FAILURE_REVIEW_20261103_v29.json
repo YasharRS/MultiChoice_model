@@ -1,0 +1,50 @@
+{
+  "schema": "cause_verified_recurrence_case_sensitive_transport_failure_v29",
+  "status": "verified_technical_failure_preserved",
+  "recorded_at": "2026-11-03T18:59:19.613210+00:00",
+  "terminal_state": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-canary-20261103t184255z\\terminal_deployment_01.json",
+    "sha256": "d007c544bdb5c0cff5837daf29e53579ff8b08ebb43ab730420b49053a1b1511"
+  },
+  "all_published_rehash": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-canary-20261103t184255z\\all_published_failure_rehash_01.json",
+    "sha256": "e137c0fac60436f834590626dd2bc9d2323e61cb86d3df07dd087dfef6b42863"
+  },
+  "gate_logs": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-canary-20261103t184255z\\artifact_backups\\wang-recur-3c\\116d8e2c0acc\\v1\\gate-c05a429d852500.log",
+      "sha256": "c2713c73c6a7a4e1faa21cb34fbeda87df6efb3f82a241cb9058881e8e32e848"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-canary-20261103t184255z\\artifact_backups\\wang-recur-3c\\116d8e2c0acc\\v1\\gate-e7369a0c578ad6.log",
+      "sha256": "c2713c73c6a7a4e1faa21cb34fbeda87df6efb3f82a241cb9058881e8e32e848"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-canary-20261103t184255z\\artifact_backups\\wang-recur-4c\\ba3c88d6b229\\v1\\gate-ed452939ce5a60.log",
+      "sha256": "c2713c73c6a7a4e1faa21cb34fbeda87df6efb3f82a241cb9058881e8e32e848"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-canary-20261103t184255z\\artifact_backups\\wang-recur-4c\\ba3c88d6b229\\v1\\gate-54e2999d2f300d.log",
+      "sha256": "c2713c73c6a7a4e1faa21cb34fbeda87df6efb3f82a241cb9058881e8e32e848"
+    }
+  ],
+  "root_cause": "Brian2CPP creates variable-array filenames preserving fit_recurrent_E/I capital letters; Brian2CUDA1.0b1 lowercases the whole value/path argument. Linux attempts to read nonexistent lowercase filenames and leaves default switch values. Parameter-array I/O failed before the native nominal experiment.",
+  "official_primary_source": "https://raw.githubusercontent.com/brian-team/brian2cuda/v1.0b1/brian2cuda/templates/objects.cu",
+  "local_library_template": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\wang_runtime\\Lib\\site-packages\\brian2cuda\\templates\\objects.cu",
+    "sha256": "0595524229d48b3b78f34175bab47fd8a587451e4f3130db92c4bde6053d6697"
+  },
+  "runtime_CUDA_available": true,
+  "actual_T4_devices_per_task": 2,
+  "valid_neural_image_paths": 0,
+  "valid_nominal_paths": 0,
+  "new_human_fits": 0,
+  "unpublished_failure_arrays_limitation": "Failed CUDA transient arrays remained in /kaggle/temp and were not exposed as published outputs. All published code, CPU fixtures and logs are preserved; no parity success inferred.",
+  "proposed_repair": "Keep every neuron equation, model variable name, parameter and CPU proof unchanged. Serialize dimension-checked run-argument arrays to lowercase relative filenames and preserve original variable names on the command line; retain raw failed gate artifacts on future failures.",
+  "technical_retry_authorized": true,
+  "scientific_negative_retry": false,
+  "protected_best_replaced": false,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}

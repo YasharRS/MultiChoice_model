@@ -1,0 +1,131 @@
+{
+  "schema": "cause_verified_recurrence_argument_IO_corrective_canary_v29",
+  "registered_at": "2026-11-03T19:07:53.228271+00:00",
+  "status": "technical_repair_registered_before_GPU_retry",
+  "purpose": "Validate real removal of EAMPA/NMDA and IGABA recurrent transmission against original full2000-neuron on dynamics, then measure label-free responsiveness over a symmetric input-drive range. Mandatory contribution audit; not a human-fitting result or proof of recurrence necessity.",
+  "CPU_independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\true_recurrence_ablation_CPU_review_01\\review.json",
+    "sha256": "f270dc59121b7ed50cd0eac28f3f5f8451235cfabb2795e1c444132f3e2b3e5d"
+  },
+  "CPU_producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\true_recurrence_ablation_CPU_01\\report.json",
+    "sha256": "bfdfef4dbf63d6dad646c9b6f19214b750bf5a95eac0f16a00ed014eb27d8f62"
+  },
+  "source_sha256": {
+    "decision/standalone_arguments.py": "723084895f16dd5cc3717a5776cdc40d116311c7a156b70a9055ca97feadc332",
+    "decision/standalone_argument_readback.py": "1ae75e79c963183fc366a3d6f2c30084db8c875f0851aadf6957e689f5069363",
+    "decision/recurrence_ablation_validation_iofix.py": "91eca66f44ec33b089c973e443d966f7ce7923fc27198f591370d8032671274d",
+    "behavioral/research/recurrence_nominal_iofix.py": "29450c774041353b88b85450196cc15e59887287c05e7ca4b2988cf59a3830cf",
+    "tools/recurrence_argument_repair_sources.py": "24523454a587c60d8eebdcb7a2e270b0beaba6938fccba114df21af8459c7002",
+    "tools/build_recurrence_nominal_iofix_jobs.py": "685ec813f58d476f0c5af1088d7ed7ef5555e0b656f1c7b8c9fbfe96b3b7e6c7",
+    "tools/collect_recurrence_nominal_iofix.py": "4b04b8c970b7fceda39528540def4f00c676520730986b23555daacafbad98a4",
+    "tools/monitor_recurrence_nominal_iofix.py": "c47f5d44edf5e51b5371d8bb6fe5343e11e021224afbed21c0b535bd6c159800",
+    "tools/review_standalone_readback.py": "069bd586b2421d3f9ac00bbef6fb1eda90ad81e23e96cefbbbd64c6e334bcb86",
+    "tools/recurrence_execution_iofix.py": "b06552be77b5d00faae0949bb7af86034f5b958d80660d34ae35a36cb254b83a"
+  },
+  "accounts": {
+    "3class": {
+      "account": "yasharrs",
+      "profile": "yasharrs"
+    },
+    "4class": {
+      "account": "yasharrshahir",
+      "profile": "personal"
+    }
+  },
+  "full_neurons_per_replica": 2000,
+  "replicas_per_device": 20,
+  "devices_per_task": 2,
+  "dt_ms": 0.1,
+  "method": "euler",
+  "precision": "float64",
+  "native_seed": 1729,
+  "input_window_ms": [
+    50,
+    1050
+  ],
+  "simulation_ms": 3000,
+  "arms": [
+    "recurrent_E=1,I=1",
+    "recurrent_E=0,I=0"
+  ],
+  "nominal_gains": [
+    1.0,
+    4.0,
+    16.0,
+    64.0
+  ],
+  "nominal_contrast": 0.256,
+  "maximum_nominal_Hz": 3215.36,
+  "native_nominal_paths_per_task": 200,
+  "total_new_nominal_paths": 400,
+  "old_anchor_replays_not_new_data": true,
+  "new_image_paths": 0,
+  "new_human_fits": 0,
+  "source_has_raw_humans": false,
+  "source_has_SNN_weights": false,
+  "primary_readout": {
+    "threshold_hz": 20,
+    "causal_ms": 50,
+    "dwell_ms": 50,
+    "gate_K3": 0.25,
+    "gate_K4": 0
+  },
+  "failures_preserved_without_technical_retry_for_scientific_failure": true,
+  "future_requirement": "Same-ownTRAIN optimized on/off and simpler controls, matched empirical reporter freedom, source/subject validation and uncertainty required before a contribution claim. Untuned silence is not proof of necessity.",
+  "GPU_platform_watchdog_seconds": 43200,
+  "software_contractual_cap_seconds": null,
+  "save_reserve_seconds": 300,
+  "prior_GPU_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\account_costs_after_recurrence_failure_01.json",
+    "sha256": "f5945fc5a5b066725846c3ec8bbb1adf15a0974e75ab60d88f1a6f3cdf4331e7"
+  },
+  "prior_local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\nmda_fullTRAIN_finalization_costs_01.json",
+    "sha256": "59e69f1050e7d10662c3b0877f13c78c3c8e548eca191e064a392024d6b3cf1e"
+  },
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false,
+  "previous_model_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\TRUE_RECURRENCE_NATIVE_CONTROL_20261103_v29.json",
+    "sha256": "25a914a5ed74e48e5b8c8b6cf35ec25dc4174b7ff79ddb7bf94dda234ebb8cc4"
+  },
+  "failure_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\TRUE_RECURRENCE_FAILURE_REVIEW_20261103_v29.json",
+    "sha256": "cae7a4aaf73ffd60bcbb76b90bebca5429a4522ce200255bdf1aecd4cceaa368"
+  },
+  "transport_frontend_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\recurrence_argument_IO_regression_01\\report.json",
+    "sha256": "c88aabae3aa775b4bd0a331b07ef8d5c1bad41ee19466a6d0d2e2d03c1fc8ae2"
+  },
+  "mock_readback_frontend": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\recurrence_IO_mock_readback_01\\report.json",
+    "sha256": "56f378dc0a94c4630b7a21b1c04dcb94c3e8ecdd2b1620c204552ab28b990445"
+  },
+  "original_physics_source_sha256": {
+    "tools/recurrence_ablation_graph_source.py": "d64f25fcf5f76a204bed449e1b9b1a36b0a7b6e4e34c984cf2c017e3ec964f94",
+    "decision/recurrence_ablation_graph.py": "bf8721bc36663f19420e9fb46963cad085052f0a9cfd90eaebe1481c3e3d68e1",
+    "decision/recurrence_ablation.py": "e9022c87b9ac9294ae9ed44b3c0ef6cf095131c0e4375f79f7b425324d1a85fb",
+    "tools/validate_recurrence_ablation_cpu.py": "35498bbfa139e7ad0d83f181b7be9988669f98abced2c1dcc6678a36590e5bec"
+  },
+  "unchanged_scientific_model": true,
+  "unchanged_control_plan": true,
+  "repair": "Only byte-identical argument transport filenames and preserved runtime readback/failure artifacts. Original graph and variable names,14CPU cases,400nominal paths,readout and physical parameters unchanged.",
+  "dependencies": {
+    "brian2": "2.10.1",
+    "brian2cuda": "1.0b1",
+    "filelock": "3.20.0"
+  },
+  "technical_retry_authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EXECUTION_RETRY_AUTHORIZATION_20261102.json",
+    "sha256": "a78c23e0b71aaa23aa42b77a6f8780d5e1dae6ff30f4c74bf5092246b241d0cb"
+  },
+  "preparation_bookkeeping_erratum": {
+    "previous_declaration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\recurrence_IO_preparation_bookkeeping_01\\TRUE_RECURRENCE_ARGUMENT_REPAIR_20261103_v29.json",
+      "sha256": "9839e3d7bb4c8181474bd85c5e70ec7d5916ed0cea6dc58073acb11dc8f48f21"
+    },
+    "reason": "Bind the job to the latest ledger including both failed canaries, rather than the earlier inherited ledger. Before any new source preparation/submission; no model/input/acceptance change."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "sealed_K4_ownTRAIN_post_ReLU_class_mix_CPU_result_v29",
+  "recorded_at": "2026-11-03T19:26:17.649052+00:00",
+  "status": "verified_numerics_mixed_CPU_diagnostics_native_effect_unknown",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POST_RELU_CLASS_MIX_CPU_20261103_v29.json",
+    "sha256": "415261bf4c490c26a342fde1aa9a07e175ca249553b7567e12b5eecd6d0f948b"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\K4_class_mix_CPU_pilot_01\\result.json",
+    "sha256": "eab9a405b1b2e8550f712afedaf2a1c6ae9977e104ead408865f6811674dcbc4"
+  },
+  "independent_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\K4_class_mix_CPU_TRAIN_review_01.json",
+    "sha256": "66360270684c05659ba1cbdc32728a6ff50acdb9eabc0ba16f6e27e05f5ae3c1"
+  },
+  "independent_reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_class_mix_bridge.py",
+    "sha256": "5cf5f5f1d6e274ab38b017ef57b0f579684bf2ed363b9cf2d9676d46c42492d1"
+  },
+  "task": "4class",
+  "context": "source_0",
+  "people": 20,
+  "human_TRAIN_rows": 11200,
+  "inner_source_folds": 3,
+  "accepted_inner_fits": 9,
+  "accepted_final_fits": 1,
+  "selected_alpha": 0.01,
+  "reference_inner_crossentropy": 1.440796495137845,
+  "selected_inner_crossentropy": 0.6964634604528953,
+  "relative_inner_crossentropy_reduction": 0.5166121913794197,
+  "diagnostic_only": {
+    "original": {
+      "choice_jsd": 0.03285013676216344,
+      "accuracy_mae": 0.07633435178107663,
+      "argmax_balanced_accuracy": 0.9446428571428571,
+      "recall": [
+        0.9214285714285714,
+        0.9357142857142857,
+        0.95,
+        0.9714285714285713
+      ]
+    },
+    "mixed": {
+      "choice_jsd": 0.02465889159609984,
+      "accuracy_mae": 0.10564761883784199,
+      "argmax_balanced_accuracy": 0.9392857142857143,
+      "recall": [
+        0.9285714285714286,
+        0.9142857142857143,
+        0.95,
+        0.9642857142857142
+      ]
+    }
+  },
+  "interpretation": "The registered CE proposal gate passed; full ownTRAIN CPU distribution error improves while accuracy-pattern error worsens. This is not an accepted native model or held validation. No relaxation of native choice/bias/omission guards.",
+  "connector": "12-free-parameter nonnegative4x4 row-stochastic global matrix, post-ReLU e(t)@M",
+  "total_activity_preserved": true,
+  "no_image_specific_normalization": true,
+  "supervision": "Explicit human ownTRAIN fractional choices; numerical learning, not STDP/R-STDP",
+  "held_human_outcomes_used": false,
+  "SNN_retrained": false,
+  "Wang_simulated": false,
+  "new_human_time_confidence_fit": false,
+  "other_outer_contexts_completed": false,
+  "protected_incumbents": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\incumbent_registry_01.json",
+    "sha256": "743ec1fdb0542df14e4e2e3def265be5ee04c21f74813bf54037a32b27a2fc17"
+  },
+  "best_replaced": false,
+  "local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\class_mix_CPU_pilot_review_costs_01.json",
+    "sha256": "3567ad2c5fff5a49885036e8a138ee3d604a71fb6995508b9070f506a606b43b"
+  },
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false,
+  "next_action": "Preserve the mixed result. A preregistered paired full-Wang pilot and unchanged native choice guards are required before any promotion or observer fitting; complete the live recurrence technical gates without duplicate controllers."
+}
