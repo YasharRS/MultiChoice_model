@@ -48,7 +48,7 @@ def pick(entries):
 def related_rounds(round_id,root=ROOT):
     from tools.wang_bo_dashboard import current
     current_goal=current(root)
-    if current_goal.get('status')=='native_initial_points_RUNNING' and current_goal.get('run_id','').startswith(round_id+'-'):
+    if current_goal.get('project_definition_revision')==29 and current_goal.get('run_id','').startswith(round_id+'-'):
         return [round_id]
     """Only explicitly linked research phases share a view; unrelated jobs stay out."""
     try:

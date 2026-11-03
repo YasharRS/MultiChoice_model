@@ -1,0 +1,120 @@
+{
+  "schema": "prospective_simpler_temporal_Bernoulli_race_v29",
+  "registered_at": "2026-11-03T01:53:20.055320+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+    "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+  },
+  "added_value_design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_ADDED_VALUE_DESIGN_20261103_v29.json",
+    "sha256": "6b0b84716d16c3dbdd43f1d2bfa6da379a4b1dbaba6c7c9d4219cf7d2856cf22"
+  },
+  "observation_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_OBSERVER_SCORE_20261103_v29.json",
+    "sha256": "79ab6a7b27d49e21b0ffc70948d5ae5ea33e41af786ad7e88c5056e66e03b0f9"
+  },
+  "source_sha256": {
+    "tools/prepare_simple_race_control.py": "b059f015a08ee3830e958fac913ed6fb3cf8fc5feec1706ddb45160b2a23a608",
+    "behavioral/research/bernoulli_race.py": "4737441f871c2f67fb1a6368597bfe808e7d19f69af7fbad10422030fcbb74a2"
+  },
+  "mechanism": "K independent positive Bernoulli sensory counters; first common integer bound wins; explicit same-tick ties and no-hit timeouts. No leak/inhibition/recurrent state/background/forced answer.",
+  "exact_vs_approximate": "Geometric skips exactly simulate independent Bernoulli trials within each constant-rate bin on0.1msgrid. This is a custom simpler control, not full/reduced Wang or an exact LBA/LCA replication.",
+  "input": "Same frozen visual-only raw class evidence, static cleanvisualTRAINq95,30orderedbins and50–1050ms envelope. r=40*g*(c*e+(1-c)*mean(e))/q95 Hz; p=r*.0001; error if p>1, no clipping/image normalization.",
+  "parameter_order": [
+    "log2_gain_multiplier",
+    "contrast",
+    "log2_integer_count_bound"
+  ],
+  "bounds": [
+    [
+      -2.0,
+      1.0
+    ],
+    [
+      0.0625,
+      1.0
+    ],
+    [
+      0.0,
+      7.0
+    ]
+  ],
+  "initial_unit_points": [
+    [
+      0.8505854671820998,
+      0.9313660049811006,
+      0.36271759029477835
+    ],
+    [
+      0.05449758283793926,
+      0.4054376585409045,
+      0.8901321114972234
+    ],
+    [
+      0.334386482834816,
+      0.6108112847432494,
+      0.003953480161726475
+    ],
+    [
+      0.5071744853630662,
+      0.08585949707776308,
+      0.7423041788861156
+    ],
+    [
+      0.7228835877031088,
+      0.7442814642563462,
+      0.7925045574083924
+    ],
+    [
+      0.426797135733068,
+      0.2155452622100711,
+      0.4605280039831996
+    ],
+    [
+      0.207691446878016,
+      0.7996994620189071,
+      0.5907213157042861
+    ],
+    [
+      0.8804808780550957,
+      0.26998669374734163,
+      0.15718453843146563
+    ]
+  ],
+  "count_bound_rounding": "floor(2**log2bound+.5), integer1..128",
+  "initial_points": 8,
+  "initial_points_use_no_human_outcomes": true,
+  "fairness": "Same initial8point count plus next ownTRAIN adaptive comparison opportunity as Wang; original folds/masks/margins, same matched7parameter empirical reporting and no held selection. Report3counterparameters versus4Wang parameters and actual tuning cost; initial-control data alone are not a tuned comparison.",
+  "observer": "Use the unchanged parametric primary and histogram secondary observer; theta geometry/limits and3TRAINconfidence starts identical. No confidence means may hide failed choices.",
+  "confidence": "Chosen-minus-largest-other50mscounter event rate in Hz, rectified at0 to retain the original positive-gap observer; raw signed margin saved. Counter confidence is not biological neuron firing or calibrated human confidence.",
+  "clock": "Edges round(linspace(500,10500,31)) ticks; event at bin_start+geometric_wait-1. Unresolved counters at3s remain missing, not guessed.",
+  "sampling": "Same preselected12sources/class/all5noises and3reference repeat/slot assignments. CPU PCG64streams are paired across simpler-model candidates/images, not claimed bit-identical to CUDA input noise.",
+  "stream_seed": 2026110307,
+  "stream_generator": "numpy.PCG64 SeedSequence([seed,K]); saved full uniform template hash is authoritative",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1"
+  },
+  "qualification": "Exact p0/p1/tie/unit tests, binomial moment law, future-bin/replica/permutation isolation, bound-prefix invariance and strict Poisson/Bernoulli domain. Different counter bound is not subjected to a Wang-specific firing-rate control threshold.",
+  "target_scope": "Model-discrimination control for independent accumulators versus recurrence; predictive comparison does not by itself isolate a specific Wang connection. Separate true recurrence ablation is still required for a necessity claim.",
+  "primary_sources": [
+    {
+      "title": "Testing Multi-Alternative Decision Models with Non-Stationary Evidence",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3093747/",
+      "doi": "10.3389/fnins.2011.00063",
+      "relation": "Primary empirical comparison of race/diffusion/LCA with changing multi-alternative evidence; their Gaussian process differs from this explicit Bernoulli control."
+    },
+    {
+      "title": "The simplest complete model of choice response time: linear ballistic accumulation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18243170/",
+      "doi": "10.1016/j.cogpsych.2007.12.002",
+      "relation": "Independent-accumulator comparator motivation; no claim of implementing LBA."
+    }
+  ],
+  "raw_human_uploaded": false,
+  "new_SNN_or_connector_training": false,
+  "full_native_Wang": false,
+  "held_evaluation_performed": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
