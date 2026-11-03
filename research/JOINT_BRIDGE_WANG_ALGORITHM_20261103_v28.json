@@ -1,0 +1,77 @@
+{
+  "schema": "prospective_alternating_bridge_Wang_fitting_algorithm_v1",
+  "goal_revision": 28,
+  "status": "registered_design_not_jointly_fitted",
+  "user_question": "Can systematic training find Conv3 connections while optimizing Wang parameters?",
+  "answer_scope": "Yes: alternating constrained optimization; neither guaranteed global optimum nor already demonstrated human-fit acceptance.",
+  "primary_first_block": "Keep the visual-TRAIN-only reference connector fixed and measure the native Wang parameter block first. Preserve the previous human-TRAIN bridge as a separately labeled comparator.",
+  "model": {
+    "frozen_vision": "R-STDP Conv1-3 checkpoint, physical thresholds, preprocessing and first-event regional3x3 cumulative zero-anchored RFF features remain fixed.",
+    "evidence": "e(t)=ReLU(phi(t) W); no intercept; all30 ordered bins retained",
+    "sensory_rate": "r_k(t)=40*g*[mean(e(t))+c*(e_k(t)-mean(e(t)))]/q95_visual_TRAIN Hz",
+    "q95": "Keep the existing static clean-visual-TRAIN reference scale, never image/noise dependent.",
+    "neural_model": "Actual full2000-neuron Wang circuit per replica; native output used for every reported objective.",
+    "observation": "Matched empirical time/confidence maps calibrated within the same ownTRAIN partition for candidates and controls. Neural latency is not labeled human DT/RT."
+  },
+  "blocks": [
+    {
+      "order": 1,
+      "name": "Wang_with_fixed_connector",
+      "initial_dimensions": ["log2_gain_multiplier", "contrast", "w_plus", "inhibition_scale"],
+      "method": "Preregistered Sobol initialization followed by context-specific noise-aware constrained Gaussian-process Bayesian optimization.",
+      "expand": "Add scientifically motivated native parameters only with measured sensitivity and internal validation benefit."
+    },
+    {
+      "order": 2,
+      "name": "restricted_connector_with_fixed_Wang",
+      "activation": "Only after first-block review localizes a remaining evidence/link deficit; preregister the actual adapter rank, penalty and proposal method before new fits.",
+      "candidate_parameterization": "W_tilde=W0+U V^T with low rank, weights shared over time, no bias; reference-norm constraint removes the exact global W/gain scaling ambiguity.",
+      "global_norm_constraint": "W=norm_F(W0)*W_tilde/norm_F(W_tilde); reject a zero or nonfinite denominator. This is a single model-weight constraint, not per-image evidence normalization.",
+      "regularization": "Penalize departure from W0 and prefer lower rank; fit one common mapping per task/context, not class/noise-specific gain or reporting rules.",
+      "supervision": "If human choices train the connector, label it human-TRAIN-supervised numerical learning. Do not describe it as STDP/R-STDP or as a validated biological synaptic learning rule.",
+      "native_objective": "A CPU decoder or surrogate may propose changes; only full native Wang trials establish their behavioral objective."
+    },
+    {
+      "order": 3,
+      "name": "alternate_and_confirm",
+      "method": "Freeze the accepted connector, optimize the justified Wang block, then freeze Wang and propose a restricted connector update. Recheck the combined model with paired native random streams.",
+      "promotion": "Accept an update only after independent technical/numerical checks and improvement in nested internal validation without hiding worse choice performance.",
+      "stopping": "Retain the best valid incumbent; two consecutive rounds below the registered5percent improvement trigger a bottleneck review. A negative scientific result is not a technical retry."
+    }
+  ],
+  "loss": {
+    "choice": "0.5*(response_JSD/original_TRAIN_margin_JSD + accuracy_MAE/original_TRAIN_margin_accuracy)",
+    "time": "0.5*(arithmetic_mean_DT_MAE/original_TRAIN_margin_DT + arithmetic_mean_RT_MAE/original_TRAIN_margin_RT)",
+    "confidence": "arithmetic_mean_confidence_MAE/original_TRAIN_margin_confidence",
+    "joint": "(choice+time+confidence)/3 plus preregistered connector complexity penalty when that block is active",
+    "separate_endpoint_acceptance_unchanged": true,
+    "old_and_new_penalized_joint_histories_must_not_be_mixed": true
+  },
+  "validation": {
+    "protocol": "Unchanged protocol_01 five-source and five-subject folds; all noise versions of a source stay grouped.",
+    "per_context_history": "Every optimizer and reporter sees only its own outerTRAIN outcomes; model selection uses inner folds. Own outerheld outcomes are sealed until the context pipeline is locked.",
+    "no_cross_context_target_loss_pooling": true,
+    "test_labels_do_not_select_visual_training_or_connector_hyperparameters": true,
+    "same_cohort_adaptive_internal_results": true,
+    "population_independent_test": false,
+    "ablation": "Compare reference connector+reference Wang, reference connector+optimized Wang, updated connector+reference Wang and the joint combination under matched reporting freedom."
+  },
+  "acceptance": {
+    "all_original_observations_retained": 25200,
+    "no_fabricated_responses_for_ties_or_timeouts": true,
+    "final_identity_and_full_actual_R10_required": true,
+    "parameter_model_recovery_required": true,
+    "full_goal_achieved": false
+  },
+  "execution": {
+    "six_accounts_may_run_independent_parameter_points_in_parallel": true,
+    "this_record_does_not_claim_remote_submission": true,
+    "joint_adapter_or_new_neural_results_created_by_this_record": false,
+    "max_local_fitting_processes": 2,
+    "threads_per_process": 1
+  },
+  "sources": [
+    "https://proceedings.neurips.cc/paper/2012/hash/05311655a15b75fab86956663e1819cd-Abstract.html",
+    "https://elifesciences.org/articles/49547"
+  ]
+}
