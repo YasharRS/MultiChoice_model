@@ -51,6 +51,12 @@ def _residual_stage_progress(config):
 def _observer_stage_progress(config):
     folder=config.get('folder')
     review=read_small(config.get('TRAIN_review',{}).get('path',''))
+    native_binding=config.get('terminal_no_fit_review',{})
+    native_review=read_small(native_binding.get('path',''))
+    try:
+        with Path(native_binding.get('path','')).open('rb') as stream:
+            native_bound=hashlib.file_digest(stream,'sha256').hexdigest()==native_binding.get('sha256')
+    except OSError:native_bound=False
     if not folder:return [dict(task=t,status='awaiting_verified_native_bank',stage='Goal29 ownTRAIN reporting / BO update pending',process_liveness_verified=False) for t in ('3class','4class')]
     rows=[]
     for task in ('3class','4class'):
@@ -79,6 +85,16 @@ def _observer_stage_progress(config):
             fit_complete=finished,independent_review_verified=sealed,full_human_fit_acceptance_met=False,process_liveness_verified=False)
         if not terminal and not p:
             record['status']='awaiting_verified_native_bank'
+        native_rejected=(native_bound and native_review.get('status')=='scientific_controls_ineligible_preserved'
+            and native_review.get('actual_CUDA_CPU_anchor_concurrency_verified')
+            and any(e.get('task')==task and e.get('status')=='verified' for e in native_review.get('entries',[]))
+            and task in native_review.get('native_control_eligible',{})
+            and not any(native_review['native_control_eligible'][task].values()))
+        if native_rejected:
+            record.update(status='native_controls_rejected_no_new_fit',
+                phase='Registered nominal-input controls failed; no new DT/RT/confidence calibration',
+                native_review_verified=True,fit_complete=False,independent_review_verified=False,
+                calibrations_complete=0)
         path=base/('TRAIN_task.json' if finished else 'progress.json')
         if path.exists():record['progress_age_seconds']=max(0.,time.time()-path.stat().st_mtime)
         rows.append(record)
@@ -92,7 +108,9 @@ def attach(value,root,categories):
     stage=('Goal29: paired native rank1 connector transfer; human endpoint validation pending' if rank1 else
         'Goal29: ownTRAIN Bayesian native Wang fitting; human choice/DT/RT/confidence acceptance pending')
     if any(r.get('job_spec',{}).get('current_background_variance_v29') for r in rows):
-        stage='Goal29: mean-preserving native Wang background variance; actual human endpoint fit pending'
+        stage=('Goal29: background variance block rejected; incumbent retained; human-fit goal unmet'
+            if state.get('status')=='background_variance_scientific_negative_preserved_stage3_active' else
+            'Goal29: mean-preserving native Wang background variance; actual human endpoint fit pending')
     elif any(r.get('job_spec',{}).get('current_rank1_native_step_v29') for r in rows):
         stage='Goal29: actual native connector-step control; human choice/DT/RT/confidence acceptance pending'
     elif rank1 and state.get('status')=='rank1_native_scientific_negative_preserved_stage3_active':
@@ -107,6 +125,10 @@ def attach(value,root,categories):
         Wang_added_value_established=False,current_objective='Human choices, DT, RT and confidence; no new accepted fit')
     for row in rows:
         folder=row.get('state_directory');job=row.get('job_spec',{})
+        if (state.get('status')=='background_variance_scientific_negative_preserved_stage3_active'
+                and job.get('current_background_variance_v29') and row.get('status')=='COMPLETE'
+                and job.get('run_id')==state.get('run_id')):
+            row['stage_line']='Registered control rejected; all published files preserved; no new human fit'
         if not folder:continue
         inv=read_small(Path(folder)/'artifact_inventory'/(row.get('job','')+'.json'))
         if inv.get('ref')!=job.get('kernel_slug') or inv.get('version_number')!=row.get('version'):continue

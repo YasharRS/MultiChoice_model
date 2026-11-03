@@ -40,3 +40,16 @@ def test_variance_view_counts_only_new_maps_and_checks_exact_reviewed_ledger(tmp
     assert not row['full_human_fit_acceptance_met'] and not row['process_liveness_verified']
     ledger.write_text('changed after review')
     assert not _observer_stage_progress(config)[0]['independent_review_verified']
+
+
+def test_terminal_negative_controls_are_not_shown_as_fitting_or_waiting(tmp_path):
+    from tools.wang_bo_dashboard import _observer_stage_progress
+    review=tmp_path/'native.json';review.write_text(json.dumps(dict(
+        status='scientific_controls_ineligible_preserved',actual_CUDA_CPU_anchor_concurrency_verified=True,
+        entries=[dict(task='3class',status='verified')],native_control_eligible={'3class':{'bgvar-1p5':False,'bgvar-2':False}})))
+    config=dict(folder=str(tmp_path/'no_fits'),terminal_no_fit_review=dict(path=str(review),
+        sha256=hashlib.sha256(review.read_bytes()).hexdigest()))
+    row=_observer_stage_progress(config)[0]
+    assert row['status']=='native_controls_rejected_no_new_fit' and row['calibrations_complete']==0
+    assert row['native_review_verified'] and not row['independent_review_verified']
+    assert not row['fit_complete'] and not row['full_human_fit_acceptance_met']
