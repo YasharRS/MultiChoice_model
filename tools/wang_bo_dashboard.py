@@ -19,6 +19,28 @@ def observer_progress(root):
     rows=_observer_stage_progress(config)
     extra=state.get('simpler_temporal_observer_stage')
     if extra:rows.extend(_observer_stage_progress(extra))
+    residual=state.get('native_residual_rank1_stage')
+    if residual:rows.extend(_residual_stage_progress(residual))
+    return rows
+
+
+def _residual_stage_progress(config):
+    """A CPU proxy qualification must never look like an accepted Wang fit."""
+    folder=config.get('folder');review=read_small(config.get('TRAIN_review',{}).get('path',''))
+    if not folder:return []
+    matches=review.get('ledger',{}).get('path')==str((Path(folder)/'outer_ledger.json').resolve())
+    rows=[]
+    for task in ('3class','4class'):
+        terminal=read_small(Path(folder)/task/'TRAIN_task.json');contexts=terminal.get('contexts',[])
+        sealed=matches and review.get('status')=='verified' and task in review.get('tasks',{})
+        done=terminal.get('status')=='TRAIN_attempts_terminal'
+        qualified=review.get('tasks',{}).get(task,{}).get('qualified_source_contexts',0) if sealed else None
+        rows.append(dict(task=task,stage='Rank1 residual CPU proxy (not native Wang)',
+            status='CPU_proxy_TRAIN_verified_native_pending' if done and sealed else 'CPU_proxy_review_pending',
+            phase=f'{qualified}/5 source-head proxy gates; no new DT/RT/confidence result; native transfer pending' if sealed else 'Saved CPU progress only',
+            outer_folds_total=5,outer_folds_complete=len(contexts),calibrations_total=0,calibrations_complete=0,
+            proxy_heads_qualified=qualified,fit_complete=done,independent_review_verified=sealed,
+            full_human_fit_acceptance_met=False,process_liveness_verified=False,new_native_paths=0))
     return rows
 
 
