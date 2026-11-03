@@ -1,0 +1,51 @@
+{
+  "schema": "prospective_equal_freedom_class_mix_M1_observer_policy_v29",
+  "registered_at": "2026-11-03T19:59:06.864501+00:00",
+  "status": "registered_before_real_calibration",
+  "choice_policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POST_RELU_CLASS_MIX_BEHAVIOR_POLICY_20261103_v29.json",
+    "sha256": "ecd1877058a49d2226eedbadeab28ed349086cc0802c7b56ac82132d15b68d40"
+  },
+  "primary_confidence": "M1",
+  "max_fit_processes": 2,
+  "threads_per_process": 1,
+  "worker_watchdog_seconds": 1200,
+  "attempt_watchdogs_seconds": {
+    "histogram": 10,
+    "confidence": 120
+  },
+  "maximum_evaluations_per_attempt": 2000,
+  "maximum_new_calibrations": 2,
+  "fit_cells": [
+    "K4_MIX",
+    "K4_W100"
+  ],
+  "same_raw_native_R3_and_4000human_rows": true,
+  "prior_local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\recurrence_IO_terminal_and_readout_costs_01.json",
+    "sha256": "0bc797b0a79a8265d6d226e15de4a684492d5d66410c23d500be2203165a377b"
+  },
+  "fit_authorization": "Only after independent full native and all five nonworse choice/control guards; failed guards stop before human reconstruction/fitting",
+  "confidence_histogram_and_M0_secondary_only": true,
+  "matched_free_time_coefficients": 2,
+  "TRAIN_moment_time_dispersion_coefficients": 2,
+  "matched_free_M1_coefficients": 4,
+  "observation_noise_not_neural_repetitions": true,
+  "reference_not_reused_from_different_R10_or_image_support": true,
+  "source_sha256": {
+    "tools/fit_class_mix_observers.py": "e1ac3c41ca768935a339554dbb5d4f37a5e4e9dbcaef202498022f557c3e5501",
+    "tools/review_class_mix_observers.py": "fe767c32810ee04cca1691304c11310fe60765d622d5d31c5e8107e4d243e059",
+    "tools/class_mix_observer_source.py": "f00e41a9ba9da8ffd0e9382ea061c05a5b17eb9832d5fd7e245d88b07ca7a167",
+    "tools/screen_class_mix_native.py": "b457e7d4317a6aa1b4fbbb3fd4804574243f81b8c333c45e6f4ca2af0712dcc9",
+    "tools/review_class_mix_native_choices.py": "94091ef6e7b5145e2fef1dfb623fe1ae18640a5e3575ca878712be66d00d3540",
+    "behavioral/research/nmda_charge_reporting.py": "f68db5dd99454109de7a58f478fa5d6be9542bf1f1a2b4f65d8f633164d037b0",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/research/mean_confidence_transfer.py": "54f39b0ea7aecb636be09a48fbee787a17819d1af5cb121dfb02e77d14d5bb37",
+    "behavioral/research/wang_bo_observation.py": "48c5124208cd59d2284bc91f1c658ccd0ea47e60ba497e7d15fff3b839075423",
+    "tools/review_wang_bo_observers.py": "c833240e144a8f7a8f128ea3ca9225d896f5301477d19c504116606ace47cc23",
+    "tools/review_mean_confidence_transfer.py": "f4402dbf47fe7d1d7030261faf8b1085911dd299c8c79f04b82ea5e94c185049"
+  },
+  "held_outcomes_used": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
