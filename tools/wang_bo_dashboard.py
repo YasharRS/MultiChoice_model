@@ -64,7 +64,7 @@ def _coupling_stage_progress(config):
             status=proof['status'],phase=phase,outer_folds_total=1,outer_folds_complete=1,
             calibrations_total=0,calibrations_complete=0,fit_complete=True,independent_review_verified=True,
             full_human_fit_acceptance_met=False,process_liveness_verified=False,new_native_paths=0))
-    if ready.get('status')=='capsule_and_all_input_programs_verified_not_native_submitted':
+    if ready.get('status')=='capsule_and_all_input_programs_verified_not_native_submitted' and not config.get('native_jobs_submitted'):
         rows.append(dict(task='3class',stage='Protected best / two bounded head directions',
             status='inputs_verified_native_not_submitted',
             phase='810 planned paired-R3 input programs checked; actual native paths 0; source/collector packaging pending',
@@ -226,6 +226,8 @@ def attach(value,root,categories):
     if (native_critic.get('status')=='verified_native_emulator_not_human_fit'
             and not measured_native and not has_pending_native and not state.get('active_jobs') and not state.get('active_fitting_processes')):
         stage='Goal29: native-response emulator verified; new Wang proposals await native preflight; no new human fit'
+    if any(r.get('job_spec',{}).get('current_native_aware_coupling_v29') for r in rows):
+        stage='Goal29: two bounded K3 input-link controls on frozen full Wang; actual native/human endpoint validation pending'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',

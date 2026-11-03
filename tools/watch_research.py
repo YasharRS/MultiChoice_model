@@ -12,7 +12,7 @@ ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 
 def current_wang_bo(job):
-    return bool(job.get('current_Wang_BO_initial_v29') or job.get('current_Wang_BO_adaptive_v29') or job.get('current_rank1_native_residual_v29') or job.get('current_rank1_native_step_v29') or job.get('current_background_variance_v29') or job.get('current_native_critic_Wang_GP_v29') or job.get('current_incumbent_Wang_transfer_v29'))
+    return bool(job.get('current_Wang_BO_initial_v29') or job.get('current_Wang_BO_adaptive_v29') or job.get('current_rank1_native_residual_v29') or job.get('current_rank1_native_step_v29') or job.get('current_background_variance_v29') or job.get('current_native_critic_Wang_GP_v29') or job.get('current_incumbent_Wang_transfer_v29') or job.get('current_native_aware_coupling_v29'))
 
 def submitted(root=ROOT,round_id=None):
     entries=[]
@@ -113,7 +113,7 @@ def measured_batch_eta(history,now):
     """Recent observed batch throughput; never confuse a deadline with an ETA."""
     points={}
     for p in history:
-        if p.get('phase') not in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1','input_reliability_noisy_R1','background_drive_noisy_R1','human_bridge_noisy_R1','native_link_noisy_R1','human_head_contrast_noisy_R1','drive_time_TRAIN_pilot_R1','drive_matched_TRAIN_pilot_R1','native_precision_TRAIN_R3_extension','Wang_BO_initial_R3_images','Wang_context_GP_R3_images','rank1_native_residual_TRAIN_R3','rank1_native_step_TRAIN_R3','background_variance_paired_R3_images','Wang_critic_guided_GP_R3_images','incumbent_paired_Wang_TRAIN_R3_images'):continue
+        if p.get('phase') not in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1','input_reliability_noisy_R1','background_drive_noisy_R1','human_bridge_noisy_R1','native_link_noisy_R1','human_head_contrast_noisy_R1','drive_time_TRAIN_pilot_R1','drive_matched_TRAIN_pilot_R1','native_precision_TRAIN_R3_extension','Wang_BO_initial_R3_images','Wang_context_GP_R3_images','rank1_native_residual_TRAIN_R3','rank1_native_step_TRAIN_R3','background_variance_paired_R3_images','Wang_critic_guided_GP_R3_images','incumbent_paired_Wang_TRAIN_R3_images','bounded_coupling_TRAIN_paired_R3_images'):continue
         try:
             done,total=p['batches_done'],p['batches_total'];stamp=datetime.fromisoformat(p['measured_at'].replace('Z','+00:00'))
             if type(done) is int and type(total) is int and 2<done<=total and 0<=(now-stamp).total_seconds():
@@ -233,6 +233,8 @@ def enrich(row,entry,now):
         c=repeated['coverage']
         row['role']=(f"3-choice protected incumbent / frozen human-TRAIN source_0 head | {c['native_data_paths']} pairedR3 paths / two Wang arms | "
             'baseline vs relative gain/contrast/recurrence/inhibition perturbation; full2000neurons/two GPUs; human-fit improvement unverified')
+    if entry['job'].get('current_native_aware_coupling_v29'):
+        row['role']='3class bounded human-prior input link; SNN/Wang fixed; paired native R3; human fit pending'
     if entry['job'].get('current_rank1_native_residual_v29') or entry['job'].get('current_rank1_native_step_v29'):
         c=repeated['coverage']
         row['role']=(f"{entry['job']['n_choices']}-choice rank1 human-TRAIN connector transfer | {len(c['contexts'])} heads / {c['native_data_paths']} pairedR3 paths | "
@@ -279,15 +281,15 @@ def enrich(row,entry,now):
                 if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s left"
                 elif 'remaining_work_seconds' in p:
                     label=('worker time limit' if any(entry['job'].get(k) for k in ('current_native_link_R1','current_human_head_contrast_R1','current_drive_time_connector_TRAIN_pilot','current_drive_matched_input_control','current_native_precision_R3')) else
-                        'platform budget' if any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1','current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29','current_rank1_native_step_v29','current_background_variance_v29','current_native_critic_Wang_GP_v29','current_incumbent_Wang_transfer_v29')) else 'left')
+                        'platform budget' if any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1','current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29','current_rank1_native_step_v29','current_background_variance_v29','current_native_critic_Wang_GP_v29','current_incumbent_Wang_transfer_v29','current_native_aware_coupling_v29')) else 'left')
                     row['stage_line']+=f" | {int(p['remaining_work_seconds'])}s {label}"
                 if paired and row.get('paired_training'):
                     arms=row['paired_training']['arms']
                     row['stage_line']+=f" | matched pairs {row['paired_training']['matched_completed_pairs']} | SG {arms['sg']['updates']} / class-STDP {arms['stdp']['updates']} updates"
             except (ValueError,TypeError):pass
     row.pop('batch_eta',None)
-    if (any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1','current_native_link_R1','current_human_head_contrast_R1','current_drive_time_connector_TRAIN_pilot','current_drive_matched_input_control','current_native_precision_R3','current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29','current_rank1_native_step_v29','current_background_variance_v29','current_native_critic_Wang_GP_v29','current_incumbent_Wang_transfer_v29')) and row.get('status')=='RUNNING'
-            and row.get('progress',{}).get('phase') in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1','input_reliability_noisy_R1','background_drive_noisy_R1','native_link_noisy_R1','human_head_contrast_noisy_R1','drive_time_TRAIN_pilot_R1','drive_matched_TRAIN_pilot_R1','native_precision_TRAIN_R3_extension','Wang_BO_initial_R3_images','Wang_context_GP_R3_images','rank1_native_residual_TRAIN_R3','rank1_native_step_TRAIN_R3','background_variance_paired_R3_images','Wang_critic_guided_GP_R3_images','incumbent_paired_Wang_TRAIN_R3_images')):
+    if (any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1','current_native_link_R1','current_human_head_contrast_R1','current_drive_time_connector_TRAIN_pilot','current_drive_matched_input_control','current_native_precision_R3','current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29','current_rank1_native_step_v29','current_background_variance_v29','current_native_critic_Wang_GP_v29','current_incumbent_Wang_transfer_v29','current_native_aware_coupling_v29')) and row.get('status')=='RUNNING'
+            and row.get('progress',{}).get('phase') in ('full_repeated_evaluation','shared_variability_noisy_R1','input_compression_noisy_R1','input_reliability_noisy_R1','background_drive_noisy_R1','native_link_noisy_R1','human_head_contrast_noisy_R1','drive_time_TRAIN_pilot_R1','drive_matched_TRAIN_pilot_R1','native_precision_TRAIN_R3_extension','Wang_BO_initial_R3_images','Wang_context_GP_R3_images','rank1_native_residual_TRAIN_R3','rank1_native_step_TRAIN_R3','background_variance_paired_R3_images','Wang_critic_guided_GP_R3_images','incumbent_paired_Wang_TRAIN_R3_images','bounded_coupling_TRAIN_paired_R3_images')):
         eta=measured_batch_eta(row['progress_history'],now)
         if eta:
             row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
