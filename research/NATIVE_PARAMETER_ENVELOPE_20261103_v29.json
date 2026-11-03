@@ -1,0 +1,71 @@
+{
+  "schema": "prospective_ownTRAIN_empirical_native_parameter_envelope_v29",
+  "registered_at": "2026-11-03T09:08:32.619758+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+    "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+  },
+  "adaptive_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_ADAPTIVE_OBSERVERS_20261103_v29.json",
+    "sha256": "553e9e386396d4e931d5d3565b0e6b1bf279c506f757fd59d58987d40f184d0c"
+  },
+  "adaptive_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-gp-f1-20261103t022656z\\verified_01\\comparison.json",
+    "sha256": "1ec444416011d30ca4f5d679e9912faebdb4265e15aab928f754925ddbe2ca6e"
+  },
+  "reference_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_reference_observers_01\\outer_ledger.json",
+    "sha256": "d923edbb1a8fe37cb8f9aa308e2cc7eaf7a93e9f19dc4fa58ba5b4e10d1fb8eb"
+  },
+  "reference_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_reference_observers_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "b62d9b6b9d45ffc73794850fb69411fa881e6584e84a642ebc6bea1a3dcd33ba"
+  },
+  "source_sha256": {
+    "tools/analyze_native_parameter_envelope.py": "8b5f60f59a040f8bfe31c7dfcee00f66998df818806cea07c8b00876607d7407",
+    "behavioral/research/native_parameter_envelope.py": "e4ba0b4e8a406b97df8938f228a60cafa043e9260a7b71b74ef2267f0e471d4d",
+    "tools/wang_bo_adaptive_observer_inputs.py": "6c8c4afc775c295452143c80deff81c8a5b53d4fed93fee026272fdd505618ac",
+    "tools/fit_wang_bo_observers.py": "afdc03ed37ccc8f118b492d8dd89eb1715568276508fa4c94e696d5a9f574000",
+    "behavioral/research/wang_bo_observation.py": "48c5124208cd59d2284bc91f1c658ccd0ea47e60ba497e7d15fff3b839075423",
+    "behavioral/research/human_spike_bridge.py": "ccd5cfceb60c145a521753252549a3ad2e7cad4c2843deea5dd7f8936391fdbf",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450",
+    "tools/check_native_precision_metrics.py": "8fc1d8424234370211b0b776d4934d3074bd9a7ae2db7bee12eb59d879380126",
+    "tools/native_step_behavior_inputs.py": "24e018f13701e230f699c901a9da160833af114be4e0b3e33019cb18dff6fe15",
+    "tools/check_drive_matched_native_metrics.py": "3fc6cc8407a7fee2321cf2648f1f3a1ae89f5e8c92da3d7e7da10b9d86bd0f0c",
+    "tools/fit_pooled_observation.py": "dba0d385c17567f1861693a19a1e0ab90923f0a8c44b373b66e14c841d89f27f"
+  },
+  "method": "Coordinatewise min/max over measured native-control-eligible common8+reference+ownGPf1. Clamp human TRAIN response masses into the independent box; sum coordinate JS minima, separately bound class/noise accuracy error.",
+  "scope": "Exact original five-source plus five-subject ownTRAIN pilot contexts; identical frozenW0/core provenance and paired actualR3 streams; no foreign adaptive view.",
+  "limits": [
+    "Finite empirical response matrices, not true probability confidence bounds",
+    "Coordinate box is more flexible than any one physical parameter vector or shared mixture",
+    "No global mixture fit; clipped mass need not sum to1",
+    "Bounds below margins do not prove attainability or acceptance",
+    "High bounds do not prove unmeasured settings or all Wang models fail",
+    "No valid wholeJ/DT/RT/confidence produced; no GP-history update or held evaluation"
+  ],
+  "native_only_eligibility": "Include technically eligible native choices even if their empirical reporting observer failed; they are not complete human fits. Exclude invalid native controls; never invent their scores.",
+  "excluded_scopes": [
+    "Human-trained heads or changed SNN/connector",
+    "Partial variance canaries that failed nominal controls",
+    "LegacyR1/different stimulus/input/readout banks",
+    "Other-context adaptive proposals"
+  ],
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_envelope_tests_01.xml",
+    "sha256": "f6e7f1309d2598bd57c0b2f9bb1805e66c3cf3637434af91a3e7d4e81f58b906"
+  },
+  "previous_negative_branch": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BACKGROUND_VARIANCE_NATIVE_REVIEW_20261103_v29.json",
+    "sha256": "783f02f00683ce2996b2cdc3c1c3edec592fd1e1751f182e2f0c3717e3660fa5"
+  },
+  "prior_local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\background_variance_control_closure_01.json",
+    "sha256": "a0b0315473f0a938d89f79bae6761d2998e22cb806018705f494c29f2b5e027a"
+  },
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "held_evaluation_performed": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

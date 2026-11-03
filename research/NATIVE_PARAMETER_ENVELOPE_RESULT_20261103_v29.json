@@ -1,0 +1,167 @@
+{
+  "schema": "independently_reviewed_empirical_native_parameter_envelope_v29",
+  "recorded_at": "2026-11-03T09:15:32.761126+00:00",
+  "status": "verified_finite_bank_choice_coverage_deficit",
+  "goal_revision": 29,
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_PARAMETER_ENVELOPE_20261103_v29.json",
+    "sha256": "37b815034e44d57220d88666b2f59e6b0fe0fb50b88ee9186acc6d2e2e1b192d"
+  },
+  "review_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_PARAMETER_ENVELOPE_REVIEW_20261103_v29.json",
+    "sha256": "db27bca40b8a98b7baae381d5fffcf0892cd4c40f5c774c438952f85b238fa7f"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_parameter_envelope_01\\report.json",
+    "sha256": "7a20100945f448f3b2948c84f9a9d8021ece9236e5962e2eb55fd8f7dc9ed57a"
+  },
+  "TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_parameter_envelope_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "f3e2db1011d4d15b21a06763050d8b5e75f0c915c22e80076f95eada45ab8c4f"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_envelope_review_tests_01.xml",
+    "sha256": "c8aace3f072172ecbdd1d0030942e9df6510d42e76ae8a717c0e1eae3e23170c"
+  },
+  "figures": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_parameter_envelope_figures_01\\receipt.json",
+    "sha256": "da6be338ae8a8669fcb29aa79a8143567e19c7e3d21679bccb1078556c6d5753"
+  },
+  "figures_visually_reviewed": true,
+  "source_context_summary": [
+    {
+      "task": "3class",
+      "grouping": "source",
+      "contexts": 5,
+      "JSD_margin_excluded": 5,
+      "accuracy_margin_excluded": 0,
+      "JSD_lower_over_margin": [
+        1.7451104928784074,
+        1.4794278198693596,
+        2.421303162519141,
+        4.582206784101111,
+        2.3599471735174626
+      ],
+      "accuracy_lower_over_margin": [
+        0.45557456663382956,
+        0.5695098552241413,
+        0.5582702251198409,
+        0.5946163765312708,
+        0.7540492138253138
+      ],
+      "eligible_points": [
+        6,
+        6,
+        6,
+        6,
+        5
+      ]
+    },
+    {
+      "task": "3class",
+      "grouping": "subject",
+      "contexts": 5,
+      "JSD_margin_excluded": 0,
+      "accuracy_margin_excluded": 0,
+      "JSD_lower_over_margin": [
+        0.5423579645510792,
+        0.7616965235410913,
+        0.6750691679259606,
+        0.6659703986109585,
+        0.7717004274307925
+      ],
+      "accuracy_lower_over_margin": [
+        0.2690582959641258,
+        0.3173463526708793,
+        0.2932692307692311,
+        0.2303047324813932,
+        0.3547433485622146
+      ],
+      "eligible_points": [
+        6,
+        6,
+        6,
+        6,
+        5
+      ]
+    },
+    {
+      "task": "4class",
+      "grouping": "source",
+      "contexts": 5,
+      "JSD_margin_excluded": 5,
+      "accuracy_margin_excluded": 4,
+      "JSD_lower_over_margin": [
+        4.097384973529122,
+        2.5494607223815997,
+        2.754336773862089,
+        2.985312110628846,
+        2.6725383319067078
+      ],
+      "accuracy_lower_over_margin": [
+        1.361519721219972,
+        1.1505674204661194,
+        1.1269387587846007,
+        1.2177464198138581,
+        0.9326871763806556
+      ],
+      "eligible_points": [
+        5,
+        6,
+        6,
+        6,
+        5
+      ]
+    },
+    {
+      "task": "4class",
+      "grouping": "subject",
+      "contexts": 5,
+      "JSD_margin_excluded": 4,
+      "accuracy_margin_excluded": 0,
+      "JSD_lower_over_margin": [
+        1.232178596696652,
+        1.5192801513717915,
+        0.9187352300147813,
+        1.0247093094345507,
+        1.199278591823735
+      ],
+      "accuracy_lower_over_margin": [
+        0.6553312079348212,
+        0.6956092747903306,
+        0.464688041594454,
+        0.6011883956658516,
+        0.6550218340611352
+      ],
+      "eligible_points": [
+        6,
+        6,
+        6,
+        5,
+        6
+      ]
+    }
+  ],
+  "interpretation": "For both tasks all5source ownTRAIN boxes exclude the original response-JSD margin. K4 also excludes accuracy margin in4/5. The more permissive unnormalized coordinate relaxation is NOT a fitted model. These finite R3 empirical matrices lack some human response alternatives; no conclusion about unmeasured native settings, true neural probabilities or lost SNN information follows.",
+  "representative_uncovered_coordinates": {
+    "3class": "On high-noise cow stimuli some source contexts have human dog response mass about.28-.30 but no dog responses in any eligible recorded point.",
+    "4class": "Some pear-to-cup human error mass about.26-.30 absent from eligible recorded points; native cup/pear accuracy can remain too high."
+  },
+  "scope": "Only common8Sobol+reference+matchingownGPf1, same frozen visualTRAINW0, actual pairedR3; native-invalid points excluded. Not all historical parameter studies.",
+  "no_probability_confidence_interval": true,
+  "no_models_selected": true,
+  "no_fitted_mixture": true,
+  "no_GP_history_update": true,
+  "held_evaluation_performed": false,
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "incumbents_unchanged": true,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false,
+  "costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_parameter_envelope_closure_01.json",
+    "sha256": "c081ef2701bc8bca0dfa0ef495c3a986c98fff47e2daa0ebaf227c2b2109bf88"
+  },
+  "next_action": "Audit registered closed scopes, then localize the newly identified ownTRAIN class/noise response deficits in the frozen-W0 evidence versus native competition. Reuse cached actual paths/evidence; preregister one mechanism-specific control if it adds information. Do not relaunch the same four-dimensional grid, mix foreign-context proposals, or claim an optimizer change fixes missing response support."
+}
