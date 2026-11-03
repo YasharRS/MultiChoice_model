@@ -1,0 +1,47 @@
+{
+  "schema": "actual_Wang_optimizer_method_scope_v29",
+  "recorded_at": "2026-11-03T07:49:23.664614+00:00",
+  "user_question": "Was classical Wang parameter optimization tested for a comparison?",
+  "native_full_Wang_methods": [
+    "Registered common Sobol initialization",
+    "OwnTRAIN-context constrained noise-aware Gaussian-process Bayesian optimization",
+    "Preregistered narrow mechanistic parameter controls"
+  ],
+  "actual_native_parameter_block": [
+    "sensory_gain",
+    "sensory_contrast",
+    "w_plus",
+    "inhibition_scale"
+  ],
+  "native_method_evidence": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_INITIAL_DESIGN_20261103_v29.json",
+      "sha256": "401b7b10379bdbddb7dc6a8f9300660139657c4488935f81d38ff7f95c3ea9ca"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_CONTEXT_GP_FACTORED_20261103_v29.json",
+      "sha256": "593b605db85e9e2094ba0aa876379914b70e02d8922d05184270b8f2c5b995e5"
+    }
+  ],
+  "reporting_layer_classical_optimizer": "Bounded Powell confidence mapping; separate from native Wang parameters",
+  "reporting_evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_OBSERVER_SCORE_20261103_v29.json",
+    "sha256": "79ab6a7b27d49e21b0ffc70948d5ae5ea33e41af786ad7e88c5056e66e03b0f9"
+  },
+  "equal_budget_classical_vs_BO_native_comparison_completed": false,
+  "examples_not_yet_compared": [
+    "Powell on native Wang",
+    "Differential evolution on native Wang"
+  ],
+  "cannot_claim_optimizer_superiority": true,
+  "matched_comparison_requirements": [
+    "Identical frozen connector and Wang parameter bounds",
+    "Identical ownTRAIN folds/objective/choice guards",
+    "Equal actual neural-path evaluation budget and repeat schedule",
+    "Paired random streams and same initial points",
+    "Same reporting calibration freedom; held outcomes after lock only"
+  ],
+  "question_itself_launches_no_new_parameter_search": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

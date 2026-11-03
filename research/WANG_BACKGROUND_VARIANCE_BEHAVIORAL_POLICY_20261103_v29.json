@@ -1,0 +1,120 @@
+{
+  "schema": "prospective_native_variance_ownTRAIN_behavioral_policy_v29",
+  "registered_at": "2026-11-03T07:32:56.903397+00:00",
+  "status": "registered_before_new_native_behavioral_scores",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+    "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+  },
+  "native_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-wang-bgvar-repair-20261103t072047z\\jobs_manifest.json",
+    "sha256": "6517a301a986267e7d0947a68a814a65961a52b4c367062eaf8cf10c87809137"
+  },
+  "native_design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BACKGROUND_VARIANCE_NATIVE_DESIGN_20261103_v29.json",
+    "sha256": "a69709f92c40b79410a8b354646a7c9ab4cf48416ffbccee46272d437d83f2d5"
+  },
+  "technical_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BACKGROUND_VARIANCE_LIFETIME_REVIEW_20261103_v29.json",
+    "sha256": "855f80426141509ddb369bbf83293128f1b82cdaba000ad52eabbe95200849ba"
+  },
+  "native_source_sha256": {
+    "tools/collect_background_variance_repair.py": "4659903d39ac881f0836ff14e3229f9e80a0c6a075cbe83465120863927177c0",
+    "tools/background_variance_repair_inventory.py": "bb16e03b150a6977e0e74645ba3cb93628d3fe23cf1b7c807cec5accb6ca51d6",
+    "tools/background_variance_inventory.py": "f232496c515fc18a078fc1cc1e2bbc3d571728493d6729d31ff942316847e5ee",
+    "behavioral/research/background_variance_validation.py": "46429530f84acf64fdcd137fdcb8c02bd1d7353c5feed83669f6d5da843a6803",
+    "behavioral/research/background_variance_plan.py": "d5e0a02cb590b01f19c52b8c9fe105e358b2d378eae1833ef922f72282be5b7e",
+    "behavioral/research/background_variance_gpu.py": "acff9deeebfae3037dab87dc9cf6b11d559b4666b53decb28a6b09a13df9c54f",
+    "bridge/background_variance_capsule.py": "bc53fb57921d48340d1fc2e9480d83d37c4517fa5ae99ba907bb7dd98fcfa20d",
+    "behavioral/research/background_variance_runtime.py": "0fff53800b1bc2b18405603d8f0b727e16a6dbc8e39dfdc74534ccd404263b2f",
+    "decision/background_variance.py": "802e999fe821d10183b4454f3d969a4686fc85c70fae8078b1ce97c61a42388e",
+    "decision/background_variance_validation.py": "f47d5f42abeee6a401d7b3bd350465867957c56d8bc12c6df62d28f8d947799f"
+  },
+  "prospective_native_bank": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-bgvar-repair-20261103t072047z\\verified_01\\comparison.json",
+  "candidate_ids": [
+    "bgvar-1p5",
+    "bgvar-2"
+  ],
+  "eta_values": [
+    1.5,
+    2.0
+  ],
+  "cached_reference_eta": 1.0,
+  "head_complexity_penalty": 0.0,
+  "original_observer_geometry": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_OBSERVER_SCORE_20261103_v29.json",
+    "sha256": "79ab6a7b27d49e21b0ffc70948d5ae5ea33e41af786ad7e88c5056e66e03b0f9"
+  },
+  "reference_observer_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_reference_observers_01\\outer_ledger.json",
+    "sha256": "d923edbb1a8fe37cb8f9aa308e2cc7eaf7a93e9f19dc4fa58ba5b4e10d1fb8eb"
+  },
+  "reference_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_BO_reference_observers_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "b62d9b6b9d45ffc73794850fb69411fa881e6584e84a642ebc6bea1a3dcd33ba"
+  },
+  "objective": {
+    "choice": "mean(JSD/original_TRAIN_margin,accuracyMAE/original_TRAIN_margin)",
+    "time": "mean(arithmeticDT_MAE/original_TRAIN_margin,arithmeticRT_MAE/original_TRAIN_margin)",
+    "confidence": "arithmeticConfidence_MAE/original_TRAIN_margin",
+    "joint": "(choice+time+confidence)/3",
+    "weights_frozen_before_new_outcomes": true,
+    "old_joint_scores_not_comparable": true,
+    "acceptance_of_all_five_endpoints_unchanged": true,
+    "joint_with_adapter_penalty": "BaseJ+preregistered complexity penalty only while the adapter block is active; never mix penalized and unpenalized GP histories."
+  },
+  "validation": {
+    "outer_source_folds": 5,
+    "outer_subject_folds": 5,
+    "all_noises_of_source_grouped": true,
+    "ownTRAIN_history_per_context": true,
+    "cross_context_human_loss_pooling_for_proposals": false,
+    "candidate_selection_inside_ownTRAIN": true,
+    "original_200_human_human_bootstraps_retained": true,
+    "conditional_adaptive_internal_validation": true,
+    "independent_new_population_test": false
+  },
+  "ownTRAIN_contexts": [
+    "source_0",
+    "source_1",
+    "source_2",
+    "source_3",
+    "source_4",
+    "subject_0",
+    "subject_1",
+    "subject_2",
+    "subject_3",
+    "subject_4"
+  ],
+  "observations_preserved": {
+    "3class": 10800,
+    "4class": 14400
+  },
+  "source_scope": "Original outcome-independent12source/class pilot/all5noises; ownTRAIN intersection in every original source/subject context. No held outcome used to fit/select.",
+  "native_scope": "Exactly actual pairedR3 perimage/eta and matching cachedW0 R3, fixed SNN/connector/q95/input/readout. Controls/replays/Sobol reporter points never add neural repetitions.",
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "choice_gate": "All five nonworsening to matching reference, original1e-12 arithmetic tolerance, and actual native controls; no reporter if any fail.",
+  "selection": "Only finite valid ownTRAIN J; reference preferred on1e-12 tie; then lowereta. No choice-distribution improvement may hide failed endpoint acceptance.",
+  "reporting": "Same original7parameter empirical observer, primaryparametric confidence/secondaryhistogram control; no new class/noise/subject-specific freedom; neural time is not humanDT/RT.",
+  "current_GPU_ledger_target": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\account_costs_after_background_variance_repaired_01.json",
+  "prior_local_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\background_variance_repair_preparation_cost_closure_01.json",
+    "sha256": "43a7807e6d3b1be036b5d6f756ece843c22e56029b83c9c2a5b5e5971d6f40a8"
+  },
+  "prior_GPU_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\account_costs_after_background_variance_failure_01.json",
+    "sha256": "62eae69cbab805900a062b8d57e9f83a86915e5e36691d06088ef550381aee1a"
+  },
+  "independent_TRAIN_review_before_any_held_evaluation": true,
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}

@@ -37,7 +37,7 @@ def source_hashes():
     return {name: _hash(root/name) for name in (
         "config.py", "inputs.py", "model.py", "tunable.py", "extended.py",
         "validation.py", "extended_validation.py", "background_variance.py",
-        "background_variance_validation.py")}
+        "background_variance_validation.py", "variable_background_graph.py")}
 
 
 def snapshot(cfg, schedule, replay, e, i, parameters, dense=False):

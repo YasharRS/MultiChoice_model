@@ -58,9 +58,9 @@ def test_physical_run_args_address_each_replica_and_preserve_zero_sensory_input(
         assert np.all(syn.delay[:] == 0*br.ms)
     assert len(model.E) == 3200 and len(model.I) == 800
     assert model.config == cfg
-    assert not any(obj.name.startswith("wang_external") and "0_background" not in obj.name
-                   and getattr(obj, "source", None) is model.objects["background_e"]
-                   for obj in model.network.objects)
+    for label in ('background_e','background_i'):
+        assert sum(isinstance(obj,br.Synapses) and obj.source.name==model.objects[label].name
+                   for obj in model.network.objects)==1
 
 
 def test_wrong_replica_parameters_fail_before_any_updates():

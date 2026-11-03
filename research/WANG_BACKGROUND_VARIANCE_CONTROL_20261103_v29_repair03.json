@@ -1,0 +1,142 @@
+{
+  "schema": "prospective_mean_preserving_native_background_variance_control_v29",
+  "registered_at": "2026-11-03T07:47:17.646514+00:00",
+  "status": "registered_presynaptic_storage_one_time_construction",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+    "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+  },
+  "evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\OWNTRAIN_NATIVE_VARIABILITY_REVIEW_20261103_v29.json",
+    "sha256": "8c0a09e0664fb9bdd9e9465cbe6b261ab3641bde8c43e59125056057ce4e33bc"
+  },
+  "closed_mean_background": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BACKGROUND_DRIVE_REVIEW_20261102.json",
+    "sha256": "e9cef367408a0d7fa639d0772398f976a2e8b826ced6e6a2054515a9de5453bc"
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_step_variability_and_visual_closure_01.json",
+    "sha256": "ebbb29884f232fce48252fec8adc15ab82d3929fe6435234a41fa8c22fa34241"
+  },
+  "hypothesis": "Current native paths have much lower same-image response diversity than between-person human responses. Test one mean-preserving intrinsic-background fluctuation mechanism; this does not distinguish neural noise from between-person heterogeneity. More variability alone is not improved human fitting.",
+  "physical_parameters": {
+    "eta": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "jump": "eta * original external AMPA jump",
+    "rate_hz": "original rate / eta",
+    "p0": "original background rate * dt_ms / 1000",
+    "finite_step_variance_ratio": "(eta-p0)/(1-p0)",
+    "preserved": "Expected input conductance increment per step, NOT firing rate, variance, or realized per-trial input",
+    "background_e_base_hz": "2392 selective,2400 nonselective",
+    "background_i_base_hz": 2400,
+    "E_base_jump": "2.1/25",
+    "I_base_jump": "1.62/20",
+    "eta_envelope": [
+      1,
+      2
+    ],
+    "correlation": "Independent per-neuron/per-replica PoissonGroups; no new shared sensory noise"
+  },
+  "fixed_contract": {
+    "neurons_per_circuit": 2000,
+    "dt_ms": 0.1,
+    "method": "Euler",
+    "precision": "float64",
+    "recurrent_delay_ms": 0.5,
+    "sensory_window_ms": [
+      50,
+      1050
+    ],
+    "simulation_ms": 3000,
+    "SNN_RFF_connector": "Exact original frozen visual TRAIN-only W0, saved thresholds, q95 unchanged",
+    "human_supervised_bridge": "Separate closed/control path, not reused as visual-only mapping",
+    "sensory_gain": {
+      "3class": 16,
+      "4class": 8
+    },
+    "sensory_contrast": 1,
+    "decision_hz": 20,
+    "causal_window_ms": 50,
+    "dwell_ms": 50,
+    "gate": {
+      "3class": 0.25,
+      "4class": 0
+    }
+  },
+  "validation_scope": {
+    "local_CPU": "Full2000 graph; original eta1 native RNG and prescribed replay; dense recurrent vs population; changed AMPA/voltage/NMDA; isolated replicas; exact rate/jump moments",
+    "CUDA_required_before_data": "Both devices; CPU-CUDA fixtures, eta1 original actual-image raw counts/raster replay, independent replicas, serial/concurrent equality",
+    "prescribed_tapes": "Validate jump/delay/parity, not source rate stochastic moments",
+    "acceptance_unchanged": true,
+    "no_fits_or_held_outcomes_in_physics": true
+  },
+  "native_stage": "Not submitted. Register ownTRAIN physical streams, repeated source coverage and matched behavioral comparisons only after CPU proof; no cached points relabelled as new eta measurements.",
+  "non_success_rules": [
+    "Greater diversity without improved choices/time/confidence is not success",
+    "Do not widen eta grid after a negative scientific result without new TRAIN evidence",
+    "Do not claim this identifies neural noise instead of human heterogeneity",
+    "Current short CPU proof is not a behavioral or full-duration stability proof"
+  ],
+  "source_hashes": {
+    "decision/variable_background_graph.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\variable_background_graph.py",
+      "sha256": "46bbd9e66d01d1c1e6be7ffa695771e6ec66475ef043f91db860d3fc59aed2b4"
+    },
+    "decision/background_variance.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\background_variance.py",
+      "sha256": "e2635f915c3c280bc02b871a2c613d326b382a62247ac3f9db81575b2ffc7584"
+    },
+    "decision/background_variance_validation.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\background_variance_validation.py",
+      "sha256": "0412311d877887ef653e98e67c68e126408cb5708c293da93fb71e5853ec7b9a"
+    },
+    "behavioral/research/background_variance_runtime.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\background_variance_runtime.py",
+      "sha256": "0fff53800b1bc2b18405603d8f0b727e16a6dbc8e39dfdc74534ccd404263b2f"
+    },
+    "tools/review_background_variance_cpu.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_background_variance_cpu.py",
+      "sha256": "fdfa6e2a9b1bb8da4ba0bf7e0d8ab111ffde111e52fd574fb30e723e7aba5fd4"
+    }
+  },
+  "interpreter": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\wang_runtime\\Scripts\\python.exe",
+  "preserved_failures": [
+    {
+      "tests": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\background_variance_tests_01.xml",
+        "sha256": "90435eb5e63c9708d3aa57f8587df54c72755058f0d020401c714788e872f076"
+      },
+      "cause": "Vision numerical environment lacks Brian2; existing Wang environment used instead; no install/fit"
+    },
+    {
+      "tests": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\background_variance_failure_01\\tests.xml",
+        "sha256": "a9e40fc9310b1d6aeef6cf2e9bb952c46b2bca2d0bd7316cfec9f187944e728d"
+      },
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\background_variance_failure_01\\background_variance.py.txt",
+        "sha256": "a731c353d5949415bb37b28ca55e5c30f0cc5b10139c202f34e34d3ccefb602f"
+      },
+      "cause": "Fresh Brian VariableView dict key invokes array equality; reuse exact prior rates key. No scientific thresholds changed."
+    }
+  ],
+  "local_fitting_cap": "User removed; no model fit in current physics validation",
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "original_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BACKGROUND_VARIANCE_CONTROL_20261103_v29_repair02.json",
+    "sha256": "fcaffa3e0b87fc9f60c420d8e444789530507a0fe7c0d1001afb4958c141e9ea"
+  },
+  "lifetime_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BACKGROUND_VARIANCE_LIFETIME_REPAIR_20261103_v29.json",
+    "sha256": "3c0e7843934f136279c463803bb303ca2536e653ac276a91206ce983fdafca29"
+  },
+  "construction_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BACKGROUND_VARIANCE_SYNAPTIC_CONSTRUCTION_REPAIR_20261103_v29.json",
+    "sha256": "acdaf016accbe78e5d015c7d45cba056d8710767c1ad13a777733767e54ab41c"
+  },
+  "CPU_proof_output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\background_variance_CPU_validation_04"
+}

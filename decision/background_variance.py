@@ -12,8 +12,9 @@ from __future__ import annotations
 from dataclasses import dataclass, fields
 import numpy as np
 
-from .extended import (ExtendedCircuit, ExtendedNetwork, build_extended_network,
+from .extended import (ExtendedCircuit, ExtendedNetwork, apply_values,
                        parameter_vectors_extended)
+from .variable_background_graph import build_variable_background_base
 
 
 @dataclass(frozen=True)
@@ -59,9 +60,8 @@ def parameter_vectors_background_variance(config, parameters):
 
 @dataclass
 class BackgroundVarianceNetwork(ExtendedNetwork):
-    # Standalone devices retain weak owner proxies for queued connect objects.
-    # Keep replaced Synapses alive for code generation, outside the active
-    # Network: retaining them must never re-enable the old AMPA arrivals.
+    # Compatibility record: the corrected graph constructs each external
+    # Synapse once, so no disconnected code-generation objects are retired.
     retired_connections: tuple = ()
 
     def run_args(self, stimulus_rates_hz, parameters=None):
@@ -112,21 +112,19 @@ def build_background_variance_network(config, parameters=None, **kwargs):
     parameters = BackgroundVarianceCircuit() if parameters is None else parameters
     if not isinstance(parameters, BackgroundVarianceCircuit):
         raise TypeError("BackgroundVarianceCircuit required")
-    base = build_extended_network(config, parameters=parameters.extended(), **kwargs)
+    base = build_variable_background_base(config, parameters=parameters.core(), **kwargs)
     model = BackgroundVarianceNetwork(**{f.name: getattr(base, f.name)
                                          for f in fields(ExtendedNetwork)})
-    for label, target in (("background_e", model.E), ("background_i", model.I)):
-        original = model.objects[label + "_connection"]
-        model.network.remove(original)
-        model.retired_connections += (original,)
-        # Keep background arrivals ordered before the original sensory pathway,
-        # as in the literal-jump graph, without editing the immutable base code.
-        synapse = br.Synapses(model.objects[label], target, model="w : 1 (constant)",
-                              on_pre="gea_post += w",
-                              name="wang_external0_" + label + "*")
-        synapse.connect(j="i")
-        model.objects[label + "_connection"] = synapse
-        model.network.add(synapse)
+    if model.implementation == 'dense':
+        for name in ('ampa_ee', 'nmda_ee'):
+            syn = model.objects[name]
+            weights = np.asarray(syn.w[:]).copy()
+            targets = np.asarray(syn.j[:])
+            weights[targets < config.n_choices * config.pool_size] *= parameters.selective_recurrence_scale
+            syn.w = weights
+        model.E.tau = parameters.excitatory_tau_ms * br.ms
+    else:
+        apply_values(model, parameters.extended())
     values = parameter_vectors_background_variance(config, parameters)
     _apply_background(model, values)
     model.schedule = dict(model.schedule,

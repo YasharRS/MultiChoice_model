@@ -1,0 +1,52 @@
+{
+  "schema": "preserved_variance_retired_synapse_codegen_failure_v29",
+  "recorded_at": "2026-11-03T07:35:19.669007+00:00",
+  "status": "cause_identified_fresh_construction_repair_pending",
+  "published_files": 56,
+  "published_bytes": 8108504,
+  "all_published_payloads_rehashed": true,
+  "jobs": [
+    {
+      "ref": "yasharrs/wang-bgvar-3c-s0-yasharrs-20261103t072047z",
+      "version": 1,
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-bgvar-repair-20261103t072047z\\artifact_inventory\\wang-bgvar-3c-s0-yasharrs.json",
+        "sha256": "e6331b393c885d425a0243166e47ae07af5ae862d9bf8e8f0eb2779eaac35e0d"
+      },
+      "gate": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-bgvar-repair-20261103t072047z\\artifact_backups\\wang-bgvar-3c-s0-yasharrs\\61bfb28588bd\\v1\\gate-b1c706794449e3.log",
+        "sha256": "8660313c163374db775d502417b601ddc816f39a9ffb95ac776b49a148b99a2b"
+      },
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-bgvar-repair-20261103t072047z\\artifact_backups\\wang-bgvar-3c-s0-yasharrs\\61bfb28588bd\\v1\\report-519704df2efbc5.json",
+        "sha256": "f23d4162bc711b438a1c4801d05985f1f605401a5c479c3d990c52f7bfb29b91"
+      },
+      "actual_worker_wall_seconds": 266.71925735299993,
+      "native_data_paths": 0
+    },
+    {
+      "ref": "yasharrshahir/wang-bgvar-4c-s0-yasharrshahir-20261103t072047z",
+      "version": 1,
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-bgvar-repair-20261103t072047z\\artifact_inventory\\wang-bgvar-4c-s0-yasharrshahir.json",
+        "sha256": "8724bbf2977a1ed9689b5bf35aed17ce1fe11a229c03fd53af20e6a5ff7d290c"
+      },
+      "gate": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-bgvar-repair-20261103t072047z\\artifact_backups\\wang-bgvar-4c-s0-yasharrshahir\\b61c1da3d4a8\\v1\\gate-b1c706794449e3.log",
+        "sha256": "28e4ebc97c602e8efd56d08dd2db9003279391e8f0e8edfff216c5891da2d941"
+      },
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-bgvar-repair-20261103t072047z\\artifact_backups\\wang-bgvar-4c-s0-yasharrshahir\\b61c1da3d4a8\\v1\\report-519704df2efbc5.json",
+        "sha256": "92cf095b15a9e0e3a6e36425184ec6e78bd2b8a394fe33a7d92e6bb969ff2fa4"
+      },
+      "actual_worker_wall_seconds": 247.23052094599996,
+      "native_data_paths": 0
+    }
+  ],
+  "remaining_four_not_submitted": true,
+  "new_native_data_paths": 0,
+  "cause": "Brian2CUDA generates queued creation code for removed Synapses but omits their network-only multiple_pre_post declarations; strong references resolve the earlier weakref exception but do not make removed Synapses supported by CUDA code generation.",
+  "next_repair": "Construct each background Synapse only once; parameterize equivalent postsynaptic per-neuron AMPA jump for one-to-one background inputs. Preserve all neural equations/physical values/plans. First test offline actual CUDA code generation with no compilation/GPU claims.",
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

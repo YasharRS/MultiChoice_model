@@ -8,15 +8,16 @@ from decision.background_variance import build_background_variance_network
 
 
 @pytest.mark.parametrize('k',[3,4])
-def test_retired_connections_stay_alive_but_outside_active_graph(k):
+def test_background_connections_are_constructed_once_without_retired_queues(k):
     model=build_background_variance_network(WangConfig(k,batch_size=2,duration_ms=.1))
     refs=[weakref.ref(x) for x in model.retired_connections]
-    assert len(refs)==2
+    assert len(refs)==0
     gc.collect()
     assert all(x() is not None for x in refs)
     assert all(x() not in model.network.objects and x() not in model.network.sorted_objects for x in refs)
-    active=[x for x in model.network.objects if getattr(x,'source',None) in
-            (model.objects['background_e'],model.objects['background_i'])]
+    import brian2 as br
+    active=[x for x in model.network.objects if isinstance(x,br.Synapses) and x.source.name in
+            (model.objects['background_e'].name,model.objects['background_i'].name)]
     assert set(active)=={model.objects['background_e_connection'],model.objects['background_i_connection']}
 
 
