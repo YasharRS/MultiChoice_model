@@ -55,6 +55,7 @@ def observer_progress(root):
 
 
 def _time_scale_preparation_progress(config):
+    if config.get('status') not in (None,'CPU_preparation_verified_CUDA_pending'):return []
     proof=_bound_small(config.get('CPU_review',{}))
     if (proof.get('status')!='verified_saved_CPU_arrays_CUDA_pending'
             or len(proof.get('checked',[]))!=8
@@ -281,6 +282,8 @@ def attach(value,root,categories):
         verified=_bound_small(bounded.get('observer_TRAIN_review',{}))
         if verified.get('status')=='verified' and not has_pending_native:
             stage='Goal29: K3 source_0 TRAIN pilot reviewed; choice/time slightly better, confidence slightly worse; best fits retained, Goal unmet'
+    if any(r.get('job_spec',{}).get('current_Wang_time_scale_v29') for r in rows):
+        stage='Goal29: fixed qualified K3 link; four full-Wang membrane/NMDA sensitivity points on three accounts; native and human-fit review pending'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',

@@ -1,0 +1,89 @@
+{
+  "schema": "prospective_fixed_qualified_link_time_scale_choice_review_v29",
+  "registered_at": "2026-11-03T14:19:35.316618+00:00",
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "native_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BOUNDED_WANG_TIME_SCALE_EXECUTION_20261103_v29.json",
+    "sha256": "9fc360bdbd789fb951a54c14ead68963fad2a52759049e588e26397ea70394af"
+  },
+  "jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-wang-time-scale-20261103t140957z\\jobs_manifest.json",
+    "sha256": "bdc15e51e3389ea58cc73c3f2d853e56d0d56384ba6cbdecb144516cdd54e78f"
+  },
+  "bank_schema": "qualified_K3_Wang_time_scale_R3_bank_v29",
+  "reference_native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-bounded-coupling-20261103t123456z\\verified_02\\comparison.json",
+    "sha256": "db733e132c5fca1fd00c8d65c0a1f4f0b284af3d093812f2ab9a459f500a0078"
+  },
+  "reference_bank_schema": "bounded_K3_native_aware_coupling_R3_bank_v29",
+  "reference_candidate_id": "native-aware-K3-source0-positive",
+  "candidate_ids": [
+    "time-K3-source0-E15",
+    "time-K3-source0-E30",
+    "time-K3-source0-N75",
+    "time-K3-source0-N150"
+  ],
+  "scope": "Same original K3 source0 27ownTRAINsources/135images,20subjects/2700observations. Four full-Wang time-scale points vs cached same positive-head actualR3/405paths. No new bridge/SNN training or held-scoring.",
+  "source_sha256": {
+    "tools/screen_native_aware_choices.py": "b56e3ea9c2ad0a6a7f6ccae7fd2af9ffea795effbd90f370ddf9520032b06ff8",
+    "tools/review_native_aware_choices.py": "e03c2cb8ca9b4e9e6aaaac3ca1cc7c6a9f492e746eaad8c673751d0580196893",
+    "tools/collect_native_aware_coupling.py": "20741298a3ced99e905a07c5e82d1b2a7a73ce3cf7b1d9cd5c30564a1493e5ff",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246",
+    "tools/fit_pooled_observation.py": "dba0d385c17567f1861693a19a1e0ab90923f0a8c44b373b66e14c841d89f27f",
+    "behavioral/pilot/observation.py": "e7d7645634d473482e4e61bf6068f454fb1b079ff3a3e31dc21bcdc1d18b1b42",
+    "tools/collect_native_aware_coupling_repair01.py": "f4b27b5158e90809f4a8842485519b1cdb8129226087330b5963828c4dcc12b2",
+    "tools/screen_native_aware_choices_repair01.py": "0a5c25bc055e79493a300ac3e3ac89a1975cb9e021abeda4bace6e427358d17d",
+    "tools/review_native_aware_choices_repair01.py": "a157eeabfcd326108fa5f8ff9e14c6e8fcc11e9972277c92187d40100e1e1e81",
+    "tools/native_aware_choice_source_repair01.py": "6789e478c2335a47b24871649494564a0481b2e97bb6bb59302bdfe2f28c9596",
+    "tools/screen_time_scale_choices.py": "d3ae53ca5800fe8b889987824f7e6c601557161a5105e47b22275682f15f607c",
+    "tools/review_time_scale_choices.py": "0636c708ebcf3b00417188ba8b8e53cd945359b352ea354b31f4ce8ecf361572",
+    "tools/time_scale_choice_source.py": "87c1fba7f40ea67cd995984f2214a7eb35940339eb571d3ff99f55e32aa2cc58",
+    "tools/collect_bounded_time_scale.py": "99f97a6d4a8a16d50294a9fc8f237f1bbbf09d3610d8509160aa58697e8df147",
+    "behavioral/research/bounded_time_scale_plan.py": "6843f34a9206346cc29dd4e1e457aec7a46861b0701e1a96517eee67f35d3d1d"
+  },
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "native_control_policy": "Complete independent source/physical/neural verification is mandatory. A candidate failing nominal background or preference controls has no eligible behavioral score; response counts remain explicitly diagnostic.",
+  "reference_support": "Exact existing repeat0/1/2, seed/physical-slot/stimulus alignment. Cached R1 observers may not substitute for support-matched R3 calibration.",
+  "human_data_policy": "Original dataset byte hashes retained; filter task/source metadata before interpreting any human outcome. Never parse foreign context responses for this stage.",
+  "observer_contract": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INCUMBENT_WANG_OBSERVER_CONTRACT_20261103_v29.json",
+    "sha256": "33718d7739a5406e94f078bed06e55548fe91d0932d2ae1e5aead41af96e9103"
+  },
+  "observer_policy": "Only original five nonworse choice guards and independently verified nominal/native controls allow a point into matched M1/time reporting; cached exactly same positive-baseline reporter may be reused byte-exactly with its independent proof; no calibration of choice failures.",
+  "complete_goal_criteria_unchanged": true,
+  "whole_pipeline_or_final_R10_promotion": false,
+  "held_evaluation_performed": false,
+  "new_human_fits": 0,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "native_collector": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\collect_bounded_time_scale.py",
+    "sha256": "99f97a6d4a8a16d50294a9fc8f237f1bbbf09d3610d8509160aa58697e8df147"
+  },
+  "fixed_input_fields": [
+    "gain",
+    "contrast",
+    "window_ms",
+    "evidence_case",
+    "mapping_sha256"
+  ],
+  "allowed_circuit_change": "One preregistered membrane or NMDA time constant per point; all other vector fields unchanged.",
+  "expected_native_paths": 1620,
+  "expected_native_jobs": 3,
+  "expected_native_points": 4,
+  "mathematical_scope": "Original vector metrics and separately coded scalar response counts/JSD/accuracy/bias/tie/timeout unchanged; no loosening of tolerance.",
+  "prepared_before_native_bank_or_candidate_choice_scoring": true
+}

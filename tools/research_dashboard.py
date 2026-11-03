@@ -87,7 +87,7 @@ def reviewed_human_task(reviewed):
 
 def attach_context(value,root):
     """Read small local indexes; do not hash multi-GB payloads every refresh."""
-    if any(any(r.get('job_spec',{}).get(flag) for flag in ('current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29','current_rank1_native_step_v29','current_background_variance_v29','current_native_critic_Wang_GP_v29','current_incumbent_Wang_transfer_v29','current_native_aware_coupling_v29')) for r in value.get('rows',[])):
+    if any(any(r.get('job_spec',{}).get(flag) for flag in ('current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29','current_rank1_native_step_v29','current_background_variance_v29','current_native_critic_Wang_GP_v29','current_incumbent_Wang_transfer_v29','current_native_aware_coupling_v29','current_Wang_time_scale_v29')) for r in value.get('rows',[])):
         from tools.wang_bo_dashboard import attach
         return attach(value,root,artifact_categories)
     from tools.watch_research import submitted

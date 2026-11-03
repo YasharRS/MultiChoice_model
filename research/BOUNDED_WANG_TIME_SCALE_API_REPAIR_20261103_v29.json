@@ -1,0 +1,24 @@
+{
+  "schema": "time_scale_stdlib_API_bootstrap_adapter_v29",
+  "registered_at": "2026-11-03T14:14:38.273145+00:00",
+  "original_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BOUNDED_WANG_TIME_SCALE_EXECUTION_20261103_v29.json",
+    "sha256": "9fc360bdbd789fb951a54c14ead68963fad2a52759049e588e26397ea70394af"
+  },
+  "preserved_failure": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\bounded_time_scale_API_bootstrap_failure_01\\failure.json",
+    "sha256": "cac8c626ee16760176083aa54fd4705261acc3c6a1c863541845b36b01ae16b2"
+  },
+  "sources": {
+    "tools/time_scale_api_source.py": "dd5f3f682e3d5bf7a54f97ea2c254700e94a909e93f63ce73f235332e191ec89",
+    "tools/verify_bounded_time_scale_submission_api01.py": "135786d9df007dabd82d3f9b95e1bddea42fa30b3b3dd03a8be8dafd6103e394",
+    "tools/run_bounded_time_scale_stage_api01.py": "d1c68e9d5ad84644f74965f513d5d2c7f474cbc9a55fdcfd00a807645e887898"
+  },
+  "cause": "API interpreter intentionally lacks numpy; original stage_jobs imported numerical plan; corrected adapter is stdlib-only and retains canonical hash/exact vector checks. Numerical preflight/worker/collector/bundle unchanged.",
+  "verified_API_bootstrap_without_numpy": true,
+  "private_sources_ready": true,
+  "neural_model_or_experiment_changed": false,
+  "new_submissions": 0,
+  "next_controller": "tools/run_bounded_time_scale_stage_api01.py",
+  "goal_complete": false
+}
