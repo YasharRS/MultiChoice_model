@@ -69,6 +69,10 @@ def observer_progress(root):
             phase=f"420 images/R3: meanDT error {1000*raw['DT_mean_mae_s']:.1f}ms, meanRT {1000*raw['RT_mean_mae_s']:.1f}ms, C {raw['C_mean_mae']:.2f}/100; choices remain unaccepted",
             independent_review_verified=True,process_liveness_verified=False,fit_complete=True,
             full_context_coverage=False,full_human_fit_acceptance_met=False))
+    mixed=_bound_small(state.get('current_class_mix_CPU_result',{}))
+    verified=_bound_small(mixed.get('independent_TRAIN_review',{}))
+    if verified.get('status')=='verified_CPU_proposal_only':
+        rows.append(dict(task='4class',stage='Human-TRAIN12parameter class-mix CPU proposal',status='CPU_verified_mixed_diagnostics_native_pending',phase='CPU distribution closer but accuracy-pattern error worse; no native/time/confidence improvement established',fit_complete=True,independent_review_verified=True,process_liveness_verified=False,full_context_coverage=False,full_human_fit_acceptance_met=False))
     return rows
 
 
@@ -330,6 +334,8 @@ def attach(value,root,categories):
         if proof and not has_pending_native:stage=stage_label(proof)
     if any(r.get('job_spec',{}).get('current_recurrence_ablation_v29') and r.get('job_spec',{}).get('run_id')==state.get('run_id') for r in rows):
         stage='Goal29: true recurrence ON/OFF CUDA/nominal controls; full2000neurons, two accounts; no new image/human fit or recurrent-necessity claim'
+    if any(r.get('job_spec',{}).get('current_class_mix_image_v29') and r.get('job_spec',{}).get('run_id')==state.get('run_id') for r in rows):
+        stage='Goal29: K4 human-TRAIN12parameter class mix through frozen full Wang;600pairedR3 paths; SNN unchanged; human choice/time/confidence acceptance pending'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',

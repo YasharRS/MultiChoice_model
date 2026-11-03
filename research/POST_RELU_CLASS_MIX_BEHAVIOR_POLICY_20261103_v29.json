@@ -1,0 +1,51 @@
+{
+  "schema": "prospective_class_mix_ownTRAIN_native_choice_policy_v29",
+  "registered_at": "2026-11-03T19:51:41.555575+00:00",
+  "status": "registered_before_native_choice_or_observer_scoring",
+  "design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POST_RELU_CLASS_MIX_NATIVE_20261103_v29.json",
+    "sha256": "ad0830932cfa6f4800dec3d0f991785318f7f1e83309b627db4b0954fefeea5a"
+  },
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-class-mix-20261103t193209z\\jobs_manifest.json",
+    "sha256": "bb14815d7163bdd6abc4841f50530dc18313989aeb19b468eadb1beee18a1e10"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "context": "source_0",
+  "task": "4class",
+  "pilot_noisy_images": 200,
+  "people": 20,
+  "human_pilot_rows": 4000,
+  "native_repeats": 3,
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "full_native_verification_required": true,
+  "all_nominal_and_choice_guards_before_observers": true,
+  "matched_static_reference_R3_streams": true,
+  "original_human_human_margins_unchanged": true,
+  "observer_family": "Original equal-freedom current M1 confidence/time; histogram secondary only, no held selection",
+  "other_contexts_or_final_R10_not_completed": true,
+  "source_sha256": {
+    "tools/screen_class_mix_native.py": "b457e7d4317a6aa1b4fbbb3fd4804574243f81b8c333c45e6f4ca2af0712dcc9",
+    "tools/review_class_mix_native_choices.py": "94091ef6e7b5145e2fef1dfb623fe1ae18640a5e3575ca878712be66d00d3540",
+    "tools/screen_nmda_charge_choices.py": "b0c6039d7e0d27b1900a7e56a4861c2cef70d4336b918eb95e87957231433e51",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246",
+    "tools/review_native_aware_choices_repair01.py": "a157eeabfcd326108fa5f8ff9e14c6e8fcc11e9972277c92187d40100e1e1e81",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450",
+    "behavioral/pilot/observation.py": "e7d7645634d473482e4e61bf6068f454fb1b079ff3a3e31dc21bcdc1d18b1b42"
+  },
+  "new_human_scores": 0,
+  "new_observer_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

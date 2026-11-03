@@ -1,0 +1,332 @@
+{
+  "schema": "sealed_true_recurrence_nominal_control_and_fair_readout_v29",
+  "recorded_at": "2026-11-03T19:48:25.482540+00:00",
+  "status": "verified_physical_canary_label_free_control_only",
+  "run_id": "20261031t201300z-recurrence-iofix-20261103t191024z",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-iofix-20261103t191024z\\verified_02\\comparison.json",
+    "sha256": "680cc17903a1d9bb5a808b0342363fea88323371cb26dbda72ba50835bdb5a1d"
+  },
+  "original_physics_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-iofix-20261103t191024z\\verified_01\\original_physics_review.json",
+    "sha256": "2ec337becff8d5b47d1ea65548054c38c1f19cb7a77bb539c9ec9796e95663e9"
+  },
+  "local_collector_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\RECURRENCE_READBACK_COLLECTOR_REPAIR_20261103_v29.json",
+    "sha256": "e1faccae1bf086bfb292744df6ed88f401e1d2eb95fbcf0aa45718c67a7eea1f"
+  },
+  "terminal_state": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-iofix-20261103t191024z\\terminal_deployment_01.json",
+    "sha256": "7a6671fc0658c1f12cc08b86181b6b7be6a7c0349c1d984ca9cfb208b68c568d"
+  },
+  "preservation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-iofix-20261103t191024z\\all_published_preservation_review_01.json",
+    "sha256": "87a5836f8737e3cab19aa884ed794eae24e0f11083ac8d0fcaa9c03303233ef2"
+  },
+  "published_files": 1062,
+  "published_bytes": 46706027,
+  "full_neurons_per_replica": 2000,
+  "replicas_per_device": 20,
+  "actual_physical_GPUs_per_task": 2,
+  "CPU_CUDA_and_old_default_and_concurrent_spikes_verified": true,
+  "all84actual_argument_and_sensory_payloads_verified": true,
+  "original20Hz_background": {
+    "on_crossings_per_task": 0,
+    "off_crossings_per_task": 20,
+    "circuits_per_arm_task": 20
+  },
+  "label_free_readout_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\recurrence_nominal_readout_TRAINfree_review_02.json",
+    "sha256": "777f58c584856eb7ac7f210f86044fc0c0d52e15a2cd575bf7a055afe042b0f3"
+  },
+  "label_free_calibrations": [
+    {
+      "task": "3class",
+      "recurrence_off": false,
+      "thresholds_checked": 7,
+      "selected": {
+        "threshold_Hz": 15.0,
+        "preferred": [
+          {
+            "gain": 1.0,
+            "n": 15,
+            "unique_fraction": 0.8666666666666667,
+            "preferred_accuracy": 0.8666666666666667,
+            "recall": [
+              0.8,
+              1.0,
+              0.8
+            ],
+            "eligible": true
+          },
+          {
+            "gain": 4.0,
+            "n": 15,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          },
+          {
+            "gain": 16.0,
+            "n": 15,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          },
+          {
+            "gain": 64.0,
+            "n": 15,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          }
+        ],
+        "background_crossings": 0,
+        "eligible": true,
+        "mean_preferred_accuracy": 0.9666666666666667
+      },
+      "original_policy_unchanged": true,
+      "human_outcomes_used": false
+    },
+    {
+      "task": "3class",
+      "recurrence_off": true,
+      "thresholds_checked": 7,
+      "selected": {
+        "threshold_Hz": 35.0,
+        "preferred": [
+          {
+            "gain": 1.0,
+            "n": 15,
+            "unique_fraction": 0.06666666666666667,
+            "preferred_accuracy": 0.06666666666666667,
+            "recall": [
+              0.0,
+              0.0,
+              0.2
+            ],
+            "eligible": false
+          },
+          {
+            "gain": 4.0,
+            "n": 15,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          },
+          {
+            "gain": 16.0,
+            "n": 15,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          },
+          {
+            "gain": 64.0,
+            "n": 15,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          }
+        ],
+        "background_crossings": 0,
+        "eligible": true,
+        "mean_preferred_accuracy": 0.7666666666666667
+      },
+      "original_policy_unchanged": true,
+      "human_outcomes_used": false
+    },
+    {
+      "task": "4class",
+      "recurrence_off": false,
+      "thresholds_checked": 7,
+      "selected": {
+        "threshold_Hz": 10.0,
+        "preferred": [
+          {
+            "gain": 1.0,
+            "n": 16,
+            "unique_fraction": 0.75,
+            "preferred_accuracy": 0.75,
+            "recall": [
+              0.75,
+              0.75,
+              0.5,
+              1.0
+            ],
+            "eligible": true
+          },
+          {
+            "gain": 4.0,
+            "n": 16,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          },
+          {
+            "gain": 16.0,
+            "n": 16,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          },
+          {
+            "gain": 64.0,
+            "n": 16,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          }
+        ],
+        "background_crossings": 0,
+        "eligible": true,
+        "mean_preferred_accuracy": 0.9375
+      },
+      "original_policy_unchanged": true,
+      "human_outcomes_used": false
+    },
+    {
+      "task": "4class",
+      "recurrence_off": true,
+      "thresholds_checked": 7,
+      "selected": {
+        "threshold_Hz": 35.0,
+        "preferred": [
+          {
+            "gain": 1.0,
+            "n": 16,
+            "unique_fraction": 0.0,
+            "preferred_accuracy": 0.0,
+            "recall": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "eligible": false
+          },
+          {
+            "gain": 4.0,
+            "n": 16,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          },
+          {
+            "gain": 16.0,
+            "n": 16,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          },
+          {
+            "gain": 64.0,
+            "n": 16,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true
+          }
+        ],
+        "background_crossings": 0,
+        "eligible": true,
+        "mean_preferred_accuracy": 0.75
+      },
+      "original_policy_unchanged": true,
+      "human_outcomes_used": false
+    }
+  ],
+  "interpretation": "Both off arms fail the unchanged20Hz background guard. Symmetric label-free threshold selection restores0/20 background crossings at35Hz; off circuits then respond at stronger drives but lose weak-drive sensitivity. This is not human-fit evidence or proof that recurrence is necessary.",
+  "primary_model_readouts_changed": false,
+  "human_or_image_outcomes_used": false,
+  "new_native_control_paths": 400,
+  "new_native_image_paths": 0,
+  "new_human_fits": 0,
+  "next_required_contribution_step": "A genuinely matched ownTRAIN native image comparison and fair input/reporting tuning for both ON/OFF arms, followed by original behavioral endpoints, remains mandatory. Do not reject recurrence OFF solely from the untuned20Hz failure.",
+  "report": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\recurrence_nominal_figures_01\\manifest.json",
+    "sha256": "5e4b5f5fb3862462ffdc32a4ff6ec888c28e9cf76c91f4b20387950c109cd141"
+  },
+  "visual_QA": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\recurrence_nominal_figures_01\\visual_QA.json",
+    "sha256": "055a60c6e878260fb5c0d567fb94ad1011d7fb16edef4604420545e369b77ac9"
+  },
+  "local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\recurrence_IO_terminal_and_readout_costs_01.json",
+    "sha256": "0bc797b0a79a8265d6d226e15de4a684492d5d66410c23d500be2203165a377b"
+  },
+  "GPU_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\account_costs_after_recurrence_IO_canary_01.json",
+    "sha256": "789f3e9679f74327236f579ac1a4f6ae8007c1b399fbdd5c4f1ba4bbb07847c7"
+  },
+  "all_available_outputs_preserved": true,
+  "best_replaced": false,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}

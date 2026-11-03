@@ -1,0 +1,42 @@
+{
+  "schema": "prospective_label_free_on_off_readout_control_v29",
+  "registered_at": "2026-11-03T19:43:50.106279+00:00",
+  "bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-iofix-20261103t191024z\\verified_02\\comparison.json",
+    "sha256": "680cc17903a1d9bb5a808b0342363fea88323371cb26dbda72ba50835bdb5a1d"
+  },
+  "trigger": "Both off arms at unchanged20Hz cross with no sensory stimulation in20/20circuits, versus0/20 on. A fair readout calibration is required before claiming recurrent value.",
+  "thresholds_Hz": [
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0
+  ],
+  "same_budget_both_arms": true,
+  "existing_readout_algorithm_unchanged": true,
+  "fixed_causal_window_ms": 50.0,
+  "fixed_same_winner_dwell_ms": 50.0,
+  "fixed_margin_Hz": 0.0,
+  "task_gates": {
+    "K3": 0.25,
+    "K4": 0.0
+  },
+  "nominal_gains": [
+    1.0,
+    4.0,
+    16.0,
+    64.0
+  ],
+  "selection": "Per task/arm, background crossings<=1/20 and at least one eligible preferred-control gain. Among eligible thresholds maximize mean preferred accuracy over all4gains, ties nearest20Hz thenlower threshold. No human/image outcome selection.",
+  "original20Hz_policy_unchanged_for_primary_models": true,
+  "no_images_or_human_outcomes": true,
+  "no_GPU_rerun": true,
+  "unsuccessful_grid_not_automatically_expanded": true,
+  "source_sha256": "7ba9c1deae062b07dd946d475a0b9e7dfa5ee2a7f40909630e42eb026d51f6b2",
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}

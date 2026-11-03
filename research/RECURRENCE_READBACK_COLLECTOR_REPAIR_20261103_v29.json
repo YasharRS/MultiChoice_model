@@ -1,0 +1,41 @@
+{
+  "schema": "cause_verified_local_recurrence_readback_collector_repair_v29",
+  "registered_at": "2026-11-03T19:41:16.355144+00:00",
+  "failure_log": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-iofix-20261103t191024z\\recurrence_controller_logs\\0061-independent-native-collection.log",
+    "sha256": "4178ec2cec4d09a8fe546139e325fa404158ce33b0dad1e38e5afdb0b4392c82"
+  },
+  "original_physics_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-recurrence-iofix-20261103t191024z\\verified_01\\original_physics_review.json",
+    "sha256": "2ec337becff8d5b47d1ea65548054c38c1f19cb7a77bb539c9ec9796e95663e9"
+  },
+  "original_collector": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\collect_recurrence_nominal_iofix.py",
+    "sha256": "4b04b8c970b7fceda39528540def4f00c676520730986b23555daacafbad98a4"
+  },
+  "original_independent_verifier": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_standalone_readback.py",
+    "sha256": "fd796b3dfdb3beda45a0cff307fd2fcf4a15fd6c8dbb45b310a06cbed9844506"
+  },
+  "actual_model_parameter_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\tunable.py",
+    "sha256": "5b672c5ebf8f51f33b3ee0db40a859c8523aa6a685db3238e6a5e2ede896d8c3"
+  },
+  "demonstrated_cause": "The independent readback checker incorrectly expected2400Hz for every E cell. The unchanged model explicitly uses2392Hz for K*240 selective E cells and2400Hz for remaining E cells, each times background_scale. Actual GPU readback matches that piecewise vector.",
+  "source_sha256": {
+    "tools/review_standalone_readback_v2.py": "202fcc1440b03535003a689837014347d83d0ae0aa6602cd21af48c2ed652663",
+    "tools/collect_recurrence_nominal_iofix_v2.py": "42cc98a55af87d9561143b0e29da03b31fb11b7aaccb54ddce631298701cc032"
+  },
+  "physical_sources_modified": false,
+  "native_outputs_modified": false,
+  "GPU_retries": 0,
+  "scientific_tolerances_changed": false,
+  "variable_tolerance_remains": 1e-13,
+  "acceptance_unchanged": true,
+  "original_good_physics_review_reused_not_rerun": true,
+  "required_independent_actual_receipts": 84,
+  "new_human_fits": 0,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}
