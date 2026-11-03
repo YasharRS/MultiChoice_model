@@ -341,6 +341,8 @@ def attach(value,root,categories):
         stage='Goal29: K4 human-TRAIN12parameter class mix through frozen full Wang;600pairedR3 paths; SNN unchanged; human choice/time/confidence acceptance pending'
         from tools.class_mix_native_dashboard_status import verified_review as class_mix_review,stage_label as class_mix_label
         if class_mix_review(root,state.get('run_id','')) and not has_pending_native:stage=class_mix_label()
+    if any(r.get('job_spec',{}).get('current_class_mix_step_v29') and r.get('job_spec',{}).get('run_id')==state.get('run_id') for r in rows):
+        stage='Goal29: actual-native mixing-strength/contrast optimization;3Sobol initial points/3accounts; full2000neurons; original human endpoints/guards unchanged'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
         fit_report={},fit_report_kind='previous_reviewed_incumbents',

@@ -1,0 +1,53 @@
+{
+  "schema": "prospective_class_mix_TRAIN_native_link_diagnosis_v29",
+  "registered_at": "2026-11-03T20:23:37.464159+00:00",
+  "scope": "Fixed source0 ownTRAIN200images/40sources/all5noises/20people; existing600candidate and600cached pairedR3 paths only. Descriptive diagnosis, not model selection or a new fit.",
+  "completed_native_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POST_RELU_CLASS_MIX_NATIVE_RESULT_20261103_v29.json",
+    "sha256": "0b5df2b9c2bd508f48260e1256305e4aee54262aeaf20b5768577fccb8429322"
+  },
+  "choice_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POST_RELU_CLASS_MIX_BEHAVIOR_POLICY_20261103_v29.json",
+    "sha256": "ecd1877058a49d2226eedbadeab28ed349086cc0802c7b56ac82132d15b68d40"
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-class-mix-20261103t193209z\\verified_01\\comparison.json",
+    "sha256": "9f4ba977384f4dabc5e0bfa800c13d5cb552a445365274262de18371b141726a"
+  },
+  "producer_choice": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\class_mix_native_choice_screen_01.json",
+    "sha256": "9cd69fd559921a8c3b1f629b6c78aacd57b6b3a4890b24d422cd8158f12cc2a1"
+  },
+  "independent_choice": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\class_mix_native_choice_TRAIN_review_01.json",
+    "sha256": "ae097c5a71426945e621a9a70872a1d3ca3e1e48637c14e5787aff13508e92c6"
+  },
+  "source_sha256": {
+    "tools/diagnose_class_mix_native_link.py": "8380cf311bdb3077038a97792f052e9ca0810dd3e1f0b3fd31f73e44448ba7a6",
+    "tools/review_class_mix_native_link.py": "d06ce4231cb066effbc49f48cd5fd59eeb66ad26c48feb380fd4eead44f2b527",
+    "tools/diagnose_class_mix_native_link_v2.py": "9cc3599f261da47fe313d1ced068b7e9b6d0dfc0bc65b2c9a7736faf2626dfdf",
+    "tools/review_class_mix_native_link_v2.py": "8bc600bda01f99fcd5a6400523fa40d305d094372d535f1180029cc836bcf629"
+  },
+  "questions": [
+    "Do time-integrated evidence fractions reproduce native response distributions?",
+    "Does the native decision precede completion of the30-bin input?",
+    "Are the intended off-diagonal human confusions expressed in evidence but absent in native decisions?"
+  ],
+  "probability_warning": "Evidence fractions are a supervised CPU-loss quantity only, not calibrated native choice probabilities or Poisson inputs. R3 empirical per-image native fractions are noisy diagnostics, not precise probabilities.",
+  "timing": "Latency is native dwell-END relative to50ms onset, not humanDT/RT; exact0.1ms input-bin boundaries used.",
+  "metadata_repair": "Cached original reference input_mean_hz is exact time-weighted active-window mean; new class-mix endpoint uses equal-bin mean. Reconstruct each convention strictly. No raw input or spike change.",
+  "failed_diagnostic": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\class_mix_link_diagnostic_failure_01\\failure.json",
+    "sha256": "dbc3a72287bb1e939d5e9b4e74cfedb7e70a65343a4b90874464f7ec1d8ad37b"
+  },
+  "fitted_models": 0,
+  "new_native_paths": 0,
+  "held_outcomes_used": false,
+  "new_time_confidence_fits": 0,
+  "best_replaced": false,
+  "goal_complete": false,
+  "prior_local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\class_mix_native_finalization_costs_01.json",
+    "sha256": "c12cfe7c058ee77787ec0d99f8161ac3e7d199cd71c3f576fbc76370de888486"
+  }
+}
