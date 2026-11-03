@@ -1,0 +1,134 @@
+{
+  "schema": "reviewed_same_reference_Wang_added_value_diagnostic_v29",
+  "status": "verified_TRAIN_choice_only",
+  "recorded_at": "2026-11-03T00:47:13.800201+00:00",
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_added_value_reference_TRAIN_02\\review.json",
+    "sha256": "c4ea6ada85b58d2a74245a1156428d572ed2c19acc3496633bf734ef0a0eed78"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\Wang_added_value_reference_TRAIN_independent_01.json",
+    "sha256": "c9d5d067b14669ea27c4a871054fd663b4adfc7dd8832394faf3b539b1534b00"
+  },
+  "summary": {
+    "3class": {
+      "source": {
+        "native": {
+          "choice_jsd": 0.05435261929736105,
+          "accuracy_mae": 0.12682676518883418,
+          "human_accuracy": 0.5800582922824302,
+          "model_accuracy": 0.6217619047619047,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.00742200328407225
+        },
+        "winner": {
+          "choice_jsd": 0.04279795283858902,
+          "accuracy_mae": 0.12272988505747126,
+          "human_accuracy": 0.5800582922824302,
+          "model_accuracy": 0.6980459770114943,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "fraction": {
+          "choice_jsd": 0.029022477143785363,
+          "accuracy_mae": 0.09681311462935809,
+          "human_accuracy": 0.5800582922824302,
+          "model_accuracy": 0.6638054146035005,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "native_agreement_with_unique_winner": 0.8285911330049262
+      },
+      "subject": {
+        "native": {
+          "choice_jsd": 0.05122011357285615,
+          "accuracy_mae": 0.12478703703703713,
+          "human_accuracy": 0.5800925925925926,
+          "model_accuracy": 0.621851851851852,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.007407407407407406
+        },
+        "winner": {
+          "choice_jsd": 0.0389852881902227,
+          "accuracy_mae": 0.12143518518518545,
+          "human_accuracy": 0.5800925925925926,
+          "model_accuracy": 0.6981481481481482,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "fraction": {
+          "choice_jsd": 0.02782349038659885,
+          "accuracy_mae": 0.09711768506417977,
+          "human_accuracy": 0.5800925925925926,
+          "model_accuracy": 0.6639034326258286,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "native_agreement_with_unique_winner": 0.8285185185185184
+      }
+    },
+    "4class": {
+      "source": {
+        "native": {
+          "choice_jsd": 0.05542871815394579,
+          "accuracy_mae": 0.09705357142857131,
+          "human_accuracy": 0.8368947044334976,
+          "model_accuracy": 0.918307881773399,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0012524630541871922
+        },
+        "winner": {
+          "choice_jsd": 0.05871835323957908,
+          "accuracy_mae": 0.11571366995073881,
+          "human_accuracy": 0.8368947044334976,
+          "model_accuracy": 0.9472044334975369,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "fraction": {
+          "choice_jsd": 0.029122195167270343,
+          "accuracy_mae": 0.07338213073308976,
+          "human_accuracy": 0.8368947044334976,
+          "model_accuracy": 0.8516546357210917,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "native_agreement_with_unique_winner": 0.9555677339901478
+      },
+      "subject": {
+        "native": {
+          "choice_jsd": 0.05329313839418896,
+          "accuracy_mae": 0.09638888888888893,
+          "human_accuracy": 0.8369444444444445,
+          "model_accuracy": 0.9183333333333336,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0012499999999999998
+        },
+        "winner": {
+          "choice_jsd": 0.05583057814923052,
+          "accuracy_mae": 0.11524305555555561,
+          "human_accuracy": 0.8369444444444445,
+          "model_accuracy": 0.9472222222222223,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "fraction": {
+          "choice_jsd": 0.028882307714485612,
+          "accuracy_mae": 0.07235501644922386,
+          "human_accuracy": 0.8369444444444445,
+          "model_accuracy": 0.8516915600196823,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "native_agreement_with_unique_winner": 0.9555555555555555
+      }
+    }
+  },
+  "interpretation": "For the fixed visual-TRAIN reference input, an unfitted evidence-fraction decoder has lower ownTRAIN choice JSD/accuracyMAE than the current full Wang reference for both tasks. This is not a fitted temporal comparator, held validation, human time/confidence fit, model replacement or proof that recurrent dynamics cannot help after optimization. The earlier K4 head-specific pilot diagnosis had different human-trained heads and must not be conflated with this same-reference study.",
+  "matched_dynamic_and_time_confidence_controls_pending": true,
+  "Wang_added_value_established": false,
+  "new_neural_paths": 0,
+  "new_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

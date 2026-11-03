@@ -1,0 +1,219 @@
+{
+  "schema": "prospective_Wang_incremental_value_protocol_v1",
+  "recorded_at": "2026-11-03T00:34:33.449354+00:00",
+  "goal_revision": 29,
+  "source_sha256": {
+    "tools/audit_wang_added_value.py": "5ee73d50c95584c23bab782d91420719924f056bbffc5de49502f4ddc8c3bb9b",
+    "behavioral/research/wang_added_value.py": "68da96f2f7b83f60b69c8937a48bae8bbc26b9a72f1db740d42e46eb91884898"
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+    "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+  },
+  "inputs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\drive_time_bridge_inputs_01\\manifest.json",
+    "sha256": "cbdae2aa814e9d5885775b0638f9ce9a79d817f50b9593be15f8eff5f2501af2"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "tasks": {
+    "3class": {
+      "identity": {
+        "task": "3class",
+        "classes": [
+          "cow",
+          "dog",
+          "horse"
+        ],
+        "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+        "checkpoint_metadata_sha256": "4f0fe9f1615a41775a1a61f6c07f0ae68341fbd62742b53b5b721d4d4750441c",
+        "parameter_sha256": "66957485e25c1fa64fd783add9a826420401f26b9a024242b695ee7876ea08e3",
+        "profile": "gray_background",
+        "model_settings": {
+          "conv1_t": 5.0,
+          "conv2_t": 5.0,
+          "conv3_t": 10.0
+        },
+        "channel_threshold_sha256": "c5b035b856e8c3bf5bb830cac82ddc539fd831909a9a212fd2bfc0c29bd302a1",
+        "activation_sha256": "3405730d44f26ec33a0edc971d63feb8180fed7b5bcc9eb6a13b0cc1c120bbf7"
+      },
+      "visual_connector": {
+        "family": "causal_cumulative_anchored_rff",
+        "representation": "regional_sum",
+        "temporal": true,
+        "positive_scale95": 0.8100139739149754,
+        "mapping_relative_path": "mapping.npz",
+        "mapping_sha256": "5ffa78db6547a7ff901ca5dfc5dcf4091ecf6da2a2b2f945a61b69ef8ea50d67",
+        "mapping_metadata_sha256": "01dac572811dd1ab25d339314868e25bd6facf802125aecaf77bc36140990268",
+        "training_review_sha256": "2edead897309a068ed22d869a1e8d1dd8a10d584be6dc7f8787003d1fa982d90",
+        "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+        "parameter_sha256": "66957485e25c1fa64fd783add9a826420401f26b9a024242b695ee7876ea08e3",
+        "channel_threshold_sha256": "c5b035b856e8c3bf5bb830cac82ddc539fd831909a9a212fd2bfc0c29bd302a1",
+        "splits": {
+          "test_clean": {
+            "relative_path": "test_clean.npz",
+            "sha256": "f4d5fc835f62cc661a59d39eb091478bdbc565a19749bf33929e721fc088697c",
+            "n": 108
+          },
+          "test_noisy": {
+            "relative_path": "test_noisy.npz",
+            "sha256": "a7e9e89f23a87c7499505288fb109574446268c4f10409233650636324da6bcc",
+            "n": 540
+          }
+        }
+      },
+      "capsule_manifest": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\3class_portable\\evidence_inputs\\manifest.json",
+        "sha256": "be02c57bd27a2f9f3378eb87af0adcb633c6b5b95a87a8e7d0f8da7ff9453e56"
+      },
+      "reference_candidate": {
+        "gain": 16.0,
+        "contrast": 1.0,
+        "window_ms": 1000.0,
+        "evidence_case": "causal-kernel",
+        "id": "case-gain",
+        "circuit": {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        "mapping_sha256": "5ffa78db6547a7ff901ca5dfc5dcf4091ecf6da2a2b2f945a61b69ef8ea50d67"
+      },
+      "readout": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.25
+      },
+      "clean_images": 108,
+      "noisy_images": 540
+    },
+    "4class": {
+      "identity": {
+        "task": "4class",
+        "classes": [
+          "car",
+          "cow",
+          "cup",
+          "pear"
+        ],
+        "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+        "checkpoint_metadata_sha256": "cd709aa28454255c89f0d98d3398ba3ea30de870204e3de05bc95a051da97d6c",
+        "parameter_sha256": "df8096ac5974d5ee28740a47d879b0a25129a8e6526819ffbdc592f1600c2b1b",
+        "profile": "gray_background",
+        "model_settings": {
+          "conv1_t": 5.0,
+          "conv2_t": 5.0,
+          "conv3_t": 2.0
+        },
+        "channel_threshold_sha256": "28df293fdd3fae95fcbc226fb882db6e533bc8b272446409626db0c0a7e6c210",
+        "activation_sha256": "d143fcb9806fe7d400f166c154051544cf743bd691fdc700c640167f5c4666e2"
+      },
+      "visual_connector": {
+        "family": "causal_cumulative_anchored_rff",
+        "representation": "regional_sum",
+        "temporal": true,
+        "positive_scale95": 1.1304641207245285,
+        "mapping_relative_path": "mapping.npz",
+        "mapping_sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c",
+        "mapping_metadata_sha256": "4c4c32600439dff1ee13c6710d242631f6d9221db8bb97593f30b4a747957d0e",
+        "training_review_sha256": "1dcefaa913bf912a482593129a6d965e3bb41206f70b00d515bbdefe074c376e",
+        "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+        "parameter_sha256": "df8096ac5974d5ee28740a47d879b0a25129a8e6526819ffbdc592f1600c2b1b",
+        "channel_threshold_sha256": "28df293fdd3fae95fcbc226fb882db6e533bc8b272446409626db0c0a7e6c210",
+        "splits": {
+          "test_clean": {
+            "relative_path": "test_clean.npz",
+            "sha256": "b2b16f4413f938b33af17c382afa8ebd4b2dde4683f757babbe04fd9bd537181",
+            "n": 144
+          },
+          "test_noisy": {
+            "relative_path": "test_noisy.npz",
+            "sha256": "420627fd9bbcf5cfc7e01387966ca08ec6ecdb4387a59b5331cea4bfaaf336bc",
+            "n": 720
+          }
+        }
+      },
+      "capsule_manifest": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\4class_portable\\evidence_inputs\\manifest.json",
+        "sha256": "8886b21926b73ea1868c22f4dfdcc9501a3025f82f243f1f204bd6f26e2705e6"
+      },
+      "reference_candidate": {
+        "gain": 8.0,
+        "contrast": 1.0,
+        "window_ms": 1000.0,
+        "evidence_case": "causal-kernel",
+        "id": "case-baseline",
+        "circuit": {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        "mapping_sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+      },
+      "readout": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.0
+      },
+      "clean_images": 144,
+      "noisy_images": 720
+    }
+  },
+  "old_K4_diagnostic": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\K4_evidence_native_diagnosis_01.json",
+    "sha256": "c758cd139321401baceee353a6f553c8387fc45dbe1338d2ab604a180c54eb78"
+  },
+  "question": "Does full Wang add behavioral predictive value beyond the same frozen sensory evidence and a simpler decision rule?",
+  "immediate_scope": "Unfitted choice-only diagnostic: complete actual reference R10 versus fixed integrated-evidence winner and fractions, all ten original ownTRAIN contexts/task. No held scoring or new calibration.",
+  "integration": "Actual .1ms-grid widths of30bins over50-1050ms; final window only, no earlier causal availability claim.",
+  "outcomes": "Exact maximum tie is explicit tie; all-zero evidence is explicit absence/timeout. Fraction control is analytic outcome mass, not actual Wang repetitions or sensory input.",
+  "comparison": "Same source/noise/class evidence and ownTRAIN weights; fixed visual-only connector and fixed native reference, no optimizing or selecting the better bypass control from these scores.",
+  "prospective_full_comparison": {
+    "arms": [
+      "frozen connector + fitted simple temporal accumulator without Wang",
+      "same frozen connector + optimized full Wang",
+      "updated restricted connector + fitted simple temporal accumulator without Wang",
+      "same updated connector + optimized full Wang"
+    ],
+    "matched": "Same ownTRAIN/inner folds, stimulus coverage, reporting family/capacity, calibration masks and endpoint weights; tune each architecture fairly and record model complexity/search cost.",
+    "confidence": "Compare native dynamics versus evidence-only predictors under matched empirical observation mapping; matching a marginal histogram alone is insufficient.",
+    "recurrence_ablation": "If claiming recurrent dynamics are necessary, add a separately validated recurrence-disabled or simplified decision control. The prior lower-bound selective_recurrence_scale=.2 is not recurrence removal.",
+    "validation": "Freeze selection before own outerheld outcomes; original five-source plus five-subject folds and200TRAIN human-human margins unchanged.",
+    "uncertainty": "Paired people/source and neural-stream uncertainty retained separately; overlapping folds are not ten independent experiments.",
+    "effect": "Report delta error separately for choice/accuracy, meanDT, meanRT and meanconfidence; improvement must not hide worse choices or missing decisions.",
+    "decision": "Predictive fit acceptance and evidence of Wang incremental value are separate. If a well-tuned simpler model matches or wins, report that result and do not claim recurrent necessity."
+  },
+  "current_primary_fitting_priority": "Fixed visual connector Wang block first; initial six-account points must also support these matched simpler-control comparisons before final mechanism claims.",
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "held_human_outcomes_read": false,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false,
+  "prior_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\K4_evidence_native_diagnosis_01.json",
+    "sha256": "c758cd139321401baceee353a6f553c8387fc45dbe1338d2ab604a180c54eb78"
+  },
+  "technical_predecessor": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\added_value_audit_failure_01\\failure.json",
+    "sha256": "217b2af3526b092cd6a61ada964aebe4acc8986fbaf8e7ece3b37cae4a9a2f19"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "schema": "native_Wang_BO_initial_design_v29",
+  "status": "registered_before_new_native_outcomes",
+  "recorded_at": "2026-11-03T00:38:37.101883+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+    "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+  },
+  "parameter_order": [
+    "log2_gain_multiplier",
+    "contrast",
+    "w_plus",
+    "inhibition_scale"
+  ],
+  "bounds": [
+    [
+      -2.0,
+      1.0
+    ],
+    [
+      0.0625,
+      1.0
+    ],
+    [
+      1.4,
+      1.9
+    ],
+    [
+      0.75,
+      1.25
+    ]
+  ],
+  "unit_points": [
+    [
+      0.8505854671820998,
+      0.9313660049811006,
+      0.36271759029477835,
+      0.36455016024410725
+    ],
+    [
+      0.4420024938881397,
+      0.48888443037867546,
+      0.6360237915068865,
+      0.9242593152448535
+    ],
+    [
+      0.007640637457370758,
+      0.5392799573019147,
+      0.15397841669619083,
+      0.22258308809250593
+    ],
+    [
+      0.6618094397708774,
+      0.098751500248909,
+      0.849157034419477,
+      0.5359553340822458
+    ],
+    [
+      0.5971338795498013,
+      0.6860420778393745,
+      0.5651584668084979,
+      0.694798213429749
+    ],
+    [
+      0.18855567835271358,
+      0.2379447938874364,
+      0.4322396796196699,
+      0.0002613849937915802
+    ],
+    [
+      0.2522964868694544,
+      0.7959015853703022,
+      0.9184279348701239,
+      0.8299307785928249
+    ],
+    [
+      0.9064700538292527,
+      0.34585116896778345,
+      0.08238864224404097,
+      0.39735776651650667
+    ]
+  ],
+  "initial_design": "scipy.stats.qmc.Sobol(4,scramble=True,seed=0).random_base2(3); explicit serialized points avoid runtime RNG API differences.",
+  "points_per_task": 8,
+  "actual_neural_repeats_per_image": 3,
+  "source_images_per_class": 12,
+  "source_selection": "SHA256(Wang-BO-v29|seed0|source_id), independently within each visual class; all5noise versions.",
+  "parameter_changes": [
+    "gain",
+    "contrast",
+    "w_plus",
+    "inhibition_scale"
+  ],
+  "unchanged": [
+    "SNN",
+    "physical_thresholds",
+    "preprocessing",
+    "visual_TRAIN_connector",
+    "q95",
+    "NMDA_tau",
+    "background",
+    "excitatory_tau",
+    "selective_recurrence",
+    "input_clock",
+    "readout"
+  ],
+  "objective": {
+    "choice": "mean(JSD/original_TRAIN_margin,accuracyMAE/original_TRAIN_margin)",
+    "time": "mean(arithmeticDT_MAE/original_TRAIN_margin,arithmeticRT_MAE/original_TRAIN_margin)",
+    "confidence": "arithmeticConfidence_MAE/original_TRAIN_margin",
+    "joint": "(choice+time+confidence)/3",
+    "weights_frozen_before_new_outcomes": true,
+    "old_joint_scores_not_comparable": true,
+    "acceptance_of_all_five_endpoints_unchanged": true,
+    "joint_with_adapter_penalty": "BaseJ+preregistered complexity penalty only while the adapter block is active; never mix penalized and unpenalized GP histories."
+  },
+  "validation": {
+    "outer_source_folds": 5,
+    "outer_subject_folds": 5,
+    "all_noises_of_source_grouped": true,
+    "ownTRAIN_history_per_context": true,
+    "cross_context_human_loss_pooling_for_proposals": false,
+    "candidate_selection_inside_ownTRAIN": true,
+    "original_200_human_human_bootstraps_retained": true,
+    "conditional_adaptive_internal_validation": true,
+    "independent_new_population_test": false
+  },
+  "allocation": [
+    {
+      "account": "yasharrs",
+      "profile": "yasharrs",
+      "task": "3class",
+      "shard_index": 0,
+      "shard_count": 3
+    },
+    {
+      "account": "yshahir",
+      "profile": "yshahir",
+      "task": "3class",
+      "shard_index": 1,
+      "shard_count": 3
+    },
+    {
+      "account": "aahm18766",
+      "profile": "aahm18766",
+      "task": "3class",
+      "shard_index": 2,
+      "shard_count": 3
+    },
+    {
+      "account": "yasharrshahir",
+      "profile": "personal",
+      "task": "4class",
+      "shard_index": 0,
+      "shard_count": 3
+    },
+    {
+      "account": "ibrainbytes",
+      "profile": "ibrainbytes",
+      "task": "4class",
+      "shard_index": 1,
+      "shard_count": 3
+    },
+    {
+      "account": "barekati77",
+      "profile": "barekati77",
+      "task": "4class",
+      "shard_index": 2,
+      "shard_count": 3
+    }
+  ],
+  "added_value_design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_ADDED_VALUE_DESIGN_20261103_v29.json",
+    "sha256": "6b0b84716d16c3dbdd43f1d2bfa6da379a4b1dbaba6c7c9d4219cf7d2856cf22"
+  },
+  "protected_incumbents": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\incumbent_registry_01.json",
+    "sha256": "743ec1fdb0542df14e4e2e3def265be5ee04c21f74813bf54037a32b27a2fc17"
+  },
+  "prior_GPU_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\account_costs_after_native_precision_01.json",
+    "sha256": "164782c97080f736d9212a35fed8d5af09a118b944bce173c7e71c0b0dbf7a1e"
+  },
+  "prior_local_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\K4_evidence_native_diagnosis_01.json",
+    "sha256": "c758cd139321401baceee353a6f553c8387fc45dbe1338d2ab604a180c54eb78"
+  },
+  "ownTRAIN_GP_history_per_context": true,
+  "old_losses_not_GP_training_data": true,
+  "threshold_eligibility": "At most1/20 spontaneous background decisions and valid rotating-preference control per actual point; failed scientific points retained, no retry-as-infrastructure.",
+  "neural_sampling": "Three actual reference streams/image; control/replay/padding never extra data; different images/conditions reuse streams and uncertainty must retain that clustering.",
+  "full_presented_coverage": false,
+  "final_R10_confirmation": false,
+  "human_outcomes_included": false,
+  "human_supervised_connector": false,
+  "new_fit_scores": 0,
+  "new_remote_jobs": 0,
+  "independent_initial_plan_tests_required": true,
+  "independent_assembled_preflight_required": true
+}

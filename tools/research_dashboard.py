@@ -87,6 +87,9 @@ def reviewed_human_task(reviewed):
 
 def attach_context(value,root):
     """Read small local indexes; do not hash multi-GB payloads every refresh."""
+    if any(r.get('job_spec',{}).get('current_Wang_BO_initial_v29') for r in value.get('rows',[])):
+        from tools.wang_bo_dashboard import attach
+        return attach(value,root,artifact_categories)
     from tools.watch_research import submitted
     value=dict(value);continuation=read_json(Path(root).parent/'work/iterative_human_fit'/value['round_id']/'continuation.json')
     entries=[e for e in submitted(root) if e['round_id'] in value.get('related_rounds',[value['round_id']])]
@@ -491,6 +494,9 @@ def conditions(rows):
 
 
 def fit_panel(value,compact=False):
+    if value.get('context',{}).get('fit_report_kind')=='previous_reviewed_incumbents':
+        from tools.wang_bo_dashboard import incumbent_panel
+        return incumbent_panel(value)
     report=value.get('context',{}).get('fit_report',{});tasks=report.get('tasks',{})
     coupling=value.get('context',{}).get('fit_report_kind')=='coupling'
     headings=('Problem','Ref → alternative','Fit error / decision') if compact else ('Problem','Ref → alternative accuracy','Choice error','Time error','C error','Total Δ','Decision') if coupling else ('Problem','Reference','Last alternative','Total fit error','Decision')

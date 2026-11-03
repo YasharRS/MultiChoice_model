@@ -46,6 +46,10 @@ def pick(entries):
 
 
 def related_rounds(round_id,root=ROOT):
+    from tools.wang_bo_dashboard import current
+    current_goal=current(root)
+    if current_goal.get('status')=='native_initial_points_RUNNING' and current_goal.get('run_id','').startswith(round_id+'-'):
+        return [round_id]
     """Only explicitly linked research phases share a view; unrelated jobs stay out."""
     try:
         value=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/'continuation.json').read_text())
@@ -210,6 +214,10 @@ def enrich(row,entry,now):
         c=repeated['coverage']
         row['role']=(f"{entry['job']['n_choices']}-choice fixed-parameter TRAIN precision | {repeated['gain_rule']} | new repeat{repeated['reference_repeat']} | "
             f"{len(c['contexts'])} heads / {c['native_data_paths']} new paths | full2000neurons | two GPUs; combine cachedR1 plus both extensions for R3; not final fit/R10")
+    if entry['job'].get('current_Wang_BO_initial_v29'):
+        c=repeated['coverage']
+        row['role']=(f"{entry['job']['n_choices']}-choice Wang fitting initialization | {len(c['candidate_ids'])} parameter points / {c['native_data_paths']} pairedR3 paths | "
+            'gain/contrast/recurrence/inhibition; SNN and visual connector fixed; human-fit score pending')
     if entry['job'].get('stage')=='research_paired_learning_wang':
         row['role']='3class '+str(entry['job'].get('snn_case'))+' evidence -> full Wang; two GPUs; R1 screen; human fit follows locally'
     row['gpu']=None;row['stage_line']='Waiting for progress logs';row['progress_history']=[]
@@ -1166,22 +1174,29 @@ def snapshot(round_id,root=ROOT,memory=None):
                     p.update(task=entry['job']['tasks'][0],stage=label+' / '+path.parent.name,progress_age_seconds=max(0,time.time()-path.stat().st_mtime),process_liveness_verified=False)
                     local.append(p);break
                 except (OSError,ValueError):pass
-    local.extend(linked_readout_progress(round_id,root))
+    native_bo=any(e['job'].get('current_Wang_BO_initial_v29') for e in entries)
+    if native_bo:
+        local=[dict(task=t,status='awaiting_verified_native_bank',stage='Goal29 ownTRAIN behavioral calibration / BO update pending; no active fitter',process_liveness_verified=False) for t in ('3class','4class')]
+    else:local.extend(linked_readout_progress(round_id,root))
     controller=None
     controllers=[]
     controller_paths=[p for rid in linked for p in (Path(root).parent/'work/iterative_human_fit'/rid).glob('*controller.json')]
     controller_paths+=[e['state_path'].parent/'confirmation_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'control_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'parameter_controller.json' for e in entries]
+    if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if e['job'].get('current_Wang_BO_initial_v29') for n in ('stage_controller.json','native_controller.json')]
     for path in controller_paths:
         try:
             candidate=json.loads(path.read_text())
-            if candidate.get('round_id') in linked:controllers.append((candidate.get('status')=='running',path.stat().st_mtime,candidate))
+            current_native_controller=native_bo and path.parent in {e['state_path'].parent for e in entries if e['job'].get('current_Wang_BO_initial_v29')} and candidate.get('status') in ('running','needs_review','native_bank_verified')
+            if candidate.get('round_id') in linked or current_native_controller:controllers.append((candidate.get('status')=='running',path.stat().st_mtime,candidate))
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
     try:
-        continuation=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/'continuation.json').read_text())
-        active_goal_stage=safe_message(str(continuation.get('current_pooled_human_fit_goal_20261101',{}).get('active_stage','')))[:800]
+        if native_bo:active_goal_stage='Goal29: native Wang parameter optimization / initial pairedR3 points; human choice/DT/RT/confidence acceptance pending'
+        else:
+            continuation=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/'continuation.json').read_text())
+            active_goal_stage=safe_message(str(continuation.get('current_pooled_human_fit_goal_20261101',{}).get('active_stage','')))[:800]
     except (OSError,ValueError,TypeError):active_goal_stage=''
     return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller,
                 active_goal_stage=active_goal_stage)

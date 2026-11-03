@@ -1,0 +1,56 @@
+{
+  "schema": "mandatory_Wang_incremental_value_design_v29",
+  "status": "registered_not_executed",
+  "recorded_at": "2026-11-03T00:31:51.011129+00:00",
+  "question": "What predictive and mechanistic contribution does Wang make beyond the identical sensory evidence and empirical reporting map?",
+  "four_factorial_arms": [
+    "reference_connector/reference_Wang",
+    "reference_connector/optimized_Wang",
+    "updated_connector/reference_Wang",
+    "updated_connector/optimized_Wang"
+  ],
+  "additional_controls": [
+    "reference_connector/fairly_fitted_simple_temporal_accumulator",
+    "updated_connector/fairly_fitted_simple_temporal_accumulator"
+  ],
+  "first_diagnostics": [
+    "unfitted_width_weighted_evidence_winner",
+    "unfitted_evidence_fraction_decoder"
+  ],
+  "diagnostics_not_sufficient_for_full_claim": true,
+  "fairness": [
+    "same_original_ownTRAIN/inner/outer_groups",
+    "same_stimuli_and_endpoint_masks",
+    "matched_observer_family_and_calibration_freedom",
+    "fair_native_and_simpler_model_tuning",
+    "reported_complexity_and_search_cost",
+    "fixed_original_human_human_margins"
+  ],
+  "endpoints": [
+    "response_distributions",
+    "accuracy_by_class_noise",
+    "arithmetic_mean_DT",
+    "arithmetic_mean_RT",
+    "arithmetic_mean_confidence"
+  ],
+  "metric": "Paired difference in each endpoint error between matched models, with subject/source and actual neural-stream uncertainty distinguished; no hiding choices behind calibrated means.",
+  "confidence": "Compare evidence-only and neural-dynamics predictors under matched reporter freedom; histogram matching alone is insufficient.",
+  "recurrence_claim_requires": "Separately validated recurrence-disabled or simplified-component model, with unchanged other inputs/numerics. A nonzero lower selective-recurrence coefficient is not a deletion.",
+  "interpretation": "Predictive fit and incremental Wang support are distinct endpoints. No demonstrated advantage over tuned simpler controls means no claim of recurrent necessity.",
+  "paused_draft_sources": {
+    "behavioral/research/wang_added_value.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\wang_added_value.py",
+      "sha256": "68da96f2f7b83f60b69c8937a48bae8bbc26b9a72f1db740d42e46eb91884898",
+      "status": "unexecuted_unvalidated_draft_not_an_audit_result"
+    },
+    "tools/audit_wang_added_value.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_wang_added_value.py",
+      "sha256": "f9b61d15a033ca058a64bdfd732bd5bfc035ab815e48d341417ca6cf7f0d9ab2",
+      "status": "unexecuted_unvalidated_draft_not_an_audit_result"
+    }
+  },
+  "new_audit_run": false,
+  "new_fits": 0,
+  "new_GPU_jobs": 0,
+  "Wang_added_value_established": false
+}
