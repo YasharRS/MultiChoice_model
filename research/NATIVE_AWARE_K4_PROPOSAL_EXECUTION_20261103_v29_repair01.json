@@ -1,0 +1,100 @@
+{
+  "schema": "prospective_K4_native_aware_small_coupling_execution_v29",
+  "registered_at": "2026-11-03T12:00:06.862115+00:00",
+  "pilot": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_AWARE_CONNECTOR_PILOT_20261103_v29.json",
+    "sha256": "c822a31d9075bcf46f63ed5daab0e6b5d9795e1210d44e8b0007a198cd0d1bfc"
+  },
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+    "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+  },
+  "native_helper_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_physical_critic_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "b6f74722297ed91813fdf6d8faefcccfdd9ae44a8e98a2ee35049398dbba98f7"
+  },
+  "native_inputs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_physical_critic_pilot_01\\prepared.json",
+    "sha256": "a981aa14d697f7d7fd3bdf358792d649e848f75b0767801a9de8f16f2fafb02c"
+  },
+  "feature_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\4class\\worker_plan.json",
+    "sha256": "dd5525376303dbf1a0ccf45d0d90405f08bcf45b02b112e5036251911025e604"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "original_feature_and_target_verification": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_likelihood_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "f15b25cfc38f3d89b8ae565971a92c13364796e993658922c790deec93dfcdb9"
+  },
+  "ownTRAIN_targets": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\4class\\source_0_TRAIN.npz",
+    "sha256": "789fe42c26c59370175fdb6537454f9e81fdb2241956ffc9954ad005999fa8da"
+  },
+  "source_sha256": {
+    "behavioral/research/native_aware_coupling.py": "c1ab8c6201e5449df67341073c8e28b1c5aa63aeeceb083ca10c71b7e360debc",
+    "tools/fit_native_aware_coupling.py": "50c5904f3ece63cbdba31f54ac3d81ba21f9b3c9a45032f931b08199e8b35376",
+    "tools/review_native_aware_coupling.py": "9aec0c85ae08bd418f1d9ea8b79f677f8c138708203d6c1a9b9968b03203b747",
+    "tests/test_native_aware_coupling.py": "3cd2b1914ccc2059c5d4793827026372d70d13d28d3490260320a81af9c0b34f",
+    "behavioral/research/native_physical_critic.py": "5de1e9209db0322c94119ce258aed9fb1e744279937f9ff036bd60f00e8c861a",
+    "behavioral/research/native_conditional_critic.py": "658ad942707fe810b4fe0327bb6d80b2d2708b1929d5942bfa770b812a6a6c43",
+    "tools/review_human_spike_bridge.py": "da691e15fe8337607cb29345edb79f4d947a6f2a177afe4c6522a352e11b27ee",
+    "tools/cpu_fit_slots.py": "1af0cd682d1456328388c9a9a98e9fcc34be63c192e93df015aec8a7a9bbe93e",
+    "tools/fit_native_aware_coupling_repair01.py": "1d30c01754ff2c4c9c66be23694fc224bbe95809c17ff1f4634347086c0dc832",
+    "tools/review_native_aware_coupling_repair01.py": "301d43072cce8c4bcbbfd4aa6b50ad3f86b4bfc8de45fa9afa73bdbac7344b12"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_aware_tests_02.xml",
+    "sha256": "b3d7597d942b8bfbfbfe9570c4d6e089fd3c811e8b32b966ec689739f6f7ae5d"
+  },
+  "fixed_native_input": {
+    "gain": 8.0,
+    "contrast": 1.0,
+    "w_plus": 1.6,
+    "inhibition_scale": 1.0,
+    "window_ms": 1000.0,
+    "simulation_ms": 3000.0
+  },
+  "scope": "Onlyoriginalsource_0 ownTRAINpilot170noisyimages/34sources. Allnoisevariants sourcegrouped. Noouterheldhuman targetmayenterselection. All25200sourceobservations unchanged.",
+  "parameterization": "12offdiagonalcoefficients:Wnew=Wvisual@(I+A),diagA=0,||A||F<=.1; nointercept. Same allclasses/noises, onefrozenq95/gain. Noimage-specificnormalization.",
+  "proposal_loss": "Balanced human-TRAINfractionalchoicecrossentropy of frozenphysical48 predictednativechoices includingtie/timeoutmass +alpha/2||A||F². ThisisONLYaproposalloss, notactualWangJ orhuman-fitacceptance.",
+  "selection": "ThreeoriginalownTRAINinnersourcefolds ×alpha(.1,1,10), zeroAstart, validinside-trustattempts only. LowestmeanvalidationNLL,ties1e-12 strongerregularizer. Refit selectedalpha onceonlyif>=1%meaninnerNLLreductionand>=2of3foldsimprove. Noalphagridexpansion.",
+  "minimum_inner_relative_NLL_gain": 0.01,
+  "acceptance": "solver-success/finite/no-worse-start/rawgradient_inf<=1e-4 AND Frobeniusnorm<=.1. Outside-trustnumericaloptima savedandgetnovalidproposal-validation. No loosening orrerunofnegativefit.",
+  "math": "Float64preReLUheadmix; samephysicalfirst5/full/last10ratehelper. Fullanalyticchaincheckedagainstfinite-differenceandindependentscalarfeaturederivative. ActualrHz nevertechnicalprobabilities.",
+  "future_native_gate": "IndependentownTRAINcounts/partitions/gradient/selection/headpayloadreviewfirst. Then actualfull2000neuronWangR3/controls/oldreplay/pairedstreams/sourceaudit +original5choiceguards/J. OnlythenmatchedDT/RT/Ccalibration. NoGPobservationsfromsurrogate.",
+  "historical_adaptation": "Fixedhelperwastrainedonlyonnativeoutcomes, butitsprogramdesignincludeshistoricallyhuman-TRAIN-selectedsource0settings. Innercomparisonisadaptiveinternaldiagnostic; not a cleanindependentestimateofentirepipeline.",
+  "other_task": "ProtectedK3Hhelpertransferfailed; neverusethisforitsgradientproposal. Separatelypreparedactual-nativecouplingcontrolsremainnext.",
+  "operational": {
+    "per_fit_watchdog_seconds": 120,
+    "max_iterations": 2000,
+    "max_single_thread_processes": 2,
+    "contractual_numerical_ceiling": null
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_physical_critic_costs_01.json",
+    "sha256": "f7fb774dc9239df601887d612d41e9fcc9145ab673eef87db39ba2f1382175db"
+  },
+  "storage": {
+    "free_bytes": 5429022720,
+    "forecast_bytes": 26214400,
+    "reserve_bytes": 536870912
+  },
+  "new_native_paths": 0,
+  "new_observer_fits": 0,
+  "human_supervision_used": true,
+  "held_human_outcomes_used": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "technical_repair_of": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_AWARE_K4_PROPOSAL_EXECUTION_20261103_v29.json",
+    "sha256": "13f8edf9da279e00a97795cfdd757f6812a4ace84125790de4a8007204ed6da3"
+  },
+  "failed_pre_optimizer_attempt": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_aware_K4_preflight_failure_01\\failure.json",
+    "sha256": "1a07ba249ff40145de39edbc87a8e0edaf8fba7c32cc2ae0cac5d7853390410b"
+  },
+  "input_replay_precision_repair": "Failedoriginalguard comparedscaledHz at1e-12absolute, stricter than inheritedfrozenphi evidencecontract. Phi/weights/cache hashesunchanged; allGEMMlayouts failtheextraHzguard. Correctiveentrypoints compareunscaledpositiveevidence at EXACT originalsealedrtol=atol=1e-10 (tools/review_human_spike_bridge.py inspect_features). Nativecachedbaselinearrays/physicaloldreplay remainbyteexact; derivedfrozenphi evidenceonlynumericallyequivalent, neverclaimedbitidentical. Nooptimizer ran infailedattempt; originalconvergence/trust/selection/choiceguards areunchanged."
+}

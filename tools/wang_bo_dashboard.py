@@ -45,6 +45,32 @@ def observer_progress(root):
             full_human_fit_acceptance_met=False,process_liveness_verified=False))
     physical=state.get('physical_native_critic_stage',{})
     if physical:rows.extend(_physical_critic_progress(physical))
+    coupling=state.get('native_aware_coupling_stage',{})
+    if coupling:rows.extend(_coupling_stage_progress(coupling))
+    return rows
+
+
+def _coupling_stage_progress(config):
+    proof=_bound_small(config.get('K4_TRAIN_review',{}))
+    ready=_bound_small(config.get('K3_input_preflight',{}))
+    rows=[]
+    if proof.get('status') in ('verified_negative_proposal_preserved','verified_proposal_ready_for_actual_Wang'):
+        selected=proof.get('selected') or {}
+        base=selected.get('baseline_mean_NLL');score=selected.get('mean_NLL')
+        gain=100*(base-score)/base if base and score is not None else None
+        phase=(f"{proof['fits_replayed']} human-TRAIN connector fits replayed; proxy NLL gain {gain:.2f}%; "
+               'not actual Wang/human endpoints') if gain is not None else 'No eligible limited connector'
+        rows.append(dict(task='4class',stage='Limited native-aware head proposal / source_0',
+            status=proof['status'],phase=phase,outer_folds_total=1,outer_folds_complete=1,
+            calibrations_total=0,calibrations_complete=0,fit_complete=True,independent_review_verified=True,
+            full_human_fit_acceptance_met=False,process_liveness_verified=False,new_native_paths=0))
+    if ready.get('status')=='capsule_and_all_input_programs_verified_not_native_submitted':
+        rows.append(dict(task='3class',stage='Protected best / two bounded head directions',
+            status='inputs_verified_native_not_submitted',
+            phase='810 planned paired-R3 input programs checked; actual native paths 0; source/collector packaging pending',
+            outer_folds_total=1,outer_folds_complete=0,calibrations_total=0,calibrations_complete=0,
+            fit_complete=False,independent_review_verified=False,full_human_fit_acceptance_met=False,
+            process_liveness_verified=False,new_native_paths=0))
     return rows
 
 
