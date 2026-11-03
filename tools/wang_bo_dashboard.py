@@ -55,12 +55,12 @@ def _observer_stage_progress(config):
         fitted=[m for m in models if m.get('status')=='TRAIN_calibration_locked']
         finished=terminal.get('status')=='TRAIN_attempts_terminal'
         seal_matches=review.get('observer_ledger',{}).get('path')==str((Path(folder)/'outer_ledger.json').resolve())
-        sealed=seal_matches and review.get('status') in ('verified','verified_available_invalid_preserved') and any(c.get('task')==task for c in review.get('checked',[]))
+        sealed=seal_matches and review.get('status') in ('verified','verified_available_invalid_preserved') and any(c.get('task')==task for c in review.get('checked',[])+review.get('invalid',[]))
         invalid=sum(c.get('task')==task for c in review.get('invalid',[]))
         record=dict(p,task=task,stage=config.get('label','Goal29 ownTRAIN reporting calibration'),
             status='TRAIN_verified_available_invalid_preserved' if finished and sealed and invalid else 'TRAIN_verified_not_held_evaluated' if finished and sealed else 'TRAIN_review_pending' if finished else terminal.get('status','recorded_progress'),
-            phase=config.get('phase','reporting only; native choices unchanged')+(f'; {invalid} invalid models preserved' if invalid else ''),outer_folds_total=10,outer_folds_complete=len(contexts),
-            calibrations_total=2*config.get('arms_per_context',1)*10,calibrations_complete=2*len(fitted),
+            phase=config.get('phase','reporting only; native choices unchanged')+(f'; {invalid} ineligible/invalid models preserved' if invalid else ''),outer_folds_total=config.get('outer_folds_total',10),outer_folds_complete=len(contexts),
+            calibrations_total=2*config.get('arms_per_context',1)*config.get('outer_folds_total',10),calibrations_complete=2*len(fitted),
             fit_complete=finished,independent_review_verified=sealed,full_human_fit_acceptance_met=False,process_liveness_verified=False)
         path=base/('TRAIN_task.json' if finished else 'progress.json')
         if path.exists():record['progress_age_seconds']=max(0.,time.time()-path.stat().st_mtime)
