@@ -1,0 +1,81 @@
+{
+  "schema": "registered_physical_native_critic_execution_v29",
+  "registered_at": "2026-11-03T11:46:37.051684+00:00",
+  "proposal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_PHYSICAL_CRITIC_PILOT_20261103_v29.json",
+    "sha256": "0f1903fe1f4dbd029f6165af4800a30254466ed2b73ad804535d0665688281f4"
+  },
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+    "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+  },
+  "native_critic_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_conditional_critic_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "aebf242a13787b3d9c5edccc4d3c0380846b044e0930c07734d503eb3c33a053"
+  },
+  "old_prepared": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_conditional_critic_pilot_01\\prepared.json",
+    "sha256": "9a7da82d489defc4937a7da80283a9180f2cf5cac89749db42140c7a2b78e1df"
+  },
+  "W0_native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-wang-critic-20261103t101453z\\verified_02\\comparison.json",
+    "sha256": "69a091cb07636ab7a5c4209d2c38cb831b9d980fc72acf9284f0ab69ba8d99d5"
+  },
+  "W0_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-wang-critic-20261103t101453z\\jobs_manifest.json",
+    "sha256": "8878d149652729c52b71e2b9f489ad5586baa0c24aa30d70d59fb1afb06d472c"
+  },
+  "H_native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-incumbent-wang-20261103t103824z\\verified_03\\comparison.json",
+    "sha256": "19d97af6be33d449d2bd7d7002cabf6f40f7277d8f96a8a880d54cd3d264d137"
+  },
+  "H_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-incumbent-wang-20261103t103824z\\jobs_manifest.json",
+    "sha256": "c11aefcb0e0dcc4445d6dc5ef99547e343d8fb007ca4f6b194ee3c408cf6f8ea"
+  },
+  "source_sha256": {
+    "behavioral/research/native_physical_critic.py": "5de1e9209db0322c94119ce258aed9fb1e744279937f9ff036bd60f00e8c861a",
+    "tools/native_physical_inputs.py": "2393f078e4aabf9f6ae32344d0923ed7559367e1ab9ab03f0a76095542c435c1",
+    "tools/run_native_physical_critic.py": "0a21b089a28f3bb0eb6f28728bbe65c958425cef862be1d810737130fc330cc9",
+    "tools/review_native_physical_critic.py": "8d335bfa67f0c227229e06d9cf6a9b3cfc99f6f82637f51a405f8ce3fe2edc54",
+    "tests/test_native_physical_critic.py": "71274d84dfe925958f73cd435408a8cd0d3abafd7bef2b4d25ae4e4e2ae0eb36",
+    "behavioral/research/native_conditional_critic.py": "658ad942707fe810b4fe0327bb6d80b2d2708b1929d5942bfa770b812a6a6c43",
+    "bridge/frozen_case_capsule.py": "9b8000522aa6a02ae004032a92ec9074d1eef0c0e87bcad92566ff75096d5ed2",
+    "bridge/incumbent_wang_capsule.py": "4d6b84623716677eb6cacefa7cc510ca8e6770325b7e1f87151ad9dd18ad2241",
+    "bridge/human_bridge_capsule.py": "79624f85f7db15bd18a714dd4cda392580bef7efbafb0a02c9874180b5ffd4ef",
+    "tools/cpu_fit_slots.py": "1af0cd682d1456328388c9a9a98e9fcc34be63c192e93df015aec8a7a9bbe93e",
+    "tools/review_native_conditional_critic.py": "1ae75e87cf5d28b6970b920d7f8477db86a0faea59a19cfd06db4ccbc82f93c4"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_physical_tests_02.xml",
+    "sha256": "1dd19e948859493749df014ee586313dc3f3e043a8c438ddad90c8e5433a63d1"
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\incumbent_Wang_review_and_transfer_audit_costs_01.json",
+    "sha256": "ca3e249a6f817fd4d34014e6529afadf08d5de7623d2af9bedb6e5eba62ca8f1"
+  },
+  "operational_limits": {
+    "per_attempt_watchdog_seconds": 120.0,
+    "solver_max_iterations": 2000,
+    "worker_watchdog_seconds": 1200,
+    "max_workers": 2,
+    "threads_each": 1
+  },
+  "candidate_design": "physical48:12class-equivariant log-rate/rival terms,24intrinsicinteractions,6tie,6timeout. Actualr(t),w_plus,I only; no gain/contrastmetadata once physicalprogram fixed.",
+  "controls": "Refit unchanged76conditional and3temperature on exactsame expandedW0 native training rows/splits/alphas. Their oldfits are not reusable because every train-weight/point set changes.",
+  "nested_validation": "Same original source0 ownTRAIN support.5source outerfolds+leaveoneW0programout,2inner source/programfolds; all4alphas. Equalpoint/class/source/noise. Testallnative outcomes; no human target fitting.",
+  "head_transfer": "BothHprograms held asone human-trainedheadfamily; noHrows enter anyfit/scale/regularizer selection. Their previousold76transferdiagnostic was inspected before this structural invariance repair; adaptive diagnostic reuse, not a pristine independent test.",
+  "alpha_selection": "LowestinnerNLL;ties1e-12 preferlargeralpha. Everyfit solver-success/finite/no-worse/gradient_inf<=1e-4. Negative temperatureinvalid. Invalidcells preserveweights/status and getnoscore.",
+  "native_qualification": "Physical vs fairtemperature >=5%NLLgain and nonworseBrier in BOTHprimary nativevalidations.48vs76 and heldhead results separate. No surrogate result is an actual human/Wang score.",
+  "final_refits": "Onefinalmodel/kind ONLY whenprimaryphysicalqualification passes. Fit fullW0native support using2sourceinnerfoldalpha. No Houtcome selection.",
+  "storage": {
+    "free_bytes": 5471293440,
+    "forecast_bytes": 83886080,
+    "reserve_bytes": 536870912
+  },
+  "actual_worker_accounting": "Windowsvenvlauncher handles may be redirectors. Recordactualworker body process_time as measuredlowerbound plusactual launcherGetProcessTimes separately; startup unknown notzero. No fit repeats for bookkeeping.",
+  "new_native_paths": 0,
+  "new_human_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

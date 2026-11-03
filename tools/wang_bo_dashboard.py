@@ -43,6 +43,34 @@ def observer_progress(root):
             outer_folds_total=1,outer_folds_complete=1,calibrations_total=2,calibrations_complete=2,
             reused_reference_maps=1,fit_complete=True,independent_review_verified=True,
             full_human_fit_acceptance_met=False,process_liveness_verified=False))
+    physical=state.get('physical_native_critic_stage',{})
+    if physical:rows.extend(_physical_critic_progress(physical))
+    return rows
+
+
+def _physical_critic_progress(config):
+    """Keep simulator validation and failed head transfer out of human scores."""
+    review=_bound_small(config.get('TRAIN_review',{}))
+    rows=[]
+    for task in ('3class','4class'):
+        item=review.get('tasks',{}).get(task,{})
+        sealed=review.get('status')=='verified' and bool(item)
+        transfer=item.get('held_head_transfer',[])
+        failed=bool(transfer) and not all(t['passed'] for t in transfer)
+        if sealed:
+            count=item['unique_fits_replayed']
+            phase=f'{count} native-only fits independently replayed; '
+            phase+=('protected K3 head transfer failed; do not use for its connector proposals'
+                    if failed else 'reference-input validation passed; changed-head validity unestablished')
+            status='native_emulator_verified_head_transfer_failed' if failed else 'native_emulator_verified_reference_only'
+        else:
+            phase='Saved technical-helper progress; no live process or human-fit claim'
+            status=config.get('status','recorded_progress')
+        rows.append(dict(task=task,stage='Rate-invariant native-response helper / source_0 (not human fit)',
+            status=status,phase=phase,outer_folds_total=1,outer_folds_complete=int(sealed),
+            calibrations_total=0,calibrations_complete=0,fit_complete=sealed,
+            independent_review_verified=sealed,full_human_fit_acceptance_met=False,
+            process_liveness_verified=False,new_native_paths=0))
     return rows
 
 

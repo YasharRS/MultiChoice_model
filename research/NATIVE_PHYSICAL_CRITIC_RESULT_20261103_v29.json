@@ -1,0 +1,190 @@
+{
+  "schema": "independently_reviewed_rate_invariant_native_helper_v29",
+  "recorded_at": "2026-11-03T11:51:56.881367+00:00",
+  "status": "verified_reference_scope_only_K3_protected_head_transfer_failed",
+  "execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_PHYSICAL_CRITIC_EXECUTION_20261103_v29.json",
+    "sha256": "bb87484a4a69f49ce263b2e3a1ed379718dcf8c2a48e7b266930b1246dee0a14"
+  },
+  "TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_physical_critic_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "b6f74722297ed91813fdf6d8faefcccfdd9ae44a8e98a2ee35049398dbba98f7"
+  },
+  "producer_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_physical_critic_pilot_01\\outer_ledger.json",
+    "sha256": "e64cccad209bf3242e844f4238f4df1fe44bf5cbb5606a3aa4f863ee73843dfa"
+  },
+  "artifact_inventory": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_physical_critic_inventory_01.json",
+    "sha256": "a2e5d4ec05eaa67e8dbfb0e9e8b44738fc4e7176afa882c3ebaaddd40f5930ad"
+  },
+  "costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_physical_critic_costs_01.json",
+    "sha256": "f7fb774dc9239df601887d612d41e9fcc9145ab673eef87db39ba2f1382175db"
+  },
+  "tasks": {
+    "3class": {
+      "context": "source_0",
+      "status": "qualified_physical_native_emulator",
+      "held_head_transfer": [
+        {
+          "point": "incumbent-K3-source0-baseline",
+          "metrics": {
+            "temperature": {
+              "NLL": 0.621151896441734,
+              "Brier": 0.273286209686137
+            },
+            "conditional": {
+              "NLL": 0.5211259266363313,
+              "Brier": 0.211333597829786
+            },
+            "physical": {
+              "NLL": 0.6757536487646139,
+              "Brier": 0.31030756494299017
+            }
+          },
+          "NLL_relative_improvement": -0.08790402578767899,
+          "passed": false
+        },
+        {
+          "point": "incumbent-K3-source0-paired-Wang-transfer",
+          "metrics": {
+            "temperature": {
+              "NLL": 0.6194280591375934,
+              "Brier": 0.27347793710223434
+            },
+            "conditional": {
+              "NLL": 0.5207882308257856,
+              "Brier": 0.21221351828979929
+            },
+            "physical": {
+              "NLL": 0.6771329598038582,
+              "Brier": 0.3124238686290035
+            }
+          },
+          "NLL_relative_improvement": -0.0931583576414108,
+          "passed": false
+        }
+      ],
+      "physical_invariance_verified": true,
+      "unique_fits_replayed": 207,
+      "invalid_fits_preserved": 0,
+      "validation": {
+        "source": {
+          "temperature": {
+            "NLL": 0.5541490082403905,
+            "Brier": 0.26753448871204394
+          },
+          "conditional": {
+            "NLL": 0.1973037189482716,
+            "Brier": 0.09668921893660498
+          },
+          "physical": {
+            "NLL": 0.1935419962052548,
+            "Brier": 0.09474392573982464
+          }
+        },
+        "point": {
+          "temperature": {
+            "NLL": 0.5800267877075321,
+            "Brier": 0.2769551927632299
+          },
+          "conditional": {
+            "NLL": 0.27232523658403507,
+            "Brier": 0.1293372607970391
+          },
+          "physical": {
+            "NLL": 0.23064510557088025,
+            "Brier": 0.1091997070930496
+          }
+        }
+      },
+      "producer_result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_physical_critic_pilot_01\\3class\\result.json",
+        "sha256": "345d800cb773333af8711d6dfa57d5633ee34743efa658933638520e3112ee24"
+      },
+      "worker_body_process_seconds": 13.328125,
+      "launcher_charge_is_not_actual_worker": {
+        "status": "measured",
+        "method": "WindowsGetProcessTimes",
+        "kernel_seconds": 0.0,
+        "user_seconds": 0.015625,
+        "process_seconds": 0.015625
+      },
+      "final_native_only_model_ids": {
+        "temperature": 188,
+        "conditional": 197,
+        "physical": 206
+      }
+    },
+    "4class": {
+      "context": "source_0",
+      "status": "qualified_physical_native_emulator",
+      "held_head_transfer": [],
+      "physical_invariance_verified": true,
+      "unique_fits_replayed": 204,
+      "invalid_fits_preserved": 0,
+      "validation": {
+        "source": {
+          "temperature": {
+            "NLL": 0.3161791928699129,
+            "Brier": 0.08992378066719685
+          },
+          "conditional": {
+            "NLL": 0.1050750229164132,
+            "Brier": 0.03877768605011854
+          },
+          "physical": {
+            "NLL": 0.10257965011470505,
+            "Brier": 0.03770917462221894
+          }
+        },
+        "point": {
+          "temperature": {
+            "NLL": 0.3868603293032862,
+            "Brier": 0.10116979176519042
+          },
+          "conditional": {
+            "NLL": 0.2571427592560521,
+            "Brier": 0.11949352757869852
+          },
+          "physical": {
+            "NLL": 0.19038189010091722,
+            "Brier": 0.0794975645302121
+          }
+        }
+      },
+      "producer_result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_physical_critic_pilot_01\\4class\\result.json",
+        "sha256": "4d6b054d0da662c8ea95b235c8d0b14987530f235fa13b409877036410597591"
+      },
+      "worker_body_process_seconds": 12.234375,
+      "launcher_charge_is_not_actual_worker": {
+        "status": "measured",
+        "method": "WindowsGetProcessTimes",
+        "kernel_seconds": 0.0,
+        "user_seconds": 0.015625,
+        "process_seconds": 0.015625
+      },
+      "final_native_only_model_ids": {
+        "temperature": 185,
+        "conditional": 194,
+        "physical": 203
+      }
+    }
+  },
+  "unique_fits_replayed": 411,
+  "invalid_fits_preserved": 0,
+  "invariant_to_gain_contrast_metadata_at_fixed_physical_rates": true,
+  "result": "Physical48 source/point validation beats fairtemperature on bothW0tasks. However K3protectedHtransfer is WORSE than temperature (~8.8/9.3%NLL), notqualifiedforH-headgradientproposals. W0conditional76 control remainsbetteronH. Do not disguise this asbetterhumanfit.",
+  "intended_use": "K4W0smalltrustregionproposal may bepreparedsubjectto ownTRAIN/gradient/trust/sourcepreflight+actualfullWang. K3bestHmustuseactualnativeproposalmeasurements, notthisfailedheadtransferhelper.",
+  "original_supervision": "All411helperfits targetactualnativeR3fractionalchoices only; rawhumanrows/counts never loaded. Hprograms explicitlyhuman-TRAINlearned fixedinputs, excludedfromhelperfitting/scaling/alpha.",
+  "adaptive_reuse": "Hprogramoutcomes were examined inolder76transferdiagnostic; newfamilytest isnotanindependentnewheldpopulation/study.",
+  "protected_incumbents_replaced": false,
+  "new_neural_paths": 0,
+  "new_human_fits": 0,
+  "held_human_evaluation": false,
+  "Wang_added_value_established": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
