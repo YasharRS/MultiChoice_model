@@ -6,6 +6,7 @@ import pytest
 from tools.fit_native_step_observers import fit_variant
 from tools.review_background_variance_observers import choose
 from tools import background_variance_behavior_inputs as inputs
+from tools import fit_background_variance_observers as fitting
 
 
 @pytest.mark.parametrize('native,choice',[(False,False),(True,False)])
@@ -42,3 +43,21 @@ def test_original_reference_bank_contract_has_all_contexts_without_new_fitting()
         assert {c['name'] for c in old['contexts']}==inputs.CONTEXTS
         assert all(c['models']['reference']['status']=='TRAIN_calibration_locked' for c in old['contexts'])
         assert all(r['repeat'] in (0,1,2) for r in reference['rows'])
+
+
+def test_registration_uses_explicit_fresh_destination_without_overwriting_previous(tmp_path):
+    policy=tmp_path/'policy.json';destination=tmp_path/'fresh.json'
+    original=Path(__file__).resolve().parents[1]/'research/WANG_BACKGROUND_VARIANCE_BEHAVIORAL_POLICY_20261103_v29.json'
+    policy.write_bytes(original.read_bytes())
+    value=fitting.register(policy,destination)
+    before=destination.read_bytes()
+    assert value['policy']==inputs.bind(policy)
+    with pytest.raises(FileExistsError):fitting.register(policy,destination)
+    assert destination.read_bytes()==before
+
+
+def test_unregistered_collector_cannot_supply_a_bank(tmp_path,monkeypatch):
+    path=tmp_path/'bank.json';path.write_text('{}')
+    monkeypatch.setattr(inputs,'reference_inputs',lambda *a:(None,[],[],None,None))
+    with pytest.raises(ValueError,match='Explicit reviewed native collector'):
+        inputs.checked_inputs(dict(prospective_native_bank=str(path),native_collector='unreviewed.py'),'3class',path)

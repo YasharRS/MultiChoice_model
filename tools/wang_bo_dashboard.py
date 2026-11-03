@@ -1,6 +1,6 @@
 """Small current-stage indexes; avoid parsing the88MB historical continuation."""
 from pathlib import Path
-import json,time
+import hashlib,json,time
 
 def read_small(path):
     try:
@@ -21,6 +21,8 @@ def observer_progress(root):
     if extra:rows.extend(_observer_stage_progress(extra))
     residual=state.get('native_residual_rank1_stage')
     if residual:rows.extend(_residual_stage_progress(residual))
+    variance=state.get('background_variance_observer_stage')
+    if variance:rows.extend(_observer_stage_progress(variance))
     return rows
 
 
@@ -53,17 +55,30 @@ def _observer_stage_progress(config):
     rows=[]
     for task in ('3class','4class'):
         base=Path(folder)/task;p=read_small(base/'progress.json');terminal=read_small(base/'TRAIN_task.json')
-        contexts=terminal.get('contexts',[]);models=[m for c in contexts for m in c.get('models',{}).values()]
+        contexts=terminal.get('contexts',[])
+        excluded=set(config.get('exclude_model_ids',[]))
+        models=[m for c in contexts for name,m in c.get('models',{}).items() if name not in excluded]
         fitted=[m for m in models if m.get('status')=='TRAIN_calibration_locked']
         finished=terminal.get('status')=='TRAIN_attempts_terminal'
         seal_matches=review.get('observer_ledger',{}).get('path')==str((Path(folder)/'outer_ledger.json').resolve())
-        sealed=seal_matches and review.get('status') in ('verified','verified_available_invalid_preserved') and any(c.get('task')==task for c in review.get('checked',[])+review.get('invalid',[]))
+        if seal_matches and config.get('strict_ledger_binding'):
+            try:
+                with (Path(folder)/'outer_ledger.json').open('rb') as stream:
+                    seal_matches=hashlib.file_digest(stream,'sha256').hexdigest()==review['observer_ledger'].get('sha256')
+            except OSError:seal_matches=False
+        reviewed=review.get('checked',[])+review.get('invalid',[])+review.get('choice_recounts',[])
+        sealed=seal_matches and review.get('status') in ('verified','verified_available_invalid_preserved') and any(c.get('task')==task for c in reviewed)
         invalid=sum(c.get('task')==task for c in review.get('invalid',[]))
         record=dict(p,task=task,stage=config.get('label','Goal29 ownTRAIN reporting calibration'),
             status='TRAIN_verified_available_invalid_preserved' if finished and sealed and invalid else 'TRAIN_verified_not_held_evaluated' if finished and sealed else 'TRAIN_review_pending' if finished else terminal.get('status','recorded_progress'),
             phase=config.get('phase','reporting only; native choices unchanged')+(f'; {invalid} ineligible/invalid models preserved' if invalid else ''),outer_folds_total=config.get('outer_folds_total',10),outer_folds_complete=len(contexts),
             calibrations_total=2*config.get('arms_per_context',1)*config.get('outer_folds_total',10),calibrations_complete=2*len(fitted),
+            reused_reference_maps=sum(bool(c.get('reference_reused_exactly')) for c in contexts),
+            choice_guard_failed=sum(m.get('status')=='choice_guard_failed' for m in models),
+            native_controls_ineligible=sum(m.get('status')=='ineligible_native_controls' for m in models),
             fit_complete=finished,independent_review_verified=sealed,full_human_fit_acceptance_met=False,process_liveness_verified=False)
+        if not terminal and not p:
+            record['status']='awaiting_verified_native_bank'
         path=base/('TRAIN_task.json' if finished else 'progress.json')
         if path.exists():record['progress_age_seconds']=max(0.,time.time()-path.stat().st_mtime)
         rows.append(record)

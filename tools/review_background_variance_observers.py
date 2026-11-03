@@ -6,7 +6,7 @@ import argparse,json,sys,time
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 import numpy as np
-from behavioral.pilot.common import read
+from behavioral.pilot.common import read,sha
 from behavioral.research.pooled_protocol import read_rows,training_signature
 from tools.background_variance_behavior_inputs import bind,bound,checked_inputs,ARMS,CONTEXTS
 from tools.review_native_residual_observers import direct_probabilities,direct_scores
@@ -36,6 +36,8 @@ def review(fits,output):
     fits,output=Path(fits).resolve(),Path(output).resolve();cpu,tick=time.process_time(),time.monotonic()
     if output.exists():raise FileExistsError('Retain every independent reporting review')
     ledger=read(fits/'outer_ledger.json');reg=bound(ledger['registration']);plan=bound(ledger['plan']);policy=bound(reg['policy'])
+    for name,digest in reg['source_sha256'].items():
+        need(sha(ROOT/name)==digest,'Registered observer/reviewer source changed: '+name)
     need(ledger['status']=='TRAIN_attempts_terminal' and ledger['registration']==plan['registration'],'Every fitter handle must be terminal before review')
     need(reg['candidate_ids']==list(ARMS) and policy['head_complexity_penalty']==0.,'No bridge adaptation/extra penalty in noise-only comparison')
     output.mkdir();choices=[];reuses=[];checked=[];invalid=[];selections=[]

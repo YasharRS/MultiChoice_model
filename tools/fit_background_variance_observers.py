@@ -26,9 +26,9 @@ def check_sources(reg):
         if sha(ROOT/name)!=digest:raise ValueError('Prospective ownTRAIN source changed')
 
 
-def register(policy):
-    policy=Path(policy).resolve();p=read(policy)
-    if REG.exists():raise FileExistsError('Preserve prospective observer registration')
+def register(policy,registration=REG):
+    policy,registration=Path(policy).resolve(),Path(registration).resolve();p=read(policy)
+    if registration.exists():raise FileExistsError('Preserve prospective observer registration')
     if p['candidate_ids']!=list(ARMS) or p['head_complexity_penalty']!=0.:
         raise ValueError('Exactly two native variance controls; no new head learning')
     names=('tools/fit_background_variance_observers.py','tools/background_variance_behavior_inputs.py',
@@ -38,7 +38,8 @@ def register(policy):
         'behavioral/research/pooled_confidence_support.py','behavioral/pilot/observation.py',
         'behavioral/research/pooled_protocol.py','tools/fit_wang_bo_observers.py',
         'behavioral/research/human_spike_bridge.py','tools/check_native_precision_metrics.py',
-        'tools/check_drive_matched_native_metrics.py','tools/review_native_residual_observers.py')
+        'tools/check_drive_matched_native_metrics.py','tools/review_native_residual_observers.py',
+        'tools/charge_background_variance_accounts.py')
     reg=dict(schema='prospective_native_variance_ownTRAIN_observers_v29',registered_at=datetime.now(timezone.utc).isoformat(),
         policy=bind(policy),source_sha256={n:sha(ROOT/n) for n in names},candidate_ids=list(ARMS),
         per_fit_watchdog_seconds=dict(histogram=10.,parametric=120.),confidence_max_nfev=2000,
@@ -49,7 +50,7 @@ def register(policy):
         local_numerical_total_cap_seconds=None,save_reserve_bytes=512*1024**2,forecast_local_bytes=100*1024**2,
         prior_local_ledger=p['prior_local_ledger'],current_GPU_ledger_target=p['current_GPU_ledger_target'],
         held_evaluation_performed=False,human_fit_accepted=False,Wang_added_value_established=False,goal_complete=False)
-    write_json(REG,reg);return reg
+    write_json(registration,reg);return reg
 
 
 def worker(plan_path,task):
@@ -120,5 +121,5 @@ def run(registration,bank,output):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--register-policy',type=Path);p.add_argument('--registration',type=Path,default=REG)
     p.add_argument('--bank',type=Path);p.add_argument('--output',type=Path);p.add_argument('--worker-plan',type=Path);p.add_argument('--task',choices=('3class','4class'));a=p.parse_args()
-    r=register(a.register_policy) if a.register_policy else worker(a.worker_plan,a.task) if a.worker_plan else run(a.registration,a.bank,a.output)
+    r=register(a.register_policy,a.registration) if a.register_policy else worker(a.worker_plan,a.task) if a.worker_plan else run(a.registration,a.bank,a.output)
     print(json.dumps({k:r[k] for k in ('schema','status','task','error') if k in r}))

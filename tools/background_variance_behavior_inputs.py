@@ -45,10 +45,13 @@ def reference_inputs(policy,task):
 def checked_inputs(policy,task,bank_path):
     protocol,ids,samples,reference,old=reference_inputs(policy,task)
     if Path(bank_path).resolve()!=Path(policy['prospective_native_bank']).resolve():raise ValueError('Wrong physical native bank')
+    collector=policy.get('native_collector','tools/collect_background_variance_repair.py')
+    if collector not in ('tools/collect_background_variance_repair.py','tools/collect_background_variance_construction.py'):
+        raise ValueError('Explicit reviewed native collector required')
     bank=read(bank_path)
     if (bank.get('schema')!='native_background_variance_R3_bank_v29' or bank['status']!='verified'
             or bank['jobs_manifest_sha256']!=policy['native_jobs']['sha256']
-            or bank['collector_sha256']!=policy['native_source_sha256']['tools/collect_background_variance_repair.py']
+            or bank['collector_sha256']!=policy['native_source_sha256'][collector]
             or len(bank['jobs'])!=6 or any(e['status']!='verified' for e in bank['jobs'])
             or bank['native_data_paths']!=2520):
         raise ValueError('Complete independently verified two-task R3 native bank required')
