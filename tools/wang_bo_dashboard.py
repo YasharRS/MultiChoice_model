@@ -32,6 +32,17 @@ def observer_progress(root):
     if residual:rows.extend(_residual_stage_progress(residual))
     variance=state.get('background_variance_observer_stage')
     if variance:rows.extend(_observer_stage_progress(variance))
+    pilot=state.get('single_native_pilot_observer_stage',{})
+    result=_bound_small(pilot.get('result',{}));review=_bound_small(pilot.get('TRAIN_review',{}))
+    if (result.get('status')=='TRAIN_calibration_locked' and review.get('status')=='verified'
+            and review.get('producer_result')==pilot.get('result')):
+        delta=review['candidate_minus_reference']
+        rows.append(dict(task='4class',stage='Actual Wang GP / one source_0 TRAIN pilot',
+            status='TRAIN_verified_not_held_evaluated',
+            phase=f"Paired R3: choices unchanged; J delta {delta['total']:+.4f}; no full-model acceptance",
+            outer_folds_total=1,outer_folds_complete=1,calibrations_total=2,calibrations_complete=2,
+            reused_reference_maps=1,fit_complete=True,independent_review_verified=True,
+            full_human_fit_acceptance_met=False,process_liveness_verified=False))
     return rows
 
 
@@ -127,8 +138,10 @@ def attach(value,root,categories):
                      and job.get('run_id')==state.get('run_id'))))
     stage=('Goal29: paired native rank1 connector transfer; human endpoint validation pending' if rank1 else
         'Goal29: ownTRAIN Bayesian native Wang fitting; human choice/DT/RT/confidence acceptance pending')
-    if any(r.get('job_spec',{}).get('current_native_critic_Wang_GP_v29') for r in rows):
-        stage='Goal29: two owned source_0 Wang GP proposals in native validation; incumbent K3 refinement inputs prepared separately; no new accepted human fit'
+    if any(r.get('job_spec',{}).get('current_incumbent_Wang_transfer_v29') for r in rows):
+        stage='Goal29: reference-connector Wang GP pilots plus protected K3 incumbent paired Wang control; actual human-fit improvement pending'
+    elif any(r.get('job_spec',{}).get('current_native_critic_Wang_GP_v29') for r in rows):
+        stage='Goal29: two owned source_0 Wang GP proposals in native validation; no new accepted human fit'
     elif any(r.get('job_spec',{}).get('current_background_variance_v29') for r in rows):
         stage=('Goal29: background variance block rejected; incumbent retained; human-fit goal unmet'
             if any(background_closed(r) for r in rows) else
@@ -142,8 +155,22 @@ def attach(value,root,categories):
     if diagnostic.get('status')=='independently_verified_diagnostic_not_fit' and not has_pending_native:
         stage='Goal29: input/native choice deficits independently localized on TRAIN; no new human fit'
     native_critic=_bound_small(state.get('current_native_critic_review',{}))
+    measured_native=_bound_small(state.get('current_native_critic_native_review',{}))
+    measured_bank=_bound_small(measured_native.get('native_bank',{}))
+    measured_refs={r.get('ref') for r in measured_bank.get('jobs',[])}
+    measured_rows=any(r.get('job_spec',{}).get('kernel_slug') in measured_refs for r in rows)
+    if (measured_native.get('status')=='verified_limited_TRAIN_time_gain_choices_not_accepted'
+            and measured_rows and not has_pending_native):
+        stage='Goal29: native GP pilot reviewed; K3 choice guards failed, K4 small TRAIN time gain; incumbent bank review still separate'
+    incumbent_native=_bound_small(state.get('current_incumbent_native_review',{}))
+    incumbent_bank=_bound_small(incumbent_native.get('native_bank',{}))
+    incumbent_refs={r.get('ref') for r in incumbent_bank.get('jobs',[])}
+    if (incumbent_native.get('status')=='scientific_negative_independently_verified'
+            and any(r.get('job_spec',{}).get('kernel_slug') in incumbent_refs for r in rows)
+            and not has_pending_native):
+        stage='Goal29: native blocks preserved/reviewed; K3 perturbations rejected, K4 tiny TRAIN time gain; best models retained, Goal not achieved'
     if (native_critic.get('status')=='verified_native_emulator_not_human_fit'
-            and not has_pending_native and not state.get('active_jobs') and not state.get('active_fitting_processes')):
+            and not measured_native and not has_pending_native and not state.get('active_jobs') and not state.get('active_fitting_processes')):
         stage='Goal29: native-response emulator verified; new Wang proposals await native preflight; no new human fit'
     value['context']=dict(focus_run_id=state.get('run_id'),
         history=[dict(account=r['account'],ref=r.get('job_spec',{}).get('kernel_slug'),version=r.get('version'),status=r.get('status')) for r in rows],
@@ -153,6 +180,19 @@ def attach(value,root,categories):
         report_is_previous_stage=True,
         research_stage=dict(name=stage,human_goal_complete=False),
         Wang_added_value_established=False,current_objective='Human choices, DT, RT and confidence; no new accepted fit')
+    controller=value.get('controller')
+    if controller and controller.get('status')=='needs_review':
+        # Original immutable controller records keep their local import error.
+        # A separately bound successful native review can resolve that display
+        # without rewriting history or suggesting a new live process.
+        name=Path(controller.get('jobs_manifest','')).parent.name
+        branch=next((b for b in state.get('native_branches',[]) if b.get('run_id')==name and b.get('controller_terminal')),None)
+        completed=_bound_small(branch.get('verified_bank',{})) if branch else {}
+        if completed.get('status')=='verified':
+            value['controller']=dict(controller,original_controller_status=controller['status'],
+                status='native_bank_verified',phase='reviewed_native_pilot_block_complete',
+                display_override_only=True,corrective_native_review=branch['verified_bank'],
+                human_fit_accepted=False,goal_complete=False)
     for row in rows:
         folder=row.get('state_directory');job=row.get('job_spec',{})
         if background_closed(row):

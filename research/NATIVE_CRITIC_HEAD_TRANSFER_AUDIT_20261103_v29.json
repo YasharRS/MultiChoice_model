@@ -1,0 +1,30 @@
+{
+  "schema": "registered_frozen_native_critic_new_head_transfer_v29",
+  "recorded_at": "2026-11-03T11:27:48.914378+00:00",
+  "status": "registered_before_transfer_metrics",
+  "native_critic_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_conditional_critic_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "aebf242a13787b3d9c5edccc4d3c0380846b044e0930c07734d503eb3c33a053"
+  },
+  "new_native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-incumbent-wang-20261103t103824z\\verified_03\\comparison.json",
+    "sha256": "19d97af6be33d449d2bd7d7002cabf6f40f7277d8f96a8a880d54cd3d264d137"
+  },
+  "new_native_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-incumbent-wang-20261103t103824z\\jobs_manifest.json",
+    "sha256": "c11aefcb0e0dcc4445d6dc5ef99547e343d8fb007ca4f6b194ee3c408cf6f8ea"
+  },
+  "source_sha256": {
+    "tools/audit_native_critic_head_transfer.py": "7ffa1e1b3a3ead0b663a6a3b5ef403c9da542f3f264975eadf4138741129c396",
+    "behavioral/research/native_conditional_critic.py": "658ad942707fe810b4fe0327bb6d80b2d2708b1929d5942bfa770b812a6a6c43",
+    "bridge/incumbent_wang_capsule.py": "4d6b84623716677eb6cacefa7cc510ca8e6770325b7e1f87151ad9dd18ad2241"
+  },
+  "minimum_NLL_relative_gain": 0.05,
+  "maximum_Brier_increase": 1e-12,
+  "require_both_new_arms_pass": true,
+  "scientific_question": "Can the already fitted W0-only native-choice emulator predict actual completeWang responses after changing to the previously human-trained source0 connector? This determines whether native-aware connector proposals are supported or require a better simulator surrogate.",
+  "source_scope": "Same original ownTRAIN source0 images, new held-input/head programs; no heldhumanresponse, humanfitting or modeltraining. Final native-only modelweights frozen, both technical baselines use same actualR3targets/weights.",
+  "probabilities_are_Wang_input": false,
+  "all_prior_costs_retained": true,
+  "goal_complete": false
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "registered_verified_native_source0_choice_first_review_v29",
+  "recorded_at": "2026-11-03T11:22:50.207686+00:00",
+  "status": "registered_before_new_choice_screen",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+    "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "reference_native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+    "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+  },
+  "branches": {
+    "visual_W0": {
+      "jobs": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-wang-critic-20261103t101453z\\jobs_manifest.json",
+        "sha256": "8878d149652729c52b71e2b9f489ad5586baa0c24aa30d70d59fb1afb06d472c"
+      },
+      "bank_schema": "native_Wang_critic_guided_source_pilot_bank_v29",
+      "collector": "tools/collect_native_critic_wang_repair01.py",
+      "native_data_paths": 915,
+      "candidate_comparisons": 2,
+      "original_collector": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\collect_native_critic_wang.py",
+        "sha256": "e831ea54aab665e905d5118794bc13a4f0923d870babddfbe5dde6ea56e72719"
+      }
+    },
+    "protected_incumbent": {
+      "jobs": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-incumbent-wang-20261103t103824z\\jobs_manifest.json",
+        "sha256": "c11aefcb0e0dcc4445d6dc5ef99547e343d8fb007ca4f6b194ee3c408cf6f8ea"
+      },
+      "bank_schema": "protected_K3_incumbent_paired_Wang_R3_bank_v29",
+      "collector": "tools/collect_incumbent_wang_repair02.py",
+      "native_data_paths": 810,
+      "candidate_comparisons": 1,
+      "original_collector": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\collect_incumbent_wang.py",
+        "sha256": "03d42283a1b088e5d4a914d2f1874367935301036b8735ba83d783a0535614bc"
+      }
+    }
+  },
+  "source_sha256": {
+    "tools/screen_native_source0_choices.py": "667d26fb51dd1acfd15f832c6b3e37feb8126bce59e27d280584667f0a6fadd6",
+    "tools/review_native_source0_choices.py": "6dead07e2516b3ebb2698b708ae246534c707cf9c667e86942b39cea2c799c1b",
+    "tools/review_incumbent_wang_refinement.py": "e52f3c10922f3ac4fb2a66c65c42af4a54a0820db2f4979cd8fd9689241e1bf6",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246",
+    "tools/collect_native_critic_wang_repair01.py": "f267c65cc9b6c9889b5925f5ba695d826fd5ad878f5b802983c7ccc413370d69",
+    "tools/collect_incumbent_wang_repair01.py": "d3540f267893eeb745507729b48eee620f850eeb10610e37ea8b889de7b63950",
+    "tools/collect_incumbent_wang_repair02.py": "60b492f873d8c42f2fb52cae0b84e46d55be25dd2c6d2b2f54011373084a9a95"
+  },
+  "scope": "Original ownTRAIN source0 and its predeclared pilot image support only; actual pairedR3/refseedslots; no held response or parameter selection",
+  "five_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "unchanged_nonworse_tolerance": 1e-12,
+  "native_control_invalid": "No eligible human-fit score or reporter calibration; rawchoice counts may be diagnosed explicitly as ineligible",
+  "observer_policy": "No fit here. Only independent native physics plus allfivechoiceguards allows separately registered matched same-family/support TRAIN reporting. ProtectedHbranch M1/time contract retained; W0GP existing reference-reporting contract retained.",
+  "negative_result": "Retain all measured rawendpoint metrics and failedguards. No unchanged scientificretry or broadgrid; no fake J or surrogate observation.",
+  "whole_pipeline_or_final_R10_promotion": false,
+  "new_native_paths": 0,
+  "new_observer_fits": 0,
+  "held_human_scoring_allowed": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "technical_parent_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_PAIRED_SOURCE0_CHOICE_REVIEW_20261103_v29_repair01.json",
+    "sha256": "7e5d91f194d23c1355116354cb01145f31f904cd8df8975363be4b1f29faba66"
+  },
+  "local_import_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\native_pilot_collector_import_failure_01\\failure.json",
+    "sha256": "654350fc4e53ce476b048211d0f8aada02f78ed1acb465d0ccdbd82fe56016bc"
+  },
+  "repair_scope": "AllHEADpayload hashes retained underdeclaredcapsulefolder; code hashes underROOT. Native/source/math/readout checks unchanged.135actualoldHrepeat0 endpoints replayexact; no resimulation/newfit. Sameoriginalchoiceguards, no outcome-dependent threshold change.",
+  "scoped_source_path_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-incumbent-wang-20261103t103824z\\collector_source_root_failure_02\\failure.json",
+    "sha256": "6358705d33e7caec96780ccf0d37a836c08ed4bb9c4b22e9da9f5cd6cb9acc78"
+  },
+  "protected_incumbent_original_native_R1_replay": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\incumbent_Wang_original_R1_replay_01.json",
+    "sha256": "e3dbb48493d343f919367615b5ac889ef2dd65a66471362ad95eeb34aa86ae55"
+  }
+}
