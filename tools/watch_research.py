@@ -348,7 +348,11 @@ def enrich(row,entry,now):
         row['stage_line']='GPU circuit bank finished; human fitting is separate' if entry['job'].get('operation')=='wang_intrinsic_search' else 'Finished; published results available'
         if entry['job'].get('current_trained_R10') and not entry['job'].get('current_NMDA_area_image_v29'):row['stage_line']='Native shard finished; complete R10 union and local human-fit validation still required'
         if entry['job'].get('current_NMDA_train_confirmation_v29'):row['stage_line']='Complement shard ended; verify all raw paths and cached full TRAIN union before human fitting; not finalR10/accepted fit'
-        if entry['job'].get('current_class_mix_image_v29'):row['stage_line']='Class-mix shard ended; preserve and independently verify both shards before unchanged ownTRAIN choice guards; not accepted fit/finalR10'
+        if entry['job'].get('current_class_mix_image_v29'):
+            row['stage_line']='Class-mix shard ended; preserve and independently verify both shards before unchanged ownTRAIN choice guards; not accepted fit/finalR10'
+            from tools.class_mix_native_dashboard_status import verified_review as class_mix_review
+            if class_mix_review(ROOT,entry['job'].get('run_id','')):
+                row['stage_line']='Verified600paths/1088files: bias better, choice/accuracy/omission guards fail; no new time/confidence fit; best unchanged'
         if entry['job'].get('current_recurrence_ablation_v29'):
             row['stage_line']='On/off canary ended; preserve and independently replay all CUDA/nominal paths before fair behavioral tuning; no recurrence-necessity claim'
             from tools.recurrence_nominal_dashboard_status import verified_review as recurrence_review
@@ -1280,6 +1284,11 @@ def snapshot(round_id,root=ROOT,memory=None):
     try:
         if any(e['job'].get('current_class_mix_image_v29') for e in entries):
             active_goal_stage='Goal29: K4 explicit human-TRAIN class-mix connector / fixed full Wang,600pairedR3 paths on two accounts; recurrence controls separate; no accepted human fit'
+            from tools.class_mix_native_dashboard_status import verified_review as class_mix_review,stage_label as class_mix_label
+            newest=max((e for e in entries if e['job'].get('current_class_mix_image_v29')),key=lambda e:e.get('stamp',''))
+            if class_mix_review(root,newest['job']['run_id']) and not any(r.get('status') in ACTIVE for r in rows):
+                active_goal_stage=class_mix_label()
+                if controller and controller.get('status')=='class_mix_bank_verified':controller=dict(controller,phase='reviewed_class_mix_choice_failure_no_new_reporter')
         elif any(e['job'].get('current_recurrence_ablation_v29') for e in entries):
             active_goal_stage='Goal29: full2000-neuron recurrence ON/OFF CUDA + label-free drive controls on two accounts; fair human tuning/contribution comparison still pending'
         elif any(e['job'].get('current_NMDA_train_confirmation_v29') for e in entries):
