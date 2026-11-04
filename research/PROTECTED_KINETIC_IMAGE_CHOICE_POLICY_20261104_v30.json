@@ -1,0 +1,32 @@
+{
+  "schema": "prospective_protected_kinetic_actual_choice_before_report_policy_v30",
+  "recorded_at": "2026-11-04T17:43:34.785497+00:00",
+  "status": "registered_before_new_actual_image_outcome_scoring",
+  "design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PROTECTED_KINETIC_IMAGE_DESIGN_20261104_v30.json",
+    "sha256": "1ceb0ee342334689f62391eb895e0165983fa1c7e6a0c86ca5a4b694784f15a5"
+  },
+  "paired_scope": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_kinetic_paired_image_scope_01.json",
+    "sha256": "819d300d95bfcca2e33f37d5bd39ca288f98b78089dd97f6d018c6c025ac042c"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "policy": "Onlycomplete independentlyverified405actualN120paths vs405matchingcachedhead9506/tau100paths,all135images/3physicalslots. Keepall20subjects,originalsource0TRAINonly,originalclass-noise-balanced metrics andfullownTRAIN200HHscales. Nativecontrolsmustqualify. Everychoiceguard mustbenonworse before anymatchedreporterfit; failedchoicescannotberescuedbyobservers. Timingparameter mayproceedwithunchangedchoices; no requirementtoincreasepooledaccuracy. OverallJ/endpoints decide improvement,notnominaleligibility.",
+  "reporting": "Ifchoicequalified, preregister equal-support/freedom source-innerCV reporters/reference/noimage beforefits. Primaryoriginalnumeric meanDT/RT/C; ordinalfamiliescompared onoriginal0--100means. FreezeTRAINthenoriginalheld; thispilotisnotfulloutervalidation/finalR10.",
+  "GP": "EachactualJ mustbelongto exacttask/context/head/input/support/objective. Nominaloutcomesarefeasibility observations,not human objective scores or GP fantasies.",
+  "new_human_fits": 0,
+  "held_outcomes_read": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

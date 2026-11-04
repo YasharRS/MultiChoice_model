@@ -68,3 +68,14 @@ def kinetic_stage(entries):
                 return f'Goal30: four kinetic controls independently verified; {eligible}/4 nominal-qualified. Exact-head image pilot/behavioral scoring pending; human fit not accepted.'
     except (OSError,ValueError,KeyError,TypeError):pass
     return 'Goal30: K3 E-tau24/NMDA120 and K4 I-tau12/GABA6 nominal GPU controls; full2000 neurons, two devices/account. Actual CUDA gates/default replay/controls pending; no new human fit.'
+
+
+def kinetic_image_stage(entries):
+    try:
+        newest=max(entries,key=lambda e:e.get('stamp',''));path=Path(newest['state_path']).parent/'verified_images_01/comparison.json'
+        if path.exists():
+            result=read(path)
+            if result['status']=='verified':
+                return 'Goal30: exact K3 head9506 / NMDA120 native405-path bank verified. Original ownTRAIN choice guards and matched behavioral scoring pending; no accepted human fit.'
+    except (OSError,ValueError,KeyError,TypeError):pass
+    return 'Goal30: exact K3 head9506 / NMDA120 vs cached100;135 TRAIN images x3 actual paths,34 batches,two GPUs. Frozen SNN/input/readout; native measurement and independent review pending. Other3 kinetic points failed nominal controls.'

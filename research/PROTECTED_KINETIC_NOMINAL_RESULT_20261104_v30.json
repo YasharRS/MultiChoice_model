@@ -1,0 +1,155 @@
+{
+  "schema": "independently_verified_protected_kinetic_nominal_result_v30",
+  "status": "closed_one_qualified_three_scientifically_ineligible",
+  "recorded_at": "2026-11-04T17:43:34.782456+00:00",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-protected-kinetics-20261104t170500z\\verified_nominal_01.json",
+    "sha256": "95a49c2f7f6ce8b426b20416160921ebf705c1abc402f1711d3d5d2217500e2a"
+  },
+  "costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\account_costs_after_protected_kinetic_nominal_01.json",
+    "sha256": "59fa14467f30ac084e5810e53b62eb2bf75a76c33f09fe4f47d674972204a5d9"
+  },
+  "published_files": 870,
+  "published_files_rehashed": true,
+  "physical_devices": 4,
+  "actual_nominal_control_paths": 160,
+  "CPU_CUDA_fixture_comparisons": 20,
+  "points": [
+    {
+      "task": "3class",
+      "parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 24.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "background_crossings": 0,
+      "preferred_control": {
+        "n": 15,
+        "unique_fraction": 0.0,
+        "preferred_accuracy": 0.0,
+        "recall": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "eligible": false
+      },
+      "eligible_for_images": false
+    },
+    {
+      "task": "3class",
+      "parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 120.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "background_crossings": 0,
+      "preferred_control": {
+        "n": 15,
+        "unique_fraction": 1.0,
+        "preferred_accuracy": 1.0,
+        "recall": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eligible": true
+      },
+      "eligible_for_images": true
+    },
+    {
+      "task": "4class",
+      "parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 12.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "background_crossings": 20,
+      "preferred_control": {
+        "n": 16,
+        "unique_fraction": 1.0,
+        "preferred_accuracy": 0.8125,
+        "recall": [
+          0.75,
+          0.75,
+          1.0,
+          0.75
+        ],
+        "eligible": true
+      },
+      "eligible_for_images": false
+    },
+    {
+      "task": "4class",
+      "parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 6.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "background_crossings": 0,
+      "preferred_control": {
+        "n": 16,
+        "unique_fraction": 0.0,
+        "preferred_accuracy": 0.0,
+        "recall": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "eligible": false
+      },
+      "eligible_for_images": false
+    }
+  ],
+  "interpretation": "Only K3N120 qualifies at original20Hz/50msdwell/gate. E24/GABA6 were silent underpreferred controls; I12 generated20/20background decisions. This is nominaloperatingpoint evidence,not imageaccuracy/human fit. TauNMDA120 changes persistence AND integral atfixedconductance.",
+  "next": "PromoteonlyN120 to exactprotectedhead9506paired405imagepaths; nofailedpointimagejobs, thresholdrescue,scientificretry or newSNNtraining.",
+  "human_fit_accepted": false,
+  "best_replaced": false,
+  "goal_complete": false
+}

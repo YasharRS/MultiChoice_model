@@ -12,6 +12,7 @@ ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 
 def current_wang_bo(job):
+    if job.get('current_protected_kinetic_image_v30') is True:return True
     if job.get('current_protected_kinetic_v30') is True:return True
     if job.get('current_log_gain_confirmation_v30') is True:return True
     if job.get('current_population_gain_v30') is True:return True
@@ -1324,6 +1325,7 @@ def snapshot(round_id,root=ROOT,memory=None):
     controller_paths+=[e['state_path'].parent/'population_gain_controller.json' for e in entries if e['job'].get('current_population_gain_v30')]
     controller_paths+=[e['state_path'].parent/'log_gain_confirmation_controller.json' for e in entries if e['job'].get('current_log_gain_confirmation_v30')]
     controller_paths+=[e['state_path'].parent/'protected_kinetic_controller.json' for e in entries if e['job'].get('current_protected_kinetic_v30')]
+    controller_paths+=[e['state_path'].parent/'protected_kinetic_image_controller.json' for e in entries if e['job'].get('current_protected_kinetic_image_v30')]
     if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json','image_controller.json','recurrence_controller.json','class_mix_controller.json','class_mix_step_controller.json','synaptic_controller.json','v30_image_controller.json','sensory_fulltrain_controller.json')]
     for path in controller_paths:
         try:
@@ -1430,6 +1432,10 @@ def snapshot(round_id,root=ROOT,memory=None):
     if kinetic:
         from tools.goal30_followup_dashboard import kinetic_stage
         active_goal_stage=kinetic_stage(kinetic)
+    image_kinetic=[e for e in entries if e['job'].get('current_protected_kinetic_image_v30')]
+    if image_kinetic:
+        from tools.goal30_followup_dashboard import kinetic_image_stage
+        active_goal_stage=kinetic_image_stage(image_kinetic)
     return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller,
                 active_goal_stage=active_goal_stage)
 
