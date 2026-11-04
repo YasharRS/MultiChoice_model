@@ -1,0 +1,278 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "درخت تجربه‌های SNN → Wang",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "all",
+      "entries": {
+        "frontend": {
+          "label": "هدف برازش"
+        },
+        "backend": {
+          "label": "روش آزموده"
+        },
+        "database": {
+          "label": "بهترین فعلی"
+        },
+        "security": {
+          "label": "رد معیار پذیرش"
+        },
+        "messagebus": {
+          "label": "آزمون تشخیصی"
+        },
+        "external": {
+          "label": "گام پیشنهادی"
+        },
+        "cloud": {
+          "visible": false
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "vision",
+      "label": "بینایی و نمایش"
+    },
+    {
+      "id": "bridge",
+      "label": "اتصال به تصمیم"
+    },
+    {
+      "id": "decision",
+      "label": "مدار ونگ"
+    },
+    {
+      "id": "reports",
+      "label": "گزارش انسانی"
+    },
+    {
+      "id": "audit",
+      "label": "آزمون ارزش افزوده"
+    }
+  ],
+  "mainPath": [
+    "human_fit_goal",
+    "bridge_methods",
+    "human_bridge",
+    "best_three"
+  ],
+  "nodes": [
+    {
+      "id": "human_fit_goal",
+      "lane": "decision",
+      "col": 0,
+      "type": "frontend",
+      "label": "برازش رفتار انسان",
+      "sublabel": "SNN → Wang؛ سه و چهار کلاس",
+      "tag": "هدف هنوز محقق نشده",
+      "width": 225
+    },
+    {
+      "id": "vision_training",
+      "lane": "vision",
+      "col": 1,
+      "type": "backend",
+      "label": "بینایی: STDP و R-STDP",
+      "sublabel": "R-STDP چندبرنده؛ لایه‌های پایین ثابت",
+      "tag": "آزموده",
+      "width": 225
+    },
+    {
+      "id": "spike_features",
+      "lane": "vision",
+      "col": 2,
+      "type": "backend",
+      "label": "نمایش اسپایک Conv3",
+      "sublabel": "جمع؛ حضور؛ ناحیه‌ای ۳×۳",
+      "tag": "۳۰ بین زمانی محفوظ",
+      "width": 225
+    },
+    {
+      "id": "best_four",
+      "lane": "vision",
+      "col": 3,
+      "type": "database",
+      "label": "بهترین فعلی چهارکلاسه",
+      "sublabel": "اتصال بینایی + ونگ مرجع",
+      "tag": "۱۰ تکرار واقعی؛ انتخاب ناکافی",
+      "width": 225
+    },
+    {
+      "id": "bridge_methods",
+      "lane": "bridge",
+      "col": 1,
+      "type": "backend",
+      "label": "اتصال: انتخابی تا خطی",
+      "sublabel": "تجمیع نرم؛ Ridge؛ RFF",
+      "tag": "چند خانواده آزموده",
+      "width": 225
+    },
+    {
+      "id": "human_bridge",
+      "lane": "bridge",
+      "col": 2,
+      "type": "backend",
+      "label": "اتصال با TRAIN انسانی",
+      "sublabel": "K3 مفید؛ K4 بهبود معتبر نداشت",
+      "tag": "K3 مفید؛ K4 تأیید نشد",
+      "width": 225
+    },
+    {
+      "id": "best_three",
+      "lane": "bridge",
+      "col": 3,
+      "type": "database",
+      "label": "بهترین فعلی سه‌کلاسه",
+      "sublabel": "اتصال انسانی + کنتراست + گزارش",
+      "tag": "مدل‌های fold؛ انتخاب ناکافی",
+      "width": 225
+    },
+    {
+      "id": "wang_methods",
+      "lane": "decision",
+      "col": 1,
+      "type": "backend",
+      "label": "پارامترهای ونگ",
+      "sublabel": "بهبود محدود؛ بدون برندهٔ نهایی",
+      "tag": "مدار کامل ۲۰۰۰ نورونی",
+      "width": 225
+    },
+    {
+      "id": "class_mixing",
+      "lane": "decision",
+      "col": 2,
+      "type": "security",
+      "label": "اختلاط کلاس‌ها و کنتراست",
+      "sublabel": "هر سه نقطه رد؛ بهترین ثابت ماند",
+      "tag": "هر سه رد؛ بهترین عوض نشد",
+      "width": 225
+    },
+    {
+      "id": "report_methods",
+      "lane": "reports",
+      "col": 1,
+      "type": "backend",
+      "label": "خوانش، زمان و اطمینان",
+      "sublabel": "gap و زمان؛ بهبود بخشی گزارش",
+      "tag": "بهبود بخشی؛ درمان انتخاب نیست",
+      "width": 225
+    },
+    {
+      "id": "wang_value",
+      "lane": "audit",
+      "col": 1,
+      "type": "messagebus",
+      "label": "سهم واقعی ونگ",
+      "sublabel": "خوانش ساده؛ مدار بازگشت OFF",
+      "tag": "ارزش افزوده هنوز اثبات نشده",
+      "width": 225
+    },
+    {
+      "id": "next_question",
+      "lane": "audit",
+      "col": 3,
+      "type": "external",
+      "label": "امید مشروط؛ گام بعد",
+      "sublabel": "هدف رفتاری واقعی؛ کنترل هم‌بودجه",
+      "tag": "پیشنهاد؛ پس از Resume",
+      "width": 225
+    }
+  ],
+  "edges": [
+    {
+      "id": "root_vision_training",
+      "from": "human_fit_goal",
+      "to": "vision_training",
+      "role": "branch"
+    },
+    {
+      "id": "root_bridge_methods",
+      "from": "human_fit_goal",
+      "to": "bridge_methods",
+      "role": "branch"
+    },
+    {
+      "id": "root_wang_methods",
+      "from": "human_fit_goal",
+      "to": "wang_methods",
+      "role": "branch"
+    },
+    {
+      "id": "root_report_methods",
+      "from": "human_fit_goal",
+      "to": "report_methods",
+      "role": "branch"
+    },
+    {
+      "id": "root_wang_value",
+      "from": "human_fit_goal",
+      "to": "wang_value",
+      "role": "branch"
+    },
+    {
+      "id": "vision_features",
+      "from": "vision_training",
+      "to": "spike_features",
+      "role": "branch"
+    },
+    {
+      "id": "features_best4",
+      "from": "spike_features",
+      "to": "best_four",
+      "role": "branch"
+    },
+    {
+      "id": "bridge_human",
+      "from": "bridge_methods",
+      "to": "human_bridge",
+      "role": "main"
+    },
+    {
+      "id": "human_best3",
+      "from": "human_bridge",
+      "to": "best_three",
+      "role": "main"
+    },
+    {
+      "id": "wang_mix",
+      "from": "wang_methods",
+      "to": "class_mixing",
+      "role": "branch"
+    },
+    {
+      "id": "audit_next",
+      "from": "wang_value",
+      "to": "next_question",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "بهترین‌های فعلی",
+      "items": [
+        "سه‌کلاسه: زمان و اطمینان نزدیک‌تر؛ بایاس اسب باقی است.",
+        "چهارکلاسه: مرجع R10؛ دقت زیر نویز بیش از انسان است."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "امید مشروط",
+      "items": [
+        "اتصال کم‌پارامتر و تنظیم ونگ با خطای واقعی رفتار، نه احتمال CPU.",
+        "مقایسهٔ منصفانه با خوانش ساده و مدار بدون بازگشت."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "حد تفسیر",
+      "items": [
+        "شاخه‌ها خانوادهٔ علمی‌اند؛ retryهای فنی ادغام شده‌اند.",
+        "همان ۲۰ نفر؛ هیچ مدل هنوز برازش کامل پذیرفته‌شده ندارد."
+      ]
+    }
+  ]
+}

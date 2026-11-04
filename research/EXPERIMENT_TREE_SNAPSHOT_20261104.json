@@ -1,0 +1,883 @@
+{
+  "schema": "evidence_linked_experiment_family_tree_v1",
+  "created_at": "2026-11-04T08:29:48.440414+00:00",
+  "goal_status": "paused",
+  "scope": "Scientific families; not every technical retry or every parameter tuple",
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "goal_resumed": false,
+  "full_human_fit_accepted": false,
+  "shared_best_visual": "Frozen Conv1/2 plus class-modulated multiwinner K8 R-STDP Conv3; regional3x3 first events and causal RFF",
+  "protected_best": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\incumbent_registry_01.json",
+    "sha256": "743ec1fdb0542df14e4e2e3def265be5ee04c21f74813bf54037a32b27a2fc17"
+  },
+  "best": {
+    "3class": {
+      "pipeline": "current_confidence_pipeline",
+      "metrics": {
+        "choice_jsd": 0.09534393508630118,
+        "accuracy_mae": 0.1721296296296298,
+        "DT_mean_mae_s": 0.059408731274742596,
+        "RT_mean_mae_s": 0.08846364645276564,
+        "C_mean_mae": 7.706883136029921
+      },
+      "acceptance": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "descriptive_original_normalized_joint_error": 2.4900474439654334,
+      "human_pooled_accuracy": 0.5800925925925922,
+      "model_pooled_accuracy": 0.6537037037037038
+    },
+    "4class": {
+      "pipeline": "current_reference_R10_comparison_01",
+      "metrics": {
+        "choice_jsd": 0.0777461795486477,
+        "accuracy_mae": 0.11944444444444391,
+        "DT_mean_mae_s": 0.07954923486487053,
+        "RT_mean_mae_s": 0.1060902794420408,
+        "C_mean_mae": 7.424725085653374
+      },
+      "acceptance": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "descriptive_original_normalized_joint_error": 1.602569360918222,
+      "human_pooled_accuracy": 0.8369444444444452,
+      "model_pooled_accuracy": 0.9183333333333333
+    }
+  },
+  "families": [
+    {
+      "title": "۱. مدل بینایی و قاعدهٔ آموزش",
+      "cases": [
+        {
+          "label": "وزن‌های آماده و پیش‌پردازش مرجع",
+          "status": "tested",
+          "note": "کنترل بینایی؛ دقت تشخیص تصویر به‌تنهایی برازش انسان نیست. کنترل تاریخی ۹۷٫۲۲٪ چهارکلاسه با بهترین مدل متصل فعلی یکی نیست.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\VISUAL_C_WEIGHTS_ACTIVITY_REVIEW_20261103_v29.json",
+            "sha256": "6afea328ba36291ebae2e6a5f65ab933ebfee4a9d79747318483457a347b41cd"
+          }
+        },
+        {
+          "label": "STDP / R-STDP و آموزش نویزی Conv3",
+          "status": "tested",
+          "note": "چند خانوادهٔ یادگیری بررسی شدند. وزن هر آزمایش و محدودهٔ آموزش جدا ثبت شده است؛ موفقیت یک خوانش به‌معنی موفقیت کل مدل نیست.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\experiment_register.json",
+            "sha256": "e862e36887c2dd258438a598b7db8561ea84e1f4d39e1d021d34572b00eb2db3"
+          }
+        },
+        {
+          "label": "R-STDP کلاس‌محور چندبرنده، K=8",
+          "status": "tested",
+          "note": "SNN ثابت در هر دو بهترین فعلی از این شاخه است؛ Conv1/2 در این آموزش تغییر نکردند. برچسب تصویری پاداش/تنبیه را تعیین می‌کرد، نه انتخاب مصنوعی برنده را.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BIOLOGICAL_MODEL_SCOPE_RESOLUTION_20261102.json",
+            "sha256": "2c337a7b96bc77782428d6f61712fdb2130ec2c7eb8e354d1c9907f61e864112"
+          }
+        },
+        {
+          "label": "تاریخچهٔ برنده‌ها، آستانه براساس ورودی، بودجهٔ سیناپسی",
+          "status": "tested",
+          "note": "نسخه‌های جدا با وزن‌های بررسی‌شده؛ شواهد کافی برای معرفی آن‌ها به‌عنوان بهترین برازش انسانی نداریم.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\experiment_register.json",
+            "sha256": "e862e36887c2dd258438a598b7db8561ea84e1f4d39e1d021d34572b00eb2db3"
+          }
+        },
+        {
+          "label": "نرمال‌سازی سیناپسی",
+          "status": "excluded",
+          "note": "نسخه‌های ناموفق محفوظ و کنار گذاشته شدند؛ شکست اجرا/اعتبار را نتیجهٔ معتبر برازش تلقی نمی‌کنیم.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\experiment_register.json",
+            "sha256": "e862e36887c2dd258438a598b7db8561ea84e1f4d39e1d021d34572b00eb2db3"
+          }
+        },
+        {
+          "label": "Surrogate gradients برای Conv3 سه‌کلاسه",
+          "status": "tested",
+          "note": "پایلوت جفت‌شده با STDP و مسیر واقعی ونگ بررسی شد؛ این کار به معنی انجام SG چهارکلاسه یا بازآموزی همهٔ لایه‌ها نیست.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\experiment_register.json",
+            "sha256": "e862e36887c2dd258438a598b7db8561ea84e1f4d39e1d021d34572b00eb2db3"
+          }
+        }
+      ]
+    },
+    {
+      "title": "۲. نمایش Conv3 و کنترل کیفیت شواهد",
+      "cases": [
+        {
+          "label": "جمع سراسری، حضور سراسری و جمع ناحیه‌ای ۳×۳",
+          "status": "tested",
+          "note": "۳۰ بین زمانی حفظ شد. نمایش ناحیه‌ای و RFF علّی در مسیرهای فعلی به کار می‌روند؛ فقط اولین رویداد شمرده می‌شود.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261102_v27.json",
+            "sha256": "8382207c856be241397bcf565310b1bbedc706d72346347ee070239d3e1018be"
+          }
+        },
+        {
+          "label": "پتانسیل‌ها، LogReg و SVM",
+          "status": "tested",
+          "note": "کنترل تفکیک‌پذیری بینایی؛ پتانسیل به‌عنوان اسپایک یا احتمال طبقه‌بند به‌عنوان ورودی ونگ استفاده نمی‌شود.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EVIDENCE_CHOICE_REVIEW_20261102.json",
+            "sha256": "7cb6b026008691c92045c0f230fad05de155be33c73adb06fbacc0322616f099"
+          }
+        },
+        {
+          "label": "فعالیت صفر، نمایش‌های تکراری و پیشوندهای زمانی",
+          "status": "tested",
+          "note": "اطلاعات موجود پیش از تصمیم با کل اطلاعات ۳۰ بین جدا بررسی شد. ضعف یک خوانش به‌تنهایی فقدان اطلاعات SNN را ثابت نمی‌کند.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_EVIDENCE_DEFICITS_RESULT_20261103_v29.json",
+            "sha256": "b44cddc85a5fd57f22a929269a5f8b550f3266548f733c0f4bb6054c158d9350"
+          }
+        }
+      ]
+    },
+    {
+      "title": "۳. اتصال بینایی به ونگ",
+      "cases": [
+        {
+          "label": "انتخاب کانال کلاس‌گزین و تجمیع نرم",
+          "status": "tested",
+          "note": "مسیرهای ابتدایی با اتصال‌های نرم‌تر و خطی مقایسه شدند. وجود کانال فعال تضمین‌کنندهٔ شواهد مفید نیست.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\experiment_register.json",
+            "sha256": "e862e36887c2dd258438a598b7db8561ea84e1f4d39e1d021d34572b00eb2db3"
+          }
+        },
+        {
+          "label": "Ridge، نگاشت زمانی و نمایش RFF علّی",
+          "status": "tested",
+          "note": "نگاشت کم‌پارامتر/منظم‌شده از اسپایک‌ها؛ RFF تبدیل ویژگی غیرخطی است و سر خروجی خطی دارد. شواهد خام غیرمنفی وارد ونگ می‌شود.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_CPU_REVIEW_20261102.json",
+            "sha256": "eb68625b012523a4c67941606857c4ce143b4d36451ec54b016eb0fe573d64d4"
+          }
+        },
+        {
+          "label": "اتصال با انتخاب‌های TRAIN انسانی: MSE و cross-entropy",
+          "status": "partial",
+          "note": "در سه‌کلاسه به خط فعلی کمک کرد؛ در چهارکلاسه شرط بهبود را پاس نکرد. نظارت انسانی صریح است و این آموزش عددی STDP نیست.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_LIKELIHOOD_REVIEW_20261102.json",
+            "sha256": "6a90e340c93f128a2ecd8d62ce528b30ef8e5cd73a9a1435751c35d97b1b28b3"
+          }
+        },
+        {
+          "label": "سر آگاه از ونگ، on-policy و critic",
+          "status": "tested",
+          "note": "چند پیشنهاد مبتنی بر جانشین با مدار کامل سنجیده شدند؛ بهترشدن جانشین به‌تنهایی موفقیت مدار نیست.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\ONPOLICY_NATIVE_TRANSFER_REVIEW_20261102.json",
+            "sha256": "0173e82b5e9f4cb1860d66105ad08a70567702f98c755b091b14565e1a4d9d93"
+          }
+        },
+        {
+          "label": "اصلاح residual رتبه‌یک و اندازهٔ گام",
+          "status": "negative",
+          "note": "کاهش بعضی خطاها با بدترشدن معیارهای دیگر همراه بود؛ هیچ‌کدام همهٔ نگهبان‌های انتخاب را پاس نکردند.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_STEP_RANK1_NATIVE_REVIEW_20261103_v29.json",
+            "sha256": "8ae0ed7034c856a2befcf2e890af715c7d28688c282a3df5f93c0ed8c1d330c3"
+          }
+        },
+        {
+          "label": "اختلاط مثبت کلاس‌ها پس از ReLU",
+          "status": "negative",
+          "note": "احتمال CPU بهتر شد، اما در پایلوت واقعی چهارکلاسه خطای توزیع انتخاب و بی‌تصمیمی بدتر شدند؛ بهترین عوض نشد.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POST_RELU_CLASS_MIX_NATIVE_RESULT_20261103_v29.json",
+            "sha256": "0b5df2b9c2bd508f48260e1256305e4aee54262aeaf20b5768577fccb8429322"
+          }
+        }
+      ]
+    },
+    {
+      "title": "۴. ورودی و پارامترهای خود ونگ",
+      "cases": [
+        {
+          "label": "gain، کنتراست و مدت ورودی",
+          "status": "partial",
+          "note": "شدت مطلق و تفاوت نسبی کلاس‌ها جدا آزمایش شدند. کاهش کنتراست در خط سه‌کلاسه کمک کرد؛ این نتیجه برای همهٔ مدل‌ها و شدت‌ها تعمیم ندارد.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_HEAD_CONTRAST_HUMAN_REVIEW_20261102.json",
+            "sha256": "cd7018615954295ce0067bf6a8e1ecdb74d4bd2e6cc2c9acb52196a599a4f16a"
+          }
+        },
+        {
+          "label": "جست‌وجوی واقعی نقاط اولیه و GP بیزی",
+          "status": "negative",
+          "note": "پیشنهادهای واقعی با مدار کامل اجرا شدند؛ در بلوک ثبت‌شده برندهٔ معتبر تازه‌ای نسبت به مرجع پیدا نشد. این نتیجه رد همهٔ پارامترهای ممکن نیست.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BO_ADAPTIVE_REVIEW_20261103_v29.json",
+            "sha256": "106f01fca111b28cdc5335917496f7613e65fa0fbf6e1ea87f116225d9f35fa5"
+          }
+        },
+        {
+          "label": "w_plus، مهار، تقویت انتخابی و ثابت‌های زمانی",
+          "status": "tested",
+          "note": "آزمایش‌های ورودی/مدار با کنترل CPU–CUDA و حفظ ۲۰۰۰ نورون انجام شدند؛ بهترین نهایی جدید تأیید نشده است.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_TIME_SCALE_RESULT_20261103_v29.json",
+            "sha256": "26148d41b369d359e6c1cca86acf5afbf7f955341663567a68fb39ff448ff8c9"
+          }
+        },
+        {
+          "label": "پس‌زمینهٔ E/I با ضریب ۰٫۹۷۵ و ۱٫۰۲۵",
+          "status": "negative",
+          "note": "هر دو بانک کامل بررسی شد؛ همهٔ contextها مرجع را نگه داشتند و سود انتخاب‌شده صفر بود.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BACKGROUND_DRIVE_REVIEW_20261102.json",
+            "sha256": "e9cef367408a0d7fa639d0772398f976a2e8b826ced6e6a2054515a9de5453bc"
+          }
+        },
+        {
+          "label": "واریانس پس‌زمینه با میانگین ثابت",
+          "status": "negative",
+          "note": "افزایش اندازهٔ جهش‌ها نقطهٔ کار مدار را جابه‌جا کرد، کنترل پاسخ‌پذیری را شکست و بی‌تصمیمی را بیشتر کرد.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_BACKGROUND_VARIANCE_NATIVE_REVIEW_20261103_v29.json",
+            "sha256": "783f02f00683ce2996b2cdc3c1c3edec592fd1e1751f182e2f0c3717e3660fa5"
+          }
+        },
+        {
+          "label": "تغییر زمان NMDA / زمان غشا بدون جبران بار",
+          "status": "negative",
+          "note": "کنترل‌های ۲۰ Hz یا تطبیق انتخاب‌های انسان پاس نشدند. تغییر NMDA فقط تغییر زمان نیست؛ بار سیناپسی را هم تغییر می‌دهد.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_TIME_SCALE_RESULT_20261103_v29.json",
+            "sha256": "26148d41b369d359e6c1cca86acf5afbf7f955341663567a68fb39ff448ff8c9"
+          }
+        },
+        {
+          "label": "NMDA برابر ۷۵ ms با جبران مساحت رسانایی",
+          "status": "partial",
+          "note": "پایلوت سه‌کلاسه خطای مشترک را ۵٫۶۴٪ کم کرد؛ تأیید بزرگ‌تر خطای انتخاب را کمتر کرد ولی بایاس اسب را بدتر کرد، پس ارتقا نیافت.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NMDA_FULL_TRAIN_RESULT_20261103_v29.json",
+            "sha256": "f72142c895d50044fbceb6ba4ce9d2f2d6cc4ce9c5aa34544f2c7ad068b9011c"
+          }
+        },
+        {
+          "label": "پیشنهاد GP/critic با بهبود محدود زمان",
+          "status": "partial",
+          "note": "در پایلوت چهارکلاسه بهبود چند میلی‌ثانیه‌ای زمان با انتخاب‌های عملاً ثابت ثبت شد؛ برازش کامل یا نتیجهٔ کنارگذاشته‌شده نیست.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_CRITIC_WANG_NATIVE_REVIEW_20261103_v29.json",
+            "sha256": "fbd78629c4b8fe34b7d531df4d6400011654238bc4661a9870044d1dca34d9be"
+          }
+        },
+        {
+          "label": "سه نقطهٔ جدید: گام اختلاط کلاس‌ها × کنتراست",
+          "status": "negative",
+          "note": "هر سه اجرا و مستقل بررسی شدند. JSD حدود ۰٫۱۵۱ / ۰٫۲۱۷ / ۰٫۱۱۹ در برابر مرجع ۰٫۰۷۱؛ بی‌تصمیمی حدود ۱۲٫۷ / ۲۶٫۸ / ۸٫۸٪. هیچ‌کدام واجد برازش جدید زمان/اطمینان نشدند؛ بهترین ثابت است.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-mix-native-search-20261103t202829z\\ownTRAIN_choice_review_01.json",
+            "sha256": "ce3304d6a5b09f309846e9474cec09199bf2f0dc5e2495867facde8a5d1d9769"
+          }
+        }
+      ]
+    },
+    {
+      "title": "۵. خوانش تصمیم، زمان و اطمینان",
+      "cases": [
+        {
+          "label": "آستانهٔ ثابت پایین‌تر و bound کاهشی",
+          "status": "negative",
+          "note": "خوانش‌ها روی فعالیت‌های واقعی آزموده شدند؛ قواعد ثبت‌شده مشکل کلی انتخاب/پایداری را حل نکردند.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\COLLAPSING_READOUT_TRAIN_REVIEW_20261102.json",
+            "sha256": "b6b9b066d87aefe8d39ead3b69cc6a496361df9736c361a8290aa0724701ad63"
+          }
+        },
+        {
+          "label": "gap برنده–نفر دوم، انتگرال gap و خوانش‌های زمانی",
+          "status": "tested",
+          "note": "خانواده‌های خوانش و گزارش جدا مقایسه شدند؛ مسیرهای دارای بی‌تصمیمی با پاسخ ساختگی پر نشدند.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\experiment_register.json",
+            "sha256": "e862e36887c2dd258438a598b7db8561ea84e1f4d39e1d021d34572b00eb2db3"
+          }
+        },
+        {
+          "label": "نگاشت تجربی DT و RT",
+          "status": "partial",
+          "note": "زمان عصبی با نگاشت TRAIN به گزارش انسان تبدیل می‌شود. نزدیکی میانگین‌ها به‌معنی شناسایی زمان فیزیولوژیک غیرتصمیمی نیست.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
+            "sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d"
+          }
+        },
+        {
+          "label": "Histogram matching در برابر نگاشت پارامتری اطمینان",
+          "status": "tested",
+          "note": "کنترل کالیبراسیون است؛ تطبیق هیستوگرام به‌تنهایی رابطهٔ اطمینان با تصویر/خطا/زمان را ثابت نمی‌کند.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\MEAN_CONFIDENCE_TRANSFER_HUMAN_REVIEW_20261102.json",
+            "sha256": "bfdf446b7000adce3745ed00ed01938deaa4e6581ca2cf42281b8015f0311e5d"
+          }
+        },
+        {
+          "label": "اطمینان از gap همراه زمان عصبی",
+          "status": "partial",
+          "note": "نگاشت TRAIN در خط فعلی سه‌کلاسه به خطای میانگین اطمینان کمک کرد؛ انتخاب‌ها همچنان همهٔ معیارها را پاس نمی‌کنند.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\MEAN_CONFIDENCE_TRANSFER_HUMAN_REVIEW_20261102.json",
+            "sha256": "bfdf446b7000adce3745ed00ed01938deaa4e6581ca2cf42281b8015f0311e5d"
+          }
+        },
+        {
+          "label": "gap با تأخیر پس از تصمیم",
+          "status": "negative",
+          "note": "اطلاعات و ارتباط TRAIN در تأخیرهای ثبت‌شده بررسی شد؛ تأخیر ساده بهبود معتبر کلی ایجاد نکرد.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POSTDECISION_DIAGNOSTIC_REVIEW_20261102.json",
+            "sha256": "ae430ba3adcb167ea6949052f84ea4ce8f0be5011381fe84dd2ef4b23fc2e5dd"
+          }
+        }
+      ]
+    },
+    {
+      "title": "۶. سهم واقعی ونگ و کنترل‌های ساده",
+      "cases": [
+        {
+          "label": "argmax و سهم شواهد بدون مدار",
+          "status": "tested",
+          "note": "خوانش کسری روی بعضی معیارهای TRAIN از مرجع ونگ بهتر بود؛ این احتمال CPU نه ورودی ونگ است، نه مدل زمانی کامل و نه اثبات بی‌فایدگی ونگ.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_ADDED_VALUE_REVIEW_20261103.json",
+            "sha256": "afb1c073212503c28affa9d22569f82c5e41a5f9553271c33e3a07db6c204777"
+          }
+        },
+        {
+          "label": "مسابقهٔ زمانی ساده با همان شواهد",
+          "status": "tested",
+          "note": "فعالیت/خروجی کنترل و برازش‌های موجود بررسی شد؛ کالیبراسیون‌های نامعتبر یا فاقد پوشش هم محفوظ ماندند. هنوز نتیجهٔ قطعی ارزش افزوده نداریم.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SIMPLE_TEMPORAL_RACE_OBSERVER_REVIEW_20261103_v29.json",
+            "sha256": "83d27d633e687a1d3b7e0ab872bccdcb21c429c7618bb5b1c42e3e00b46e58b3"
+          }
+        },
+        {
+          "label": "خاموش‌کردن واقعی بازگشت با حفظ ۲۰۰۰ نورون",
+          "status": "partial",
+          "note": "کنترل‌های عصبی ON/OFF اجرا شدند. نتیجهٔ تحریک اسمی، جای مقایسهٔ منصفانهٔ تصاویر/رفتار با آزادی تنظیم برابر را نمی‌گیرد.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\TRUE_RECURRENCE_NOMINAL_RESULT_20261103_v29.json",
+            "sha256": "fa156b83db0ce94b9cab4bff7982ff214618c67f3727f1aaf5a61f2bd28681d4"
+          }
+        }
+      ]
+    },
+    {
+      "title": "۷. پیشنهادهای مشروط؛ هنوز نتیجهٔ نهایی ندارند",
+      "cases": [
+        {
+          "label": "مقایسهٔ رفتاری منصفانهٔ ON/OFF و کنترل ساده",
+          "status": "pending",
+          "note": "اولویت اصلی پس از بازبینی: ورودی، بودجهٔ تنظیم، گزارش و دادهٔ یکسان؛ سپس قضاوت دربارهٔ سهم واقعی ونگ.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EVIDENCE_RANKED_EXECUTION_REVIEW_20261104_v29.json",
+            "sha256": "8fa0d317330292be5b9ab19de3814266fd0da2b89013d2ddb8e6f3b1388824d1"
+          }
+        },
+        {
+          "label": "چرخهٔ مشترک محدود اتصال و ونگ",
+          "status": "pending",
+          "note": "هر بار یکی ثابت بماند؛ بهبود با خطای واقعی مدار کامل سنجیده شود. طرح/پیشنهاد را نتیجهٔ موفق معرفی نمی‌کنیم.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+            "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+          }
+        },
+        {
+          "label": "بازآموزی بینایی / SG چهارکلاسه و لایه‌های پایین",
+          "status": "pending",
+          "note": "فقط اگر ممیزی TRAIN گلوگاه اطلاعات بینایی را نشان دهد؛ SG سه‌کلاسهٔ انجام‌شده با این دامنه یکی نیست.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261102_v27.json",
+            "sha256": "8382207c856be241397bcf565310b1bbedc706d72346347ee070239d3e1018be"
+          }
+        },
+        {
+          "label": "خروجی کامل ۱۵×۱۵، Conv1 پهن‌تر و مدار بزرگ‌تر",
+          "status": "pending",
+          "note": "بررسی ساختاری مشروط و عقب‌تر از اصلاحات ساده است؛ این‌ها اجراشده یا راه‌حل تضمین‌شده نیستند.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261102_v27.json",
+            "sha256": "8382207c856be241397bcf565310b1bbedc706d72346347ee070239d3e1018be"
+          }
+        },
+        {
+          "label": "قفل یک هویت نهایی و تأیید R10 هر دو مسئله",
+          "status": "pending",
+          "note": "همهٔ محرک‌ها و همهٔ معیارهای جدا لازم‌اند. R10 مرجع چهارکلاسه، شرط مدل نهایی واحد سه‌کلاسه را تأمین نمی‌کند.",
+          "evidence": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261103_v29.json",
+            "sha256": "6b3d9ea96ff396566e836e26a6aa13916f0c179a0643c495e7563c883893c4d9"
+          }
+        }
+      ]
+    }
+  ],
+  "historic_register": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\experiment_register.json",
+    "sha256": "e862e36887c2dd258438a598b7db8561ea84e1f4d39e1d021d34572b00eb2db3"
+  },
+  "historic_entries": [
+    {
+      "id": "learning/3class/multiwinner_class_modulated",
+      "stage": "SNN learning",
+      "method": "multiwinner_class_modulated",
+      "status": "weight_sources_verified"
+    },
+    {
+      "id": "learning/4class/multiwinner_class_modulated",
+      "stage": "SNN learning",
+      "method": "multiwinner_class_modulated",
+      "status": "weight_sources_verified"
+    },
+    {
+      "id": "learning/3class/synaptic_normalization",
+      "stage": "SNN learning",
+      "method": "synaptic_normalization",
+      "status": "failed_preserved_excluded"
+    },
+    {
+      "id": "learning/3class/winner_history",
+      "stage": "SNN learning",
+      "method": "winner_history",
+      "status": "weight_sources_verified"
+    },
+    {
+      "id": "learning/4class/synaptic_normalization",
+      "stage": "SNN learning",
+      "method": "synaptic_normalization",
+      "status": "failed_preserved_excluded"
+    },
+    {
+      "id": "learning/4class/winner_history",
+      "stage": "SNN learning",
+      "method": "winner_history",
+      "status": "weight_sources_verified"
+    },
+    {
+      "id": "learning/3class/incoming_mass_threshold",
+      "stage": "SNN learning",
+      "method": "incoming_mass_threshold",
+      "status": "weight_sources_verified"
+    },
+    {
+      "id": "learning/4class/synaptic_budget",
+      "stage": "SNN learning",
+      "method": "synaptic_budget",
+      "status": "weight_sources_verified"
+    },
+    {
+      "id": "matched-visual/3class",
+      "stage": "Visual evidence / conditional nested CV",
+      "method": "Same pixels and first-spike summaries; original vs threshold-only vs trained; source-grouped kernel readouts",
+      "status": "complete"
+    },
+    {
+      "id": "matched-visual/4class",
+      "stage": "Visual evidence / conditional nested CV",
+      "method": "Same pixels and first-spike summaries; original vs threshold-only vs trained; source-grouped kernel readouts",
+      "status": "complete"
+    },
+    {
+      "id": "kernel-R10-frozen",
+      "stage": "Full Wang / human comparison",
+      "method": "Fixed existing pooled observation mapping; native resampling diagnostic, not fresh human predictive validation",
+      "status": "complete"
+    },
+    {
+      "id": "kernel-R10-gated-human-CV",
+      "stage": "Full Wang / human comparison",
+      "method": "5 source plus5subject outer folds,3inner folds; previously used subset, conditional internal validation",
+      "status": "verified"
+    },
+    {
+      "id": "matched-case-human-CV/3class",
+      "stage": "Full Wang / human comparison",
+      "method": "Historical linear reference versus3frozen SNN cases x5physical Wang settings;496registered policies;5source+5subject outer folds,3inner folds",
+      "status": "independently_verified_internal_R1"
+    },
+    {
+      "id": "matched-case-human-CV/4class",
+      "stage": "Full Wang / human comparison",
+      "method": "Historical linear reference versus3frozen SNN cases x5physical Wang settings;496registered policies;5source+5subject outer folds,3inner folds",
+      "status": "independently_verified_internal_R1"
+    },
+    {
+      "id": "gap-integral-human-CV-verified/3class",
+      "stage": "Full Wang / human comparison",
+      "method": "Historical linear reference versus3frozen SNN cases x5physical Wang settings;880registered policies;5source+5subject outer folds,3inner folds",
+      "status": "independently_verified_internal_R1"
+    },
+    {
+      "id": "gap-integral-human-CV-verified/4class",
+      "stage": "Full Wang / human comparison",
+      "method": "Historical linear reference versus3frozen SNN cases x5physical Wang settings;880registered policies;5source+5subject outer folds,3inner folds",
+      "status": "independently_verified_internal_R1"
+    },
+    {
+      "id": "control-intrinsic-human-CV-verified/3class",
+      "stage": "Full Wang / human comparison",
+      "method": "Historical880-policy parent plus8actual control-qualified intrinsic/gain cases;1336policies;5source+5subject outer folds,3inner folds",
+      "status": "independently_verified_internal_R1"
+    },
+    {
+      "id": "control-intrinsic-human-CV-verified/4class",
+      "stage": "Full Wang / human comparison",
+      "method": "Historical880-policy parent plus8actual control-qualified intrinsic/gain cases;1336policies;5source+5subject outer folds,3inner folds",
+      "status": "independently_verified_internal_R1"
+    },
+    {
+      "id": "paired-learning-human-CV-verified/3class",
+      "stage": "Full Wang / human comparison",
+      "method": "Historical1336-policy parent plus SG/class-modulated-STDP x3actual full-Wang settings;1678policies;5source+5subject outer folds,3inner folds",
+      "status": "independently_verified_internal_R1"
+    },
+    {
+      "id": "experimental-and-modeled-timing",
+      "stage": "Experimental timing / model semantics",
+      "method": "Source-bound frame/refresh and actual pertrial onset audit; selected cohort coverage checked separately from all available subjects",
+      "status": "aggregate_timing_verified"
+    },
+    {
+      "id": "matched-K3-timing-floor-diagnosis",
+      "stage": "Readout / human timing diagnostic",
+      "method": "Read-only replay of independently reviewed source-heldout predictions; compare neural floor and ungated versions of the same actual paths",
+      "status": "diagnostic_complete_no_policy_selection"
+    },
+    {
+      "id": "gap-integral-registered-hypothesis",
+      "stage": "Causal decision readout hypothesis",
+      "method": "Causal same-winner rate-gap area; h10/20/30/40Hz x area0.5/1/2/4/8/16Hz*s; minimum50ms dwell and no hard availability gate",
+      "status": "registered_adaptive_internal_hypothesis"
+    },
+    {
+      "id": "gap-integral-bank/3class",
+      "stage": "Raw-spike bank extension / integration",
+      "method": "Numerically replay all496old views, preserve their dtype/values, derive384new area policies from the same16physical candidates",
+      "status": "actual_bank_integration_passed"
+    },
+    {
+      "id": "gap-integral-human-CV/3class",
+      "stage": "Local nested human fit progress",
+      "method": "Same5source+5subject outer folds and3inner folds, training-only7parameter observer calibration; candidate selection over eligible old+area views",
+      "status": "fit_complete_independent_review_verified"
+    },
+    {
+      "id": "gap-integral-bank/4class",
+      "stage": "Raw-spike bank extension / integration",
+      "method": "Numerically replay all496old views, preserve their dtype/values, derive384new area policies from the same16physical candidates",
+      "status": "actual_bank_integration_passed"
+    },
+    {
+      "id": "gap-integral-human-CV/4class",
+      "stage": "Local nested human fit progress",
+      "method": "Same5source+5subject outer folds and3inner folds, training-only7parameter observer calibration; candidate selection over eligible old+area views",
+      "status": "fit_complete_independent_review_verified"
+    },
+    {
+      "id": "K3-component-contrasts",
+      "stage": "Descriptive component contrasts",
+      "method": "Six fixed registered views on the same150noisy native paths plus saved nested source-CV outcome; no new fitting or nomination",
+      "status": "verified_descriptive_no_nomination"
+    },
+    {
+      "id": "kernel-TRAIN-class-RMS",
+      "stage": "TRAIN-only fixed class-gain control",
+      "method": "Reuse20converged outerfold models, class/noise-balanced outerTRAIN RMS gains beta0/.5/1; geometricmean1; no new Ridge fit",
+      "status": "budget_limited_partial"
+    },
+    {
+      "id": "historical-K4-R10-choice-variability",
+      "stage": "Native versus pooled-human choice variability",
+      "method": "200fixednoisyimages;10actualWangpaths versus20humans/image; exacthuman10of20 entropy control, marginalWilson and explicitJeffreys intervals",
+      "status": "descriptive_complete_no_fit_or_neural_runs"
+    },
+    {
+      "id": "20261031t201300z-intrimg-3o-v1",
+      "stage": "Control-qualified Wang intrinsic image screen",
+      "method": "Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits",
+      "status": "native_verified_human_fit_pending"
+    },
+    {
+      "id": "20261031t201300z-intrimg-3t-v1",
+      "stage": "Control-qualified Wang intrinsic image screen",
+      "method": "Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits",
+      "status": "native_verified_human_fit_pending"
+    },
+    {
+      "id": "20261031t201300z-intrimg-4o-v1",
+      "stage": "Control-qualified Wang intrinsic image screen",
+      "method": "Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits",
+      "status": "native_verified_human_fit_pending"
+    },
+    {
+      "id": "20261031t201300z-intrimg-4t-v1",
+      "stage": "Control-qualified Wang intrinsic image screen",
+      "method": "Two control-qualified wp/inhibition coordinates x gain8/16 on frozen original/trained evidence; full2000-neuron circuits",
+      "status": "native_verified_human_fit_pending"
+    },
+    {
+      "id": "prospective-empirical-response-clock-offset",
+      "stage": "Prospective observation calibration",
+      "method": "Separate8parameter observer with empirical t0 plus audited cue-delay correction after latency rescaling; preserved legacy7parameter family unchanged",
+      "status": "prospective_code_only_not_fitted"
+    },
+    {
+      "id": "20261031t201300z-sg-stdp-3c-v1",
+      "stage": "Matched Conv3 SG / class-modulated STDP pilot",
+      "method": "Same original physical K3 parent, fixed Conv1/2, thresholds, masks and presentations; global surrogate backprop versus existing class-modulated k8 STDP",
+      "status": "verified_artifacts_and_physical_inference"
+    },
+    {
+      "id": "20261031t201300z-paired-learning-cache-v1",
+      "stage": "Paired learning / common frozen features",
+      "method": "Same7380inputs, fixed Conv1/2 and30bins; separately identified original,physical-initial,SG,class-STDP Conv3; two source shards",
+      "status": "independently_verified_frozen_features"
+    },
+    {
+      "id": "20261031t201300z-pair-sg-r1-v1",
+      "stage": "Paired learning / actual full Wang R1",
+      "method": "Frozen SG or class-modulated-STDP evidence;3 registered gain/intrinsic settings; two physical GPUs;20 complete2000-neuron circuits/batch",
+      "status": "independently_verified_full_Wang_R1"
+    },
+    {
+      "id": "20261031t201300z-pair-st-r1-v1",
+      "stage": "Paired learning / actual full Wang R1",
+      "method": "Frozen SG or class-modulated-STDP evidence;3 registered gain/intrinsic settings; two physical GPUs;20 complete2000-neuron circuits/batch",
+      "status": "independently_verified_full_Wang_R1"
+    },
+    {
+      "id": "paired-learning-human-adapter",
+      "stage": "Paired learning / human comparison preparation",
+      "method": "Separate1678-policy extension; unchanged nested source/subject folds, observer, losses and controls; all earlier local fit costs retained",
+      "status": "validated_source_not_a_human_fit"
+    },
+    {
+      "id": "paired-learning-diagnostic-sensitivity",
+      "stage": "Paired learning / reported-score replay",
+      "method": "Recompute fixed clean-TRAIN150source probe Ridge and225validation sources x6conditions; direct SciPy LSQR versus exact normal equations",
+      "status": "reported_training_scores_not_fully_reproduced"
+    },
+    {
+      "id": "paired-learning-four-case-TRAIN",
+      "stage": "Paired learning / conditional TRAIN connector CV",
+      "method": "Same source/noise folds;5outer x3inner grouped CV per fixed SNN,global/regional cumulative anchored kernel; two single-thread chains",
+      "status": "independently_verified_conditional_TRAIN"
+    },
+    {
+      "id": "account-budget-approval-v2",
+      "stage": "Budget authorization",
+      "method": "Explicit user-authorized extension from4h to5h/account within the same retained research phase",
+      "status": "user_approved"
+    },
+    {
+      "id": "human-response-balance",
+      "stage": "Human descriptive audit",
+      "method": "Observed response-frequency imbalance on equally frequent true classes; not an estimate of pure response criterion separated from unequal image discriminability. All 20 selected subjects; noisy presented images only. Descriptive pooled audit, not a held-out model-selection score.",
+      "status": "descriptive_complete"
+    },
+    {
+      "id": "20261031t201300z-cases-3o-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "20261031t201300z-cases-3p-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "20261031t201300z-cases-3t-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "20261031t201300z-cases-4o-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "20261031t201300z-cases-4p-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "20261031t201300z-cases-4t-r1",
+      "stage": "Matched SNN / physical Wang controls",
+      "method": "Five paired settings: baseline, gain16,500ms evidence,w_plus1.4,inhibition1.2; full2000-neuron circuits",
+      "status": "COMPLETE"
+    },
+    {
+      "id": "20261031t201300z-controls-feasible-3c-v2",
+      "stage": "Wang technical feasibility controls",
+      "method": "16paired w_plus/inhibition settings;20background+20rotating controls each; full2000-neuron circuits; no image/human fitting",
+      "status": "independently_verified_controls_only"
+    },
+    {
+      "id": "20261031t201300z-controls-feasible-4c-v2",
+      "stage": "Wang technical feasibility controls",
+      "method": "16paired w_plus/inhibition settings;20background+20rotating controls each; full2000-neuron circuits; no image/human fitting",
+      "status": "independently_verified_controls_only"
+    },
+    {
+      "id": "locked-TEST-evidence",
+      "stage": "Evidence before Wang",
+      "method": "Mean nonnegative30-bin spike-derived kernel evidence; fixed TRAIN-fitted mappings on all presented noisy TEST images",
+      "status": "diagnostic_verified"
+    },
+    {
+      "id": "matched-case-human-adapter",
+      "stage": "Local nested human fitting preparation",
+      "method": "Historical linear reference plus3SNNcases x5physical Wang settings;496registered readout views; same7parameter observer and losses",
+      "status": "historical_preparation_snapshot"
+    },
+    {
+      "id": "native-sampling-acceptance-audit",
+      "stage": "Monte Carlo / acceptance diagnostic",
+      "method": "Registered normalized JSdivergence, empirical human-probability oracle at matched sample scopes and preserved native-stream bootstrap records",
+      "status": "diagnostic_complete_no_criteria_change"
+    }
+  ],
+  "carried_register": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_APPROACH_COVERAGE_20261102_v27.json",
+    "sha256": "8382207c856be241397bcf565310b1bbedc706d72346347ee070239d3e1018be"
+  },
+  "carried_approaches": [
+    {
+      "id": "sensory_shared_variability",
+      "status": "closed_negative",
+      "activation_or_reuse_rule": "Only a genuinely changed model identity and new variability evidence can justify reopening; no unchanged native rerun."
+    },
+    {
+      "id": "independent_t0",
+      "status": "conditional_time_failure",
+      "activation_or_reuse_rule": "Unexplained DT/RT residual and identifiable empirical offset; paired t0=0 control, not physiological nondecision time."
+    },
+    {
+      "id": "existing_task_sequence_embedding",
+      "status": "conditional_time_provenance",
+      "activation_or_reuse_rule": "Actual session image/ISI/mask provenance identifies a defensible schedule; no invented500ms monitor duration."
+    },
+    {
+      "id": "time_varying_readout_bound",
+      "status": "closed_registered_rule_failed",
+      "activation_or_reuse_rule": "Previous collapsing-bound rule failed TRAIN stability; reopen only a genuinely different evidence-supported rule."
+    },
+    {
+      "id": "sg_four_class_and_lower_layers",
+      "status": "conditional_visual_information_bottleneck",
+      "activation_or_reuse_rule": "Conv3 versus lower-layer audit; K3Conv3 pilot is not proof K4/all-layer SG was completed."
+    },
+    {
+      "id": "clean_noisy_and_train_volume",
+      "status": "conditional_visual_information_bottleneck",
+      "activation_or_reuse_rule": "Bounded clean/noisy and TRAIN-volume comparison with matched data/compute, no full factorial."
+    },
+    {
+      "id": "independent_cumulative_training_noise",
+      "status": "conditional_noise_generation_bottleneck",
+      "activation_or_reuse_rule": "Match actual corruption provenance, preserve human images; stable source seeds/masks/JPEG."
+    },
+    {
+      "id": "conv1_width_4_to_16",
+      "status": "deferred_structural",
+      "activation_or_reuse_rule": "Demonstrated early-layer capacity bottleneck after simpler corrections stagnate."
+    },
+    {
+      "id": "larger_wang_circuits",
+      "status": "deferred_structural",
+      "activation_or_reuse_rule": "Clear evidence still fails through circuitcapacity; distinguish4000total from1000/selectivepool plus nonselective/inhibitory populations, audit conductance scaling."
+    },
+    {
+      "id": "full_native_repeat_confirmation",
+      "status": "required_selected_identity_pending",
+      "activation_or_reuse_rule": "Select one identity/task then all540/720stimuli with>=10actual native repeats; reuse exact unchangedR10 only."
+    },
+    {
+      "id": "instantaneous/leaky/cumulative temporalbridge",
+      "status": "conditional_temporal_bridge_bottleneck",
+      "activation_or_reuse_rule": "Differentiate available-before-commitment evidence from total evidence; previously tested identities are not rerun."
+    },
+    {
+      "id": "global/presence/regional3x3/full15x15Conv3 pooling",
+      "status": "conditional_representation_bottleneck",
+      "activation_or_reuse_rule": "Global/presence/regional work already exists; fullspatial15x15 only if needed, temporal bins preserved and storage forecasted."
+    },
+    {
+      "id": "raw/reliability-normalized confidence",
+      "status": "prioritized_limited_readout_control",
+      "activation_or_reuse_rule": "First audit oldgap+time/incoming-time study identities/objectives; calibrate one justified current-model/mean-objective control, not a novel-time claim."
+    },
+    {
+      "id": "histogram/parametric calibration",
+      "status": "completed_controls_reuse",
+      "activation_or_reuse_rule": "Exact valid reference/c1 maps reused; fourK3contrastcases now8converged maps independently reviewed; no repeat fit."
+    },
+    {
+      "id": "concurrent/delayed confidence",
+      "status": "old_simple_delay_closed_new_hypothesis_conditional",
+      "activation_or_reuse_rule": "Registered early-plus-postdecision score only with new timing evidence; old delayedrawgap diagnostics closed."
+    },
+    {
+      "id": "staged numerical fitting with joint acceptance",
+      "status": "ongoing_execution_policy",
+      "activation_or_reuse_rule": "Native input/readout/intrinsic changes separate from observer fitting, convergence and recovery checks; retain all endpoints/costs."
+    },
+    {
+      "id": "motor-report layer",
+      "status": "conditional_reporting_and_trajectory_bottleneck",
+      "activation_or_reuse_rule": "Unexplained reporting residual and valid trajectory resolution/provenance; no actual held trajectory/time inputs."
+    },
+    {
+      "id": "same-evidenceWang-versus-race/LCA",
+      "status": "conditional_decision_diagnostic",
+      "activation_or_reuse_rule": "Useful evidence failsWang: same-evidence calibrated comparison as diagnostic, not silent main-model replacement."
+    },
+    {
+      "id": "subject/state variability",
+      "status": "conditional_stable_reporting_heterogeneity",
+      "activation_or_reuse_rule": "Within-TRAIN evidence of stable subject/state differences supports limited partialpooling; protect subject-held validation."
+    },
+    {
+      "id": "behavioral noise holdout",
+      "status": "conditional_robustness",
+      "activation_or_reuse_rule": "Fit4noiselevels/predict5th with source holdout after stable model; distinguish behavioral from unseen-visual-noise generalization."
+    },
+    {
+      "id": "valid subject preprocessing",
+      "status": "completed_minimum_cleaning_conditional_sensitivity",
+      "activation_or_reuse_rule": "All25200rows valid in currentaudit; further correction only from recording/protocol evidence, no outcome-based trimming."
+    }
+  ],
+  "overview": {
+    "html": "experiment_tree_final.html",
+    "spec": "experiment_tree_final.workflow.json",
+    "html_sha256": "a46092201350cf82b530c9a1d06cc02c594d6e21b8f4909d5ac126e0871c5f26",
+    "spec_sha256": "2857bf593ddaf4ff33eda562669268844e54060ff3ff2a731c7f22c9c3a3a5bf"
+  }
+}
