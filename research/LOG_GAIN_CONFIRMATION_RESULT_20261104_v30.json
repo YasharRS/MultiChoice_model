@@ -1,0 +1,108 @@
+{
+  "schema": "reviewed_full_ownTRAIN_native_log_gain_result_v30",
+  "recorded_at": "2026-11-04T16:16:56.893665+00:00",
+  "status": "closed_negative_scientific_result_reference_retained",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-log-gain-confirmation-20261104t152052z\\verified_population_01\\comparison.json",
+    "sha256": "4e8adce396e186d65f6a17baf35fdddad4e8c1c4e1ffa47eac6de373e78f063a"
+  },
+  "independent_choice_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-log-gain-confirmation-20261104t152052z\\full_TRAIN_choice_review_01.json",
+    "sha256": "a58de7073fd02572ef669f753be22a5b0a10e6db2eba8522553d0d857047da8b"
+  },
+  "GPU_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\account_costs_after_log_gain_confirmation_01.json",
+    "sha256": "1b115577be169d329dbcd36957c6ab98125f19d57e076671b031f6e0e20d6a0a"
+  },
+  "new_paths": 2880,
+  "qualification": {
+    "constant_mean": {
+      "scopes": {
+        "full_420": {
+          "choice_guards": {
+            "choice_jsd": true,
+            "accuracy_mae": true,
+            "max_response_bias": false,
+            "tie_fraction": true,
+            "timeout_fraction": true
+          },
+          "choice_loss_improvement": 0.029155000087870198,
+          "eligible": false
+        },
+        "complement_270": {
+          "choice_guards": {
+            "choice_jsd": true,
+            "accuracy_mae": false,
+            "max_response_bias": false,
+            "tie_fraction": true,
+            "timeout_fraction": true
+          },
+          "choice_loss_improvement": 0.01683546250608825,
+          "eligible": false
+        }
+      },
+      "eligible": false
+    },
+    "variable_gain": {
+      "scopes": {
+        "full_420": {
+          "choice_guards": {
+            "choice_jsd": true,
+            "accuracy_mae": true,
+            "max_response_bias": false,
+            "tie_fraction": true,
+            "timeout_fraction": false
+          },
+          "choice_loss_improvement": 0.2008752477398924,
+          "eligible": false
+        },
+        "complement_270": {
+          "choice_guards": {
+            "choice_jsd": true,
+            "accuracy_mae": true,
+            "max_response_bias": false,
+            "tie_fraction": true,
+            "timeout_fraction": false
+          },
+          "choice_loss_improvement": 0.2471644284691965,
+          "eligible": false
+        }
+      },
+      "eligible": false
+    }
+  },
+  "variance_added_value": {
+    "scopes": {
+      "full_420": {
+        "choice_guards": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "max_response_bias": false,
+          "tie_fraction": true,
+          "timeout_fraction": false
+        },
+        "choice_loss_improvement": 0.17687709950359176,
+        "eligible": false
+      },
+      "complement_270": {
+        "choice_guards": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "max_response_bias": false,
+          "tie_fraction": true,
+          "timeout_fraction": false
+        },
+        "choice_loss_improvement": 0.23427306130285908,
+        "eligible": false
+      }
+    },
+    "eligible": false
+  },
+  "selected_by_ownTRAIN": "reference",
+  "reason": "Variablegain reduces aggregate choice error but worsens responsebias andtime-outs on full420 and new270complement; constantmean failsbias and5percentgain. Do not fit observers to rescue failedchoiceguards.",
+  "new_observer_fits": 0,
+  "held_human_outcomes_read": false,
+  "best_replaced": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

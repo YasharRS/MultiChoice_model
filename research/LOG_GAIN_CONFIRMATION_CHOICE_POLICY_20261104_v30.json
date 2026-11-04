@@ -1,0 +1,76 @@
+{
+  "schema": "prospective_locked_gain_fullTRAIN_choice_comparison_v30",
+  "recorded_at": "2026-11-04T15:46:09.543630+00:00",
+  "status": "registered_before_new_native_outcome_scoring",
+  "design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOG_GAIN_NATIVE_CONFIRMATION_20261104_v30.json",
+    "sha256": "5331ad5a6d9e3fd04d2ac713e01b7aa521ee748b20537c10d31634c5617d22c7"
+  },
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal30-log-gain-confirmation-20261104t152052z\\jobs_manifest.json",
+    "sha256": "6fc629338205f365efe56b11e1ce8875fdad2d97cd24fea91ae6a8963dad46f0"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "pilot_native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-population-gain-20261104t141500z\\verified_population_01\\comparison.json",
+    "sha256": "73f9ad10c7a4a332058b73ff0c2390fb3ddbaa076e2bab9bc58fd10537343aaa"
+  },
+  "reference_native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-nmda-fulltrain-20261103t173607z\\full_TRAIN_verified_01\\comparison.json",
+    "sha256": "ea4987c33cc1ace852a119cf51f8b97a54032486a5c79d5c5b880a289afddb64"
+  },
+  "locked_draw_policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOG_GAIN_EQUAL_PATH_CONTROL_20261104_v30.json",
+    "sha256": "8cfef7bed1d83137c761fdfe2d89bdb886c57ace0f28c7380d4e2f31a2b9f5b4"
+  },
+  "prior_numeric_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\log_gain_local_costs_02.json",
+    "sha256": "ac9eb66b54b48ca55752ae51ec2515c3f0f1e9e8456ffefc6f56c09f23dc2c0a"
+  },
+  "source_sha256": {
+    "tools/assemble_log_gain_confirmation.py": "8a1f41aa04156b07d163da48e0293fc59aa92113d4e28cd466ae7c50932ba76f",
+    "tools/log_gain_confirmation_choices.py": "e9a9f6a0ca9bf69b5ac626d6d61627d07dc6ff1bfea04982bc481ffd569d8796",
+    "tools/review_log_gain_confirmation_choices.py": "875a3800b3f23f9bf45882f7a163ae37231f27556ce1faad7da1b495ad4d56c1",
+    "tools/check_log_gain_finite_paths.py": "e96838f6584abf3ab62af55f08d37a7b29b0c95bb71f6cf381ce72cddf90ef40",
+    "tools/review_population_gain.py": "625c26db5363721b2155fff4eafdb6b022611a3ddc6ea6a765055ba946d4070a",
+    "tools/v30_native_behavior_inputs.py": "e3d88e643f1d113eca82d78310c1e5551d555881caf05955ccf45e017032456f",
+    "behavioral/research/population_gain_fit.py": "5b39855c30e8eedf9ad25eb13b34abdd9b3e49d9951ec5d5500c31e737c7b410"
+  },
+  "models": [
+    "reference",
+    "constant_mean",
+    "variable_gain"
+  ],
+  "primary": "Exactly actualR3 paths/image in each model; variablegain uses fixed registered one-component draw per actualimage/repeat. No analytical mixture precision advantage in primary comparison.",
+  "secondary": "Equal-mass full low/high marginal is descriptive,not new native paths or replacement primary. No new mass/seed/parameter search.",
+  "scopes": [
+    "full_420",
+    "complement_270"
+  ],
+  "source0_TRAIN_only": true,
+  "loss": "Original .5*(JSD/originalTRAIN_HH_JSD+accuracyMAE/originalTRAIN_HH_accuracy),unchanged200human-human scale estimates.",
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "required_choice_loss_improvement": 0.05,
+  "eligibility": "Completeeligible nativecontrols and all five original guards nonworse versus matchingreference in BOTH full420 and disjoint270 complement,with>=5%choice-loss gain in BOTH. No observer rescue. This is only matched-report/next-original-context readiness,not acceptance.",
+  "input_selection": "Among eligible predefined hypotheses, minimum full420 ownTRAIN choice loss; reference preferred within1e-12;constantmean preferred exactties because it has no gain-mixture dependence. No selection using originalouterheld outcomes.",
+  "variance_claim": "Assess variablegain against same arithmetic-mean constantgain20 in both scopes,allfiveguards and>=5%choicegain. Failure means no isolated evidence for variance,evenifvariablegain beats reference16.",
+  "noimage": "One noise-conditioned response distribution learned on fullsource0ownTRAIN,averaged equally over trueclasses. Predictions have no image/class feature; used descriptively on both TRAIN scopes,not independentcomplement validation.",
+  "dimensions": "All gainparameters are dimensionless multipliers. RateHz is generated with40Hzreference/frozencleanTRAINq95;decisionthreshold20Hz is a separate variable.",
+  "limits": "R3limitedneuralMC;fixedhuman-trainedhead saw ownTRAIN subjects/images beforethisinputstudy;conditionaladaptiveinternal validation,not freshwholepipeline evaluation.270complement isnewforgainselection,notforheadtraining.",
+  "new_parameter_fits": 0,
+  "new_observer_fits": 0,
+  "held_evaluation_performed": false,
+  "best_replaced": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
