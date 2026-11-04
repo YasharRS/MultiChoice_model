@@ -1,0 +1,76 @@
+{
+  "schema": "registered_native_feasibility_data_v1",
+  "recorded_at": "2026-11-04T23:15:56.094623+00:00",
+  "objective_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_AX_NATIVE_OBJECTIVE_20261105_02.json",
+    "sha256": "d6394ef2979f2e3a6a8010eacf6b1b47f28721c2b5a6f7921f72b9c2bb110520"
+  },
+  "banks": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal32-six-intrinsic-initial-20261104t210000z\\verified_native_01\\comparison.json",
+      "sha256": "f91624dc3e9ec23387f3b56c7c361cbbc7450bba79af0db2f56e2c5e31786711"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t222500z\\verified_native_01\\comparison.json",
+      "sha256": "5821ea1454976f08a53ae07c2caafe76ee191b0de6631b76733b3722ef181e16"
+    }
+  ],
+  "scores": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\initial_objectives\\3class\\p0\\result.json",
+      "sha256": "d09dada0318ed12ca88e7acb2166ebfd58a6051e7e8369918122a4012f8b8e63"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\initial_objectives\\3class\\p1\\result.json",
+      "sha256": "00ee8330ceadb82fab4fbee82471f164c233cceca4be1009965a0c5b52caeb06"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\initial_objectives\\3class\\p2\\result.json",
+      "sha256": "2f5a50e8c5a0833a30ac240f8ac53384e1272255d8726a654c862bc39cdf5c9e"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\initial_objectives\\4class\\p0\\result.json",
+      "sha256": "b85b932696551fe0100d3bd1621fe4d621bd436222232ee96715ffe74cbf0de4"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\initial_objectives\\4class\\p1\\result.json",
+      "sha256": "f0a9933dc5253447ea5a92d04a1c385cad53b3baa8c9e76af4531a747e80bf04"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\initial_objectives\\4class\\p2\\result.json",
+      "sha256": "d71b72512a82b064e6ea15cc470028e9cd22b574a83381ffdcbc05e8d46f81bc"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t222500z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t3\\result.json",
+      "sha256": "5cd3cf73ebef7fb33c6b302b7db9124401e4f52d3d2a8353ad1ceb7801845d7b"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t222500z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t4\\result.json",
+      "sha256": "bf59d581cbcca9802fbb27a4ea76f3d188cd0af2959e1d6ab0a205859b8c0944"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t222500z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t5\\result.json",
+      "sha256": "38da070ab078353b5df5917df98c75af653c96333fe6dce353b7c462c3bb9984"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t222500z\\Ax_ownTRAIN_objectives\\4class\\wang-g33ax-4c-t3\\result.json",
+      "sha256": "15afe73115428ca7a4d25ce1d657a1580efea2d355f06ef38e14836a465f228e"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t222500z\\Ax_ownTRAIN_objectives\\4class\\wang-g33ax-4c-t4\\result.json",
+      "sha256": "e7681e40b523e727f257c3e106b8a43466746faf94a98b19e3ca71080fbc363a"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t222500z\\Ax_ownTRAIN_objectives\\4class\\wang-g33ax-4c-t5\\result.json",
+      "sha256": "ba6e2f637a6f25ced978ba4c73fc49fad58c432efa52773a76c134c488763e57"
+    }
+  ],
+  "source_sha256": {
+    "tools/prepare_native_feasibility_data.py": "b12caf0c2af0a192f9bec3f0bc4ac01f7f4b9dcd29650f8234eb592e1245b184"
+  },
+  "policy": "Independently replay raw controls. Keep original exact gates; transform their conjunction into a signed maximum margin. Failed native controls contribute measured constraint data only, no J or human scores. No held human outcomes read.",
+  "unknown_R1_variance_not_zero": true,
+  "unsent_old_candidates_not_submitted": true,
+  "neural_or_SNN_or_connector_change": false,
+  "goal_complete": false
+}

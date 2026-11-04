@@ -2,7 +2,7 @@
   "schema": "goal33_ax_execution_v1",
   "recorded_at": "2026-11-04T22:11:20.126802+00:00",
   "status": "active_unachieved",
-  "stage": "native_control_feasibility_bottleneck_review_after_real_Ax_feedback",
+  "stage": "native_feasibility_GP_verified_joint_acquisition_integration_next",
   "goal_definition": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261105_v33.json",
     "sha256": "3185cb18c42979a82f0e6d5da15e3a408c725648a3b5d461c7c7536e876e172f"
@@ -50,5 +50,9 @@
     7,
     8
   ],
-  "next_action": "Register and test native-control-feasibility-aware Ax/BoTorch continuation; preserve current pending trials until reconciled. No unchanged retries or acceptance relaxation."
+  "next_action": "Implement prospectively registered BoTorch ModelListGP: J and five human-choice metrics only at valid-J points; native-control margin at all actual points. qLogNEI uses only observed-J baseline; never impute failed-point J. Preserve Ax management, task/context identities, old unsent trials and fixed native gates. Reconcile/withdraw unsent prior requests before native dispatch.",
+  "native_feasibility_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_NATIVE_FEASIBILITY_MODEL_REVIEW_20261105.json",
+    "sha256": "e78098c756621827dbc40f48601891a8db0fb04f9df03440d3dd80cd968ecad0"
+  }
 }
