@@ -1,0 +1,170 @@
+{
+  "schema": "sealed_full_Wang_synaptic_precision_control_v30",
+  "recorded_at": "2026-11-04T11:12:28.142931+00:00",
+  "status": "verified_physics_sensory_precision_qualified_joint_tauI_GABA_point_ineligible",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-synapse-path-20261104t103100z\\verified_01\\comparison.json",
+    "sha256": "bf2a02e785c8de559f67b0b1bbbfadca8a54741a9120bb248a7898735f817160"
+  },
+  "terminal_state": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-synapse-path-20261104t103100z\\terminal_deployment_01.json",
+    "sha256": "de57dd86f6c90aa66c69810ccb54d5e6c03b7f7cfde6e0eb7a340316231b2944"
+  },
+  "costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\account_costs_after_synaptic_nominal_01.json",
+    "sha256": "02a48ced90f0a0427f303e2d792d0b77e303a9c91f1d907a26f411c9f63e0165"
+  },
+  "published_files": 858,
+  "published_bytes": 23831873,
+  "actual_parameter_loads_verified": 44,
+  "actual_parameter_arrays_verified": 692,
+  "full_neurons_per_replica": 2000,
+  "replicas_per_device": 20,
+  "actual_devices_per_task": 2,
+  "default_original_and_CPU_CUDA_and_concurrency_passed": true,
+  "nominal_control_paths": 160,
+  "qualified": [
+    {
+      "task": "3class",
+      "parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 2.5,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "background_crossings": 0,
+      "preferred": {
+        "n": 15,
+        "unique_fraction": 1.0,
+        "preferred_accuracy": 1.0,
+        "recall": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eligible": true
+      },
+      "eligible": true
+    },
+    {
+      "task": "4class",
+      "parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 2.5,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "background_crossings": 0,
+      "preferred": {
+        "n": 16,
+        "unique_fraction": 1.0,
+        "preferred_accuracy": 0.9375,
+        "recall": [
+          0.75,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eligible": true
+      },
+      "eligible": true
+    }
+  ],
+  "rejected_joint_points": [
+    {
+      "task": "3class",
+      "parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 16.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 8.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "background_crossings": 20,
+      "preferred": {
+        "n": 15,
+        "unique_fraction": 1.0,
+        "preferred_accuracy": 1.0,
+        "recall": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "eligible": true
+      },
+      "eligible": false
+    },
+    {
+      "task": "4class",
+      "parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 16.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 8.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "background_crossings": 20,
+      "preferred": {
+        "n": 16,
+        "unique_fraction": 1.0,
+        "preferred_accuracy": 0.75,
+        "recall": [
+          0.5,
+          0.75,
+          1.0,
+          0.75
+        ],
+        "eligible": true
+      },
+      "eligible": false
+    }
+  ],
+  "interpretation": "The pure sensory-event a2.5 control passed nominal gates in both tasks. Joint tauI16/GABA8 caused20/20background crossings in both and is not promoted. This does not reject every possible inhibitory timescale or establish human-fit improvement.",
+  "next": "Measure a1.5/a2.5 on frozen protected-input source0TRAIN images, plus matched true-OFF control. Then actual ownTRAIN joint objective and constrained noise-aware GP where valid.",
+  "new_SNN_training": false,
+  "new_human_fits": 0,
+  "new_image_paths": 0,
+  "held_outcomes_read": false,
+  "protected_best_changed": false,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}
