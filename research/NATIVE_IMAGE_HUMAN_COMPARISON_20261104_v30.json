@@ -1,0 +1,124 @@
+{
+  "schema": "prospective_actual_precision_recurrence_ownTRAIN_behavior_policy_v30",
+  "status": "registered_before_current_native_behavioral_scoring",
+  "registered_at": "2026-11-04T11:52:26.603568+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v30.json",
+    "sha256": "a6c6df218a06c12c5efe71013f0fe92b33fbdf52ebb2bf4db21741ecd6b111a0"
+  },
+  "design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_IMAGE_PARAMETER_AND_RECURRENCE_STUDY_20261104_v30_r02.json",
+    "sha256": "0da2e08560d13421b4c2d15ffe7b59c50cfb2224013e515e74b0f4084b15b54b"
+  },
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\jobs_manifest.json",
+    "sha256": "b0cffca53ee236089763d28c58df75bcd02a4604e06ddcebbb3edfaeb3de17b3"
+  },
+  "subset_manifests": {
+    "precision": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\precision_jobs_manifest.json",
+      "sha256": "65f7c103085e5325c9a5b587fffed26580c7322440f26a4e1a934b0d089c4470"
+    },
+    "recurrence": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\recurrence_jobs_manifest.json",
+      "sha256": "200e877f62eef530aadb6e3746bee9de26ee6d13c17956ed367f6b2699a61cd2"
+    }
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "bank_root": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z",
+  "cached_ON_preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\cached_ON_readouts_01\\preparation.json",
+    "sha256": "60cf17c7694cf648a0e7433aa41b49d837ca5487f67c72332632f946292ae8fb"
+  },
+  "cached_ON_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\cached_ON_readouts_review_01.json",
+    "sha256": "7cbaf264ceda03c501b3163ada24c21f6c770049b08a8587b5c7bd7df13303b4"
+  },
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "scope": "Separate source0 original ownTRAIN; K3 150images/30sources/3000rows; K4 200images/40sources/4000rows; all20people and all5noises. No held outcome scoring or final model selection.",
+  "precision_candidate_report_policy": "Only native/control eligible and all5choice-guard nonworse precision points proceed to matched ownTRAIN reports against protected20Hz reference. Failed choice points have no reporting rescue.",
+  "recurrence_control_report_policy": "For the fair fixed-setting ablation, every physically eligible OFF35/ON-label-free/protectedON20 comparison gets identical observer freedom even if choice error is worse. Such reports remain descriptive and cannot override failed choices, imply recurrent necessity, or prove superiority after equal model optimization.",
+  "primary_confidence": "M1",
+  "confidence_fit_scale": 100.0,
+  "matched_free_M1_coefficients": 4,
+  "matched_free_time_coefficients": 2,
+  "moment_time_dispersion_coefficients": 2,
+  "secondary_confidence_controls": [
+    "M0",
+    "histogram"
+  ],
+  "no_new_confidence_family_selection": true,
+  "original_reporting_family_preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NMDA_CHARGE_IMAGE_OBSERVER_PREPARATION_20261103_v29.json",
+    "sha256": "dfcccc636f2b8a1921601e3e436f7a826190b2e63e8f4a3a6ad9a7e74950feb0"
+  },
+  "noimage": "Original noise-only TRAIN empirical frequency/mean control; no class/image input. Independent mean review required before using it as evidence of model advantage.",
+  "objective": "Original Goal30 J=(.5*(JSD/mJSD+accuracyMAE/mAcc)+.5*(meanDT_MAE/mDT+meanRT_MAE/mRT)+meanC_MAE/mC)/3. Original200TRAINhuman-human margins, no retrospective reweighting. Every endpoint/choice guard remains separate. No valid joint score for invalid or missing endpoint support.",
+  "max_fit_processes": 2,
+  "threads_per_process": 1,
+  "worker_watchdog_seconds": 1200,
+  "attempt_watchdogs_seconds": {
+    "histogram": 10,
+    "confidence": 120
+  },
+  "max_nfev": 2000,
+  "numerical_ceiling": null,
+  "prior_cost_ledgers": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\class_mix_step_preparation_costs_01.json",
+      "sha256": "e6d0f9c8b95df7694d1ffb6527233f6da199e87f603f7c58f24d6cc26f2ac8b3"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SYNAPTIC_PRECISION_CPU_REVIEW_20261104_v30.json",
+      "sha256": "20e233378199d4e29f34c8c5aa145344c4437edfaea785034ec58481daec5ff5"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CACHED_ON_READOUT_REVIEW_20261104_v30.json",
+      "sha256": "b57b8d514f41d25e35ac2e1d9ffab435bfb98c5082dbe4a1e3cc70652e98ffab"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\account_costs_after_synaptic_nominal_01.json",
+      "sha256": "02a48ced90f0a0427f303e2d792d0b77e303a9c91f1d907a26f411c9f63e0165"
+    }
+  ],
+  "prior_cost_graph_not_resummed_with_duplicate_shared_ancestors": true,
+  "source_sha256": {
+    "tools/v30_native_behavior_inputs.py": "e3d88e643f1d113eca82d78310c1e5551d555881caf05955ccf45e017032456f",
+    "tools/screen_v30_native_choices.py": "00130e0d823dfce1492c6607d9a70e8cdf7392633cbdc639e8a03f22df7a3844",
+    "tools/review_v30_native_choices.py": "848f1e7a150d11391f050f9ac42f730c1dfda0eea1d309d6faac4697c3bd608c",
+    "tools/fit_v30_native_observers.py": "7275f3e13db3ee7ded25a9113b09af496fd5dd3fc21b13c852cf52bb43ae2a20",
+    "tools/review_v30_native_observers.py": "d393567eb920178221e65d59e31d5192900b4e9501bc596c5d49624da7bc0f88",
+    "tools/prepare_v30_cached_readouts.py": "6de9c0671b3de8f19e8c58fa65a7e53565ceac0fbf7b819c0dbf13bd467e4b71",
+    "tools/review_v30_cached_readouts.py": "037a710003313b767e43d6c206991304fa1c67596cb0a66c5a7d958d2b0798ba",
+    "tools/screen_nmda_charge_choices.py": "b0c6039d7e0d27b1900a7e56a4861c2cef70d4336b918eb95e87957231433e51",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246",
+    "tools/review_native_aware_choices_repair01.py": "a157eeabfcd326108fa5f8ff9e14c6e8fcc11e9972277c92187d40100e1e1e81",
+    "tools/review_nmda_charge_observers.py": "78d2f8202e6dc2daa2909ed7e709b2ce279d833b4a73c1b04431f6ebba9a1fb4",
+    "tools/review_wang_bo_observers.py": "c833240e144a8f7a8f128ea3ca9225d896f5301477d19c504116606ace47cc23",
+    "tools/review_mean_confidence_transfer.py": "f4402dbf47fe7d1d7030261faf8b1085911dd299c8c79f04b82ea5e94c185049",
+    "tools/summarize_pooled_human_fit.py": "76ac0d2219c49ce6fe69b1ba11f489c92b43b1ec1db4a203d6f90a09b8cf85f4",
+    "behavioral/research/nmda_charge_reporting.py": "f68db5dd99454109de7a58f478fa5d6be9542bf1f1a2b4f65d8f633164d037b0",
+    "behavioral/research/mean_confidence_transfer.py": "54f39b0ea7aecb636be09a48fbee787a17819d1af5cb121dfb02e77d14d5bb37",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450",
+    "behavioral/research/wang_bo_observation.py": "48c5124208cd59d2284bc91f1c658ccd0ea47e60ba497e7d15fff3b839075423",
+    "behavioral/pilot/observation.py": "e7d7645634d473482e4e61bf6068f454fb1b079ff3a3e31dc21bcdc1d18b1b42",
+    "tools/cpu_fit_slots.py": "1af0cd682d1456328388c9a9a98e9fcc34be63c192e93df015aec8a7a9bbe93e"
+  },
+  "no_other_support_cached_observer_reuse": true,
+  "raw_human_targets_stay_local": true,
+  "protected_best_changed": false,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false
+}
