@@ -105,3 +105,11 @@ def test_failed_reporter_is_preserved_with_cost_and_no_valid_score(tmp_path,monk
     ledger=json.loads((tmp_path/'failed-fit/outer_ledger.json').read_text())
     assert ledger['candidate_status']=='failed_before_result' and ledger['candidate_result'] is None
     assert ledger['actual_process_seconds']>=0 and ledger['human_fit_accepted'] is False and ledger['no_reference_refit']
+
+
+def test_full_confirmation_failure_label_is_not_a_human_fit_or_unrelated_stage(tmp_path):
+    from tools.sensory_fulltrain_dashboard import reviewed,stage_label,local_row
+    assert reviewed(tmp_path,'unsubmitted-new-run') is None
+    p={'candidate':dict(choice_jsd=.024,max_response_bias=.046),'reference':dict(choice_jsd=.026,max_response_bias=.042)}
+    assert 'bias worse' in stage_label(p) and 'Goal unmet' in stage_label(p)
+    assert local_row(p)['full_human_fit_acceptance_met'] is False

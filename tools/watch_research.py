@@ -1374,6 +1374,15 @@ def snapshot(round_id,root=ROOT,memory=None):
             from tools.v30_native_result_dashboard import stage_label as v30_stage_label
             active_goal_stage=v30_stage_label(v30_review)
             controller=None
+    full_current=[e for e in entries if e['job'].get('current_synaptic_fulltrain_v30')]
+    if full_current:
+        from tools.sensory_fulltrain_dashboard import reviewed as full_review,stage_label as full_label,local_row as full_local
+        newest=max(full_current,key=lambda e:e.get('stamp',''));sealed=full_review(root,newest['job']['run_id'])
+        if sealed and all(r.get('status') not in ACTIVE for r in rows):
+            active_goal_stage=full_label(sealed);local=[full_local(sealed)]+local;controller=None
+            for row in rows:
+                if row.get('job_spec',{}).get('current_synaptic_fulltrain_v30'):
+                    row['stage_line']='All2165publishedfiles preserved; raw1260-path union and original choice guards reviewed; class-bias guard failed, no new report/best promotion'
     return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller,
                 active_goal_stage=active_goal_stage)
 
