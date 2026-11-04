@@ -397,6 +397,12 @@ def enrich(row,entry,now):
             'full2000neurons/two GPUs; frozen SNN/head; human-fit score pending')
         if row.get('status')=='COMPLETE':
             row['stage_line']='Native pilot ended; preserve all outputs, verify physical/input paths, then score original ownTRAIN endpoints; not accepted fit'
+    if entry['job'].get('current_synaptic_fulltrain_v30') is True:
+        job=entry['job'];part=job['confirmation_coverage']
+        row['role']=(f"3-choice locked sensory a2.5 / complementary shard {part['shard_index']+1}/3 | "
+            f"{part['new_paths']} NEW actual pairedR3 paths; union1260 includes450 cached; no repeated pilot or new head")
+        if row.get('status')=='COMPLETE':
+            row['stage_line']='Complementary shard ended; preserve and independently verify full420-image union before original choice guards and matched reports; no accepted fit'
     gpu=row.get('gpu');fresh=False
     if gpu and row.get('status')=='RUNNING':
         try:fresh=0<=(now-datetime.fromisoformat(gpu['measured_at'].replace('Z','+00:00'))).total_seconds()<=90
@@ -1297,16 +1303,18 @@ def snapshot(round_id,root=ROOT,memory=None):
     controller_paths+=[e['state_path'].parent/'confirmation_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'control_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'parameter_controller.json' for e in entries]
-    if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json','image_controller.json','recurrence_controller.json','class_mix_controller.json','class_mix_step_controller.json','synaptic_controller.json','v30_image_controller.json')]
+    if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json','image_controller.json','recurrence_controller.json','class_mix_controller.json','class_mix_step_controller.json','synaptic_controller.json','v30_image_controller.json','sensory_fulltrain_controller.json')]
     for path in controller_paths:
         try:
             candidate=json.loads(path.read_text())
-            current_native_controller=native_bo and path.parent in {e['state_path'].parent for e in entries if current_wang_bo(e['job'])} and candidate.get('status') in ('running','needs_review','requires_cause_review','native_bank_verified','nominal_bank_verified','image_bank_verified','full_TRAIN_bank_verified','recurrence_bank_verified','class_mix_bank_verified','class_mix_step_bank_verified','native_step_choices_reviewed','ownTRAIN_proposals_ready_native_measurement_required','synaptic_nominal_bank_verified','v30_native_banks_verified')
+            current_native_controller=native_bo and path.parent in {e['state_path'].parent for e in entries if current_wang_bo(e['job'])} and candidate.get('status') in ('running','needs_review','requires_cause_review','native_bank_verified','nominal_bank_verified','image_bank_verified','full_TRAIN_bank_verified','recurrence_bank_verified','class_mix_bank_verified','class_mix_step_bank_verified','native_step_choices_reviewed','ownTRAIN_proposals_ready_native_measurement_required','synaptic_nominal_bank_verified','v30_native_banks_verified','full_TRAIN_native_bank_verified')
             if candidate.get('round_id') in linked or current_native_controller:controllers.append((candidate.get('status')=='running',path.stat().st_mtime,candidate))
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
     try:
-        if any(e['job'].get('current_synaptic_image_v30') is True or e['job'].get('current_recurrence_image_v30') is True for e in entries):
+        if any(e['job'].get('current_synaptic_fulltrain_v30') is True for e in entries):
+            active_goal_stage='Goal30: locked K3 sensory a2.5 full original ownTRAIN confirmation; three complementary GPU shards /810new+450cached paths; no accepted human fit'
+        elif any(e['job'].get('current_synaptic_image_v30') is True or e['job'].get('current_recurrence_image_v30') is True for e in entries):
             active_goal_stage='Goal30: six-account actual native TRAIN pilot; four sensory-precision initial measurements plus two same-input recurrence-OFF controls; behavior/GP fitting follows verified paths'
         elif any(e['job'].get('current_synaptic_precision_v30') is True for e in entries):
             active_goal_stage='Goal30 ACTIVE: new Wang inhibitory/synaptic/sensory-event physical controls; same method, independent task fits; protected best unchanged'
@@ -1359,10 +1367,13 @@ def snapshot(round_id,root=ROOT,memory=None):
             active_goal_stage=safe_message(str(continuation.get('current_pooled_human_fit_goal_20261101',{}).get('active_stage','')))[:800]
     except (OSError,ValueError,TypeError):active_goal_stage=''
     if v30_review and any(applies_v30(v30_review,e['job']) for e in entries):
-        from tools.v30_native_result_dashboard import stage_label as v30_stage_label
-        active_goal_stage=v30_stage_label(v30_review)
         local=v30_local_rows(v30_review)+local
-        controller=None
+        # Old K4 rows may remain visible while the new K3 confirmation runs.
+        # A closed pilot must never replace a newer stage or hide its controller.
+        if all(applies_v30(v30_review,e['job']) for e in entries if current_wang_bo(e['job'])):
+            from tools.v30_native_result_dashboard import stage_label as v30_stage_label
+            active_goal_stage=v30_stage_label(v30_review)
+            controller=None
     return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller,
                 active_goal_stage=active_goal_stage)
 
@@ -1408,6 +1419,11 @@ def controller_label(value):
             independent_raw_recurrence_collection='Independently verifying same-input recurrence-OFF image paths',
             awaiting_ownTRAIN_choice_and_matched_observer_fitting='Native image banks verified; matched behavioral fitting and contribution audit pending',
             cause_review_before_immutable_corrective_attempt='Technical failure preserved; demonstrated cause review required before a fresh corrective attempt')
+    if value.get('schema')=='finite_complementary_K3_full_TRAIN_controller_v30':
+        phases.update(monitoring_exact_versions='Monitoring three complementary K3 full-TRAIN image shards; preserving all outputs',
+            independent_raw_spike_parameter_and_input_collection='Independently checking actual complementary spikes, parameters and inputs',
+            independent_disjoint_cached_and_new_path_union='Verifying disjoint450cached+810new full-TRAIN paths',
+            awaiting_original_ownTRAIN_guards_and_matched_behavioral_comparison='Full420-image native bank verified; original choice guards and matched reports pending')
     phase=phases.get(value.get('phase'),str(value.get('phase','Unknown phase')))
     if value.get('schema')=='finite_NMDA_full_TRAIN_confirmation_controller_v29' and value.get('phase')=='monitoring_exact_versions':
         phase='Monitoring exact paired K3 full-TRAIN versions and preserving all published files'

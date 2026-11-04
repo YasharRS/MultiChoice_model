@@ -1,0 +1,83 @@
+{
+  "schema": "prospective_full_ownTRAIN_sensory_confirmation_behavior_policy_v30",
+  "registered_at": "2026-11-04T12:49:03.067823+00:00",
+  "status": "registered_before_complementary_native_scoring",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v30.json",
+    "sha256": "a6c6df218a06c12c5efe71013f0fe92b33fbdf52ebb2bf4db21741ecd6b111a0"
+  },
+  "design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SENSORY_PRECISION_FULL_TRAIN_20261104_v30.json",
+    "sha256": "dff155510731455a77b5dce8c97e6c774578e2022710bda5afaa753940428225"
+  },
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal30-sensory-fulltrain-20261104t124600z\\jobs_manifest.json",
+    "sha256": "bf8ebcf8706ef938a3505183e0939b52478157d3f10fc35e22c73cd492e16cb0"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "primary_confidence": "M1",
+  "worker_watchdog_seconds": 1200,
+  "attempt_watchdogs_seconds": {
+    "histogram": 10,
+    "confidence": 120
+  },
+  "max_single_thread_fitters": 2,
+  "reference_native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-nmda-fulltrain-20261103t173607z\\full_TRAIN_verified_01\\comparison.json",
+    "sha256": "ea4987c33cc1ace852a119cf51f8b97a54032486a5c79d5c5b880a289afddb64"
+  },
+  "reference_report_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\nmda_fullTRAIN_reference_anchor_TRAIN_review_01.json",
+    "sha256": "b8fc982c4492cdc71de62851666f80d1a0f46d8a033dbcda9b889911799c5c75"
+  },
+  "reference_report": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\nmda_fullTRAIN_reference_anchor_01\\K3_H100\\TRAIN_result.json",
+    "sha256": "7e2bfd0f4c6289dd518fd387e7f25dc3fc9b74021703e5e5ad52953a13765ac9"
+  },
+  "cached_reference_report_reuse": "Only byte-exact full420 ownTRAINimages,8400humanrows and1260actual pairedR3 paths. Independently replay original LP/M1 before scoring; no reference refit and no150-image reporter reuse.",
+  "prior_costs": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_IMAGE_RESULT_REVIEW_20261104_v30.json",
+      "sha256": "ce0a40b8b859c9827fafdeb0ca8f5450b223c367e8fc8342883d95e5b7a7f1f3"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\FULL_TRAIN_REFERENCE_ANCHOR_REVIEW_20261103_v29.json",
+      "sha256": "46b6198155efca6adae5ac76ba7754447680f628ace711ecbbb210878f02eec4"
+    }
+  ],
+  "source_sha256": {
+    "tools/synaptic_fulltrain_behavior.py": "a5bcde4290c7c118741ba7cb0d306fc7f8b8365c2fc7a15cbe89123241c8fb7c",
+    "tools/v30_native_behavior_inputs.py": "e3d88e643f1d113eca82d78310c1e5551d555881caf05955ccf45e017032456f",
+    "tools/screen_nmda_charge_choices.py": "b0c6039d7e0d27b1900a7e56a4861c2cef70d4336b918eb95e87957231433e51",
+    "tools/review_native_aware_choices_repair01.py": "a157eeabfcd326108fa5f8ff9e14c6e8fcc11e9972277c92187d40100e1e1e81",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246",
+    "tools/review_nmda_full_TRAIN_observers.py": "0dec15c756623e79ed231e35930c9e8a0f8e2228ccf1e8ad18d0ab75d5ac9ada",
+    "tools/review_wang_bo_observers.py": "c833240e144a8f7a8f128ea3ca9225d896f5301477d19c504116606ace47cc23",
+    "tools/review_mean_confidence_transfer.py": "f4402dbf47fe7d1d7030261faf8b1085911dd299c8c79f04b82ea5e94c185049",
+    "tools/assemble_nmda_full_TRAIN_confirmation.py": "e0df40ce65907775923cb11ef63c55e267dad8050ddf8ee23bc7789d1ddf2163",
+    "tools/cpu_fit_slots.py": "1af0cd682d1456328388c9a9a98e9fcc34be63c192e93df015aec8a7a9bbe93e",
+    "behavioral/research/nmda_charge_reporting.py": "f68db5dd99454109de7a58f478fa5d6be9542bf1f1a2b4f65d8f633164d037b0",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450",
+    "behavioral/research/mean_confidence_transfer.py": "54f39b0ea7aecb636be09a48fbee787a17819d1af5cb121dfb02e77d14d5bb37"
+  },
+  "candidate_fit": "Only after complete independent native union and all original5choice guards; same M0/M1/time reporting freedom, no reporter rescue of failed choices.",
+  "objective": "Original Goal30 J=(.5*(JSD/mJSD+accuracyMAE/mAcc)+.5*(meanDT_MAE/mDT+meanRT_MAE/mRT)+meanC_MAE/mC)/3. Original200TRAINhuman-human margins, no retrospective reweighting. Every endpoint/choice guard remains separate. No valid joint score for invalid or missing endpoint support.",
+  "no_held_outcome_scoring": true,
+  "no_final_identity_selection": true,
+  "no_R10_acceptance": true,
+  "best_replaced": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
