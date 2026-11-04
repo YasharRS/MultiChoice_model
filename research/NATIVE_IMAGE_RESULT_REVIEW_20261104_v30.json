@@ -1,0 +1,391 @@
+{
+  "schema": "sealed_six_account_actual_native_pilot_review_v30",
+  "recorded_at": "2026-11-04T12:28:34.767630+00:00",
+  "status": "reviewed_K3_partial_choice_gain_K4_failed_guards_recurrence_control_limit",
+  "execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_IMAGE_STAGE_EXECUTION_20261104_v30_r02.json",
+    "sha256": "aa574d7193e2c9cc707486c764cab66e499992ab2397311641f1fb4506939766"
+  },
+  "policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_IMAGE_HUMAN_COMPARISON_20261104_v30.json",
+    "sha256": "ec3469f49ca785a7504441ba277167f3d7c1d4b14249993cfb94c405bb5de6bb"
+  },
+  "native_banks": {
+    "precision": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\verified_precision_01\\comparison.json",
+      "sha256": "98c5557aa13d48b3a9257361443fd2d0f7e7675634163e22b27bf625300cd67f"
+    },
+    "recurrence": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\verified_recurrence_01\\comparison.json",
+      "sha256": "ddf07d4af748a4e02e9326e169835abd45e257ca4da50e5e7ab08603e6fb530d"
+    }
+  },
+  "choices": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\native_image_choices_01.json",
+    "sha256": "dfed5305c94b65f64796b815f92846ad933ae259d8d3e350b2ce825d11ad02df"
+  },
+  "choice_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\native_image_choices_review_01.json",
+    "sha256": "d2eba40c196b0b006cd5f7c80464d0b60470ddfb0ab3c1e6f94779eb9d3328d4"
+  },
+  "matched_observer_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\native_image_observers_review_01.json",
+    "sha256": "3c77002674be8c220083535e47070b69b8ad5799b2a6b39127be924abae3c493"
+  },
+  "independent_noise_only_control": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\native_image_noimage_review_01.json",
+    "sha256": "a4d5436a8bc5a66268e264e97896671d5686d3e71a3e674a815148112dcb3b99"
+  },
+  "costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\account_costs_after_native_images_01.json",
+    "sha256": "b2baa5d31eca2763e03fce8f36d1c6444e8bb3faa9c2b45e6f98e3641a075d6f"
+  },
+  "plots": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\native_image_plots_02\\manifest.json",
+    "sha256": "ec89abb0a61a6a43776b883c60544b7b4581d1d5e1b07dcfd6f850838f5a3395"
+  },
+  "published_files": 4977,
+  "published_bytes": 299179912,
+  "new_actual_image_paths": 3150,
+  "cached_ON_actual_paths_reused": 1050,
+  "qualified_precision_cells": [
+    "K3_a2p5"
+  ],
+  "comparisons": [
+    {
+      "cell": "K3_a2p5",
+      "reference_cell": "K3_ON20",
+      "kind": "precision_candidate",
+      "candidate": {
+        "raw": {
+          "choice_jsd": 0.04785536332266525,
+          "accuracy_mae": 0.15466666666666667,
+          "DT_mean_mae_s": 0.04196103670598268,
+          "RT_mean_mae_s": 0.06934872125135652,
+          "C_mean_mae": 7.042716347470508
+        },
+        "components": {
+          "choice_component": 2.405721926766315,
+          "time_component": 0.2664896345255211,
+          "confidence_component": 0.6598663450131013,
+          "total": 1.110692635434979
+        },
+        "confidence_curves": [
+          {
+            "noise_level": 0.68,
+            "label": 0,
+            "human_C": 71.197885720677,
+            "model_C": 54.55867285023829
+          },
+          {
+            "noise_level": 0.68,
+            "label": 1,
+            "human_C": 78.3367223532091,
+            "model_C": 74.11149392376797
+          },
+          {
+            "noise_level": 0.68,
+            "label": 2,
+            "human_C": 78.44270780090585,
+            "model_C": 71.84099835407352
+          },
+          {
+            "noise_level": 0.74,
+            "label": 0,
+            "human_C": 67.45651859696754,
+            "model_C": 62.20386853084144
+          },
+          {
+            "noise_level": 0.74,
+            "label": 1,
+            "human_C": 73.53978398783705,
+            "model_C": 73.53968980475985
+          },
+          {
+            "noise_level": 0.74,
+            "label": 2,
+            "human_C": 75.01663429644711,
+            "model_C": 71.4643439346296
+          },
+          {
+            "noise_level": 0.8,
+            "label": 0,
+            "human_C": 64.1834795242966,
+            "model_C": 64.18352050127628
+          },
+          {
+            "noise_level": 0.8,
+            "label": 1,
+            "human_C": 67.64901440372532,
+            "model_C": 67.00976161926144
+          },
+          {
+            "noise_level": 0.8,
+            "label": 2,
+            "human_C": 69.8884001364637,
+            "model_C": 76.13952728748852
+          },
+          {
+            "noise_level": 0.86,
+            "label": 0,
+            "human_C": 53.39861823827019,
+            "model_C": 54.89745225669792
+          },
+          {
+            "noise_level": 0.86,
+            "label": 1,
+            "human_C": 59.17911468261648,
+            "model_C": 70.59001102948233
+          },
+          {
+            "noise_level": 0.86,
+            "label": 2,
+            "human_C": 55.95239655206625,
+            "model_C": 65.27999146551154
+          },
+          {
+            "noise_level": 0.92,
+            "label": 0,
+            "human_C": 44.93229064526251,
+            "model_C": 59.97167880644906
+          },
+          {
+            "noise_level": 0.92,
+            "label": 1,
+            "human_C": 43.99533789789709,
+            "model_C": 60.60326414493093
+          },
+          {
+            "noise_level": 0.92,
+            "label": 2,
+            "human_C": 43.33461763554621,
+            "model_C": 51.92911689044321
+          }
+        ]
+      },
+      "reference": {
+        "raw": {
+          "choice_jsd": 0.0534563403373187,
+          "accuracy_mae": 0.16155555555555554,
+          "DT_mean_mae_s": 0.039570660547004734,
+          "RT_mean_mae_s": 0.07028182099158002,
+          "C_mean_mae": 6.118240163596898
+        },
+        "components": {
+          "choice_component": 2.6244968663187764,
+          "time_component": 0.26087081129926337,
+          "confidence_component": 0.5732476753965917,
+          "total": 1.1528717843382106
+        },
+        "confidence_curves": [
+          {
+            "noise_level": 0.68,
+            "label": 0,
+            "human_C": 71.197885720677,
+            "model_C": 58.37069110134563
+          },
+          {
+            "noise_level": 0.68,
+            "label": 1,
+            "human_C": 78.3367223532091,
+            "model_C": 71.47148768401878
+          },
+          {
+            "noise_level": 0.68,
+            "label": 2,
+            "human_C": 78.44270780090585,
+            "model_C": 77.18278544274497
+          },
+          {
+            "noise_level": 0.74,
+            "label": 0,
+            "human_C": 67.45651859696754,
+            "model_C": 62.93120126214405
+          },
+          {
+            "noise_level": 0.74,
+            "label": 1,
+            "human_C": 73.53978398783705,
+            "model_C": 73.53978398789711
+          },
+          {
+            "noise_level": 0.74,
+            "label": 2,
+            "human_C": 75.01663429644711,
+            "model_C": 72.99189927456119
+          },
+          {
+            "noise_level": 0.8,
+            "label": 0,
+            "human_C": 64.1834795242966,
+            "model_C": 64.92528756570354
+          },
+          {
+            "noise_level": 0.8,
+            "label": 1,
+            "human_C": 67.64901440372532,
+            "model_C": 67.2808701560791
+          },
+          {
+            "noise_level": 0.8,
+            "label": 2,
+            "human_C": 69.8884001364637,
+            "model_C": 77.42125437337094
+          },
+          {
+            "noise_level": 0.86,
+            "label": 0,
+            "human_C": 53.39861823827019,
+            "model_C": 55.760891793926994
+          },
+          {
+            "noise_level": 0.86,
+            "label": 1,
+            "human_C": 59.17911468261648,
+            "model_C": 70.36471140425388
+          },
+          {
+            "noise_level": 0.86,
+            "label": 2,
+            "human_C": 55.95239655206625,
+            "model_C": 64.66720132488598
+          },
+          {
+            "noise_level": 0.92,
+            "label": 0,
+            "human_C": 44.93229064526251,
+            "model_C": 54.950997871460395
+          },
+          {
+            "noise_level": 0.92,
+            "label": 1,
+            "human_C": 43.99533789789709,
+            "model_C": 60.772623421399715
+          },
+          {
+            "noise_level": 0.92,
+            "label": 2,
+            "human_C": 43.33461763554621,
+            "model_C": 49.904341760272814
+          }
+        ]
+      },
+      "candidate_minus_reference": {
+        "raw": {
+          "choice_jsd": -0.005600977014653452,
+          "accuracy_mae": -0.006888888888888861,
+          "DT_mean_mae_s": 0.0023903761589779485,
+          "RT_mean_mae_s": -0.0009330997402235003,
+          "C_mean_mae": 0.92447618387361
+        },
+        "components": {
+          "choice_component": -0.2187749395524614,
+          "time_component": 0.00561882322625773,
+          "confidence_component": 0.08661866961650955,
+          "total": -0.04217914890323149
+        }
+      },
+      "original_endpoint_margin_ratios": {
+        "choice_jsd": 3.079292663611957,
+        "accuracy_mae": 1.732151189920673,
+        "DT_mean_mae_s": 0.26141043616893095,
+        "RT_mean_mae_s": 0.2715688328821113,
+        "C_mean_mae": 0.6598663450131013
+      },
+      "separate_endpoint_acceptance": {
+        "choice_jsd": false,
+        "accuracy_mae": false,
+        "DT_mean_mae_s": true,
+        "RT_mean_mae_s": true,
+        "C_mean_mae": true
+      },
+      "joint_relative_improvement": 0.036586157694408164,
+      "global_context_or_final_identity_selection": false
+    }
+  ],
+  "precision_controls": [
+    {
+      "task": "3class",
+      "amplitude": 1.5,
+      "eligible": true,
+      "background_crossings": 0
+    },
+    {
+      "task": "3class",
+      "amplitude": 2.5,
+      "eligible": true,
+      "background_crossings": 0
+    },
+    {
+      "task": "4class",
+      "amplitude": 1.5,
+      "eligible": true,
+      "background_crossings": 0
+    },
+    {
+      "task": "4class",
+      "amplitude": 2.5,
+      "eligible": true,
+      "background_crossings": 0
+    }
+  ],
+  "recurrence_controls": [
+    {
+      "task": "3class",
+      "readout_eligible": false,
+      "background_crossings": 0,
+      "preferred_control": {
+        "n": 15,
+        "unique_fraction": 0.2,
+        "preferred_accuracy": 0.2,
+        "recall": [
+          0.2,
+          0.2,
+          0.2
+        ],
+        "eligible": false,
+        "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+      }
+    },
+    {
+      "task": "4class",
+      "readout_eligible": false,
+      "background_crossings": 0,
+      "preferred_control": {
+        "n": 16,
+        "unique_fraction": 0.375,
+        "preferred_accuracy": 0.375,
+        "recall": [
+          0.25,
+          0.25,
+          0.5,
+          0.5
+        ],
+        "eligible": false,
+        "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+      }
+    }
+  ],
+  "limitations": [
+    "Source0 ownTRAIN pilot only: K3 150images/3000human rows, K4 200images/4000rows; R3, not all5source+5subject folds or a final identityR10.",
+    "K3a2.5 passed original choice guards; mean-confidence error increased. Lower joint loss is not full human-fit acceptance.",
+    "K4a1.5/a2.5 failed original separate choice guards; no new reporting fit rescues them.",
+    "Both OFF35 controls were quiet in background but failed minimal40Hz preferred-response gates. Descriptive image choices do not establish Wang necessity or a fair fully tuned model comparison.",
+    "Original label-free multi-gain calibration and the new minimal40Hz operating-point issue must remain distinct; no retrospective eligibility relaxation.",
+    "Same-cohort adaptive internal study; different task SNN histories; all prior costs and failures retained."
+  ],
+  "new_SNN_training": false,
+  "new_connector_weights": false,
+  "held_human_outcomes_read": false,
+  "protected_best_changed": false,
+  "full_Goal_acceptance": false,
+  "human_fit_accepted": false,
+  "Wang_added_value_established": false,
+  "goal_complete": false,
+  "visual_QA": {
+    "checked_representative_native_byclass_and_confusion_exports": true,
+    "preserved_first_plot_export": "native_image_plots_01",
+    "correction": "Shared colorbar moved outside response tick labels; scientific values unchanged."
+  },
+  "next_priority": "Register bounded K3a2.5 full original ownTRAIN confirmation with cached450paths plus810new complementary paths; separately audit K4 temporal-transfer and OFF operating-point evidence before one justified new control."
+}

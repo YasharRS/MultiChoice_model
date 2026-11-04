@@ -67,7 +67,7 @@ def plot(choices,choice_review,output,observer_review=None):
                 ax.set_ylabel('Correct (%)' if measure=='accuracy' else 'Confidence (0–100)' if measure=='C' else 'Reported time (s)')
                 ax.grid(alpha=.2)
                 if measure!='accuracy' and not calibrated:
-                    ax.text(.5,.08,'Matched model reports pending',transform=ax.transAxes,ha='center',fontsize=8,color='#64748b')
+                    ax.text(.5,.08,'No qualified matched model report',transform=ax.transAxes,ha='center',fontsize=8,color='#64748b')
         for col,measure in [(1,'DT'),(2,'RT')]:
             top=max(tops[measure]+[.01])*1.15
             for ax in axes[:,col]:ax.set_ylim(0,top)
@@ -83,14 +83,19 @@ def plot(choices,choice_review,output,observer_review=None):
             values=matrix if name=='Human' else models[name]
             a=values.reshape(5,k,k+2).mean(axis=0)*100
             handle=ax.imshow(a,vmin=0,vmax=100,cmap='Blues',aspect='auto')
+            panel_title='Human TRAIN' if name=='Human' else STYLES[name[len(prefix)+1:]][0]
+            if name!='Human' and not cells[name]['native_controls_eligible']:panel_title+=' (40Hz control failed)'
             ax.set(xticks=range(k+2),xticklabels=classes+['tie','no decision'],yticks=range(k),yticklabels=classes,
-                title='Human TRAIN' if name=='Human' else STYLES[name[len(prefix)+1:]][0],xlabel='Response',ylabel='True class')
+                title=panel_title,xlabel='Response',ylabel='True class')
             ax.tick_params(axis='x',rotation=30)
             for r in range(k):
                 for c in range(k+2):ax.text(c,r,f'{a[r,c]:.1f}',ha='center',va='center',fontsize=8,color='white' if a[r,c]>55 else '#1e293b')
-        fig.colorbar(handle,ax=axs.ravel().tolist(),fraction=.025,pad=.02,label='Responses (%)')
-        fig.suptitle(f'{k}-choice | same-source TRAIN pilot | pooled over five noise levels; R3 native paths\nSame input/streams; OFF uses independently label-free35Hz. Fixed ablation is not equal-optimization superiority.',fontsize=12)
-        fig.subplots_adjust(left=.07,right=.89,top=.84,bottom=.13,hspace=.65,wspace=.35)
+        # An explicit colorbar axis avoids overlapping long response labels
+        # when the shared subplot layout is adjusted after plotting.
+        colorbar_axis=fig.add_axes((.945,.16,.016,.66))
+        fig.colorbar(handle,cax=colorbar_axis,label='Responses (%)')
+        fig.suptitle(f'{k}-choice | same-source TRAIN pilot | pooled over five noise levels; R3 native paths\nFrozen evidence; paired seeds/slots. OFF keeps ON sensory schedules, with label-free35Hz; fixed ablation only.',fontsize=12)
+        fig.subplots_adjust(left=.07,right=.88,top=.84,bottom=.13,hspace=.65,wspace=.35)
         for ext in ('png','pdf','svg'):
             p=output/(task+'_native_pilot_confusions.'+ext);fig.savefig(p,dpi=170);files.append(bind(p))
         plt.close(fig)

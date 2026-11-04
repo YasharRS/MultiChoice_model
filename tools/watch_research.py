@@ -1237,11 +1237,17 @@ def snapshot(round_id,root=ROOT,memory=None):
         for entry,future in zip(entries,pending):
             try:rows.append(future.result())
             except Exception as exc:rows.append(dict(job=entry['job']['job'],account=entry['job']['account'],version=1,status='READ_ERROR',lines=[],url='',error=type(exc).__name__))
+    from tools.v30_native_result_dashboard import reviewed as reviewed_v30,applies as applies_v30,job_line as v30_job_line,local_rows as v30_local_rows
+    v30_review=reviewed_v30(root)
     # Samples can arrive while polling. Compare their clocks with the completed
     # observation, not its start, which could mark a new sample as "future".
     now=datetime.now(timezone.utc)
     if memory is not None:rows=memory.update(round_id,rows,now)
     rows=[enrich(row,entry,now) for row,entry in zip(rows,entries)]
+    for row,entry in zip(rows,entries):
+        if applies_v30(v30_review,entry['job']):
+            row['stage_line']=v30_job_line(v30_review,entry['job'])
+            row['role']=row.get('role','').replace('human-fit score pending','reviewed pilot; no accepted human fit')
     ordered=[]
     for account in (*ACCOUNTS,*sorted({row['account'] for row in rows}-set(ACCOUNTS))):
         matches=[row for row in rows if row['account']==account]
@@ -1352,6 +1358,11 @@ def snapshot(round_id,root=ROOT,memory=None):
             continuation=json.loads((Path(root).parent/'work/iterative_human_fit'/round_id/'continuation.json').read_text())
             active_goal_stage=safe_message(str(continuation.get('current_pooled_human_fit_goal_20261101',{}).get('active_stage','')))[:800]
     except (OSError,ValueError,TypeError):active_goal_stage=''
+    if v30_review and any(applies_v30(v30_review,e['job']) for e in entries):
+        from tools.v30_native_result_dashboard import stage_label as v30_stage_label
+        active_goal_stage=v30_stage_label(v30_review)
+        local=v30_local_rows(v30_review)+local
+        controller=None
     return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller,
                 active_goal_stage=active_goal_stage)
 
