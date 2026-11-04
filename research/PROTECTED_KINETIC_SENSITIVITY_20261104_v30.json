@@ -1,0 +1,91 @@
+{
+  "schema": "prospective_exact_protected_head_kinetic_sensitivity_v30",
+  "status": "registered_before_new_CPU_or_GPU_measurements",
+  "recorded_at": "2026-11-04T16:38:48.164952+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v30.json",
+    "sha256": "a6c6df218a06c12c5efe71013f0fe92b33fbdf52ebb2bf4db21741ecd6b111a0"
+  },
+  "best_priority": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BEST_FIT_REFINEMENT_PRIORITY_20261104_v30.json",
+    "sha256": "bf7be4d9a6e3fd9cd67adcab0639dfd93e76d9a2a3294b04f5f28fc1033816f5"
+  },
+  "protected_best": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
+    "sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d"
+  },
+  "actual_parameter_coverage": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_parameter_coverage_02.json",
+    "sha256": "522a05e9c1f4961a7c1de9bcbfdeb54e6172d82222e7db91cf3d27ee6cf8eb48"
+  },
+  "previous_alternate_K3_head_time_scale_closure": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_TIME_SCALE_RESULT_20261103_v29.json",
+    "sha256": "26148d41b369d359e6c1cca86acf5afbf7f955341663567a68fb39ff448ff8c9"
+  },
+  "exact_heads": {
+    "3class": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591",
+    "4class": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+  },
+  "frozen_inputs": {
+    "3class": {
+      "gain": 16.0,
+      "contrast": 0.25,
+      "q95": 1.0730018794008156,
+      "gate_fraction": 0.25
+    },
+    "4class": {
+      "gain": 8.0,
+      "contrast": 1.0,
+      "q95": 1.1304641207245285,
+      "gate_fraction": 0.0
+    }
+  },
+  "points": [
+    {
+      "id": "K3_E24",
+      "task": "3class",
+      "changed": {
+        "excitatory_tau_ms": 24.0
+      }
+    },
+    {
+      "id": "K3_N120",
+      "task": "3class",
+      "changed": {
+        "tau_nmda_ms": 120.0
+      }
+    },
+    {
+      "id": "K4_I12",
+      "task": "4class",
+      "changed": {
+        "inhibitory_tau_ms": 12.0
+      }
+    },
+    {
+      "id": "K4_G6",
+      "task": "4class",
+      "changed": {
+        "gaba_decay_ms": 6.0
+      }
+    }
+  ],
+  "question": "Measure a small local kinetic sensitivity of the exact reviewed bests, not a rerun or relabeling of the closed K3head80dac time-scale bank. K4 inhibitorytau/GABAdecay were only jointly varied in a failed nominal point, not independently imaged at these values.",
+  "physics": "All2000neurons,1600E400I,dt.1ms,Euler,float64. CPU two-replica short deterministic fixtures are technicaltests, not behavioraldata. FutureGPU remains20isolatedcircuits/device. Defaults must reproduce original; mixedslot parameters must match isolated and dense implementations.",
+  "interpretation": "NMDA120 andGABA6 retain conductance amplitudes, so change both persistence and integrated synaptic area; no pure-memory claim. E/I membrane tau changes voltage dynamics. No neuroncount,delay,refractory,physicalthreshold,SNN,head ornoise change.",
+  "native_policy": "Original20Hz,50mscausal,50msdwell andtaskgate;background/rotatingpreferred controls beforedata. No retrospective thresholdrelaxation. CPUfixtures do not qualify humanimages orfit.",
+  "future_native_scope": "One original source0 ownTRAIN pilot/task,pairedexistingR3reference streams/slots/support whenavailable. Four small actualpoints onusefulaccounts plusnecessarycontrols; no13725pathrestart orjobsubmittedbythisregistration.",
+  "future_optimizer": "Separate task/context/head/input/support/objective history. Initialactual fullcircuit measurements thennoise-aware constrainedMatérnGP if usefulsensitivity/eligibility. No surrogate/fantasy scores or mixing alternatehead measurements.",
+  "source_sha256": {
+    "tools/prepare_protected_kinetic_fixtures.py": "a09381af3eefe9284da51244c1ef77cdc9b4cd3602bd31ce2a3df97a462c679a",
+    "tools/review_protected_kinetic_fixtures.py": "94a6e34b66f65a3c39529285e8e8d99bd93b9cce3af12403bc68b0fa5fce9ca5"
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\log_gain_local_costs_03.json",
+    "sha256": "ec8c7a4098c3e5cb24d6f26a0f95eb1ef466ab39adbdcae77d77d5d8e25e901b"
+  },
+  "new_native_jobs": 0,
+  "new_human_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "sealed_activity_gated_smooth_spike_link_control_v30",
+  "recorded_at": "2026-11-04T16:43:26.581669+00:00",
+  "status": "scientific_negative_CPU_only_no_native_promotion",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SMOOTH_SPIKE_LINK_CONTROL_20261104_v30.json",
+    "sha256": "1019c708fb84cf06ca96c55c0bbde7ebe36fdb5a0119c81f3a4f6617bc645e6e"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\smooth_spike_link_K4_source0_01\\result.json",
+    "sha256": "c766f73a1c91318eca7d0d21c64987f206cc220c4cb84dfd7dddbe302b974153"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\smooth_spike_link_K4_source0_TRAIN_review_01.json",
+    "sha256": "041db32ec66206741d3f7930b92f10c1549044c56201f35119615c4df5a3a730"
+  },
+  "new_valid_inner_fits": 9,
+  "new_valid_final_fits": 1,
+  "task": "4class",
+  "context": "source_0",
+  "original_human_TRAIN_rows": 11200,
+  "selected_alpha": 0.0001,
+  "diagnostic": {
+    "visual_reference": {
+      "choice_jsd": 0.04269549664546357,
+      "accuracy_mae": 0.08720803191993814,
+      "argmax_balanced_accuracy": 0.945
+    },
+    "smooth_human_TRAIN_head": {
+      "choice_jsd": 0.06081885504357612,
+      "accuracy_mae": 0.19307551140368914,
+      "argmax_balanced_accuracy": 0.8738888888888888
+    },
+    "average_inner_CE": 0.760954112698168
+  },
+  "interpretation": "All nine inner and one final numericalattempts converge, but average CPUchoiceJSD worsens42.4percent andaccuracy-patternMAE121.4percent vsfixedvisualdecoder. Thisnewlinkdoesnotqualifyfornativepromotion; negative resultpreserved. No proof thatlackofSNNinformation causedthefailure, and no humanWangscorewasproduced.",
+  "new_native_paths": 0,
+  "new_observer_fits": 0,
+  "protected_best_replaced": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

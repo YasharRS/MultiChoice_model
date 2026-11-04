@@ -1415,6 +1415,14 @@ def snapshot(round_id,root=ROOT,memory=None):
     if ordinal:
         local=ordinal_rows(ordinal)+local
         if not controller and all(r.get('status') not in ACTIVE for r in rows):active_goal_stage=ordinal_label(ordinal)
+    from tools.goal30_followup_dashboard import closure as followup_closure,local_rows as followup_rows,stage_label as followup_label
+    followup=followup_closure(root)
+    if (followup and any(e['job'].get('kernel_slug') in followup['_refs'] for e in entries)
+            and all(r.get('status') not in ACTIVE for r in rows)):
+        active_goal_stage=followup_label();local=followup_rows(root)+local;controller=None
+        for row in rows:
+            if row.get('job_spec',{}).get('kernel_slug') in followup['_refs']:
+                row['stage_line']='All published files preserved; full ownTRAIN bias/omission guards failed; no observer rescue or best replacement'
     return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller,
                 active_goal_stage=active_goal_stage)
 

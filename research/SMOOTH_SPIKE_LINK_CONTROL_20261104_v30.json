@@ -1,0 +1,72 @@
+{
+  "schema": "prospective_K4_activity_gated_softplus_spike_link_control_v30",
+  "recorded_at": "2026-11-04T16:26:28.623973+00:00",
+  "status": "registered_before_new_fits",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v30.json",
+    "sha256": "a6c6df218a06c12c5efe71013f0fe92b33fbdf52ebb2bf4db21741ecd6b111a0"
+  },
+  "trigger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_GUIDED_BRIDGE_LIKELIHOOD_REVIEW_20261102.json",
+    "sha256": "6a90e340c93f128a2ecd8d62ce528b30ef8e5cd73a9a1435751c35d97b1b28b3"
+  },
+  "protected_best": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
+    "sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d"
+  },
+  "previous_new_head_timing": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_HEAD_TEMPORAL_OPERATOR_AUDIT_20261102.json",
+    "sha256": "925d2d792594189653b9b8ed201e398bee6af7608f4b66a932413ef628332742"
+  },
+  "existing_feature_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\4class\\worker_plan.json",
+    "sha256": "dd5525376303dbf1a0ccf45d0d90405f08bcf45b02b112e5036251911025e604"
+  },
+  "existing_TRAIN_feature_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_TRAIN_review_02\\TRAIN_verification.json",
+    "sha256": "78c1a5dcde30fa9e9c855d57b0a4bf5d1a28fab3f1dd16bc46ab5def7985a4a6"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "task": "4class",
+  "context": "source_0",
+  "hypothesis": "Hard rectification removes signed rival drive and produced nonsmooth optimization failures with noK4 improvement. One smooth positive link tests this specific bridge bottleneck; it does not add image information or establish useful native dynamics.",
+  "model": "e_k(t)=L2norm(phi_t)*logaddexp(0,phi_t@W_k). Same frozen zero-anchored causal RFF256/30bins/3x3 firstspikes; nointercept and no fitted amplitude/temperature. Only W changes, L2 toward fixed visualhead.",
+  "zero": "phi=0 gives e=0 exactly, even though softplus(0)>0. No synthetic spikes or image-specific fixed-total normalization.",
+  "frozen": "SNNcheckpoint295e,activation/RFFbasis03ab,preprocessing,originalvisualTRAINq95=1.1304641207245285 remain fixed. No SNN training. Gain8 only used for domain forecast, not optimized here.",
+  "objective": "Original balanced ownTRAIN fractional-choice crossentropy of time-integrated raw evidence, plus alpha||W-Wvisual||^2. Normalized scores only in CPUloss/diagnostic, never Wanginput.",
+  "alphas": [
+    0.0001,
+    0.001,
+    0.01
+  ],
+  "partition": "Exact original source0 human-spike targets/three grouped inner sourcefolds; all five noises/source together. No originalouterheld outcomes parsed.",
+  "initialization": "Fixed visualTRAINhead for every attempt; no search over warmstarts",
+  "solver": "L-BFGS-B,ftol1e-14,gtol1e-7,maxiter2000,maxls50; solver-success/finite/no-worse-start/gradient_inf<=1e-4 unchanged.120s operationalwatchdog/attempt. Preserve every invaliditerate, no validscore.",
+  "selection": "Minimum mean complete3inner held crossentropy,1e-12tie favorsstrongeralpha; finalonefullownTRAINrefit. No alphachange onouterheld.",
+  "controls": [
+    "Frozen visualhead/ReLU",
+    "Same frozenvisualhead withnewlink (untrained control)",
+    "noise-only choice frequencies learned on eachinnerTRAIN"
+  ],
+  "CPU_gate": "Onlyproposalqualification: selectedmodel improves meanJSD/accuracyMAE>=5percent jointly and eachnonworse vsvisualReLU,all3foldJSDimprove,positiveallclassrecall/abovechanceargmax,CE5percentbetterthannoimageanduntrainednewlink,positiveq95 andHzdomain. ActualfullWang controls/choiceguards must stillpass before any humanfitclaim.",
+  "acceptance": "No CPUprobability decoder is a Wangresult. Any nativepromotion requires an explicitlynewcapsule/link/source/controls andpairedcomparison againstprotectedbest; never fool visual-onlyguards.",
+  "source_sha256": {
+    "behavioral/research/smooth_spike_link.py": "56479942cade919311b8c7a10221c8daa59e24d64cef4066e0c539e288495d7b",
+    "tools/fit_smooth_spike_link.py": "10b6d1a1c37a5b753e001bd44f90079d8ae87af3efe967250818c833c8a54668",
+    "tools/review_smooth_spike_link.py": "3867792648cc4b7b455a26e54051824463c292567401f8faa890b60ad879270b",
+    "behavioral/research/human_spike_bridge.py": "ccd5cfceb60c145a521753252549a3ad2e7cad4c2843deea5dd7f8936391fdbf"
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\log_gain_local_costs_03.json",
+    "sha256": "ec8c7a4098c3e5cb24d6f26a0f95eb1ef466ab39adbdcae77d77d5d8e25e901b"
+  },
+  "max_simultaneous_single_thread_fitters": 2,
+  "attempt_watchdog_seconds": 120.0,
+  "new_neural_jobs": 0,
+  "new_human_fits": 0,
+  "held_outcomes_used": false,
+  "goal_complete": false
+}
