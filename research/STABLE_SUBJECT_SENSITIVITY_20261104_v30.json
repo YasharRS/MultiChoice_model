@@ -1,0 +1,36 @@
+{
+  "schema": "prospective_stable_person_sensitivity_audit_v30",
+  "registered_at": "2026-11-04T13:27:11.591056+00:00",
+  "status": "registered_before_diagnostic",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v30.json",
+    "sha256": "a6c6df218a06c12c5efe71013f0fe92b33fbdf52ebb2bf4db21741ecd6b111a0"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "source_sha256": "dd2b54dc124c5b8b45aa1ab4dff078d68d282fa35fc8314958e7d42634449cd1",
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SENSORY_FULL_TRAIN_RESULT_20261104_v30.json",
+    "sha256": "3f6270b22dafa092ac50776311514a7c7168143435126ff4b741e6af306b4c24"
+  },
+  "scoped_tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\person_consistency_tests_01.xml",
+    "sha256": "c0c81445152d56a50d8e5007a9c43cff883c34d9c56a07bfe8050de38a76e371"
+  },
+  "question": "Does a stable between-person accuracy component survive disjoint source halves, beyond exact stimulus difficulty and pooled choice counts?",
+  "scope": "Original source_0 ownTRAIN only: all8400/11200observations,20people/task; noise variants never split. Originalheld responses not read. Separate tasks and independent parameter interpretation.",
+  "permutations": 200,
+  "null": "Reassign person IDs independently WITHIN each exact source/noise stimulus; preserve every binary response and per-image histogram.",
+  "primary_statistic": "Across20people, mean product of image-centered accuracy residuals on two deterministic source-disjoint/class-balanced halves.",
+  "qualification": {
+    "two_task_corrected_p_max": 0.025,
+    "minimum_person_accuracy_SD": 0.03,
+    "minimum_split_half_correlation": 0.5
+  },
+  "interpretation": "Positive consistency motivates ONE future generative participant-sensitivity control, not proof that input gain is its cause or that heterogeneity improves Wang fit. No subject removal or altered human data.",
+  "distinction": "Prior class-pool-specific additive per-bin/per-trial sensory noise differs from a subject-persistent common gain across allclasses/images. Original200human-human acceptance bootstrap untouched.",
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

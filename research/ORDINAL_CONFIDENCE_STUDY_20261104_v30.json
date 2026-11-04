@@ -1,0 +1,68 @@
+{
+  "schema": "prospective_numeric_three_five_level_confidence_comparison_v30",
+  "registered_at": "2026-11-04T13:36:57.685581+00:00",
+  "user_authorization": "User explicitly allows numeric,3level and5level confidence approaches when useful for behavioral fit.",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v30.json",
+    "sha256": "a6c6df218a06c12c5efe71013f0fe92b33fbdf52ebb2bf4db21741ecd6b111a0"
+  },
+  "original_policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_IMAGE_HUMAN_COMPARISON_20261104_v30.json",
+    "sha256": "ec3469f49ca785a7504441ba277167f3d7c1d4b14249993cfb94c405bb5de6bb"
+  },
+  "closed_bank_root": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z",
+  "confidence_levels": [
+    3,
+    5
+  ],
+  "raw_boundaries": {
+    "three": [
+      0,
+      33.333333333333336,
+      66.66666666666667,
+      100
+    ],
+    "five": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ]
+  },
+  "intervals": "Left inclusive/right exclusive, final interval includes100. Raw confidence and all originalobservations retained; no empiricalquantile bins or retrospectiveboundary adjustment.",
+  "scope": "Matched source0 ownTRAIN native ON20 references,150K3/200K4pilotimages and20people/task. Five inner class-balanced source folds,all5noises/source together. No originalheld outcomes, newneuralpaths, posthoc point promotion or faileda2.5reporter rescue.",
+  "method": "NumericM1 refitted inside every innerTRAIN; ordinal cumulative-logit model uses same standardized loggap/logneuralL, ordered latent cutpoints, fixedlatentintercept0/noisescale1. FixedL2.01 on slopes. Categoryprobabilities never sensoryinput.",
+  "fitting": "3fixedstarts,SLSQPanalyticgradient,finite/solver_success/no-worse-start/ordered-bounds/KKTinf<=1e-4; failedattempts remain invalid. Original M0/M1Powell/bounds/convergence retained.",
+  "numeric_reconstruction": "For each ordinal bin, one GLOBAL own-innerTRAIN rawmean is its representative,shared allclasses/noises. An empty TRAINbin uses its prespecified midpoint with explicitflag; no humanrow imputation.",
+  "evaluation": "Raw0--100 class/noise meanCMAE remains primary. Same-resolution properRPS against numericCDF and noise-only control; do not compare rawRPS/NLL across different categorycounts. Qualify for a future outercontext test only if complete5foldCV,>=5percent rawscaleMAE improvement,RPSnonworse versus numeric in samebins,>=3improvedfolds. No fullmodelacceptance from confidence alone.",
+  "original_200_margins_unchanged": true,
+  "operational_watchdog_seconds": 2400,
+  "max_single_thread_fitters": 1,
+  "prior_costs": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SENSORY_FULL_TRAIN_RESULT_20261104_v30.json",
+      "sha256": "3f6270b22dafa092ac50776311514a7c7168143435126ff4b741e6af306b4c24"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CAUSAL_INPUT_CONFIDENCE_REVIEW_20261104_v30.json",
+      "sha256": "fdcd8dd42933e2c6515b3317165fcc8d42750200daea4da3402bfc3c5ef1739d"
+    }
+  ],
+  "source_sha256": {
+    "behavioral/research/ordinal_confidence.py": "0f58450ff265cc2c34b6dffecd6d7d853be0e95ad2d7a7dc132fff63c16e422e",
+    "tools/compare_ordinal_confidence.py": "61bda60bfb8d7ebcb6a1ded4a2abdfbc9a61d87f7b201e982e4c57bfab26e896",
+    "behavioral/research/mean_confidence_transfer.py": "54f39b0ea7aecb636be09a48fbee787a17819d1af5cb121dfb02e77d14d5bb37",
+    "tools/v30_native_behavior_inputs.py": "e3d88e643f1d113eca82d78310c1e5551d555881caf05955ccf45e017032456f",
+    "tools/audit_causal_input_confidence.py": "df28c300311923337a7eeb5868a3234790fb5f9983911cc1734c6539c754c110"
+  },
+  "scoped_tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\ordinal_tests_02.xml",
+    "sha256": "72b6a385988b047dabd361985d16b260d8ef839482eb0740e9bff5e9734e5b9f"
+  },
+  "new_neural_paths": 0,
+  "changes_to_SNN_connector_Wang_or_choices": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
