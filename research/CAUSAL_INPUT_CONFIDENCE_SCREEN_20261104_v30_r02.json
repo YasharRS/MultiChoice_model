@@ -1,0 +1,82 @@
+{
+  "schema": "prospective_causal_input_strength_confidence_information_screen_v30",
+  "status": "registered_before_new_TRAIN_diagnostic",
+  "registered_at": "2026-11-04T13:01:04.143316+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v30.json",
+    "sha256": "a6c6df218a06c12c5efe71013f0fe92b33fbdf52ebb2bf4db21741ecd6b111a0"
+  },
+  "original_policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_IMAGE_HUMAN_COMPARISON_20261104_v30.json",
+    "sha256": "ec3469f49ca785a7504441ba277167f3d7c1d4b14249993cfb94c405bb5de6bb"
+  },
+  "original_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\jobs_manifest.json",
+    "sha256": "b0cffca53ee236089763d28c58df75bcd02a4604e06ddcebbb3edfaeb3de17b3"
+  },
+  "closed_native_bank_root": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z",
+  "closed_native_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_IMAGE_RESULT_REVIEW_20261104_v30.json",
+    "sha256": "ce0a40b8b859c9827fafdeb0ca8f5450b223c367e8fc8342883d95e5b7a7f1f3"
+  },
+  "cells": [
+    "K3_ON20",
+    "K3_a2p5",
+    "K4_ON20"
+  ],
+  "feature": "log1p of mean total expected sensory AMPA drive strictly before actual native decision, using original0.1ms bin boundaries and fixed cleanTRAIN scaling; event amplitude/rate mean matching removed explicitly. No future bins, labels, human choice, noise level or image-specific normalization.",
+  "comparators": [
+    "gap+latency fixed-Ridge diagnostic",
+    "same plus ONE causal sensory-strength covariate"
+  ],
+  "CV": "Five class-balanced source-group folds strictly inside original source0 pilot ownTRAIN. All5noiseversions stay together; deterministicSHAseed0; fit scale/intercept/Ridge only inside each innerTRAIN.",
+  "probe": "Fixedalpha.01 weighted normal-equation diagnostic; report unclipped OOFimage means and macroclass/noisemeans. Not a new calibrated observer or accepted confidence fit.",
+  "prespecified_qualification": {
+    "minimum_relative_OOF_MSE_gain": 0.05,
+    "macro_class_noise_MAE_nonworse_tolerance": 1e-12,
+    "minimum_improved_folds": 3,
+    "minimum_positive_strength_slope_folds": 3
+  },
+  "human_scope": "All20participants on150/200pilotimages; no original held outcomes; do not remove an incompleteimage or humanconfidence row silently.",
+  "scoped_tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\causal_confidence_tests_03.xml",
+    "sha256": "3c18bac08627390213ecb971fcd202c489be10b7cc3c2c32cdee94d6b40a46c5"
+  },
+  "source_sha256": {
+    "tools/audit_causal_input_confidence.py": "579eaf01266deb16b3371c2eff1ff0772a055c87793f5a941c19a9783499dab9",
+    "tools/v30_native_behavior_inputs.py": "e3d88e643f1d113eca82d78310c1e5551d555881caf05955ccf45e017032456f",
+    "bridge/synaptic_image_capsule.py": "107ada66b7f660eba6de8b0f963c06cbaf48c3cb091e26f8ecec8315b5ca8e92",
+    "behavioral/research/synaptic_image_plan.py": "e209cc2081368b1c256e9c3a0c76a788320d69f03b2f9b372fcc3db5236871a6"
+  },
+  "max_single_thread_CPU_processes": 1,
+  "prior_costs": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_IMAGE_RESULT_REVIEW_20261104_v30.json",
+      "sha256": "ce0a40b8b859c9827fafdeb0ca8f5450b223c367e8fc8342883d95e5b7a7f1f3"
+    }
+  ],
+  "no_new_neural_paths": true,
+  "no_SNN_or_connector_changes": true,
+  "no_best_promotion": true,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "supersedes": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CAUSAL_INPUT_CONFIDENCE_SCREEN_20261104_v30.json",
+    "sha256": "41f07bf637695f8e18052169323590cda2fa01123f468091498b0b273199f63e"
+  },
+  "failed_attempt": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\causal_input_confidence_screen_failure_01\\failure.json",
+    "sha256": "4c6b6fcd9cf03ae9e97385236a8e0fef318ae817485001299d0fb93ac3c16486"
+  },
+  "technical_repair": "Uniform30-bin and time-weighted333/334-tick mean metadata formats are independently documented in preserved collectors. Accept either exact serializer at unchanged1e-9Hz tolerance, record which. Native rate programs, causal covariate, TRAIN information criteria and all scores unchanged. No silent tolerance increase.",
+  "preserved_serializer_sources": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\collect_current_noisy_r10.py",
+      "sha256": "5f3336f53fdf7b7ce53a9f7af25c58868fb828da4f1c7a7f1781f0cdcb3ee5a2"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\collect_synaptic_images.py",
+      "sha256": "618a53ff3156e4a13826e1a4921c206337c956d61163ef4f2b9dacf606815c70"
+    }
+  ]
+}
