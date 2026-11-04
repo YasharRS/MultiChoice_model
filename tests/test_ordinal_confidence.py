@@ -56,3 +56,10 @@ def test_real_native_report_fit_preserves_choices_raw_confidence_and_order():
     np.testing.assert_allclose(p.sum(1),1,atol=1e-12)
     assert result['latent_intercept']==0 and result['latent_noise_scale']==1
     assert (paths,humans)==original
+
+
+def test_dashboard_keeps_noise_only_limit_and_human_fit_status_explicit(tmp_path):
+    from tools.ordinal_confidence_dashboard import reviewed,local_rows,stage_label
+    assert reviewed(tmp_path) is None
+    value=dict(summary={'3class':{'numeric':{'C_mean_MAE':13.57},'3':{'C_mean_MAE':10.55,'noimage_numeric_C_mean_MAE':6.81},'5':{'C_mean_MAE':10.55}}})
+    assert 'not noise-only' in stage_label(value) and not local_rows(value)[0]['full_human_fit_acceptance_met']

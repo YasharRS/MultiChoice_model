@@ -54,6 +54,14 @@ def rps(h,p):
     return total/len(h)
 
 
+def raw_means(rows,groups):
+    w=weights(rows,True);means=[]
+    for noise,label in groups:
+        take=[i for i,r in enumerate(rows) if float(r['noise_level'])==noise and int(r['true_label_vision'])==label]
+        means.append(sum(float(w[i])*float(rows[i]['confidence_0_100']) for i in take)/sum(float(w[i]) for i in take))
+    return np.array(means)
+
+
 def review(fits,output):
     fits,output=Path(fits).resolve(),Path(output).resolve()
     if output.exists():raise FileExistsError('Preserve every independent ordinal review')
@@ -72,6 +80,8 @@ def review(fits,output):
             if set(f['train_sources'])&set(f['test_sources']) or set(f['train_sources'])!={r['source_id'] for r in tr} or set(f['test_sources'])!={r['source_id'] for r in te}:
                 raise ValueError('A held source entered training')
             groups=[tuple(g) for g in f['group_order']];models=f['models'];checked={}
+            actual_means=raw_means(te,groups);TRAIN_means=raw_means(tr,groups)
+            np.testing.assert_allclose(actual_means,f['observed_raw_means'],rtol=0,atol=1e-10)
             for name in ('numeric','3','5'):
                 entry=models[name]
                 if entry['status']!='valid':checked[name]=dict(status='invalid_no_valid_score');continue
@@ -80,13 +90,20 @@ def review(fits,output):
                 m=read(spec['path']);s=independent_scales(nr)
                 for key in ('mean','rms'):np.testing.assert_allclose(m['scales'][key],s[key],rtol=0,atol=1e-12)
                 if name=='numeric':
-                    for a in m['attempts']:
-                        if a.get('theta') is None:continue
-                        value=recount(tr,nr,dict(m,theta=a['theta']))['mean_absolute_error_points']/context['fold']['norms']['C']
-                        np.testing.assert_allclose(value,a['objective'],rtol=0,atol=1e-9)
-                        start=recount(tr,nr,dict(m,theta=a['initial_theta']))['mean_absolute_error_points']/context['fold']['norms']['C']
-                        good=bool(a['solver_success'] and value<=start+1e-8)
-                        if good!=(a['status']=='converged'):raise ValueError('Invalid numeric attempt assigned a score')
+                    for filename in ('numeric_M0.json','numeric_M1.json'):
+                        current=read(Path(f['result']['path']).parent/filename);accepted=[]
+                        bounds=np.array([[-10,10],[0,5],[0,3]] if current['family']=='M0' else [[-10,10],[0,5],[-5,0],[0,3]])
+                        for a in current['attempts']:
+                            if a.get('theta') is None:continue
+                            theta=np.array(a['theta'])
+                            value=recount(tr,nr,dict(current,theta=a['theta']))['mean_absolute_error_points']/context['fold']['norms']['C']
+                            np.testing.assert_allclose(value,a['objective'],rtol=0,atol=1e-9)
+                            start=recount(tr,nr,dict(current,theta=a['initial_theta']))['mean_absolute_error_points']/context['fold']['norms']['C']
+                            good=bool(a['solver_success'] and value<=start+1e-8 and np.isfinite(theta).all() and np.all(theta>=bounds[:,0]-1e-12) and np.all(theta<=bounds[:,1]+1e-12))
+                            if good!=(a['status']=='converged'):raise ValueError('Invalid numeric attempt assigned a score')
+                            if good:accepted.append(a)
+                        best=min(accepted,key=lambda a:(a['objective'],a['start'])) if accepted else None
+                        if best is not None and (best['start']!=current['selected_start'] or best['theta']!=current['theta']):raise ValueError('Numeric attempt selection changed')
                     score=recount(te,ne,m)
                     if score['missing_groups']:raise ValueError('Incomplete numeric test support')
                     np.testing.assert_allclose(score['mean_absolute_error_points'],entry['C_mean_MAE'],rtol=0,atol=1e-9)
@@ -113,6 +130,10 @@ def review(fits,output):
                 error=float(np.mean(abs(mean-np.array(f['observed_raw_means']))));score=rps(h,p)
                 np.testing.assert_allclose([error,score],[entry['C_mean_MAE'],entry['RPS']],rtol=0,atol=1e-9)
                 numeric_model=read(models['numeric']['model']['path']);np.testing.assert_allclose(rps(h,probabilities(ne,groups,numeric_model,levels)),entry['numeric_RPS_same_bins'],rtol=0,atol=1e-9)
+                noise_prob=np.array([target[[i for i,g in enumerate(groups) if g[0]==noise]].mean(0) for noise,label in groups])
+                noise_means=np.array([TRAIN_means[[i for i,g in enumerate(groups) if g[0]==noise]].mean() for noise,label in groups])
+                np.testing.assert_allclose([rps(h,noise_prob),np.mean(abs(noise_means-actual_means))],
+                    [entry['noimage_RPS'],entry['noimage_numeric_C_mean_MAE']],rtol=0,atol=1e-9)
                 checked[name]=dict(status='verified',C_mean_MAE=error,RPS=score,numeric_RPS_same_bins=entry['numeric_RPS_same_bins'])
             records.append(checked)
         summary={}
@@ -127,7 +148,7 @@ def review(fits,output):
     result=dict(schema='independent_numeric_three_five_confidence_TRAIN_review_v30',status='verified',producer=bind(fits/'outer_ledger.json'),registration=ledger['registration'],
         summary=verified,ordinal_attempts_independently_replayed=attempts,inner_source_separation_verified=True,
         actual_raw_confidence_unchanged=True,numeric_M1_loss_normalizer='Fixed original source0 protocol Cnorm; positive multiplier only, never an input feature or held-score scale. RawCMAE used for CVcomparison.',
-        no_final_model_promotion=True,no_neural_choice_or_DT_RT_improvement_claim=True,review_source=bind(__file__),
+        noise_only_RPS_and_raw_means_independently_verified=True,no_final_model_promotion=True,no_neural_choice_or_DT_RT_improvement_claim=True,review_source=bind(__file__),
         actual_process_seconds=time.process_time()-cpu,wall_seconds=time.monotonic()-tick,human_fit_accepted=False,goal_complete=False)
     write_json(output,result);return result
 

@@ -1383,6 +1383,11 @@ def snapshot(round_id,root=ROOT,memory=None):
             for row in rows:
                 if row.get('job_spec',{}).get('current_synaptic_fulltrain_v30'):
                     row['stage_line']='All2165publishedfiles preserved; raw1260-path union and original choice guards reviewed; class-bias guard failed, no new report/best promotion'
+    from tools.ordinal_confidence_dashboard import reviewed as ordinal_review,local_rows as ordinal_rows,stage_label as ordinal_label
+    ordinal=ordinal_review(root)
+    if ordinal:
+        local=ordinal_rows(ordinal)+local
+        if not controller and all(r.get('status') not in ACTIVE for r in rows):active_goal_stage=ordinal_label(ordinal)
     return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller,
                 active_goal_stage=active_goal_stage)
 

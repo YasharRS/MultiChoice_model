@@ -1,0 +1,93 @@
+{
+  "schema": "sealed_numeric_three_five_level_confidence_pilot_v30",
+  "recorded_at": "2026-11-04T13:45:09.448137+00:00",
+  "status": "ordinal_improves_numeric_inner_CV_noise_only_still_better",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\ORDINAL_CONFIDENCE_STUDY_20261104_v30.json",
+    "sha256": "88645ce940b82dfb243a48be73e78587226440a5b4bd86a263c3328f5a15bff2"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\ordinal_confidence_screen_01\\outer_ledger.json",
+    "sha256": "1a20936f99ed0a48913c2e61e6a0cae8c2707b0d403093a87c89f1dc08326059"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\ordinal_confidence_TRAIN_review_02.json",
+    "sha256": "15eefdc0490e415e0832d17050b5e4766a6bfcc74bde78454d448dc986ecb920"
+  },
+  "prior_review_preserved": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\ordinal_confidence_TRAIN_review_01.json",
+    "sha256": "222637455ee97ac0380999678d991e90e2f0a9d0051052b19142488ed146a504"
+  },
+  "costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\ordinal_confidence_costs_01.json",
+    "sha256": "d0dd190773ef6310e5651b07427b0e3946c5a0d1a9d1a85b24a2005d3598f6a1"
+  },
+  "summary": {
+    "3class": {
+      "numeric": {
+        "status": "complete_CV",
+        "C_mean_MAE": 13.574433332009113
+      },
+      "3": {
+        "status": "complete_CV",
+        "C_mean_MAE": 10.551867729807642,
+        "RPS": 0.21175083551710766,
+        "numeric_RPS_same_bins": 0.23338338125467578,
+        "noimage_RPS": 0.19567083333333335,
+        "noimage_numeric_C_mean_MAE": 6.812974529485631,
+        "raw_scale_error_gain": 0.22266606113672005,
+        "eligible_for_future_outer_context_test": true
+      },
+      "5": {
+        "status": "complete_CV",
+        "C_mean_MAE": 10.546172436670599,
+        "RPS": 0.20711690690298185,
+        "numeric_RPS_same_bins": 0.22984857685059992,
+        "noimage_RPS": 0.1931927083333333,
+        "noimage_numeric_C_mean_MAE": 6.812974529485631,
+        "raw_scale_error_gain": 0.22308562142316035,
+        "eligible_for_future_outer_context_test": true
+      }
+    },
+    "4class": {
+      "numeric": {
+        "status": "complete_CV",
+        "C_mean_MAE": 9.445103999994567
+      },
+      "3": {
+        "status": "complete_CV",
+        "C_mean_MAE": 8.679721347253539,
+        "RPS": 0.16743196436886784,
+        "numeric_RPS_same_bins": 0.17401586233998084,
+        "noimage_RPS": 0.15808046874999998,
+        "noimage_numeric_C_mean_MAE": 6.808703435465835,
+        "raw_scale_error_gain": 0.08103485707954816,
+        "eligible_for_future_outer_context_test": true
+      },
+      "5": {
+        "status": "complete_CV",
+        "C_mean_MAE": 8.699802357486371,
+        "RPS": 0.16439534675109244,
+        "numeric_RPS_same_bins": 0.18293295269480475,
+        "noimage_RPS": 0.155784423828125,
+        "noimage_numeric_C_mean_MAE": 6.808703435465835,
+        "raw_scale_error_gain": 0.0789087809418112,
+        "eligible_for_future_outer_context_test": true
+      }
+    }
+  },
+  "plots": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\ordinal_confidence_plots_01\\manifest.json",
+    "sha256": "3f6513f6b99f0f4392e331bfedfa0ed8f513181888c48d69e0e59b4fc68ca185"
+  },
+  "plot_visual_QA": "PNG inspected; zero-based common0--16raw confidence-error scale, allnumbers/control/estimator limits readable.",
+  "scope": "Originalsource0TRAIN inner5sourcefolds,150/200noisyimages/20people; actualfixednativeR3. Not whole5source+5subject outervalidation or a new cohort.",
+  "raw0_100_values_and_original200margins_unchanged": true,
+  "cutpoints_and_bin_representatives_TRAIN_only": true,
+  "three_and_five_not_chosen_on_originalheld": true,
+  "choices_DT_RT_SNN_Wang_unchanged": true,
+  "best_replaced": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "next_action": "Test the prespecified ordinal family under matched original outercontexts only after freezing ownTRAINselection; keepnumericrawmeans andnoise-onlycontrols. Mainchoice/bias block remains separate. No badcandidateconfidence rescue."
+}
