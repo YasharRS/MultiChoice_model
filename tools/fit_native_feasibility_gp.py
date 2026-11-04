@@ -16,6 +16,14 @@ if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 from behavioral.research.goal32_native_objective import bind,bound,read,sha
 
 
+def training_rows(data,task,expected):
+    rows=[r for r in data['records'] if r['task']==task]
+    if (type(expected) is not int or expected<6 or len(rows)!=expected
+            or len({r['parameter_key'] for r in rows})!=expected):
+        raise ValueError('Registered number of distinct measured native points required')
+    return rows
+
+
 def fit(registration,task,output):
     from behavioral.research.goal33_ax_search import environment
     environment()
@@ -30,10 +38,9 @@ def fit(registration,task,output):
     if reg['schema']!='registered_native_feasibility_surrogate_v1':raise ValueError('Registration required')
     for name,digest in reg['source_sha256'].items():
         if sha(ROOT/name)!=digest:raise ValueError('Registered source changed')
-    data=bound(reg['data']);requests=bound(reg['unsubmitted_requests'])
+    data=bound(reg['data']);requests=bound(reg['unsubmitted_requests']) if reg.get('unsubmitted_requests') else None
     if data['status']!='verified':raise ValueError('Independent raw-control replay required')
-    rows=[r for r in data['records'] if r['task']==task]
-    if len(rows)!=6 or len({r['parameter_key'] for r in rows})!=6:raise ValueError('Six distinct measured native points required')
+    rows=training_rows(data,task,reg.get('expected_points_per_task',6))
     output=Path(output)
     if output.exists():raise FileExistsError('Preserve previous model attempts')
     output.mkdir(parents=True)
@@ -61,7 +68,7 @@ def fit(registration,task,output):
         (output/'failure.json').write_text(json.dumps(dict(status='invalid_GP_fit',error=type(exc).__name__,
             attempts=attempts,actual_process_seconds=time.process_time()-cpu,wall_seconds=time.monotonic()-tick),indent=2)+'\n')
         raise
-    pending=requests['tasks'][task]['candidates']
+    pending=requests['tasks'][task]['candidates'] if requests else []
     points=[dict(parameter_key=r['parameter_key'],unit_point=r['unit_point'],scope='measured_native',
                  actual_native_eligible=r['control_eligible']) for r in rows]
     points.extend(dict(parameter_key=r['parameter_key'],unit_point=r['unit_point'],scope='unsubmitted_candidate',

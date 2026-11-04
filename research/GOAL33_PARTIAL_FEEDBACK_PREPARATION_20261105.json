@@ -1,0 +1,75 @@
+{
+  "schema": "registered_partial_native_feedback_preparation_v1",
+  "recorded_at": "2026-11-04T23:46:26.345012+00:00",
+  "status": "prepared_waiting_for_terminal_native_handoff",
+  "run": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z",
+  "current_states": {
+    "3class": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_constrained_proposals_03\\3class\\state.json",
+    "4class": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_constrained_proposals_04\\4class\\state.json"
+  },
+  "implementation": {
+    "behavioral/research/native_constrained_ax.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\native_constrained_ax.py",
+      "sha256": "c807795e5cf0ce93750c4ee11fb4a233a608695ece6cd0cc84aca65c23e69d26"
+    },
+    "tools/update_native_constrained_ax.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\update_native_constrained_ax.py",
+      "sha256": "aa0eda1712f88c66f5607dc76b58cdb25295b6285a87e25c69af61e704f1fd06"
+    },
+    "tools/prepare_native_feasibility_data.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\prepare_native_feasibility_data.py",
+      "sha256": "16ec29a5af1d134e6dd2f13c08943ec2db91f9603cf76f8aa121a6ea0cd345c9"
+    },
+    "tools/fit_native_feasibility_gp.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_native_feasibility_gp.py",
+      "sha256": "49c55c87dc47dbe6845e2b76be8bf489a0ed9ddd9901e75e84235b2d45d6e387"
+    },
+    "tools/propose_native_feasible_ax.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\propose_native_feasible_ax.py",
+      "sha256": "3b1b253b9ba5014b462abef9f0f1bd8940afd4083f6c9052eb487093930cba88"
+    }
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\feedback_tests_02.log",
+    "sha256": "23a62a0c342ab0edc085b4afc4da34520a640e09835bff44822b847a2e259cf0"
+  },
+  "scoped_tests_passed": 10,
+  "existing_states_readonly_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_feedback_existing_states_review_01.json",
+    "sha256": "8c8b3a81cc25a225ff6b4de532f1c24aa1cce4f1f5a57e0ab743d49d941c4669"
+  },
+  "steps": [
+    "Revalidate controller PID/command and wait for actual terminal Ax_native_results_ready_for_tell; no duplicate fitter or backup.",
+    "Freeze terminal controller/handoff/costs and independently verified bank. Register raw-control replay over all three banks and all 18 score receipts; keep numerical/control failures without J.",
+    "Replay native activity and original gates, preserve all old costs, then seal exact registered_partial_native_Ax_feedback_v1 with two current state bindings, replay data, terminal controller, handoff, costs and source hashes.",
+    "Run tools/update_native_constrained_ax.py once to a fresh output. It checks exact trial/job/head/objective/ownTRAIN/support/margins and preserves the parent states byte-exactly. Audit Ax actual observations and unknown R1 SEM.",
+    "Register native GP fit with expected_points_per_task=9 and current replay data, fit at most two single-thread tasks, independently replay predictions before using them.",
+    "Register a fresh acquisition using new completed fork states, prior_feedback binding, all actual data and native GP bindings. Propose three/task with real partial-data qLogNEI; no invented J or held feedback.",
+    "Independently inspect proposal/data/native bindings, costs/quota/storage and physical inputs before one immutable next dispatch. Do not restart the legacy blind host."
+  ],
+  "actual_imports_performed": 0,
+  "new_GP_fits": 0,
+  "new_acquisitions": 0,
+  "new_remote_jobs": 0,
+  "held_human_outcomes_read": false,
+  "scientific_acceptance_changed": false,
+  "prior_source_archives": {
+    "tools/propose_native_feasible_ax.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\source_snapshots\\propose_native_feasible_ax_04.py.source",
+      "sha256": "e22d838449546180686c2c0e07a7958c26863979783bdcd055e4fc2e2e468912"
+    },
+    "tools/fit_native_feasibility_gp.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\source_snapshots\\fit_native_feasibility_gp_01.py.source",
+      "sha256": "9ead37443f64bc5a74d874aeb30c35b342eb042634c41deccdb1284cf7627b0b"
+    },
+    "tools/prepare_native_feasibility_data.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\source_snapshots\\prepare_native_feasibility_data_01.py.source",
+      "sha256": "b12caf0c2af0a192f9bec3f0bc4ac01f7f4b9dcd29650f8234eb592e1245b184"
+    }
+  },
+  "test_harness_failure": {
+    "reason": "Default pytest temporary directory could not be enumerated on Windows; tests rerun in a fresh dedicated work directory; no native/fitting failure"
+  },
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

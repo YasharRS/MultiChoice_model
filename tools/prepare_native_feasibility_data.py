@@ -84,12 +84,15 @@ def prepare(registration, output):
             if value is not None:
                 if not eligible or score['status'] not in ('valid','measured_infeasible') or not score.get('independent_observer_replay_passed'):
                     raise ValueError('Failed control or observer cannot contribute a J')
-            elif score['status']!='native_control_infeasible':
+            elif score['status'] not in ('native_control_infeasible','invalid','technical_failure'):
                 raise ValueError('Unregistered numerical/technical failure needs separate review')
+            if score['status']=='native_control_infeasible' and eligible:
+                raise ValueError('Native failure status contradicts actual controls')
             rows.append(dict(task=task,unit_point=point['unit_point'],parameter_key=key[1],
                 actual_score=spec,bank=bank_spec,native_control_margin=margin,native_controls=controls,
                 control_eligible=eligible,J=value,choice_deltas=score['choice_guard_deltas'],
-                native_control_only=value is None,noise_variance=None,noise_status='unknown_not_zero'))
+                native_control_only=value is None,score_status=score['status'],
+                noise_variance=None,noise_status='unknown_not_zero'))
     if scores: raise ValueError('A score has no independently verified bank owner')
     if Path(output).exists(): raise FileExistsError('Preserve prior attempts')
     result=dict(schema='verified_partial_native_feasibility_observations_v1',status='verified',registration=bind(registration),

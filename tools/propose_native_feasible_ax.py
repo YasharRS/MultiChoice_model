@@ -16,6 +16,7 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 from behavioral.research import goal33_ax_search as old
+from behavioral.research import native_constrained_ax as partial
 from behavioral.research.goal32_native_objective import bound,read,bind,sha
 
 
@@ -36,6 +37,25 @@ def eligible_pool(points, measured, selected, probabilities, floor, distance):
     return mask & (torch.cdist(points,prior).min(-1).values>=distance)
 
 
+def prior_reservations(state, reg, task):
+    """Migrate legacy unsent reservations once; later forks require resolution."""
+    pending=[r for r in state['records'] if r['status']=='pending']
+    if state['schema']==old.SCHEMA:
+        old.validate(state)
+        previous_requests=bound(reg['unsubmitted_requests'])
+        if {r['parameter_key'] for r in pending}!={r['parameter_key'] for r in previous_requests['tasks'][task]['candidates']}:
+            raise ValueError('Reconcile all unsubmitted old reservations before proposing')
+    else:
+        partial.validate(state);partial.audit_snapshot(state)
+        if pending:raise ValueError('Resolve actual pending native trials before another fork proposal')
+        feedback=bound(reg['prior_feedback'])
+        if (feedback['status']!='actual_results_imported_no_new_ask'
+                or feedback['tasks'][task]['state']!=reg['previous_states'][task]
+                or feedback['partial_native_data']!=reg['data']):
+            raise ValueError('New proposals require exact completed feedback and matching partial data')
+    return pending
+
+
 def propose(registration,task,output):
     cpu,tick=time.process_time(),time.monotonic()
     reg=read(registration)
@@ -53,16 +73,20 @@ def propose(registration,task,output):
     from botorch.acquisition.objective import GenericMCObjective
     from botorch.sampling.normal import SobolQMCNormalSampler
     torch.set_num_threads(1);torch.manual_seed(reg['seed'])
-    data=bound(reg['data']);state=bound(reg['previous_states'][task]);old.validate(state)
+    data=bound(reg['data']);state=bound(reg['previous_states'][task])
+    pending=prior_reservations(state,reg,task)
     if state['identity']['objective_sha256']!=reg['analysis_registration']['sha256']:
         raise ValueError('Behavioral objective identity changed')
-    previous_requests=bound(reg['unsubmitted_requests'])
-    pending=[r for r in state['records'] if r['status']=='pending']
-    if {r['parameter_key'] for r in pending}!={r['parameter_key'] for r in previous_requests['tasks'][task]['candidates']}:
-        raise ValueError('Reconcile all unsubmitted old reservations before proposing')
     rows=[r for r in data['records'] if r['task']==task]
     if {r['parameter_key'] for r in rows}!={r['parameter_key'] for r in state['records'] if r['status']!='pending'}:
         raise ValueError('Every actual prior point must remain in the new search')
+    records={r['parameter_key']:r for r in state['records'] if r['status']!='pending'}
+    for row in rows:
+        actual=records[row['parameter_key']]
+        if (actual['measurement']!=row['actual_score'] or actual['unit_point']!=row['unit_point']
+                or actual['objective']!=row['J']
+                or (row['J'] is not None and actual['constraints']!=row['choice_deltas'])):
+            raise ValueError('Partial observations differ from the actual Ax ledger receipts')
     good=[r for r in rows if r['J'] is not None]
     X=torch.tensor([r['unit_point'] for r in good],dtype=torch.float64)
     Y=torch.tensor([[r['J']]+[r['choice_deltas'][n] for n in old.CONSTRAINTS] for r in good],dtype=torch.float64)
@@ -91,6 +115,8 @@ def propose(registration,task,output):
             raise ValueError('Behavioral surrogate did not converge without worsening its likelihood')
         native=SingleTaskGP(allX,nativeY,outcome_transform=Standardize(m=1))
         native_fit=bound(reg['native_GP'][task]);weight=native_fit['weights'];
+        if (native_fit['training_data']!=reg['data'] or native_fit['native_training_points']!=len(rows)
+                or native_fit['task']!=task):raise ValueError('Native GP trained on different observations')
         if sha(weight['path'])!=weight['sha256']:raise ValueError('Native GP weights changed')
         native.load_state_dict(torch.load(weight['path'],weights_only=True));native.eval();human.eval()
         model=ModelListGP(human,native);model.eval()
@@ -123,7 +149,7 @@ def propose(registration,task,output):
             if len(selected)==3:break
         if len(selected)!=3:raise ValueError('No three diverse qualified proposals; review without any remote submission')
         client=old._restore(state)
-        withdrawn=[]
+        withdrawn=deepcopy(state.get('withdrawn_unsubmitted_trials',[]))
         for row in pending:
             client.abandon_trial(row['trial_index'],reason='Unsubmitted request superseded by registered native-feasibility-aware search')
             withdrawn.append(dict(row,withdrawn_without_neural_execution=True))
@@ -135,6 +161,7 @@ def propose(registration,task,output):
             new['records'].append(deepcopy(row))
         new.update(schema='goal33_native_feasibility_constrained_Ax_state_v1',ax_snapshot=client.to_json_snapshot(),
             search_registration=bind(registration),withdrawn_unsubmitted_trials=withdrawn,parent_state=reg['previous_states'][task])
+        partial.validate(new)
         weights=output/'human_GP_state.pt';torch.save(human.state_dict(),weights)
         state_path=output/'state.json';state_path.write_text(json.dumps(new,indent=2,allow_nan=False)+'\n')
         history=output/'history.json';history.write_text(json.dumps(dict(identity=new['identity'],identity_sha256=new['identity_sha256'],records=new['records']),indent=2,allow_nan=False)+'\n')
