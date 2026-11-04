@@ -12,6 +12,7 @@ ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 
 def current_wang_bo(job):
+    if job.get('current_protected_kinetic_v30') is True:return True
     if job.get('current_log_gain_confirmation_v30') is True:return True
     if job.get('current_population_gain_v30') is True:return True
     if job.get('current_synaptic_image_v30') is True or job.get('current_recurrence_image_v30') is True:return True
@@ -1322,6 +1323,7 @@ def snapshot(round_id,root=ROOT,memory=None):
     controller_paths+=[e['state_path'].parent/'parameter_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'population_gain_controller.json' for e in entries if e['job'].get('current_population_gain_v30')]
     controller_paths+=[e['state_path'].parent/'log_gain_confirmation_controller.json' for e in entries if e['job'].get('current_log_gain_confirmation_v30')]
+    controller_paths+=[e['state_path'].parent/'protected_kinetic_controller.json' for e in entries if e['job'].get('current_protected_kinetic_v30')]
     if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json','image_controller.json','recurrence_controller.json','class_mix_controller.json','class_mix_step_controller.json','synaptic_controller.json','v30_image_controller.json','sensory_fulltrain_controller.json')]
     for path in controller_paths:
         try:
@@ -1418,11 +1420,16 @@ def snapshot(round_id,root=ROOT,memory=None):
     from tools.goal30_followup_dashboard import closure as followup_closure,local_rows as followup_rows,stage_label as followup_label
     followup=followup_closure(root)
     if (followup and any(e['job'].get('kernel_slug') in followup['_refs'] for e in entries)
+            and not any(e['job'].get('current_protected_kinetic_v30') for e in entries)
             and all(r.get('status') not in ACTIVE for r in rows)):
         active_goal_stage=followup_label();local=followup_rows(root)+local;controller=None
         for row in rows:
             if row.get('job_spec',{}).get('kernel_slug') in followup['_refs']:
                 row['stage_line']='All published files preserved; full ownTRAIN bias/omission guards failed; no observer rescue or best replacement'
+    kinetic=[e for e in entries if e['job'].get('current_protected_kinetic_v30')]
+    if kinetic:
+        from tools.goal30_followup_dashboard import kinetic_stage
+        active_goal_stage=kinetic_stage(kinetic)
     return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller,
                 active_goal_stage=active_goal_stage)
 

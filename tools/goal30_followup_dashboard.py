@@ -54,3 +54,17 @@ def local_rows(root):
 
 def stage_label():
     return 'Goal30: gain confirmation rejected (bias/omissions); protected best retained. Exact-best kinetic CPU gates passed; CUDA/native fitting pending. Human fit not accepted.'
+
+
+def kinetic_stage(entries):
+    """A new nominal block supersedes closed gain/CPU-only status labels."""
+    try:
+        newest=max(entries,key=lambda e:e.get('stamp',''))
+        path=Path(newest['state_path']).parent/'verified_nominal_01.json'
+        if path.exists():
+            proof=read(path)
+            if proof['status']=='verified':
+                eligible=sum(c['nominal_control_eligible'] for j in proof['jobs'] for c in j['cases'])
+                return f'Goal30: four kinetic controls independently verified; {eligible}/4 nominal-qualified. Exact-head image pilot/behavioral scoring pending; human fit not accepted.'
+    except (OSError,ValueError,KeyError,TypeError):pass
+    return 'Goal30: K3 E-tau24/NMDA120 and K4 I-tau12/GABA6 nominal GPU controls; full2000 neurons, two devices/account. Actual CUDA gates/default replay/controls pending; no new human fit.'

@@ -14,7 +14,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\WANG_EXTENDED_PARAMETER_STUDY_20261104_v30.json",
     "sha256": "93505d038c63c5bf361315ec88111d7bf3a01ed65f7cdbe216cb0688cee0c334"
   },
-  "stage": "stage3_exact_protected_kinetic_CPU_verified_native_preparation_pending",
+  "stage": "stage3_protected_kinetic_native_nominal_controls_running",
   "protected_incumbents": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
     "sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d"
@@ -24,24 +24,45 @@
     "sha256": "ce3304d6a5b09f309846e9474cec09199bf2f0dc5e2495867facde8a5d1d9769"
   },
   "previous_three_step_jobs": "terminal_complete_reviewed_negative_no_incumbent_replacement",
-  "current_new_GPU_jobs": [],
+  "current_new_GPU_jobs": [
+    {
+      "job": "wang-kinetics-3c",
+      "ref": "yasharrs/wang-kinetics-3c-20261104t170500z",
+      "version": 1,
+      "account": "yasharrs",
+      "profile": "yasharrs",
+      "scope": "registered_nominal_controls_only"
+    },
+    {
+      "job": "wang-kinetics-4c",
+      "ref": "yasharrshahir/wang-kinetics-4c-20261104t170500z",
+      "version": 1,
+      "account": "yasharrshahir",
+      "profile": "personal",
+      "scope": "registered_nominal_controls_only"
+    }
+  ],
   "current_fitting_processes": [],
-  "current_finite_controllers": [],
+  "current_finite_controllers": [
+    {
+      "pid": 21272,
+      "session": 6979,
+      "record": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-protected-kinetics-20261104t170500z\\protected_kinetic_controller.json"
+    }
+  ],
   "recurring_scheduler_status": "paused",
   "new_fits": 0,
   "new_native_paths": 7110,
-  "new_GPU_submissions": 19,
+  "new_GPU_submissions": 21,
   "next_actions": [
-    "Prepare freshboundednative block forfourregisteredkineticpoints onEXACTprotectedK3head9506 andK4head03ab. UseexistingpairedR3baseline paths/support andoriginalsource0ownTRAIN; keepallSNN/head/input/readoutidentities fixed.",
-    "Before submission: CUDAfixture/default/dense/independence andrawanchorpreflight, privateimmutable sources, source/headscope, freshrealquota andcompleteoutput/storage/saveforecast. No jobhasyetbeensubmittedforthesenewpoints.",
-    "Runoriginalnominal/background/preferredcontrols before behavioraldata; retain20Hz/50msdwell/taskgate. Rejectpoints thatfail; do notfitreportersorretrospectivelyrelaxthresholds.",
-    "ActualnativecandidateJ andoriginalseparateguards precede noise-awaretask/context-specificGP. Old80dac timeconstant scores are not9506 observations; no fantasies/countingreplaysasdata.",
-    "Smoothlink scientificnegative isclosed; do not rerun unchangedsettings. Primaryfitremains protectedbestrefinement plusfairWang-versusOFF/simplecontrol.",
-    "Alloriginal5source+5subjectcontexts,25200observations,endpoints/faircontrols,singleidentityR10,recoveryanduncertainty remainrequired; Goalnotcomplete."
+    "Monitor the existing exact-v1 nominal jobs/controller; actual GPU claims require fresh telemetry. Preserve allfiles and independently replay every CUDA/default/parameter/readout/control proof.",
+    "Only nominal-qualified new kinetic points may enter paired exact-head K3source0 9506/K4visual03ab ownTRAIN image pilots with original cachedR3 streams/support; no failednominal observerrescue or threshold relaxation.",
+    "After actual eligible native image choice guards, use matched ownTRAIN J/time/confidence and constrained task/context/identity-specific GP; no held-driven changes, alternatehead history pooling or surrogate outcome scores.",
+    "Full Goal remains alloriginal folds/25200observations/allendpoints, fairON/OFF/simple controls, onefinalidentity/task R10,recovery and separateuncertainty."
   ],
   "human_fit_accepted": false,
   "goal_complete": false,
-  "updated_at": "2026-11-04T16:43:26.581669+00:00",
+  "updated_at": "2026-11-04T17:09:35.097942+00:00",
   "physical_validation": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SYNAPTIC_PRECISION_EXECUTION_20261104_v30.json",
     "sha256": "106115554e1f3aa0da91f154f9d003ca09611919ce093e2180529f84fa4c2a94"
@@ -58,12 +79,12 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-synapse-20261104t102200z\\bootstrap_failure_review_01.json",
     "sha256": "564349e5ad74969f1372511aa8f6d4ba11bd13dd109bbb9c5bf645ae0acbe9bd"
   },
-  "current_run_id": "goal30-population-gain-20261104t141500z",
+  "current_run_id": "goal30-protected-kinetics-20261104t170500z",
   "current_jobs_manifest": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal30-population-gain-20261104t141500z\\jobs_manifest.json",
-    "sha256": "8322c85153af217a1a6d8588ce2a9424152887f660dc6b7e7db5f6d12acfad73"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal30-protected-kinetics-20261104t170500z\\jobs_manifest.json",
+    "sha256": "ec55371edbc2042081738205ea323592e413832250feb7672d11bd4dfc76c4f5"
   },
-  "current_state": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-population-gain-20261104t141500z\\deployment.json",
+  "current_state": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-protected-kinetics-20261104t170500z\\deployment.json",
   "source_bundle_reused_without_model_changes": false,
   "server_submission_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-sensory-fulltrain-20261104t124600z\\server_submission_validation_01.json",
@@ -101,10 +122,8 @@
     "sha256": "e4095bf150b11b9dd994a1fe23a5d10b70114967816d9d107ed0db569a7a6f36"
   },
   "latest_scoped_tests": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\smooth_link_kinetic_dashboard_tests_03.xml",
-    "sha256": "c95b184c3da2807e8657ab93ccbf1fccd9a37e1b4f598a27d3cbeb540e7c9689",
-    "tests_passed": 36,
-    "preserved_environment_failures": 2
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_kinetic_native_tests_03.xml",
+    "sha256": "e84a1bc4fc7cca9dfbca9003a95de435a192fb08c9ed7237ba5807e63f81009e"
   },
   "cached_ON_readout_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CACHED_ON_READOUT_REVIEW_20261104_v30.json",
@@ -114,12 +133,17 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PERFORMANCE_PRIORITY_REVIEW_20261104_v30.json",
     "sha256": "fb34c9aa975ca2afa22024bf3bfde1c5cc7437690f5cb4bb0f8283715422f3ae"
   },
-  "previous_goal_turn_classification": "progress: ordinalconfidence40fits/120starts independently reviewed, stable participant-consistency independently established; no blocker or duplicate refits.",
+  "previous_goal_turn_classification": "no_progress_toward_new_fit: existing verified neural figures delivered; no new fitting/native measurement. Idle state and prepared CPU gates revalidated before current dispatch.",
   "matched_native_behavior_registration": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_IMAGE_HUMAN_COMPARISON_20261104_v30.json",
     "sha256": "ec3469f49ca785a7504441ba277167f3d7c1d4b14249993cfb94c405bb5de6bb"
   },
-  "current_wait": null,
+  "current_wait": {
+    "kind": "finite_exact_version_controller",
+    "pid": 21272,
+    "session": 6979,
+    "record": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-protected-kinetics-20261104t170500z\\protected_kinetic_controller.json"
+  },
   "latest_native_image_review": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_IMAGE_RESULT_REVIEW_20261104_v30.json",
     "sha256": "ce0a40b8b859c9827fafdeb0ca8f5450b223c367e8fc8342883d95e5b7a7f1f3"
@@ -235,8 +259,7 @@
   "population_weight_fit_status": "prepared_registered_not_run_wait_full_independent_native_bank",
   "current_goal_turn_classification": {
     "classification": "progress",
-    "previous_turn": "Verifiednativegain closure, protectedconfidence review andbestmodel figure delivery.",
-    "current_evidence": "Newscientificsmoothlinkfitted/reviewedandclosednegative; exactheadparameterhistory resolved; fournewkineticvalues passedfullneuronCPU,dense/default/isolationchecks."
+    "evidence": "Four prospective kinetic values have fresh exact privatev1 nominal GPU jobs on two accounts; source/API/storage/CPU gates checked and one finite backup/review controller started."
   },
   "persistence_identification_limit": "Pooled marginal mixture scores cannot distinguish stable-per-person from redraw-per-trial gain; separate within-person source-split association required before a persistence claim.",
   "current_population_gain_review_policy": {
@@ -280,12 +303,12 @@
     "sha256": "27a6c0d27ce5ce784956568223533f0f8febcb49a95a9c32f11663e55557ac55"
   },
   "latest_native_execution": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOG_GAIN_EXECUTION_20261104_v30.json",
-    "sha256": "f31e7b92abe625ab935a4a5fc201a062065e7959f25e613421221c713d76d048"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PROTECTED_KINETIC_EXECUTION_20261104_v30.json",
+    "sha256": "b8d5ac55de1ab74743fa247b572b37e37ba9bdbb7bcac34a2363e8718704ebe0"
   },
   "latest_native_submission_proof": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-log-gain-confirmation-20261104t152052z\\server_submission_validation_01.json",
-    "sha256": "ab1e0d008c7027ac6650b64ec2e2daa88f3834747139bc217e50b93ef0ee0064"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-protected-kinetics-20261104t170500z\\server_submission_validation_01.json",
+    "sha256": "1b5eb4912e8c3e05db7f40f7553ee9218705516f04ffe2b03e24f808f7fdf09a"
   },
   "user_best_refinement_priority": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BEST_FIT_REFINEMENT_PRIORITY_20261104_v30.json",
@@ -353,7 +376,17 @@
     }
   ],
   "read_only_dashboard_snapshot": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_kinetic_dashboard_snapshot_01.txt",
-    "sha256": "1c9b487c4b03e54c0f8920ebfda7f3387ca4639b57398db06ff856e71e111401"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_kinetic_dashboard_snapshot_02.txt",
+    "sha256": "4b86f40710ecb3cd2820394392103970e7d3a241dcb4d08f31074eecb274d3c2"
+  },
+  "planned_new_native_control_paths": 160,
+  "protected_best_changed": false,
+  "latest_local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\goal30_local_costs_05.json",
+    "sha256": "46dbecf3218377ef480ca676ddbf16771401b6608293494f2982c293da3b6cff"
+  },
+  "latest_kinetic_launch_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PROTECTED_KINETIC_LAUNCH_REVIEW_20261104_v30.json",
+    "sha256": "483d47db6e0ebd17b27f4b75d8b200fa858d95e2eea33d909a0ddaf6e1d9b924"
   }
 }
