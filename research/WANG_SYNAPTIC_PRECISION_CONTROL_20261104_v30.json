@@ -1,0 +1,78 @@
+{
+  "schema": "prospective_synaptic_precision_physical_block_v30",
+  "registered_at": "2026-11-04T10:10:55.938678+00:00",
+  "status": "registered_before_technical_validation_and_human_fitting",
+  "parent_graph": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\nmda_conductance_graph.py",
+    "sha256": "a0627dbfe7bd1120924794c2065370e9f54f1337478fa090a2b4e6e4a9fb8800"
+  },
+  "parent_wrapper": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\nmda_charge.py",
+    "sha256": "9cb83fd57cafc6571084eccce38a71f99b8908edd208ac497bf7dda66a1ab319"
+  },
+  "scientific_question": "Can native sensory shot-noise precision at matched expected sensory conductance, and inhibitory response/decay time scales, recover missing human response support without undoing current time/confidence behavior?",
+  "additional_parameters": {
+    "sensory_event_scale": {
+      "default": 1.0,
+      "technical_envelope": [
+        0.5,
+        3.0
+      ],
+      "meaning": "Multiply only sensory AMPA event jump, never background or recurrent events."
+    },
+    "inhibitory_tau_ms": {
+      "default": 10.0,
+      "technical_envelope": [
+        5.0,
+        20.0
+      ],
+      "meaning": "Actual inhibitory membrane time constant."
+    },
+    "gaba_decay_ms": {
+      "default": 5.0,
+      "technical_envelope": [
+        2.5,
+        10.0
+      ],
+      "meaning": "Actual E and I GABA conductance decay; changing it changes inhibitory area and timing."
+    },
+    "ampa_decay_ms": {
+      "default": 2.0,
+      "technical_envelope": [
+        1.0,
+        4.0
+      ],
+      "meaning": "Actual E and I AMPA decay; recurrent AMPA area may change. Implemented/checked as separate coordinate, not silently treated as pure sensory variance."
+    }
+  },
+  "initial_scientific_space": "To be fixed after technical validation and previous-scope audit; no unrestricted four-old-plus-four-new Cartesian sweep.",
+  "sensory_matching": "For time-varying reference sensory rates nu, use nu_physical=nu/[a*(tau_AMPA/2ms)] and jump=a*jump0. This matches expected isolated sensory AMPA conductance area, not voltage, firing or decisions. tau_AMPA initially fixed2ms for a pure native shot-noise study.",
+  "discrete_variance": "At fixed tau_AMPA and reference Bernoulli probability p, scaled impulse variance is jump0^2*(a*p-p^2), while mean is jump0*p. Not Gaussian noise and not a probability-decoder input.",
+  "baseline_physics": "All default values recover retained graph;2000neurons,20replicas/device,dt.1ms,Euler,float64,original delay/refractory retained.",
+  "technical_gates": [
+    "AST-reversible declared graph changes only",
+    "exact-default original CPU comparison",
+    "new-coordinate physical state sensitivity",
+    "2replica isolation and swapped parameters",
+    "independent explicit dense E/I conductances, voltages, NMDA and spike comparison",
+    "analytic AMPA/GABA single-impulse Euler decay and charge checks",
+    "nativeCUDA parity on each physical device before any image scoring",
+    "actual standalone parameter-array readback; no Python-only assignment proof"
+  ],
+  "validation_scope": "Short fixed-input CPU fixtures use deterministic0/1 sensory pulses or explicit tapes; these are parity tests, not mean-matched noisy human conditions.",
+  "input_rules": "Mean matching is a global physical model parameter change, not per-image/noise normalization. Zero remains zero. Reject rate or parameter bounds violations instead of clipping.",
+  "source_sources": [
+    {
+      "title": "Wang2002 example in official Brian2 documentation",
+      "url": "https://brian2.readthedocs.io/en/2.8.0.4/examples/frompapers.Wang_2002.html"
+    },
+    {
+      "title": "Brian2 synaptic event definitions",
+      "url": "https://brian2.readthedocs.io/en/2.6.0/user/synapses.html"
+    }
+  ],
+  "no_human_targets_used": true,
+  "new_human_fits": 0,
+  "new_GPU_submissions": 0,
+  "new_human_fit_claim": false
+}
