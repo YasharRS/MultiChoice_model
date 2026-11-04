@@ -44,3 +44,18 @@ def test_persistence_cannot_be_identified_from_same_pooled_marginals():
     persistent=mixture(c,'moderate',.5,3)
     iid_trial=2/6*c[.5]+.5*c[1.]+1/6*c[2.]
     assert np.array_equal(persistent,iid_trial)
+
+
+def test_independent_scalar_reviewer_rejects_changed_weight_or_fabricated_loss():
+    from copy import deepcopy
+    from tools.review_population_gain import verify_fit
+    c=components(3);h=mixture(c,'moderate',.6,3);m=dict(choice_jsd=.02,accuracy=.08)
+    fitted=fit_lambda(h,c,'moderate',3,m)
+    groups=[(.68+(i//3)*.06,i%3) for i in range(15)]
+    convert=lambda a:dict(zip(groups,a.tolist()))
+    native={g:convert(a) for g,a in c.items()}
+    assert verify_fit(fitted,convert(h),native,'moderate',3,m)['status']=='verified'
+    wrong=deepcopy(fitted);wrong['lam']=.2
+    with pytest.raises(ValueError):verify_fit(wrong,convert(h),native,'moderate',3,m)
+    wrong=deepcopy(fitted);wrong['objective']=-.5
+    with pytest.raises(ValueError):verify_fit(wrong,convert(h),native,'moderate',3,m)

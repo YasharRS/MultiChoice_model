@@ -1,0 +1,28 @@
+{
+  "schema": "prospective_independent_population_gain_scalar_review_v30",
+  "status": "registered_before_any_real_weight_fit",
+  "fit_policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POPULATION_COMMON_GAIN_FIT_POLICY_20261104_v30.json",
+    "sha256": "c12dbe0e6d0a1f023b099a0fcee918de12d3711165ab0a6ba634cac0420fe8e1"
+  },
+  "source_sha256": {
+    "tools/review_population_gain.py": "625c26db5363721b2155fff4eafdb6b022611a3ddc6ea6a765055ba946d4070a",
+    "tools/review_native_aware_choices_repair01.py": "a157eeabfcd326108fa5f8ff9e14c6e8fcc11e9972277c92187d40100e1e1e81"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\population_fit_tests_03.xml",
+    "sha256": "35e2b259d103595f32c47e3997575ec35067066730431b5445515fe215b964d4"
+  },
+  "requirements": [
+    "Independently rebuild original ownTRAIN CSV/filter/inner split/signatures before reconstructing response probabilities.",
+    "Recount subjects/sources/classes/noises and preserve every native omission/tie.",
+    "Replay accepted fixed scalar weights with independent scalar loss and exact convex subgradient; no refit,looseracceptanceorheldread.",
+    "Recheck mean gain1,originalmargins/reference/noimage,innerfamilypreference,allfiveguards andfull-pilotweightvalidity.",
+    "Pooled marginal fit cannot distinguish persistentperperson from trialredrawvariability.",
+    "Require whole verified native bank before even a descriptive real weightfit."
+  ],
+  "new_human_fits": 0,
+  "new_neural_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
