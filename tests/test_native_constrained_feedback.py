@@ -98,3 +98,12 @@ def test_live_native_controller_cannot_trigger_feedback_or_output(tmp_path):
     output=tmp_path/'output'
     with pytest.raises(ValueError,match='Wait for genuine terminal'):update(reg,output)
     assert not output.exists()
+
+
+def test_finite_followup_requires_actual_native_process_exit_and_verified_handoff():
+    from tools.finish_goal33_partial_feedback import ready
+    assert not ready(dict(status='running'),True)
+    assert not ready(dict(status='Ax_native_results_ready_for_tell'),True)
+    assert ready(dict(status='Ax_native_results_ready_for_tell'),False)
+    for status in ('running','needs_cause_review','technical_failure_preserved'):
+        with pytest.raises(RuntimeError,match='cause review'):ready(dict(status=status),False)
