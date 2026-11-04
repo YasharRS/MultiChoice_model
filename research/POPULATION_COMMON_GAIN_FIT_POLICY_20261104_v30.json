@@ -1,0 +1,66 @@
+{
+  "schema": "prospective_actual_component_population_gain_choice_policy_v30",
+  "recorded_at": "2026-11-04T14:11:42.140289+00:00",
+  "design": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POPULATION_COMMON_GAIN_STUDY_20261104_v30.json",
+    "sha256": "3f6ad0344e2f1ac1308fb90bfd0f77311212ef1773ca6fd045082ccab09f0502"
+  },
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal30-population-gain-20261104t141500z\\jobs_manifest.json",
+    "sha256": "8322c85153af217a1a6d8588ce2a9424152887f660dc6b7e7db5f6d12acfad73"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "cached_ON": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\cached_ON_readouts_01\\preparation.json",
+    "sha256": "60cf17c7694cf648a0e7433aa41b49d837ca5487f67c72332632f946292ae8fb"
+  },
+  "cached_ON_seal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CACHED_ON_READOUT_REVIEW_20261104_v30.json",
+    "sha256": "b57b8d514f41d25e35ac2e1d9ffab435bfb98c5082dbe4a1e3cc70652e98ffab"
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\population_gain_costs_in_flight_01.json",
+    "sha256": "761fcd61ccc3a203660fc04a8d0e7bdf12c4d45568760c60a8c2322f8ebf7e93"
+  },
+  "source_sha256": {
+    "behavioral/research/population_gain_fit.py": "5b39855c30e8eedf9ad25eb13b34abdd9b3e49d9951ec5d5500c31e737c7b410",
+    "tools/fit_population_gain.py": "6ce74dfb3d4525e87bfdb3f14b406be1e8496501e8753794448cce45aaecc2eb",
+    "tools/v30_native_behavior_inputs.py": "e3d88e643f1d113eca82d78310c1e5551d555881caf05955ccf45e017032456f",
+    "tools/screen_nmda_charge_choices.py": "b0c6039d7e0d27b1900a7e56a4861c2cef70d4336b918eb95e87957231433e51",
+    "behavioral/pilot/observation.py": "e7d7645634d473482e4e61bf6068f454fb1b079ff3a3e31dc21bcdc1d18b1b42",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e"
+  },
+  "families": [
+    "moderate",
+    "wide"
+  ],
+  "scientific_scope": "Conditional source0-ownTRAIN gain-distribution calibration on the already fixed head; K3 head previously used human outerTRAIN choices. Inner scores do not constitute unseen validation of that head or the whole adaptive pipeline.",
+  "target_scope": "Filter original source0 TRAIN metadata before behavioral parsing; then fixed pilot sources/all20people/all5noises. No original outer-held outcomes.",
+  "split": "Five balanced source folds: SHA256 seed0|population-gain-inner|label|source, round-robin. All noises/source remain together, two sources/class/fold.",
+  "loss": "Original .5*(JSD/original_outerTRAIN_HH_JSD+accuracyMAE/original_outerTRAIN_HH_accuracy); these preregistered objective-unit constants are not newly learned input features or inner-response normalizations.",
+  "fitting": "One scalar lambda per family, deterministic convex subgradient bisection<=128steps plus endpoints/allaccuracykinks; stationary tolerance1e-7, finite/no-worse-than-lambda0. Preserve every fit including invalid.",
+  "selection": "Minimum mean five-inner-validation choice loss; reference favored within1e-12; moderate beforewide exactties. After selection, refit that familylambda on full pilotTRAIN. No per-person/class/noise parameters.",
+  "promotion": "All actual component controls eligible; complete5folds; >=5percent conditional innerCV choice loss improvement; at least3of5folds improve; every original aggregate choice/accuracy/bias/tie/timeout guard nonworse1e-12. This qualifies only a full-ownTRAIN confirmation, never best replacement/held acceptance.",
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "required_CV_improvement": 0.05,
+  "noimage": "OwninnerTRAIN noise-only response distributions with no image/category feature, same balanced response weighting; score on correspondinginnerheld sources.",
+  "identifiability": "Persistent-person and per-trial common-gain distributions have identical pooled marginal predictions. Current objective cannot identify persistence or individual gain values. A separate source-split person association check is required for that claim.",
+  "neural_scope": "R3actual trajectories percomponent/image; analytical population marginal weights are not extra trajectories. No synthetic choices/latencies/confidence for omissions.",
+  "behavior_changed_by_fitter": "Only group mixtureweights; SNN/head/nativecomponents/circuit/readout and originalhumanrows unchanged.",
+  "raw_humans_uploaded": false,
+  "new_observer_fits": 0,
+  "held_evaluation_performed": false,
+  "best_replaced": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
