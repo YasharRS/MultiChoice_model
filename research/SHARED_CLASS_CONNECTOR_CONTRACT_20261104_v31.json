@@ -1,0 +1,21 @@
+{
+  "schema": "user_confirmed_shared_class_connector_contract_v31",
+  "date": "2026-11-04",
+  "status": "binding_constraint_for_future_connector_fitting",
+  "user_instruction": "برای هر کلاس یک مجموعه وزن اتصال بین تمام تصاویر مشترک بماند؛ اتصال مستقل برای هر تصویر ساخته نشود.",
+  "rule": "Within each task and fitted model, use one set of class-specific connector weights shared across every image. Image-specific sensory evidence is computed from that image's causal spike features using the same learned mapping.",
+  "current_form": "e_i,k(t) = ReLU(sum_j phi_i,j(t) * W_j,k)",
+  "independent_weights_per_image_allowed": false,
+  "image_identifier_lookup_or_free_image_parameters_allowed": false,
+  "imagewise_human_response_targets_and_evaluation_allowed": true,
+  "independent_three_and_four_class_weights_required": true,
+  "validation_scope": "Each original TRAIN fold may fit its own shared connector; that connector applies unchanged to all held images in the fold. Fold-specific models are validation fits, not per-image weights.",
+  "training_scope": "Any future connector adjustment uses only the corresponding behavioral TRAIN targets, regularization and the registered objective. Held responses cannot select weights or Wang parameters.",
+  "relationship_to_current_best": "Retain the shared-weight structure of both protected incumbents; this does not replace either incumbent or claim a new fit.",
+  "goal_revision": 31,
+  "goal_status": "paused_by_user",
+  "goal_resumed": false,
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "new_remote_submissions": 0
+}
