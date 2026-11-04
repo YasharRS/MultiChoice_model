@@ -397,6 +397,9 @@ def enrich(row,entry,now):
             f"{job['native_plan']['coverage']['native_data_paths']} actual pairedR3 TRAIN paths | fixed SNN/head/full2000-neuron Wang")
         if row.get('status')=='COMPLETE':
             row['stage_line']='Component finished; all raw-output/provenance review then ownTRAIN mixture fitting required; no human-fit acceptance'
+            from tools.population_gain_dashboard import reviewed as population_review
+            if population_review(ROOT,job.get('run_id','')):
+                row['stage_line']='Verified native bank +24TRAINfits: K3partialchoice/biasgain but omissions fail; K4notqualified; no new reporter/best'
     if entry['job'].get('current_synaptic_image_v30') is True or entry['job'].get('current_recurrence_image_v30') is True:
         job=entry['job'];precision=job.get('current_synaptic_image_v30') is True
         name=('sensory precision a'+str(job['synaptic_image_design']['amplitude'])) if precision else 'true recurrent transmission OFF'
@@ -1322,6 +1325,10 @@ def snapshot(round_id,root=ROOT,memory=None):
     try:
         if any(e['job'].get('current_population_gain_v30') is True for e in entries):
             active_goal_stage='Goal30: six-account persistent class-common gain components; actual full Wang R3 TRAIN measurements, not fitted participant parameters or accepted human fit'
+            from tools.population_gain_dashboard import reviewed as population_review,stage_label as population_label
+            newest=max((e for e in entries if e['job'].get('current_population_gain_v30')),key=lambda e:e.get('stamp',''))
+            if population_review(root,newest['job']['run_id']) and not any(r.get('status') in ACTIVE for r in rows):
+                active_goal_stage=population_label()
         elif any(e['job'].get('current_synaptic_fulltrain_v30') is True for e in entries):
             active_goal_stage='Goal30: locked K3 sensory a2.5 full original ownTRAIN confirmation; three complementary GPU shards /810new+450cached paths; no accepted human fit'
         elif any(e['job'].get('current_synaptic_image_v30') is True or e['job'].get('current_recurrence_image_v30') is True for e in entries):

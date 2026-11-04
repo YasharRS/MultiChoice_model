@@ -21,7 +21,8 @@ def plot(review_path,output):
     if proof['status']!='verified' or bind(proof['producer']['path'])!=proof['producer']:
         raise ValueError('Independent complete choice review required')
     data=read(proof['producer']['path']);output.mkdir(parents=True)
-    fig,axes=plt.subplots(2,3,figsize=(16,9),layout='constrained')
+    fig,axes=plt.subplots(2,3,figsize=(16,10.5))
+    fig.subplots_adjust(left=.06,right=.985,top=.9,bottom=.23,hspace=.48,wspace=.32)
     colors={'Human':'#24364a','Reference':'#8e99a8','moderate':'#008d97','wide':'#bf6b25'}
     labels={'3class':['Cow','Dog','Horse'],'4class':['Car','Cow','Cup','Pear']}
     noise=np.array([68,74,80,86,92]);notes=[]
@@ -56,10 +57,11 @@ def plot(review_path,output):
         eligible=[name for name,r in proof['tasks'][task]['families'].items() if r['eligible_for_native_confirmation_with_locked_weight']]
         notes.append(f'K{k}: '+('eligible only for full ownTRAIN confirmation: '+', '.join(eligible) if eligible else 'no candidate qualifies for confirmation; reference retained'))
     fig.suptitle('Persistent common-gain population hypothesis | reviewed native-component pilot',fontsize=16)
-    footer=('All20people/task; fixed source0TRAIN support150/200noisy images; actualR3/component. Inner calibration validation conditional on frozen heads; no original outer-held test.\n'
-            'Analytic population marginals are not new neural trajectories; persistence versus per-trial variability is not identified. No new DT/RT/confidence fit or final human-fit acceptance.\n'+' | '.join(notes))
-    footer='\n'.join(textwrap.fill(line,160) for line in footer.splitlines())
-    fig.supxlabel(footer,fontsize=9)
+    footer=('All 20 participants/task; source0 TRAIN pilot: 150/200 noisy images. Conditional inner-source calibration on frozen heads.\n'
+            'R3 per gain component versus cached R3 reference: Monte Carlo precision differs; off-diagonal sensitivity is auxiliary.\n'
+            'Population weights are not extra neural trials. Persistence versus per-trial variability is not identified.\n'
+            'No new DT/RT/confidence fit, original outer-held test, final R10 identity or full human-fit acceptance.\n'+'\n'.join(notes))
+    fig.text(.5,.025,footer,ha='center',va='bottom',fontsize=9)
     files={}
     for ext in ('png','pdf','svg'):
         path=output/('population_choice_comparison.'+ext);fig.savefig(path,dpi=160,bbox_inches='tight');files[ext]=bind(path)

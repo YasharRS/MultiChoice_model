@@ -1,0 +1,266 @@
+{
+  "schema": "sealed_mean_preserving_population_gain_review_v30",
+  "recorded_at": "2026-11-04T14:59:48.671347+00:00",
+  "status": "reviewed_K3_partial_choice_bias_gain_but_omissions_failed_K4_no_qualification",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-population-gain-20261104t141500z\\verified_population_01\\comparison.json",
+    "sha256": "73f9ad10c7a4a332058b73ff0c2390fb3ddbaa076e2bab9bc58fd10537343aaa"
+  },
+  "terminal_controller": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-population-gain-20261104t141500z\\population_gain_controller.json",
+    "sha256": "ec1bb8e9d244cdec115619d1e3f3af8a7ef16bbc3c62ea8d3fd713431b736b2b"
+  },
+  "execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POPULATION_COMMON_GAIN_EXECUTION_20261104_v30.json",
+    "sha256": "0a2763503e59f7d7753744690239996b860b5fde6a757db04f22e35a2d217048"
+  },
+  "fit_policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POPULATION_COMMON_GAIN_FIT_POLICY_20261104_v30.json",
+    "sha256": "c12dbe0e6d0a1f023b099a0fcee918de12d3711165ab0a6ba634cac0420fe8e1"
+  },
+  "fit_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\population_gain_fit_01\\outer_ledger.json",
+    "sha256": "025045044d9c8c12a8331791d6c61ec555cd5ae61b6031a05dc64bbeb1a67be0"
+  },
+  "independent_choice_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\population_gain_TRAIN_review_01.json",
+    "sha256": "b08d73cac80b835c9acf421922d91422abd696db645960275f0f97f3401a383f"
+  },
+  "MC_precision_sensitivity": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\population_mc_sensitivity_01.json",
+    "sha256": "a428e906c4260bb65bf5713112627ffd16d813b17ca9e32d80cf13edf3ed3504"
+  },
+  "account_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\account_costs_after_population_gain_01.json",
+    "sha256": "a2e835ef39c70ca13d3a77307e3e0baa77ccad457efb23ccece4c97aa466b6cb"
+  },
+  "no_new_observer_decision": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\population_no_observer_fit_01.json",
+    "sha256": "e58382a43093cf3a6ed7d0617c7db748730c5fa90d562fa92efcbc42e41ce83a"
+  },
+  "plots": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\population_gain_plots_03\\manifest.json",
+    "sha256": "ce241a87133ac7c34bdab47f0540004bfce7a771d2c5a3e73c85de6177944d01"
+  },
+  "published_files": 4929,
+  "published_bytes": 217926792,
+  "new_actual_neural_paths": 3150,
+  "reused_reference_actual_paths": 1050,
+  "actual_R_per_component": 3,
+  "weighted_marginals_are_not_new_neural_trajectories": true,
+  "tasks": {
+    "3class": {
+      "selected_by_innerCV": "wide",
+      "families": {
+        "moderate": {
+          "status": "verified",
+          "choice_guards": {
+            "choice_jsd": true,
+            "accuracy_mae": true,
+            "max_response_bias": true,
+            "tie_fraction": true,
+            "timeout_fraction": false
+          },
+          "choice_loss_improvement": 0.2502098145409305,
+          "improved_folds": 5,
+          "eligible_for_full_ownTRAIN_confirmation": false,
+          "candidate_metrics": {
+            "choice_jsd": 0.030782219862200436,
+            "accuracy_mae": 0.10800000000000003,
+            "max_response_bias": 0.062259259259259486,
+            "tie_fraction": 0.0,
+            "timeout_fraction": 0.008888888888888889
+          },
+          "reference_metrics": {
+            "choice_jsd": 0.05345634033731875,
+            "accuracy_mae": 0.16155555555555545,
+            "max_response_bias": 0.09155555555555535,
+            "tie_fraction": 0.0,
+            "timeout_fraction": 0.006666666666666667
+          },
+          "full_pilot_TRAIN_weight_valid": true,
+          "eligible_for_native_confirmation_with_locked_weight": false
+        },
+        "wide": {
+          "status": "verified",
+          "choice_guards": {
+            "choice_jsd": true,
+            "accuracy_mae": true,
+            "max_response_bias": true,
+            "tie_fraction": true,
+            "timeout_fraction": false
+          },
+          "choice_loss_improvement": 0.29739006035226034,
+          "improved_folds": 5,
+          "eligible_for_full_ownTRAIN_confirmation": false,
+          "candidate_metrics": {
+            "choice_jsd": 0.0422197138992208,
+            "accuracy_mae": 0.11163400446296373,
+            "max_response_bias": 0.03569098971659756,
+            "tie_fraction": 0.0,
+            "timeout_fraction": 0.031420521279968666
+          },
+          "reference_metrics": {
+            "choice_jsd": 0.05345634033731875,
+            "accuracy_mae": 0.16155555555555545,
+            "max_response_bias": 0.09155555555555535,
+            "tie_fraction": 0.0,
+            "timeout_fraction": 0.006666666666666667
+          },
+          "full_pilot_TRAIN_weight_valid": true,
+          "eligible_for_native_confirmation_with_locked_weight": false
+        }
+      },
+      "human_rows": 3000,
+      "people": 20,
+      "persistence_identifiable": false,
+      "outerheld_scored": false,
+      "best_replaced": false
+    },
+    "4class": {
+      "selected_by_innerCV": "moderate",
+      "families": {
+        "moderate": {
+          "status": "verified",
+          "choice_guards": {
+            "choice_jsd": true,
+            "accuracy_mae": true,
+            "max_response_bias": false,
+            "tie_fraction": true,
+            "timeout_fraction": false
+          },
+          "choice_loss_improvement": 0.015719454819738285,
+          "improved_folds": 5,
+          "eligible_for_full_ownTRAIN_confirmation": false,
+          "candidate_metrics": {
+            "choice_jsd": 0.06799788053973872,
+            "accuracy_mae": 0.09220940467310318,
+            "max_response_bias": 0.03856561553492759,
+            "tie_fraction": 0.0,
+            "timeout_fraction": 0.006519241972083303
+          },
+          "reference_metrics": {
+            "choice_jsd": 0.06812255813489215,
+            "accuracy_mae": 0.09608333333333315,
+            "max_response_bias": 0.03566666666666684,
+            "tie_fraction": 0.0,
+            "timeout_fraction": 0.0
+          },
+          "full_pilot_TRAIN_weight_valid": true,
+          "eligible_for_native_confirmation_with_locked_weight": false
+        },
+        "wide": {
+          "status": "verified",
+          "choice_guards": {
+            "choice_jsd": false,
+            "accuracy_mae": true,
+            "max_response_bias": false,
+            "tie_fraction": true,
+            "timeout_fraction": false
+          },
+          "choice_loss_improvement": 0.0005300604100963575,
+          "improved_folds": 5,
+          "eligible_for_full_ownTRAIN_confirmation": false,
+          "candidate_metrics": {
+            "choice_jsd": 0.06820728042581961,
+            "accuracy_mae": 0.09590497675520077,
+            "max_response_bias": 0.03579555731945647,
+            "tie_fraction": 0.0,
+            "timeout_fraction": 0.0003880310642304269
+          },
+          "reference_metrics": {
+            "choice_jsd": 0.06812255813489215,
+            "accuracy_mae": 0.09608333333333315,
+            "max_response_bias": 0.03566666666666684,
+            "tie_fraction": 0.0,
+            "timeout_fraction": 0.0
+          },
+          "full_pilot_TRAIN_weight_valid": true,
+          "eligible_for_native_confirmation_with_locked_weight": false
+        }
+      },
+      "human_rows": 4000,
+      "people": 20,
+      "persistence_identifiable": false,
+      "outerheld_scored": false,
+      "best_replaced": false
+    }
+  },
+  "MC_auxiliary_summaries": {
+    "3class": {
+      "moderate": {
+        "images": 150,
+        "naive_Brier_difference": -0.09637860082304528,
+        "off_diagonal_Brier_difference": -0.09555555555555555,
+        "three_pair_differences": [
+          -0.10940740740740738,
+          -0.07629629629629629,
+          -0.10096296296296296
+        ],
+        "interpretation": "Negative candidate-minus-reference is favorable; finite-path sensitivity only, not a new accepted fit or unbiased full-pipeline estimate."
+      },
+      "wide": {
+        "images": 150,
+        "naive_Brier_difference": -0.13034165602521913,
+        "off_diagonal_Brier_difference": -0.12106346734505585,
+        "three_pair_differences": [
+          -0.11019498108545141,
+          -0.11373793786828103,
+          -0.1392574830814352
+        ],
+        "interpretation": "Negative candidate-minus-reference is favorable; finite-path sensitivity only, not a new accepted fit or unbiased full-pipeline estimate."
+      }
+    },
+    "4class": {
+      "moderate": {
+        "images": 200,
+        "naive_Brier_difference": -0.01496078042781971,
+        "off_diagonal_Brier_difference": -0.014182549169600852,
+        "three_pair_differences": [
+          -0.01424650060493148,
+          -0.0127890283975273,
+          -0.015512118506343786
+        ],
+        "interpretation": "Negative candidate-minus-reference is favorable; finite-path sensitivity only, not a new accepted fit or unbiased full-pipeline estimate."
+      },
+      "wide": {
+        "images": 200,
+        "naive_Brier_difference": -0.00046631574884992475,
+        "off_diagonal_Brier_difference": -0.0004527728641673259,
+        "three_pair_differences": [
+          -0.00043471564977469066,
+          -0.000454951414764001,
+          -0.0004686515279632894
+        ],
+        "interpretation": "Negative candidate-minus-reference is favorable; finite-path sensitivity only, not a new accepted fit or unbiased full-pipeline estimate."
+      }
+    }
+  },
+  "local_costs": {
+    "actual_fit_process_seconds": 3.046875,
+    "independent_review_process_seconds": 2.890625,
+    "auxiliary_MC_sensitivity_process_seconds": 1.5625,
+    "prior_local_costs_retained": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POPULATION_COMMON_GAIN_FIT_POLICY_20261104_v30.json",
+      "sha256": "c12dbe0e6d0a1f023b099a0fcee918de12d3711165ab0a6ba634cac0420fe8e1"
+    },
+    "prior_GPU_costs": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\account_costs_after_sensory_fulltrain_01.json",
+      "sha256": "874c7ebbdb09f39389b0af5c9d2edcfb0599510acf4508ed003e3aea43a1a65e"
+    }
+  },
+  "new_DT_RT_confidence_fits": 0,
+  "protected_best_replaced": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "interpretation": [
+    "K3conditionalinnerCVchoice loss25.0/29.7percent lower;maxresponsebias9.16pp->6.23/3.57pp. Omissions0.67percent->0.89/3.14percent fail the original unchanged guard.",
+    "K4bestconditionalchoicegain1.57percent is below5percent;bias andomissions alsofail. No fixed-meanfamily qualifies.",
+    "R3percomponent mixture precision differs from R3reference. Offdiagonal Brier sensitivity remains favorable for all3nativepairings, but is not unbiased whole-pipeline validation or proof of persistence.",
+    "Same source0TRAIN pilot,150/200images and3000/4000humanrows. K3head alreadyhumanouterTRAIN supervised; conditional calibration validation, not fresh whole-pipeline or originalouterheld validation.",
+    "Mean-preserving population control is closed at its acceptance gate. Do not repeat unchanged negative settings or call the lower score a complete fit."
+  ],
+  "visual_QA": "Inspected PNG03:allaxes/legends/source-scope/MC/persistence/noacceptance caveats readable. Preserve plots01/02;03reservesfooter space.",
+  "next_priority": "One specifically registered K3 positive-gain distribution control allowing arithmetic mean to rise while preserving logcenter; reuse actualconditionalpaths, keep alloriginalguards, account for referenceMCprecision before confirmation. First show the originalfixedmean omission-feasibility constraint; no automatic GPU launch or rerun of old settings.",
+  "fourclass_next": "Current low-gain omission constraint and tinybenefit require a separate justified input/decision-readout diagnosis; do not force the K3 distribution onK4."
+}

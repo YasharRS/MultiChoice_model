@@ -1,0 +1,26 @@
+{
+  "schema": "post_primary_review_population_MC_sensitivity_design_v30",
+  "recorded_at": "2026-11-04T14:52:46.504647+00:00",
+  "status": "post_result_diagnostic_registered_before_its_computation",
+  "choice_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\population_gain_TRAIN_review_01.json",
+    "sha256": "b08d73cac80b835c9acf421922d91422abd696db645960275f0f97f3401a383f"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\population_gain_fit_01\\outer_ledger.json",
+    "sha256": "025045044d9c8c12a8331791d6c61ec555cd5ae61b6031a05dc64bbeb1a67be0"
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_population_mc_precision.py",
+    "sha256": "0744c04599f0706e69b3d5a283cd4d99b3ec7989f0019d3367b819b48c1dc7f7"
+  },
+  "hypothesis": "Part of apparent mixture gain may be lower MonteCarlo estimation error from stratifying over several gain components versus only3reference trajectories/image.",
+  "method": "Reuse the frozen owninnerTRAIN fitted weights, score each innerheld image. Compare naive Brier and off-diagonal native-repeat-product Brier differences. Exclude within-repeat crossproducts so paired CRN across gaincomponents are retained correctly.",
+  "outputs": "Both registered families/alltasks, all three native-repeat pairs, original full pilot support; no new fitting, trajectory generation, bootstrap or p-value.",
+  "limitations": "For genuinely fixed independent parameters/replicates the off-diagonal moment removes the usual diagonal MonteCarlo self-product bias. The current adaptive/CRN-reused/head-trained pipeline is not an unbiased independent-validation estimate. This diagnostic cannot replace matched actual-reference repetition precision or original5source+5subject tests.",
+  "safeguards": "Original JSD/accuracy/bias/tie/timeout criteria, noimage fairness and rejection remain unchanged regardless of diagnostic direction.",
+  "new_human_fits": 0,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
