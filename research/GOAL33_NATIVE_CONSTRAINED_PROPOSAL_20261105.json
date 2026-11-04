@@ -1,0 +1,57 @@
+{
+  "schema": "registered_native_constrained_Ax_proposal_v1",
+  "recorded_at": "2026-11-04T23:23:52.634641+00:00",
+  "analysis_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_AX_NATIVE_OBJECTIVE_20261105_02.json",
+    "sha256": "d6394ef2979f2e3a6a8010eacf6b1b47f28721c2b5a6f7921f72b9c2bb110520"
+  },
+  "data": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_feasibility_data_01.json",
+    "sha256": "07acd55374c94a0fd9cad469c91509328f6ba09f92e1aba58a7880cc5cf897e2"
+  },
+  "data_independent_GP_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_feasibility_GP_review_01.json",
+    "sha256": "53944ff1ec51bea51b93dce488f5cb0dc00de2132d5581b7f7bcc2fc63cd472a"
+  },
+  "previous_states": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\ax_optimizer_01\\3class.json",
+      "sha256": "031e00a80429ce040854faebdda6792fa15db8b21303760fe7427ea826acbb7b"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\ax_optimizer_01\\4class.json",
+      "sha256": "29742cdb371cdf2c62e9f505b1acd1a92062ca257dfff888c1649039edf6d116"
+    }
+  },
+  "native_GP": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_feasibility_GP_01\\3class\\result.json",
+      "sha256": "6b13a4c26318186d3dd183378d061216277cab7eb17d7fa8aec4589ba9b4c45d"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_feasibility_GP_01\\4class\\result.json",
+      "sha256": "58d68e2dea0c5328c22bf2e8a8a426054e35130ea3909a7c9b03acc75c1ae700"
+    }
+  },
+  "unsubmitted_requests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\ax_optimizer_01\\batch_02\\Ax_requests.json",
+    "sha256": "d6aba4b580fb576e96a79900b100f2251942bcfe6c901af0df44431401cde3a0"
+  },
+  "seed": 0,
+  "local_radii": [
+    0.12,
+    0.08,
+    0.04
+  ],
+  "pool_size": 2048,
+  "MC_samples": 128,
+  "native_probability_floor": 0.8,
+  "minimum_unit_distance": 0.05,
+  "source_sha256": {
+    "tools/propose_native_feasible_ax.py": "b90b52427c4ad9a5a47190c3ab12342309f43c63dd345ab77f23d7cb00056eb1"
+  },
+  "policy": "Seven-output partial-observation ModelListGP: J+fivehumanchoiceGP on4validJpoints/task; nativeGP onall6actualpoints/task. qLogNEI observed-J-only baseline, pendingaware sequential batch3. Numericalacquisitionmax overSobol computationalpools, not neuralgrid. Predictive native probability>=.8 is a proposal heuristic, never a relaxed/nativeacceptancecriterion. Localtrustregions about exact reference; originalphysicalbounds unchanged. No missingJimputation. Fork Ax ledger, preserve/withdraw oldunsent reservations; no model/SNN/head/input changes.",
+  "raw_human_rows_read": false,
+  "new_native_jobs": 0,
+  "goal_complete": false
+}
