@@ -1,0 +1,21 @@
+{
+  "schema": "postfit_equal_actual_path_count_log_gain_control_v30",
+  "recorded_at": "2026-11-04T15:17:12.328935+00:00",
+  "status": "registered_before_finite_path_scoring",
+  "fit_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\log_population_gain_TRAIN_review_01.json",
+    "sha256": "a5f56dd9cf4936c7d34229e97966b9201d4dd0135928cbf70c99cabfee5d3fda"
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\check_log_gain_finite_paths.py",
+    "sha256": "e96838f6584abf3ab62af55f08d37a7b29b0c95bb71f6cf381ce72cddf90ef40"
+  },
+  "rule": "SHA256 seed0|log-gain-equal-path-control|imageindex|repeat, first64bits/2^64. f=.5 ifu<alpha/2;f=2 ifu<alpha;else1. Fixed inherited innerTRAIN alpha; no seed selection.",
+  "actual_support": "Exactly one already measured component path per image/repeat; all150pilotimages,R3 each, same seed/physicalslot as reference. Equal450actual paths per arm, no analytical averaging across gaincomponents per repeat.",
+  "role": "Finite-path MonteCarlo sensitivity of the pooled gain law. Not independent whole-head or outer-held confirmation, not proof of persistence. Different potential trial/person dependence cannot be identified here.",
+  "decision": "Original five nonworse guards and >=5% conditional-inner loss improvement still apply as a readiness check; no criterion relaxation or seed retry. Negative result preserved, no automatic scientific retry.",
+  "next": "If supported, prospectively lock full-ownTRAIN native confirmation including constant arithmetic-mean gain20 versus variablegain(.5,2) and exactreference16; same actual-path support. No time/confidence rescue before native-choice eligibility.",
+  "new_native_paths": 0,
+  "new_human_fits": 0,
+  "goal_complete": false
+}

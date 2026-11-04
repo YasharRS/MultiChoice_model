@@ -12,6 +12,7 @@ ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 
 def current_wang_bo(job):
+    if job.get('current_log_gain_confirmation_v30') is True:return True
     if job.get('current_population_gain_v30') is True:return True
     if job.get('current_synaptic_image_v30') is True or job.get('current_recurrence_image_v30') is True:return True
     if job.get('current_synaptic_precision_v30') is True:return True
@@ -391,6 +392,12 @@ def enrich(row,entry,now):
             'tauI / AMPA / GABA / sensory amplitude; two physical GPUs; no human fit')
         if row.get('status')=='COMPLETE':
             row['stage_line']='Physical probe ended; raw CUDA/readback/nominal review required; no new human-fit result'
+    if entry['job'].get('current_log_gain_confirmation_v30') is True:
+        job=entry['job'];fraction=job['log_gain_design']['gain_fraction']
+        row['role']=(f"3-choice locked log-gain / constant-mean control x{fraction:g} | "
+            f"{job['native_plan']['coverage']['native_data_paths']} NEW actual pairedR3 TRAIN paths | frozen full2000-neuron model")
+        if row.get('status')=='COMPLETE':
+            row['stage_line']='Native confirmation ended; full420-image union/equal-path/constant-mean review pending; no accepted human fit'
     if entry['job'].get('current_population_gain_v30') is True:
         job=entry['job'];fraction=job['population_gain_design']['gain_fraction']
         row['role']=(f"{job['n_choices']}-choice persistent population gain component x{fraction:g} | "
@@ -1314,6 +1321,7 @@ def snapshot(round_id,root=ROOT,memory=None):
     controller_paths+=[e['state_path'].parent/'control_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'parameter_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'population_gain_controller.json' for e in entries if e['job'].get('current_population_gain_v30')]
+    controller_paths+=[e['state_path'].parent/'log_gain_confirmation_controller.json' for e in entries if e['job'].get('current_log_gain_confirmation_v30')]
     if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json','image_controller.json','recurrence_controller.json','class_mix_controller.json','class_mix_step_controller.json','synaptic_controller.json','v30_image_controller.json','sensory_fulltrain_controller.json')]
     for path in controller_paths:
         try:
@@ -1323,7 +1331,9 @@ def snapshot(round_id,root=ROOT,memory=None):
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
     try:
-        if any(e['job'].get('current_population_gain_v30') is True for e in entries):
+        if any(e['job'].get('current_log_gain_confirmation_v30') is True for e in entries):
+            active_goal_stage='Goal30: K3 locked log-gain confirmation vs constant-mean input;2880new actual TRAIN paths;pilot choicegain11.7% at equalR3,not full human-fit acceptance'
+        elif any(e['job'].get('current_population_gain_v30') is True for e in entries):
             active_goal_stage='Goal30: six-account persistent class-common gain components; actual full Wang R3 TRAIN measurements, not fitted participant parameters or accepted human fit'
             from tools.population_gain_dashboard import reviewed as population_review,stage_label as population_label
             newest=max((e for e in entries if e['job'].get('current_population_gain_v30')),key=lambda e:e.get('stamp',''))

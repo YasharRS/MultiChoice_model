@@ -1,0 +1,58 @@
+{
+  "schema": "prospective_log_symmetric_native_population_gain_v30",
+  "recorded_at": "2026-11-04T15:14:49.471421+00:00",
+  "status": "registered_before_new_fit",
+  "parent_policy": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POPULATION_COMMON_GAIN_FIT_POLICY_20261104_v30.json",
+    "sha256": "c12dbe0e6d0a1f023b099a0fcee918de12d3711165ab0a6ba634cac0420fe8e1"
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-population-gain-20261104t141500z\\verified_population_01\\comparison.json",
+    "sha256": "73f9ad10c7a4a332058b73ff0c2390fb3ddbaa076e2bab9bc58fd10537343aaa"
+  },
+  "failure_directed_scope": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POPULATION_GAIN_FOLLOWUP_20261104_v30.json",
+    "sha256": "d839e0ee938c124e545f9d05d5f7dd48b339b2cf14ab5d2ec0d50656ab46db5e"
+  },
+  "prior_numeric_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\population_local_costs_01.json",
+    "sha256": "75b3631561d54011bdf28a83dde70277805f638f07d07e573fe6ce79818a46ad"
+  },
+  "source_sha256": {
+    "behavioral/research/log_population_gain.py": "55e2b3f14a8b7d67bb4768bcd231fd73ed46e1b2a3b4d58531ee26b08e8ce9e9",
+    "tools/fit_log_population_gain.py": "592d27775b7bcac59d2864d7151fbe456c8389bc1ac999a4b055ab865dd5fd68",
+    "tools/review_log_population_gain.py": "fa290330ecc993660f898c20c1e39133fc9f5fb2d2d26ac0e1731446810dd645",
+    "behavioral/research/population_gain_fit.py": "5b39855c30e8eedf9ad25eb13b34abdd9b3e49d9951ec5d5500c31e737c7b410",
+    "tools/review_population_gain.py": "625c26db5363721b2155fff4eafdb6b022611a3ddc6ea6a765055ba946d4070a"
+  },
+  "task": "3class",
+  "family": "log_symmetric_0p5_1_2",
+  "law": "P(f=.5)=alpha/2,P(f=1)=1-alpha,P(f=2)=alpha/2;alpha in[0,1]. Elog(f)=0,E(f)=1+alpha/4.",
+  "scientific_change": "Changes both variance and arithmetic mean. Not the closed fixed-arithmetic-mean control, not a technical retry. No mechanistic or person-persistence identification from pooled marginals.",
+  "data_scope": "Exactly previous source0 ownTRAIN pilot,10sources/class,all5noises/all20people; same frozen human-trained head. Original outer-held outcomes excluded.",
+  "inner_validation_limit": "Conditional calibration only; fixed K3 head previously learned outerTRAIN human choices. No unseen head/pipeline validation claim.",
+  "folds": "Byte-identical five balanced inner source folds inherited from parent policy; all noises/source grouped.",
+  "loss": "Original .5*(JSD/original_outerTRAIN_HH_JSD+accuracyMAE/original_outerTRAIN_HH_accuracy); these preregistered objective-unit constants are not newly learned input features or inner-response normalizations.",
+  "fitting": "One convex scalar alpha,<=128bisections plus endpoints/accuracykinks;finite,no-worse-start,stationarity1e-7. Reference preferred within1e-12.",
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "required_CV_improvement": 0.05,
+  "required_improved_folds": 3,
+  "promotion": "All five original aggregate guards must be nonworse, >=5% mean conditional-inner loss gain, >=3/5improved folds, eligible native controls. Also full-pilot fixed-alpha fit must not regress on any original guard. Only qualifies confirmation, not held/full-human-fit acceptance.",
+  "MC_precision": "R3 per measured component; stratified weighted mixtures do not have matched reference Monte Carlo precision. Repeat-pair/off-diagonal sensitivity only descriptive after fitting, no unbiased adaptive estimate. Actual matched-reference precision required before promotion beyond pilot.",
+  "mean_variance_confound_control": "Before any native confirmation compare actual constant gain16*(1+alpha/4), matched reference, and discrete gain law. No interpolation of neural trajectories.",
+  "K4": "No fit: native omission algebra fails every context for positive log-spread; different task evidence requires its own scope audit.",
+  "no_new_observers_before_choice_eligibility": true,
+  "raw_humans_uploaded": false,
+  "new_native_paths": 0,
+  "held_evaluation_performed": false,
+  "best_replaced": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

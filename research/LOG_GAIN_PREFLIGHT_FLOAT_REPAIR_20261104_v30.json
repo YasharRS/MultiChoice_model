@@ -1,0 +1,18 @@
+{
+  "schema": "host_preflight_float_association_repair_v30",
+  "recorded_at": "2026-11-04T15:22:31.293977+00:00",
+  "status": "registered_before_repaired_check",
+  "original_preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\preflight_log_gain_confirmation.py",
+    "sha256": "0d503b44e8089b81d877d254d93dd5d0538cd2d8872989e6ad46fece9c898714"
+  },
+  "repaired_preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\preflight_log_gain_confirmation_fp02.py",
+    "sha256": "2541651cc7195c4aba1c91653ae8b4df66b66bd101e8c325d2aae90ac6750c78"
+  },
+  "cause": "Atfraction1.25,40*(16*1.25)/q95 versus(40*16/q95)*1.25 differ by one float64 ULP:745.5718534684534 versus745.5718534684535. Evidence byte-exact; schedulemaxdelta2.274e-13Hz under unchangedexisting schedule tolerance.",
+  "repair": "Compare scalar rate gain within one float64 ULP instead of bit equality; all per-bin schedule checks,zero/envelope/Hz/native physics and original human acceptance guards unchanged. No worker/sourceZIP/notebook/model change.",
+  "prior_readonly_upload_attempt": "Aborted on missing failed-preflight proof before any authentication/source upload; no upload journal or notebooksubmission occurred.",
+  "scientific_acceptance_changed": false,
+  "new_GPU_submissions": 0
+}
