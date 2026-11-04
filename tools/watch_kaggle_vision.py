@@ -808,6 +808,13 @@ def _prefer_wang(args):
         return False
 
 
+def _research_manifest_round(manifest, watcher):
+    """Explicit Goal32 manifests cannot fall back to an older dashboard."""
+    if manifest.get('stage','').startswith('research_goal32_six_intrinsic') and not manifest.get('round_id'):
+        raise ValueError('Goal32 dashboard needs the current explicit research round_id')
+    return watcher.research_round_id(manifest) if manifest.get('stage','').startswith('research_') else None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=Path, help="Prepared jobs manifest; defaults to the latest submitted batch")
@@ -836,7 +843,7 @@ def main(argv=None):
         research_round=None
         if args.jobs:
             manifest=json.loads(Path(args.jobs).read_text(encoding='utf-8-sig'))
-            if manifest.get('stage','').startswith('research_'):research_round=watch_research.research_round_id(manifest)
+            research_round=_research_manifest_round(manifest,watch_research)
         else:
             try:research_round=watch_research.latest_round(ROOT)
             except ValueError:pass

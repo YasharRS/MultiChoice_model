@@ -1,0 +1,124 @@
+{
+  "schema": "prospective_six_intrinsic_classical_and_GP_full_stimuli_v30",
+  "status": "registered_before_new_sixdimensional_fits",
+  "recorded_at": "2026-11-04T18:55:21.135397+00:00",
+  "user_scope": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CLASSICAL_WANG_FULL_COVERAGE_SCOPE_20261104_v30.json",
+    "sha256": "ac88fc6900fa327437aa6a69d9f9c9ccec723b2439e440da7a341df9de7638dd"
+  },
+  "full_stimuli": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\classical_Wang_full_stimuli_01\\preparation.json",
+    "sha256": "effc46e5b597c7e15b702c2b3a226ec99cc004988fa78cff9ed848a9b39a6e99"
+  },
+  "protected_best": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
+    "sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d"
+  },
+  "parameter_order": [
+    "tau_nmda_ms",
+    "nmda_conductance_scale",
+    "excitatory_tau_ms",
+    "inhibitory_tau_ms",
+    "background_scale",
+    "gaba_decay_ms"
+  ],
+  "bounds": [
+    [
+      80.0,
+      120.0
+    ],
+    [
+      0.85,
+      1.15
+    ],
+    [
+      16.0,
+      24.0
+    ],
+    [
+      8.0,
+      12.0
+    ],
+    [
+      0.975,
+      1.025
+    ],
+    [
+      4.0,
+      6.0
+    ]
+  ],
+  "reference_unit": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "points": [
+    {
+      "id": "K3_joint_low",
+      "task": "3class",
+      "changed": {
+        "tau_nmda_ms": 80.0,
+        "nmda_conductance_scale": 0.85,
+        "excitatory_tau_ms": 16.0,
+        "inhibitory_tau_ms": 8.0,
+        "background_scale": 0.975,
+        "gaba_decay_ms": 4.0
+      }
+    },
+    {
+      "id": "K3_joint_high",
+      "task": "3class",
+      "changed": {
+        "tau_nmda_ms": 120.0,
+        "nmda_conductance_scale": 1.15,
+        "excitatory_tau_ms": 24.0,
+        "inhibitory_tau_ms": 12.0,
+        "background_scale": 1.025,
+        "gaba_decay_ms": 6.0
+      }
+    },
+    {
+      "id": "K4_joint_low",
+      "task": "4class",
+      "changed": {
+        "tau_nmda_ms": 80.0,
+        "nmda_conductance_scale": 0.85,
+        "excitatory_tau_ms": 16.0,
+        "inhibitory_tau_ms": 8.0,
+        "background_scale": 0.975,
+        "gaba_decay_ms": 4.0
+      }
+    },
+    {
+      "id": "K4_joint_high",
+      "task": "4class",
+      "changed": {
+        "tau_nmda_ms": 120.0,
+        "nmda_conductance_scale": 1.15,
+        "excitatory_tau_ms": 24.0,
+        "inhibitory_tau_ms": 12.0,
+        "background_scale": 1.025,
+        "gaba_decay_ms": 6.0
+      }
+    }
+  ],
+  "fixture_scope": "Full2000neurons/replica,two isolated replicas. Low/high jointcorners inbothslotorders,originaldefault anddense/parity/isolation. Allsixindividualimplementations already validated; jointcorner checks cover interactions,not every futureparametercombination.",
+  "numerical_method": "Bounded Powell jointsearch with feasibility filter; actualownTRAIN J only for eligiblemeasurements. Non-finite/invalid/choice-infeasible calls remain unscored and are never fabricatedvalid J. GP comparison uses its own same-task/context/history andactualneural scores; no proxymeasurements.",
+  "initial_native_scope": "Full540/720noisystimuli perpoint,originalrepeat0/seed2026110201/rotatedslots. Source0 humanTRAINmask onlyfor optimization; all20subjects andallnoiseversions retained. R1screening isnot finalR10.",
+  "stopping": "Per-round finite operational function/iteration watchdog; all costs retained. Invalidattempts/constraints are explicit. No bestpromotion withoutoriginalseparateendpoints/heldvalidation.",
+  "source_sha256": {
+    "tools/prepare_joint_intrinsic_fixtures.py": "2318cf147fe468e01fadd4d013df93d563cf05884641580dc3dc22ac269d243f",
+    "tools/prepare_protected_kinetic_fixtures.py": "a09381af3eefe9284da51244c1ef77cdc9b4cd3602bd31ce2a3df97a462c679a",
+    "tools/review_protected_kinetic_fixtures.py": "94a6e34b66f65a3c39529285e8e8d99bd93b9cce3af12403bc68b0fa5fce9ca5",
+    "behavioral/research/joint_intrinsic_domain.py": "aad41125cd99113da4231b290d2f968c829563faadcbfd0b96273f0a1dd35537"
+  },
+  "raw_human_upload": false,
+  "new_native_jobs": 0,
+  "new_human_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

@@ -87,6 +87,31 @@ def reviewed_human_task(reviewed):
 
 def attach_context(value,root):
     """Read small local indexes; do not hash multi-GB payloads every refresh."""
+    from tools.watch_research import goal32_job
+    if any(goal32_job(r.get('job_spec',{})) for r in value.get('rows',[])):
+        # Goal32 owns a new full-coverage R1 study. Do not load a large historical
+        # continuation or use an old405-image pilot as this stage's focus/result.
+        current=[r for r in value['rows'] if goal32_job(r.get('job_spec',{}))]
+        focus=current[-1]['job_spec']['run_id'];result=dict(value)
+        context=dict(focus_run_id=focus,fit_report={},fit_report_kind='Goal32_pending',
+            report_is_previous_stage=True,result_directory=None,backup_directory=None,
+            history=[],research_stage=dict(name='Goal32 source_0 actual native R1 / ownTRAIN objective',
+                visual_status='complete_verified',human_goal_complete=False))
+        for row in current:
+            context['history'].append(dict(account=row['account'],ref=row['job_spec']['kernel_slug'],
+                version=row.get('version'),status=row.get('status')))
+            folder=managed(row.get('state_directory'),root)
+            if not folder:continue
+            context['backup_directory']=str(folder)
+            inv=read_json(folder/'artifact_inventory'/(row.get('job','')+'.json'))
+            if inv.get('ref')!=row['job_spec']['kernel_slug'] or inv.get('version_number')!=row.get('version'):continue
+            row['artifact_details']=dict(bytes=inv.get('downloaded_bytes',0),
+                verified_files=sum(f.get('backup_status') in ('downloaded','verified') for f in inv.get('files',[])),
+                log_retained=bool(inv.get('live_log_backup',{}).get('manifest_path')),
+                errors=[safe_message(str(e)) for e in inv.get('errors',[])][:2],
+                categories=artifact_categories(inv.get('files',[])))
+        result['context']=context
+        return result
     if any(any(r.get('job_spec',{}).get(flag) for flag in ('current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29','current_rank1_native_step_v29','current_background_variance_v29','current_native_critic_Wang_GP_v29','current_incumbent_Wang_transfer_v29','current_native_aware_coupling_v29','current_Wang_time_scale_v29','current_NMDA_charge_v29','current_NMDA_area_image_v29','current_NMDA_train_confirmation_v29')) for r in value.get('rows',[])):
         from tools.wang_bo_dashboard import attach
         return attach(value,root,artifact_categories)
@@ -178,7 +203,10 @@ def artifact_categories(files):
 def account_rows(value):
     """Stable account order, including completed and historical failed runs."""
     rows=[]
-    names=(*ACCOUNTS,*sorted(({r['account'] for r in value['rows']}|set(value.get('account_quotas',{})))-set(ACCOUNTS)))
+    scope={r['account'] for r in value['rows'] if r.get('job_spec',{}).get('current_goal32_six_intrinsic') is True
+           or r.get('job_spec',{}).get('current_six_intrinsic') is True}
+    names=((*[a for a in ACCOUNTS if a in scope],*sorted(scope-set(ACCOUNTS))) if scope else
+           (*ACCOUNTS,*sorted(({r['account'] for r in value['rows']}|set(value.get('account_quotas',{})))-set(ACCOUNTS))))
     for account in names:
         candidates=[r for r in value['rows'] if r.get('account')==account]
         row=next((r for r in candidates if r.get('status') in ACTIVE),candidates[0] if candidates else None)
@@ -272,7 +300,8 @@ def overview_panel(value,now,width,height=42):
         body.append(pipeline)
     if 'account_quotas' in value:body.append(Text('Quota left = account-wide Kaggle GPU allowance; separate from live utilization and project time limits.',style='dim'))
     count=len(account_rows(value));label='FOUR' if count==4 else str(count)
-    return Panel(Group(*body),title=f'ALL {label} ACCOUNTS / exact submitted versions',border_style='cyan',padding=(0,1))
+    scope='prepared / exact-version status' if any(r.get('status')=='PREPARED_NOT_SUBMITTED' for r in value['rows']) else 'exact submitted versions'
+    return Panel(Group(*body),title=f'ALL {label} ACCOUNTS / {scope}',border_style='cyan',padding=(0,1))
 
 
 def artifacts_panel(value,height):
@@ -359,6 +388,8 @@ def background_failure(row):
 
 def phase(row):
     status=row.get('status','UNKNOWN');p=progress(row);name=row.get('progress',{}).get('phase','')
+    if status in ('PREPARED_NOT_SUBMITTED','NOT_SUBMITTED'):
+        return 'Prepared locally; not submitted to Kaggle'
     if status=='COMPLETE':
         if row.get('job_spec',{}).get('family')=='paired_sg_stdp':return 'Training execution ended; validate paired coverage and nominated weights'
         if row.get('job_spec',{}).get('family')=='paired_learning_cache':return 'Frozen extraction ended; verify all four cases and original TEST reproduction'

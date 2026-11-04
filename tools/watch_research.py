@@ -10,8 +10,15 @@ from tools.watch_kaggle_vision import poll_one,SnapshotMemory,safe_message
 
 ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
+GOAL32_DATA_PHASE='six_intrinsic_full_noisy_native_objective_R1'
+
+def goal32_job(job):
+    """Read immutable builder identities without rewriting submitted manifests."""
+    return job.get('current_goal32_six_intrinsic') is True or job.get('current_six_intrinsic') is True
+
 
 def current_wang_bo(job):
+    if goal32_job(job):return True
     if job.get('current_protected_kinetic_image_v30') is True:return True
     if job.get('current_protected_kinetic_v30') is True:return True
     if job.get('current_log_gain_confirmation_v30') is True:return True
@@ -36,6 +43,25 @@ def time_scale_closed_review(root,entries):
                 or hashlib.sha256(bank.read_bytes()).hexdigest()!=review['native_bank']['sha256']):return None
         return review
     except (OSError,ValueError,KeyError,TypeError):return None
+
+def goal32_view(entries):
+    """Newest immutable six-intrinsic batch; no previous pilot substitution."""
+    current=[e for e in entries if goal32_job(e['job'])]
+    if not current:return None
+    newest=max(current,key=lambda e:e.get('stamp',''))
+    run=newest['job'].get('run_id',newest['state_path'].parent.name)
+    controller=None
+    path=newest['state_path'].parent/'goal32_native_controller.json'
+    try:
+        saved=json.loads(path.read_text(encoding='utf-8-sig'))
+        if saved.get('run_id',run)==run:
+            controller=dict(saved,dashboard_goal32_scope=True)
+    except (OSError,ValueError,TypeError):pass
+    return dict(run_id=run,controller=controller,
+        stage='Goal32: six intrinsic Wang parameters; frozen protected SNN/connector/input; '
+              'full540/720 noisy-image R1 measurements, original source_0 ownTRAIN objective; '
+              'not full-fold validation, accepted human fit or finalR10')
+
 
 def research_round_id(manifest):
     if manifest.get('round_id'):
@@ -69,6 +95,37 @@ def submitted(root=ROOT,round_id=None):
                     entries.append(dict(round_id=rid,job=job,saved=saved,state_path=state_path,stamp=saved.get('submitted_at','')))
         except (OSError,ValueError,KeyError,TypeError):continue
     return entries
+
+
+def explicit_entries(jobs_path,state_path,round_id):
+    """Honor an explicit prepared/current run; never substitute its old round."""
+    jobs_path,state_path=Path(jobs_path).resolve(),Path(state_path).resolve()
+    manifest=json.loads(jobs_path.read_text(encoding='utf-8-sig'))
+    state=json.loads(state_path.read_text(encoding='utf-8-sig'))
+    if (manifest.get('schema')!='parallel_vision_jobs_v1'
+            or manifest.get('run_id')!=state.get('run_id') or research_round_id(manifest)!=round_id):
+        raise ValueError('Explicit research jobs/state/round identity differs')
+    fallback=datetime.fromtimestamp(jobs_path.stat().st_mtime,timezone.utc).isoformat()
+    entries=[]
+    for job in manifest['jobs']:
+        saved=state.get('jobs',{}).get(job['job'],{})
+        version=saved.get('version_number')
+        if (saved.get('ref')!=job['kernel_slug']
+                or not(version is None or type(version) is int and version==1)):
+            raise ValueError('Explicit notebook ref/version differs')
+        entries.append(dict(round_id=round_id,job=job,saved=saved,state_path=state_path,
+            stamp=saved.get('submitted_at') or state.get('updated_at') or state.get('created_at') or fallback))
+    return entries
+
+
+def poll_entry(entry):
+    if entry['saved'].get('version_number') is None:
+        job=entry['job']
+        return dict(job=job['job'],account=job['account'],version=None,
+            status=entry['saved'].get('status','NOT_SUBMITTED'),lines=[],all_lines=[],
+            url='https://www.kaggle.com/code/'+job['kernel_slug'],
+            note='Prepared locally; no submitted version or live GPU measurement exists')
+    return poll_one(entry['job'],entry['saved'],100)
 
 def latest_round(root=ROOT):
     entries=submitted(root)
@@ -422,6 +479,22 @@ def enrich(row,entry,now):
             f"{part['new_paths']} NEW actual pairedR3 paths; union1260 includes450 cached; no repeated pilot or new head")
         if row.get('status')=='COMPLETE':
             row['stage_line']='Complementary shard ended; preserve and independently verify full420-image union before original choice guards and matched reports; no accepted fit'
+    if goal32_job(entry['job']):
+        job=entry['job'];n=180*job['n_choices']
+        point=job.get('joint_intrinsic_design',{}).get('parameter_key') or job.get('native_plan',{}).get('point',{}).get('parameter_key','')
+        row['role']=(f"{job['n_choices']}-choice Goal32 six-intrinsic point {point[:10]} | all{n} noisy images/R1 | "
+            'source_0 ownTRAIN; frozen protected SNN/head/input; full2000neurons/two GPUs; not finalR10/accepted fit')
+        if row.get('version') is None:
+            row['stage_line']='Prepared locally; not submitted; no Kaggle worker or measured GPU utilization yet'
+        if row.get('status')=='RUNNING' and row.get('progress',{}).get('phase')==GOAL32_DATA_PHASE:
+            # Use the unchanged advancing-batch estimator after explicitly
+            # selecting this stage's own measurements, never an old pilot.
+            history=[dict(p,phase='full_repeated_evaluation') for p in row['progress_history'] if p.get('phase')==GOAL32_DATA_PHASE]
+            eta=measured_batch_eta(history,now)
+            if eta:
+                row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
+        if row.get('status')=='COMPLETE':
+            row['stage_line']='Goal32 native R1 point ended; preserve all files, verify all540/720 paths and ownTRAIN objective; not accepted fit/finalR10'
     gpu=row.get('gpu');fresh=False
     if gpu and row.get('status')=='RUNNING':
         try:fresh=0<=(now-datetime.fromisoformat(gpu['measured_at'].replace('Z','+00:00'))).total_seconds()<=90
@@ -1254,11 +1327,14 @@ def matched_case_human_progress(section,base,*,family='matched'):
     return values
 
 
-def snapshot(round_id,root=ROOT,memory=None):
+def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
     linked=related_rounds(round_id,root)
-    entries=pick([e for e in submitted(root) if e['round_id'] in linked]);now=datetime.now(timezone.utc);rows=[]
+    explicit=jobs_path is not None or state_path is not None
+    if explicit and (jobs_path is None or state_path is None):raise ValueError('Explicit jobs and state must be paired')
+    discovered=explicit_entries(jobs_path,state_path,round_id) if explicit else [e for e in submitted(root) if e['round_id'] in linked]
+    entries=pick(discovered);now=datetime.now(timezone.utc);rows=[]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        pending=[pool.submit(poll_one,e['job'],e['saved'],100) for e in entries]
+        pending=[pool.submit(poll_entry,e) for e in entries]
         for entry,future in zip(entries,pending):
             try:rows.append(future.result())
             except Exception as exc:rows.append(dict(job=entry['job']['job'],account=entry['job']['account'],version=1,status='READ_ERROR',lines=[],url='',error=type(exc).__name__))
@@ -1274,7 +1350,9 @@ def snapshot(round_id,root=ROOT,memory=None):
             row['stage_line']=v30_job_line(v30_review,entry['job'])
             row['role']=row.get('role','').replace('human-fit score pending','reviewed pilot; no accepted human fit')
     ordered=[]
-    for account in (*ACCOUNTS,*sorted({row['account'] for row in rows}-set(ACCOUNTS))):
+    current_accounts={row['account'] for row in rows}
+    order=(*[a for a in ACCOUNTS if not explicit or a in current_accounts],*sorted(current_accounts-set(ACCOUNTS)))
+    for account in order:
         matches=[row for row in rows if row['account']==account]
         ordered.extend(matches or [dict(account=account,job=account+'-idle',version=None,status='IDLE',role='No job assigned',
             stage_line='No job assigned in this round',job_spec=dict(gpu_required=False),gpu_fresh=False,url='')])
@@ -1436,6 +1514,11 @@ def snapshot(round_id,root=ROOT,memory=None):
     if image_kinetic:
         from tools.goal30_followup_dashboard import kinetic_image_stage
         active_goal_stage=kinetic_image_stage(image_kinetic)
+    current32=goal32_view(entries)
+    if current32:
+        active_goal_stage=current32['stage'];controller=current32['controller']
+        # Historical closed observer rows are not this new point bank's fits.
+        local=[]
     return dict(round_id=round_id,related_rounds=linked,rows=rows,local=local,updated_at=now,controller=controller,
                 active_goal_stage=active_goal_stage)
 
@@ -1486,6 +1569,11 @@ def controller_label(value):
             independent_raw_spike_parameter_and_input_collection='Independently checking actual complementary spikes, parameters and inputs',
             independent_disjoint_cached_and_new_path_union='Verifying disjoint450cached+810new full-TRAIN paths',
             awaiting_original_ownTRAIN_guards_and_matched_behavioral_comparison='Full420-image native bank verified; original choice guards and matched reports pending')
+    if value.get('dashboard_goal32_scope'):
+        phases.update(monitoring_exact_versions='Goal32: monitoring exact six-parameter points and preserving every published output',
+            native_bank_collection='Goal32: verifying full native R1 inputs, spikes, physical parameters and controls',
+            ownTRAIN_native_objective='Goal32: scoring original source_0 TRAIN choices, mean DT/RT and confidence; no held scoring',
+            native_bank_verified='Goal32 native point verified; original ownTRAIN objective still required')
     phase=phases.get(value.get('phase'),str(value.get('phase','Unknown phase')))
     if value.get('schema')=='finite_NMDA_full_TRAIN_confirmation_controller_v29' and value.get('phase')=='monitoring_exact_versions':
         phase='Monitoring exact paired K3 full-TRAIN versions and preserving all published files'
@@ -1538,7 +1626,7 @@ def loop(round_id,args,root=ROOT):
     memory=SnapshotMemory()
     def fetch():
         current=latest_round(root) if getattr(args,'follow_latest_research',False) else round_id
-        value=snapshot(current,root,memory)
+        value=snapshot(current,root,memory,jobs_path=getattr(args,'jobs',None),state_path=getattr(args,'state',None))
         from tools.kaggle_account_quota import snapshot as quota_snapshot
         value['account_quotas']=quota_snapshot(Path(root).parent/'work/dashboard_live_20261031/account_gpu_quotas.json')
         return value

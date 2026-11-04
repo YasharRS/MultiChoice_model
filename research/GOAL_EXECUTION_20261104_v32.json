@@ -1,6 +1,6 @@
 {
   "schema": "focused_incumbent_goal32_execution_v1",
-  "recorded_at": "2026-11-04T20:29:45.685416+00:00",
+  "recorded_at": "2026-11-04T21:11:14.795087+00:00",
   "status": "active_unachieved",
   "app_goal_status": "active",
   "goal_definition": {
@@ -31,16 +31,227 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\goal30_local_costs_09.json",
     "sha256": "ea91c123d7ad5426d51c8284a63da76cf74fd8b43b30db814605ca639fe89880"
   },
-  "stage": "implement_and_preflight_exact_incumbent_actual_native_six_intrinsic_fit",
-  "next_action": "Finish and independently check actual-native candidate evaluation/objective/controller; fresh quota/storage/physics preflight, then launch one unique useful fitting stage.",
-  "new_GPU_jobs": [],
+  "stage": "actual_native_six_intrinsic_initial_running",
+  "next_action": "Monitor the single live controller: preserve all published files, verify full native bank, score matched original source0 TRAIN objectives, then review measured GP proposal. Confidence3/5 display is separate and has not refitted any observer.",
+  "new_GPU_jobs": [
+    {
+      "job": "wang-g32-3c-p0",
+      "ref": "yasharrs/wang-g32-3c-p0-20261104t210000z",
+      "version": 1,
+      "task": "3class",
+      "account": "yasharrs",
+      "status_at_check": "RUNNING",
+      "parameter_point": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "physical_parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "native_paths": 540
+    },
+    {
+      "job": "wang-g32-3c-p1",
+      "ref": "yshahir/wang-g32-3c-p1-20261104t210000z",
+      "version": 1,
+      "task": "3class",
+      "account": "yshahir",
+      "status_at_check": "RUNNING",
+      "parameter_point": [
+        0.556093674749136,
+        0.5690185607969761,
+        0.47803481444716456,
+        0.4783280256390572,
+        0.4423912747204304,
+        0.5097124069929123
+      ],
+      "physical_parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 102.24374698996544,
+        "background_scale": 0.9971195637360215,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 19.824278515577316,
+        "nmda_conductance_scale": 1.0207055682390929,
+        "inhibitory_tau_ms": 9.91331210255623,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.019424813985824,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "native_paths": 540
+    },
+    {
+      "job": "wang-g32-3c-p2",
+      "ref": "aahm18766/wang-g32-3c-p2-20261104t210000z",
+      "version": 1,
+      "task": "3class",
+      "account": "aahm18766",
+      "status_at_check": "RUNNING",
+      "parameter_point": [
+        0.44390632525086404,
+        0.4309814392030239,
+        0.5219651855528354,
+        0.5216719743609428,
+        0.5576087252795696,
+        0.4902875930070877
+      ],
+      "physical_parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 97.75625301003456,
+        "background_scale": 1.0028804362639785,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.175721484422684,
+        "nmda_conductance_scale": 0.9792944317609071,
+        "inhibitory_tau_ms": 10.08668789744377,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 4.980575186014176,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "native_paths": 540
+    },
+    {
+      "job": "wang-g32-4c-p0",
+      "ref": "yasharrshahir/wang-g32-4c-p0-20261104t210000z",
+      "version": 1,
+      "task": "4class",
+      "account": "yasharrshahir",
+      "status_at_check": "RUNNING",
+      "parameter_point": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "physical_parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "native_paths": 720
+    },
+    {
+      "job": "wang-g32-4c-p1",
+      "ref": "ibrainbytes/wang-g32-4c-p1-20261104t210000z",
+      "version": 1,
+      "task": "4class",
+      "account": "ibrainbytes",
+      "status_at_check": "RUNNING",
+      "parameter_point": [
+        0.556093674749136,
+        0.5690185607969761,
+        0.47803481444716456,
+        0.4783280256390572,
+        0.4423912747204304,
+        0.5097124069929123
+      ],
+      "physical_parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 102.24374698996544,
+        "background_scale": 0.9971195637360215,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 19.824278515577316,
+        "nmda_conductance_scale": 1.0207055682390929,
+        "inhibitory_tau_ms": 9.91331210255623,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.019424813985824,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "native_paths": 720
+    },
+    {
+      "job": "wang-g32-4c-p2",
+      "ref": "barekati77/wang-g32-4c-p2-20261104t210000z",
+      "version": 1,
+      "task": "4class",
+      "account": "barekati77",
+      "status_at_check": "RUNNING",
+      "parameter_point": [
+        0.44390632525086404,
+        0.4309814392030239,
+        0.5219651855528354,
+        0.5216719743609428,
+        0.5576087252795696,
+        0.4902875930070877
+      ],
+      "physical_parameters": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 97.75625301003456,
+        "background_scale": 1.0028804362639785,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.175721484422684,
+        "nmda_conductance_scale": 0.9792944317609071,
+        "inhibitory_tau_ms": 10.08668789744377,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 4.980575186014176,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "native_paths": 720
+    }
+  ],
   "current_fitters": [],
-  "new_fit_started": false,
+  "new_fit_started": true,
   "old_recurring_scheduler": "paused",
   "mandatory_Powell_GP_benchmark": false,
   "numerical_budget_ceiling": null,
   "GPU_contractual_ceiling": null,
   "actual_platform_limits_apply": true,
   "human_fit_accepted": false,
-  "goal_complete": false
+  "goal_complete": false,
+  "native_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL32_NATIVE_EXECUTION_20261105.json",
+    "sha256": "aaabc5c5a8f71ba907e6e1e4afc5dcee88c0c7ee705a89a588a9837bdf1f2b8b"
+  },
+  "controller": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal32-six-intrinsic-initial-20261104t210000z\\goal32_native_controller.json",
+    "actual_pid": 18292,
+    "venv_launcher_pid": 1676,
+    "session_id": 15987,
+    "one_process_tree": true
+  },
+  "previous_goal_turn_classification": "progress: exact35image/input/native-response export plus independent replay delivered; nativeoptimizer/controller implemented and now six exactv1 jobs submitted."
 }
