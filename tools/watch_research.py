@@ -12,6 +12,7 @@ ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 
 def current_wang_bo(job):
+    if job.get('current_synaptic_precision_v30') is True:return True
     if job.get('current_recurrence_ablation_v29') or job.get('current_class_mix_image_v29') or job.get('current_class_mix_step_v29'):return True
     return bool(job.get('current_Wang_BO_initial_v29') or job.get('current_Wang_BO_adaptive_v29') or job.get('current_rank1_native_residual_v29') or job.get('current_rank1_native_step_v29') or job.get('current_background_variance_v29') or job.get('current_native_critic_Wang_GP_v29') or job.get('current_incumbent_Wang_transfer_v29') or job.get('current_native_aware_coupling_v29') or job.get('current_Wang_time_scale_v29') or job.get('current_NMDA_charge_v29') or job.get('current_NMDA_area_image_v29') or job.get('current_NMDA_train_confirmation_v29'))
 
@@ -383,6 +384,11 @@ def enrich(row,entry,now):
         from tools.class_mix_step_dashboard_status import role as native_mix_role,stage as native_mix_stage
         row['role']=native_mix_role(entry['job'])
         row['stage_line']=native_mix_stage(ROOT,entry['job'],row.get('status'),row['stage_line'])
+    if entry['job'].get('current_synaptic_precision_v30') is True:
+        row['role']=(f"{entry['job']['n_choices']}-choice full2000-neuron synaptic/sensory-event controls | "
+            'tauI / AMPA / GABA / sensory amplitude; two physical GPUs; no human fit')
+        if row.get('status')=='COMPLETE':
+            row['stage_line']='Physical probe ended; raw CUDA/readback/nominal review required; no new human-fit result'
     gpu=row.get('gpu');fresh=False
     if gpu and row.get('status')=='RUNNING':
         try:fresh=0<=(now-datetime.fromisoformat(gpu['measured_at'].replace('Z','+00:00'))).total_seconds()<=90
@@ -1277,16 +1283,18 @@ def snapshot(round_id,root=ROOT,memory=None):
     controller_paths+=[e['state_path'].parent/'confirmation_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'control_controller.json' for e in entries]
     controller_paths+=[e['state_path'].parent/'parameter_controller.json' for e in entries]
-    if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json','image_controller.json','recurrence_controller.json','class_mix_controller.json','class_mix_step_controller.json')]
+    if native_bo:controller_paths+=[e['state_path'].parent/n for e in entries if current_wang_bo(e['job']) for n in ('stage_controller.json','native_controller.json','behavioral_stage_controller.json','nominal_controller.json','image_controller.json','recurrence_controller.json','class_mix_controller.json','class_mix_step_controller.json','synaptic_controller.json')]
     for path in controller_paths:
         try:
             candidate=json.loads(path.read_text())
-            current_native_controller=native_bo and path.parent in {e['state_path'].parent for e in entries if current_wang_bo(e['job'])} and candidate.get('status') in ('running','needs_review','requires_cause_review','native_bank_verified','nominal_bank_verified','image_bank_verified','full_TRAIN_bank_verified','recurrence_bank_verified','class_mix_bank_verified','class_mix_step_bank_verified','native_step_choices_reviewed','ownTRAIN_proposals_ready_native_measurement_required')
+            current_native_controller=native_bo and path.parent in {e['state_path'].parent for e in entries if current_wang_bo(e['job'])} and candidate.get('status') in ('running','needs_review','requires_cause_review','native_bank_verified','nominal_bank_verified','image_bank_verified','full_TRAIN_bank_verified','recurrence_bank_verified','class_mix_bank_verified','class_mix_step_bank_verified','native_step_choices_reviewed','ownTRAIN_proposals_ready_native_measurement_required','synaptic_nominal_bank_verified')
             if candidate.get('round_id') in linked or current_native_controller:controllers.append((candidate.get('status')=='running',path.stat().st_mtime,candidate))
         except (OSError,ValueError):pass
     if controllers:controller=max(controllers,key=lambda row:row[:2])[2]
     try:
-        if any(e['job'].get('current_class_mix_step_v29') for e in entries):
+        if any(e['job'].get('current_synaptic_precision_v30') is True for e in entries):
+            active_goal_stage='Goal30 ACTIVE: new Wang inhibitory/synaptic/sensory-event physical controls; same method, independent task fits; protected best unchanged'
+        elif any(e['job'].get('current_class_mix_step_v29') for e in entries):
             active_goal_stage='Goal29:3native optimizer initial points on3accounts; global mixing strength/contrast;1800pairedR3 paths; no new accepted human fit'
         elif any(e['job'].get('current_class_mix_image_v29') for e in entries):
             active_goal_stage='Goal29: K4 explicit human-TRAIN class-mix connector / fixed full Wang,600pairedR3 paths on two accounts; recurrence controls separate; no accepted human fit'

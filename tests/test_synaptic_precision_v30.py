@@ -102,3 +102,28 @@ def test_actual_readback_rejects_wrong_inhibitory_tau_and_wrong_sensory_tape(tmp
     wrong=[dict(p,inhibitory_tau_ms=20.) for p in parameters]
     with pytest.raises(AssertionError):verify_receipt(Inventory(),path.name,wrong,rates)
     with pytest.raises(ValueError,match='sensory schedule'):verify_receipt(Inventory(),path.name,parameters,rates+1.)
+
+
+def test_child_path_fix_only_propagates_the_same_source_and_cannot_loop():
+    import ast
+    from tools.build_synaptic_precision_jobs import PARENT_BOOT
+    from tools.repair_synaptic_precision_child_path import repaired_bootstrap
+    fixed=repaired_bootstrap(PARENT_BOOT)
+    assert "os.environ['PYTHONPATH']=str(code)" in fixed
+    restored=fixed.replace("\nos.environ['PYTHONPATH']=str(code)",'').replace('threading,os','threading')
+    assert ast.dump(ast.parse(restored))==ast.dump(ast.parse(PARENT_BOOT))
+    with pytest.raises(ValueError):repaired_bootstrap(fixed)
+
+
+def test_v30_dashboard_explicitly_distinguishes_probe_from_a_behavioral_fit():
+    from datetime import datetime,timezone
+    from tools.watch_research import current_wang_bo,enrich
+    job=dict(job='probe',account='aahm18766',n_choices=3,kernel_slug='aahm18766/probe',
+        current_synaptic_precision_v30=True)
+    assert current_wang_bo(job)
+    assert not current_wang_bo(dict(job,current_synaptic_precision_v30=False))
+    row=dict(account=job['account'],job='probe',version=1,status='COMPLETE',lines=[],gpu=None,
+        stage_line='Waiting for progress logs',progress_history=[])
+    entry=dict(job=job,state_path=Path('absent/deployment.json'))
+    value=enrich(row,entry,datetime.now(timezone.utc))
+    assert 'no human fit' in value['role'] and 'review required' in value['stage_line']
