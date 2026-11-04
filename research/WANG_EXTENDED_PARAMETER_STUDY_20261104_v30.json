@@ -1,0 +1,40 @@
+{
+  "schema": "prospective_extended_parameter_scope_v30",
+  "recorded_at": "2026-11-04T10:04:45.464039+00:00",
+  "status": "scope_audit_started_no_new_fits_or_submissions",
+  "authorization": "User explicitly started Goal30, requested parallel study beyond four original Wang parameters and explicitly set the new appGoal after clearing its predecessor.",
+  "base": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v30.json",
+    "sha256": "a6c6df218a06c12c5efe71013f0fe92b33fbdf52ebb2bf4db21741ecd6b111a0"
+  },
+  "old_four": [
+    "gain",
+    "sensory_contrast",
+    "w_plus",
+    "inhibition_scale"
+  ],
+  "existing_supported_additional_to_audit": [
+    "NMDA_decay_ms",
+    "NMDA_conductance_scale",
+    "excitatory_membrane_tau_ms",
+    "selective_recurrence_scale",
+    "background_scale"
+  ],
+  "prospective_additional_not_yet_validated": [
+    "inhibitory_membrane_tau_ms",
+    "GABA_decay_ms",
+    "AMPA_decay_ms",
+    "sensory_event_amplitude_with_compensating_Poisson_rate"
+  ],
+  "scope_guard": "These are candidate parameter families to audit, not a claim that all are untested, implemented, identifiable or selected. Previously negative unchanged settings are not automatically resubmitted.",
+  "design": "Use current best descendants and exact fixed visual controls; register small mechanistic blocks and readback/CPU-dense-CUDA checks before measured native sensitivity and constrained noisy Bayesian updates. Study independent blocks in parallel when ready.",
+  "histories": "Each task/context/coupling/objective separately; shared method, independent values/data.",
+  "current_physics": "2000neurons,20isolated circuits/device,dt.1ms,Euler,float64; each new physical variable changes an actual equation or event and has units/readback/provenance.",
+  "control_parallel": "Fair actual recurrence-off image control and simple temporal model remain separate lanes; no nominal-only human-fit claim.",
+  "removed_caps_retained": true,
+  "actual_quota_storage_and_watchdogs_apply": true,
+  "max_local_single_thread_fitters": 2,
+  "new_models_fitted": 0,
+  "new_native_paths": 0,
+  "new_GPU_submissions": 0
+}
