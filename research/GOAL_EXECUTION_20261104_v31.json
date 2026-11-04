@@ -1,0 +1,91 @@
+{
+  "schema": "human_fit_goal_execution_v31",
+  "recorded_at": "2026-11-04T19:10:20.832927+00:00",
+  "status": "active_unachieved",
+  "project_stage": "stage3_prepare_actual_six_parameter_classical_vs_GP_fit",
+  "goal_definition": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v31.json",
+    "sha256": "cadbc16ab9fdb11e8089579f608da4f6ff9bad156f5479f14a3de607606776ea"
+  },
+  "previous_goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v30.json",
+    "sha256": "a6c6df218a06c12c5efe71013f0fe92b33fbdf52ebb2bf4db21741ecd6b111a0"
+  },
+  "full_coverage_preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\classical_Wang_full_stimuli_01\\preparation.json",
+    "sha256": "effc46e5b597c7e15b702c2b3a226ec99cc004988fa78cff9ed848a9b39a6e99",
+    "status": "verified_full_stimulus_behavior_alignment_optimizer_not_started"
+  },
+  "current_methods": [
+    "bounded_Powell_actual_native",
+    "Roshan_style_GP_Bayesian_actual_native"
+  ],
+  "parameters": {
+    "order": [
+      "tau_nmda_ms",
+      "nmda_conductance_scale",
+      "excitatory_tau_ms",
+      "inhibitory_tau_ms",
+      "background_scale",
+      "gaba_decay_ms"
+    ],
+    "bounds": [
+      [
+        80.0,
+        120.0
+      ],
+      [
+        0.85,
+        1.15
+      ],
+      [
+        16.0,
+        24.0
+      ],
+      [
+        8.0,
+        12.0
+      ],
+      [
+        0.975,
+        1.025
+      ],
+      [
+        4.0,
+        6.0
+      ]
+    ],
+    "units": [
+      "ms",
+      "relative conductance",
+      "ms",
+      "ms",
+      "relative background coefficient",
+      "ms"
+    ],
+    "reference": [
+      100.0,
+      1.0,
+      20.0,
+      10.0,
+      1.0,
+      5.0
+    ],
+    "task_specific": true,
+    "cross_task_pooling": false
+  },
+  "all_noisy_images_per_candidate": {
+    "3class": 540,
+    "4class": 720
+  },
+  "behavioral_observations": 25200,
+  "fold_policy": "Original protocol_01 five source-held plus five subject-held folds; each candidate search and observer calibration uses only ownTRAIN outcomes in that context; held outcomes are read only after the candidate is locked.",
+  "protected_incumbents_unchanged": true,
+  "six_parameter_optimizer_started": false,
+  "new_GPU_jobs_started": false,
+  "current_fits": [],
+  "next_action": "Complete prospective native evaluation/optimizer controller and physical/quota/storage preflight; then start the matched six-parameter Powell-versus-GP study without reusing held outcomes.",
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "app_goal_state_changed": false
+}

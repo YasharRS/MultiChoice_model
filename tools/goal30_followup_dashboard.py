@@ -86,7 +86,7 @@ def kinetic_image_stage(entries):
                             stage=read(closed)
                             checked=bound(stage['independent_readout_review'])
                             if checked['status']=='verified_TRAIN_sensitivity_not_model_selection':
-                                return 'Goal30: protected N120 and four causal readout probes closed negative; best retained. Full540/720 human-stimulus alignment verified; six-parameter classical native fit is preparation only, not running. Human fit unaccepted.'
+                                return 'Goal31: best retained after recent negative probes. Full540/720 alignment verified; six-parameter Powell-versus-Roshan-GP native fit is registered as next priority, not running. Human fit unaccepted.'
                         return 'Goal30: exact K3 head9506 / NMDA120 closed negative:405 actual paths verified; choice loss4.13%worse, bias increased. Protected best retained; temporal-transfer bottleneck audit, no accepted human fit.'
                 return 'Goal30: exact K3 head9506 / NMDA120 native405-path bank verified. Original ownTRAIN choice guards and matched behavioral scoring pending; no accepted human fit.'
     except (OSError,ValueError,KeyError,TypeError):pass
