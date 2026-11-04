@@ -108,7 +108,7 @@ def main():
     args = parser.parse_args()
     index = build(args.research)
     target = args.research / (PREFIX + '.json')
-    target.write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    target.write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     lines = [
         'فهرست واحد سوابق آزمایش‌ها و گزارش‌ها',
         'این فهرست، دادهٔ علمی تازه یا اجرای تازه ایجاد نمی‌کند؛ Goal همچنان متوقف است.',
@@ -136,7 +136,7 @@ def main():
         lines.append('جابه‌جایی فایل با حفظ ارجاع اصلی و تطبیق هش:')
         for link in index['relocated_bound_references']:
             lines.append(link['path'] + ' -> ' + link['resolved_path'])
-    args.research.joinpath(PREFIX + '_FA.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    args.research.joinpath(PREFIX + '_FA.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({k: index[k] for k in ('record_count', 'parse_error_count', 'bound_reference_count',
                                           'missing_bound_reference_count', 'goal_resumed', 'new_fits')}))
 
