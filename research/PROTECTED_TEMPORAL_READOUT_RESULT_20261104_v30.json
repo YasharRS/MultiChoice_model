@@ -1,0 +1,123 @@
+{
+  "schema": "independently_reviewed_protected_temporal_readout_localization_v30",
+  "status": "diagnostic_verified_four_readout_probes_negative_reference_retained",
+  "recorded_at": "2026-11-04T18:43:23.977383+00:00",
+  "temporal_diagnostic": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_temporal_transfer_01\\report.json",
+    "sha256": "a53efc734bc368fea5dc2c6af296432b64994b02d1d9e05f71b333227e81b9e9"
+  },
+  "independent_temporal_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_temporal_transfer_review_01.json",
+    "sha256": "4d4bb6322720f435295d16df5662601278bbb704c5cd18d6fe567c74f804226d"
+  },
+  "readout_producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_cached_readout_probes_01\\report.json",
+    "sha256": "ce8bb2a76b62591449e7304c3aa5a0ce3ff9a6bc057b1bd1d9e8fc62ed6432e2"
+  },
+  "independent_readout_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_cached_readout_review_02.json",
+    "sha256": "992aeb7e40c1a741c8953477aec297e6aa3a620fd5e66ae9976f12dc62154148"
+  },
+  "reviewer_float64_semantics_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_cached_readout_float64_repair_receipt_01.json",
+    "sha256": "337542fc0ab649c53bb19ce060e457cb885d508e958b3bc592d343f60bb4728d"
+  },
+  "figures": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_transfer_figures_01\\delivery.json",
+    "sha256": "7fec0c3ede5135236da080020c4d309208e2c03718e923325001253b31a1fd67"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_temporal_readout_tests_03.xml",
+    "sha256": "14f5937187d973454b68177c738eb236fd48c5944f01b134adf046f9dc1571a1"
+  },
+  "tests_passed": 8,
+  "reference_floor_paths": 289,
+  "total_reference_paths": 405,
+  "input_winner_changes": 78,
+  "readout_views": {
+    "reference": {
+      "nominal_eligible": true,
+      "actual_paths_replayed": 405,
+      "choice_guards": {
+        "guards": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "max_response_bias": true,
+          "tie_fraction": true,
+          "timeout_fraction": true
+        },
+        "eligible_for_matched_observers": true
+      },
+      "choice_loss": 3.433488765425876
+    },
+    "later_gate": {
+      "nominal_eligible": true,
+      "actual_paths_replayed": 405,
+      "choice_guards": {
+        "guards": {
+          "choice_jsd": false,
+          "accuracy_mae": false,
+          "max_response_bias": false,
+          "tie_fraction": true,
+          "timeout_fraction": true
+        },
+        "eligible_for_matched_observers": false
+      },
+      "choice_loss": 3.8850992582417954
+    },
+    "longer_dwell": {
+      "nominal_eligible": true,
+      "actual_paths_replayed": 405,
+      "choice_guards": {
+        "guards": {
+          "choice_jsd": false,
+          "accuracy_mae": false,
+          "max_response_bias": true,
+          "tie_fraction": true,
+          "timeout_fraction": false
+        },
+        "eligible_for_matched_observers": false
+      },
+      "choice_loss": 4.119725244643808
+    },
+    "positive_margin": {
+      "nominal_eligible": true,
+      "actual_paths_replayed": 405,
+      "choice_guards": {
+        "guards": {
+          "choice_jsd": false,
+          "accuracy_mae": false,
+          "max_response_bias": true,
+          "tie_fraction": true,
+          "timeout_fraction": false
+        },
+        "eligible_for_matched_observers": false
+      },
+      "choice_loss": 4.466247798185178
+    },
+    "higher_threshold": {
+      "nominal_eligible": true,
+      "actual_paths_replayed": 405,
+      "choice_guards": {
+        "guards": {
+          "choice_jsd": true,
+          "accuracy_mae": false,
+          "max_response_bias": true,
+          "tie_fraction": true,
+          "timeout_fraction": true
+        },
+        "eligible_for_matched_observers": false
+      },
+      "choice_loss": 3.4586067961285036
+    }
+  },
+  "interpretation": "Earliest-decision pileup is real; latergate/longerdwell/positive-margin/higherthreshold do not pass all originalchoiceguards. Therefore delay alone is not the supported fix. Raw normalized-evidence expectedmass is a useful TRAIN diagnostic,not a validatedneuralmodel. Joint multi-parameter interaction fitting remains untested; do not treat one-factor negatives as exhaustion of Wang capacity.",
+  "held_outcomes_read": false,
+  "new_native_paths": 0,
+  "new_observer_fits": 0,
+  "full_joint_J": null,
+  "model_selected": false,
+  "best_replaced": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

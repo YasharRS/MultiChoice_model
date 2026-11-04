@@ -1,0 +1,119 @@
+{
+  "schema": "prepared_joint_ten_parameter_Wang_fitting_scope_v30",
+  "status": "scope_prepared_not_new_optimizer_or_GPU_execution",
+  "recorded_at": "2026-11-04T18:43:24.001364+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v30.json",
+    "sha256": "a6c6df218a06c12c5efe71013f0fe92b33fbdf52ebb2bf4db21741ecd6b111a0"
+  },
+  "protected_best": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
+    "sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d"
+  },
+  "localization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PROTECTED_TEMPORAL_READOUT_RESULT_20261104_v30.json",
+    "sha256": "31d596b1c754b5123ba01e4996e3fa606881fde9a3514acc504b5ecee8cc8ee7"
+  },
+  "user_question": "Has joint fitting of10or15Wangparameters actually been tried? Answer:no validated10/15joint fit; latest actual Bayesian human-objective bank was4D. Individual parameter tests do not exhaust interactions.",
+  "parameter_count": 10,
+  "parameter_definition": {
+    "gain": {
+      "3class": [
+        8.0,
+        24.0
+      ],
+      "4class": [
+        4.0,
+        12.0
+      ],
+      "reference": {
+        "3class": 16.0,
+        "4class": 8.0
+      },
+      "kind": "input"
+    },
+    "contrast": {
+      "3class": [
+        0.125,
+        0.5
+      ],
+      "4class": [
+        0.5,
+        1.0
+      ],
+      "reference": {
+        "3class": 0.25,
+        "4class": 1.0
+      },
+      "kind": "input"
+    },
+    "w_plus": {
+      "bounds": [
+        1.45,
+        1.75
+      ],
+      "reference": 1.6
+    },
+    "inhibition_scale": {
+      "bounds": [
+        0.9,
+        1.1
+      ],
+      "reference": 1.0
+    },
+    "tau_nmda_ms": {
+      "bounds": [
+        80.0,
+        120.0
+      ],
+      "reference": 100.0
+    },
+    "nmda_conductance_scale": {
+      "bounds": [
+        0.85,
+        1.15
+      ],
+      "reference": 1.0
+    },
+    "excitatory_tau_ms": {
+      "bounds": [
+        16.0,
+        24.0
+      ],
+      "reference": 20.0
+    },
+    "inhibitory_tau_ms": {
+      "bounds": [
+        8.0,
+        12.0
+      ],
+      "reference": 10.0
+    },
+    "gaba_decay_ms": {
+      "bounds": [
+        4.0,
+        6.0
+      ],
+      "reference": 5.0
+    },
+    "background_scale": {
+      "bounds": [
+        0.975,
+        1.025
+      ],
+      "reference": 1.0
+    }
+  },
+  "shared_method_independent_task_values": true,
+  "training_scope": "Original ownTRAIN/task/context only. First source0 exactprotected9506K3/03abK4 supports. No cross-head/task/held-outcome history mixing. Any later contexts require separate optimization histories.",
+  "objective": "Original J=(choice+time+C)/3; original200TRAINHHmargins andfive separate nonworsechoiceguards. MatchedownTRAINobservers; unavailable/invalid objectives are not fabricatedscores.",
+  "optimizer_comparison": "Noise-aware constrained Matérn GP vs bounded classical coordinate/pattern search from a common prospectively frozen actual initial bank and equal actual-neural evaluation allowance; separate optimizer histories after initialization. Not yet run.",
+  "initial_design": "Prospectively freeze baseline +16 outcome-independent paired-stream Sobol jointpoints after a code/domain/oldnegative-scope audit. Check fullCPU/dense/CUDA/default/Hz/slots and controls on jointpoints, then fullactualpairedTRAINmeasurement. Invalidcontrols are feasibility observations,not humanJ. No automatic oldgrid dispatch.",
+  "interactions": "Joint variation may compensate E/I orNMDAconductance/decay. Do not equate poor one-factor values with failure of all nearby jointsettings; identify correlated parameters and report uncertainty.",
+  "later_dimensions": "Selective-recurrence/AMPA/sensoryeventscale/window/readout only if measured sensitivity or conditional identifiability supports them. No need to force15 arbitrary dimensions.",
+  "honesty": "This file is preparation only. No new10Dfit or improvedmodel is claimed. Full native outputs and held evaluation/recovery/R10 requirements remain unchanged.",
+  "new_native_jobs": 0,
+  "new_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

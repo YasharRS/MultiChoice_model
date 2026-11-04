@@ -1,0 +1,70 @@
+{
+  "schema": "independently_verified_exact_protected_N120_image_result_v30",
+  "status": "closed_negative_scientific_result_reference_retained",
+  "recorded_at": "2026-11-04T18:28:55.702304+00:00",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-protected-N120-images-20261104t174900z\\verified_images_01\\comparison.json",
+    "sha256": "dd650bf2e79eea31c8df760c78a4187ca32dc742c67cd3d5f9c0f81b58b910b4"
+  },
+  "ownTRAIN_choice_screen": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-protected-N120-images-20261104t174900z\\ownTRAIN_choices_01.json",
+    "sha256": "5ab7ce49fc01bb77bebd22c1ebb909f87c6c0032a0010722dd7fda20c26f04e8"
+  },
+  "independent_choice_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-protected-N120-images-20261104t174900z\\ownTRAIN_choice_review_01.json",
+    "sha256": "40840464cac1c1e1d486bf5db86586d7055e7afa4d65809ed86cc2ac052a5eb6"
+  },
+  "GPU_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\account_costs_after_protected_N120_images_01.json",
+    "sha256": "57b26c8d2581afcbeb5ec9aa41bb36a7acc9ce82e2e914a1fd861888d6bf62bc"
+  },
+  "local_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\goal30_local_costs_07.json",
+    "sha256": "ad584f2cc08844bc9638d1046bcc9f941a4d1d4c349ddc077a1309f82e6006f6"
+  },
+  "actual_native_paths": 405,
+  "noisy_images": 135,
+  "source_images": 27,
+  "independent_native_repeats_per_image": 3,
+  "pilot_human_rows": 2700,
+  "published_files": 694,
+  "published_files_rehashed": true,
+  "models": {
+    "reference": {
+      "metrics": {
+        "choice_jsd": 0.07986223921085855,
+        "accuracy_mae": 0.1543117283950621,
+        "max_response_bias": 0.0853302469135801,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "choice_loss": 3.4334887654258823
+    },
+    "N120": {
+      "metrics": {
+        "choice_jsd": 0.08305626964912692,
+        "accuracy_mae": 0.16128703703703737,
+        "max_response_bias": 0.09477469135802453,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "choice_loss": 3.575309146016876
+    }
+  },
+  "choice_guards": {
+    "choice_jsd": false,
+    "accuracy_mae": false,
+    "max_response_bias": false,
+    "tie_fraction": true,
+    "timeout_fraction": true
+  },
+  "choice_loss_relative_improvement": -0.04130503702795796,
+  "eligible_for_matched_observers": false,
+  "new_observer_fits": 0,
+  "full_joint_J": null,
+  "best_replaced": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "interpretation": "Exactprotectedhead9506/source0TRAIN. NMDA120 nominal-controls eligible but choice loss4.13%worse,accuracy-pattern error andcowresponsebiasworse. Preserve reference; noobserverrescue. Two matched negative native choice screens support bottleneckreview,not two valid fulljointJ BO rounds.",
+  "next_step": "Audit exacthead temporal evidence transfer/decisionfloor oncached pairedTRAIN trajectories before anynewparametergrid."
+}

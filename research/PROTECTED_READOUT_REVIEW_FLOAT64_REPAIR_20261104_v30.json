@@ -1,0 +1,33 @@
+{
+  "schema": "prospective_cause_verified_readout_checker_only_float64_repair_v30",
+  "recorded_at": "2026-11-04T18:37:33.619355+00:00",
+  "failed_log": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_cached_readout_review_run_01.log",
+    "sha256": "3e36d69b0723d918a6c8c87a2b8dc856e53dae17402b2b456cdb3b323910a8f2"
+  },
+  "original_reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_protected_cached_readouts.py",
+    "sha256": "d303df473c4e96de60b56589d7602ae6b1aa546b45d1b964e43f7c70b4104ab6"
+  },
+  "repair_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_protected_cached_readouts_float64.py",
+    "sha256": "7912180ec1e6cd39841e0aeb9e3ea5a362b488eb3fb6fe5f498ba9604f302410"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\protected_cached_readout_probes_01\\report.json",
+    "sha256": "ce8bb2a76b62591449e7304c3aa5a0ce3ff9a6bc057b1bd1d9e8fc62ed6432e2"
+  },
+  "demonstrated_case": {
+    "policy": "positive_margin",
+    "batch": 5,
+    "index": 2,
+    "repeat": 0,
+    "slot": 4,
+    "producer_L_s": 0.3845,
+    "integer_checker_L_s": 0.38480000000000003
+  },
+  "cause": "Integer equivalent strict gap>60 differs at floating native topHz-runnerHz>5 boundary; preserve actual executed float64 semantics rather than change producer/neural paths or loosen acceptance.",
+  "new_neural_paths": 0,
+  "new_fit_calls": 0,
+  "producer_or_scientific_acceptance_changed": false
+}

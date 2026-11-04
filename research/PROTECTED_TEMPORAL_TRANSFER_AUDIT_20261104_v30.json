@@ -1,0 +1,57 @@
+{
+  "schema": "prospective_exact_protected_temporal_transfer_audit_v30",
+  "recorded_at": "2026-11-04T18:30:59.700170+00:00",
+  "status": "registered_before_transfer_measurement",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-protected-N120-images-20261104t174900z\\verified_images_01\\comparison.json",
+    "sha256": "dd650bf2e79eea31c8df760c78a4187ca32dc742c67cd3d5f9c0f81b58b910b4"
+  },
+  "choice_screen": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-protected-N120-images-20261104t174900z\\ownTRAIN_choices_01.json",
+    "sha256": "5ab7ce49fc01bb77bebd22c1ebb909f87c6c0032a0010722dd7fda20c26f04e8"
+  },
+  "choice_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-protected-N120-images-20261104t174900z\\ownTRAIN_choice_review_01.json",
+    "sha256": "40840464cac1c1e1d486bf5db86586d7055e7afa4d65809ed86cc2ac052a5eb6"
+  },
+  "negative_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PROTECTED_KINETIC_IMAGE_RESULT_20261104_v30.json",
+    "sha256": "72b8e2ef5c589f430f993410443773a95ee8c51b5e7daf3907ec4ad69eec9004"
+  },
+  "prefixes": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30
+  ],
+  "actual_head": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591",
+  "question": "Does exact9506 temporal evidence remain informative while the native circuit/readout commits at its availability floor? Report evidence ambiguity, cumulative-input winner changes and actual decisions separately.",
+  "scope": "Original source0 ownTRAIN pilot,135 noisy images/27sources,all20people,405 actual R3 paths/model. Never read held outcomes or select a prefix/readout from this diagnostic.",
+  "diagnostics": [
+    "All six time-weighted prefix integrals: raw c1 and actual mean-preserving c.25; normalized-evidence expected mass and hard-argmax/tie/zero CPU controls.",
+    "Actual native L/floor fractions, input winner at decision versus full window, input/native agreement, by class/noise for reference100 andN120."
+  ],
+  "fixed_clock": {
+    "dt_ms": 0.1,
+    "onset_ms": 50.0,
+    "window_ms": 1000.0,
+    "gate_fraction": 0.25,
+    "dwell_ms": 50.0
+  },
+  "interpretation": "Earliest L=.25*1000+50=300ms relative to onset. Source0TRAIN only, R3 uncertainty limited. Probability diagnostics are not neural trials or calibrated choice likelihoods. Neither rank encoding nor late evidence change alone proves a behavioral bottleneck.",
+  "source_sha256": {
+    "tools/audit_protected_temporal_transfer.py": "e73aaf9832319f1938481acd970cbe3b7db7b3d876dda9a3cf8147d37794f5e1",
+    "tools/screen_protected_kinetic_choices.py": "ff35f8780990f41927666595f3eab9cdd0fe6ee0e4b61697cf2443a04e60e87f",
+    "bridge/incumbent_wang_capsule.py": "4d6b84623716677eb6cacefa7cc510ca8e6770325b7e1f87151ad9dd18ad2241",
+    "bridge/human_bridge_capsule.py": "79624f85f7db15bd18a714dd4cda392580bef7efbafb0a02c9874180b5ffd4ef",
+    "bridge/schedule.py": "6b93ca89ca1f2337ce5322891acf766a2f72d99f93f8901fe70416fa7e27554b",
+    "behavioral/research/gated_sustained_readout.py": "627e942cf356b00b0c2bee1423492a61da410acfbfb9be55702e943aabc8e050",
+    "behavioral/research/sustained_readout.py": "5f0962b38b3b7cbb9bb9cf63694d551ebfbb1b42cd3c0f8e5c3c966caea3b810"
+  },
+  "new_neural_paths": 0,
+  "new_fits": 0,
+  "held_outcomes_read": false,
+  "goal_complete": false
+}

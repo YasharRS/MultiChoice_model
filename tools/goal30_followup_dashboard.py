@@ -72,10 +72,22 @@ def kinetic_stage(entries):
 
 def kinetic_image_stage(entries):
     try:
-        newest=max(entries,key=lambda e:e.get('stamp',''));path=Path(newest['state_path']).parent/'verified_images_01/comparison.json'
+        newest=max(entries,key=lambda e:e.get('stamp',''));work=Path(newest['state_path']).parent;path=work/'verified_images_01/comparison.json'
         if path.exists():
             result=read(path)
             if result['status']=='verified':
+                review_path=work/'ownTRAIN_choice_review_01.json'
+                if review_path.exists():
+                    review=read(review_path)
+                    if review['status']=='verified' and bound(review['native_bank'])==result and not review['eligible_for_matched_observers']:
+                        root=Path(__file__).resolve().parents[1]
+                        closed=root/'research/PROTECTED_TEMPORAL_READOUT_RESULT_20261104_v30.json'
+                        if closed.exists():
+                            stage=read(closed)
+                            checked=bound(stage['independent_readout_review'])
+                            if checked['status']=='verified_TRAIN_sensitivity_not_model_selection':
+                                return 'Goal30: protected N120 and four causal readout probes closed negative; best retained. Full540/720 human-stimulus alignment verified; six-parameter classical native fit is preparation only, not running. Human fit unaccepted.'
+                        return 'Goal30: exact K3 head9506 / NMDA120 closed negative:405 actual paths verified; choice loss4.13%worse, bias increased. Protected best retained; temporal-transfer bottleneck audit, no accepted human fit.'
                 return 'Goal30: exact K3 head9506 / NMDA120 native405-path bank verified. Original ownTRAIN choice guards and matched behavioral scoring pending; no accepted human fit.'
     except (OSError,ValueError,KeyError,TypeError):pass
     return 'Goal30: exact K3 head9506 / NMDA120 vs cached100;135 TRAIN images x3 actual paths,34 batches,two GPUs. Frozen SNN/input/readout; native measurement and independent review pending. Other3 kinetic points failed nominal controls.'
