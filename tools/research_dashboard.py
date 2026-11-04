@@ -87,15 +87,16 @@ def reviewed_human_task(reviewed):
 
 def attach_context(value,root):
     """Read small local indexes; do not hash multi-GB payloads every refresh."""
-    from tools.watch_research import goal32_job
-    if any(goal32_job(r.get('job_spec',{})) for r in value.get('rows',[])):
+    from tools.watch_research import goal32_job,goal33_job
+    is_ax=any(goal33_job(r.get('job_spec',{})) for r in value.get('rows',[]))
+    if is_ax or any(goal32_job(r.get('job_spec',{})) for r in value.get('rows',[])):
         # Goal32 owns a new full-coverage R1 study. Do not load a large historical
         # continuation or use an old405-image pilot as this stage's focus/result.
-        current=[r for r in value['rows'] if goal32_job(r.get('job_spec',{}))]
+        current=[r for r in value['rows'] if (goal33_job if is_ax else goal32_job)(r.get('job_spec',{}))]
         focus=current[-1]['job_spec']['run_id'];result=dict(value)
-        context=dict(focus_run_id=focus,fit_report={},fit_report_kind='Goal32_pending',
+        context=dict(focus_run_id=focus,fit_report={},fit_report_kind='Goal33_Ax' if is_ax else 'Goal32_pending',
             report_is_previous_stage=True,result_directory=None,backup_directory=None,
-            history=[],research_stage=dict(name='Goal32 source_0 actual native R1 / ownTRAIN objective',
+            history=[],research_stage=dict(name='Goal33 Ax/BoTorch actual native R1 fitting' if is_ax else 'Goal32 source_0 actual native R1 / ownTRAIN objective',
                 visual_status='complete_verified',human_goal_complete=False))
         for row in current:
             context['history'].append(dict(account=row['account'],ref=row['job_spec']['kernel_slug'],
@@ -232,6 +233,8 @@ def overview_panel(value,now,width,height=42):
         title.append('\n'+subtitle,style='dim')
         if row.get('version'):title.append(f" / v{row['version']}",style='dim')
         label=Text(status,style=COLORS.get(status,'white'))
+        if 'Ax_trial_index' in row:
+            label.append(f"\nAx trial {row['Ax_trial_index']} / "+('BO' if 'qLogNEI' in row.get('Ax_method','') else 'explore'),style='bright_cyan')
         if not compact and status in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED'):
             label.append('\nEnded; no active run',style='dim')
         elif status=='READ_ERROR':label.append('\nStatus unknown' if compact else '\nCurrent status unknown',style='yellow')
@@ -285,6 +288,14 @@ def overview_panel(value,now,width,height=42):
     if stage.get('visual_status')=='complete_verified':
         note.append('\nTRAIN connector review complete.' if compact else '\nTRAIN connector review complete. This is separate from Wang simulation and human fitting.',style='dim')
     body=[table,note]
+    if value.get('goal33'):
+        ax=value['goal33'];host=ax.get('host',{})
+        body.append(Text('Ax host (saved): '+str(host.get('phase','awaiting host record')).replace('_',' ')+' | '+str(host.get('status','unknown')),style='cyan'))
+        stats=[]
+        for task,s in ax.get('statistics',{}).items():
+            best='--' if s['best_feasible_J'] is None else f"{s['best_feasible_J']:.4f}"
+            stats.append(f"{task}: {s['observations']} measured, best feasible J={best}, {len(s['pending_trials'])} pending")
+        body.append(Text('TRAIN observations: '+'; '.join(stats)+' | NOT accepted human fit',style='yellow'))
     if not compact and height>=46:
         pipeline=Table(box=box.SIMPLE,expand=True,padding=(0,1))
         for heading in ('Research step','Status','Meaning'):pipeline.add_column(heading)
@@ -475,7 +486,8 @@ def card(row,now,width,height=36):
         table.add_row(Text(f"GPU{d.get('index','?')} {d.get('name','')}  {value}  {size(d.get('memory_used_bytes'))}  {label} {measured}",style='green' if fresh and pct else 'white' if fresh else 'yellow'))
     report=row.get('progress',{});remaining=report.get('remaining_work_seconds',report.get('remaining_seconds'))
     estimate=eta(row)
-    timer_label=('Kaggle session time left: ' if spec.get('time_limit_origin')=='kaggle_platform' else
+    from tools.watch_research import goal33_job
+    timer_label=('Kaggle platform limit remaining: ' if goal33_job(spec) else 'Kaggle session time left: ' if spec.get('time_limit_origin')=='kaggle_platform' else
                  'Last reported work budget: ' if paired else 'Work budget left: ')
     line=timer_label+duration(remaining)
     if estimate is not None:line+=f" | ETA ~{duration(estimate)}"
@@ -525,6 +537,14 @@ def conditions(rows):
 
 
 def fit_panel(value,compact=False):
+    if value.get('context',{}).get('fit_report_kind')=='Goal33_Ax':
+        table=Table(box=None,expand=True,padding=(0,1))
+        for title in ('Task','Actual TRAIN points','Best feasible J','Pending Ax trials'):table.add_column(title)
+        for task,s in value.get('goal33',{}).get('statistics',{}).items():
+            best='--' if s['best_feasible_J'] is None else f"{s['best_feasible_J']:.4f}"
+            table.add_row(task,f"{s['observations']} ({s['infeasible']} infeasible)",best,', '.join(map(str,s['pending_trials'])) or 'none')
+        return Panel(Group(table,Text('Actual TRAIN J, not an accepted human fit. Current native trials have no score until preservation and independent review.',style='yellow')),
+            title='GOAL33 AX / MEASURED OBJECTIVE',border_style='blue',padding=(0,1))
     if value.get('context',{}).get('fit_report_kind')=='previous_reviewed_incumbents':
         from tools.wang_bo_dashboard import incumbent_panel
         return incumbent_panel(value)

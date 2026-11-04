@@ -1,0 +1,72 @@
+{
+  "schema": "prospective_goal32_frozen_input_TRAIN_diagnostic_v1",
+  "status": "registered_before_fixed_input_diagnostics",
+  "recorded_at": "2026-11-04T21:24:15.073636+00:00",
+  "objective_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL32_NATIVE_OBJECTIVE_20261105.json",
+    "sha256": "0e4516122e087f5fc5eaf6400902386c7990ddb5d5a7900cdcf0a3d4b5cdc173"
+  },
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal32-six-intrinsic-initial-20261104t210000z\\jobs_manifest.json",
+    "sha256": "7214e2ba0f6dfac43854fdd1192601fa70abf10d91c4e5d34438dda299457d47"
+  },
+  "tasks": {
+    "3class": {
+      "job": "wang-g32-3c-p0",
+      "manifest": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-incumbent-wang-20261103t103824z\\portable\\human_evidence\\manifest.json",
+        "sha256": "6dea6d71660810c74a6aa2839c2b4a597fbdbc56f9766e0f5c130f551f351bb4"
+      },
+      "head_sha256": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591",
+      "SNN_checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+      "input_settings": {
+        "gain": 16.0,
+        "contrast": 0.25,
+        "window_ms": 1000.0,
+        "evidence_case": "source_0"
+      },
+      "static_clean_visual_TRAIN_q95": 1.0730018794008156,
+      "expected_TRAIN_images": 420,
+      "expected_TRAIN_human_rows": 8400
+    },
+    "4class": {
+      "job": "wang-g32-4c-p0",
+      "manifest": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\frozen_case_capsules\\4class-trained\\manifest.json",
+        "sha256": "8886b21926b73ea1868c22f4dfdcc9501a3025f82f243f1f204bd6f26e2705e6"
+      },
+      "head_sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c",
+      "SNN_checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+      "input_settings": {
+        "gain": 8.0,
+        "contrast": 1.0,
+        "window_ms": 1000.0,
+        "evidence_case": "causal-kernel"
+      },
+      "static_clean_visual_TRAIN_q95": 1.1304641207245285,
+      "expected_TRAIN_images": 560,
+      "expected_TRAIN_human_rows": 11200
+    }
+  },
+  "source_sha256": {
+    "tools/diagnose_goal32_frozen_inputs.py": "42ae2b89e0929f342c3e147d1e294c4541a8941b83869a93b394eae753ce0d26",
+    "behavioral/research/goal32_native_objective.py": "eca107496d0e6d24509a89a456bec62693d470ec0d95634b76aa63ec95d50fb2",
+    "behavioral/research/joint_intrinsic_image_plan.py": "f61a360978de62bb9d5a7e7811d3b5d45e07916285fcf19bfe788d1dce6b5cdb",
+    "bridge/schedule.py": "6b93ca89ca1f2337ce5322891acf766a2f72d99f93f8901fe70416fa7e27554b"
+  },
+  "scope": "Original source_0 ownTRAIN only; all20people/image. Export aggregate image choices/DT/RT/C, never individual rows.",
+  "fixed_diagnostics": [
+    "all six ordered prefixes 5/10/15/20/25/30",
+    "raw evidence and exact contrast/gain/q95 physical additional Poisson-rate schedules",
+    "all true-class/response/noise cells, zero/tie and identical-input groups",
+    "global and within-noise descriptive associations; no thresholds or settings selected"
+  ],
+  "normalized_input_mass": "Diagnostic only, never sensory probabilities or actual native choice probabilities.",
+  "biological_interpretation": "Rates/integrals are additional Poisson input, not measured postsynaptic AMPA current; decoder weakness is not proof of SNN information loss.",
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "held_outcomes_used": false,
+  "model_selected": false,
+  "raw_human_upload": false,
+  "goal_complete": false
+}

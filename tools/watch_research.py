@@ -2,7 +2,7 @@
 from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
-import hashlib,json,re,sys,time
+import hashlib,json,math,re,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
@@ -12,12 +12,56 @@ ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 GOAL32_DATA_PHASE='six_intrinsic_full_noisy_native_objective_R1'
 
+def goal33_job(job):
+    return (type(job.get('Ax_trial_index')) is int
+            and isinstance(job.get('Ax_analysis_registration'),dict))
+
+
+def _small_json(path):
+    try:return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+    except (OSError,ValueError,TypeError):return {}
+
+
+def goal33_view(entries,root=ROOT):
+    """Read current Ax/native progress only; no fitting or process claims."""
+    current=[e for e in entries if goal33_job(e['job'])]
+    if not current:return None
+    newest=max(current,key=lambda e:e.get('stamp',''));job=newest['job']
+    run=job.get('run_id',newest['state_path'].parent.name);folder=newest['state_path'].parent
+    saved=_small_json(folder/'goal33_ax_native_controller.json');controller=None
+    if saved.get('schema')=='finite_goal33_Ax_native_controller_v1':
+        controller=dict(saved,dashboard_goal33_scope=True)
+    request=job.get('Ax_requests',{});optimizer=Path(request['path']).parent if request.get('path') else None
+    hosts=[]
+    if optimizer:
+        for path in optimizer.glob('host_controller*.json'):
+            host=_small_json(path)
+            registration=host.get('native_registration',{}).get('path')
+            if host.get('schema')=='finite_goal33_Ax_host_controller_v1' and registration and Path(registration).parent.name==run:
+                hosts.append(dict(host,record_path=str(path)))
+    host=max(hosts,key=lambda h:h.get('updated_at',''),default={})
+    statistics={}
+    if optimizer:
+        for task in ('3class','4class'):
+            state=_small_json(optimizer/(task+'.json'));identity=state.get('identity',{})
+            if (identity.get('task')!=task or identity.get('context')!='source_0'
+                    or identity.get('objective_sha256')!=job['Ax_analysis_registration'].get('sha256')):continue
+            observed=[r for r in state.get('records',[]) if r.get('status') in ('valid','measured_infeasible')
+                and isinstance(r.get('objective'),(int,float)) and math.isfinite(r['objective'])]
+            feasible=[r['objective'] for r in observed if r['status']=='valid']
+            statistics[task]=dict(observations=len(observed),infeasible=sum(r['status']=='measured_infeasible' for r in observed),
+                best_feasible_J=min(feasible) if feasible else None,
+                pending_trials=[r['trial_index'] for r in state.get('records',[]) if r.get('status')=='pending'])
+    return dict(run_id=run,controller=controller,host=host,statistics=statistics,
+        stage='Goal33: Ax/BoTorch actual Wang fitting | source_0 TRAIN | six GPU trials | R1; human fit NOT ACCEPTED')
+
 def goal32_job(job):
     """Read immutable builder identities without rewriting submitted manifests."""
     return job.get('current_goal32_six_intrinsic') is True or job.get('current_six_intrinsic') is True
 
 
 def current_wang_bo(job):
+    if goal33_job(job):return True
     if goal32_job(job):return True
     if job.get('current_protected_kinetic_image_v30') is True:return True
     if job.get('current_protected_kinetic_v30') is True:return True
@@ -391,9 +435,9 @@ def enrich(row,entry,now):
                     row['stage_line']+=f" | learning winners {c.get('active_channels')}/{c.get('channels')}; top {100*c.get('dominant_channel_fraction',0):.1f}%"
                 if 'batches_total' in p:row['stage_line']+=f" | {p.get('batches_done',0)}/{p['batches_total']} batches"
                 if 'condition' in p:row['stage_line']+=' | '+str(p['condition'])
-                if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s left"
+                if 'remaining_seconds' in p:row['stage_line']+=f" | {int(p['remaining_seconds'])}s "+('platform session limit remaining' if goal33_job(entry['job']) else 'left')
                 elif 'remaining_work_seconds' in p:
-                    label=('worker time limit' if any(entry['job'].get(k) for k in ('current_native_link_R1','current_human_head_contrast_R1','current_drive_time_connector_TRAIN_pilot','current_drive_matched_input_control','current_native_precision_R3')) else
+                    label=('platform session limit remaining' if goal33_job(entry['job']) else 'worker time limit' if any(entry['job'].get(k) for k in ('current_native_link_R1','current_human_head_contrast_R1','current_drive_time_connector_TRAIN_pilot','current_drive_matched_input_control','current_native_precision_R3')) else
                         'platform budget' if any(entry['job'].get(k) for k in ('current_trained_R10','current_variability_R1','current_compression_R1','current_reliability_R1','current_background_R1','current_Wang_BO_initial_v29','current_Wang_BO_adaptive_v29','current_rank1_native_residual_v29','current_rank1_native_step_v29','current_background_variance_v29','current_native_critic_Wang_GP_v29','current_incumbent_Wang_transfer_v29','current_native_aware_coupling_v29','current_Wang_time_scale_v29','current_NMDA_charge_v29','current_NMDA_area_image_v29','current_NMDA_train_confirmation_v29','current_class_mix_image_v29')) else 'left')
                     row['stage_line']+=f" | {int(p['remaining_work_seconds'])}s {label}"
                 if paired and row.get('paired_training'):
@@ -495,6 +539,24 @@ def enrich(row,entry,now):
                 row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
         if row.get('status')=='COMPLETE':
             row['stage_line']='Goal32 native R1 point ended; preserve all files, verify all540/720 paths and ownTRAIN objective; not accepted fit/finalR10'
+    if goal33_job(entry['job']):
+        job=entry['job'];method=job.get('joint_intrinsic_design',{}).get('method','Ax actual native')
+        # The immutable job stores the Ax origin; the request snapshot retains
+        # the precise Bayesian/exploratory method without changing that job.
+        request=_small_json(job.get('Ax_requests',{}).get('path',''))
+        pending=request.get('tasks',{}).get(job['tasks'][0],{}).get('candidates',[])
+        proposal=next((p for p in pending if p.get('trial_index')==job['Ax_trial_index']),{})
+        method=proposal.get('method',method)
+        row['Ax_trial_index']=job['Ax_trial_index'];row['Ax_method']=method
+        row['role']=(f"{job['n_choices']}-choice Goal33 Ax trial {job['Ax_trial_index']} | "
+            +('BoTorch qLogNEI' if 'qLogNEI' in method else 'Sobol exploration' if 'Sobol' in method else method)
+            +f" | all{180*job['n_choices']} noisy images/R1 | source_0 ownTRAIN; full2000 neurons; not accepted fit")
+        if row.get('status')=='COMPLETE':
+            row['stage_line']='Goal33 Ax trial ended; preserve/verify native paths then measure actual TRAIN J and constraints; not accepted fit/finalR10'
+        if row.get('progress',{}).get('phase')=='parallel_gpu_validation_and_compile':
+            row['stage_line']='CPU/CUDA validation and compilation; canonical image batches not started'
+            remaining=row['progress'].get('remaining_work_seconds',row['progress'].get('remaining_seconds'))
+            if isinstance(remaining,(int,float)):row['stage_line']+=f' | {int(remaining)}s platform session limit remaining'
     gpu=row.get('gpu');fresh=False
     if gpu and row.get('status')=='RUNNING':
         try:fresh=0<=(now-datetime.fromisoformat(gpu['measured_at'].replace('Z','+00:00'))).total_seconds()<=90
@@ -1357,6 +1419,10 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
         ordered.extend(matches or [dict(account=account,job=account+'-idle',version=None,status='IDLE',role='No job assigned',
             stage_line='No job assigned in this round',job_spec=dict(gpu_required=False),gpu_fresh=False,url='')])
     rows=ordered
+    current33=goal33_view(entries,root)
+    if current33:
+        return dict(round_id=round_id,related_rounds=linked,rows=rows,local=[],updated_at=now,
+            controller=current33['controller'],active_goal_stage=current33['stage'],goal33=current33)
     local=[]
     for task in ('3class','4class'):
         base=Path(root).parent/'work/iterative_human_fit'/round_id/'cpu'/task
@@ -1524,6 +1590,12 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
 
 
 def controller_label(value):
+    if value.get('dashboard_goal33_scope'):
+        return 'Goal33 Ax: '+dict(monitoring_exact_versions='monitoring exact native trials and preserving outputs',
+            scoring_actual_ownTRAIN_J='measuring actual TRAIN J and separate choice constraints',
+            awaiting_host_Ax_update='verified observations ready for Ax tell',
+            waiting_actual_native_measurements='waiting for the six current native trials',
+            native_bank_collection='independently verifying actual native paths').get(value.get('phase'),str(value.get('phase','waiting')))
     phases=dict(waiting_for_existing_stage='Waiting for current simulations, backups and human fits',
         proposing_measured_cv_candidates='Choosing next Wang parameters from measured results',
         preparing_immutable_gpu_sources='Preparing the next fixed-weight circuit experiments',submitting_once='Submitting new candidate circuits',

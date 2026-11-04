@@ -1,0 +1,151 @@
+{
+  "schema": "prospective_locked_K4_source0_ordinal_held_comparison_v32",
+  "status": "registered_after_TRAIN_proof_before_held_scoring",
+  "recorded_at": "2026-11-04T21:30:37.864539+00:00",
+  "task": "4class",
+  "context": "source_0",
+  "TRAIN_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\incumbent_ordinal_transfer_01\\TRAIN_ledger.json",
+    "sha256": "d97ba6576bfd37f3f6675301bd919bacc41f3b9b057364729c2473a6f442939e"
+  },
+  "TRAIN_verification": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\incumbent_ordinal_transfer_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "07099b1b5f890268ba9b291952c8f308fed9ac75e2cc5beaf5874a2bacd70e34"
+  },
+  "TRAIN_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\INCUMBENT_ORDINAL_TRANSFER_20261105_v32.json",
+    "sha256": "cefb23fa8bb767d38ed79c934a9d87bdf42897952161419fc623b34b5be2abb8"
+  },
+  "models": {
+    "ordinal3": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\incumbent_ordinal_transfer_01\\ordinal3_fullTRAIN.json",
+      "sha256": "a57353838c3eb447ac38d43df1edee924aab8e0ff293a82f0a1ee232ca8440ca"
+    },
+    "ordinal5": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\incumbent_ordinal_transfer_01\\ordinal5_fullTRAIN.json",
+      "sha256": "5cbbfad494c75715fc76b7e19c35b476bf1dbe10c63d617a6933649b355836ba"
+    }
+  },
+  "primary": "ordinal3",
+  "secondary": [
+    "ordinal5"
+  ],
+  "original_numeric_observer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_reference_R10_fit_01\\4class\\source_0\\parametric.json",
+    "sha256": "cb2b8859d12f54f2891a2dd7a4141ac5b5aa2b7c2f427ffaf23f46a8071c96c1"
+  },
+  "noimage_TRAIN": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\incumbent_ordinal_transfer_01\\noise_only_fullTRAIN.json",
+    "sha256": "19bfc6494630da756a6c2cd769ae3490acd2d391ef31674098ebd3368a3f35b8"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "endpoint": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\4class_endpoints.jsonl",
+    "sha256": "43478151524cdf44b4913fec496b5bb1a8878fed657c1f96920b8a168e522a7c"
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+    "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+  },
+  "expected_held_rows": 3200,
+  "expected_held_subjects": 20,
+  "expected_held_sources": 32,
+  "expected_held_images": 160,
+  "expected_actual_R10_paths": 1600,
+  "held_scope": "Only original4class/source0 validation sources; task/source metadata filtered before human outcomes. One fold and new source images in same adaptively studied cohort, not all five folds or new population.",
+  "original_human_human_C_margin": 10.432085939412417,
+  "primary_metric": "Arithmetic mean-C MAE in original0--100 points over20 class/noise conditions; original TRAIN human-human margin unchanged.",
+  "ordinal_metrics": "Actual ordinal3 probabilities vs3-bin human reports; ordinal5 vs5-bin human reports. Numeric reference categorizes each of64 frozen observation draws before pooling. Same fixed equal-width bins; never bin pooled means. RPS/TV only compared within same resolution.",
+  "bins": {
+    "3": [
+      33.333333333333336,
+      66.66666666666667
+    ],
+    "5": [
+      20.0,
+      40.0,
+      60.0,
+      80.0
+    ]
+  },
+  "bin_convention": "Lower-inclusive/upper-exclusive;100 belongs to final category.",
+  "noimage": "Use independently verified same-ownTRAIN noise-only raw C means; categorical probabilities are balanced ownTRAIN report frequencies by noise, not class or image.",
+  "missing": "Confidence conditional on actual unique native choices only; report omissions and group coverage, never manufacture confidence/decision for ties or timeouts.",
+  "locked": "Ordinal3 is primary regardless of held results; ordinal5 is secondary. No held model selection, no global best promotion. Choices, DT/RT, original model and main6DGP objective unchanged.",
+  "source_sha256": {
+    "behavioral/__init__.py": "ef55d08f116faeba106b1183c09dc164d5438559c525ed28f26e986365034205",
+    "behavioral/contract.py": "6ac1b0ccb48677eec7ffa48f80955a31ff5bc78749cd536b5cfeebbd0ac6adce",
+    "behavioral/pilot/__init__.py": "7523a93cbd22c2d9e44af3134935a37c64b106c73392e576d867fa3984e90bb2",
+    "behavioral/pilot/common.py": "c0222597a396d42235aa9be81927cafce99f3c80dbd9663c341d1258520907be",
+    "behavioral/pilot/gpu.py": "01c139f1499ecc428111ac51cd26d9db00faeb9162728ae0674ecb23ff4559fe",
+    "behavioral/pilot/observation.py": "e7d7645634d473482e4e61bf6068f454fb1b079ff3a3e31dc21bcdc1d18b1b42",
+    "behavioral/pilot/protocol.py": "141456940ef9cf51514357f5b3362a584a6b158a1027230e54e185c3b588247a",
+    "behavioral/research/__init__.py": "7eaf4d99e23302d2231b1512c5f132524e521a2dcb10b1e355f3b99cfa85c2b2",
+    "behavioral/research/case_locked_readout.py": "e058cec513ee3cff0449fe882a25d22b739d31365fe1a4745a1eb7353b48ddbe",
+    "behavioral/research/current_noisy_r10.py": "8eb6ac0dc0564f378612a3477d2c9171d5bc14ff477535a0cb52e7262c3d2614",
+    "behavioral/research/dominance_readout.py": "2c88e0d44e3894567ecf541642e3b835650cc48c393a114964866a917eac4b4c",
+    "behavioral/research/gated_readout.py": "2e8c920f9bcae9f532ed173027a3e20415b035b40e5f6a74c6cbf55223dd7b4c",
+    "behavioral/research/gated_sustained_readout.py": "627e942cf356b00b0c2bee1423492a61da410acfbfb9be55702e943aabc8e050",
+    "behavioral/research/human_native_comparison.py": "338ede4713123205b9536c70fb49bdc8907bc2c0a0cd30472cbf8a7cd8f80f68",
+    "behavioral/research/locked_full_pilot.py": "d98221db52636b974e1ab50e20f86c08bc5834e2421c5834107949b00e7fdc85",
+    "behavioral/research/locked_readout.py": "ad75ae07214862475e71b4eb4c5893077b402e0efbb166bfa692e69b99a55a7e",
+    "behavioral/research/mean_confidence_transfer.py": "54f39b0ea7aecb636be09a48fbee787a17819d1af5cb121dfb02e77d14d5bb37",
+    "behavioral/research/ordinal_confidence.py": "0f58450ff265cc2c34b6dffecd6d7d853be0e95ad2d7a7dc132fff63c16e422e",
+    "behavioral/research/pooled_confidence_support.py": "de247a0e38d5198701d00d7dba7a839c87cdd2160f8699f18c9e845426d9c2ab",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450",
+    "behavioral/research/repeated_plan.py": "cabd1f9c1b56ffb693aa510bb9cc209fc3b65ca54fa4d84d68e85bc45fda8986",
+    "behavioral/research/repeated_subset_plan.py": "fc35479b307ed65f8ed973bf073aa49ea087717a0ec810aa83f4345f50677988",
+    "behavioral/research/sustained_readout.py": "5f0962b38b3b7cbb9bb9cf63694d551ebfbb1b42cd3c0f8e5c3c966caea3b810",
+    "behavioral/research/wang_bo_observation.py": "48c5124208cd59d2284bc91f1c658ccd0ea47e60ba497e7d15fff3b839075423",
+    "behavioral/research/wang_bo_plan.py": "0586733d1921d46da2131233049249a413d698722c6a8005ce8c2262b6140f70",
+    "behavioral/research/wang_bo_search.py": "ab2350c43a5f4bc5707419df56ad8a0a5df31e572d6de6f7de518c4e10ebf7ad",
+    "bridge/__init__.py": "a6522528d810b64cc437c2380aaa6f74efaa44583d0a1541ff93cc2eba6598c6",
+    "bridge/calibration.py": "2e0f868cb76f8bc07bdadcdf9216d85e411d4fc0522ab258145e261eb66fe5b5",
+    "bridge/comparison_data.py": "3c082a0cd4df902b9526d44f766f387c43da727570316379cff58283dc815504",
+    "bridge/data.py": "75cf562e22126dd48ccfa06e27cba9036b0af0adfbbeb52406a6c32cd8fe6457",
+    "bridge/evidence.py": "bb592fc009f946b3f17845babed8e058db75ae3ce7e33a5aa5fe06b33494dcf8",
+    "bridge/pooling.py": "4582b6034e939135969b2dfa39f282f45d361df7db0019141b9341a5ce4ff480",
+    "bridge/runner.py": "86b18cbed98d4c512c8cf2f2e63a9b2f8c5e531eb190cf0172b9e29d91283bb4",
+    "bridge/schedule.py": "6b93ca89ca1f2337ce5322891acf766a2f72d99f93f8901fe70416fa7e27554b",
+    "decision/__init__.py": "ec92a42ba4eec4f108517bd0b4dba928effb282c576882ef6100453756938d18",
+    "decision/config.py": "2728f258c09da7fc0c726b68ff655b6d2ad8a8d4859491a5143bcd696f5ffa25",
+    "decision/extended.py": "1a5b98ae00e827b117c21b1ff7f52d89716d3bce055dbaf16eaca63f783039a3",
+    "decision/inputs.py": "68313929aace7d81b725053128cb21b8fa9deb7b8cdd6f143fac91178fc32cb3",
+    "decision/model.py": "8b72aaa2c00b651b676c937bdd0763a2d4f9a389e011855877806e8042698821",
+    "decision/readout.py": "56417384a7ff548db3d63f419fb68c2ecfb135ed21b6d042ec90b2baa45202dc",
+    "decision/tunable.py": "5b672c5ebf8f51f33b3ee0db40a859c8523aa6a685db3238e6a5e2ede896d8c3",
+    "tools/check_drive_matched_native_metrics.py": "3fc6cc8407a7fee2321cf2648f1f3a1ae89f5e8c92da3d7e7da10b9d86bd0f0c",
+    "tools/check_native_precision_metrics.py": "8fc1d8424234370211b0b776d4934d3074bd9a7ae2db7bee12eb59d879380126",
+    "tools/compare_incumbent_ordinal_transfer.py": "038e4a0be1de52f15e582db303f2ad594ff3d5f6ccc193cb3635c8b133b89af7",
+    "tools/cpu_fit_slots.py": "1af0cd682d1456328388c9a9a98e9fcc34be63c192e93df015aec8a7a9bbe93e",
+    "tools/fit_incumbent_ordinal_transfer.py": "bb7c994bfb51fc7c53db8edafe03337e0c5e18673e1cdac706c050e5f68df8e0",
+    "tools/fit_pooled_observation.py": "dba0d385c17567f1861693a19a1e0ab90923f0a8c44b373b66e14c841d89f27f",
+    "tools/fit_wang_bo_observers.py": "afdc03ed37ccc8f118b492d8dd89eb1715568276508fa4c94e696d5a9f574000",
+    "tools/kaggle_parallel_vision.py": "446348947fb33035e20d57055c79f4a062a2a7e247d799cd893ae6986ccbd172",
+    "tools/log_gain_native_api.py": "8c847273e2dc3d8b8c8014538d4a07069f493eb83f583bda02c87e5d40477a08",
+    "tools/nmda_charge_image_api.py": "807d42bcbb08321ca3ad1f359cf01a5986cf51d1ca9f48bf8778b18c62dd2cfc",
+    "tools/propose_wang_bo_contexts.py": "fa2e9d31c8e0c33b8095ca9017f8f92cc7e34b8b18c408e64303f725f9ca8246",
+    "tools/refine_incumbent_confidence.py": "ce19061883f37f1d69f7337516413c26c2bf58b3f59558c4309c625e35b98e6b",
+    "tools/screen_nmda_charge_choices.py": "b0c6039d7e0d27b1900a7e56a4861c2cef70d4336b918eb95e87957231433e51",
+    "tools/summarize_pooled_human_fit.py": "76ac0d2219c49ce6fe69b1ba11f489c92b43b1ec1db4a203d6f90a09b8cf85f4",
+    "tools/v30_native_behavior_inputs.py": "e3d88e643f1d113eca82d78310c1e5551d555881caf05955ccf45e017032456f"
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\incumbent_ordinal_transfer_01\\TRAIN_ledger.json",
+    "sha256": "d97ba6576bfd37f3f6675301bd919bacc41f3b9b057364729c2473a6f442939e"
+  },
+  "prior_review_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\incumbent_ordinal_transfer_TRAIN_review_01\\TRAIN_verification.json",
+    "sha256": "07099b1b5f890268ba9b291952c8f308fed9ac75e2cc5beaf5874a2bacd70e34"
+  },
+  "output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\incumbent_ordinal_transfer_held_01",
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "best_replaced": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
