@@ -1,0 +1,45 @@
+{
+  "schema": "user_clarified_total_neuron_budget_per_choice_proposal_v30",
+  "recorded_at": "2026-11-04T14:03:00.379636+00:00",
+  "user_clarification": "1000 neurons per choice as a total network budget, not 1000 choice-selective neurons; N=1000*K.",
+  "requested_topics": [
+    "population allocation",
+    "K-adapted circuit/readout/input parameters"
+  ],
+  "status": "scientific_option_documented_not_new_native_size_experiment",
+  "current_all_six_jobs_neurons": 2000,
+  "suggested_total_sizes": {
+    "3class": 3000,
+    "4class": 4000
+  },
+  "preserve_eighty_twenty_ratios": {
+    "3class": {
+      "E": 2400,
+      "I": 600
+    },
+    "4class": {
+      "E": 3200,
+      "I": 800
+    }
+  },
+  "selective_allocation_not_implicitly_fixed": "Keeping f_per_pool=.15 gives360/480selective neurons per choice; keeping total selective E-fraction fixed instead gives equal per-pool size under N=1000*K. These are different structural hypotheses; choose one prospectively.",
+  "mean_preserving_conductance_rule": "Recurrent excitatory-source conductances multiply1600/NE; inhibitory-source conductances400/NI. For fixed80/20,N3000/N4000 these are2/3and1/2. This preserves nominal mean input, not finite-size fluctuations or equal behavior.",
+  "wminus_rule": "If coding fraction changes, recompute wminus=1-f*(wplus-1)/(1-f), rather than hold an inconsistent footprint.",
+  "candidate_K_dependent_blocks": [
+    "E/I allocation and selective fraction",
+    "within/between-selective recurrence",
+    "shared feedback inhibition",
+    "sensory gain/contrast/variability",
+    "threshold/gate/dwell",
+    "NMDA/AMPA/GABA or membrane constants only with a dynamics bottleneck"
+  ],
+  "no_automatic_K_multiplier_for_timeconstants_or_threshold": true,
+  "selection": "Same ownTRAIN-only nested protocol and original choice/DT/RT/confidence objective; separate task numeric values, same method. No enlarged model until justified and independently CPU-CUDA validated.",
+  "primary_sources": [
+    "https://brian2.readthedocs.io/en/2.9.0/examples/frompapers.Wang_2002.html",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2691385/"
+  ],
+  "no_current_architecture_change": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

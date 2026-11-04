@@ -1,0 +1,60 @@
+{
+  "schema": "source_verified_confidence_method_comparison_v30",
+  "recorded_at": "2026-11-04T14:04:51.966536+00:00",
+  "paper": {
+    "path": "C:\\Users\\YRS\\Desktop\\1-s2.0-S0893608024002429-main.pdf",
+    "sha256": "ea5813322d299e6e1c77da217e025d9556f935ca2628d0c29d6568ce41204f2e"
+  },
+  "paper_section": "2.3.3, page5, directly re-extracted from original PDF with pypdf",
+  "Roshan": {
+    "task": "binary animal/nonanimal",
+    "neural_signal": "absolute difference of the two selective firing rates at the decision moment",
+    "reported_confidence": "0--1",
+    "calibration": "histogram matching of neural signal to behavioral confidence distribution",
+    "not_claimed": "Section2.3.3 does not establish our ownTRAIN/held-out procedure; do not infer leakage or independentvalidation either way."
+  },
+  "ours": {
+    "task": "K3/K4, separate fitted task parameters",
+    "neural_signal": "selected winner firing rate minus largest competing rate at its actual locked decision;50mscausal population rates",
+    "numeric_hypotheses": [
+      "original gap-only parametric observer",
+      "M0 recalibrated standardized log1p-gap",
+      "M1 plus standardized log neural latency, bounded negative coefficient"
+    ],
+    "M1_formula": "E_z[100*sigmoid(a+b*zTRAIN(log1p(gap))+c*zTRAIN(log(L))+sigma*z)]",
+    "reported_confidence": "Original raw0--100; scale conversion alone is no mechanism change",
+    "histogram": "already implemented as a matched ownTRAIN-only control, not a new proposed innovation",
+    "ordinal": "new three/five-level cumulative-logit from gap+native latency; no confidence invented for missing decisions",
+    "validation": "fit scales/parameters on correspondingTRAIN,lock,then evaluate originalheld groups; currentordinal result onlysource0 innerTRAINpilot,not fulloutervalidation"
+  },
+  "code": {
+    "behavioral/research/mean_confidence_transfer.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\mean_confidence_transfer.py",
+      "sha256": "54f39b0ea7aecb636be09a48fbee787a17819d1af5cb121dfb02e77d14d5bb37"
+    },
+    "behavioral/research/ordinal_confidence.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\ordinal_confidence.py",
+      "sha256": "0f58450ff265cc2c34b6dffecd6d7d853be0e95ad2d7a7dc132fff63c16e422e"
+    },
+    "decision/readout.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\readout.py",
+      "sha256": "56417384a7ff548db3d63f419fb68c2ecfb135ed21b6d042ec90b2baa45202dc"
+    },
+    "behavioral/research/case_locked_readout.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\case_locked_readout.py",
+      "sha256": "e058cec513ee3cff0449fe882a25d22b739d31365fe1a4745a1eb7353b48ddbe"
+    }
+  },
+  "current_ordinal_pilot": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\ORDINAL_CONFIDENCE_RESULT_20261104_v30.json",
+    "sha256": "3daede6dca6edbfc9b20736764fcbe09b872e47ab2d8a355565f20190eb74f30"
+  },
+  "caveats": [
+    "neural latency is not observed humanRT",
+    "neither gap nor sigmoid is a calibrated probability of correctness by definition",
+    "histogram agreement alone does not establish per-image/correct-error/noise fit",
+    "numericandordinalpilotstillworsethannoimage-noisecontrol;noacceptedhumanfit"
+  ],
+  "new_fits": 0,
+  "goal_complete": false
+}
