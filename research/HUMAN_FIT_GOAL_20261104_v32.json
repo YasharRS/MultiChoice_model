@@ -1,0 +1,212 @@
+{
+  "schema": "focused_incumbent_human_fit_goal_v32",
+  "revision": 32,
+  "recorded_at": "2026-11-04T20:29:45.683198+00:00",
+  "status": "active_unachieved_native_optimizer_not_started",
+  "user_clarification": "Focus all useful effort on repairing the exact protected best K3/K4 fits; time efficiency is a priority. Fixed-connector native Wang fit comes first. Algorithm comparison is optional; no independent broad side-study.",
+  "previous_goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v31.json",
+    "sha256": "cadbc16ab9fdb11e8089579f608da4f6ff9bad156f5479f14a3de607606776ea"
+  },
+  "superseded_draft": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\shared_goal_preparation_20261104_01\\superseded_shared_parameter_draft_01\\supersession.json",
+    "sha256": "37ea63b4dccbb19cceedb893f791ba8d93f45bc7eca303d12cb2bcf56f2ecfdb"
+  },
+  "app_goal": {
+    "status": "active",
+    "creation_receipt": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\APP_GOAL_V32_CREATED_20261104.json",
+      "sha256": "205a06e60636095e64ace4050a70c6f508da3e61f19d4469c1d748c62c3a20b5"
+    }
+  },
+  "objective": "Goal32: بهبود متمرکز بهترین مدل‌های فعلی SNN→Wang سه‌کلاسه و چهارکلاسه برای بازتولید رفتار همان۲۰نفر در هر مسئله؛ حفظ همه۲۵۲۰۰مشاهده و۵۴۰/۷۲۰محرک نویزی. اولویت اصلی اصلاح انتخاب‌ها زیر نویز، بایاس کلاس‌ها و اطمینان، با حفظ کیفیت DT و RT است.\n۱) از هویت دقیق بهترین نسخه‌های ثبت‌شده آغاز کن. SNN و اتصال ثابت؛ ابتدا شش پارامتر ذاتی ونگ (زمان/قدرتNMDA، زمان غشایE/I، پس‌زمینه و زمانGABA) را با GPبیزی و تابع هدف خروجی واقعی مدار برازش کن. Powell یا پارامتر بیشتر فقط اگر به پیشرفت کمک کنند؛ مقایسهٔ الگوریتم‌ها هدف مستقل نیست.\n۲) اگر این بلوک کافی نبود، اصلاح کوچک و منظم‌شدهٔ اتصال و تنظیم ونگ را نوبتی انجام بده. برای هر کلاس وزن‌ها بین همه تصاویر مشترک باشند؛ وزن مستقل برای هر تصویر ممنوع. K3/K4 داده، وزن و پارامتر عددی جدا ولی روش مشترک داشته باشند.\n۳) از کش‌ها، کد، کنترل‌ها و تجربهٔ منفی موجود استفاده کن؛ شش حساب را فقط برای نامزدها و تأییدهای مفید موازی به‌کار بگیر. نگاشت اطمینان منتخب TRAIN می‌تواند کم‌هزینه موازی بهبود یابد. بازآموزیSNN/بزرگ‌کردن مدار فقط با شاهد گلوگاه مربوط.\n۴) اصلprotocol_01 پنجfoldمنبع+پنجfoldفرد، مقیاس‌های اصلی۲۰۰بازنمونه‌گیریTRAIN و تابع هدف مشترک انتخاب/میانگینDT/RT/اطمینان حفظ شوند. هر پیشنهاد و کالیبراسیون فقط ownTRAIN؛ معیارهای جداگانه انتخاب، بایاس، تساوی، عدم تصمیم، زمان و اطمینان و کنترل‌های مرجع/بدون‌تصویر برقرار بمانند. بهبود با اجرای واقعی و عدم‌قطعیت عصبی تأیید شود.\n۵) پایان فقط با پذیرش هر دو مسئله، قفل یک هویت نهایی برای هرکدام، حداقل۱۰تکرار واقعی همان هویت برای تمام محرک‌ها، بازبرازش گروهی پس از انتخاب و تحویل وزن‌ها/پارامترها/پیش‌بینی‌ها/نمودارها/لاگ‌ها/هش‌ها وGit است. نتیجهٔ منفی یا امتیاز کمتر به‌تنهایی موفقیت نیست. پس از دو دور معتبر با سود کمتر۵٪ گلوگاه را بازبینی کن. دادهٔ خام انسانی محلی، اجراها خصوصی و احراز جدا؛ توقف کار نامرتبط یا تکرار مبهم ممنوع. مانیتور قدیمیPAUSEDبماند؛ یک کنترلر محدود برای اجرای جدید. این هدف تضمین موفقیت یا مهلت ساختگی نمی‌دهد؛ تمرکز بر بیشترین بهبود معتبر به‌ازای محاسبه است.",
+  "data": {
+    "observations": 25200,
+    "participants_per_task": 20,
+    "noisy_stimuli": {
+      "3class": 540,
+      "4class": 720
+    },
+    "original_data_unchanged": true,
+    "primary": [
+      "response distributions and accuracy",
+      "arithmetic meanDT",
+      "arithmetic meanRT",
+      "arithmetic meanconfidence"
+    ],
+    "primary_strata": "true class x noise",
+    "secondary": [
+      "psychometric and confidence noise slopes",
+      "correct/error conditional confidence",
+      "image-level response patterns",
+      "time/confidence distributions",
+      "confidence-time/image associations",
+      "ties/timeouts and class bias"
+    ]
+  },
+  "common_approach": {
+    "learning": "Use the same documented visual-learning family initially: class-modulated multiwinnerK8 R-STDP Conv3 with inherited frozen STDP Conv1/2. Existing task checkpoints remain distinct.",
+    "encoding": "Same causal first-event definition,regional3x3/30bins/zero-anchored RFF pipeline and connection family; K-specific output dimensions, weights, thresholds, input scales and fitted numeric values stay explicit.",
+    "fitting": "Same ownTRAIN-only constrained/staged optimizer, objective, regularization selection, convergence checks, fair controls and independent review; all fits and BO histories remain task/context-specific.",
+    "independent_task_parameters": true,
+    "independent_task_human_data": true,
+    "no_cross_task_target_pooling": true,
+    "no_requirement_for_identical_parameter_values": true,
+    "model_freedom": "Current SNN-Wang is the protected starting family. Input/connector/readout/intrinsic/vision or a simpler decision family may change based on TRAIN evidence, prospective validation and compute benefit. Preserve the old model and label all changes honestly.",
+    "same_method_not_forced_same_winner": "Seek a common explainable method/family; report any supported task-specific model choice transparently rather than sacrifice either fit to numerical equality.",
+    "biological_claim": "Current R-STDP sensory plasticity and full-spiking Wang are explicit. Numerical external fitting, reduced decision models and any later global-gradient training are not mislabeled as local STDP/R-STDP or full2000-neuron Wang."
+  },
+  "invariants": {
+    "original_protocol": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+      "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+    },
+    "protocol": "Unchanged protocol_01 five-source plus five-subject folds; noise variants of a source stay together; each inner and outer context sees its own TRAIN only.",
+    "original_200_TRAIN_margins_immutable": true,
+    "cross_task_group_purge_required": false,
+    "group_audit_note": "Earlier metadata audit applies only to a hypothetical cross-task pooled/shared-parameter fit, which the user did not request. It is not a blocker and does not invalidate original independent-task fits.",
+    "same_cohort_adaptive_internal": true,
+    "independent_new_population_claim": false,
+    "protected_best": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
+      "sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d"
+    },
+    "data_rules": [
+      "Keep all25200observations; no outcome-driven trimming, replacement, altered human stimuli or invented choices for ties/timeouts.",
+      "Confidence0-100 is a reported scale, not automatically a probability of correct.",
+      "Neural latency is not humanDT/RT; RT-DT/t0 is not identified physiological nondecision time.",
+      "Same support, original task/fold ownership and reporting/tuning freedom for model comparisons.",
+      "No retrospective promotion from repeatedly inspected held figures."
+    ]
+  },
+  "loss": {
+    "per_task": "J=(J_choice+J_time+J_confidence)/3; Jchoice=.5*(JSD/originalTRAINmarginJSD+accuracyMAE/originalTRAINmarginAccuracy); Jtime=.5*(meanDT_MAE/originalTRAINmarginDT+meanRT_MAE/originalTRAINmarginRT); JC=meanC_MAE/originalTRAINmarginC.",
+    "task_specific": true,
+    "common_formula": true,
+    "weights_fixed_before_search": true,
+    "additional_training_penalties": "Regularization/complexity penalties only within a separately registered TRAIN objective; always report raw original behavioral endpoints and do not merge incompatible GP histories.",
+    "separate_acceptance": "Choice,accuracy,bias,ties/timeouts,DT,RT,C and matched controls evaluated separately; pooled accuracy/jointloss alone cannot imply success.",
+    "residual_focus": "Use all class/noise cells and prospective secondary noise-slope/worst-group diagnostics; manually circled held cells are not a new training set or post-hoc objective weight."
+  },
+  "priorities": [
+    {
+      "rank": 1,
+      "lane": "actual_native_Wang_fit_with_exact_fixed_incumbent",
+      "work": [
+        "Verify and reuse exact protected SNN/connector/context/fallback/readout/scale identities, original source/subject folds and all prior costs.",
+        "Implement the missing actual-native six-intrinsic evaluation/controller; distinguish preparation from submitted/running fit.",
+        "First fit tauNMDA,NMDAconductance,tauE,tauI,background,tauGABA with fixed input/connector and actual native behavioral J. Noise-aware GP is primary; Powell is optional only if useful.",
+        "Use paired physical streams, real repetitions and checkpoints. Proposals/observers/scales use only ownTRAIN; held outcomes cannot steer search.",
+        "Prioritize choice/noise/confusion/bias improvement while preserving all separate time/confidence and omission criteria."
+      ]
+    },
+    {
+      "rank": 2,
+      "lane": "restricted_shared_connector_Wang_alternation_if_needed",
+      "work": [
+        "If Wang fitting is insufficient, adjust a small regularized set of shared class connector weights using actual native J, then alternate with the justified Wang block.",
+        "No free image-specific weight matrix, image-ID lookup or cross-task pooling. Class weights are shared across all images within a task/model."
+      ]
+    },
+    {
+      "rank": 2,
+      "lane": "cheap_exact_incumbent_confidence_refinement_parallel",
+      "work": [
+        "Complete useful ownTRAIN confidence selection on exact incumbent paths, preserving raw0-100 mean metrics, conditional image/error/time relations and matched noimage/reference controls.",
+        "This cannot rescue failed choices; use at most2single-thread numerical fitters."
+      ]
+    },
+    {
+      "rank": 3,
+      "lane": "failure_directed_efficiency",
+      "work": [
+        "Exploit six accounts dynamically only for useful independent candidates/confirmations; preserve old paused scheduler and use one finite unique controller for new work.",
+        "Reuse caches and completed technical gates/negative results. Broad repeated parameter grids, mandatory optimizer benchmarking, SNN retraining and larger circuits are not default work.",
+        "After two comparable valid rounds below5% improvement, inspect the bottleneck and select one justified next question.",
+        "Use fair decision controls/model recovery where needed to establish validity or claim Wang-specific benefit; do not assume recurrent necessity."
+      ]
+    },
+    {
+      "rank": 4,
+      "lane": "locked_winner_confirmation_and_delivery",
+      "work": [
+        "Require both tasks to pass all original separate endpoints and matched controls; a lower J or completed notebook is insufficient.",
+        "Lock one final identity/task and all540/720stimuli with>=10actual native repetitions of that identity; quantify human/neural uncertainty.",
+        "Refit group observation calibration on all20subjects only after selection, as same-cohort reconstruction. Preserve all25200observations and adaptive-internal interpretation.",
+        "Deliver all weights/parameters/predictions/plots/logs/cache provenance/hash records/costs and Git; no manuscript preparation."
+      ]
+    }
+  ],
+  "efficiency": {
+    "ranking": "Expected validated behavioral improvement per measured CPU/GPU effort and decision value of the experiment, based on current TRAIN evidence; this is a prioritization heuristic, not a known improvement probability.",
+    "steps": [
+      "Cache/provenance and completed-branch audit first.",
+      "Fit cheap diagnostics and reporting on CPU before requesting new full neural banks.",
+      "Native technical and clear-input gates before a large image run.",
+      "Balanced TRAIN pilot with paired streams; escalate only technically valid, behaviorally useful or prospectively uncertain cases.",
+      "Use existing sampling-variance evidence; allocate additional real repeats to uncertain comparisons, not an indiscriminate R10 sweep.",
+      "One accepted modeling change at a time and no unchanged negative reruns."
+    ],
+    "repeat_rule": "Keep original acceptance thresholds. Any future uncertainty-aware screening rule is preregistered before results and does not retroactively pass old failed candidates.",
+    "stopping": "Two valid same-model/support/context scientific rounds below5%registered improvement trigger a bottleneck review and a different justified question, not a denser unchanged grid.",
+    "no_success_guarantee": true
+  },
+  "parallel": {
+    "available_resource_pool": [
+      "yasharrs",
+      "yshahir",
+      "aahm18766",
+      "yasharrshahir/personal",
+      "ibrainbytes",
+      "barekati77"
+    ],
+    "default_allocation": "Dynamically prioritize exact-incumbent native candidates/confirmations for both tasks across the six accounts; no jobs just to occupy resources.",
+    "approximate_research_effort": "Main fit has priority; a small bounded exploratory method only if it informs the bottleneck or a useful comparison. These are scheduling priorities, not restored time caps.",
+    "CPU": "At most2single-thread fitting processes; confidence/decoder/cheap accumulator work uses CPU when faster, without occupying a GPU just to fill an idle account.",
+    "preconditions": [
+      "Exact private versions and isolated authentication.",
+      "Actual runtime CUDA/telemetry for GPU claims.",
+      "Storage forecast and save reserve before submission.",
+      "One finite controller/stage; no duplicate or ambiguous submissions.",
+      "All available outputs hashed and preserved; failed attempts and costs retained."
+    ],
+    "limits": "Removed contractual GPU/local ceilings stay removed; actual platform limits and operational watchdogs remain.",
+    "scheduler": "Old recurring automation remains paused; no new scheduler/controller/job created by this definition.",
+    "privacy": "No rawhuman rows/identifiers/targets or tokens uploaded; no shared credential switching, public publication or unrelated job cancellation."
+  },
+  "acceptance": {
+    "both_tasks_all_endpoints_and_fair_controls": true,
+    "original_human_human_criteria_unchanged": true,
+    "model_contribution_audited": true,
+    "positive_Wang_advantage_not_assumed": true,
+    "complete_coverage_and_correct_simulation_uncertainty_required": true,
+    "reproducible_and_recoverable_parameters_or_reported_nonidentifiability": true,
+    "goal_complete": false,
+    "human_fit_accepted": false
+  },
+  "literature": [
+    {
+      "title": "Ten simple rules for the computational modeling of behavioral data",
+      "url": "https://elifesciences.org/articles/49547",
+      "scope": "model comparison, recovery and validation, not proof of this fitting plan"
+    },
+    {
+      "title": "Sensory population activity reveals downstream confidence computations in the primate visual system",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12232640/",
+      "scope": "reliability-based confidence motivation; multiclass transfer is a hypothesis"
+    }
+  ],
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "new_remote_submissions": 0,
+  "current_preparation": "Goal32 ACTIVE. Exact bests and full540/720alignment available; six-intrinsic native optimizer/controller is not yet operational or submitted. No new fit or GPU launch claimed by goal creation.",
+  "shared_class_connector_contract": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SHARED_CLASS_CONNECTOR_CONTRACT_20261104_v31.json",
+    "sha256": "60e393e4d96a73cdf5c99bb81b01f1e6549004d5ae5809066a96e5fec671ddc6"
+  },
+  "optimizer_policy": {
+    "primary": "noise-aware GP on actual native measured outcomes",
+    "classical_comparator": "optional_if_useful_not_mandatory_equal_budget_method_study",
+    "surrogate_is_result": false
+  }
+}

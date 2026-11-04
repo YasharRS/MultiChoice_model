@@ -1,6 +1,6 @@
 {
   "schema": "saved_research_record_navigation_index_v1",
-  "created_at": "2026-11-04T20:08:18.510067+00:00",
+  "created_at": "2026-11-04T20:30:29.706448+00:00",
   "scope": "All top-level research JSON records plus current changelog; linked result files retain their original per-run directories.",
   "limitations": [
     "Document count is not experiment count: plans, technical failures and scientific results are distinct records.",
@@ -8,20 +8,20 @@
     "Linked files are checked for existence only; full raw-payload hashes are verified by the original artifact inventories/reviews.",
     "Historical missing links are reported explicitly and may represent moved files; no absence is silently treated as a saved payload.",
     "Large artifacts/human data are local under work, not copied into Git by this index.",
-    "Historical status fields are snapshots, not permission to resume; the current user pause remains in force."
+    "Historical status fields are snapshots; the current goal status is supplied by the caller. Indexing does not change goal status."
   ],
-  "goal_status_at_index": "paused_by_user",
+  "goal_status_at_index": "active",
   "goal_resumed": false,
   "new_fits": 0,
   "new_native_paths": 0,
   "new_remote_submissions": 0,
   "changelog": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CODE_CHANGELOG.txt",
-    "sha256": "1f34a625bcfc5508470ffc3de87bdb704c78d4da17e2969706328564f230b482"
+    "sha256": "2fce6c5c6b2556ba61a87e8dbaffd1e8215820c1604908f8c21dc364307d4fde"
   },
-  "record_count": 519,
+  "record_count": 522,
   "parse_error_count": 0,
-  "bound_reference_count": 4711,
+  "bound_reference_count": 4724,
   "missing_bound_reference_count": 0,
   "relocated_bound_reference_count": 1,
   "records": [
@@ -47,6 +47,20 @@
       "schema": null,
       "recorded_at": null,
       "declared_status": "active",
+      "task": null,
+      "stage": null,
+      "method": null,
+      "human_fit_accepted": null,
+      "bound_references": []
+    },
+    {
+      "name": "APP_GOAL_V32_CREATED_20261104.json",
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\APP_GOAL_V32_CREATED_20261104.json",
+      "sha256": "205a06e60636095e64ace4050a70c6f508da3e61f19d4469c1d748c62c3a20b5",
+      "bytes": 3767,
+      "schema": "user_requested_new_goal32_creation_receipt",
+      "recorded_at": null,
+      "declared_status": null,
       "task": null,
       "stage": null,
       "method": null,
@@ -19849,6 +19863,77 @@
       ]
     },
     {
+      "name": "GOAL_EXECUTION_20261104_v32.json",
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_EXECUTION_20261104_v32.json",
+      "sha256": "c2decdae86e44d83272533a8e3dac8e901cc192082a9ceb16dd76c0555b387e8",
+      "bytes": 2663,
+      "schema": "focused_incumbent_goal32_execution_v1",
+      "recorded_at": "2026-11-04T20:29:45.685416+00:00",
+      "declared_status": "active_unachieved",
+      "task": null,
+      "stage": "implement_and_preflight_exact_incumbent_actual_native_six_intrinsic_fit",
+      "method": null,
+      "human_fit_accepted": false,
+      "bound_references": [
+        {
+          "pointer": "/goal_definition",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v32.json",
+          "expected_sha256": "52b96fd566879ed47343b73577387e1f3e9fc31cb5c06dc73f1a352cc430c2af",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/creation_receipt",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\APP_GOAL_V32_CREATED_20261104.json",
+          "expected_sha256": "205a06e60636095e64ace4050a70c6f508da3e61f19d4469c1d748c62c3a20b5",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/protected_best",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
+          "expected_sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/connector_contract",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SHARED_CLASS_CONNECTOR_CONTRACT_20261104_v31.json",
+          "expected_sha256": "60e393e4d96a73cdf5c99bb81b01f1e6549004d5ae5809066a96e5fec671ddc6",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/full_stimulus_alignment",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\classical_Wang_full_stimuli_01\\preparation.json",
+          "expected_sha256": "effc46e5b597c7e15b702c2b3a226ec99cc004988fa78cff9ed848a9b39a6e99",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/prior_GPU_costs",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\account_costs_after_protected_N120_images_01.json",
+          "expected_sha256": "57b26c8d2581afcbeb5ec9aa41bb36a7acc9ce82e2e914a1fd861888d6bf62bc",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/prior_local_costs",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\goal30_local_costs_09.json",
+          "expected_sha256": "ea91c123d7ad5426d51c8284a63da76cf74fd8b43b30db814605ca639fe89880",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        }
+      ]
+    },
+    {
       "name": "GOAL_PAUSE_AFTER_STAGE_20261103.json",
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_PAUSE_AFTER_STAGE_20261103.json",
       "sha256": "cd8e32d627712c6759afcbbe4e9fad03b0ea194453f63852fe8ed5a7bf529e13",
@@ -23049,6 +23134,69 @@
           "pointer": "/invariants/protected_best",
           "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
           "expected_sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        }
+      ]
+    },
+    {
+      "name": "HUMAN_FIT_GOAL_20261104_v32.json",
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v32.json",
+      "sha256": "52b96fd566879ed47343b73577387e1f3e9fc31cb5c06dc73f1a352cc430c2af",
+      "bytes": 17432,
+      "schema": "focused_incumbent_human_fit_goal_v32",
+      "recorded_at": "2026-11-04T20:29:45.683198+00:00",
+      "declared_status": "active_unachieved_native_optimizer_not_started",
+      "task": null,
+      "stage": null,
+      "method": null,
+      "human_fit_accepted": null,
+      "bound_references": [
+        {
+          "pointer": "/previous_goal",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261104_v31.json",
+          "expected_sha256": "cadbc16ab9fdb11e8089579f608da4f6ff9bad156f5479f14a3de607606776ea",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/superseded_draft",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261103_v29\\shared_goal_preparation_20261104_01\\superseded_shared_parameter_draft_01\\supersession.json",
+          "expected_sha256": "37ea63b4dccbb19cceedb893f791ba8d93f45bc7eca303d12cb2bcf56f2ecfdb",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/app_goal/creation_receipt",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\APP_GOAL_V32_CREATED_20261104.json",
+          "expected_sha256": "205a06e60636095e64ace4050a70c6f508da3e61f19d4469c1d748c62c3a20b5",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/invariants/original_protocol",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+          "expected_sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/invariants/protected_best",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
+          "expected_sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/shared_class_connector_contract",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\SHARED_CLASS_CONNECTOR_CONTRACT_20261104_v31.json",
+          "expected_sha256": "60e393e4d96a73cdf5c99bb81b01f1e6549004d5ae5809066a96e5fec671ddc6",
           "file_exists": true,
           "payload_rehashed_here": false,
           "reference_resolved": true

@@ -43,7 +43,7 @@ def summary_text(value, key):
     return item if isinstance(item, (str, int, float, bool)) else None
 
 
-def build(research):
+def build(research, goal_status='unknown'):
     research = Path(research).resolve()
     records, errors = [], []
     for path in sorted(research.glob('*.json')):
@@ -92,9 +92,9 @@ def build(research):
             'Linked files are checked for existence only; full raw-payload hashes are verified by the original artifact inventories/reviews.',
             'Historical missing links are reported explicitly and may represent moved files; no absence is silently treated as a saved payload.',
             'Large artifacts/human data are local under work, not copied into Git by this index.',
-            'Historical status fields are snapshots, not permission to resume; the current user pause remains in force.'
+            'Historical status fields are snapshots; the current goal status is supplied by the caller. Indexing does not change goal status.'
         ],
-        goal_status_at_index='paused_by_user', goal_resumed=False, new_fits=0, new_native_paths=0, new_remote_submissions=0,
+        goal_status_at_index=goal_status, goal_resumed=False, new_fits=0, new_native_paths=0, new_remote_submissions=0,
         changelog=dict(path=str(changelog), sha256=digest(changelog)),
         record_count=len(records), parse_error_count=len(errors),
         bound_reference_count=len(linked), missing_bound_reference_count=len(missing),
@@ -105,13 +105,14 @@ def build(research):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--research', type=Path, default=ROOT / 'research')
+    parser.add_argument('--goal-status', choices=('active', 'paused_by_user', 'unknown'), default='unknown')
     args = parser.parse_args()
-    index = build(args.research)
+    index = build(args.research, args.goal_status)
     target = args.research / (PREFIX + '.json')
     target.write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     lines = [
         'فهرست واحد سوابق آزمایش‌ها و گزارش‌ها',
-        'این فهرست، دادهٔ علمی تازه یا اجرای تازه ایجاد نمی‌کند؛ Goal همچنان متوقف است.',
+        'این فهرست، دادهٔ علمی تازه یا اجرای تازه ایجاد نمی‌کند؛ وضعیت اعلام‌شدهٔ Goal: ' + args.goal_status,
         'تعداد رکوردهای JSON: ' + str(index['record_count']),
         'تعداد خطاهای خواندن: ' + str(index['parse_error_count']),
         'ارجاع‌های دارای مسیر و هش: ' + str(index['bound_reference_count']),
