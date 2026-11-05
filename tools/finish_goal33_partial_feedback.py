@@ -21,9 +21,16 @@ def ready(controller,live):
     return True
 
 
+def expected_support(reg):
+    count=reg.get('expected_points_per_task',9)
+    if type(count) is not int or count<9:raise ValueError('Registered complete growing native support required')
+    return count
+
+
 def finish(registration,output):
     registration=Path(registration).resolve();reg=read(registration)
     if reg['schema']!='registered_finite_partial_native_feedback_v1':raise ValueError('Registered finite stage required')
+    expected=expected_support(reg)
     output=Path(output).resolve()
     if output.exists():raise FileExistsError('Reconcile the previous finite feedback process; never duplicate it')
     native_reg=bound(reg['native_registration']);request=bound(native_reg['Ax_requests'])
@@ -82,14 +89,14 @@ def finish(registration,output):
             data=output/'native_data.json';save(phase='independent_raw_control_replay')
             invoke(numerical,'tools/prepare_native_feasibility_data.py',['--registration',data_path,'--output',data], 'replay-raw-controls')
             raw=read(data)
-            if any(sum(r['task']==t for r in raw['records'])!=9 for t in ('3class','4class')):
-                raise ValueError('Expected all nine measured native points per task')
+            if any(sum(r['task']==t for r in raw['records'])!=expected for t in ('3class','4class')):
+                raise ValueError('Expected every registered measured native point per task')
             feedback_reg=dict(schema='registered_partial_native_Ax_feedback_v1',terminal_controller=bind(frozen),
                 handoff=controller['Ax_handoff'],native_data=bind(data),costs=controller['costs'],states=reg['states'],
                 source_sha256={n:reg['source_sha256'][n] for n in reg['feedback_sources']})
             fp=output/'feedback_registration.json';write_json(fp,feedback_reg);save(phase='actual_partial_Ax_tell')
             invoke(axpython,'tools/update_native_constrained_ax.py',['--registration',fp,'--output',output/'Ax_feedback'], 'Ax-feedback')
-            gpreg=dict(schema='registered_native_feasibility_surrogate_v1',data=bind(data),expected_points_per_task=9,
+            gpreg=dict(schema='registered_native_feasibility_surrogate_v1',data=bind(data),expected_points_per_task=expected,
                 unsubmitted_requests=None,seed=0,maxiter=500,watchdog_seconds=120,
                 source_sha256={n:reg['source_sha256'][n] for n in reg['GP_sources']},
                 role='Auxiliary native acquisition constraint; actual gates and J unchanged',goal_complete=False)

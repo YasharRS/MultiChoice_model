@@ -28,6 +28,16 @@ if str(ROOT) not in sys.path:
 from tools.kaggle_parallel_vision import write_json, state_lock
 
 CONSTRAINTS = ('choice_jsd', 'accuracy_mae', 'max_response_bias', 'tie_fraction', 'timeout_fraction')
+BACKUP_SCRIPTS = ('tools/backup_vision_outputs.py', 'tools/backup_vision_outputs_zip.py')
+
+
+def backup_script(reg):
+    script=reg.get('artifact_backup_script',BACKUP_SCRIPTS[0])
+    if script not in BACKUP_SCRIPTS:raise ValueError('Unregistered artifact transport')
+    if script==BACKUP_SCRIPTS[1]:
+        for name in (script,'tools/backup_zip_transport.py','tools/backup_vision_outputs.py'):
+            if name not in reg['source_sha256']:raise ValueError('Bulk transport dependency must be hash-bound')
+    return script
 
 
 def read(path):
@@ -133,6 +143,7 @@ def monitor(jobs, state, registration):
             if sha(ROOT/name) != digest:
                 raise ValueError('Controller-bound source changed: '+name)
     source_guard()
+    backup=backup_script(reg)
     api = Path(reg['API_interpreter']); numerical = ROOT.parent/'work/vision_runtime/Scripts/python.exe'
     if Path(sys.executable).resolve() != numerical.resolve() or not api.is_file():
         raise ValueError('Use the registered numerical controller and isolated API interpreter')
@@ -198,7 +209,7 @@ def monitor(jobs, state, registration):
             save()
             while True:
                 invoke(api, 'tools/kaggle_parallel_vision.py', ['--jobs', jobs, '--state', state, '--action', 'status'], 'exact-status', 'status')
-                invoke(api, 'tools/backup_vision_outputs.py', ['--jobs', jobs, '--state', state,
+                invoke(api, backup, ['--jobs', jobs, '--state', state,
                     '--input-weights-root', reg['input_weight_backup_root']], 'all-published-backup', 'backup')
                 deployment = read(state); statuses, backups = {}, {}
                 for job in manifest['jobs']:

@@ -1,0 +1,78 @@
+{
+  "schema": "registered_native_constrained_Ax_proposal_v1",
+  "recorded_at": "2026-11-05T00:18:01.315349+00:00",
+  "analysis_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_AX_NATIVE_OBJECTIVE_20261105_02.json",
+    "sha256": "d6394ef2979f2e3a6a8010eacf6b1b47f28721c2b5a6f7921f72b9c2bb110520"
+  },
+  "data": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\native_data.json",
+    "sha256": "0d3ea15bb8f0324255e7933f25fb2e8633adfae615e08f6fcac8fa7ee523e11a"
+  },
+  "data_independent_GP_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\GP_reviews_index_01.json",
+    "sha256": "162961b7005463916c8c88a3d086bdd4450ea84e902efdc2ad215ea76b559f51"
+  },
+  "prior_feedback": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\Ax_feedback\\feedback.json",
+    "sha256": "bcb8861e9fe743980f262354a8a42f75d2ad3c7842c0cb5b9cd562e6f7fc6190"
+  },
+  "independent_actual_score_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_wave_02_independent_review_01.json",
+    "sha256": "4c0d1ba10d689f3b4e210ce6b7e327d47d29bfe24751ce2e10b4db6eed0acdad"
+  },
+  "previous_states": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\Ax_feedback\\3class\\state.json",
+      "sha256": "dcd040a2ee15fb558940368cf79a97218b028d1de25918492e258859b81bb162"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\Ax_feedback\\4class\\state.json",
+      "sha256": "25eb993f8b6b1d483ade84bc5f8d6e79361b547cbbaa3f4f53d6179f12937f22"
+    }
+  },
+  "native_GP": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\native_GP\\3class\\result.json",
+      "sha256": "92c845fba6e750bbdf19572bb5c1ec4206652d6d33f3454a8976483dfc926ef6"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\native_GP\\4class\\result.json",
+      "sha256": "551d29fce04f7082885ffc5412bfa4699de2ac287260c091f9abbe286d097886"
+    }
+  },
+  "native_GP_reviews": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\native_GP\\3class\\independent_review.json",
+      "sha256": "47a67d8070613cbbb91fe2b4812507375626f5fffd75ddbfa5091ca31e8c2ac6"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\native_GP\\4class\\independent_review.json",
+      "sha256": "d684af94c492b09ac358c77e37a216bec2ed2315a13ea8cd00abe9c92f472604"
+    }
+  },
+  "seed": 0,
+  "local_radii": [
+    0.12,
+    0.08,
+    0.04
+  ],
+  "pool_size": 2048,
+  "MC_samples": 128,
+  "native_probability_floor": 0.8,
+  "minimum_unit_distance": 0.05,
+  "surrogate_maxiter": 2000,
+  "source_sha256": {
+    "tools/propose_native_feasible_ax.py": "3b1b253b9ba5014b462abef9f0f1bd8940afd4083f6c9052eb487093930cba88",
+    "behavioral/research/native_constrained_ax.py": "c807795e5cf0ce93750c4ee11fb4a233a608695ece6cd0cc84aca65c23e69d26",
+    "behavioral/research/goal33_ax_search.py": "7c6c4ea135efb45660ed18cb6539005c319b64b5a0e4a9fac0efc40f183fd8f8",
+    "behavioral/research/joint_intrinsic_domain.py": "aad41125cd99113da4231b290d2f968c829563faadcbfd0b96273f0a1dd35537"
+  },
+  "policy": "Same partial-observation qLogNEI, original six physical bounds, local candidate pools and actual native/choice acceptance unchanged. Native GP now uses all nine actual points/task, including three K3/two K4 failed controls. Human GP uses only six K3/seven K4 actual finite J observations; unknown R1 variance inferred, never imputed J. Completed feedback fully resolves last pending wave; no other reservations are withdrawn.",
+  "constraints": "JSD, accuracy error, bias, tie/timeout candidate-reference signed limits plus actual native-control margin. Five human constraints and native control remain separate.",
+  "raw_human_rows_read": false,
+  "held_human_outcomes_used": false,
+  "new_native_jobs": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

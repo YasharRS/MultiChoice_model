@@ -317,7 +317,7 @@ def preflight(jobs, output):
     return ax_proof
 
 
-def register(jobs, output, quota, reference_caches):
+def register(jobs, output, quota, reference_caches, *, bulk_backup=False):
     """Freeze a finite controller after offline input proof and fresh API quota."""
     jobs, output = Path(jobs).resolve(), Path(output).resolve()
     if output.exists(): raise FileExistsError('Preserve the immutable execution registration')
@@ -358,6 +358,7 @@ def register(jobs, output, quota, reference_caches):
         'tools/build_goal32_adaptive_jobs.py', 'tools/goal32_native_api.py',
         'tools/score_goal33_native_point.py', 'tools/backup_vision_outputs.py',
         'tools/collect_joint_intrinsic_images.py', 'tools/kaggle_parallel_vision.py'}
+    if bulk_backup:closure.update(('tools/backup_vision_outputs_zip.py','tools/backup_zip_transport.py'))
     value = dict(schema='registered_goal33_Ax_native_execution_v1', status='ready_for_single_exact_submission',
         recorded_at=datetime.now(timezone.utc).isoformat(), run_id=manifest['run_id'],
         jobs_manifest=bind(jobs), native_design=manifest['native_measurement_design'],
@@ -370,6 +371,7 @@ def register(jobs, output, quota, reference_caches):
         input_weight_backup_root=prep['input_weight_backup_root'], prior_costs=prep['bindings']['prior_actual_costs'],
         API_interpreter='C:/Users/YRS/AppData/Local/Programs/Python/Python313/python.exe',
         numerical_interpreter=str(WORK/'vision_runtime/Scripts/python.exe'),
+        artifact_backup_script='tools/backup_vision_outputs_zip.py' if bulk_backup else 'tools/backup_vision_outputs.py',
         child_idle_watchdogs_seconds=dict(status=300., backup=3600., collection=1800., scoring=1260., quota=300.),
         one_finite_controller=True, max_local_fitters=2, recurring_scheduler='paused',
         fresh_center_simulation=False, auto_new_scientific_jobs=False,
@@ -389,6 +391,7 @@ if __name__ == '__main__':
     parser.add_argument('--quota', type=Path)
     for task in TASKS: parser.add_argument('--reference-cache-'+task, type=Path)
     parser.add_argument('--check-only', action='store_true')
+    parser.add_argument('--bulk-backup', action='store_true',help='Opt in to exact-version terminal ZIP transport; scientific code unchanged')
     a = parser.parse_args()
     if a.action == 'build':
         if any(v is None for v in (a.stamp, a.initial_jobs, a.initial_bank, a.requests, a.prior_costs)):
@@ -402,5 +405,5 @@ if __name__ == '__main__':
         caches = {task:getattr(a, 'reference_cache_'+task) for task in TASKS}
         if a.jobs is None or a.output is None or a.quota is None or any(v is None for v in caches.values()):
             parser.error('Register needs jobs, output, quota and both reference-cache directories')
-        result = register(a.jobs, a.output, a.quota, caches)
+        result = register(a.jobs, a.output, a.quota, caches, bulk_backup=a.bulk_backup)
     print(json.dumps(dict(status=result['status'], prepared_jobs=result.get('prepared_jobs', 0), new_native_jobs=0)))

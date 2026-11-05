@@ -9,6 +9,16 @@ from tools import build_goal33_ax_native_jobs as builder
 from tools import monitor_goal33_ax_native as monitor
 
 
+def test_bulk_backup_requires_explicit_choice_and_all_dependencies_bound():
+    assert monitor.backup_script({})=='tools/backup_vision_outputs.py'
+    reg=dict(artifact_backup_script='tools/backup_vision_outputs_zip.py',source_sha256={})
+    with pytest.raises(ValueError,match='dependency'):monitor.backup_script(reg)
+    reg['source_sha256']={n:'a'*64 for n in ('tools/backup_vision_outputs_zip.py',
+        'tools/backup_zip_transport.py','tools/backup_vision_outputs.py')}
+    assert monitor.backup_script(reg)=='tools/backup_vision_outputs_zip.py'
+    with pytest.raises(ValueError,match='Unregistered'):monitor.backup_script(dict(artifact_backup_script='arbitrary.py'))
+
+
 def save(path, value):
     path.write_text(json.dumps(value), encoding='utf-8')
     return builder.bind(path)

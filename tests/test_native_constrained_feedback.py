@@ -107,3 +107,11 @@ def test_finite_followup_requires_actual_native_process_exit_and_verified_handof
     assert ready(dict(status='Ax_native_results_ready_for_tell'),False)
     for status in ('running','needs_cause_review','technical_failure_preserved'):
         with pytest.raises(RuntimeError,match='cause review'):ready(dict(status=status),False)
+
+
+def test_finite_followup_explicit_growing_support_keeps_old_default():
+    from tools.finish_goal33_partial_feedback import expected_support
+    assert expected_support({})==9
+    assert expected_support(dict(expected_points_per_task=12))==12
+    for n in (6,True,12.,None):
+        with pytest.raises(ValueError,match='complete growing'):expected_support(dict(expected_points_per_task=n))

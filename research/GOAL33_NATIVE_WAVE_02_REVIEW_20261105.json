@@ -1,0 +1,377 @@
+{
+  "schema": "sealed_goal33_native_constrained_wave_review_v1",
+  "recorded_at": "2026-11-05T00:29:38.229569+00:00",
+  "status": "one_new_feasible_K3_ownTRAIN_point_K4_no_qualified_improvement",
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\verified_native_01\\comparison.json",
+    "sha256": "94dfe82fb4ebbcc9691297d277b45702378c4a3e40bce173dab2c46eb7ed990a"
+  },
+  "independent_ownTRAIN_score_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_wave_02_independent_review_01.json",
+    "sha256": "4c0d1ba10d689f3b4e210ce6b7e327d47d29bfe24751ce2e10b4db6eed0acdad"
+  },
+  "actual_Ax_feedback": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\Ax_feedback\\feedback.json",
+    "sha256": "bcb8861e9fe743980f262354a8a42f75d2ad3c7842c0cb5b9cd562e6f7fc6190"
+  },
+  "native_GP_reviews": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\native_GP\\3class\\independent_review.json",
+      "sha256": "47a67d8070613cbbb91fe2b4812507375626f5fffd75ddbfa5091ca31e8c2ac6"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_02\\native_GP\\4class\\independent_review.json",
+      "sha256": "d684af94c492b09ac358c77e37a216bec2ed2315a13ea8cd00abe9c92f472604"
+    }
+  },
+  "full_backups": {
+    "files": 4380,
+    "bytes": 218699145,
+    "all_six_exact_v1_terminal": true,
+    "actual_new_native_paths": 3780
+  },
+  "score_records": [
+    {
+      "task": "3class",
+      "trial_index": 9,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t9\\result.json",
+        "sha256": "e28e14b419f96698923e16a1b3fe04bad8b38a2f02d20e93a1d1e4091b048ef3"
+      },
+      "status": "native_control_infeasible",
+      "parameter_key": "3ff2da310e9f35c8c92ee22cbd2819e38db92f3571611e8827662ef3412cebe7",
+      "native_controls_eligible": false,
+      "choice_deltas": {
+        "choice_jsd": 0.0035383315229680205,
+        "accuracy_mae": 0.006190476189476718,
+        "max_response_bias": -1.0000138777878078e-12,
+        "tie_fraction": -1e-12,
+        "timeout_fraction": -9.99999132638262e-13
+      },
+      "failed_choice_guards": [
+        "choice_jsd",
+        "accuracy_mae"
+      ],
+      "J": null,
+      "ownTRAIN_images": 420,
+      "human_TRAIN_rows": 8400
+    },
+    {
+      "task": "3class",
+      "trial_index": 10,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t10\\result.json",
+        "sha256": "0ca57966b9992812d69d691f22a6a17c9226bccbfc48652fc0c25e5394d5ff83"
+      },
+      "status": "measured_infeasible",
+      "parameter_key": "cf4c79bc5074a409f7457466d82ac2ff0c59f54da72d2b6a4ec8c7b7b0a2143a",
+      "native_controls_eligible": true,
+      "choice_deltas": {
+        "choice_jsd": 0.0021489777277822254,
+        "accuracy_mae": 0.00857142857042909,
+        "max_response_bias": 0.0047619047609047515,
+        "tie_fraction": -1e-12,
+        "timeout_fraction": -9.99999132638262e-13
+      },
+      "failed_choice_guards": [
+        "choice_jsd",
+        "accuracy_mae",
+        "max_response_bias"
+      ],
+      "J": 0.77171591156986,
+      "ownTRAIN_images": 420,
+      "human_TRAIN_rows": 8400,
+      "reference_J": 0.7525338041552936,
+      "raw": {
+        "reference": {
+          "choice_jsd": 0.027342976983292105,
+          "accuracy_mae": 0.12321428571428578,
+          "DT_mean_mae_s": 0.05082107834057057,
+          "RT_mean_mae_s": 0.07001931071144547,
+          "C_mean_mae": 4.189592513529849
+        },
+        "candidate": {
+          "choice_jsd": 0.029491954712074348,
+          "accuracy_mae": 0.13178571428571434,
+          "DT_mean_mae_s": 0.049106907134467664,
+          "RT_mean_mae_s": 0.0671687609479578,
+          "C_mean_mae": 3.670156547435559
+        }
+      },
+      "components": {
+        "reference": {
+          "total": 0.7525338041552936,
+          "choice_component": 1.5696571604561864,
+          "time_component": 0.2954009544239369,
+          "confidence_component": 0.39254329758575734
+        },
+        "candidate": {
+          "total": 0.77171591156986,
+          "choice_component": 1.6867928292837426,
+          "time_component": 0.2844800896451285,
+          "confidence_component": 0.34387481578070855
+        }
+      },
+      "relative_J_improvement": -0.02549002756905781
+    },
+    {
+      "task": "3class",
+      "trial_index": 11,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t11\\result.json",
+        "sha256": "9f1f0f51ffe4d8e0a0d195acd11fbba4de1e468d11d4cedf3b2656a6d9eaf7d9"
+      },
+      "status": "valid",
+      "parameter_key": "2ea97de7c3e9c32a9ed2b2aea56e6691d4eb91d87df77b7ede203501dfd755a4",
+      "native_controls_eligible": true,
+      "choice_deltas": {
+        "choice_jsd": -0.001988711084907739,
+        "accuracy_mae": -0.0019047619057616593,
+        "max_response_bias": -0.007142857143857153,
+        "tie_fraction": -1e-12,
+        "timeout_fraction": -0.002380952381952381
+      },
+      "failed_choice_guards": [],
+      "J": 0.7197449455773933,
+      "ownTRAIN_images": 420,
+      "human_TRAIN_rows": 8400,
+      "reference_J": 0.7525338041552936,
+      "raw": {
+        "reference": {
+          "choice_jsd": 0.027342976983292105,
+          "accuracy_mae": 0.12321428571428578,
+          "DT_mean_mae_s": 0.05082107834057057,
+          "RT_mean_mae_s": 0.07001931071144547,
+          "C_mean_mae": 4.189592513529849
+        },
+        "candidate": {
+          "choice_jsd": 0.02535426589938444,
+          "accuracy_mae": 0.12130952380952384,
+          "DT_mean_mae_s": 0.04387386649590438,
+          "RT_mean_mae_s": 0.06094699066478448,
+          "C_mean_mae": 4.357003581438884
+        }
+      },
+      "components": {
+        "reference": {
+          "total": 0.7525338041552936,
+          "choice_component": 1.5696571604561864,
+          "time_component": 0.2954009544239369,
+          "confidence_component": 0.39254329758575734
+        },
+        "candidate": {
+          "total": 0.7197449455773933,
+          "choice_component": 1.4950085806964448,
+          "time_component": 0.2559974013374088,
+          "confidence_component": 0.4082288546983268
+        }
+      },
+      "relative_J_improvement": 0.04357127666139224
+    },
+    {
+      "task": "4class",
+      "trial_index": 9,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\4class\\wang-g33ax-4c-t9\\result.json",
+        "sha256": "5a78058de7583c6b81d2dc67a6dae48a655e434c68c6f2a6d3f2fa9cb620dc11"
+      },
+      "status": "measured_infeasible",
+      "parameter_key": "80756b9766e5c3eb077e57e120a0b5abc612448f60ace48b40e4f34ca10c259e",
+      "native_controls_eligible": true,
+      "choice_deltas": {
+        "choice_jsd": 0.00010069654446994434,
+        "accuracy_mae": -0.0017857142867142794,
+        "max_response_bias": 0.0053571428561428516,
+        "tie_fraction": -1e-12,
+        "timeout_fraction": -0.0017857142867142852
+      },
+      "failed_choice_guards": [
+        "choice_jsd",
+        "max_response_bias"
+      ],
+      "J": 1.037607131333573,
+      "ownTRAIN_images": 560,
+      "human_TRAIN_rows": 11200,
+      "reference_J": 1.0489224279451397,
+      "raw": {
+        "reference": {
+          "choice_jsd": 0.06139580462769368,
+          "accuracy_mae": 0.10401785714285741,
+          "DT_mean_mae_s": 0.06340737883585483,
+          "RT_mean_mae_s": 0.08670011207664823,
+          "C_mean_mae": 6.128090129342178
+        },
+        "candidate": {
+          "choice_jsd": 0.06149650117316361,
+          "accuracy_mae": 0.1022321428571431,
+          "DT_mean_mae_s": 0.06127294466059343,
+          "RT_mean_mae_s": 0.08538215409062931,
+          "C_mean_mae": 5.974498837396556
+        }
+      },
+      "components": {
+        "reference": {
+          "total": 1.0489224279451397,
+          "choice_component": 2.182870163207661,
+          "time_component": 0.37647000730325486,
+          "confidence_component": 0.5874271133245036
+        },
+        "candidate": {
+          "total": 1.037607131333573,
+          "choice_component": 2.1734190859858757,
+          "time_component": 0.36669816503755986,
+          "confidence_component": 0.5727041429772833
+        }
+      },
+      "relative_J_improvement": 0.010787543778364527
+    },
+    {
+      "task": "4class",
+      "trial_index": 10,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\4class\\wang-g33ax-4c-t10\\result.json",
+        "sha256": "892acfc378140e4215ff2e3f4526f7ca6d43419849db6ba4fbe89d4a9e9679c2"
+      },
+      "status": "measured_infeasible",
+      "parameter_key": "b17c7c2555ad5bf259dd49362791726baf1dbd79800de83a3c15d9c65cc2bb12",
+      "native_controls_eligible": true,
+      "choice_deltas": {
+        "choice_jsd": 0.00023552942188834062,
+        "accuracy_mae": -0.0035714285724285587,
+        "max_response_bias": 0.0035714285704285726,
+        "tie_fraction": -1e-12,
+        "timeout_fraction": -1e-12
+      },
+      "failed_choice_guards": [
+        "choice_jsd",
+        "max_response_bias"
+      ],
+      "J": 1.038208020245334,
+      "ownTRAIN_images": 560,
+      "human_TRAIN_rows": 11200,
+      "reference_J": 1.0489224279451397,
+      "raw": {
+        "reference": {
+          "choice_jsd": 0.06139580462769368,
+          "accuracy_mae": 0.10401785714285741,
+          "DT_mean_mae_s": 0.06340737883585483,
+          "RT_mean_mae_s": 0.08670011207664823,
+          "C_mean_mae": 6.128090129342178
+        },
+        "candidate": {
+          "choice_jsd": 0.06163133405058201,
+          "accuracy_mae": 0.10044642857142883,
+          "DT_mean_mae_s": 0.06073774227517568,
+          "RT_mean_mae_s": 0.08450360871256248,
+          "C_mean_mae": 6.119180651795911
+        }
+      },
+      "components": {
+        "reference": {
+          "total": 1.0489224279451397,
+          "choice_component": 2.182870163207661,
+          "time_component": 0.37647000730325486,
+          "confidence_component": 0.5874271133245036
+        },
+        "candidate": {
+          "total": 1.038208020245334,
+          "choice_component": 2.164796452503998,
+          "time_component": 0.36325454055072176,
+          "confidence_component": 0.586573067681282
+        }
+      },
+      "relative_J_improvement": 0.010214680718378123
+    },
+    {
+      "task": "4class",
+      "trial_index": 11,
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\4class\\wang-g33ax-4c-t11\\result.json",
+        "sha256": "4a3e34f70a6bb5d60f867d543c47d81411a16414e04b469f1a2f148f9a5b6252"
+      },
+      "status": "measured_infeasible",
+      "parameter_key": "9201c91ce7f4aaab9f35cb8e0d6623ae8476ade4cd1c30e8227ae180cab34dc2",
+      "native_controls_eligible": true,
+      "choice_deltas": {
+        "choice_jsd": 0.0007919648715367295,
+        "accuracy_mae": -0.001250000001000015,
+        "max_response_bias": 0.007142857141857138,
+        "tie_fraction": -1e-12,
+        "timeout_fraction": -0.0017857142867142852
+      },
+      "failed_choice_guards": [
+        "choice_jsd",
+        "max_response_bias"
+      ],
+      "J": 1.0505111349762328,
+      "ownTRAIN_images": 560,
+      "human_TRAIN_rows": 11200,
+      "reference_J": 1.0489224279451397,
+      "raw": {
+        "reference": {
+          "choice_jsd": 0.06139580462769368,
+          "accuracy_mae": 0.10401785714285741,
+          "DT_mean_mae_s": 0.06340737883585483,
+          "RT_mean_mae_s": 0.08670011207664823,
+          "C_mean_mae": 6.128090129342178
+        },
+        "candidate": {
+          "choice_jsd": 0.06218776950023039,
+          "accuracy_mae": 0.10276785714285738,
+          "DT_mean_mae_s": 0.060563579115537544,
+          "RT_mean_mae_s": 0.08436215529055498,
+          "C_mean_mae": 6.210992421462186
+        }
+      },
+      "components": {
+        "reference": {
+          "total": 1.0489224279451397,
+          "choice_component": 2.182870163207661,
+          "time_component": 0.37647000730325486,
+          "confidence_component": 0.5874271133245036
+        },
+        "candidate": {
+          "total": 1.0505111349762328,
+          "choice_component": 2.1937637111440518,
+          "time_component": 0.3623957237527228,
+          "confidence_component": 0.5953739700319242
+        }
+      },
+      "relative_J_improvement": -0.0015146086962841093
+    }
+  ],
+  "native_controls_passed": 5,
+  "native_control_failed_without_J": 1,
+  "improved_search_incumbent": {
+    "task": "3class",
+    "context": "source_0",
+    "trial_index": 11,
+    "J": 0.7197449455773933,
+    "reference_J": 0.7525338041552936,
+    "relative_J_improvement": 0.04357127666139224,
+    "all_five_choice_nonworsening_guards": true,
+    "confidence_mean_error_worsened": true,
+    "confidence_mean_error_reference": 4.189592513529849,
+    "confidence_mean_error_candidate": 4.357003581438884,
+    "not_an_overall_best_replacement": true,
+    "no_held_evaluation": true,
+    "actual_repetitions_per_image": 1,
+    "final_R10": false
+  },
+  "K4_all_three_new_points_fail_JSD_and_bias_guards": true,
+  "protected_best_replaced": false,
+  "no_held_human_outcomes_used": true,
+  "new_fits_in_independent_review": 0,
+  "limitations": [
+    "source_0 ownTRAIN only, not ten-fold validation",
+    "R1 stochastic uncertainty unknown, not zero",
+    "Lower J is not full human-fit acceptance",
+    "New K3 timing/choice gain trades off slightly worse confidence; all separate endpoints remain required"
+  ],
+  "current_round_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_constrained_costs_02.json",
+    "sha256": "cc4f0592e4d55bc2027ec6cb03a7387d7fa9bf0bbe6db507f3fe88b1cd51a32f"
+  },
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
