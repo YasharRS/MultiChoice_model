@@ -1,0 +1,39 @@
+{
+  "schema": "goal35_class_column_dispatch_failure_review_v1",
+  "reviewed_at_utc": "2026-11-05T11:20:00Z",
+  "failed_run": "goal35-class-column-20261105t104806z",
+  "failed_exact_v1_refs": [
+    "yasharrs/wang-g35cc-3c-r0-20261105t104806z",
+    "yshahir/wang-g35cc-3c-r1-20261105t104806z",
+    "aahm18766/wang-g35cc-3c-r2-20261105t104806z"
+  ],
+  "terminal_status": "ERROR_before_simulation",
+  "preservation": {
+    "all_three_backups_complete": true,
+    "files_per_job": 432,
+    "SNN_checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+    "outputs_root": "..\\work\\kaggle_parallel_vision\\goal35-class-column-20261105t104806z\\artifact_backups"
+  },
+  "evidence": {
+    "remote_error": "ValueError: Separate two-DoF subsetR3 pilot scope changed",
+    "exact_notebook_JOB_equals_recovered_remote_job_manifest": true,
+    "recovered_plan_dispatches_on_local_source": true,
+    "one_ulp_point_step_perturbation_reproduces_same_guard_error": true,
+    "windows_math_log_1_05_hex": "0x1.8fb063ef2c7efp-5",
+    "actual_remote_libm_value_captured": false
+  },
+  "root_cause": "The dispatch guard compares a serialized registered float table exactly against point_parameters() regenerated at runtime from math.log(1.05), which is platform/libm-dependent. The recovered plan passes with the registered Windows value; changing the regenerated step by one ULP reproduces the exact remote ValueError. This is the only platform-dependent value in the top-level scope guard. The remote Linux math.log value was not logged, so the specific one-ULP divergence is strongly isolated but not directly captured.",
+  "repair": {
+    "file": "behavioral/research/class_column_plan.py",
+    "change": "Use canonical float.fromhex(0x1.8fb063ef2c7efp-5) for the registered log(1.05) step.",
+    "registered_candidate_values_unchanged": true,
+    "test": "tests/test_class_column_native.py",
+    "result": "6 passed"
+  },
+  "retry": {
+    "run": "goal35-class-column-20261105t112200z",
+    "status": "ERROR_before_native_simulation_and_fully_backed_up",
+    "next_attempt": "goal35-class-column-20261105t113200z",
+    "next_attempt_status": "RUNNING"
+  }
+}

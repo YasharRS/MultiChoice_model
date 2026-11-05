@@ -1,0 +1,38 @@
+{
+  "schema": "goal35_class_column_physical_gate_failure_review_v1",
+  "reviewed_at_utc": "2026-11-05T11:30:00Z",
+  "failed_run": "goal35-class-column-20261105t112200z",
+  "exact_v1_refs": [
+    "yasharrs/wang-g35cc-3c-r0-20261105t112200z",
+    "yshahir/wang-g35cc-3c-r1-20261105t112200z",
+    "aahm18766/wang-g35cc-3c-r2-20261105t112200z"
+  ],
+  "terminal_status": "ERROR_before_native_simulation",
+  "preservation": {
+    "all_three_backups_complete": true,
+    "published_files_per_job": 462,
+    "downloaded_bytes_per_job": 12574300,
+    "SNN_checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+    "artifact_inventory_root": "..\\work\\kaggle_parallel_vision\\goal35-class-column-20261105t112200z\\artifact_inventory"
+  },
+  "failure_evidence": {
+    "worker_message": "Physical gate failed; all available gate artifacts preserved",
+    "gate_log": "FileNotFoundError: validation_evidence/class_column/index.json",
+    "packaged_path_contents": [
+      "validation_evidence/class_column/3class_t11_parent.npz"
+    ],
+    "correct_gate_index_present_in_source": "validation_evidence/protected_kinetics/index.json"
+  },
+  "root_cause": "Notebook builder replaced the physical parity reference directory with a class_column folder that carried only a parent-anchor NPZ, while the invoked protected_kinetic_validation module requires index.json and the indexed CPU fixtures.",
+  "repair": {
+    "file": "tools/build_class_column_jobs.py",
+    "change": "Route the native physical gate to the existing protected_kinetics fixture directory.",
+    "offline_validation": "decision.protected_kinetic_validation.load_index succeeds for K3 and K4 from the exact private source archive."
+  },
+  "retry": {
+    "run": "goal35-class-column-20261105t113200z",
+    "status": "RUNNING_exact_v1",
+    "native_measurements": 0
+  },
+  "scientific_measurements": 0
+}

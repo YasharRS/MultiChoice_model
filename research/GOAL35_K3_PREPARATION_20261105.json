@@ -1,6 +1,6 @@
 {
   "schema": "goal35_K3_class_column_native_preparation_receipt_v1",
-  "status": "capsule_three_native_plans_and_private_sources_verified_not_submitted",
+  "status": "corrected_retry_running_pre_native_validation",
   "capsule_preparation": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v35\\class_column_capsule_01\\preparation.json",
     "sha256": "7ded66105714e67f2c852dffc65e62022a107dbde839d8317bf6c251cd1ccfba"
@@ -18,8 +18,8 @@
     "sha256": "b3f84d59c81fbe5151fb2a5c2e974ebf7767b6073e430d30153825668d9473d5"
   },
   "job_preparation": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal35-class-column-20261105t103130z\\preparation.json",
-    "sha256": "52570c33e1b44da14dd5ab12cbbce5b3318a5ccd04af4fc316ea65eaa1ae4d64"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal35-class-column-20261105t113200z\\preparation.json",
+    "sha256": "b4ea24877d9d9db46bf77a1a8606c97e9995107d89806b18af63747e00ef2db4"
   },
   "superseded_local_plan_attempts": {
     "class_column_native_plans_01": "Prepared plans failed an incorrect fixed batch-count assertion; no remote execution.",
@@ -35,7 +35,36 @@
     "native_batches_per_shard": 73
   },
   "source_outcome_access": false,
-  "remote_jobs_submitted_for_this_pilot": 0,
-  "execution_ready": false,
-  "remaining": "Bind collector design and independently preflight source/fixture/physical paths, then check storage and account quota before private dispatch."
+  "remote_jobs_submitted_for_this_pilot": 3,
+  "execution_ready": true,
+  "remaining": "Wait for fresh physical parity gate and native batch progress; preserve every output, then collect and compare only after the three repeat shards finish.",
+  "technical_attempts": [
+    {
+      "run": "goal35-class-column-20261105t104806z",
+      "status": "ERROR_before_simulation",
+      "failure_review": "research/CLASS_COLUMN_DISPATCH_FAILURE_REVIEW_20261105.json",
+      "all_artifacts_backed_up": true
+    },
+    {
+      "run": "goal35-class-column-20261105t112200z",
+      "status": "ERROR_before_native_simulation",
+      "failure_review": "research/CLASS_COLUMN_PHYSICAL_GATE_FAILURE_REVIEW_20261105.json",
+      "all_artifacts_backed_up": true
+    },
+    {
+      "run": "goal35-class-column-20261105t113200z",
+      "status": "RUNNING",
+      "manifest": "dist/kaggle_parallel_vision/goal35-class-column-20261105t113200z/jobs_manifest.json",
+      "deployment": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal35-class-column-20261105t113200z\\deployment.json",
+      "planned_native_paths": 2250,
+      "published_output_files_at_last_backup": 0,
+      "latest_observation": {
+        "phase": "parallel_gpu_validation_and_compile",
+        "batches_done": 0,
+        "batches_total": 73,
+        "fresh_gpu_utilization_percent": 0,
+        "measured_at_utc": "2026-11-05T11:38:43Z"
+      }
+    }
+  ]
 }

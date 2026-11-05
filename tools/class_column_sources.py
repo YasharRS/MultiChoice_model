@@ -109,8 +109,8 @@ def verify(root):
     return dict(status='new_class_column_subset_R3_hooks_verified', native_child_AST_unchanged=True,
         CPU_CUDA_old_anchor_parallel_proofs_AST_unchanged=True,
         all2250_image_paths_new=True, source_adapters_complete=True,
-        collector_available=False, execution_ready=False,
-        remaining='Register/assemble/independently preflight capsules, current t11 CPU fixtures, source membership, collector, quota and storage before any dispatch',
+        collector_available=(root/'tools/collect_class_column_native.py').is_file(), execution_ready=False,
+        remaining='Independently preflight capsules, current t11 CPU fixtures, source membership, actual account quota and storage before any dispatch',
         actual_CUDA_qualification=False, held_human_outcomes_used=False, human_fit_accepted=False)
 
 

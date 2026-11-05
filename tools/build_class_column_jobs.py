@@ -27,7 +27,7 @@ WORK = ROOT.parent / 'work'
 ACCOUNTS = ('yasharrs', 'yshahir', 'aahm18766')
 BOOT = ORIGINAL_BOOT.replace('behavioral.research.nmda_charge_image_gpu',
     'behavioral.research.class_column_gpu').replace(
-    'validation_evidence/nmda_charge', 'validation_evidence/class_column')
+    'validation_evidence/nmda_charge', 'validation_evidence/protected_kinetics')
 
 
 def build(stamp: str, parent_jobs: Path, sources: Path, plans: Path,

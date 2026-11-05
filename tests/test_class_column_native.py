@@ -1,6 +1,8 @@
 from copy import deepcopy
 from pathlib import Path
 
+import json
+
 import numpy as np
 import pytest
 
@@ -14,6 +16,7 @@ from bridge import class_column_capsule as capsule_module
 from decision.extended import ExtendedCircuit
 from decision.synaptic_precision import SynapticCircuit
 from tools.class_column_sources import verify
+from tools.build_class_column_jobs import BOOT as CLASS_COLUMN_BOOT, ORIGINAL_BOOT as NMDA_BOOT
 from test_class_column_transfer import setup as capsule_setup
 
 
@@ -116,11 +119,23 @@ def test_registered_point_scope_and_padding_mutations_are_rejected(tmp_path, mon
         bad = deepcopy(p); edit(bad)
         with pytest.raises(ValueError):
             plan_module.dispatch(refreshed(bad))
+    # Plans are built on Windows and dispatched on Linux Kaggle workers. The
+    # 5% trade step must remain byte-stable across libm implementations.
+    serialized = json.loads(json.dumps(p, sort_keys=True, separators=(',', ':')))
+    assert plan_module.STEP.hex() == '0x1.8fb063ef2c7efp-5'
+    assert plan_module.dispatch(serialized)['native_plan_sha256'] == p['plan_sha256']
     bad = deepcopy(p)
     item = next(i for b in bad['batches'][8:] for i in b['items'] if i is not None)
     item['expected_slot'] = (item['expected_slot']+1) % 20
     with pytest.raises(ValueError, match='alignment'):
         plan_module.dispatch(refreshed(bad))
+
+
+def test_native_gate_uses_the_packaged_protected_kinetics_index():
+    assert CLASS_COLUMN_BOOT.replace('behavioral.research.class_column_gpu',
+        'behavioral.research.nmda_charge_image_gpu').replace(
+        'validation_evidence/protected_kinetics', 'validation_evidence/nmda_charge') == NMDA_BOOT
+    assert "validation_evidence/protected_kinetics" in CLASS_COLUMN_BOOT
 
 
 def test_row_union_needs_every_actual_stream_and_never_counts_technical_paths(tmp_path, monkeypatch):

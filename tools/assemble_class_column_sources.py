@@ -91,6 +91,7 @@ def assemble(parent_jobs: Path, prepared: Path, output: Path) -> dict:
             inventory = dict(schema='complete_class_column_source_v35',
                 files={n: byte_hash(raw) for n, raw in sorted(members.items())},
                 parent_source_zip_sha256=parent['bundle_sha256'],
+                contains_vision_weights=False,
                 contains_human_data=False, human_outcomes_included=False,
                 human_response_targets_included=False, raw_human_records_included=False,
                 human_TRAIN_supervised_connector=True, SNN_training=False)

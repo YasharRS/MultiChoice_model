@@ -6,7 +6,6 @@ are loaded here. Source membership needs the separate local authority audit.
 """
 from copy import deepcopy
 import hashlib
-import math
 
 from behavioral.pilot.common import fingerprint
 from behavioral.pilot.gpu import validate_plan
@@ -22,7 +21,10 @@ CENTER_PHASE = 'goal35_class_column_typed_center_parent_anchor'
 PROBE_PHASE = 'goal35_class_column_nonzero_input_probe'
 BACKEND = 'two_gpu_class_column_pilot_v35'
 ORDER = ('u_cow', 'u_dog')
-STEP = math.log(1.05)
+# Canonical binary64 encoding of log(1.05). Do not recompute this with libm:
+# plan construction happens on Windows while dispatch can run on Linux, and
+# math.log may differ by an ULP across platforms, invalidating exact guards.
+STEP = float.fromhex('0x1.8fb063ef2c7efp-5')
 POINTS = (('center', 0., 0.), ('cow_plus_horse_minus', STEP, 0.),
     ('cow_minus_horse_plus', -STEP, 0.), ('dog_plus_horse_minus', 0., STEP),
     ('dog_minus_horse_plus', 0., -STEP))
