@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from behavioral.research.class_column_plan import BACKEND, reconstruct_plan
+from behavioral.research.class_column_contract import SOURCE_CONTRACT
 from bridge.class_column_capsule import CHECKPOINT_SHA256, ClassColumnEvidenceCapsule
 from tools.build_nmda_charge_image_jobs import BOOT as ORIGINAL_BOOT
 from tools.kaggle_parallel_vision import write_json
@@ -30,11 +31,11 @@ BOOT = ORIGINAL_BOOT.replace('behavioral.research.nmda_charge_image_gpu',
 
 
 def build(stamp: str, parent_jobs: Path, sources: Path, plans: Path,
-          capsule_root: Path) -> dict:
+          capsule_root: Path, membership: Path, goal: Path, proposal: Path) -> dict:
     if not re.fullmatch(r'\d{8}t\d{6}z', stamp) or 'JOB_LITERAL' not in BOOT:
         raise ValueError('Fresh UTC stamp and explicit worker boot required')
-    parent_jobs, sources, plans, capsule_root = map(Path.resolve,
-        (parent_jobs, sources, plans, capsule_root))
+    parent_jobs, sources, plans, capsule_root, membership, goal, proposal = map(Path.resolve,
+        (parent_jobs, sources, plans, capsule_root, membership, goal, proposal))
     source_record = json.loads((sources / 'assembly.json').read_text('utf-8'))
     plan_record = json.loads((plans / 'preparation.json').read_text('utf-8'))
     if (source_record['status'] != 'assembled_not_uploaded_or_submitted'
@@ -47,6 +48,10 @@ def build(stamp: str, parent_jobs: Path, sources: Path, plans: Path,
         raise ValueError('Exactly three account-owned prior K3 notebooks required')
     capsule_path = capsule_root / 'class_column_evidence' / 'manifest.json'
     capsule = ClassColumnEvidenceCapsule(capsule_path.parent, digest(capsule_path), '3class', CHECKPOINT_SHA256)
+    membership_record = json.loads(membership.read_text('utf-8'))
+    if (membership_record.get('status') != 'verified' or membership_record.get('human_outcome_files_opened')
+            or membership_record.get('held_human_outcomes_read') or membership_record.get('ownTRAIN_images') != 420):
+        raise ValueError('Independent metadata-only ownTRAIN membership review required')
     run = 'goal35-class-column-' + stamp
     target = ROOT / 'dist' / 'kaggle_parallel_vision' / run
     work = WORK / 'kaggle_parallel_vision' / run
@@ -126,17 +131,29 @@ def build(stamp: str, parent_jobs: Path, sources: Path, plans: Path,
             kernel_sources=[], competition_sources=[], machine_shape='NvidiaTeslaT4')
         write_json(directory / 'kernel-metadata.json', metadata)
         write_json(directory / 'job-spec.json', job)
+    source_hashes = {name:digest(ROOT/name) for name in SOURCE_CONTRACT}
+    design_path = work / 'native_measurement_design.json'
+    design = dict(schema='goal35_class_column_native_design_v1', status='prepared_not_submitted',
+        run_id=run, jobs={j['job']:j['class_column_design'] for j in jobs},
+        bindings=dict(ownTRAIN_source_membership=dict(path=str(membership),sha256=digest(membership)),
+            goal=dict(path=str(goal),sha256=digest(goal)), proposal=dict(path=str(proposal),sha256=digest(proposal)),
+            objective_registration=dict(path=str(proposal),sha256=digest(proposal))),
+        source_sha256=source_hashes, new_native_paths=2250, raw_human_upload=False,
+        held_human_outcomes_read=False, final_R10=False, goal_complete=False)
+    write_json(design_path, design)
     manifest = target / 'jobs_manifest.json'
     write_json(manifest, dict(schema='parallel_vision_jobs_v1', run_id=run,
-        round_id='20261031t201300z', stage=jobs[0]['stage'], jobs=jobs))
+        round_id='20261031t201300z', stage=jobs[0]['stage'],
+        native_measurement_design=dict(path=str(design_path),sha256=digest(design_path)), jobs=jobs))
     state = work / 'deployment.json'
     write_json(state, dict(schema='parallel_vision_deployment_v1', run_id=run,
-        jobs_manifest=str(manifest), status='prepared_not_submitted',
+        jobs_manifest=str(manifest), native_measurement_design=dict(path=str(design_path),sha256=digest(design_path)), status='prepared_not_submitted',
         jobs={j['job']:dict(ref=j['kernel_slug'], account=j['account'],
             profile=j['profile'], status='PREPARED_NOT_SUBMITTED', version_number=None) for j in jobs}))
     receipt = dict(schema='goal35_K3_class_column_job_preparation_v1',
         status='prepared_not_uploaded_or_submitted', run_id=run,
         jobs_manifest=dict(path=str(manifest), sha256=digest(manifest)),
+        native_design=dict(path=str(design_path),sha256=digest(design_path)),
         state=str(state), source_assembly=dict(path=str(sources/'assembly.json'), sha256=digest(sources/'assembly.json')),
         plan_preparation=dict(path=str(plans/'preparation.json'), sha256=digest(plans/'preparation.json')),
         jobs=[dict(name=j['job'], account=j['account'], repeat=j['class_column_design']['repeat'],
@@ -149,8 +166,9 @@ def build(stamp: str, parent_jobs: Path, sources: Path, plans: Path,
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--stamp', required=True)
-    for key in ('parent-jobs', 'sources', 'plans', 'capsule-root'):
+    for key in ('parent-jobs', 'sources', 'plans', 'capsule-root', 'membership', 'goal', 'proposal'):
         parser.add_argument('--'+key, required=True, type=Path)
     args = parser.parse_args()
-    value = build(args.stamp, args.parent_jobs, args.sources, args.plans, args.capsule_root)
+    value = build(args.stamp, args.parent_jobs, args.sources, args.plans, args.capsule_root,
+        args.membership,args.goal,args.proposal)
     print(json.dumps(dict(status=value['status'], run_id=value['run_id'], jobs=value['jobs']), sort_keys=True))
