@@ -1,6 +1,6 @@
 {
   "schema": "saved_research_record_navigation_index_v1",
-  "created_at": "2026-11-05T02:50:58.314956+00:00",
+  "created_at": "2026-11-05T03:04:07.980861+00:00",
   "scope": "All top-level research JSON records plus current changelog; linked result files retain their original per-run directories.",
   "limitations": [
     "Document count is not experiment count: plans, technical failures and scientific results are distinct records.",
@@ -17,11 +17,11 @@
   "new_remote_submissions": 0,
   "changelog": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CODE_CHANGELOG.txt",
-    "sha256": "58d1dc825283bc23ab00706c3152520ebf8747bb855b9d4b814d005feb392d35"
+    "sha256": "030cec8e8205c55547f2baaa4aa491478065f84c819f24a70ec12f5de00f8d38"
   },
-  "record_count": 581,
+  "record_count": 582,
   "parse_error_count": 0,
-  "bound_reference_count": 5142,
+  "bound_reference_count": 5150,
   "missing_bound_reference_count": 0,
   "relocated_bound_reference_count": 1,
   "records": [
@@ -20119,6 +20119,69 @@
       ]
     },
     {
+      "name": "GOAL33_SHARED_COUPLING_RUNTIME_REVIEW_20261105.json",
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_SHARED_COUPLING_RUNTIME_REVIEW_20261105.json",
+      "sha256": "2cf73603d71a0d31e81f39ada2da7108d194eb452faeae37b4eaf5b519de961a",
+      "bytes": 9776,
+      "schema": "sealed_shared_coupling_native_runtime_preparation_review_v33",
+      "recorded_at": "2026-11-05T03:04:07.182767+00:00",
+      "declared_status": "offline_runtime_and_collection_verified_actual_CUDA_still_pending",
+      "task": null,
+      "stage": null,
+      "method": null,
+      "human_fit_accepted": false,
+      "bound_references": [
+        {
+          "pointer": "/prior_input_plan_review",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_SHARED_COUPLING_CAPSULE_INPUT_REVIEW_20261105.json",
+          "expected_sha256": "8b10dd9d346494b687e064f1d6740c94189113d429ebf398a85ba92bcce95689",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/offline_input_and_serializer_review",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_runtime_offline_preflight_01.json",
+          "expected_sha256": "e55cea924b6153da8f969d8824f2bf1613cdc7c1e6fc4af0342e9bb73958a9f3",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/runtime_review_source",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_goal33_coupling_runtime_preflight.py",
+          "expected_sha256": "eacef70522e2e40f8b40f6f111051511b9209de44c0fb0fe124bf0f690aff421",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/tests",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_runtime_regression_tests_03.log",
+          "expected_sha256": "691109759292f775c2b4cb680e39795f223767bc3f35ab1e34f65aae081b75c2",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/test_fixture_failure_preserved",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_runtime_test_failure_01.json",
+          "expected_sha256": "bd1b9282a5ba3ab97ad2604dd17842df9123e5ab3093a416c34802df07fdfe50",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/costs",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_runtime_preparation_costs_01.json",
+          "expected_sha256": "1e14e0666a7c639ac20804f54012a9465866b858b89f9ffaff5dca4897c96b3b",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        }
+      ]
+    },
+    {
       "name": "GOAL33_STORAGE_AFTER_WAVE04_20261105.json",
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_STORAGE_AFTER_WAVE04_20261105.json",
       "sha256": "31934c60f66f93fcc7011a367a44d464f62403e25aee0c91e2bda9fbaa4ec9a4",
@@ -23635,13 +23698,13 @@
     {
       "name": "GOAL_EXECUTION_20261105_v33.json",
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_EXECUTION_20261105_v33.json",
-      "sha256": "47562ee064a8dddb6986092ba0fb7a82186f7cd962012796583c0cfa8224f361",
-      "bytes": 9727,
+      "sha256": "e964efb7c7820802522ac00f9f29b1171bbc3d35a0c7679f7c7c34a7670da5a4",
+      "bytes": 10633,
       "schema": "goal33_ax_execution_v1",
       "recorded_at": "2026-11-04T22:11:20.126802+00:00",
       "declared_status": "active_unachieved",
       "task": null,
-      "stage": "class_shared_coupling_inputs_and_paired_plans_verified_preparing_execution_adapters",
+      "stage": "shared_coupling_native_runtime_and_collector_offline_verified_preparing_objective_and_Ax",
       "method": null,
       "human_fit_accepted": false,
       "bound_references": [
@@ -23841,6 +23904,22 @@
           "pointer": "/latest_storage_preservation",
           "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_STORAGE_AFTER_WAVE04_20261105.json",
           "expected_sha256": "31934c60f66f93fcc7011a367a44d464f62403e25aee0c91e2bda9fbaa4ec9a4",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/restricted_shared_coupling_runtime_preparation",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_SHARED_COUPLING_RUNTIME_REVIEW_20261105.json",
+          "expected_sha256": "2cf73603d71a0d31e81f39ada2da7108d194eb452faeae37b4eaf5b519de961a",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/last_goal_turn_audit/evidence",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_SHARED_COUPLING_RUNTIME_REVIEW_20261105.json",
+          "expected_sha256": "2cf73603d71a0d31e81f39ada2da7108d194eb452faeae37b4eaf5b519de961a",
           "file_exists": true,
           "payload_rehashed_here": false,
           "reference_resolved": true
