@@ -1,6 +1,6 @@
 {
   "schema": "saved_research_record_navigation_index_v1",
-  "created_at": "2026-11-05T00:30:09.700857+00:00",
+  "created_at": "2026-11-05T00:40:16.614114+00:00",
   "scope": "All top-level research JSON records plus current changelog; linked result files retain their original per-run directories.",
   "limitations": [
     "Document count is not experiment count: plans, technical failures and scientific results are distinct records.",
@@ -17,11 +17,11 @@
   "new_remote_submissions": 0,
   "changelog": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CODE_CHANGELOG.txt",
-    "sha256": "a5ebc351888d2a9db087e9ab05e66d473ade5956ee7803dbd1761fecb73ef4fb"
+    "sha256": "fa7f9d3ca994013fdb3f00831b232b5acb23c1abf76092449cb801cd7b8c77f2"
   },
-  "record_count": 560,
+  "record_count": 561,
   "parse_error_count": 0,
-  "bound_reference_count": 4971,
+  "bound_reference_count": 4976,
   "missing_bound_reference_count": 0,
   "relocated_bound_reference_count": 1,
   "records": [
@@ -18508,6 +18508,53 @@
       ]
     },
     {
+      "name": "GOAL33_OWNTRAIN_PROGRESS_FIGURES_20261105.json",
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_OWNTRAIN_PROGRESS_FIGURES_20261105.json",
+      "sha256": "64a9bcdf6e3bae1fd5d563aef827ee388549aee8981ea08c99af5f9c8367b843",
+      "bytes": 2180,
+      "schema": "sealed_goal33_ownTRAIN_progress_figures_v1",
+      "recorded_at": "2026-11-05T00:39:25.974386+00:00",
+      "declared_status": null,
+      "task": null,
+      "stage": null,
+      "method": null,
+      "human_fit_accepted": false,
+      "bound_references": [
+        {
+          "pointer": "/delivery",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\ownTRAIN_progress_figures_03\\delivery_manifest.json",
+          "expected_sha256": "80a2c040e6e3d14cd82591264fb2fb5f604809c21d2e21c32c1b7f332207e0b7",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/archive",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\ownTRAIN_progress_figures_03.zip",
+          "expected_sha256": "c92a6b7b888abecf113c2560aac853f54553892973ef9bd76c5da3a147befc54",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/source",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\plot_goal33_train_progress.py",
+          "expected_sha256": "746a550c9a14fe3c3724bb6d664709e8a3f89935e6fe3d703f547641d6cbd4c2",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/latest_scientific_review",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_NATIVE_WAVE_02_REVIEW_20261105.json",
+          "expected_sha256": "f10300700bf0941b8108bfede23a9b3d74af0d5806ab623ac2038d399f3d9db2",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        }
+      ]
+    },
+    {
       "name": "GOAL33_PARTIAL_FEEDBACK_PREPARATION_20261105.json",
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_PARTIAL_FEEDBACK_PREPARATION_20261105.json",
       "sha256": "cf68323c4d702aac4a821373e2520be16267e138667fb2f3bac5ea0bc4d076e7",
@@ -22032,8 +22079,8 @@
     {
       "name": "GOAL_EXECUTION_20261105_v33.json",
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_EXECUTION_20261105_v33.json",
-      "sha256": "9acc59fc5dc16a91c7b184348e962206df80eb2a6e7f65afc3f24e9a6093f3f5",
-      "bytes": 6194,
+      "sha256": "275331b026164821e5f398511f0ad995059c53b4c3444033bd911cfa6e217b77",
+      "bytes": 6486,
       "schema": "goal33_ax_execution_v1",
       "recorded_at": "2026-11-04T22:11:20.126802+00:00",
       "declared_status": "active_unachieved",
@@ -22158,6 +22205,14 @@
           "pointer": "/storage_authorization",
           "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\STORAGE_MAINTENANCE_AUTHORIZATION_20261105.json",
           "expected_sha256": "0578c4f8d60a13d0b228d0daf98b768549418b399852bd7548893335eaa50415",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/latest_ownTRAIN_progress_figures",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_OWNTRAIN_PROGRESS_FIGURES_20261105.json",
+          "expected_sha256": "64a9bcdf6e3bae1fd5d563aef827ee388549aee8981ea08c99af5f9c8367b843",
           "file_exists": true,
           "payload_rehashed_here": false,
           "reference_resolved": true
