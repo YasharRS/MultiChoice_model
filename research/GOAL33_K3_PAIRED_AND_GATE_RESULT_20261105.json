@@ -1,0 +1,524 @@
+{
+  "schema": "sealed_fixed_K3_intrinsic_sensitivity_and_gate_interaction_v33",
+  "recorded_at": "2026-11-05T01:53:10.507045+00:00",
+  "status": "independently_verified_small_native_effect_and_negative_gate_interaction",
+  "results": {
+    "sensitivity": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_incumbent_paired_sensitivity_01.json",
+      "sha256": "bd729776d0a21840c9d6cf50ec9bc8bd8a31f36cb4c52924ac0a1a540743abe7"
+    },
+    "floor": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_latency_floor_01.json",
+      "sha256": "54923f116cf28ef0624b4e6bb606d2cddb0fe1552700479f32a89365dfed41c6"
+    },
+    "sensitivity_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_paired_sensitivity_independent_01.json",
+      "sha256": "1ea988f329569ba6e11a7d06714852683c260663a01baeaf8d4f79b1e6fd124a"
+    },
+    "gate_screen": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_gate_intrinsic_screen_01\\report.json",
+      "sha256": "639108c96295820a913297a4cfc9ee05ee8fe7ca6bd8a6095dcea6712ef10eef"
+    },
+    "gate_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_gate_intrinsic_independent_review_02.json",
+      "sha256": "755d58be4b838c583cb2c7bc2fd8d92a1edd9bcd1997406195bd2a80a70a134d"
+    }
+  },
+  "fixed_point": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_K3_FIXED_INCUMBENT_SENSITIVITY_20261105.json",
+    "sha256": "fd13942b5129d7d800e6295e4ed1338039dadf840276c6fd88ddacc76de88fbc"
+  },
+  "gate_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_K3_GATE_INTRINSIC_INTERACTION_20261105.json",
+    "sha256": "b6bc7efc0f93ee75180e4236c0b42d91377ebd44c590005d34281d3b3a418c1d"
+  },
+  "review_failure_preserved": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_gate_intrinsic_review_failure_01.json",
+    "sha256": "a692516c307083208cb6a00598502e6f19d5fffdefadcc160cbb32b3eef8eb15"
+  },
+  "changed_choices": 15,
+  "unchanged_choices": 405,
+  "original_native_TRAIN_paths_per_arm": 420,
+  "original_human_TRAIN_rows": 8400,
+  "latency_floor_s": 0.3,
+  "at_floor": {
+    "candidate": {
+      "original_paths": 420,
+      "unique_choices": 418,
+      "at_floor": 296,
+      "floor_fraction_of_unique": 0.7081339712918661,
+      "cells": [
+        {
+          "noise": 0.68,
+          "label": 0,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 20,
+          "floor_fraction_of_unique": 0.7142857142857143,
+          "mean_neural_latency_s": 0.3145892857142858
+        },
+        {
+          "noise": 0.68,
+          "label": 1,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 21,
+          "floor_fraction_of_unique": 0.75,
+          "mean_neural_latency_s": 0.3111892857142857
+        },
+        {
+          "noise": 0.68,
+          "label": 2,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 22,
+          "floor_fraction_of_unique": 0.7857142857142857,
+          "mean_neural_latency_s": 0.3167285714285714
+        },
+        {
+          "noise": 0.74,
+          "label": 0,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 21,
+          "floor_fraction_of_unique": 0.75,
+          "mean_neural_latency_s": 0.3082785714285715
+        },
+        {
+          "noise": 0.74,
+          "label": 1,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 21,
+          "floor_fraction_of_unique": 0.75,
+          "mean_neural_latency_s": 0.314425
+        },
+        {
+          "noise": 0.74,
+          "label": 2,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 22,
+          "floor_fraction_of_unique": 0.7857142857142857,
+          "mean_neural_latency_s": 0.3095678571428572
+        },
+        {
+          "noise": 0.8,
+          "label": 0,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 22,
+          "floor_fraction_of_unique": 0.7857142857142857,
+          "mean_neural_latency_s": 0.31473214285714285
+        },
+        {
+          "noise": 0.8,
+          "label": 1,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 18,
+          "floor_fraction_of_unique": 0.6428571428571429,
+          "mean_neural_latency_s": 0.3166321428571429
+        },
+        {
+          "noise": 0.8,
+          "label": 2,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 24,
+          "floor_fraction_of_unique": 0.8571428571428571,
+          "mean_neural_latency_s": 0.3043178571428572
+        },
+        {
+          "noise": 0.86,
+          "label": 0,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 18,
+          "floor_fraction_of_unique": 0.6428571428571429,
+          "mean_neural_latency_s": 0.315
+        },
+        {
+          "noise": 0.86,
+          "label": 1,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 19,
+          "floor_fraction_of_unique": 0.6785714285714286,
+          "mean_neural_latency_s": 0.3215892857142858
+        },
+        {
+          "noise": 0.86,
+          "label": 2,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 23,
+          "floor_fraction_of_unique": 0.8214285714285714,
+          "mean_neural_latency_s": 0.31691428571428576
+        },
+        {
+          "noise": 0.92,
+          "label": 0,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 17,
+          "floor_fraction_of_unique": 0.6071428571428571,
+          "mean_neural_latency_s": 0.3366642857142858
+        },
+        {
+          "noise": 0.92,
+          "label": 1,
+          "original_paths": 28,
+          "unique_choices": 27,
+          "at_floor": 12,
+          "floor_fraction_of_unique": 0.4444444444444444,
+          "mean_neural_latency_s": 0.3764740740740741
+        },
+        {
+          "noise": 0.92,
+          "label": 2,
+          "original_paths": 28,
+          "unique_choices": 27,
+          "at_floor": 16,
+          "floor_fraction_of_unique": 0.5925925925925926,
+          "mean_neural_latency_s": 0.4097666666666668
+        }
+      ],
+      "latency_quantiles_s": [
+        0.3,
+        0.3,
+        0.3,
+        0.31375000000000003,
+        1.0412
+      ]
+    },
+    "reference": {
+      "original_paths": 420,
+      "unique_choices": 417,
+      "at_floor": 293,
+      "floor_fraction_of_unique": 0.7026378896882494,
+      "cells": [
+        {
+          "noise": 0.68,
+          "label": 0,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 21,
+          "floor_fraction_of_unique": 0.75,
+          "mean_neural_latency_s": 0.3105464285714286
+        },
+        {
+          "noise": 0.68,
+          "label": 1,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 21,
+          "floor_fraction_of_unique": 0.75,
+          "mean_neural_latency_s": 0.3116642857142858
+        },
+        {
+          "noise": 0.68,
+          "label": 2,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 23,
+          "floor_fraction_of_unique": 0.8214285714285714,
+          "mean_neural_latency_s": 0.31446428571428564
+        },
+        {
+          "noise": 0.74,
+          "label": 0,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 21,
+          "floor_fraction_of_unique": 0.75,
+          "mean_neural_latency_s": 0.3080464285714286
+        },
+        {
+          "noise": 0.74,
+          "label": 1,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 21,
+          "floor_fraction_of_unique": 0.75,
+          "mean_neural_latency_s": 0.32530000000000003
+        },
+        {
+          "noise": 0.74,
+          "label": 2,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 23,
+          "floor_fraction_of_unique": 0.8214285714285714,
+          "mean_neural_latency_s": 0.31186785714285714
+        },
+        {
+          "noise": 0.8,
+          "label": 0,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 24,
+          "floor_fraction_of_unique": 0.8571428571428571,
+          "mean_neural_latency_s": 0.30876785714285715
+        },
+        {
+          "noise": 0.8,
+          "label": 1,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 17,
+          "floor_fraction_of_unique": 0.6071428571428571,
+          "mean_neural_latency_s": 0.3164607142857143
+        },
+        {
+          "noise": 0.8,
+          "label": 2,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 25,
+          "floor_fraction_of_unique": 0.8928571428571429,
+          "mean_neural_latency_s": 0.3038142857142857
+        },
+        {
+          "noise": 0.86,
+          "label": 0,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 18,
+          "floor_fraction_of_unique": 0.6428571428571429,
+          "mean_neural_latency_s": 0.31399285714285724
+        },
+        {
+          "noise": 0.86,
+          "label": 1,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 16,
+          "floor_fraction_of_unique": 0.5714285714285714,
+          "mean_neural_latency_s": 0.32837500000000003
+        },
+        {
+          "noise": 0.86,
+          "label": 2,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 19,
+          "floor_fraction_of_unique": 0.6785714285714286,
+          "mean_neural_latency_s": 0.3179571428571429
+        },
+        {
+          "noise": 0.92,
+          "label": 0,
+          "original_paths": 28,
+          "unique_choices": 28,
+          "at_floor": 17,
+          "floor_fraction_of_unique": 0.6071428571428571,
+          "mean_neural_latency_s": 0.33855714285714295
+        },
+        {
+          "noise": 0.92,
+          "label": 1,
+          "original_paths": 28,
+          "unique_choices": 26,
+          "at_floor": 13,
+          "floor_fraction_of_unique": 0.5,
+          "mean_neural_latency_s": 0.3504615384615385
+        },
+        {
+          "noise": 0.92,
+          "label": 2,
+          "original_paths": 28,
+          "unique_choices": 27,
+          "at_floor": 14,
+          "floor_fraction_of_unique": 0.5185185185185185,
+          "mean_neural_latency_s": 0.4357555555555557
+        }
+      ],
+      "latency_quantiles_s": [
+        0.3,
+        0.3,
+        0.3,
+        0.3135,
+        0.9374000000000001
+      ]
+    }
+  },
+  "influence_summary": {
+    "choice_jsd": {
+      "full_TRAIN_delta": -0.001988711083907739,
+      "leave_one_source_min": -0.003203447281899724,
+      "leave_one_source_max": -0.00061221732651906,
+      "leaves_with_nonworse_delta": 84,
+      "leaves": 84
+    },
+    "accuracy_mae": {
+      "full_TRAIN_delta": -0.0019047619047616593,
+      "leave_one_source_min": -0.007310405643738305,
+      "leave_one_source_max": 0.002072310405643679,
+      "leaves_with_nonworse_delta": 70,
+      "leaves": 84
+    },
+    "max_response_bias": {
+      "full_TRAIN_delta": -0.007142857142857152,
+      "leave_one_source_min": -0.009788359788359784,
+      "leave_one_source_max": -0.004673721340388029,
+      "leaves_with_nonworse_delta": 84,
+      "leaves": 84
+    }
+  },
+  "gate0_cases": [
+    {
+      "arm": "candidate",
+      "new_policy": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.0
+      },
+      "old_policy": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.25
+      },
+      "controls": {
+        "background_crossings": 0,
+        "preferred": {
+          "n": 15,
+          "unique_fraction": 1.0,
+          "preferred_accuracy": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "eligible": true,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        }
+      },
+      "native_control_eligible": true,
+      "old_metrics": {
+        "choice_jsd": 0.025354265899384693,
+        "accuracy_mae": 0.12130952380951926,
+        "max_response_bias": 0.036309523809527636,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.004761904761904762
+      },
+      "new_metrics": {
+        "choice_jsd": 0.05701419890760487,
+        "accuracy_mae": 0.1444047619047603,
+        "max_response_bias": 0.17202380952381333,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.004761904761904762
+      },
+      "qualifies_for_matched_observation_fit": false,
+      "canonical_activity_batches_replayed": 31,
+      "new_neural_paths": 0,
+      "new_independent_repetitions": 0,
+      "deltas_vs_own_original_gate": {
+        "choice_jsd": 0.031659933008220176,
+        "accuracy_mae": 0.023095238095241027,
+        "max_response_bias": 0.13571428571428568,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "deltas_vs_original_static_reference": {
+        "choice_jsd": 0.029671221924312437,
+        "accuracy_mae": 0.021190476190479368,
+        "max_response_bias": 0.12857142857142853,
+        "tie_fraction": 0.0,
+        "timeout_fraction": -0.002380952380952381
+      },
+      "derived_ENDPOINTS_not_new_repetitions": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_gate_intrinsic_screen_01\\candidate_gate0_TRAIN_endpoints.jsonl",
+        "sha256": "1d5084355cffcebc14c8bc6cc32bccd0908d1b1aef6636e3f43d11db9a328ee8"
+      }
+    },
+    {
+      "arm": "reference",
+      "new_policy": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.0
+      },
+      "old_policy": {
+        "rule": "gated_sustained_same_winner",
+        "threshold_hz": 20.0,
+        "margin_hz": 0.0,
+        "dwell_ms": 50.0,
+        "gate_fraction": 0.25
+      },
+      "controls": {
+        "background_crossings": 0,
+        "preferred": {
+          "n": 15,
+          "unique_fraction": 0.8666666666666667,
+          "preferred_accuracy": 0.8666666666666667,
+          "recall": [
+            1.0,
+            1.0,
+            0.6
+          ],
+          "eligible": true,
+          "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+        }
+      },
+      "native_control_eligible": true,
+      "old_metrics": {
+        "choice_jsd": 0.02734297698329243,
+        "accuracy_mae": 0.12321428571428092,
+        "max_response_bias": 0.04345238095238479,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0071428571428571435
+      },
+      "new_metrics": {
+        "choice_jsd": 0.06957638729680984,
+        "accuracy_mae": 0.1622619047619037,
+        "max_response_bias": 0.18630952380952762,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0071428571428571435
+      },
+      "qualifies_for_matched_observation_fit": false,
+      "canonical_activity_batches_replayed": 31,
+      "new_neural_paths": 0,
+      "new_independent_repetitions": 0,
+      "deltas_vs_own_original_gate": {
+        "choice_jsd": 0.04223341031351741,
+        "accuracy_mae": 0.03904761904762277,
+        "max_response_bias": 0.14285714285714282,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "deltas_vs_original_static_reference": {
+        "choice_jsd": 0.04223341031351741,
+        "accuracy_mae": 0.03904761904762277,
+        "max_response_bias": 0.14285714285714282,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "derived_ENDPOINTS_not_new_repetitions": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_gate_intrinsic_screen_01\\reference_gate0_TRAIN_endpoints.jsonl",
+        "sha256": "216a4ac98c4cfa08d35dd533ce55c7bc43eca03fa33889c0ac368a845c1382bb"
+      }
+    }
+  ],
+  "new_observer_fits_started": 0,
+  "no_gate0_arm_qualified": true,
+  "findings": [
+    "The fixed trial11 changes15/420paired source0TRAIN outcomes;405remain unchanged. JSD/bias improvement sign persists under all84temporary leave-one-source influence summaries; accuracy improvement does not persist in14. These are overlapping diagnostics, not84validation folds or selection-corrected uncertainty.",
+    "Actual row metadata and an independent scalar recount confirm296/418unique trial11 decisions at the.3sreadout floor versus293/417reference decisions. Neural latency is not humanDT/RT; this is an already-known mechanism checked at the new fitted intrinsic point, not a new timing interpretation.",
+    "Removing only the availability gate on the same preserved native activity passes actual nominal controls but worsens original TRAIN JSD/accuracy/bias in both arms. No reporter is fitted to rescue these failed choices; no gate sweep follows.",
+    "The first independent checker combined old-anchor technical controls with the actual candidate controls and included equal trials in preferred denominators. Its source/failure are preserved. Corrected actual-candidate/actual-preferred scoping replays840new-view path choices/times/gaps independently; no producer/neural outcome or acceptance tolerance changed."
+  ],
+  "current_native_Ax_wave_unmodified": true,
+  "protected_best_replaced": false,
+  "no_original_rows_deleted": true,
+  "held_human_outcomes_read": false,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

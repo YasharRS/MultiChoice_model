@@ -1,0 +1,58 @@
+{
+  "schema": "registered_one_K3_gate_intrinsic_factorial_screen_v33",
+  "recorded_at": "2026-11-05T01:45:54.720644+00:00",
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\screen_goal33_gate_interaction.py",
+    "sha256": "e7e7ac09af2998aa88fdff4cdb06f0bae3b6ad9dade205d1f0ec35d687406635"
+  },
+  "measurement": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t11\\result.json",
+    "sha256": "9f1f0f51ffe4d8e0a0d195acd11fbba4de1e468d11d4cedf3b2656a6d9eaf7d9"
+  },
+  "independent_wave_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_wave_02_independent_review_01.json",
+    "sha256": "4c0d1ba10d689f3b4e210ce6b7e327d47d29bfe24751ce2e10b4db6eed0acdad"
+  },
+  "objective": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_AX_NATIVE_OBJECTIVE_20261105_02.json",
+    "sha256": "d6394ef2979f2e3a6a8010eacf6b1b47f28721c2b5a6f7921f72b9c2bb110520"
+  },
+  "latency_floor_diagnostic": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_latency_floor_01.json",
+    "sha256": "54923f116cf28ef0624b4e6bb606d2cddb0fe1552700479f32a89365dfed41c6"
+  },
+  "fixed_incumbent_sensitivity": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_incumbent_paired_sensitivity_01.json",
+    "sha256": "bd729776d0a21840c9d6cf50ec9bc8bd8a31f36cb4c52924ac0a1a540743abe7"
+  },
+  "closed_readout_context": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PROTECTED_TEMPORAL_READOUT_RESULT_20261104_v30.json",
+      "sha256": "31d596b1c754b5123ba01e4996e3fa606881fde9a3514acc504b5ecee8cc8ee7"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BOUNDED_NEW_HEAD_UNGATED_CHOICE_20261103_v29.json",
+      "sha256": "de96fb0786d72a0275a51ee4368b62ddbdb772126a48fbcef994ce41bb3fd946"
+    }
+  ],
+  "question": "At the NEW six-intrinsic K3trial11, does removing only the.25 availability gate alter choice quality without invalidating native controls? Compare against the exact matched center activity, with both arms retaining gate.25 as original control.",
+  "gate_levels": [
+    0.25,
+    0.0
+  ],
+  "fixed_other_readout": {
+    "threshold_Hz": 20,
+    "causal_window_ms": 50,
+    "dwell_ms": 50,
+    "margin_Hz": 0
+  },
+  "scope": "Both native circuit identities already exist; no new simulation or additional neural repeat. Original420source0TRAINimages/8400rows only. This is not a rerun of an unchanged earlier one-factor negative; the new trial11 intrinsic interaction did not exist then. No gate sweep.",
+  "entry": "Replay original gated endpoints exactly before using raw counts for each new view; original background<=1of20 and preferred-response guards unchanged.",
+  "qualification": "Only new views nonworse on every original choice guard versus BOTH their own gate.25 view and the original static reference may enter matched ownTRAIN observation fitting. Otherwise stop this two-view control without observer rescue or another gate sweep.",
+  "scope_of_history": "Never append readout-view outcomes to the fixed-gate six-dimensional Ax history; retain original source/model/readout identities and actual repetition count1.",
+  "held_outcomes_used": false,
+  "raw_human_upload": false,
+  "new_model_selected": false,
+  "original_acceptance_changed": false,
+  "goal_complete": false
+}

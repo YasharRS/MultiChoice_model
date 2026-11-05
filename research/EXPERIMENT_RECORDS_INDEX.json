@@ -1,6 +1,6 @@
 {
   "schema": "saved_research_record_navigation_index_v1",
-  "created_at": "2026-11-05T01:29:06.334487+00:00",
+  "created_at": "2026-11-05T01:53:12.496422+00:00",
   "scope": "All top-level research JSON records plus current changelog; linked result files retain their original per-run directories.",
   "limitations": [
     "Document count is not experiment count: plans, technical failures and scientific results are distinct records.",
@@ -17,11 +17,11 @@
   "new_remote_submissions": 0,
   "changelog": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CODE_CHANGELOG.txt",
-    "sha256": "6a0b88902414b660c657b9401f902fdf966d351c50db8dac7d652c7a73cdf8ce"
+    "sha256": "06b0dc562b0377bd061613cdcf5b102a0caf46feada4c791908e032bca211d1a"
   },
-  "record_count": 570,
+  "record_count": 574,
   "parse_error_count": 0,
-  "bound_reference_count": 5060,
+  "bound_reference_count": 5089,
   "missing_bound_reference_count": 0,
   "relocated_bound_reference_count": 1,
   "records": [
@@ -17844,6 +17844,282 @@
       ]
     },
     {
+      "name": "GOAL33_K3_FIXED_INCUMBENT_SENSITIVITY_20261105.json",
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_K3_FIXED_INCUMBENT_SENSITIVITY_20261105.json",
+      "sha256": "fd13942b5129d7d800e6295e4ed1338039dadf840276c6fd88ddacc76de88fbc",
+      "bytes": 1928,
+      "schema": "registered_fixed_K3_ownTRAIN_influence_diagnostic_v33",
+      "recorded_at": "2026-11-05T01:37:26.472478+00:00",
+      "declared_status": null,
+      "task": null,
+      "stage": null,
+      "method": null,
+      "human_fit_accepted": null,
+      "bound_references": [
+        {
+          "pointer": "/source",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_goal33_incumbent_sensitivity.py",
+          "expected_sha256": "6b214cb4a3d661b28260943334b82760cbbfba878739aad0ca006d85403b7f25",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/measurement",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t11\\result.json",
+          "expected_sha256": "9f1f0f51ffe4d8e0a0d195acd11fbba4de1e468d11d4cedf3b2656a6d9eaf7d9",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/independent_wave_review",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_wave_02_independent_review_01.json",
+          "expected_sha256": "4c0d1ba10d689f3b4e210ce6b7e327d47d29bfe24751ce2e10b4db6eed0acdad",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/objective",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_AX_NATIVE_OBJECTIVE_20261105_02.json",
+          "expected_sha256": "d6394ef2979f2e3a6a8010eacf6b1b47f28721c2b5a6f7921f72b9c2bb110520",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        }
+      ]
+    },
+    {
+      "name": "GOAL33_K3_GATE_INTRINSIC_INTERACTION_20261105.json",
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_K3_GATE_INTRINSIC_INTERACTION_20261105.json",
+      "sha256": "b6bc7efc0f93ee75180e4236c0b42d91377ebd44c590005d34281d3b3a418c1d",
+      "bytes": 3902,
+      "schema": "registered_one_K3_gate_intrinsic_factorial_screen_v33",
+      "recorded_at": "2026-11-05T01:45:54.720644+00:00",
+      "declared_status": null,
+      "task": null,
+      "stage": null,
+      "method": null,
+      "human_fit_accepted": null,
+      "bound_references": [
+        {
+          "pointer": "/source",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\screen_goal33_gate_interaction.py",
+          "expected_sha256": "e7e7ac09af2998aa88fdff4cdb06f0bae3b6ad9dade205d1f0ec35d687406635",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/measurement",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t11\\result.json",
+          "expected_sha256": "9f1f0f51ffe4d8e0a0d195acd11fbba4de1e468d11d4cedf3b2656a6d9eaf7d9",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/independent_wave_review",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_wave_02_independent_review_01.json",
+          "expected_sha256": "4c0d1ba10d689f3b4e210ce6b7e327d47d29bfe24751ce2e10b4db6eed0acdad",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/objective",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_AX_NATIVE_OBJECTIVE_20261105_02.json",
+          "expected_sha256": "d6394ef2979f2e3a6a8010eacf6b1b47f28721c2b5a6f7921f72b9c2bb110520",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/latency_floor_diagnostic",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_latency_floor_01.json",
+          "expected_sha256": "54923f116cf28ef0624b4e6bb606d2cddb0fe1552700479f32a89365dfed41c6",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/fixed_incumbent_sensitivity",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_incumbent_paired_sensitivity_01.json",
+          "expected_sha256": "bd729776d0a21840c9d6cf50ec9bc8bd8a31f36cb4c52924ac0a1a540743abe7",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/closed_readout_context/0",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PROTECTED_TEMPORAL_READOUT_RESULT_20261104_v30.json",
+          "expected_sha256": "31d596b1c754b5123ba01e4996e3fa606881fde9a3514acc504b5ecee8cc8ee7",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/closed_readout_context/1",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BOUNDED_NEW_HEAD_UNGATED_CHOICE_20261103_v29.json",
+          "expected_sha256": "de96fb0786d72a0275a51ee4368b62ddbdb772126a48fbcef994ce41bb3fd946",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        }
+      ]
+    },
+    {
+      "name": "GOAL33_K3_LATENCY_FLOOR_DIAGNOSTIC_20261105.json",
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_K3_LATENCY_FLOOR_DIAGNOSTIC_20261105.json",
+      "sha256": "ac0ab99ec6e0393a1dc19b4033d5070f21e3f1a5650d5f311a5b4eeb286e111a",
+      "bytes": 2146,
+      "schema": "registered_fixed_K3_clock_floor_diagnostic_v33",
+      "recorded_at": "2026-11-05T01:42:00.660532+00:00",
+      "declared_status": null,
+      "task": null,
+      "stage": null,
+      "method": null,
+      "human_fit_accepted": null,
+      "bound_references": [
+        {
+          "pointer": "/source",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\diagnose_goal33_latency_floor.py",
+          "expected_sha256": "79a53dc82cf9f35a84e447420be7ccd8ece4a5b5a015efcea9da5c66eb8527d0",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/measurement",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t11\\result.json",
+          "expected_sha256": "9f1f0f51ffe4d8e0a0d195acd11fbba4de1e468d11d4cedf3b2656a6d9eaf7d9",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/independent_wave_review",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_wave_02_independent_review_01.json",
+          "expected_sha256": "4c0d1ba10d689f3b4e210ce6b7e327d47d29bfe24751ce2e10b4db6eed0acdad",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/objective",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_AX_NATIVE_OBJECTIVE_20261105_02.json",
+          "expected_sha256": "d6394ef2979f2e3a6a8010eacf6b1b47f28721c2b5a6f7921f72b9c2bb110520",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/prior_paired_diagnostic",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_incumbent_paired_sensitivity_01.json",
+          "expected_sha256": "bd729776d0a21840c9d6cf50ec9bc8bd8a31f36cb4c52924ac0a1a540743abe7",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        }
+      ]
+    },
+    {
+      "name": "GOAL33_K3_PAIRED_AND_GATE_RESULT_20261105.json",
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_K3_PAIRED_AND_GATE_RESULT_20261105.json",
+      "sha256": "e554e818c6c925a151a70fbcb74764fa4afcaa344479d13da8326c8263eca5b5",
+      "bytes": 18944,
+      "schema": "sealed_fixed_K3_intrinsic_sensitivity_and_gate_interaction_v33",
+      "recorded_at": "2026-11-05T01:53:10.507045+00:00",
+      "declared_status": "independently_verified_small_native_effect_and_negative_gate_interaction",
+      "task": null,
+      "stage": null,
+      "method": null,
+      "human_fit_accepted": false,
+      "bound_references": [
+        {
+          "pointer": "/results/sensitivity",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_incumbent_paired_sensitivity_01.json",
+          "expected_sha256": "bd729776d0a21840c9d6cf50ec9bc8bd8a31f36cb4c52924ac0a1a540743abe7",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/results/floor",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_latency_floor_01.json",
+          "expected_sha256": "54923f116cf28ef0624b4e6bb606d2cddb0fe1552700479f32a89365dfed41c6",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/results/sensitivity_review",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_paired_sensitivity_independent_01.json",
+          "expected_sha256": "1ea988f329569ba6e11a7d06714852683c260663a01baeaf8d4f79b1e6fd124a",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/results/gate_screen",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_gate_intrinsic_screen_01\\report.json",
+          "expected_sha256": "639108c96295820a913297a4cfc9ee05ee8fe7ca6bd8a6095dcea6712ef10eef",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/results/gate_review",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_gate_intrinsic_independent_review_02.json",
+          "expected_sha256": "755d58be4b838c583cb2c7bc2fd8d92a1edd9bcd1997406195bd2a80a70a134d",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/fixed_point",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_K3_FIXED_INCUMBENT_SENSITIVITY_20261105.json",
+          "expected_sha256": "fd13942b5129d7d800e6295e4ed1338039dadf840276c6fd88ddacc76de88fbc",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/gate_registration",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_K3_GATE_INTRINSIC_INTERACTION_20261105.json",
+          "expected_sha256": "b6bc7efc0f93ee75180e4236c0b42d91377ebd44c590005d34281d3b3a418c1d",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/review_failure_preserved",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_gate_intrinsic_review_failure_01.json",
+          "expected_sha256": "a692516c307083208cb6a00598502e6f19d5fffdefadcc160cbb32b3eef8eb15",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/gate0_cases/0/derived_ENDPOINTS_not_new_repetitions",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_gate_intrinsic_screen_01\\candidate_gate0_TRAIN_endpoints.jsonl",
+          "expected_sha256": "1d5084355cffcebc14c8bc6cc32bccd0908d1b1aef6636e3f43d11db9a328ee8",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/gate0_cases/1/derived_ENDPOINTS_not_new_repetitions",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_gate_intrinsic_screen_01\\reference_gate0_TRAIN_endpoints.jsonl",
+          "expected_sha256": "216a4ac98c4cfa08d35dd533ce55c7bc43eca03fa33889c0ac368a845c1382bb",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        }
+      ]
+    },
+    {
       "name": "GOAL33_NATIVE_CONSTRAINED_DISPATCH_20261105.json",
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_NATIVE_CONSTRAINED_DISPATCH_20261105.json",
       "sha256": "657581efdef4cb663b91e102aea44ede0d43e956fecee00da7358458f70882e5",
@@ -22862,8 +23138,8 @@
     {
       "name": "GOAL_EXECUTION_20261105_v33.json",
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL_EXECUTION_20261105_v33.json",
-      "sha256": "47aa6be84b0bab3e04813aca6a3fbe2f3867c8505042996cfe4fdc1b05b516b7",
-      "bytes": 7892,
+      "sha256": "735873de64b824181089e3c977d8a81f6b215935463dcf23afac777f295ceaca",
+      "bytes": 8469,
       "schema": "goal33_ax_execution_v1",
       "recorded_at": "2026-11-04T22:11:20.126802+00:00",
       "declared_status": "active_unachieved",
@@ -23020,6 +23296,22 @@
           "pointer": "/current_Ax_request_review",
           "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_constrained_requests_review_03.json",
           "expected_sha256": "0a884466418412074f2e2f62737c7f78fb9c8d6a3a02b790e503b919b8f2ec48",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/parallel_fixed_incumbent_review",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_K3_PAIRED_AND_GATE_RESULT_20261105.json",
+          "expected_sha256": "e554e818c6c925a151a70fbcb74764fa4afcaa344479d13da8326c8263eca5b5",
+          "file_exists": true,
+          "payload_rehashed_here": false,
+          "reference_resolved": true
+        },
+        {
+          "pointer": "/parallel_diagnostic_costs",
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\K3_paired_gate_diagnostic_costs_01.json",
+          "expected_sha256": "22118030edc52f4b6ee1f33606bec0c9f6149f9b4acfb7b0ad9bc1c156ed8764",
           "file_exists": true,
           "payload_rehashed_here": false,
           "reference_resolved": true
