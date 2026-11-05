@@ -1,0 +1,30 @@
+{
+  "schema": "prospective_existing_bank_diagnostic_v33",
+  "recorded_at": "2026-11-05T01:02:56.641178+00:00",
+  "status": "registered_before_envelope_recount",
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_goal33_observed_choice_envelope.py",
+    "sha256": "22706ebdfa7e2237343baedd0717097eebaccc01fc35b6380da74da407756bf9"
+  },
+  "objective": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_AX_NATIVE_OBJECTIVE_20261105_02.json",
+    "sha256": "d6394ef2979f2e3a6a8010eacf6b1b47f28721c2b5a6f7921f72b9c2bb110520"
+  },
+  "states": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_03\\Ax_feedback\\3class\\state.json",
+      "sha256": "e9040034cb278b216db693d3e461b785a0bdfe248afe97fca0a347bfec4397a3"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_03\\Ax_feedback\\4class\\state.json",
+      "sha256": "517816a434a44de19d6dca127a6fd9a12ae971f2cda7706e09d8f11ab7b92bf9"
+    }
+  },
+  "expected_points_per_task": 12,
+  "trigger": "Two successive comparable Ax rounds have less than5percent gain. Inspect the measured choice bottleneck before further automatic scientific proposals.",
+  "scope": "OwnTRAIN source0 only. All native-control-eligible actual R1 points; same-target response ranges and an explicitly unrealizable cell-wise oracle. No new fitting or choice of a new model/setting.",
+  "held_outcomes_used": false,
+  "scientific_failure_is_not_a_retry": true,
+  "closed_negative_branches_not_repeated": true,
+  "goal_complete": false
+}
