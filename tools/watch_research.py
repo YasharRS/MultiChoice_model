@@ -24,7 +24,7 @@ def _small_json(path):
     except (OSError,ValueError,TypeError):return {}
 
 
-def shared_coupling_view(job,folder,run):
+def shared_coupling_view(job,folder,run,root=ROOT):
     """Keep the new three-dimensional family separate from old intrinsic BO."""
     controller=None
     saved=_small_json(folder/'class_shared_coupling_native_controller.json')
@@ -47,8 +47,12 @@ def shared_coupling_view(job,folder,run):
             statistics[task]=dict(observations=len(observed),infeasible=sum(r['status']=='measured_infeasible' for r in observed),
                 best_feasible_J=min(feasible) if feasible else None,
                 pending_trials=[r['trial_index'] for r in state.get('records',[]) if r.get('status')=='pending'])
-    return dict(run_id=run,controller=controller,host={},statistics=statistics,
-        stage='Goal33: bounded class-shared transfer, fixed best Wang parameters | Ax/BoTorch | source_0 TRAIN R1; human fit NOT ACCEPTED')
+    stage='Goal33: bounded class-shared transfer, fixed best Wang parameters | Ax/BoTorch | source_0 TRAIN R1; human fit NOT ACCEPTED'
+    continued=_small_json(Path(root)/'research/GOAL_EXECUTION_20261105_v34.json')
+    if (continued.get('schema')=='goal34_prioritized_execution' and continued.get('status')=='active_unachieved'
+            and continued.get('current_run_id')==run):
+        stage='Goal34: improve class-shared connector + Wang; separate human-error thresholds | current Goal33 native wave / source_0 TRAIN R1; human fit NOT ACCEPTED'
+    return dict(run_id=run,controller=controller,host={},statistics=statistics,stage=stage)
 
 
 def goal33_view(entries,root=ROOT):
@@ -58,7 +62,7 @@ def goal33_view(entries,root=ROOT):
     newest=max(current,key=lambda e:e.get('stamp',''));job=newest['job']
     run=job.get('run_id',newest['state_path'].parent.name);folder=newest['state_path'].parent
     if job.get('class_shared_coupling_v33') is True:
-        return shared_coupling_view(job,folder,run)
+        return shared_coupling_view(job,folder,run,root)
     saved=_small_json(folder/'goal33_ax_native_controller.json');controller=None
     if saved.get('schema')=='finite_goal33_Ax_native_controller_v1':
         controller=dict(saved,dashboard_goal33_scope=True)
