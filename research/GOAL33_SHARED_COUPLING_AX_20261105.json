@@ -1,0 +1,56 @@
+{
+  "schema": "registered_fresh_three_dimensional_shared_coupling_Ax_v33",
+  "recorded_at": "2026-11-05T03:25:04.169609+00:00",
+  "status": "registered_before_initialization_and_requests",
+  "objective": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_SHARED_COUPLING_OBJECTIVE_20261105.json",
+    "sha256": "4c4740870228b71ac1d0e7b6f43309d525d854f62c16ae9b1628ab07451a0362"
+  },
+  "input_runtime_proof": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_runtime_offline_preflight_01.json",
+    "sha256": "e55cea924b6153da8f969d8824f2bf1613cdc7c1e6fc4af0342e9bb73958a9f3"
+  },
+  "source_sha256": {
+    "behavioral/research/class_shared_coupling_ax.py": "534d8299cc5bf919586c558ba85121749d076d8d3feefc80eb88500283964adc",
+    "tools/run_class_shared_coupling_ax.py": "bfa948eec43f2b113f98c1ab0b71e43ea9552a28d3c7f40e39fe03d759768eb1"
+  },
+  "parameter_order": [
+    "mix",
+    "gain",
+    "temporal_tilt"
+  ],
+  "bounds": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.5,
+      1.25
+    ],
+    [
+      -0.5,
+      0.5
+    ]
+  ],
+  "config": {
+    "seed": 0,
+    "minimum_model_observations": 4,
+    "minimum_unit_distance": 0.05,
+    "acquisition_num_restarts": 5,
+    "acquisition_raw_samples": 128,
+    "acquisition_maxiter": 100,
+    "noise_policy": "unknown_R1_SEM_inferred_not_zero",
+    "maximum_parallel_candidates": 3
+  },
+  "initialization": "One independently replayed exact-identity cached actual parent per task, then three nonduplicate rank-increasing Ax Sobol requests across the bounded three-dimensional input family. No other old points imported; no duplicate center simulation.",
+  "subsequent_selection": "After at least4 actual finite measured points and rank3, Ax-BoTorch qLogNEI under unchanged five constraints; every proposal must run full native Wang. Unknown R1 SEM remains None, not zero.",
+  "max_parallel_requests_per_task": 3,
+  "max_local_fit_processes": 2,
+  "threads_per_process": 1,
+  "new_remote_submissions": 0,
+  "new_native_paths": 0,
+  "new_human_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
