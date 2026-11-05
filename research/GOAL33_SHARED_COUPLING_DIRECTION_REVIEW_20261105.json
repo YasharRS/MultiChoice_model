@@ -1,0 +1,64 @@
+{
+  "schema": "sealed_class_shared_coupling_proposal_direction_review_v33",
+  "recorded_at": "2026-11-05T02:29:45.859212+00:00",
+  "status": "verified_TRAIN_proposal_directions_not_native_fits",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_SHARED_COUPLING_DIRECTION_20261105.json",
+    "sha256": "008a6757e6c3a00c3b5728d0f2b809dc048a357e143be788d1c93fb602446aa6"
+  },
+  "manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_directions_01\\manifest.json",
+    "sha256": "355b1163c393fb9b801378d42492dacb3dce39ea400437bec82f7846337aba9a"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_directions_independent_01.json",
+    "sha256": "bfce9b53e3926a6ec9d589ccae9d32b2a2ce45d26dc03fe9e0c7289fe2f57865"
+  },
+  "tasks": {
+    "3class": {
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_directions_01\\3class\\proposal_direction.json",
+        "sha256": "f31c84522fd8bf7e84875be963987f2ae5e3a2512c341a833199d27223402439"
+      },
+      "actual_human_TRAIN_rows": 8400,
+      "actual_native_TRAIN_paths": 420,
+      "independent_objective": 0.010318386252277335,
+      "independent_identity_objective": 0.03455782312925189,
+      "KKT_inf": 8.140689694308839e-08,
+      "primal_inf": 0.0,
+      "portable_only_learned_weights": true,
+      "positive_definite_regularization_rho": 0.01,
+      "model_fit_or_improvement_established": false
+    },
+    "4class": {
+      "result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_directions_01\\4class\\proposal_direction.json",
+        "sha256": "f9553dd9c75f738731d40b060fc178564677f0d53d8c36585cddaa95a0b1469c"
+      },
+      "actual_human_TRAIN_rows": 11200,
+      "actual_native_TRAIN_paths": 560,
+      "independent_objective": 0.010137845472705284,
+      "independent_identity_objective": 0.028469068877551316,
+      "KKT_inf": 8.283110163845482e-08,
+      "primal_inf": 0.0,
+      "portable_only_learned_weights": true,
+      "positive_definite_regularization_rho": 0.01,
+      "model_fit_or_improvement_established": false
+    }
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_tests_01.log",
+    "sha256": "33dd740a7eb71d143317796fd951d387a938794d09512b27cc334692325b3ce4"
+  },
+  "scoped_tests_passed": 5,
+  "next_step": "Prepare a separate explicitly human-TRAIN-supervised coupling capsule and three-parameter native plan. Verify exact identity input/parent anchor, nonnegativity, static scale, ordered time/zero/Hz/slots and source privacy before any new submission. Then seed a fresh actual-native BO history using cached exact identity reference plus nonduplicate initial points on six accounts. No real new coupling fit result exists yet.",
+  "formula": "Eprime_t = gain*(1+tilt*z_t)*E_parent_t*(I+mix*smax*(C-I)), all shared across images/classes/noise except learned class connections. Existing parent contrast is incorporated exactly once; parent clean-TRAIN q95 unchanged.",
+  "model_complexity": "6/12 static matrix degrees of freedom learned from human TRAIN plus3 prospective common native-fit settings; not a claim that the total model has only3parameters.",
+  "biological_scope": "Frozen R-STDP SNN and native full Wang. Coupling proposal is supervised external numerical regression, not local STDP/R-STDP.",
+  "portable_privacy": "The two NPZ payloads contain only C_direction and maximum_direction_strength. Human/native target matrices remain in local audit reports and must never be packaged.",
+  "new_native_jobs_submitted": 0,
+  "new_neural_paths": 0,
+  "new_human_fit_improvement_established": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

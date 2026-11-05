@@ -1,0 +1,85 @@
+{
+  "schema": "registered_limited_class_shared_connector_preparation_v33",
+  "recorded_at": "2026-11-05T02:21:55.163711+00:00",
+  "status": "registered_before_direction_learning",
+  "trigger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_NATIVE_WAVE_04_REVIEW_20261105.json",
+    "sha256": "3fa5d6cfc40a8befad8eed5ba55d0ed5ac1d3e25d8fe0c375a1b856636c13802"
+  },
+  "parents": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t11\\result.json",
+      "sha256": "9f1f0f51ffe4d8e0a0d195acd11fbba4de1e468d11d4cedf3b2656a6d9eaf7d9"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\initial_objectives\\4class\\p0\\result.json",
+      "sha256": "b85b932696551fe0100d3bd1621fe4d621bd436222232ee96715ffe74cbf0de4"
+    }
+  },
+  "objective": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_AX_NATIVE_OBJECTIVE_20261105_02.json",
+    "sha256": "d6394ef2979f2e3a6a8010eacf6b1b47f28721c2b5a6f7921f72b9c2bb110520"
+  },
+  "initial_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal32-six-intrinsic-initial-20261104t210000z\\jobs_manifest.json",
+    "sha256": "7214e2ba0f6dfac43854fdd1192601fa70abf10d91c4e5d34438dda299457d47"
+  },
+  "initial_work": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal32-six-intrinsic-initial-20261104t210000z",
+  "source_sha256": {
+    "behavioral/research/goal33_shared_coupling.py": "a46973daa7fb3f03f55b02dc4166d0bd84d6237cf0feeb3f1762f54bccddafbe",
+    "tools/prepare_goal33_shared_coupling.py": "7dd4ee7b388d07869ba08aebb7bc629027248f35a0d98f0d5d6659e1dc25ce6d"
+  },
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_tests_01.log",
+    "sha256": "33dd740a7eb71d143317796fd951d387a938794d09512b27cc334692325b3ce4"
+  },
+  "rho": 0.01,
+  "diagonal_floor": 0.5,
+  "proposal_direction_objective": "min ||M_native_TRAIN C-H_human_TRAIN||_F^2/G +.01||C-I||_F^2; C>=0,row sums1,diag>=.5. This is a proposal surrogate, never a claim that changing input produces M_native C.",
+  "direction_acceptance": "SLSQP success, finite/no-worse objective, primal_inf<=1e-9 and KKT_inf<=1e-5 fixed before data. Invalid attempts preserved; no acceptance relaxation.",
+  "future_family": "Eprime_t = gain*(1+temporal_tilt*z_t)*E_parent_t*[I+mix*maximum_strength*(C-I)]. z=linspace(-1,1,30). E_parent includes exact existing contrast. One shared C per task/context; no image-specific connections, bias/intercept or response probabilities as input.",
+  "maximum_strength": "min(4,min_i .5/(1-Cii)) on nonidentity rows; all effective diagonals>=.5.",
+  "future_parameter_order": [
+    "mix",
+    "gain",
+    "temporal_tilt"
+  ],
+  "future_parameter_bounds": [
+    [
+      0,
+      1
+    ],
+    [
+      0.5,
+      1.25
+    ],
+    [
+      -0.5,
+      0.5
+    ]
+  ],
+  "identity_parameters": [
+    0,
+    1,
+    0
+  ],
+  "future_selection": "Actual full2000-neuron Wang J and original separate guards, ownTRAIN source0 only, new identity/history distinct from old six-dimensional fixed-head data. Fixed best parent intrinsic parameters and readout initially. No further GPU job until independent weights/input/source/clock/Hz/storage/quota preflight.",
+  "supervision": "Human TRAIN supervision of a static class-shared transfer direction; external numerical learning, not local STDP or R-STDP. The sensory SNN and parent heads stay frozen.",
+  "old_negative_context": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\POST_RELU_CLASS_MIX_NATIVE_RESULT_20261103_v29.json",
+      "sha256": "0b5df2b9c2bd508f48260e1256305e4aee54262aeaf20b5768577fccb8429322"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_AWARE_COUPLING_REVIEW_20261103_v29.json",
+      "sha256": "dc832db42166e673b172000770b08c52986fccc8dda4d8a08af0dfe3216903c1"
+    }
+  ],
+  "difference_from_prior": "Existing evidence-fraction/MSE proxy winners and full matrices were scientifically negative. Here only a small regularized direction is learned from actual frozen-parent native TRAIN responses; its continuous settings are NOT selected by a probability decoder. Every accepted improvement must come from actual Wang output.",
+  "portable_scope": "Only learned C and its fixed scale plus model/stimulus metadata may upload. Raw humans and aggregate human target counts stay local; a new explicit human-supervised capsule must retain original visual-only guards.",
+  "held_outcomes_used": false,
+  "raw_human_upload": false,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
