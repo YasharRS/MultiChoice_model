@@ -1,4 +1,4 @@
-"""Read-only four-account view for one iterative fitting round."""
+"""Read-only account view for one iterative fitting round."""
 from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
@@ -11,6 +11,29 @@ from tools.watch_kaggle_vision import poll_one,SnapshotMemory,safe_message
 ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 GOAL32_DATA_PHASE='six_intrinsic_full_noisy_native_objective_R1'
+
+def repeat_compare_job(job):
+    return job.get('incumbent_repeat_compare_v34') is True
+
+
+def repeat_compare_view(entries):
+    """Current fixed-case sampling confirmation; historical Ax state is unrelated."""
+    current=[e for e in entries if repeat_compare_job(e['job'])]
+    if not current:return None
+    newest=max(current,key=lambda e:e.get('stamp',''))
+    run=newest['job'].get('run_id',newest['state_path'].parent.name)
+    same=[e for e in current if e['job'].get('run_id')==run]
+    saved=_small_json(newest['state_path'].parent/'incumbent_repeat_compare_native_controller.json')
+    path=saved.get('jobs_manifest',{}).get('path')
+    owned=bool(path and Path(path).parent.name==run)
+    controller=(dict(saved,dashboard_goal34_repeat_compare_scope=True) if owned and
+        saved.get('schema')=='finite_goal34_incumbent_repeat_compare_native_controller_v34' else None)
+    paths=sum(e['job']['native_plan']['coverage']['native_data_paths'] for e in same)
+    coverage=newest['job']['native_plan']['coverage']
+    cached=coverage.get('reused_R0_paths_per_condition',720)*coverage.get('native_conditions_per_image',2)
+    return dict(run_id=run,controller=controller,jobs=len(same),new_native_paths=paths,
+        cached_R0_paths=cached,planned_R3_paths=cached+paths,
+        stage=f'Goal34: paired K4 a1 vs a1.5, fixed models | {len(same)} notebooks / {paths} NEW paths + {cached} cached R0 = {cached+paths} planned R3 paths | source_0 TRAIN choices only; human fit NOT ACCEPTED')
 
 def precision_job(job):
     return job.get('incumbent_precision_v34') is True
@@ -115,6 +138,7 @@ def goal32_job(job):
 
 
 def current_wang_bo(job):
+    if repeat_compare_job(job):return True
     if precision_job(job):return True
     if goal33_job(job):return True
     if goal32_job(job):return True
@@ -208,6 +232,8 @@ def explicit_entries(jobs_path,state_path,round_id):
     entries=[]
     for job in manifest['jobs']:
         saved=state.get('jobs',{}).get(job['job'],{})
+        if not saved and repeat_compare_job(job):
+            saved=dict(ref=job['kernel_slug'],version_number=None,status='NOT_SUBMITTED')
         version=saved.get('version_number')
         if (saved.get('ref')!=job['kernel_slug']
                 or not(version is None or type(version) is int and version==1)):
@@ -639,6 +665,25 @@ def enrich(row,entry,now):
                 row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
         if row.get('status')=='COMPLETE':
             row['stage_line']='Native R1 ended; preserve every published file and independently verify spikes/input before ownTRAIN scoring; human fit NOT ACCEPTED'
+    if repeat_compare_job(entry['job']):
+        job=entry['job'];plan=job['native_plan'];repeat=plan['additional_repeat']
+        paths=plan['coverage']['native_data_paths']
+        row['stage_line']=row.get('stage_line','Native measurement pending').replace('s left','s platform session limit remaining')
+        row['role']=(f"4-choice Goal34 paired confirmation | repeat {repeat}: a1 vs a1.5, fixed parameters | "
+            f"{paths} NEW paths / {len(plan['batches'])} batches; full2000 neurons / two GPUs; source_0 TRAIN choices only; human fit NOT ACCEPTED")
+        phase=row.get('progress',{}).get('phase')
+        if row.get('version') is None:
+            row['stage_line']='Prepared locally; exactv1 submission and actual GPU measurement pending'
+        elif phase=='parallel_gpu_validation_and_compile':
+            row['stage_line']='CPU/CUDA validation and compilation; canonical image batches not started'
+        elif phase=='goal34_K4t5_paired_precision_additional_repeat_images':
+            history=[dict(p,phase='full_repeated_evaluation') for p in row.get('progress_history',[])
+                if p.get('phase')=='goal34_K4t5_paired_precision_additional_repeat_images']
+            eta=measured_batch_eta(history,now)
+            if row.get('status')=='RUNNING' and eta:
+                row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
+        if row.get('status')=='COMPLETE':
+            row['stage_line']='Exactv1 notebook ended; preserve and independently verify NEW paths, then review paired R3 union; human fit NOT ACCEPTED'
     gpu=row.get('gpu');fresh=False
     if gpu and row.get('status')=='RUNNING':
         try:fresh=0<=(now-datetime.fromisoformat(gpu['measured_at'].replace('Z','+00:00'))).total_seconds()<=90
@@ -1501,6 +1546,11 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
         ordered.extend(matches or [dict(account=account,job=account+'-idle',version=None,status='IDLE',role='No job assigned',
             stage_line='No job assigned in this round',job_spec=dict(gpu_required=False),gpu_fresh=False,url='')])
     rows=ordered
+    current_compare=repeat_compare_view(entries)
+    if current_compare:
+        return dict(round_id=round_id,related_rounds=linked,rows=rows,local=[],updated_at=now,
+            controller=current_compare['controller'],active_goal_stage=current_compare['stage'],
+            goal34_repeat_compare=current_compare)
     current_precision=precision_view(entries)
     if current_precision:
         return dict(round_id=round_id,related_rounds=linked,rows=rows,local=[],updated_at=now,
@@ -1677,6 +1727,14 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
 
 
 def controller_label(value):
+    if value.get('dashboard_goal34_repeat_compare_scope'):
+        return 'Goal34 paired R3: '+dict(
+            monitoring_exact_versions='monitoring exact versions and preserving outputs',
+            native_running='running fixed a1/a1.5 circuits; preserving outputs',
+            preserving='backing up terminal published files',
+            awaiting_registered_repeat_confirmation_review='new native paths verified; paired R3 union review pending',
+            cause_review_before_new_attempt='failed exact version preserved; cause review required',
+            controller_stopped='local controller needs cause review').get(value.get('phase'),str(value.get('phase','waiting')))
     if value.get('dashboard_goal34_precision_scope'):
         return 'Goal34 native precision: '+dict(
             monitoring_exact_versions='monitoring exact versions and preserving outputs',
@@ -1775,14 +1833,21 @@ def local_label(progress):
 
 def dashboard_context(value,root=ROOT):
     from tools.research_dashboard import attach_context,artifact_categories
-    if not value.get('goal34_precision'):return attach_context(value,root)
-    result=dict(value);context=dict(focus_run_id=value['goal34_precision']['run_id'],
-        fit_report={},fit_report_kind='Goal34_precision_pending',report_is_previous_stage=False,
+    compare=value.get('goal34_repeat_compare');precision=value.get('goal34_precision')
+    if not compare and not precision:return attach_context(value,root)
+    scope=compare or precision;predicate=repeat_compare_job if compare else precision_job
+    kind='Goal34_paired_R3_choice_confirmation' if compare else 'Goal34_precision_pending'
+    name='Goal34 fixed a1/a1.5 paired R3 choice confirmation' if compare else 'Goal34 frozen incumbent / mean-matched sensory variance'
+    result=dict(value)
+    if compare:
+        result.pop('goal33',None);result.pop('goal34_precision',None)
+    context=dict(focus_run_id=scope['run_id'],
+        fit_report={},fit_report_kind=kind,report_is_previous_stage=False,
         result_directory=None,backup_directory=None,history=[],research_stage=dict(
-            name='Goal34 frozen incumbent / mean-matched sensory variance',
+            name=name,
             visual_status='complete_verified',human_goal_complete=False))
     for row in result['rows']:
-        if not precision_job(row.get('job_spec',{})):continue
+        if not predicate(row.get('job_spec',{})):continue
         context['history'].append(dict(account=row['account'],ref=row['job_spec']['kernel_slug'],
             version=row.get('version'),status=row.get('status')))
         folder=Path(row['state_directory']);context['backup_directory']=str(folder)

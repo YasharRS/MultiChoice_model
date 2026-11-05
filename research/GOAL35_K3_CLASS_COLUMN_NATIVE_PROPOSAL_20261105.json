@@ -1,0 +1,394 @@
+{
+  "schema": "prospective_goal35_K3_class_column_native_credit_spec_v1",
+  "recorded_at": "2026-11-05T09:43:26.886810+00:00",
+  "status": "prospective_spec_not_implemented_or_submitted",
+  "authority": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261105_v35.json",
+    "sha256": "d4ce94d9c9748b5f81116f3399dc3a6b0f8a68af85b2d32d658a11b1218965e0",
+    "bytes": 14652
+  },
+  "priority": 2,
+  "scientific_question": "Can a small class-shared diagonal change in the current actual Wang sensory drive improve human response matching without changing the frozen SNN, temporal representation, current t11 intrinsic parameters, or observation freedom?",
+  "rationale": {
+    "current_scope": "Original source_0 ownTRAIN:420 noisy images,84 sources,8400 observations from20 people; no original outer-held human outcomes.",
+    "current_problem": "Native t11 accuracy69.05% versus human57.51%; choiceJSD .0253543 and accuracyMAE .121310 exceed original margins .0155410/.0892917. Current TRAIN meanDT/RT/confidence errors already fall below their original margins. More observer freedom alone does not repair choice.",
+    "candidate_specificity": "Two DoF independently move relative class drive in a small neighborhood and measure their ACTUAL native effect. The failed v33 family used one fixed row-stochastic response-mixing direction plus global gain/temporal tilt; this is not the same direction or a relabeling.",
+    "hypothesis_uncertainty": "Small constant column gains may only exchange class biases and fail to correct noise-dependent overprecision. Local native sensitivity, not CPU response ratios, determines whether continuation is justified.",
+    "closed_controls": "Do not rerun closed lower contrast/compression/global gain/noise/intrinsic grids, old rank1 residual directions or weak-drive OFF35. Old population common-gain studies used head80dac/default intrinsics, but conceptual overlap and their bias/omission failures remain relevant negative evidence."
+  },
+  "frozen_identity": {
+    "task": "3class",
+    "context": "source_0",
+    "head_sha256": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591",
+    "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+    "TRAIN_signature": "c7a195f91c4bb112ed11280be60c8cbda40eaffb62c1cc2a8e6d403e74f8477d",
+    "visual_q95": 1.0730018794008156,
+    "classes": [
+      "cow",
+      "dog",
+      "horse"
+    ],
+    "gain": 16,
+    "contrast": 0.25,
+    "circuit": {
+      "w_plus": 1.6,
+      "inhibition_scale": 1.0,
+      "tau_nmda_ms": 100.64713821411132,
+      "background_scale": 0.9996754301786422,
+      "selective_recurrence_scale": 1.0,
+      "excitatory_tau_ms": 19.486701097488403,
+      "nmda_conductance_scale": 0.9953058230876922,
+      "inhibitory_tau_ms": 10.026269855499267,
+      "ampa_decay_ms": 2.0,
+      "gaba_decay_ms": 4.886333732604981,
+      "sensory_event_scale": 1.0,
+      "w_minus": 0.8941176470588235,
+      "effective_w_plus": 1.6,
+      "effective_w_minus": 0.8941176470588235
+    },
+    "input_on_ms": 50,
+    "input_off_ms": 1050,
+    "simulation_ms": 3000,
+    "native_repeats": "Pilot target R3; existing t11 is R1 only, with exact-repeat reuse conditional on proof"
+  },
+  "model": {
+    "case": "human_TRAIN_class_column_native_v35",
+    "formula": "e_parent=.25*e_raw+.75*mean_class(e_raw); e_new[i,b,k]=exp(u_k)*e_parent[i,b,k]; lambda_new=(40*16/q95)*e_new.",
+    "free_parameters": [
+      "u_cow",
+      "u_dog"
+    ],
+    "dependent_parameter": "u_horse=-u_cow-u_dog",
+    "order": [
+      "cow",
+      "dog",
+      "horse"
+    ],
+    "bounds": {
+      "abs_each_log_multiplier_max": 0.09531017980432493,
+      "multiplier_range": [
+        0.9090909090909091,
+        1.1
+      ],
+      "parameter_constraints": [
+        "u_cow+u_dog<=log(1.10)",
+        "-u_cow-u_dog<=log(1.10)"
+      ]
+    },
+    "geometric_mean_multiplier": 1.0,
+    "scale_anchor": "Exact fixed clean-visual-TRAIN q95=1.0730018794008156; do not recompute after a human-trained multiplier.",
+    "regularizer": {
+      "formula": "penalty=.01*mean_k((u_k/log(1.10))**2)",
+      "coefficient": 0.01,
+      "role": "Identity-centered trust-region penalty for proposal/ranking. Raw unpenalized J and every separate guard must also improve; regularization cannot create a valid fit."
+    },
+    "properties": [
+      "Same three positive multipliers for every image, temporal bin and noise; no image-specific weights or noise labels as model inputs.",
+      "Class geometric mean is fixed; each image total drive may change. No image-specific total normalization or clipping.",
+      "No intercept; zero parent evidence gives exact zero added sensory drive.",
+      "All30bins, their order and original source/noise/class indices preserved; transform is causal and pointwise.",
+      "Human supervision is explicitly declared; this new numerical connector learning is not STDP/R-STDP.",
+      "Input remains raw nonnegative spike-derived evidence/rates in Hz, never normalized CPU class probabilities."
+    ]
+  },
+  "data_and_selection": {
+    "outer_context": "Original protocol_01 source_0 only; original420-image ownTRAIN signature fixed in identity.",
+    "pilot_sources_per_class": 10,
+    "pilot_images": 150,
+    "pilot_human_observations": 3000,
+    "pilot_source_rule": "Within each class, rank eligible original source_0 TRAIN source_id by SHA256(\"goal35-k3-column-pilot-v1|seed=0|\"+class_name+\"|\"+source_id); select first10. Bind exact IDs/imageindices/table hash before any new native run or inspecting pilot residual scores. Include all5noise versions .68/.74/.80/.86/.92.",
+    "five_inner_source_blocks": "Within each selected class, distribute deterministic ranked sources round-robin to five blocks (two sources/class/block); each has30images/600humanrows. Every noise version of one source stays together. No subject/image outcome sorting.",
+    "conditional_validity": "The frozen9506head already saw all its source_0 human TRAIN. These five blocks assess native-intervention stability conditional on that head; they are not unbiased end-to-end validation or a new independent cohort.",
+    "human_local_only": true,
+    "gpu_payload": "Frozen feature/evidence arrays, learned multipliers, image/source/noise identity and neural schedules only. No raw participant rows, response-count targets or subject IDs.",
+    "zero_missing_policy": "Retain all records and original validity flags. Ties/timeouts remain separate model outcomes and choice errors; never fabricate a decision/DT/RT/confidence."
+  },
+  "initial_native_design": {
+    "points": [
+      {
+        "name": "center",
+        "u_cow": 0,
+        "u_dog": 0,
+        "u_horse": 0,
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "name": "cow_plus_horse_minus",
+        "u_cow": 0.04879016416943204,
+        "u_dog": 0,
+        "u_horse": -0.04879016416943204,
+        "multipliers": [
+          1.05,
+          1.0,
+          0.9523809523809523
+        ]
+      },
+      {
+        "name": "cow_minus_horse_plus",
+        "u_cow": -0.04879016416943204,
+        "u_dog": 0,
+        "u_horse": 0.04879016416943204,
+        "multipliers": [
+          0.9523809523809523,
+          1.0,
+          1.05
+        ]
+      },
+      {
+        "name": "dog_plus_horse_minus",
+        "u_cow": 0,
+        "u_dog": 0.04879016416943204,
+        "u_horse": -0.04879016416943204,
+        "multipliers": [
+          1.0,
+          1.05,
+          0.9523809523809523
+        ]
+      },
+      {
+        "name": "dog_minus_horse_plus",
+        "u_cow": 0,
+        "u_dog": -0.04879016416943204,
+        "u_horse": 0.04879016416943204,
+        "multipliers": [
+          1.0,
+          0.9523809523809523,
+          1.05
+        ]
+      }
+    ],
+    "finite_difference_log_step": 0.04879016416943204,
+    "fidelity": "Exactly3 ACTUAL independent native repeats/image/point; all same presented noisy image subset, complete2000neuron circuit and20independent replicas/device.",
+    "logical_image_paths": 2250,
+    "cached_center_reuse": "At most150 center repeat0 paths may be reused from sealed exact t11 bank, ONLY after new-adapter neutral-input bitwise/raster anchor and full physical seed/slot/clock/parameter compatibility are independently verified. Otherwise execute them as new and charge; never call anchors extra neural repetitions.",
+    "minimum_new_image_paths_if_reuse_valid": 2100,
+    "new_image_paths_if_no_reuse": 2250,
+    "streams": "Bind complete repeat-index/native-seed/original-slot table before submission. Repeat0 uses original physical seed2026110201 and original image-slot mapping; repeat1/2 use the existing registered independent-repeat allocator with distinct physical streams/slots. Every competing point uses the identical repeat seed/slot for the same image; slot padding explicitly marked. Do not compact pilot images into different old slots or count technical replays as data.",
+    "technical_gates": [
+      "Real CUDA/nvcc and actual per-device CPU-CUDA fixtures, including t11 values and unchanged neuron dynamics.",
+      "Unchanged visual/default anchor plus exact current t11 parent input/count/raster anchor at u=0.",
+      "Two physical-device IDs, serial/concurrent cross-device equality and real overlap; no CPU fallback.",
+      "Explicit no-stimulus/equal/rotating nominal controls test fixed circuit and bypass learned image multipliers; image-driven center/nonzero intervention replay tests the adapter.",
+      "Finite/Hz/Bernoulli domain for every transformed input; p=lambda*dt/1000<=1 before execution; reject outside-domain values without clipping.",
+      "Every candidate/image/repeat exactly once, noise5 coverage/source alignment/padding and independent replicas validated."
+    ]
+  },
+  "objective_and_credit": {
+    "fixed_human_scales": "Reuse original200-bootstrap source_0 TRAIN human-human margins from bound protocol/objective. No new bootstrap scale or tolerance chosen from these outcomes.",
+    "unpenalized_J": "J=(.5*(choiceJSD/mJSD+accuracyMAE/mAcc)+.5*(meanDTMAE/mDT+meanRTMAE/mRT)+meanCMAE/mC)/3",
+    "proposal_score": "J_reg=J+.01*mean((u/log(1.10))**2); all finite actual J values, constraints and unresolved sampling noise are recorded. Infeasible points stay measured but cannot win.",
+    "choice_guards": [
+      "choice_jsd",
+      "accuracy_mae",
+      "max_response_bias",
+      "tie_fraction",
+      "timeout_fraction"
+    ],
+    "nonworse_tolerance": 1e-12,
+    "baseline": "Fresh matched pilot centerR3 under the identical source subset, repeat/slot streams and observer freedom. Do not compare subsetR3 to full420/R1 parentJ as though equal fidelity.",
+    "original_reference": "Retain historical original-reference records separately. Use only truly matching fidelity/identity paths in a formal guard; do not silently treat originalR1 or old-headR3 as a matched current pilotR3 control. A full-family promotion still needs original fair-reference controls.",
+    "native_credit": "For each original class/noise cell, estimate central plus/minus changes in actual response fractions (including tie/timeout), accuracy and aggregate objective. This local noisy Jacobian is a proposal tool, not a differentiable Wang simulation or a new result. A model proposed from it must be executed and remeasured.",
+    "stability": "Recompute unchanged native choice guards on five fixed inner source blocks. Pilot continuation requires at least one actual nonzero setting or locally predicted bounded update with >=1% choice-component reduction and >=3/5 block wins; measured nonzero candidates must pass all aggregate five choice guards. Predictions alone never qualify an incumbent.",
+    "observer_contract": "Use exactly the bound time-observation family and K3 primaryM1 confidence family on the SAME pilot TRAIN data for candidate/center, same bounds/watchdogs/solver-convergence checks. Calibration is local, max2single-thread processes. No new confidence family, ordinal bin selection, histogram rescue or changed margin. Save all invalid/no-decision results.",
+    "failure_reporting": "If controls fail technically, preserve/fix demonstrated cause under standing authorization. If native responses/guards fail scientifically, close or redirect; do not label as technical retry."
+  },
+  "bounded_BO": {
+    "implementation": "Separate Ax/BoTorch experiment over2log-gain parameters with two linear constraints; noise-aware Matérn GP/constrained qNEI or the existing validated constrained acquisition. The new capsule/head/scale/circuit/objective/fidelity identity starts a separate history.",
+    "history": "Only this exact family actual native pilotR3 observations enter the GP; current t11 center may anchor neutral identity but old head/gain-mixture/class-mix/intrinsic histories are not exchangeable BO training observations.",
+    "initial_design": "The5central-difference points above; not a Cartesian grid.",
+    "adaptive_cap": 4,
+    "max_outstanding_batch": 2,
+    "continuation_gate": "No adaptive ask before the actual initial-bank verification and native-credit/stability gate. Freeze each request source hash/point before submission; reconcile active/ambiguous jobs and never duplicate.",
+    "acquisition": "Fit objective and separate choice constraints from actual native measurements. Use paired-repeat uncertainty; do not set unresolved measurement noise to0 or feed fantasy/acquisition predictions as observed performance.",
+    "stopping": [
+      "Stop after the initial bank if no stable bounded direction meets the prospective continuation gate.",
+      "At most4genuinely adaptive points at the same pilotR3 fidelity; no trust-radius expansion in this registration.",
+      "Two consecutive technically valid adaptive asks with <5% best choice-feasible unpenalizedJ gain over their fixed starting incumbent trigger bottleneck review and close this unchanged family.",
+      "Finite-difference directions that conflict across source/noise blocks or require leaving the trust region do not justify a denser grid."
+    ],
+    "selection": "Choose only an actually measured feasible point. Compare unpenalizedJ first; ties within.001J favor smaller loggain norm then lexicographic(u_cow,u_dog). No held outcomes enter ties or proposals."
+  },
+  "escalation": {
+    "trigger": "An actual feasible pilot winner, original guard integrity and useful measured/stable improvement; source0 pilot result is still not full human-fit acceptance.",
+    "first_full_TRAIN": "Freeze one winner and evaluate all420original ownTRAIN noisy images at pairedR3 versus center, reusing only byte-bound matching pilot paths. Estimate full-TRAIN native choices and matched observers; same5guards and original margin thresholds remain.",
+    "coverage": "Full420R3 is1260logical paths per identity. If pilot450paths/identity are reusable, candidate complement810paths; center complement may need540new paths if existing full420 centerR1 plus pilot repeat1/2 are exact-compatible, otherwise up to810. These are path estimates, not booked work or costs.",
+    "no_silent_generalization": "The source_0-trained multipliers are one context identity. Before final pipeline claims, fit/select each remaining original source/subject context only from its ownTRAIN and account for its own existing parent head. Do not use source_0 weights as if they were independently fitted to all10contexts.",
+    "final": "Only after full original fold/control acceptance lock one task identity, >=10actual native repeats for all540noisy stimuli, and same-cohort all20-group refit. No new pilot/foldhead is finalR10 or an accepted human fit."
+  },
+  "implementation_recommendation": {
+    "strategy": "Add a new typed capsule and native-plan/collector contract. Delegate frozen parent guards; reuse unchanged model stepping, runtime parameter transport, saving and physical proof utilities. The existingv33 full540/R1 contract must remain immutable and must not be weakened/relabelled for subsetR3.",
+    "minimum_new_components": [
+      {
+        "path": "bridge/class_column_capsule.py",
+        "purpose": "Explicit human-TRAIN supervision, exact9506parent manifest/hash/t11/q95, diagonal transfer/hash/domain; u=0 matches parent byte-exactly; controls bypass the image transform explicitly."
+      },
+      {
+        "path": "behavioral/research/class_column_native_plan.py",
+        "purpose": "Prospective deterministic150-image source masks, multipliers, R3streams/originalslot allocations, raw/parent anchors and canonical new/technical counts."
+      },
+      {
+        "path": "behavioral/research/class_column_native_gpu.py",
+        "purpose": "Thin sibling executor using existing protected kinetic build, run_verified_argument_transport, physical_device/worker_environment/count validation and preservedsave logic; no change to numerical Wang equations. No runtime monkeypatch of frozen imported globals."
+      },
+      {
+        "path": "tools/prepare_class_column_native.py",
+        "purpose": "Bind exact new source capsule/design/quotas/storage and literal source bundle; use existing isolated launcher and unique controller/download infrastructure."
+      },
+      {
+        "path": "tools/collect_class_column_native.py",
+        "purpose": "Independent per-candidate/subset/repeat/Hz/input reconstruction and all original native-control/raster proofs; reject missing/duplicate/mismatched paths."
+      },
+      {
+        "path": "tools/fit_class_column_native.py",
+        "purpose": "Reuse fixed joint/choice metrics and matchedobserver functions, source0-filteredtargets only; new2D constrained Ax experiment, chargedcost ledger, explicit technical/scientific states."
+      }
+    ],
+    "tests": [
+      "u=0 exact parent evidence/rates and count/raster anchor; q95 unchanged.",
+      "Zero/causality/class-order equivalence, fixed positive diagonal transform and no per-image normalization.",
+      "All3 log bounds including dependent horse, Hz/Bernoulli reject-not-clip.",
+      "Held-human mutation cannot alter source selection, parameters or BO request; candidate/source/noise/index/repeat/slot/padding alignment.",
+      "Separate R3 subset collector accepts real complete paths and rejects duplicates/technical replays/count placeholders.",
+      "History compatibility/hash isolation and fake/fantasy measurements cannot enter actual objectives."
+    ]
+  },
+  "resources_and_storage": {
+    "accounts": "Use ready available K3 accounts yasharrs/yshahir/aahm18766 dynamically; do not interrupt K4priority1 or unrelated work. Each immutable notebook can hold several point schedules with the same compiled t11 binary to reduce compilation; distribute only disjoint declared points/repeats.",
+    "local_numeric": "At most2single-thread fitting processes with progress/watchdogs/intermediate saves; no artificial contractual time ceiling, real quotas/platform limits remain.",
+    "native_time": "Unknown until actual same-structure first-batch timing. Forecast compile/controls/all canonical batches plus5minute save reserve; preserve partial work and do not promise a runtime.",
+    "published_size_anchor": {
+      "binding": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal34-incumbent-precision-20261105t074200z\\artifact_inventory\\wang-g34p-3c-a1p5.json",
+        "sha256": "af0358a7b7e3dc8f68ddb9e1c8113ce73e4b47c92da8f29b23cb0a89593ae5ce",
+        "bytes": 621881
+      },
+      "images": 540,
+      "repeats": 1,
+      "published_files": 739,
+      "published_bytes": 39596458,
+      "limitation": "One recent K3job only; controls/code/raw activity overhead and R3 batching are not strictly proportional."
+    },
+    "pilot_conservative_forecast": {
+      "new_source_and_staging_bytes": 134217728,
+      "published_output_reserve_bytes": 268435456,
+      "local_models_reports_bytes": 67108864,
+      "save_reserve_bytes": 536870912,
+      "total_bytes": 1006632960,
+      "formula": "128MiB source/staging+256MiB output+64MiB local+512MiB save; conservative planning values, replace with measured package/batch inventory before dispatch."
+    },
+    "current_free_bytes": 1010089984,
+    "storage_ready": true,
+    "dispatch_rule": "Require measured package+staging+output forecast+save reserve <=fresh free space before submission. Reuse already hash-verified source assets/hardlinks when safe; retain all unique checkpoints/humans/recovery archives. This proposal does not free space or authorize deleting unique data.",
+    "planned_fresh_paths": {
+      "root": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v35\\k3_class_column_native_01",
+      "design": "pilot_design.json",
+      "TRAIN_review": "TRAIN_verification.json",
+      "Ax": "Ax_actual_history_01",
+      "native": "A separate goal35-k3-column-native-<UTC> run folder/manifest; allocate timestamp only during actual prepare, not in this specification."
+    }
+  },
+  "sources": {
+    "goal35": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261105_v35.json",
+      "sha256": "d4ce94d9c9748b5f81116f3399dc3a6b0f8a68af85b2d32d658a11b1218965e0",
+      "bytes": 14652
+    },
+    "evidence_ranked_exact_identity_audit": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL34_K3_NEXT_REPAIR_AUDIT_20261105.json",
+      "sha256": "9dcf200166ad16aa7d7c7c730433d8625132ef8ea05cd9bb20563c9a9bf27e0c",
+      "bytes": 39336
+    },
+    "current_t11_objective": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t11\\result.json",
+      "sha256": "9f1f0f51ffe4d8e0a0d195acd11fbba4de1e468d11d4cedf3b2656a6d9eaf7d9",
+      "bytes": 15437
+    },
+    "fixed_parent_human_capsule": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-incumbent-wang-20261103t103824z\\portable\\human_evidence\\manifest.json",
+      "sha256": "6dea6d71660810c74a6aa2839c2b4a597fbdbc56f9766e0f5c130f551f351bb4",
+      "bytes": 2090
+    },
+    "ownTRAIN_input_audit": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\frozen_input_audit_01\\3class\\report.json",
+      "sha256": "8001050fd384ff8f5254fd3d8351899144c2268880e6b7a209ef4578c4b741e3",
+      "bytes": 2528966
+    },
+    "fixed_objective_and_observer_contract": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL34_INCUMBENT_PRECISION_OBJECTIVE_20261105.json",
+      "sha256": "124f6c6d1c33a30a3d2bc9383ce6dcadda592bcd6fdd2775933b30b2f18147b5",
+      "bytes": 12772
+    },
+    "parent_capsule_implementation": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\bridge\\incumbent_wang_capsule.py",
+      "sha256": "4d6b84623716677eb6cacefa7cc510ca8e6770325b7e1f87151ad9dd18ad2241",
+      "bytes": 2903
+    },
+    "existing_class_transfer_capsule": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\bridge\\class_shared_coupling_capsule.py",
+      "sha256": "eb620f771a866084fa143b0a3eeacf0a95e9a06b13df2b5f5d9343341d2e6a23",
+      "bytes": 11012
+    },
+    "existing_native_plan": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\class_shared_coupling_plan.py",
+      "sha256": "acec6546af004bf7652060601f0ff899c171f7c85b8e9fa7cd1fac7a81443720",
+      "bytes": 11475
+    },
+    "existing_native_input_adapter": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\class_shared_coupling_input.py",
+      "sha256": "40656c23a0fa2d7b3dad3c22f49a508187616d00abb1969ca239c9c740ed9991",
+      "bytes": 3112
+    },
+    "existing_native_executor": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\class_shared_coupling_gpu.py",
+      "sha256": "44e4989ff92dd44e0b3fd648689a7f0e9146e0749bf8d4dab4b6cb061db2aab0",
+      "bytes": 21001
+    },
+    "existing_independent_validator": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\class_shared_coupling_validation.py",
+      "sha256": "00e67469119bdc03301a66205bca7a13e695dd14ffec40c42c8b968982eac389",
+      "bytes": 10043
+    },
+    "existing_native_objective": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\goal32_native_objective.py",
+      "sha256": "eca107496d0e6d24509a89a456bec62693d470ec0d95634b76aa63ec95d50fb2",
+      "bytes": 29596
+    },
+    "existing_mean_matched_runtime": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\synaptic_precision.py",
+      "sha256": "d7dccb78cefa5ce4e53c8e7a0fcaf3120c07bbe05dd36f0c8fe9a367da9e770e",
+      "bytes": 5613
+    },
+    "existing_standalone_argument_transport": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\standalone_argument_readback.py",
+      "sha256": "1ae75e79c963183fc366a3d6f2c30084db8c875f0851aadf6957e689f5069363",
+      "bytes": 1854
+    },
+    "observed_output_size_anchor": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal34-incumbent-precision-20261105t074200z\\artifact_inventory\\wang-g34p-3c-a1p5.json",
+      "sha256": "af0358a7b7e3dc8f68ddb9e1c8113ce73e4b47c92da8f29b23cb0a89593ae5ce",
+      "bytes": 621881
+    }
+  },
+  "actions_performed": {
+    "new_fits": 0,
+    "new_GPU_jobs": 0,
+    "new_native_paths": 0,
+    "new_API_calls": 0,
+    "held_human_outcomes_read": false,
+    "existing_frozen_sources_modified": false,
+    "only_new_output_file": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL35_K3_CLASS_COLUMN_NATIVE_PROPOSAL_20261105.json"
+  },
+  "costs": {
+    "prior_costs_unchanged": true,
+    "new_local_metadata_and_spec_assembly_process_seconds_before_write": 0.015625,
+    "new_local_metadata_and_spec_assembly_wall_seconds_before_write": 0.039162300003226846,
+    "prior_read_search_import_cost": "Nonzero overhead not separately measured, not claimed0."
+  },
+  "best_promoted": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
