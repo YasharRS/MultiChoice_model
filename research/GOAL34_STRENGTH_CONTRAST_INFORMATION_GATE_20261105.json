@@ -1,0 +1,67 @@
+{
+  "schema": "goal34_registered_strength_contrast_information_gate",
+  "status": "registered_before_proxy_fit",
+  "recorded_at": "2026-11-05T07:00:49.247445+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261105_v34.json",
+    "sha256": "ade89c809a51c81eb743fe39a79c52e3f867e6aca75a2f3905ab2c3b18a6fb7c"
+  },
+  "shared_objective": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_SHARED_COUPLING_OBJECTIVE_20261105.json",
+    "sha256": "4c4740870228b71ac1d0e7b6f43309d525d854f62c16ae9b1628ab07451a0362"
+  },
+  "current_native_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\adaptive_coupling_actual_review_01.json",
+    "sha256": "d0f45bac8007478b0723de473bfdfb40b15c488c2d04c6d5d4c24670ff69cd63"
+  },
+  "incumbents": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t11\\result.json",
+      "sha256": "9f1f0f51ffe4d8e0a0d195acd11fbba4de1e468d11d4cedf3b2656a6d9eaf7d9"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-coupling-native-20261105t060000z\\Ax_ownTRAIN_objectives\\4class\\wang-g33c-4c-t5\\result.json",
+      "sha256": "51a3ea861babf8fc5ba287ce05be7e3ea7f6324517e8398816171d06b6effa02"
+    }
+  },
+  "source_sha256": {
+    "tools/screen_goal34_strength_contrast.py": "f3f787286a75f29005cb7e397aabcfe0a40bf9cfc6fee6bbdec69c294d9f55dc",
+    "tools/score_goal33_native_point.py": "b52d6dfbb8c5d49c243313599fa02b4a85a7bd575d7c263a7f4fc6d640c5d132",
+    "tools/score_class_shared_coupling.py": "f97c5b7d32b1a597719ac820be6389f16c2bc674edd23b2ff216f0af59ae26af",
+    "behavioral/research/goal32_native_objective.py": "eca107496d0e6d24509a89a456bec62693d470ec0d95634b76aa63ec95d50fb2",
+    "behavioral/research/class_shared_coupling_objective.py": "29686acc5b3e7fe3e69863d175535a018029f2e97d985d155d4723fd2f3d687d"
+  },
+  "rationale": "All-class current localization confirms high-noise evidence is often already much more class-separable than human choices, especiallyK4cup/pear/cow. Constant global compression is a closed negative branch; test whether activity strength adds ownTRAIN information before a new causal activity-dependent contrast/native model.",
+  "trigger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\class_noise_current_localization_01.json",
+    "sha256": "1a7e2f7573e5a89ce22d8fb0f6b8306df7696532f3d8eeae7f6dc4ee5ac11c16"
+  },
+  "proxy": "p=softmax(exp(logbeta)*f(mean_input_Hz/median_innerTRAIN)*mean_input_vector_Hz); constant f=1 vs strength f=m/(m+tau). Only diagnostic probabilities; never Wang input or human-fit result.",
+  "bounds": {
+    "logbeta": [
+      -8.0,
+      0.0
+    ],
+    "tau_fraction": [
+      0.0,
+      4.0
+    ]
+  },
+  "attempt_seconds": 20.0,
+  "starts_per_family": 3,
+  "inner_source_folds": 5,
+  "seed": 0,
+  "minimum_relative_CE_improvement": 0.01,
+  "minimum_inner_fold_wins": 3,
+  "maximum_class_CE_regression": 0.01,
+  "gate_rule": "All five folds valid; >=1percent conditional CV fractional-choice CE gain, >=3fold wins, no class meanCE regression>.01. Gate supports a native hypothesis only; no selection on outerheld.",
+  "scientific_next_if_pass": "Separately register causal per-bin mean-preserving contrast c(m) increasing with observed activity, with fixed shared constants across classes/noises and preserved variable totalinput, zero anchor, original scaling. Then measure with full Wang/pairedstreams before any fit claim.",
+  "objective_and_HH_margins_unchanged": true,
+  "conditional_on_frozen_human_TRAIN_heads": true,
+  "max_single_thread_fit_processes": 2,
+  "new_neural_paths": 0,
+  "new_fits": 0,
+  "held_outcomes_read": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

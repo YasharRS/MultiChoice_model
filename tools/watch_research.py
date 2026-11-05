@@ -12,6 +12,25 @@ ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
 ACTIVE={'RUNNING','QUEUED'}
 GOAL32_DATA_PHASE='six_intrinsic_full_noisy_native_objective_R1'
 
+def precision_job(job):
+    return job.get('incumbent_precision_v34') is True
+
+
+def precision_view(entries):
+    current=[e for e in entries if precision_job(e['job'])]
+    if not current:return None
+    newest=max(current,key=lambda e:e.get('stamp',''))
+    run=newest['job'].get('run_id',newest['state_path'].parent.name)
+    same=[e for e in current if e['job'].get('run_id')==run]
+    folder=newest['state_path'].parent
+    saved=_small_json(folder/'incumbent_precision_native_controller.json')
+    controller=(dict(saved,dashboard_goal34_precision_scope=True) if
+        saved.get('schema')=='finite_goal34_incumbent_precision_native_controller_v34' else None)
+    paths=sum(e['job']['native_plan']['coverage']['native_data_paths'] for e in same)
+    return dict(run_id=run,controller=controller,jobs=len(same),native_paths=paths,
+        stage=f'Goal34: fixed-incumbent mean-matched sensory-event variance | {len(same)} GPU jobs / {paths} native R1 paths | source_0 ownTRAIN; human fit NOT ACCEPTED')
+
+
 def goal33_job(job):
     return (type(job.get('Ax_trial_index')) is int
             and (isinstance(job.get('Ax_analysis_registration'),dict)
@@ -96,6 +115,7 @@ def goal32_job(job):
 
 
 def current_wang_bo(job):
+    if precision_job(job):return True
     if goal33_job(job):return True
     if goal32_job(job):return True
     if job.get('current_protected_kinetic_image_v30') is True:return True
@@ -602,6 +622,23 @@ def enrich(row,entry,now):
             row['stage_line']='CPU/CUDA validation and compilation; canonical image batches not started'
             remaining=row['progress'].get('remaining_work_seconds',row['progress'].get('remaining_seconds'))
             if isinstance(remaining,(int,float)):row['stage_line']+=f' | {int(remaining)}s platform session limit remaining'
+    if precision_job(entry['job']):
+        job=entry['job'];a=job['incumbent_precision_design']['amplitude']
+        paths=job['native_plan']['coverage']['native_data_paths']
+        row['role']=(f"{job['n_choices']}-choice Goal34 frozen incumbent | sensory event x{a:g}; Poisson rate /{a:g} | "
+            f"mean input matched; {paths} native R1 paths; full2000 neurons / two GPUs; human fit NOT ACCEPTED")
+        row['stage_line']=row.get('stage_line','Native measurement pending').replace('s left','s platform session limit remaining')
+        phase=row.get('progress',{}).get('phase')
+        if phase=='parallel_gpu_validation_and_compile':
+            row['stage_line']='CPU/CUDA validation and compilation; canonical image batches not started'
+        elif phase=='goal34_fixed_incumbent_precision_actual_R1':
+            history=[dict(p,phase='full_repeated_evaluation') for p in row.get('progress_history',[])
+                if p.get('phase')=='goal34_fixed_incumbent_precision_actual_R1']
+            eta=measured_batch_eta(history,now)
+            if row.get('status')=='RUNNING' and eta:
+                row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
+        if row.get('status')=='COMPLETE':
+            row['stage_line']='Native R1 ended; preserve every published file and independently verify spikes/input before ownTRAIN scoring; human fit NOT ACCEPTED'
     gpu=row.get('gpu');fresh=False
     if gpu and row.get('status')=='RUNNING':
         try:fresh=0<=(now-datetime.fromisoformat(gpu['measured_at'].replace('Z','+00:00'))).total_seconds()<=90
@@ -1464,6 +1501,11 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
         ordered.extend(matches or [dict(account=account,job=account+'-idle',version=None,status='IDLE',role='No job assigned',
             stage_line='No job assigned in this round',job_spec=dict(gpu_required=False),gpu_fresh=False,url='')])
     rows=ordered
+    current_precision=precision_view(entries)
+    if current_precision:
+        return dict(round_id=round_id,related_rounds=linked,rows=rows,local=[],updated_at=now,
+            controller=current_precision['controller'],active_goal_stage=current_precision['stage'],
+            goal34_precision=current_precision)
     current33=goal33_view(entries,root)
     if current33:
         return dict(round_id=round_id,related_rounds=linked,rows=rows,local=[],updated_at=now,
@@ -1635,6 +1677,15 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
 
 
 def controller_label(value):
+    if value.get('dashboard_goal34_precision_scope'):
+        return 'Goal34 native precision: '+dict(
+            monitoring_exact_versions='monitoring exact versions and preserving outputs',
+            native_running='running full native circuits; preserving outputs',
+            preserving='backing up terminal published files',
+            awaiting_registered_ownTRAIN_behavioral_review='native bank independently verified; ownTRAIN behavioral review pending',
+            cause_review_before_new_attempt='failed exact version preserved; cause review required',
+            controller_stopped='local controller needs cause review').get(value.get('phase'),str(value.get('phase','waiting')))
+
     if value.get('dashboard_goal33_scope'):
         return 'Goal33 Ax: '+dict(monitoring_exact_versions='monitoring exact native trials and preserving outputs',
             scoring_actual_ownTRAIN_J='measuring actual TRAIN J and separate choice constraints',
@@ -1722,6 +1773,29 @@ def local_label(progress):
     if progress.get('full_human_fit_acceptance_met') is False:detail+=' | human fit not accepted'
     return detail
 
+def dashboard_context(value,root=ROOT):
+    from tools.research_dashboard import attach_context,artifact_categories
+    if not value.get('goal34_precision'):return attach_context(value,root)
+    result=dict(value);context=dict(focus_run_id=value['goal34_precision']['run_id'],
+        fit_report={},fit_report_kind='Goal34_precision_pending',report_is_previous_stage=False,
+        result_directory=None,backup_directory=None,history=[],research_stage=dict(
+            name='Goal34 frozen incumbent / mean-matched sensory variance',
+            visual_status='complete_verified',human_goal_complete=False))
+    for row in result['rows']:
+        if not precision_job(row.get('job_spec',{})):continue
+        context['history'].append(dict(account=row['account'],ref=row['job_spec']['kernel_slug'],
+            version=row.get('version'),status=row.get('status')))
+        folder=Path(row['state_directory']);context['backup_directory']=str(folder)
+        inv=_small_json(folder/'artifact_inventory'/(row.get('job',row['job_spec']['job'])+'.json'))
+        if inv.get('ref')!=row['job_spec']['kernel_slug'] or inv.get('version_number')!=row.get('version'):continue
+        row['artifact_details']=dict(bytes=inv.get('downloaded_bytes',0),
+            verified_files=sum(f.get('backup_status') in ('downloaded','verified') for f in inv.get('files',[])),
+            log_retained=bool(inv.get('live_log_backup',{}).get('manifest_path')),
+            errors=[safe_message(str(e)) for e in inv.get('errors',[])][:2],
+            categories=artifact_categories(inv.get('files',[])))
+    result['context']=context;return result
+
+
 def render(value,plain=False):
     if plain:
         print(f"\nITERATIVE HUMAN FIT | {value['round_id']} | {value['updated_at']:%H:%M:%S UTC}")
@@ -1737,7 +1811,7 @@ def render(value,plain=False):
     from rich.console import Console
     from tools.research_dashboard import build_dashboard,attach_context
     console=Console(highlight=False,safe_box=True)
-    console.print(build_dashboard(attach_context(value,ROOT),width=console.width,height=max(console.height,36),overview=True))
+    console.print(build_dashboard(dashboard_context(value,ROOT),width=console.width,height=max(console.height,36),overview=True))
 
 def loop(round_id,args,root=ROOT):
     memory=SnapshotMemory()
@@ -1750,7 +1824,7 @@ def loop(round_id,args,root=ROOT):
     if not args.plain and not args.once:
         try:
             from tools.research_dashboard import live_loop,attach_context
-            return live_loop(lambda:attach_context(fetch(),root),args,root)
+            return live_loop(lambda:dashboard_context(fetch(),root),args,root)
         except ImportError:pass
     while True:
         started=time.monotonic();value=fetch()
