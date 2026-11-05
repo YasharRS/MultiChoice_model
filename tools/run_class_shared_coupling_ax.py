@@ -101,10 +101,21 @@ def ask(states,output):
     output=Path(output)
     if output.exists():raise FileExistsError('Keep pending request receipts; never re-ask on a write failure')
     changed=[];tasks={}
+    intent=output.with_name(output.stem+'_ask_intent.json')
+    if intent.exists():raise FileExistsError('An existing ask intent needs reconciliation, not another ask')
+    write_json(intent,dict(status='generating_not_submitted',states=[bind(p) for p in states],generated=[]))
+    generated=output.parent/(output.stem+'_generated_states');generated.mkdir(exist_ok=False)
+    from behavioral.research.class_shared_ax_trace import capture
     with ExitStack() as locks:
         for p in sorted(map(Path,states)):locks.enter_context(state_lock(p))
         for p in map(Path,states):
-            s=read(p);check(s);new,requests=engine.ask(s,3)
+            s=read(p);check(s)
+            trace_root=output.parent/(output.stem+'_GP_traces')/s['task']
+            new,requests=engine.ask(s,3,on_model=lambda client,row:capture(client,row,trace_root),
+                on_progress=lambda saved,row:write_json(generated/(s['task']+'_trial_'+str(row['trial_index'])+'.json'),saved))
+            write_json(generated/(s['task']+'.json'),new)
+            write_json(intent,dict(status='generating_not_submitted',states=[bind(q) for q in states],
+                generated=[bind(q) for q in sorted(generated.glob('*.json'))]))
             if s['task'] in tasks:raise ValueError('One state per independent task required')
             tasks[s['task']]=dict(identity_sha256=s['identity_sha256'],candidates=requests,
                 baseline_certificate=s['baseline_certificate'],context='source_0')
@@ -123,7 +134,10 @@ def ask(states,output):
         registration=changed[0][1]['registration'],tasks=tasks,transaction=bind(transaction),
         engine='Ax1.3.1_BoTorch0.18.1',objective_values_added=0,old_other_points_imported=0,
         new_native_paths=0,new_remote_submissions=0,human_fit_accepted=False,goal_complete=False)
-    write_json(output,result);return result
+    write_json(output,result)
+    write_json(intent,dict(status='complete_pending_requests_preserved',requests=bind(output),
+        generated=[bind(q) for q in sorted(generated.glob('*.json'))]))
+    return result
 
 
 def tell(state_path,scores):
@@ -163,9 +177,17 @@ if __name__=='__main__':
     a=sub.add_parser('ask');a.add_argument('--states',type=Path,nargs='+',required=True);a.add_argument('--output',type=Path,required=True)
     a=sub.add_parser('tell');a.add_argument('--state',type=Path,required=True);a.add_argument('--scores',type=Path,nargs='+',required=True)
     args=p.parse_args();cpu,tick=time.process_time(),time.monotonic()
-    if args.action=='init':r=initialize(args.registration,args.input_proof,args.output)
-    elif args.action=='ask':r=ask(args.states,args.output)
-    else:r=tell(args.state,args.scores)
+    try:
+        if args.action=='init':r=initialize(args.registration,args.input_proof,args.output)
+        elif args.action=='ask':r=ask(args.states,args.output)
+        else:r=tell(args.state,args.scores)
+    except Exception as exc:
+        if args.action=='ask':
+            write_json(args.output.with_name(args.output.stem+'_failure_'+uuid.uuid4().hex[:12]+'.json'),
+                dict(status='failed_preserve_intent_and_partial_proposals_no_reask',error=type(exc).__name__+': '+str(exc),
+                     actual_process_seconds=time.process_time()-cpu,wall_seconds=time.monotonic()-tick,
+                     new_remote_submissions=0,new_native_paths=0))
+        raise
     r.update(actual_process_seconds=time.process_time()-cpu,wall_seconds=time.monotonic()-tick)
     # Retain the actual process charge outside immutable task snapshots.
     if args.action=='init':destination=args.output/'initialization_costs.json'

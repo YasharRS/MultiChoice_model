@@ -1,0 +1,101 @@
+{
+  "schema": "registered_adaptive_three_dimensional_shared_coupling_Ax_v33",
+  "recorded_at": "2026-11-05T05:48:33.613474+00:00",
+  "status": "registered_before_first_actual_GP_acquisition",
+  "objective": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_SHARED_COUPLING_OBJECTIVE_20261105.json",
+    "sha256": "4c4740870228b71ac1d0e7b6f43309d525d854f62c16ae9b1628ab07451a0362"
+  },
+  "input_runtime_proof": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_runtime_offline_preflight_01.json",
+    "sha256": "e55cea924b6153da8f969d8824f2bf1613cdc7c1e6fc4af0342e9bb73958a9f3"
+  },
+  "source_sha256": {
+    "behavioral/research/class_shared_coupling_ax.py": "904ddc33e34c072538a48300a1445bdc7f6081d51786391bf18ee769ed86eb85",
+    "behavioral/research/class_shared_ax_trace.py": "43c18350ba52e8eddd436ec73bca781517bfade1b999b23a01fc088a42e66ad7",
+    "tools/run_class_shared_coupling_ax.py": "22642a18cd8b2164c2cf084de00189cc5e8808a25817a12d96badc4f649de4dd",
+    "tools/review_class_shared_coupling_requests.py": "6d64ca4a1d09ef769c090df795ff7c75e7afc92a1ba08763dd185a2af4bc6783",
+    "tools/build_class_shared_coupling_jobs.py": "392badb66c8ae71fde78faf4a70d7477ad779268d265f6c7da31274c375dc6cd",
+    "tests/test_class_shared_adaptive_requests.py": "5de89c1d002548b470bb0464d4555e782c78a39d0fdfa8e2c140c9f2abea87e5"
+  },
+  "parameter_order": [
+    "mix",
+    "gain",
+    "temporal_tilt"
+  ],
+  "bounds": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.5,
+      1.25
+    ],
+    [
+      -0.5,
+      0.5
+    ]
+  ],
+  "config": {
+    "seed": 0,
+    "minimum_model_observations": 4,
+    "minimum_unit_distance": 0.05,
+    "acquisition_num_restarts": 5,
+    "acquisition_raw_samples": 128,
+    "acquisition_maxiter": 100,
+    "noise_policy": "unknown_R1_SEM_inferred_not_zero",
+    "maximum_parallel_candidates": 3
+  },
+  "initialization": "One independently replayed exact-identity cached actual parent per task, then three nonduplicate rank-increasing Ax Sobol requests across the bounded three-dimensional input family. No other old points imported; no duplicate center simulation.",
+  "subsequent_selection": "After at least4 actual finite measured points and rank3, Ax-BoTorch qLogNEI under unchanged five constraints; every proposal must run full native Wang. Unknown R1 SEM remains None, not zero.",
+  "max_parallel_requests_per_task": 3,
+  "max_local_fit_processes": 2,
+  "threads_per_process": 1,
+  "new_remote_submissions": 0,
+  "new_native_paths": 0,
+  "new_human_fits": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "supersedes": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_SHARED_COUPLING_AX_20261105_03.json",
+    "sha256": "4af98412fd7974a9a88ea8c7ea1152acb2515e8acc0b1f338bb5090fe805a962"
+  },
+  "prior_startup_failure": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_Ax_startup_failure_01.json",
+    "sha256": "cab9365c6268f53ddee12b8029a4ac5fb52334e197bb0503cd7058dd38fa2f02"
+  },
+  "repair": "Pinned SDK DataFrame JSON defaults to10decimals. Restore exact existing J/constraint rows via public Trial.update_trial_data from full-precision ledger after snapshot load; no new data/fit/noise or acceptance change. Preserve all6 already-generated Sobol points/trial IDs; no re-ask.",
+  "precision_failure": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_requests_review_failure_01.json",
+    "sha256": "c2f7fe2626107e6e2e8515169d9432a023627fd4e32cac994d397b71bb4b469c"
+  },
+  "existing_actual_feedback": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_actual_Ax_feedback_audit_01.json",
+    "sha256": "20d25c27a067129392b82c8847d5d82c16d4b640505fd916efb6bb23a8e550c5"
+  },
+  "independent_native_score_history": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_actual_native_review_01.json",
+      "sha256": "aa607f9af62ebb9ffeac6dc04ac2dd1fd091cc0a75506520889f3b6f0f4b2736"
+    }
+  ],
+  "before_actual_Ax_states": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_Ax_02\\3class\\state.json",
+      "sha256": "8942dc10a5354285a5788e245c09db6bc35abaaca91935ffe723cdd6d388c057"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_Ax_02\\4class\\state.json",
+      "sha256": "43e0ec72b900be78c110d193d9e28772258c848a2def12354ac787fa29c86d6f"
+    }
+  },
+  "independent_synthetic_GP_trace_replay": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\shared_coupling_Ax_trace_backend_03.json",
+    "sha256": "85efe1d7c31916b216a97cabe2d60ced30a55daad73a7925098236b1daa3516f"
+  },
+  "operation": "Exactly one next batch of three qLogNEI proposals/task from four actual independent observations. Save actual GP weights, data/transforms and each accepted request; no fantasy observation, refit of prior scores or objective/constraint/bound changes.",
+  "recovery": "On failure preserve intent, per-trial generated checkpoints and process charge; reconcile partial proposals, never repeat ask to obtain more favorable candidates.",
+  "software_review_actual_process_seconds": 2.40625,
+  "held_human_outcomes_read": false
+}

@@ -89,7 +89,8 @@ def build(stamp,initial_jobs,requests,request_review,optimizer_registration,outp
     cpu,tick=time.process_time(),time.monotonic()
     if not re.fullmatch(r'\d{8}t\d{6}z',stamp):raise ValueError('Fresh canonical UTC stamp required')
     req=read(requests);review=read(request_review);oreg=read(optimizer_registration);reg=read(output_registration)
-    if (review['status']!='verified_six_pending_initial_native_requests_no_fantasy_results'
+    if (review['status'] not in ('verified_six_pending_initial_native_requests_no_fantasy_results',
+                                'verified_six_pending_adaptive_native_requests_no_fantasy_results')
             or review['requests']!=bind(requests) or req['registration']!=bind(output_registration)
             or oreg['pending_requests']!=bind(requests) or oreg['independent_exact_SDK_request_review']!=bind(request_review)):
         raise ValueError('Exact independently reviewed existing Ax requests required')
@@ -104,7 +105,9 @@ def build(stamp,initial_jobs,requests,request_review,optimizer_registration,outp
         registration_inputs(output_registration,task)
         template=bound(reg['families'][task]['template_manifest'])
         state=bound(data['state_snapshot']);pending=[r for r in state['records'] if r['status']=='pending']
-        if pending!=data['candidates'] or len(pending)!=3 or len(state['records'])!=4:
+        measured=[r for r in state['records'] if r['status'] in ('valid','measured_infeasible')]
+        if (pending!=data['candidates'] or len(pending)!=3 or len(state['records'])!=len(measured)+3
+                or len(measured)!=review['tasks'][task].get('actual_observed_points',1)):
             raise ValueError('Do not duplicate/replace pending native requests')
         # The separately bound identity plan fixes all original image/physical anchors.
         runtime=bound(oreg['input_runtime_proof']);identity_plans=bound(runtime['preparation'])

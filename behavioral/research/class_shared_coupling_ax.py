@@ -136,7 +136,7 @@ def bootstrap(task,template,registration,certificate,baseline):
     return finish(s,client)
 
 
-def ask(state,count=3):
+def ask(state,count=3,on_model=None,on_progress=None):
     validate(state);environment()
     if type(count) is not int or not 1<=count<=3 or any(r['status']=='pending' for r in state['records']):
         raise ValueError('Resolve all pending requests before another finite batch')
@@ -166,7 +166,11 @@ def ask(state,count=3):
             row=dict(trial_index=trial,parameters=p,unit_point=u,parameter_key=k,effective_mapping_sha256=mapping,
                 evaluation_key=fingerprint(dict(identity_sha256=out['identity_sha256'],parameter_key=k)),status='pending',
                 method=method,objective=None,rank_before=before,rank_after=after)
-            out['records'].append(row);requests.append(deepcopy(row));break
+            out['records'].append(row)
+            if on_model is not None and model_ready:row['GP_trace']=on_model(client,deepcopy(row))
+            requests.append(deepcopy(row))
+            if on_progress is not None:on_progress(finish(deepcopy(out),client,state),deepcopy(row))
+            break
         else:raise RuntimeError('Finite candidate attempts exhausted; preserve state for review')
     out['events'].append(dict(kind='pending_actual_native_requests',model_ready=model_ready,rejected=rejected,
         completed_actual_objectives=len(completed),trial_indices=[r['trial_index'] for r in requests]))
