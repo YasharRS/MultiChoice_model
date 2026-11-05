@@ -1,0 +1,100 @@
+{
+  "schema": "registered_finite_partial_native_feedback_v1",
+  "recorded_at": "2026-11-05T01:26:20.928415+00:00",
+  "native_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261105t011909z\\execution_registration.json",
+    "sha256": "8da34d8ce7920b8e1c5037d3a5e013bbddf5b00adb4d26056ed102815cd82f23"
+  },
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal33-Ax-native-20261105t011909z\\jobs_manifest.json",
+    "sha256": "907a371b1144809faf9db26f11abdddacd92eff4f19b12f9e839e8399c6c23ce"
+  },
+  "native_controller": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261105t011909z\\goal33_ax_native_controller.json",
+  "owned_native_pid": 19728,
+  "prior_data_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_03\\native_data_registration.json",
+    "sha256": "afd08b7e4f6af3449fd8b2872b6ad178ce3dea7efd3395c14b379b8178dff38b"
+  },
+  "states": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_constrained_proposals_07\\3class\\state.json",
+      "sha256": "c34f1f512d7d59d9edadf3608f3ad6a45a590ae60fb153aba55700170b9a46ed"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\native_constrained_proposals_07\\4class\\state.json",
+      "sha256": "0dcf0185040f05f8b32ba0117a97e3f5819db248772bdd6f491ed2c55a2208e2"
+    }
+  },
+  "numerical_interpreter": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\vision_runtime\\Scripts\\python.exe",
+  "Ax_interpreter": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\goal33_ax_runtime\\Scripts\\python.exe",
+  "data_sources": [
+    "tools/prepare_native_feasibility_data.py",
+    "tools/windows_artifact_inventory.py",
+    "behavioral/research/goal32_native_objective.py",
+    "behavioral/research/case_locked_readout.py",
+    "behavioral/research/control_eligibility.py",
+    "decision/readout.py"
+  ],
+  "feedback_sources": [
+    "behavioral/research/native_constrained_ax.py",
+    "behavioral/research/goal33_ax_search.py",
+    "tools/update_native_constrained_ax.py",
+    "tools/goal33_ax_optimizer.py"
+  ],
+  "GP_sources": [
+    "tools/fit_native_feasibility_gp.py"
+  ],
+  "source_sha256": {
+    "behavioral/research/case_locked_readout.py": "e058cec513ee3cff0449fe882a25d22b739d31365fe1a4745a1eb7353b48ddbe",
+    "behavioral/research/control_eligibility.py": "4fbbcc984759a1c33a6c660f356f1b183aee4ef8ac9a4ad9f2ca3a027738623f",
+    "behavioral/research/goal32_native_objective.py": "eca107496d0e6d24509a89a456bec62693d470ec0d95634b76aa63ec95d50fb2",
+    "behavioral/research/goal33_ax_search.py": "7c6c4ea135efb45660ed18cb6539005c319b64b5a0e4a9fac0efc40f183fd8f8",
+    "behavioral/research/native_constrained_ax.py": "c807795e5cf0ce93750c4ee11fb4a233a608695ece6cd0cc84aca65c23e69d26",
+    "decision/readout.py": "56417384a7ff548db3d63f419fb68c2ecfb135ed21b6d042ec90b2baa45202dc",
+    "tools/finish_goal33_partial_feedback.py": "218fbf81e0d60714ce589664857adb76b5480446aa7831efffa5fd8bea828350",
+    "tools/fit_native_feasibility_gp.py": "49c55c87dc47dbe6845e2b76be8bf489a0ed9ddd9901e75e84235b2d45d6e387",
+    "tools/goal33_ax_optimizer.py": "7e83088c0bcc6cb27a57f86a8b91915e4fa54b98a14a218d228fb2000370640f",
+    "tools/kaggle_parallel_vision.py": "446348947fb33035e20d57055c79f4a062a2a7e247d799cd893ae6986ccbd172",
+    "tools/prepare_native_feasibility_data.py": "16ec29a5af1d134e6dd2f13c08943ec2db91f9603cf76f8aa121a6ea0cd345c9",
+    "tools/review_native_feasibility_gp.py": "2abf07ed07eaf7f371e50cb4fdf104d1b46b61ac1d6bca80c38eab853b6715a1",
+    "tools/run_goal33_ax_loop.py": "9f0ca1c61fdc64c86cdfec77b7a2cfc8214fdffa6ec1aa33f1fe845acd3df58c",
+    "tools/update_native_constrained_ax.py": "aa0eda1712f88c66f5607dc76b58cdb25295b6285a87e25c69af61e704f1fd06",
+    "tools/windows_artifact_inventory.py": "031d91e884ebefcc525b12cf9b77bd9b4ce8686d6b81c6e4305e4bffd8ede21f"
+  },
+  "prospective_output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_04",
+  "no_new_submissions": true,
+  "no_Kaggle_monitor_or_backup_duplication": true,
+  "new_native_GP_training_points_per_task": 15,
+  "tests": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\feedback_tests_04.log",
+    "sha256": "d4f078bc2a2bb3ec2c649c276211a2e166f9d6e3b121cc6e5a35ab2378dc84db"
+  },
+  "scoped_tests_passed": 7,
+  "GP_reviewer_existing_actual_fits": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_03\\native_GP\\3class\\independent_review.json",
+      "sha256": "8c995fd8eb301ea7eb84bb785e4abee007cbc6a0832846959615b40ac6a2129f"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_03\\native_GP\\4class\\independent_review.json",
+      "sha256": "75b307bdc283edd2acce77c8159f5a40595ea55fc2a74753bc946822214d04cb"
+    }
+  },
+  "storage_preflight": {
+    "free_bytes": 2122792960,
+    "estimated_new_local_bytes": 67108864,
+    "save_reserve_bytes": 536870912
+  },
+  "held_human_outcomes_used": false,
+  "scientific_acceptance_changed": false,
+  "goal_complete": false,
+  "expected_points_per_task": 15,
+  "previous_finite_stage_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL33_FINITE_PARTIAL_FEEDBACK_20261105_02.json",
+    "sha256": "b0f2d4c7874c4f72701feda10437254bc0d22e6b0cf9ce69cc4b3eacea697d55"
+  },
+  "previous_controller_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\source_snapshots\\finish_goal33_partial_feedback_01.py.source",
+    "sha256": "af9be7a4c241d60fd6a95b7120acb5628a88f0a052edc66489ce3dbd65717b8e"
+  }
+}
