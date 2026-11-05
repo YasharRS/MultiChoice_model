@@ -14,12 +14,41 @@ GOAL32_DATA_PHASE='six_intrinsic_full_noisy_native_objective_R1'
 
 def goal33_job(job):
     return (type(job.get('Ax_trial_index')) is int
-            and isinstance(job.get('Ax_analysis_registration'),dict))
+            and (isinstance(job.get('Ax_analysis_registration'),dict)
+                 or (job.get('class_shared_coupling_v33') is True
+                     and isinstance(job.get('Ax_requests'),dict))))
 
 
 def _small_json(path):
     try:return json.loads(Path(path).read_text(encoding='utf-8-sig'))
     except (OSError,ValueError,TypeError):return {}
+
+
+def shared_coupling_view(job,folder,run):
+    """Keep the new three-dimensional family separate from old intrinsic BO."""
+    controller=None
+    saved=_small_json(folder/'class_shared_coupling_native_controller.json')
+    if saved.get('schema')=='finite_goal33_class_shared_native_controller_v33':
+        controller=dict(saved,dashboard_goal33_scope=True)
+    request=_small_json(job.get('Ax_requests',{}).get('path',''))
+    transaction=_small_json(request.get('transaction',{}).get('path',''))
+    statistics={}
+    if request.get('schema')=='goal33_class_shared_Ax_native_requests_v33':
+        for spec in transaction.get('states',[]):
+            original=spec.get('state',{});state=_small_json(spec.get('path',''))
+            task=state.get('task')
+            if (task not in ('3class','4class') or state.get('schema')!='goal33_class_shared_persisted_Ax_v33'
+                    or state.get('context')!='source_0' or state.get('registration')!=request.get('registration')
+                    or not state.get('identity_sha256') or state.get('identity_sha256')!=original.get('identity_sha256')):
+                continue
+            observed=[r for r in state.get('records',[]) if r.get('status') in ('valid','measured_infeasible')
+                and isinstance(r.get('objective'),(int,float)) and math.isfinite(r['objective'])]
+            feasible=[r['objective'] for r in observed if r['status']=='valid']
+            statistics[task]=dict(observations=len(observed),infeasible=sum(r['status']=='measured_infeasible' for r in observed),
+                best_feasible_J=min(feasible) if feasible else None,
+                pending_trials=[r['trial_index'] for r in state.get('records',[]) if r.get('status')=='pending'])
+    return dict(run_id=run,controller=controller,host={},statistics=statistics,
+        stage='Goal33: bounded class-shared transfer, fixed best Wang parameters | Ax/BoTorch | source_0 TRAIN R1; human fit NOT ACCEPTED')
 
 
 def goal33_view(entries,root=ROOT):
@@ -28,6 +57,8 @@ def goal33_view(entries,root=ROOT):
     if not current:return None
     newest=max(current,key=lambda e:e.get('stamp',''));job=newest['job']
     run=job.get('run_id',newest['state_path'].parent.name);folder=newest['state_path'].parent
+    if job.get('class_shared_coupling_v33') is True:
+        return shared_coupling_view(job,folder,run)
     saved=_small_json(folder/'goal33_ax_native_controller.json');controller=None
     if saved.get('schema')=='finite_goal33_Ax_native_controller_v1':
         controller=dict(saved,dashboard_goal33_scope=True)
@@ -551,6 +582,16 @@ def enrich(row,entry,now):
         row['role']=(f"{job['n_choices']}-choice Goal33 Ax trial {job['Ax_trial_index']} | "
             +('BoTorch qLogNEI' if 'qLogNEI' in method else 'Sobol exploration' if 'Sobol' in method else method)
             +f" | all{180*job['n_choices']} noisy images/R1 | source_0 ownTRAIN; full2000 neurons; not accepted fit")
+        if job.get('class_shared_coupling_v33') is True:
+            params=job['class_shared_coupling_design']['parameters']
+            row['role']+=(f" | class-shared transfer: mix={params['mix']:.3f}, "
+                f"relative gain={params['gain']:.3f}, temporal tilt={params['temporal_tilt']:.3f}; fixed best Wang")
+            history=[dict(p,phase='full_repeated_evaluation') for p in row.get('progress_history',[])
+                if p.get('phase')=='class_shared_coupling_actual_native_R1']
+            if row.get('status')=='RUNNING' and row.get('progress',{}).get('phase')=='class_shared_coupling_actual_native_R1':
+                eta=measured_batch_eta(history,now)
+                if eta:
+                    row['batch_eta']=eta;row['stage_line']+=f" | batch ETA~{eta['seconds']/60:.0f}min (recent measured rate)"
         if row.get('status')=='COMPLETE':
             row['stage_line']='Goal33 Ax trial ended; preserve/verify native paths then measure actual TRAIN J and constraints; not accepted fit/finalR10'
         if row.get('progress',{}).get('phase')=='parallel_gpu_validation_and_compile':

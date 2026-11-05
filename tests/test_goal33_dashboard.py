@@ -60,3 +60,35 @@ def test_foreign_Ax_observer_identity_is_not_shown_as_current_score(tmp_path):
     root,folder,optimizer,e=entry(tmp_path)
     (optimizer/'3class.json').write_text(json.dumps(dict(identity=dict(task='3class',context='source_0',objective_sha256='b'*64),records=[dict(status='valid',objective=.1)])))
     assert watcher.goal33_view([e],root)['statistics']=={}
+
+
+def test_shared_transfer_uses_its_own_state_and_fixed_intrinsic_scope(tmp_path):
+    root,folder,optimizer,e=entry(tmp_path)
+    job=e['job'];job.pop('Ax_analysis_registration')
+    job['class_shared_coupling_v33']=True
+    job['class_shared_coupling_design']=dict(parameters=dict(mix=.4,gain=.9,temporal_tilt=-.1))
+    registration=dict(path='new-objective',sha256='b'*64)
+    state=optimizer/'new-state.json'
+    state.write_text(json.dumps(dict(schema='goal33_class_shared_persisted_Ax_v33',task='3class',
+        context='source_0',registration=registration,identity_sha256='new-family',records=[
+            dict(status='valid',objective=.72,kind='equivalent_cached_native_identity_not_a_new_simulation'),
+            dict(status='pending',trial_index=3)])))
+    transaction=optimizer/'transaction.json'
+    transaction.write_text(json.dumps(dict(states=[dict(path=str(state),state=dict(identity_sha256='new-family'))])))
+    Path(job['Ax_requests']['path']).write_text(json.dumps(dict(schema='goal33_class_shared_Ax_native_requests_v33',
+        registration=registration,transaction=dict(path=str(transaction)),tasks={})))
+    (folder/'class_shared_coupling_native_controller.json').write_text(json.dumps(dict(
+        schema='finite_goal33_class_shared_native_controller_v33',phase='monitoring_exact_versions')))
+    # Older six-dimensional observations cannot become this family's results.
+    (optimizer/'3class.json').write_text(json.dumps(dict(records=[dict(status='valid',objective=.01)])))
+    value=watcher.goal33_view([e],root)
+    assert value['statistics']['3class']['observations']==1
+    assert value['statistics']['3class']['best_feasible_J']==.72
+    assert value['statistics']['3class']['pending_trials']==[3]
+    assert 'fixed best Wang' in value['stage'] and 'NOT ACCEPTED' in value['stage']
+    row=watcher.enrich(dict(account='yasharrs',status='RUNNING',version=1,lines=[]),e,datetime.now(timezone.utc))
+    assert 'class-shared transfer' in row['role'] and 'relative gain=0.900' in row['role']
+    assert 'fixed best Wang' in row['role'] and not row['gpu_fresh']
+    broken=json.loads(state.read_text());broken['registration']=dict(path='foreign',sha256='c'*64)
+    state.write_text(json.dumps(broken))
+    assert watcher.goal33_view([e],root)['statistics']=={}
