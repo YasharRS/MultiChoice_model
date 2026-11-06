@@ -1,0 +1,39 @@
+{
+  "schema": "RFF512_same_supervision_replication_v1",
+  "pilot_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_rff_ablation_20261106_02\\review_K3_01\\review.json",
+    "sha256": "254eb40a9d92602761427218918d0de824e1aca39e01fde11ba030e1f587d6f3"
+  },
+  "original_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\3class\\worker_plan.json",
+    "sha256": "3b007238cd3c6b170b522f1c74f6921b40a4d243e756a38e0fc6ff66eab518e2"
+  },
+  "contexts": {
+    "source_1": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\3class\\source_1_TRAIN.npz",
+      "sha256": "59b0109c06b3e245bcfc9d74d1e0c6e14cbdfda19340ac49fe1d41f078573c79"
+    },
+    "source_2": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\3class\\source_2_TRAIN.npz",
+      "sha256": "c7ee603438a53f3e54f872ca382e2991855e92084d0fb48909c877d40e2be879"
+    },
+    "source_3": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\3class\\source_3_TRAIN.npz",
+      "sha256": "df1aad27e7d364ba747fac79963690585a6fd414bc008ad3d5b1038f06ed7a05"
+    },
+    "source_4": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\3class\\source_4_TRAIN.npz",
+      "sha256": "6e757df80f8ba701c3539158701195ba4dd199273eb6682a0aca4203f8c2a039"
+    }
+  },
+  "fixed": "Use original selected alpha per context, frozen visual-only 512 prior, original source inner folds and clock. No new hyperparameter selection.",
+  "comparators": "Matched original human-CE256 heads AND actual preregistered CE256/visual256 fallback pipeline. New weights shared per class across images.",
+  "gates": "All3 inner fits converge/finite/no-worse-start/gradient_inf<=1e-4; physical domain; nonzero recall each class. Improve mean JSD and accuracy mismatch without worse response bias against BOTH comparators.",
+  "outcome_scope": "Original ownTRAIN inner source folds only. CPU normalized evidence is not a native choice prediction.",
+  "new_outer_held_scoring": false,
+  "new_native_jobs": 0,
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\extend_rff512_TRAIN_check.py",
+    "sha256": "d2cd90b1c0b2a29cad687990119e6d97388a19b9cb128dc3d2bc40ec96144ac5"
+  }
+}

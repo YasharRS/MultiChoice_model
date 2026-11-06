@@ -1,0 +1,51 @@
+{
+  "schema": "conv3_RFF_ablation_TRAIN_pilot_v1",
+  "registered_at": "2026-11-06T13:07:32.509094+00:00",
+  "user_authorized": "Change RFF dimension or remove it; investigate protected best-fit bottlenecks.",
+  "tasks": {
+    "3class": {
+      "plan": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\3class\\worker_plan.json",
+        "sha256": "3b007238cd3c6b170b522f1c74f6921b40a4d243e756a38e0fc6ff66eab518e2"
+      }
+    },
+    "4class": {
+      "plan": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\4class\\worker_plan.json",
+        "sha256": "dd5525376303dbf1a0ccf45d0d90405f08bcf45b02b112e5036251911025e604"
+      }
+    }
+  },
+  "dimensions": [
+    256,
+    0,
+    128,
+    512
+  ],
+  "linear_dimension": 3600,
+  "fixed_visual_lambda": 0.0001,
+  "fixed_human_alpha": 0.001,
+  "grouping": "Only original source_0 ownTRAIN; all three existing inner source folds, no held outer outcomes.",
+  "supervision": "K3: incumbent fractional-choice CE with visual prior; K4: visual-only Ridge. Same scope within each task.",
+  "basis": "128-dimensional features use first64 original frequencies;256 exactly original;512 append128 seed7919 frequencies. Same RMS/gamma, proper 1/sqrt(m) normalization.",
+  "fixed": "SNN/preprocessing/firstevents/regionalpool/30bins/cumulativecausality/RMS/gamma/clock; no native Wang or observer change.",
+  "safeguards": "Strict Ridge residual<=1e-8; CE solver success, finite,no worse start,gradient_inf<=1e-4. No score from invalid fits.",
+  "promotion": "All3 inner cells valid; lower mean CPU JSD and accuracy MAE, no worse response bias, allclass positive recall and abovechance argmax. Still needs multi-context and native validation.",
+  "limitation": "Conditional fixed-hyperparameter pilot; negative result is not a proof that the representation cannot work. CPU probabilities never enter Wang.",
+  "per_attempt_watchdog_seconds": 120,
+  "worker_watchdog_seconds": 1800,
+  "max_single_thread_processes": 2,
+  "held_outcomes_used": false,
+  "native_jobs": 0,
+  "original_goal_resumed": false,
+  "source": {
+    "tools\\run_conv3_rff_ablation.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\run_conv3_rff_ablation.py",
+      "sha256": "6a13709876994171662ca7a6a0033c5e879fb51aaf2dd9920d71783e546f127a"
+    },
+    "bridge\\representation_ablation.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\bridge\\representation_ablation.py",
+      "sha256": "3b4d4af900975c179d435190e92769caef777eadc22c812fc38dcfdee61d4d62"
+    }
+  }
+}

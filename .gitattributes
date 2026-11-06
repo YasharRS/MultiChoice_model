@@ -1525,3 +1525,17 @@ tools/preflight_incumbent_repeat_compare_review02.py -text whitespace=blank-at-e
 tools/review_incumbent_repeat_compare_nominal.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 tools/upload_incumbent_repeat_compare_sources.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 tools/continue_incumbent_repeat_compare.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Exact bytes for the Conv3 RFF ablation and preserved failed attempt.
+bridge/representation_ablation.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+tools/run_conv3_rff_ablation.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+tools/review_conv3_rff_ablation.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+tools/summarize_conv3_rff_ablation.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+tools/extend_rff512_TRAIN_check.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+tools/review_rff512_TRAIN_replication.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+tests/test_representation_ablation.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+research/CONV3_RFF_ABLATION_20261106.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+research/CONV3_RFF_ABLATION_20261106_repair02.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+research/CONV3_RFF512_REPLICATION_20261106.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+research/CONV3_RFF_ABLATION_RESULT_20261106.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+research/archive_sources/conv3_rff_ablation_20261106_attempt01/* -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

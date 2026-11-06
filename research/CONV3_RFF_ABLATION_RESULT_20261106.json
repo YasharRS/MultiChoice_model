@@ -1,0 +1,69 @@
+{
+  "schema": "Conv3_RFF_ablation_reviewed_result_v1",
+  "status": "reviewed_no_incumbent_promotion",
+  "date": "2026-11-06",
+  "authorized_change": "Compare RFF128/256/512 and remove RFF, keeping regional cumulative spikes and protected SNN/Wang unchanged.",
+  "delivery": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_rff_ablation_20261106_02\\delivery_02\\summary.json",
+    "sha256": "8b64324bcb82f66c19ba5d7ec55cf9070542ab780f204f705ded216f08d1dbd3"
+  },
+  "readable_report": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_rff_ablation_20261106_02\\delivery_02\\report.md",
+    "sha256": "6c8a3a69588a2b3c2b6f6874e76bb824cfea9410d51e0e3ee6d8d3bb47ecc770"
+  },
+  "pilot_reviews": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_rff_ablation_20261106_02\\review_K3_01\\review.json",
+      "sha256": "254eb40a9d92602761427218918d0de824e1aca39e01fde11ba030e1f587d6f3"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_rff_ablation_20261106_02\\review_K4_01\\review.json",
+      "sha256": "46652000860b41c4b170d06815f264b1256d0ac8fa6041f02c3136793243d3de"
+    }
+  },
+  "replication_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_rff512_replication_20261106_01\\review_01\\review.json",
+    "sha256": "469c24d3bd4aad5d6cb33fc4b74ec5f5aa5f69f6dbaedc189087424a2e2a267f"
+  },
+  "technical_failure": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_rff_ablation_20261106_01\\failure_review.json",
+    "sha256": "35d5f321814c5a9274aef7dee3eb85ed001602280b0a607a9d396aab2c69dc22"
+  },
+  "failed_source_snapshots": {
+    "tools\\run_conv3_rff_ablation.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\archive_sources\\conv3_rff_ablation_20261106_attempt01\\run_conv3_rff_ablation.py",
+      "sha256": "6a13709876994171662ca7a6a0033c5e879fb51aaf2dd9920d71783e546f127a"
+    },
+    "bridge\\representation_ablation.py": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\archive_sources\\conv3_rff_ablation_20261106_attempt01\\representation_ablation.py",
+      "sha256": "3b4d4af900975c179d435190e92769caef777eadc22c812fc38dcfdee61d4d62"
+    }
+  },
+  "findings": {
+    "K3": "RFF512 improves the source0 CPU pilot JSD9.80%,accuracy mismatch10.58%,response bias17.67%. Across original source contexts it passes all guards in2/5, below3/5 required. No promotion.",
+    "K4": "No changed representation passes all CPU guards. Removing RFF increases JSD11.87% and accuracy mismatch6.96%;512 slightly lowers accuracy mismatch but worsens JSD and response bias.",
+    "no_RFF_K3": "Visual Ridge valid, but all three human CE attempts hit120s operational watchdog. No valid full score; not a demonstrated scientific failure of all linear models."
+  },
+  "method_limits": [
+    "Fixed original RMS/gamma/regularization; one coupled frequency family, not a complete dimension/bandwidth search.",
+    "OwnTRAIN diagnostics, no outer held human scoring.",
+    "Normalized-evidence CPU probabilities are not native Wang choice probabilities.",
+    "Warm-start no-worse guard is bound to tested immutable producer, not independently warm-refit in arithmetic reviewer."
+  ],
+  "new_native_paths": 0,
+  "new_remote_submissions": 0,
+  "SNN_retrained": false,
+  "time_or_confidence_fitted": false,
+  "protected_best_changed": false,
+  "human_fit_accepted": false,
+  "old_goal_resumed": false,
+  "goal_complete": false,
+  "tests": "17 scoped tests passed; real visual normal equations, accepted CE objectives/gradients, scales, source isolation and scores independently replayed.",
+  "measured_process_seconds_with_replication_review": 1083.53125,
+  "review_wall_seconds_only": {
+    "K3_pilot": 139.13036399998236,
+    "K4_pilot": 200.88531109999167
+  },
+  "storage": "User freed disk; about1GiB remains. No additional files deleted; streamed chunks avoid multi-GB visual CSR copies.",
+  "next_priority": "Keep protected incumbent. Any further connector change must be validated against actual full-Wang choice/bias/omission outputs, with matched TRAIN-only time/confidence observers; do not promote on CPU evidence alone."
+}
