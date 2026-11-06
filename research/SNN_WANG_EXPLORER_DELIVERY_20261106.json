@@ -1,0 +1,127 @@
+{
+  "schema": "snn_wang_explorer_delivery_v1",
+  "status": "remote_execution_and_all_outputs_verified",
+  "recorded_at": "2026-11-06T12:06:58.187354+00:00",
+  "notebook": {
+    "ref": "yasharrs/snn-to-wang-weights-pca-and-neural-decisions",
+    "url": "https://www.kaggle.com/code/yasharrs/snn-to-wang-weights-pca-and-neural-decisions",
+    "version": 1,
+    "is_private": true,
+    "enable_gpu": false,
+    "source_fingerprint": "7c1aa336c7f2e35049a0a495fa8cdcddc2fbc9bf854167aa960b197fbcff68de",
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\notebooks\\SNN_Wang_Visual_Explorer.ipynb",
+      "sha256": "4d6beee94f6bdc4e1eb418933594f02c29139acf5e02a7b9370e3e87cf4e9ad1"
+    }
+  },
+  "dataset": {
+    "ref": "yasharrs/snn-wang-explorer-66c54fd60832",
+    "sha256": "66c54fd6083215574946f8fc2372fe325d4ca61dc3c5a388ea191090a39c7b45",
+    "is_private": true,
+    "contains_weights": true,
+    "contains_raw_human_records": false,
+    "status": "ready_private_v1",
+    "version": 1,
+    "bytes": 36797213,
+    "published_files": 41,
+    "format": "expanded"
+  },
+  "local_verification": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\snn_wang_explorer_20261106_01\\local_execution.json",
+    "sha256": "dd1f384cf89fe221ca2ae13f2b13489c0f504e95e96d5014f5894207d867fedd"
+  },
+  "remote_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\snn_wang_explorer_20261106_01\\remote_review.json",
+    "sha256": "cc69b5be8db5022eb7fa7647e2309eb9884c5cadad588ab66b98e0b5c009af88"
+  },
+  "inventory": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\snn_wang_explorer_20261106_01\\artifact_inventory\\snn-wang-explorer.json",
+    "sha256": "290b3b54664e9ebf84566891da19ba2461a41eaea916e7792a1ecae76d90954e"
+  },
+  "local_source_provenance": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\snn_wang_explorer_20261106_01\\local_provenance.json",
+    "sha256": "80ff87c679f7fe512700d38e220a874cfe24453f760c32504e220501fe07794f"
+  },
+  "canonical_single_submission_reconciliation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\snn_wang_explorer_20261106_01\\canonical_submission_reconciliation.json",
+    "sha256": "f117a6e6ab1a4c0e94c3a77b8baffa1834c090181f87a8aea0379c208d3cd9be"
+  },
+  "images": 35,
+  "noise_levels": [
+    0.68,
+    0.74,
+    0.8,
+    0.86,
+    0.92
+  ],
+  "static_figures": 29,
+  "interactive_3D": 4,
+  "all65publishedfiles_rehashed": true,
+  "tasks": {
+    "3class": {
+      "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+      "mapping_sha256": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591",
+      "counts": {
+        "clean_visual_TRAIN": 1122,
+        "clean_TEST": 108,
+        "noisy_TEST": 540
+      },
+      "native_scope": "K3 source_0 human-TRAIN fold head and R1",
+      "connection_supervision": "human ownTRAIN, source_0 head",
+      "gain": 16.0,
+      "contrast": 0.25,
+      "static_q95": 1.0730018794008156
+    },
+    "4class": {
+      "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+      "mapping_sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c",
+      "counts": {
+        "clean_visual_TRAIN": 1496,
+        "clean_TEST": 144,
+        "noisy_TEST": 720
+      },
+      "native_scope": "K4 visual-TRAIN reference R10 identity; repeat 0 displayed",
+      "connection_supervision": "visual TRAIN only",
+      "gain": 8.0,
+      "contrast": 1.0,
+      "static_q95": 1.1304641207245285
+    }
+  },
+  "independent_dense_replay": {
+    "3class": {
+      "independent_dense_replay_max_abs_error": 2.9976021664879227e-15,
+      "examples": 15
+    },
+    "4class": {
+      "independent_dense_replay_max_abs_error": 4.9960036108132044e-15,
+      "examples": 20
+    }
+  },
+  "input_units": "raw dimensionless evidence and fixed-TRAIN-scaled Poisson Hz/neuron; no recorded electrical nA",
+  "attribution": "Conv3 regional feature deletion and schematic image overlay; not Grad-CAM, precise pixel localization or re-simulated Wang effects",
+  "PCA": "Separate image (clean-TRAIN fit) and 400-channel response-profile PCA; not all spatial neuron profiles",
+  "new_fits": 0,
+  "new_neural_paths": 0,
+  "raw_human_records_uploaded": false,
+  "protected_models_unchanged": true,
+  "human_fit_accepted": false,
+  "overall_goal_complete": false,
+  "source_files": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\build_snn_wang_explorer.py",
+      "sha256": "7ff4cf8aba3c5995536d466caff9b63d3f8c505696ee31c41c7492ac326856ee"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\snn_wang_explorer_notebook.py",
+      "sha256": "de1d99e3fe0f69c865376ee29da56ecbe0293b320b0ec67cb0ae78b5b90a6b28"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\verify_snn_wang_explorer.py",
+      "sha256": "4d51cdd8948d75abbbaf919e2779d546cc1bc2d704b83d90290f3371870fa71a"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\publish_snn_wang_explorer.py",
+      "sha256": "05d2b20d844b07200837ce42b93ca59e8d3629e6a6928017db858af4684bed2f"
+    }
+  ]
+}
