@@ -24,6 +24,7 @@ from tools.watch_kaggle_vision import monitor_timezone,safe_message
 ACTIVE={'RUNNING','QUEUED'}
 COLORS={'RUNNING':'bright_cyan','QUEUED':'yellow','COMPLETE':'green','ERROR':'red','READ_ERROR':'yellow','IDLE':'dim'}
 ACCOUNTS=('yasharrs','yasharrshahir','yshahir','thisisyrs')
+GOAL36_ACCOUNTS=('yasharrs','yasharrshahir','yshahir','aahm18766','ibrainbytes','barekati77')
 
 
 def timestamp(value):
@@ -206,10 +207,12 @@ def account_rows(value):
     rows=[]
     scope={r['account'] for r in value['rows'] if r.get('job_spec',{}).get('current_goal32_six_intrinsic') is True
            or r.get('job_spec',{}).get('current_six_intrinsic') is True}
+    roster=ACCOUNTS
     if value.get('goal36'):
-        scope={r['account'] for r in value['rows'] if r.get('goal36_lane') or r.get('status') in ACTIVE}
-    names=((*[a for a in ACCOUNTS if a in scope],*sorted(scope-set(ACCOUNTS))) if scope else
-           (*ACCOUNTS,*sorted(({r['account'] for r in value['rows']}|set(value.get('account_quotas',{})))-set(ACCOUNTS))))
+        roster=GOAL36_ACCOUNTS
+        scope=set(roster)|{r['account'] for r in value['rows'] if r.get('goal36_lane') or r.get('status') in ACTIVE}
+    names=((*[a for a in roster if a in scope],*sorted(scope-set(roster))) if scope else
+           (*roster,*sorted(({r['account'] for r in value['rows']}|set(value.get('account_quotas',{})))-set(roster))))
     for account in names:
         candidates=[r for r in value['rows'] if r.get('account')==account]
         row=next((r for r in candidates if r.get('status') in ACTIVE),candidates[0] if candidates else None)
@@ -273,6 +276,8 @@ def overview_panel(value,now,width,height=42):
     headings=('Account','State / batches','GPU / quota left','Backup') if compact else ('Account / last notebook','Kaggle / progress','GPU measurement / quota left','Saved outputs')
     for index,label in enumerate(headings):
         table.add_column(label,ratio=(3,3,2,2)[index] if compact else (3 if index==0 else 2),overflow='fold')
+    prepared_pilots={r['account'] for r in value['rows'] if r.get('goal36_lane')=='matched'
+                     and r.get('status')=='PREPARED_NOT_SUBMITTED'}
     for number,row in enumerate(account_rows(value),1):
         status=row.get('status','UNKNOWN');spec=row.get('job_spec',{})
         ref=spec.get('kernel_slug','');name=ref.split('/',1)[-1]
@@ -288,6 +293,8 @@ def overview_panel(value,now,width,height=42):
         if row.get('version'):title.append(f" / v{row['version']}",style='dim')
         prepared=row.get('goal36_lane') and status=='PREPARED_NOT_SUBMITTED'
         label=Text('Not submitted' if prepared else status,style='yellow' if prepared else COLORS.get(status,'white'))
+        if row.get('goal36_lane')=='smoke' and row['account'] in prepared_pilots:
+            label.append('\nMatched pilot prepared',style='dim')
         queued=goal36_queue_label(row,now)
         if queued:label.append('\n'+queued,style='dim')
         smoke_phase=goal36_smoke_phase(row)
@@ -308,7 +315,8 @@ def overview_panel(value,now,width,height=42):
                 label.append(f" | epoch {training['epoch']}/{training['max_epochs']}",style='dim')
         samples=gpu_rows(row,now);live=[x for x in samples if x['fresh']]
         gpu=Text()
-        if not spec.get('gpu_required',True):gpu.append('CPU only' if compact else 'CPU notebook',style='dim')
+        if status=='IDLE':gpu.append('No active job',style='dim')
+        elif not spec.get('gpu_required',True):gpu.append('CPU only' if compact else 'CPU notebook',style='dim')
         elif live:
             for item in live:
                 d=item['device'];pct=d.get('utilization_percent')

@@ -122,7 +122,15 @@ def test_goal36_displays_active_runtime_without_app_goal(tmp_path):
     current['runtime_status'] = 'active'
     joint = root / 'research/GOAL36_JOINT_SCREEN_EXECUTION_20261110.json'
     joint_spec = json.loads(joint.read_text())
-    joint_spec['original_execution'] = write(registration, current)
+    updated = write(registration, current)
+    entries = watch.goal36_entries(round_id, root)
+    assert len(entries) == 3
+    rows = [dict(account=e['job']['account'], status=e['saved']['status'],
+                 goal36_lane=e['goal36_lane']) for e in entries]
+    accounts = ui.account_rows(dict(rows=rows, goal36=True))
+    assert tuple(row['account'] for row in accounts) == ui.GOAL36_ACCOUNTS
+    assert [row['status'] for row in accounts[2:]] == ['IDLE'] * 4
+    joint_spec['original_execution'] = updated
     write(joint, joint_spec)
     assert len(watch.goal36_entries(round_id, root)) == 9
 
