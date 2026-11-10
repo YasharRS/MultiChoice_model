@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tools.kaggle_parallel_vision import safe_message, state_lock, write_json
+from tools.column_joint_source import verify_notebook_job
 
 TERMINAL = {"COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED", "CANCELLED"}
 WORK = ROOT.parent / "work"
@@ -59,13 +60,25 @@ def run(registration):
     smoke_work = smoke_controller.parent
     matched_jobs = checked(reg["matched"]["manifest"])
     prep = read(checked(reg["matched"]["preparation"]))
-    checked(reg["matched"]["anchors"])
+    anchors = read(checked(reg["matched"]["anchors"]))
+    offline = read(checked(reg["matched"]["independent_preflight"]))
     checked(reg["matched"]["registration"])
     scorer_registration = checked(reg["cached_choice_screen"]["registration"])
     checked(reg["cached_choice_screen"]["report"])
     matched_state = Path(prep["state"]).resolve()
     work = matched_state.parent
     jobs = read(matched_jobs)["jobs"]
+    if (offline["status"] != "offline_contract_verified"
+            or offline["manifest"] != reg["matched"]["manifest"]
+            or offline["preparation"] != reg["matched"]["preparation"]
+            or checked(offline["state"]) != matched_state
+            or offline["new_submissions"] != 0 or offline["new_uploads"] != 0
+            or anchors["job_manifest"] != offline["manifest"]
+            or not anchors["records"]
+            or not all(row["evidence_bit_exact"] and row["gain_bit_exact"] for row in anchors["records"])):
+        raise ValueError("Exact matched offline proof and archived input parity required")
+    for job in jobs:
+        verify_notebook_job(Path(job["directory"]) / "native_images.ipynb", job)
     if (len(jobs) != 2 or {job["account"] for job in jobs} != {"yasharrs", "yasharrshahir"}
             or {job["tasks"][0]: job["new_native_image_paths"] for job in jobs}
             != {"3class": 300, "4class": 400}

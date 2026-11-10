@@ -9,7 +9,7 @@ from behavioral.pilot.common import fingerprint
 from behavioral.research.column_joint import SCHEMA,BACKEND,DATA_PHASE,EvidenceCapsule,make_plan,mapping_key,batch_input
 from tools.kaggle_parallel_vision import write_json
 from tools.protected_kinetic_api import bind,read,sha
-from tools.column_joint_source import verify
+from tools.column_joint_source import verify,verify_notebook_job
 from tools.build_class_shared_coupling_jobs import BOOT as OLD_BOOT
 from decision.config import WangConfig
 
@@ -89,7 +89,7 @@ def matched_preflight(task, cap, plan, saved_plan, batches, control_proof):
                 independent_visual_input_paths_bit_exact=visual_parity)
 
 
-def build(stamp, matched=None):
+def build(stamp, matched=None, *, publish_current=True):
     verify(ROOT)
     run=('column-joint-matched-' if matched else 'column-joint-')+stamp
     target=ROOT/'dist/kaggle_parallel_vision'/run;work=WORK/'kaggle_parallel_vision'/run
@@ -172,6 +172,7 @@ def build(stamp, matched=None):
             with zipfile.ZipFile(bundle,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
                 for name in [*sorted(files),'source_manifest.json']:z.write(portable/name,name)
             name=f'wang-cj-{task[0]}c-{slot}';job=deepcopy(parent)
+            job.pop('notebook_sha256',None)
             for key in list(job):
                 if key.startswith(('Ax_','class_column','class_shared','incumbent_repeat','repeat_compare')):job.pop(key,None)
             job.update(job=name,account=account,profile=profile,directory=str(directory),run_id=run,
@@ -202,6 +203,7 @@ def build(stamp, matched=None):
                 cells=[dict(cell_type='markdown',metadata={},source='# Private full Wang column/gain/contrast pilot\nRFF256 and intrinsic circuit fixed; no human rows uploaded.'),
                        dict(cell_type='code',metadata={},source=body,execution_count=None,outputs=[])]))
             job['notebook_sha256']=sha(nb)
+            verify_notebook_job(nb,job)
             write_json(directory/'kernel-metadata.json',dict(id=job['kernel_slug'],title=job['kernel_slug'].split('/')[1],
                 code_file=nb.name,language='python',kernel_type='notebook',is_private=True,enable_gpu=True,enable_tpu=False,
                 enable_internet=True,dataset_sources=[job['bundle_input']['ref']],kernel_sources=[],competition_sources=[],machine_shape='NvidiaTeslaT4'))
@@ -222,10 +224,15 @@ def build(stamp, matched=None):
     result=dict(status='prepared_not_submitted',jobs_manifest=bind(manifest),state=str(state.resolve()),proof=bind(proof),
         input_weight_backup_root=str((WORK/'kaggle_parallel_vision/20261031t201300z-current-r10-20261101t213001z/input_weights').resolve()))
     write_json(work/'preparation.json',result)
-    if not matched:
+    if not matched and publish_current:
         write_json(BASE/'current_wave.json',result)
     return result
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--stamp',required=True);a=p.parse_args();print(json.dumps(build(a.stamp)))
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--stamp', required=True)
+    p.add_argument('--keep-current-pointer', action='store_true',
+                   help='Prepare an independent offline wave without replacing the current-wave pointer')
+    a = p.parse_args()
+    print(json.dumps(build(a.stamp, publish_current=not a.keep_current_pointer)))

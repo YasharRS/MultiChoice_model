@@ -42,3 +42,27 @@ def test_executor_changes_only_declared_input_hooks():
     from pathlib import Path
     from tools.column_joint_source import verify
     assert verify(Path(__file__).resolve().parents[1])
+
+
+def test_notebook_job_rejects_an_inherited_parent_digest(tmp_path):
+    import base64
+    import hashlib
+    import json
+    import lzma
+
+    from tools.column_joint_source import verify_notebook_job
+
+    notebook = tmp_path / 'native_images.ipynb'
+    job = {'job': 'pilot', 'native_plan': {'repeats': 1}}
+
+    def write(embedded):
+        payload = base64.b64encode(lzma.compress(json.dumps(embedded).encode())).decode()
+        source = f'JOB=json.loads(lzma.decompress(base64.b64decode({payload!r})))'
+        notebook.write_text(json.dumps({'cells': [{'cell_type': 'code', 'source': source}]}))
+        job['notebook_sha256'] = hashlib.sha256(notebook.read_bytes()).hexdigest()
+
+    write(job.copy())
+    verify_notebook_job(notebook, job)
+    write(dict(job, notebook_sha256='parent'))
+    with pytest.raises(ValueError, match='JOB literal differs'):
+        verify_notebook_job(notebook, job)

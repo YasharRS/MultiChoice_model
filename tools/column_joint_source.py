@@ -1,5 +1,39 @@
 """Derive input-only hooks from the retained, proven two-device executor."""
+import ast
+import base64
+import hashlib
+import json
+import lzma
 from pathlib import Path
+
+
+def verify_notebook_job(notebook, job):
+    """Check the published JOB contract without executing notebook code."""
+    raw = Path(notebook).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != job['notebook_sha256']:
+        raise ValueError('Notebook bytes differ from the registered digest')
+    cells = json.loads(raw)['cells']
+    encoded = []
+    for cell in cells:
+        if cell['cell_type'] != 'code':
+            continue
+        source = cell['source']
+        for node in ast.parse(''.join(source)).body:
+            if not (isinstance(node, ast.Assign) and len(node.targets) == 1
+                    and isinstance(node.targets[0], ast.Name) and node.targets[0].id == 'JOB'):
+                continue
+            for call in ast.walk(node.value):
+                if (isinstance(call, ast.Call) and isinstance(call.func, ast.Attribute)
+                        and isinstance(call.func.value, ast.Name) and call.func.value.id == 'base64'
+                        and call.func.attr == 'b64decode' and len(call.args) == 1
+                        and not call.keywords and isinstance(call.args[0], ast.Constant)
+                        and isinstance(call.args[0].value, str)):
+                    encoded.append(call.args[0].value)
+    if len(encoded) != 1:
+        raise ValueError('Notebook must contain one encoded JOB literal')
+    embedded = json.loads(lzma.decompress(base64.b64decode(encoded[0], validate=True)))
+    if embedded != {key: value for key, value in job.items() if key != 'notebook_sha256'}:
+        raise ValueError('Notebook JOB literal differs from its registered execution job')
 
 
 def worker(root):
