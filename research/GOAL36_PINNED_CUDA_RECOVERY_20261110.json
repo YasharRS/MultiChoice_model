@@ -1,0 +1,101 @@
+{
+  "schema": "goal36_verified_cuda_image_rollback_v1",
+  "registered_at": "2026-11-10T17:21:55.587637+00:00",
+  "status": "prepared_waiting_for_exact_predecessor_reconciliation",
+  "previous_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL36_EXECUTION_20261110_05.json",
+    "sha256": "57f99df3052c5a96fca29538fecd15a10052f7984240de8261bca09a01ba0e1f"
+  },
+  "preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-joint-matched-20261110t171700z\\pinned_recovery_preparation_01.json",
+    "sha256": "d25d4daad9d7f2903c609979c4ff9ded71996b38a719de33586828dddc63d6d1"
+  },
+  "read_only_input_and_quota_check": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-joint-matched-20261110t171700z\\pinned_preflight_read_only_01.json",
+    "sha256": "a95223ee91a854a3f233d955994fabd5b20960a0a510667123143fee0276454d"
+  },
+  "required_runtime": {
+    "required_docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+    "required_nvcc_version": "12.8.93"
+  },
+  "historical_environment": [
+    {
+      "ref": "yasharrs/wang-g35cc-3c-r0-20261105t113200z",
+      "version": 1,
+      "jobs": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal35-class-column-20261105t113200z\\jobs_manifest.json",
+        "sha256": "9f4f8995f97b75d54b473ec56c28ca4143c0fc8e477a10fd885c97daa5698908"
+      },
+      "metadata": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal35-class-column-20261105t113200z\\wang-g35cc-3c-r0\\kernel-metadata.json",
+        "sha256": "16e7375e5705f851d61958f93194988014020245352dd096a542c89478d02080"
+      },
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal35-class-column-20261105t113200z\\artifact_inventory\\wang-g35cc-3c-r0.json",
+        "sha256": "031d7e5aa71d6aa82424429128718acb8451e9c94c208209102aeaad554e62f0"
+      },
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal35-class-column-20261105t113200z\\artifact_backups\\wang-g35cc-3c-r0\\b18ab7b6c638\\v1\\report-519704df2efbc5.json",
+        "sha256": "4d15f4594471973004afce9ad5856e72d7280e41db010299375aeef44318088e"
+      }
+    },
+    {
+      "ref": "yasharrshahir/wang-g34rc-4c-r1-20261105t091334z",
+      "version": 1,
+      "jobs": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal34-incumbent-repeat-compare-20261105t091334z\\jobs_manifest.json",
+        "sha256": "b719f11c4bf654a8223623a2b02391bcd506987228e2f509e86a15ad693a8c71"
+      },
+      "metadata": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal34-incumbent-repeat-compare-20261105t091334z\\wang-g34rc-4c-r1\\kernel-metadata.json",
+        "sha256": "2bb38f40f7b8ac6fd6d10c7e92672f339c1a30472e94b14514e3b548192eafa1"
+      },
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal34-incumbent-repeat-compare-20261105t091334z\\artifact_inventory\\wang-g34rc-4c-r1.json",
+        "sha256": "c2e7388209bcdb3553590937b1f4c32dd98c00424fbfefeaed24e0c6e00a99db"
+      },
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal34-incumbent-repeat-compare-20261105t091334z\\artifact_backups\\wang-g34rc-4c-r1\\537c7ed601cd\\v1\\report-519704df2efbc5.json",
+        "sha256": "177ace002bb8516dd0564850c7a7126a18b822cde1ee720fade921b92286fc12"
+      }
+    }
+  ],
+  "old_pilots": [
+    {
+      "ref": "yasharrs/wang-cj-3c-0-20261110t153436z",
+      "version": 1,
+      "status": "QUEUED",
+      "failure_message": "",
+      "checked_at": "2026-11-10T17:20:55.526795+00:00"
+    },
+    {
+      "ref": "yasharrshahir/wang-cj-4c-0-20261110t153436z",
+      "version": 1,
+      "status": "QUEUED",
+      "failure_message": "",
+      "checked_at": "2026-11-10T17:20:55.216434+00:00"
+    }
+  ],
+  "same_science_and_sources": true,
+  "release": {
+    "stop_duplicate_pilot_launches": true,
+    "require_exact_old_v1_cancel_acknowledged_and_preserved_before_new_remote_submission": true,
+    "run_pinned_smoke_first": true,
+    "require_official_image_match_and_worker_compiler_proof": true,
+    "require_independent_full_Wang_and_two_reference_replays": true,
+    "launch_two_unchanged_matched_pilots_in_parallel_after_smoke": true
+  },
+  "joint": {
+    "local_default_image_waiter_stopped": true,
+    "preserved_waiter": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-joint-20261110t153437z\\joint_dispatch_wait_01.json",
+      "sha256": "4c1a3dcf26e8d4b169f44afab010bbc515240a85aac27790abccd167de53db09"
+    },
+    "remote_dispatch_attempted": false,
+    "science_requests_preserved": true,
+    "rebind_same_pinned_environment_before_any_joint_dispatch": true
+  },
+  "raw_human_data_uploaded": false,
+  "new_remote_submissions": 0,
+  "goal_complete": false
+}

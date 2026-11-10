@@ -38,6 +38,7 @@ from decision.validation import compare_snapshots
 from tools.collect_connected_wang_results import verify_rasters
 from tools.kaggle_parallel_vision import prepare_job, write_json
 from tools.native_source_storage import verify_receipt as verify_source_receipt
+from tools.verify_private_gpu_submission import verify_pinned_worker
 from tools.protected_kinetic_api import bind, read, sha
 from tools.review_synaptic_precision_readback import verify_receipt as verify_argument_receipt
 from tools.verify_paired_parallel_native import concurrent_interval, replay_equal
@@ -417,6 +418,7 @@ def collect(jobs_path, state_path, output, server_path=None):
                 and not inv.value.get("listing_stale") and not inv.unavailable and bool(inv.files)
                 and inv.value.get("input_weights", {}).get("backup_complete") is True,
                 "All published exact version artifacts and frozen input weights must be preserved")
+        runtime = verify_pinned_worker(job, expected, inv)
         source_root, cap_root = verified_source(inv, job)
         capsule = EvidenceCapsule(cap_root, job["evidence_capsule"]["manifest_sha256"],
                                   task, job["expected_checkpoint_sha256"][task])
@@ -481,8 +483,11 @@ def collect(jobs_path, state_path, output, server_path=None):
                                 preferred_control=preferred,
                                 readout_eligible=bool(background <= 1 and preferred["eligible"]),
                                 full_presented_stimulus_coverage=False, final_R10_confirmation=False))
-        job_proofs.append(dict(job=name, status="verified", inventory=bind(inv.path), parallel=parallel,
-                               fixed_parent=parent, published_files=len(inv.files)))
+        job_proof = dict(job=name, status="verified", inventory=bind(inv.path), parallel=parallel,
+                         fixed_parent=parent, published_files=len(inv.files))
+        if runtime is not None:
+            job_proof["pinned_worker_environment"] = runtime
+        job_proofs.append(job_proof)
     result = dict(schema=BANK_SCHEMA, status="verified", jobs_manifest=bind(jobs_path),
                   terminal_state=bind(state_path), design=design_spec, official_submission=bind(server_path),
                   protocol=bind(PROTOCOL), collector=bind(__file__), jobs=job_proofs, candidates=entries,

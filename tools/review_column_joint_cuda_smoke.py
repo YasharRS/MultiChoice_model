@@ -27,6 +27,7 @@ from tools.collect_class_column_native import complete_inventory
 from tools.kaggle_parallel_vision import prepare_job, write_json
 from tools.protected_kinetic_api import bind, read, sha
 from tools.review_synaptic_precision_readback import verify_receipt
+from tools.verify_private_gpu_submission import verify_pinned_worker
 from tools.vision_artifacts import _io_path
 from tools.windows_artifact_inventory import WindowsArtifactInventory
 
@@ -253,6 +254,9 @@ def review(jobs_path, state_path, output):
             result.update(status="technical_failure_preserved", diagnostics=diagnostic(inv))
         else:
             complete_inventory(inv)
+            runtime = verify_pinned_worker(job, read(result["server"]["path"])["jobs"][0], inv)
+            if runtime is not None:
+                result["pinned_worker_environment"] = runtime
             prefix, source_files = source_proof(inv, job, saved)
             result["verified_source_files"] = len(source_files)
             gate = check_cpu_gate(inv, prefix, job)

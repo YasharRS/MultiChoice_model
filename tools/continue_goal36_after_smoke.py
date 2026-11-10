@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 
 from tools.kaggle_parallel_vision import safe_message, state_lock, write_json
 from tools.column_joint_source import verify_notebook_job
+from tools.verify_private_gpu_submission import pinned_runtime
 
 TERMINAL = {"COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED", "CANCELLED"}
 WORK = ROOT.parent / "work"
@@ -82,7 +83,8 @@ def run(registration):
     if (len(jobs) != 2 or {job["account"] for job in jobs} != {"yasharrs", "yasharrshahir"}
             or {job["tasks"][0]: job["new_native_image_paths"] for job in jobs}
             != {"3class": 300, "4class": 400}
-            or any(compiler_bytes(job) != compiler_bytes(smoke_job) for job in jobs)):
+            or any(compiler_bytes(job) != compiler_bytes(smoke_job)
+                   or pinned_runtime(job) != pinned_runtime(smoke_job) for job in jobs)):
         raise ValueError("The registered two pilots must use the smoke's exact compiler repair")
     record = work / "goal36_continuation.json"
     data = dict(schema="finite_goal36_smoke_to_matched_v1", registration_sha256=sha(registration),
@@ -142,7 +144,9 @@ def run(registration):
                     or proof["jobs"]["sha256"] != sha(smoke_jobs)
                     or proof["deployment"]["sha256"] != sha(terminal_smoke)
                     or proof["status"] != "technical_smoke_verified"
-                    or proof["rollout_eligible"] is not True):
+                    or proof["rollout_eligible"] is not True
+                    or any(proof.get("pinned_worker_environment", {}).get(key) != value
+                           for key, value in pinned_runtime(smoke_job).items())):
                 stamp("smoke_review_blocks_rollout", review=str(smoke_review))
                 return 1
             stamp("smoke_verified", review=str(smoke_review))
