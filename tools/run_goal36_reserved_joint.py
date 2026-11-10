@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -23,6 +24,8 @@ from tools.upload_column_joint_sources import EXPECTED
 AX = WORK / "goal33_ax_runtime/Scripts/python.exe"
 TASKS = {"3class", "4class"}
 COMPILER_FILES = ("decision/cuda_toolchain.py", "decision/protected_kinetic_validation.py")
+WAIT_INTERVAL = 60
+WAIT_WINDOW = 6 * 3600
 
 
 def require(condition, reason):
@@ -356,11 +359,94 @@ def execute(registration):
             return 2
 
 
+def dependency_progress(original, original_sha256):
+    smoke_spec = original["smoke"]
+    smoke_path = Path(smoke_spec["finite_controller"])
+    matched_prep = read(checked(original["matched"]["preparation"]))
+    matched_path = Path(matched_prep["state"]).parent / "goal36_continuation.json"
+    smoke, matched = read(smoke_path), read(matched_path)
+    require(smoke["schema"] == "column_joint_cuda_smoke_controller_v1"
+            and smoke["ref"] == smoke_spec["ref"] and smoke["version"] == smoke_spec["version"] == 1
+            and smoke["jobs_manifest_sha256"] == smoke_spec["jobs"]["sha256"]
+            and smoke["server_audit_sha256"] == smoke_spec["server_submission"]["sha256"]
+            and matched["schema"] == "finite_goal36_smoke_to_matched_v1"
+            and matched["registration_sha256"] == original_sha256,
+            "Unknown smoke or matched controller receipt")
+    active_or_complete = {"SUBMITTED", "QUEUED", "RUNNING", "COMPLETE"}
+    native, smoke_status, matched_status = smoke.get("exact_status"), smoke["status"], matched["status"]
+    require(smoke_status in {"monitoring", "terminal_preserved"} and native in active_or_complete,
+            f"Exact smoke controller stopped or has unknown state: {smoke_status}/{native}")
+    if smoke_status == "terminal_preserved":
+        require(native == "COMPLETE" and smoke.get("backup_complete") is True,
+                "Exact terminal smoke was not successfully preserved")
+    require(matched_status in {"waiting_for_unique_smoke_controller", "smoke_verified",
+                              "monitoring_two_exact_matched_jobs", "matched_TRAIN_pilot_review_ready"},
+            "Exact matched controller stopped or has unknown state: " + matched_status)
+    statuses = matched.get("exact_statuses")
+    require(statuses is None or (len(statuses) == 2 and all(status in active_or_complete for status in statuses)),
+            "Exact matched native job stopped or has unknown state: " + str(statuses))
+    independent_smoke = smoke_status == "terminal_preserved" and smoke_proof(original) is not None
+    matched_ready = matched_status == "matched_TRAIN_pilot_review_ready"
+    require(not matched_ready or independent_smoke, "Matched receipt has no independent terminal smoke review")
+    return dict(smoke_exact_status=native, smoke_controller_status=smoke_status,
+                matched_controller_status=matched_status, matched_exact_statuses=statuses,
+                dependency_receipts_ready=independent_smoke and matched_ready)
+
+
+def wait_and_execute(registration):
+    spec = binding(registration)
+    reg = read(checked(spec))
+    work = Path(reg["state"]).resolve().parent
+    require(reg["schema"] == "goal36_offline_joint_execution_v1" and work.parent == WORK / "kaggle_parallel_vision"
+            and work.name == reg["run_id"] and work.is_dir(), "Exact existing joint work directory required")
+    receipt = work / "joint_dispatch_wait_01.json"
+    with state_lock(receipt):
+        if receipt.exists():
+            raise FileExistsError("Reconcile the prior joint dispatch waiter before any action")
+        clock = datetime.now().astimezone()
+        record = dict(schema="finite_goal36_joint_dispatch_wait_v1", registration=spec, pid=os.getpid(),
+                      started_at=clock.isoformat(), wait_deadline=(clock + timedelta(seconds=WAIT_WINDOW)).isoformat(),
+                      poll_seconds=WAIT_INTERVAL, dispatch_attempted=False, goal_complete=False)
+
+        def stamp(status, *, announce=True, **fields):
+            record.update(status=status, updated_at=datetime.now().astimezone().isoformat(), **fields)
+            write_json(receipt, record)
+            if announce:
+                print(json.dumps(dict(status=status, **fields)), flush=True)
+
+        deadline = time.monotonic() + WAIT_WINDOW
+        stamp("waiting_for_exact_dependency_reviews")
+        try:
+            _, original, _, _, _, _ = gate(checked(spec))
+            previous = None
+            while time.monotonic() < deadline:
+                progress = dependency_progress(original, reg["original_execution"]["sha256"])
+                if progress["dependency_receipts_ready"]:
+                    report = gate(checked(spec))[-1]
+                    require(all(report["gates"].values()), "Fresh independent reviews or storage gate failed")
+                    stamp("executing_once", dispatch_attempted=True, dependencies=progress, gate_report=report)
+                    code = execute(checked(spec))
+                    stamp("execution_returned", execution_exit_code=code)
+                    return code
+                stamp("waiting_for_exact_dependency_reviews", announce=previous != progress, dependencies=progress)
+                previous = progress
+                time.sleep(max(0, min(WAIT_INTERVAL, deadline - time.monotonic())))
+            stamp("wait_window_elapsed")
+        except Exception as exc:
+            stamp("execution_needs_reconciliation" if record["dispatch_attempted"] else "dependency_or_gate_blocked",
+                  error=safe_message(str(exc)))
+        return 2
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registration", type=Path, required=True)
-    parser.add_argument("--execute", action="store_true", help="Launch once only after the offline and live gates pass")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--execute", action="store_true", help="Launch once only after the offline and live gates pass")
+    mode.add_argument("--wait-and-execute", action="store_true", help="Wait locally up to six hours before a single gated launch")
     args = parser.parse_args()
+    if args.wait_and_execute:
+        raise SystemExit(wait_and_execute(args.registration.resolve()))
     if args.execute:
         raise SystemExit(execute(args.registration.resolve()))
     report = gate(args.registration.resolve())[-1]
