@@ -46,7 +46,7 @@ STAGE = "column_joint_cuda_reference_smoke"
 JOB = "wang-cxx17-smoke"
 
 
-def write_bundle(destination, parent, retained_source, references):
+def write_bundle(destination, parent, retained_source, references, fixed_sources):
     """Copy original code and technical arrays, and replace only compile hooks."""
     with zipfile.ZipFile(parent["bundle_path"]) as original:
         old_manifest = json.loads(original.read("source_manifest.json"))
@@ -83,8 +83,7 @@ def write_bundle(destination, parent, retained_source, references):
                     raise ValueError("Credential-like text is forbidden in the capsule")
                 capsule.writestr(name, raw)
                 hashes[name] = digest
-            for name in sorted(FIXED_SOURCES):
-                raw = (ROOT / name).read_bytes()
+            for name, raw in sorted(fixed_sources.items()):
                 ast.parse(raw)
                 capsule.writestr(name, raw)
                 hashes[name] = hashlib.sha256(raw).hexdigest()
@@ -102,10 +101,18 @@ def write_bundle(destination, parent, retained_source, references):
     return source
 
 
-def build(stamp):
+def build(stamp, retry_from=None):
     if not re.fullmatch(r"\d{8}t\d{6}z", stamp):
         raise ValueError("Use a fresh canonical UTC stamp")
     verify_native_worker(ROOT)
+    fixed_sources = {name: (ROOT / name).read_bytes() for name in FIXED_SOURCES}
+    if retry_from is not None:
+        original, = read(retry_from)["jobs"]
+        if original["stage"] != STAGE or original["account"] != ACCOUNT or sha(original["bundle_path"]) != original["bundle_sha256"]:
+            raise ValueError("Use the retained exact technical smoke source for a retry")
+        with zipfile.ZipFile(original["bundle_path"]) as archive:
+            for name in FIXED_SOURCES - {WORKER}:
+                fixed_sources[name] = archive.read(name)
     prior = next(job for job in read(OLD_JOBS)["jobs"] if job["account"] == ACCOUNT)
     if sha(prior["bundle_path"]) != prior["bundle_sha256"]:
         raise ValueError("The exact prior Wang capsule changed")
@@ -154,7 +161,7 @@ def build(stamp):
     directory.mkdir(parents=True)
     work.mkdir(parents=True)
     bundle = work / "smoke_source.zip"
-    source = write_bundle(bundle, prior, retained, references)
+    source = write_bundle(bundle, prior, retained, references, fixed_sources)
     bundle_hash = sha(bundle)
     dataset = ACCOUNT + "/wang-cxx17-src-" + bundle_hash[:12]
     job = dict(
@@ -230,5 +237,6 @@ def build(stamp):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stamp", required=True)
+    parser.add_argument("--retry-from", type=Path, help="Retain the other fixed source members from this smoke manifest")
     args = parser.parse_args()
-    print(json.dumps(build(args.stamp)))
+    print(json.dumps(build(args.stamp, args.retry_from)))

@@ -82,3 +82,15 @@ def test_goal36_never_reads_a_changed_manifest_or_other_round(tmp_path):
     entries = watch.goal36_entries(round_id, root)
     assert len(entries) == 3
     assert {entry['goal36_lane'] for entry in entries} == {'smoke', 'matched'}
+
+
+def test_goal36_retry_uses_only_joint_registration_bound_to_current_smoke(tmp_path):
+    root, round_id, _ = goal36(tmp_path)
+    research = root / 'research'
+    original = json.loads((research / 'GOAL36_EXECUTION_20261110_02.json').read_text())
+    current = write(research / 'GOAL36_EXECUTION_20261110_03.json', dict(original, technical_retry=True))
+    assert {e['goal36_lane'] for e in watch.goal36_entries(round_id, root)} == {'smoke', 'matched'}
+
+    prior = json.loads((research / 'GOAL36_JOINT_SCREEN_EXECUTION_20261110.json').read_text())
+    write(research / 'GOAL36_JOINT_SCREEN_EXECUTION_20261110_02.json', dict(prior, original_execution=current))
+    assert len(watch.goal36_entries(round_id, root)) == 9

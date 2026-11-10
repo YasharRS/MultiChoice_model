@@ -1,0 +1,97 @@
+{
+  "schema": "goal36_smoke_scratch_cause_verified_retry_v1",
+  "registered_at": "2026-11-10T13:44:45.402103+00:00",
+  "status": "repaired_locally_before_fresh_exact_submission",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261110_v36.json",
+    "sha256": "5bf27ef03a4de9a4d703c15a29f2510a3ba7ad9646fbdbaa8fe0bc7a62e9790b"
+  },
+  "retry_authorization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\EXECUTION_RETRY_AUTHORIZATION_20261102.json",
+    "sha256": "a78c23e0b71aaa23aa42b77a6f8780d5e1dae6ff30f4c74bf5092246b241d0cb"
+  },
+  "failed": {
+    "ref": "yasharrs/wang-cxx17-smoke-20261110t122822z",
+    "version": 1,
+    "terminal": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t122822z\\terminal_deployment_01.json",
+      "sha256": "3ee30f94b4bfbe05aa37c0fe605bdb0ff799bf5eba06b5f4f7e8e8b1d788a498"
+    },
+    "review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t122822z\\independent_smoke_review_01.json",
+      "sha256": "dc7157166fcaa3d39b878c99cb49b83495a5c8987803351b5f0df4389bedffec"
+    },
+    "inventory": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t122822z\\artifact_inventory\\wang-cxx17-smoke.json",
+      "sha256": "4ee8f5a646a0c338cf1b2f64dac2c8c4e53fba787480bbdbc9220932905c8710"
+    },
+    "dependency_install": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t122822z\\artifact_backups\\wang-cxx17-smoke\\6e9a927904d9\\v1\\dependency_install-a5a65668234b69.log",
+      "sha256": "0bec9f3e2b6b1553534122b33176c314ad81f6cddd57445503637fd81110fca4"
+    },
+    "retained_kernel_log": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t122822z\\artifact_backups\\wang-cxx17-smoke\\6e9a927904d9\\v1\\live-kernel.log",
+      "sha256": "dac76c663d1fe7061ccd99663c83efcb860afd137dd5f0dbe16da100e952f852"
+    },
+    "deduplicated_costs": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t122822z\\account_costs_after_smoke_01.json",
+      "sha256": "639261c8b25cef95009dc80237f5373b6c46947dcdb9d07422d341bbe6aca753"
+    },
+    "published_files": 384,
+    "published_bytes": 5519723
+  },
+  "demonstrated_cause": "Kaggle did not create /kaggle/temp. Creating a temporary child failed before the physical CUDA probe, parity gate or Wang compilation. Both pinned dependencies installed successfully.",
+  "repair": "Use Python temporary-directory selection. Only the scratch path argument changed. Preserve physical checks and both exact replay anchors.",
+  "matched_workers_already_create_scratch_parents": true,
+  "replacement": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\jobs_manifest.json",
+    "sha256": "af1c66621f177265a787c507010e25a20f1bf40f1e93653848a31ca391ff153c"
+  },
+  "preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\preparation.json",
+    "sha256": "80c8d4b0f01da2d8042952b69768d9ee2b5254c008bb1da018baf3a1d94567dc"
+  },
+  "source_bundle": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\smoke_source.zip",
+    "sha256": "3c5be6f275676d1d679ff1a794e37ec9a1515f1ef18a2aaee9528c0418015398"
+  },
+  "changed_bundle_members": [
+    "behavioral/research/column_joint_cuda_smoke.py",
+    "source_manifest.json"
+  ],
+  "identical_bundle_members": 337,
+  "compiler_member_hashes": [
+    "59fd84314c9c54a3ed6bc8e700803933673b87d4be268120a10d6358d9b6f54c",
+    "e70199d5437f8ed77d0196483828fcb814dc3e1fe9e283db13bb290efb432192"
+  ],
+  "job_diff_exclusively_immutable_identity": [
+    "bundle_input",
+    "bundle_path",
+    "bundle_sha256",
+    "directory",
+    "expected_input_versions",
+    "kernel_slug",
+    "notebook_sha256",
+    "run_id",
+    "source_manifest_sha256"
+  ],
+  "offline_preparation_superseded": {
+    "preparation": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134230z\\preparation.json",
+      "sha256": "5e4e21d7500d499db5c2d2e76cdaae6b16547b05f181bbb7d06f4ff059087b35"
+    },
+    "remote_submissions": 0
+  },
+  "test_log": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\scratch_regression_tests_01.txt",
+    "sha256": "a62864ddc3d4d00644865f453253d8f57d9df5cc8f7f95cacf453e405c76aa6b"
+  },
+  "runtime_cuda_verified": false,
+  "new_native_paths": 0,
+  "new_Ax_observations": 0,
+  "authorized_fresh_smoke_attempts": 1,
+  "matched_release_requires_independent_smoke_pass": true,
+  "held_outcomes_read": false,
+  "raw_human_data_uploaded": false,
+  "goal_complete": false
+}

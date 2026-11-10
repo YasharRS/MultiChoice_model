@@ -255,7 +255,10 @@ def poll_entry(entry):
 def goal36_entries(round_id,root):
     """Discover only the registered Goal 36 lanes, including unsubmitted jobs."""
     root=Path(root).resolve()
-    registration=root/'research/GOAL36_EXECUTION_20261110_02.json'
+    research=root/'research'
+    registration=research/'GOAL36_EXECUTION_20261110_03.json'
+    if not registration.is_file():
+        registration=research/'GOAL36_EXECUTION_20261110_02.json'
     current=_small_json(registration)
     if (current.get('schema')!='goal36_execution_20261110_v1'
             or current.get('app_goal_status')!='active'):
@@ -283,9 +286,12 @@ def goal36_entries(round_id,root):
                 manifest=bound(spec['manifest'],dist)
                 state=Path(_small_json(bound(spec['preparation'],work))['state'])
             else:
-                spec=_small_json(root/'research/GOAL36_JOINT_SCREEN_EXECUTION_20261110.json')
+                joint_registration=research/'GOAL36_JOINT_SCREEN_EXECUTION_20261110_02.json'
+                if not joint_registration.is_file():
+                    joint_registration=research/'GOAL36_JOINT_SCREEN_EXECUTION_20261110.json'
+                spec=_small_json(joint_registration)
                 if (spec.get('schema')!='goal36_offline_joint_execution_v1'
-                        or bound(spec['original_execution'],root/'research')!=registration):
+                        or bound(spec['original_execution'],research)!=registration):
                     continue
                 manifest=bound(spec['jobs_manifest'],dist)
                 state=Path(spec['state'])

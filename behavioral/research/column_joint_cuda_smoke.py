@@ -76,7 +76,7 @@ def run_stage(job, inputs, output, deadline, validation_dir):
     write(root / "gpu_preflight.json", preflight)
     os.environ["CUDA_VISIBLE_DEVICES"] = "0"
     code = Path(__file__).resolve().parents[2]
-    with tempfile.TemporaryDirectory(prefix="wang-cxx17-smoke-", dir="/kaggle/temp") as scratch:
+    with tempfile.TemporaryDirectory(prefix="wang-cxx17-smoke-") as scratch:
         temp = Path(scratch)
         pci = physical_device(temp)
         print("WANG_SMOKE protected CPU/CUDA fixture on PCI " + pci, flush=True)

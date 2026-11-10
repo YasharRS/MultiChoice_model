@@ -27,6 +27,7 @@ from tools.collect_class_column_native import complete_inventory
 from tools.kaggle_parallel_vision import prepare_job, write_json
 from tools.protected_kinetic_api import bind, read, sha
 from tools.review_synaptic_precision_readback import verify_receipt
+from tools.vision_artifacts import _io_path
 from tools.windows_artifact_inventory import WindowsArtifactInventory
 
 PREFIX = "human_outputs/"
@@ -188,13 +189,26 @@ def diagnostic(inv):
         stage = "protected_parity_or_full_compile"
     elif PREFIX + "gate.log" in inv.verified:
         stage = "protected_cpu_cuda_gate"
+    elif PREFIX + "gpu_preflight.json" in inv.verified:
+        stage = "worker_setup_before_protected_gate"
     else:
         stage = "setup_or_dependency_install"
-    errors = []
-    for name in (PREFIX + "gate.log", "dependency_install.log"):
-        if name not in inv.verified:
+    logs = [(name, inv.get(name)) for name in (PREFIX + "gate.log", "dependency_install.log")
+            if name in inv.verified]
+    for name in ("log_backup", "live_log_backup"):
+        info = inv.value.get(name) or {}
+        if not info.get("local_path"):
             continue
-        lines = inv.get(name).read_text(encoding="utf-8", errors="replace").splitlines()
+        path = Path(info["local_path"]).resolve()
+        require(path.is_relative_to(Path(inv.value["local_directory"]).resolve()),
+                "Kernel log escaped its exact-version backup directory")
+        source = _io_path(path)
+        require(source.stat().st_size == info.get("bytes") and sha(source) == info.get("sha256"),
+                "Preserved kernel log size or digest differs")
+        logs.append((name, source))
+    errors = []
+    for name, path in logs:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
         for line in lines:
             if re.search(r"fatal error:|error:|RuntimeError:|Error:|requires at least", line, re.IGNORECASE):
                 line = re.sub(r"https?://\S+|KGAT_[A-Za-z0-9]+", "[redacted]", line.strip())
