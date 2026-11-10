@@ -1,0 +1,45 @@
+{
+  "schema": "goal36_column_joint_ownTRAIN_screen_v1",
+  "registered_at": "2026-11-10T12:33:40.895997+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261110_v36.json",
+    "sha256": "5bf27ef03a4de9a4d703c15a29f2510a3ba7ad9646fbdbaa8fe0bc7a62e9790b"
+  },
+  "context": "source_0",
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "parity_proof": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\coupled_column_wang_20261106\\matched_control_parity_20261110_01.json",
+    "sha256": "75c2406163e2406473eb5f4e30c8baa7906655f2225272320b8e8f46538f574e"
+  },
+  "original_observer_contract": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\COLUMN_JOINT_NATIVE_REGISTRATION_20261106.json",
+    "sha256": "1f252821bdb9864f49f277dc20c8aa3e6428e0889f5591cf5595cdda4ee19b3f"
+  },
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "choice_objective": "0.5*(JSD/original_TRAIN_HH_JSD + accuracy_MAE/original_TRAIN_HH_accuracy)",
+  "original_nonworse_tolerance": 1e-12,
+  "minimum_meaningful_screen_improvement": 1e-12,
+  "future_joint_objective": "If physical and choice gates pass, compare equally calibrated ownTRAIN time and confidence with original complete J; J_reg=J (no new penalty in this block). Preserve infeasible choice data separately; absent objectives remain absent.",
+  "source_sha256": {
+    "tools/score_column_joint_owntrain.py": "46b0957d535ab9ad74c9275a68122ab52209619736b1890a85cd38e0955bc06a",
+    "behavioral/research/goal32_native_objective.py": "eca107496d0e6d24509a89a456bec62693d470ec0d95634b76aa63ec95d50fb2",
+    "behavioral/research/pooled_protocol.py": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/pilot/observation.py": "e7d7645634d473482e4e61bf6068f454fb1b079ff3a3e31dc21bcdc1d18b1b42",
+    "behavioral/research/population_gain_fit.py": "5b39855c30e8eedf9ad25eb13b34abdd9b3e49d9951ec5d5500c31e737c7b410",
+    "behavioral/research/case_locked_readout.py": "e058cec513ee3cff0449fe882a25d22b739d31365fe1a4745a1eb7353b48ddbe"
+  },
+  "raw_humans_uploaded": false,
+  "held_outcomes_access": "none",
+  "new_neural_simulations": 0,
+  "incumbents_promoted": false
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "evidence_ranked_human_fit_goal_v36",
+  "revision": 36,
+  "date_tehran": "2026-11-10",
+  "status": "active_unachieved",
+  "supersedes": "research/HUMAN_FIT_GOAL_20261105_v35_02.json",
+  "objective": "Improve both protected full SNN to Wang behavioral fits, with a shared scientific method and separate numeric parameters for the three- and four-choice tasks.",
+  "reference_and_data": {
+    "protected_display": "research/CURRENT_BEST_FIT_DISPLAY_20261103.json",
+    "protocol": "../work/pooled_human_fit_20261101/protocol_01.json",
+    "original_observations": 25200,
+    "participants_per_task": 20,
+    "noisy_stimuli": {"3class": 540, "4class": 720},
+    "selection_scope": "Use each context's own TRAIN outcomes. Keep all noise variants of an image source together, and preserve the original five source folds and five subject folds. Lock selection before any new held scoring.",
+    "original_human_human_margins": "Use the existing TRAIN-only 200-resample margins and the original separate endpoint thresholds. Preserve cohort and data."
+  },
+  "priorities": [
+    {
+      "stage": "four_choice_variance_confirmation",
+      "status": "closed_scientific_negative",
+      "review": "research/GOAL35_K4_REPEAT_AND_OMISSION_REVIEW_20261105.json",
+      "decision": "The paired R3 comparison used 4,320 native paths. Both variants failed the original omission limit. Retain the protected four-choice fit as reference."
+    },
+    {
+      "stage": "one_account_cuda_reference_check",
+      "status": "next",
+      "account": "yasharrs",
+      "decision": "Require the actual CUDA build with both C++17 flags and the full circuit's saved reference and physical controls. Preserve every published artifact. Register and reconcile one exact private notebook before considering a larger launch."
+    },
+    {
+      "stage": "matched_choice_repairs",
+      "status": "requires_verified_cuda_reference",
+      "3class": "Isolate a small class-shared Conv3 connector change at fixed Wang input settings and recurrent circuit. Compare to the identical reference on the same TRAIN image indices and paired random streams. Measure high-noise cow/dog to horse errors, horse recall, choice divergence, bias, ties and omissions.",
+      "4class": "Hold the protected connector fixed and evaluate gain and contrast against the identical reference. Examine the full wrong-choice distribution at high noise and guard against omissions. Use existing equal-support native results when their physical inputs, source, seed, slots and scoring contract match.",
+      "joint_screen": "Preserve the 12 reserved precontrast column/gain/contrast Ax requests as a separate TRAIN screen. A joint candidate needs a matched gain-and-contrast-only comparison before attributing an effect to the connector.",
+      "search": "Use actual paired full-circuit scores for noise-aware Ax/BoTorch. Add a small justified block of intrinsic Wang parameters only with useful sensitivity. Keep incompatible histories separate."
+    },
+    {
+      "stage": "matched_behavioral_calibration_and_attribution",
+      "status": "requires_choice_qualification",
+      "decision": "Fit equally flexible ownTRAIN DT, RT and numeric confidence observers for reference and candidate. Use ordinal confidence as a secondary report. Compare connector by Wang combinations and simple/recurrent-off controls with the same evidence and reporting freedom to estimate the contribution of Wang."
+    },
+    {
+      "stage": "final_confirmation",
+      "status": "requires_locked_identity",
+      "decision": "One locked model identity per task, all 540/720 noisy stimuli with at least ten actual full-circuit repeats, original held folds, matched reference and no-image controls, and separate human and neural uncertainty."
+    }
+  ],
+  "objective_and_acceptance": {
+    "loss": "Keep Goal v35's weighted original TRAIN-margin-scaled loss: equal components for choices (choice JSD and accuracy), time (arithmetic mean DT and RT) and arithmetic mean numeric confidence by class and noise.",
+    "separate_checks": "Original choice, accuracy, class bias, tie and omission guards apply before observer calibration. Success requires each primary endpoint to pass its original margin in both held-source and held-subject families for each task, with all controls and coverage verified.",
+    "stop_rule": "Two comparable valid scientific rounds with less than the original 5% qualified improvement trigger a bottleneck review. Technical failures are recorded separately and only retried when the demonstrated cause is repaired."
+  },
+  "execution": {
+    "compute": "Use the six authorized accounts for independent work once the smoke passes. Check account quota and local storage before submission, retain all costs, and use private isolated authentication.",
+    "privacy_and_preservation": "Only private code, features, connector parameters and simulation inputs; no raw human outcomes or credentials on Kaggle. Keep exact versions, hashes, logs and all available outputs. Preserve earlier failures and incumbents.",
+    "model_contract": "Retain the RFF256 regional first-spike representation and frozen SNN initially, with full 2,000-neuron Wang, 0.1 ms Euler float64 and the existing physical gates. Consider retraining or resizing only after locating the corresponding bottleneck.",
+    "watching": "Use one finite process for this stage, with low-frequency status and meaningful user updates. The old recurring automation remains paused."
+  },
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

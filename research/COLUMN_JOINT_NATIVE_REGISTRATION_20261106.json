@@ -1,0 +1,57 @@
+{
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "stimulus_preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261104_v30\\classical_Wang_full_stimuli_01\\preparation.json",
+    "sha256": "effc46e5b597c7e15b702c2b3a226ec99cc004988fa78cff9ed848a9b39a6e99"
+  },
+  "confidence_families": {
+    "3class": "M1",
+    "4class": "parametric"
+  },
+  "attempt_watchdogs_seconds": {
+    "histogram": 10.0,
+    "confidence": 120.0,
+    "parametric": 120.0
+  },
+  "max_nfev": 2000,
+  "choice_guards": [
+    "choice_jsd",
+    "accuracy_mae",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "nonworse_tolerance": 1e-12,
+  "objective_formula": "J=(.5*(choiceJSD/mJSD+accuracyMAE/mAcc)+.5*(meanDTMAE/mDT+meanRTMAE/mRT)+meanCMAE/mC)/3",
+  "schema": "precontrast_column_joint_native_optimization_v1",
+  "context": "source_0",
+  "fixed_RFF_dimensions": 256,
+  "operator": "W0 diag(exp(u)) before contrast; sum(u)=0; fixed original visualTRAINq95",
+  "intrinsic_Wang_frozen": true,
+  "SNN_frozen": true,
+  "initial_points_per_task": 6,
+  "points_per_notebook": 2,
+  "initial_native_repeats": 1,
+  "confirmation_native_repeats": 3,
+  "optimizer": "Ax/BoTorch constrained qLogNEI after independent Sobol initialization",
+  "noise": "Unknown R1 SEM is None, never zero; R3 confirmation is separate fidelity and does not silently overwrite R1 history.",
+  "search_block_points_per_task": 12,
+  "scientific_review_after_two_rounds_under_5percent_gain": true,
+  "prior_studies_not_reset": true,
+  "prior_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\JOINT_BRIDGE_WANG_ALGORITHM_20261103_v28.json",
+    "sha256": "243189eeece7aef0ea813acee480fd287232e75c29fc767f31c441d9b3d4bcb8"
+  },
+  "legacy_postcontrast_score": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\coupled_column_wang_20261106\\legacy_column_scoring_01\\result.json",
+    "sha256": "b5d810fc0a4f733caa6000c8cde6db931d8ae00ca2a15ca05bd042b31364ea33"
+  },
+  "legacy_nonzero_points_imported": false,
+  "raw_humans_uploaded": false,
+  "outer_held_outcomes_used": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

@@ -57,6 +57,8 @@ def load_index(root, k):
 
 def run_gpu(output, reference_dir, k, watchdog_seconds=1200):
     import brian2 as br
+    from .cuda_toolchain import configure_brian2cuda, build_with_verified_standard
+    compiler_setup = configure_brian2cuda(br)
     from .config import WangConfig
     from .inputs import RateSchedule
     from .standalone_argument_readback import run_verified_argument_transport
@@ -75,17 +77,14 @@ def run_gpu(output, reference_dir, k, watchdog_seconds=1200):
     build = root / 'cuda_build'
     model = build_synaptic_network(cfg, backend='cuda_standalone', stimulus_rates_hz=schedule,
                                   replay=replay, monitor_state=True, build_directory=build)
-    br.prefs.devices.cuda_standalone.cuda_backend.extra_compile_args_nvcc = [
-        s for s in br.prefs.devices.cuda_standalone.cuda_backend.extra_compile_args_nvcc
-        if s not in ('-use_fast_math', '--use_fast_math')]
     model.E.V, model.I.V = e * br.mV, i * br.mV
     model.run()
-    br.device.build(directory=str(build), run=False)
+    build_with_verified_standard(br.device, build, run=False)
     report = dict(schema='protected_kinetic_full_neuron_gpu_v30', passed=True, source_hashes=source_hashes(),
                   cases={}, CPU_reference_sha256=index['original_report']['sha256'],
                   portable_index_sha256=digest(reference_dir/'index.json'),
                   full_neurons_per_replica=2000, batch_size=2, runtime_parameter_replacement=True,
-                  actual_argument_readback_required=True)
+                  actual_argument_readback_required=True, compiler_setup=compiler_setup)
     for name, case in task['cases'].items():
         if time.monotonic() - started > watchdog_seconds:
             raise TimeoutError('New-value physical fixture operational watchdog')
