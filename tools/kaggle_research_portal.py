@@ -1,0 +1,301 @@
+"""Loopback research portal with one read-only Kaggle refresh worker."""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import math
+import mimetypes
+from pathlib import Path
+import re
+import threading
+import time
+from urllib.parse import unquote, urlsplit
+
+from tools.kaggle_parallel_vision import safe_message, state_lock, write_json
+from tools import research_dashboard as dashboard
+from tools import watch_research
+from tools.watch_kaggle_vision import SnapshotMemory
+
+ROOT = Path(__file__).resolve().parents[1]
+ACCOUNTS = dashboard.GOAL36_ACCOUNTS
+ASSETS = frozenset({
+    "index.html", "tree.js", "live.js", "live.css",
+    "3class_best_fit_by_class.svg", "4class_best_fit_by_class.svg",
+})
+PROFILES = {account: "personal" if account == "yasharrshahir" else account for account in ACCOUNTS}
+
+
+def utcnow():
+    return datetime.now(timezone.utc)
+
+
+def _stamp(value):
+    return value.isoformat() if isinstance(value, datetime) else value
+
+
+def _text(value, limit=500):
+    message = safe_message(str(value or ""), max_length=limit)
+    return re.sub(r"[A-Za-z]:[\\/][^\s\"'<>]+", "[local path omitted]", message)
+
+
+def _number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return value if math.isfinite(value) else None
+
+
+def _ref(value, account):
+    return value if isinstance(value, str) and re.fullmatch(re.escape(account) + r"/[A-Za-z0-9_-]+", value) else None
+
+
+def _quota(value):
+    return dict(status=_text(value.get("status", "unavailable")),
+                checked_at=_stamp(value.get("checked_at")),
+                total_hours=_number(value.get("total_hours")),
+                used_hours=_number(value.get("used_hours")),
+                remaining_hours=_number(value.get("remaining_hours")),
+                error=_text(value.get("error")), source=_text(value.get("source")))
+
+
+def public_snapshot(value, quotas, cli_statuses, now=None):
+    """Project only display fields. Never serialize manifests or deployment state."""
+    now = now or utcnow()
+    accounts = {account: dict(account=account, role="compute", quota=_quota(quotas.get(account, {})), jobs=[])
+                for account in ACCOUNTS}
+    for row in value.get("rows", []):
+        account = row.get("account")
+        if account not in accounts or row.get("status") == "IDLE":
+            continue
+        spec = row.get("job_spec", {})
+        ref = _ref(spec.get("kernel_slug"), account)
+        version = row.get("version")
+        version = version if type(version) is int and version > 0 else None
+        status = _text(row.get("status", "UNKNOWN"), 50)
+        gpu = row.get("gpu") or {}
+        measured = dashboard.timestamp(gpu.get("measured_at"))
+        age = (now - measured).total_seconds() if measured else None
+        identity_matches = bool(ref and version and gpu.get("ref", ref) == ref
+                                and gpu.get("version", gpu.get("version_number", version)) == version)
+        fresh = bool(identity_matches and status == "RUNNING" and row.get("gpu_fresh")
+                     and age is not None and 0 <= age <= 90)
+        devices = []
+        if identity_matches:
+            for device in gpu.get("gpus", []):
+                devices.append({key: _text(device.get(key)) if key == "name" else _number(device.get(key))
+                                for key in ("index", "name", "utilization_percent", "memory_used_bytes", "memory_total_bytes")})
+        progress = dashboard.progress(row) if version else None
+        batches = ({key: progress.get(key) for key in ("done", "total", "percent", "source")}
+                   if progress else None)
+        artifacts = row.get("artifact_details") or {}
+        cli = cli_statuses.get(ref) if ref and version else None
+        logs = row.get("all_lines") or row.get("lines") or []
+        job = dict(id=_text(row.get("job"), 160), ref=ref, version=version,
+                   status=status, checked_at=_stamp(row.get("checked_at")),
+                   source="Kaggle CLI + exact-version API", url="https://www.kaggle.com/code/" + ref if ref and version else None,
+                   phase=_text(row.get("progress", {}).get("phase")),
+                   stage=_text(row.get("stage_line") or row.get("role"), 850),
+                   batches=batches, gpu=dict(fresh=fresh, age_seconds=age,
+                       measured_at=_stamp(gpu.get("measured_at")) if identity_matches else None, devices=devices),
+                   artifacts=dict(verified_files=_number(artifacts.get("verified_files")), bytes=_number(artifacts.get("bytes"))),
+                   logs=[_text(line, 700) for line in logs[-12:]],
+                   error=_text(row.get("error", {}).get("message") if isinstance(row.get("error"), dict) else row.get("error")))
+        job["cli"] = (dict(status=_text(cli.get("latest_status") or "READ_ERROR", 50), scope="latest",
+                           checked_at=_stamp(cli.get("checked_at")), error=_text(cli.get("error"))) if cli else None)
+        accounts[account]["jobs"].append(job)
+    return dict(schema="local_kaggle_research_portal_v1", updated_at=_stamp(value.get("updated_at", now)),
+                stage=_text(value.get("active_goal_stage"), 1200), accounts=list(accounts.values()))
+
+
+class SnapshotReader:
+    def __init__(self, root, round_id, cache):
+        self.root = Path(root)
+        self.round_id = round_id
+        self.cache = Path(cache)
+        self.memory = SnapshotMemory()
+        self.quotas = dashboard.read_json(self.root.parent / "work/dashboard_live_20261031/account_gpu_quotas.json")
+        cli_quotas = dashboard.read_json(self.cache.parent / "portal_cli_quotas.json")
+        for account, quota in cli_quotas.items():
+            if quota.get("checked_at"):
+                self.quotas[account] = quota
+
+    def __call__(self):
+        from tools.kaggle_portal_cli import read_status, read_quota
+
+        value = watch_research.dashboard_context(
+            watch_research.snapshot(self.round_id, self.root, self.memory), self.root)
+        now = utcnow()
+        pending_quota = [account for account in ACCOUNTS
+                         if (dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) is None
+                             or dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) > 120)]
+        jobs = {row["job_spec"]["kernel_slug"]: row["job_spec"] for row in value.get("rows", [])
+                if type(row.get("version")) is int and row["version"] > 0
+                and row.get("account") in ACCOUNTS and _ref(row.get("job_spec", {}).get("kernel_slug"), row["account"])}
+        cli_statuses = {}
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            statuses = {ref: pool.submit(read_status, job) for ref, job in jobs.items()}
+            quota_calls = {account: pool.submit(read_quota, account, PROFILES[account]) for account in pending_quota}
+            for ref, future in statuses.items():
+                try:
+                    cli_statuses[ref] = future.result()
+                except Exception as exc:
+                    cli_statuses[ref] = dict(status="READ_ERROR", error=_text(exc))
+            for account, future in quota_calls.items():
+                try:
+                    current = future.result()
+                except Exception as exc:
+                    current = dict(status="unavailable", error=_text(exc))
+                if current.get("status") == "available":
+                    self.quotas[account] = current
+                else:
+                    self.quotas[account] = dict(self.quotas.get(account, {}), status="unavailable", error=current.get("error"))
+        write_json(self.cache.parent / "portal_cli_quotas.json", self.quotas)
+        return public_snapshot(value, self.quotas, cli_statuses)
+
+
+class PortalState:
+    """One refresh at a time, independent of how many browsers are open."""
+    def __init__(self, refresh, interval=30, cache=None):
+        self.refresh = refresh
+        self.interval = max(15, interval)
+        self.cache = Path(cache) if cache else None
+        self._lock = threading.Lock()
+        self._wake = threading.Event()
+        self._stop = threading.Event()
+        self._last_request = float("-inf")
+        self._refreshing = False
+        self._error = None
+        self._started_at = utcnow().isoformat()
+        self._value = dashboard.read_json(self.cache) if self.cache else {}
+        self._thread = None
+
+    def snapshot(self):
+        with self._lock:
+            value = deepcopy(self._value)
+            value.update(started_at=self._started_at, refreshing=self._refreshing,
+                         error=self._error, refresh_interval_seconds=self.interval)
+            value.setdefault("updated_at", None)
+            value.setdefault("accounts", [dict(account=account, role="compute", quota={}, jobs=[]) for account in ACCOUNTS])
+            return value
+
+    def request_refresh(self):
+        with self._lock:
+            if self._refreshing or time.monotonic() - self._last_request < 10:
+                return False
+            self._last_request = time.monotonic()
+            self._wake.set()
+            return True
+
+    def refresh_once(self):
+        with self._lock:
+            if self._refreshing:
+                return False
+            self._refreshing = True
+            self._wake.clear()
+        try:
+            value = self.refresh()
+            if self.cache:
+                write_json(self.cache, value)
+            with self._lock:
+                self._value = value
+                self._error = None
+        except Exception as exc:
+            with self._lock:
+                self._error = _text(exc)
+        finally:
+            with self._lock:
+                self._refreshing = False
+        return True
+
+    def _run(self):
+        while not self._stop.is_set():
+            self.refresh_once()
+            self._wake.wait(self.interval)
+
+    def start(self):
+        if self._thread is not None:
+            raise RuntimeError("The portal refresh worker is already started")
+        self._thread = threading.Thread(target=self._run, name="kaggle-portal-refresh", daemon=True)
+        self._thread.start()
+
+    def close(self):
+        self._stop.set()
+        self._wake.set()
+
+
+class PortalHandler(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+    def _allowed_host(self):
+        return self.headers.get("Host") in (f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}")
+
+    def _respond(self, body, content_type="application/json; charset=utf-8", code=200):
+        self.send_response(code)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _json(self, value, code=200):
+        self._respond(json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8"), code=code)
+
+    def do_GET(self):
+        if not self._allowed_host():
+            return self._json(dict(error="Invalid local host"), 403)
+        route = unquote(urlsplit(self.path).path)
+        if route == "/api/status":
+            return self._json(self.server.portal_state.snapshot())
+        name = "index.html" if route == "/" else route.lstrip("/")
+        if name not in ASSETS:
+            return self._json(dict(error="Not found"), 404)
+        path = (self.server.static_root / name).resolve()
+        if path.parent != self.server.static_root or not path.is_file():
+            return self._json(dict(error="Not found"), 404)
+        self._respond(path.read_bytes(), mimetypes.guess_type(name)[0] or "application/octet-stream")
+
+    def do_POST(self):
+        origins = (f"http://127.0.0.1:{self.server.server_port}", f"http://localhost:{self.server.server_port}")
+        if (not self._allowed_host() or self.headers.get("Origin") not in (*origins, None)
+                or self.headers.get("Sec-Fetch-Site") == "cross-site"):
+            return self._json(dict(error="Only the local portal may refresh"), 403)
+        if urlsplit(self.path).path != "/api/refresh":
+            return self._json(dict(error="Not found"), 404)
+        return self._json(dict(accepted=self.server.portal_state.request_refresh()), 202)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--interval", type=int, default=30)
+    parser.add_argument("--round-id", default="20261031t201300z")
+    args = parser.parse_args(argv)
+    root = args.directory.resolve(strict=True)
+    if not (root / "index.html").is_file():
+        raise ValueError("Portal assets are unavailable")
+    reader = SnapshotReader(ROOT, args.round_id, args.cache)
+    state = PortalState(reader, args.interval, args.cache)
+    with state_lock(args.cache):
+        server = ThreadingHTTPServer(("127.0.0.1", args.port), PortalHandler)
+        server.static_root = root
+        server.portal_state = state
+        print(f"Local research portal http://127.0.0.1:{args.port}/?view=live", flush=True)
+        state.start()
+        try:
+            server.serve_forever()
+        finally:
+            state.close()
+            server.server_close()
+
+
+if __name__ == "__main__":
+    main()

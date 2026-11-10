@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>درخت پژوهش · SNN و ونگ</title>
+<link rel="stylesheet" href="./live.css">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f4f7fb;
+  --paper: #fff;
+  --ink: #182a40;
+  --muted: #4d6178;
+  --line: #d4e0ec;
+  --blue: #245c9b;
+  --focus: #1362b2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.8 Tahoma, "Segoe UI", Arial, sans-serif; }
+main { max-width: 1500px; margin: auto; padding: 30px clamp(12px, 3vw, 42px) 26px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.35rem); line-height: 1.28; letter-spacing: -.025em; }
+h2 { font-size: 1.05rem; }
+.eyebrow, .muted, .footnote { color: var(--muted); font-size: .85rem; }
+.eyebrow { margin-bottom: 4px; }
+.intro { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+.intro p { margin-top: 4px; }
+.snapshot { border: 1px solid #d3e0ed; border-inline-start: 4px solid #5076a1; background: var(--paper); padding: 8px 13px; border-radius: 8px; font-size: .88rem; }
+.snapshot strong { color: #254c77; display: block; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 9px 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.filters, .graph-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+button { font: inherit; color: var(--ink); cursor: pointer; }
+.tool, .filter {
+  padding: 3px 9px; border: 1px solid #c7d6e6; border-radius: 7px; background: var(--paper);
+  min-height: 36px; font-size: .83rem; line-height: 1.5;
+}
+.tool:hover, .filter:hover { border-color: #7996b5; background: #ecf3fb; }
+.tool[aria-pressed="true"], .filter[aria-pressed="true"] { background: #214a74; color: white; border-color: #214a74; }
+button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dot { width: 9px; height: 9px; display: inline-block; margin-inline-end: 5px; border-radius: 50%; background: var(--category); vertical-align: 1px; }
+:is([data-status=best], [data-filter=best]) { --category:#2163b6; --fill:#e5f0ff; --category-ink:#124277; }
+:is([data-status=promising], [data-filter=promising]) { --category:#237d57; --fill:#e8f6ee; --category-ink:#155039; }
+:is([data-status=failed], [data-filter=failed]) { --category:#ba4447; --fill:#fcebed; --category-ink:#85292e; }
+:is([data-status=control], [data-filter=control]) { --category:#61758d; --fill:#edf2f7; --category-ink:#34495e; }
+:is([data-status=pending], [data-filter=pending]) { --category:#a9761f; --fill:#fff4dc; --category-ink:#62430e; }
+:is([data-status=untested], [data-filter=untested]) { --category:#7651a8; --fill:#f3ecfc; --category-ink:#4e2a7c; }
+.zoom { min-width: 45px; text-align: center; font-variant-numeric: tabular-nums; }
+.work-area { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 285px); gap: 12px; align-items: start; }
+.graph-shell { min-width: 0; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); overflow: hidden; }
+.graph-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  padding: 7px 12px; border-bottom: 1px solid var(--line); background: #fafdff;
+}
+.graph-top h2 { color: #294763; }
+#graph-viewport {
+  position: relative; overflow: auto; direction: ltr; height: clamp(500px, 69vh, 705px);
+  background: #f8fbff radial-gradient(circle at 1px 1px, #d9e3ee 1px, transparent 1.1px);
+  background-size: 20px 20px; overscroll-behavior: contain; cursor: grab;
+}
+#graph-viewport.is-panning, #graph-viewport.dragging { cursor: grabbing; user-select: none; }
+#graph-space { position: relative; overflow: hidden; }
+#graph-canvas { position: absolute; inset: 0 auto auto 0; transform-origin: top left; }
+#graph-edges, #graph-nodes { position: absolute; inset: 0 auto auto 0; }
+#graph-edges { overflow: visible; pointer-events: none; }
+#graph-edges path, #graph-edges polyline, #graph-edges line { fill: none; stroke: #9fb1c3; stroke-width: 1.65; }
+#graph-edges .is-selected { stroke: #396b9d; stroke-width: 2.5; }
+.node {
+  position: absolute; display: flex; align-items: center; gap: 7px; direction: rtl; line-height: 1.34;
+  border: 1px solid #9fb3c9; border-radius: 9px; background: var(--paper);
+  font-size: 14px; padding: 5px 8px; text-align: start;
+}
+.node:hover { border-color: #4779aa; box-shadow: 0 0 0 2px #ddebf9; }
+.node[aria-pressed="true"], .node.is-selected, .node.selected {
+  border-color: #1f609e; box-shadow: 0 0 0 2px #78a6d3;
+}
+.node.is-empty { opacity: .56; }
+.node-root { background: #153d65; color: white; border-color: #153d65; font-weight: 700; justify-content: center; text-align: center; }
+.node-branch { font-weight: 700; }
+.node-index {
+  color: #234d76; background: #e5eff9; min-width: 23px; padding: 2px 3px;
+  border-radius: 4px; flex: 0 0 auto; text-align: center; font-weight: 700;
+}
+.node-label { min-width: 0; overflow-wrap: anywhere; flex: 1 1 auto; }
+.node-count { font-size: .71em; color: #465e78; flex: 0 0 auto; }
+.node-leaf { background: var(--fill); border-color: var(--category); border-inline-start-width: 4px; color: var(--category-ink); font-weight: 700; }
+.detail {
+  min-height: 210px; border: 1px solid var(--line); background: var(--paper);
+  border-radius: 11px; padding: 14px;
+}
+.detail > * + *, #graph-detail > * + * { margin-top: 8px; }
+.detail h2 { color: #294763; }
+#graph-detail h3 { color: #1b3c60; font-size: 1.06rem; line-height: 1.45; }
+#graph-detail p { color: #344a64; font-size: .91rem; }
+#graph-detail ul { padding-inline-start: 20px; color: #344a64; margin-block: 7px; }
+#graph-detail [data-status], .detail-badge {
+  display: inline-block; padding: 1px 8px; font-size: .79rem;
+  border-radius: 5px; color: var(--category-ink, #344a64); background: var(--fill, #edf3f9);
+}
+#graph-detail .detail-leaves { list-style: none; padding: 0; display: grid; gap: 5px; }
+#graph-detail .detail-leaf {
+  width: 100%; padding: 5px 8px; border-color: var(--category); text-align: start;
+}
+.detail-plan { display: grid; gap: 7px; margin-bottom: 0; }
+.detail-plan dt { font-size: .83rem; font-weight: 700; color: #24486d; }
+.detail-plan dd { margin: 0; color: #344a64; font-size: .87rem; }
+.detail-plan dd code { display: block; overflow-wrap: anywhere; text-align: left; }
+.fit-charts {
+  min-width: 0; margin-top: 14px; padding: 14px; scroll-margin-top: 12px;
+  border: 1px solid var(--line); border-radius: 11px; background: var(--paper);
+}
+.fit-charts:focus-visible { outline: 3px solid var(--focus); }
+.fit-charts-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.fit-charts-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.fit-charts-actions a { color: var(--blue); }
+.fit-charts figure { margin: 10px 0 0; }
+.fit-chart-scroll { overflow: auto; direction: ltr; border: 1px solid var(--line); border-radius: 7px; }
+.fit-chart-scroll img { display: block; width: 100%; min-width: 780px; height: auto; }
+.fit-charts figcaption { margin-top: 7px; }
+.footnote { margin-top: 12px; }
+@media (max-width: 950px) {
+  .work-area { grid-template-columns: minmax(0, 1fr); }
+  .detail { min-height: 110px; }
+}
+@media (max-width: 520px) {
+  main { padding-top: 16px; }
+  .intro { align-items: start; margin-bottom: 12px; }
+  .snapshot { width: 100%; }
+  .bar { gap: 7px; }
+  #graph-viewport { height: 64vh; min-height: 400px; }
+}
+</style>
+</head>
+<body>
+<nav class="portal-nav" aria-label="بخش‌های پرتال">
+  <button type="button" data-portal-view="live" aria-pressed="false">اجراهای زندهٔ Kaggle</button>
+  <button type="button" data-portal-view="tree" aria-pressed="true">درخت آزمایش‌ها و بهترین فیت</button>
+</nav>
+<section id="live-dashboard" hidden></section>
+<main id="research-tree-panel">
+  <header class="intro">
+    <div>
+      <p class="eyebrow">سه و چهار گزینه‌ای · ثبت نتایج تا ۱۰ نوامبر ۲۰۲۶</p>
+      <h1>درخت پژوهش SNN و ونگ</h1>
+      <p class="muted">یک شاخه را انتخاب کن و روی برگ بزن تا نتیجه را ببینی.</p>
+    </div>
+    <div class="snapshot">
+      <strong>آخرین پایلوت</strong>
+      ۷۰۰ مسیر واقعی · ۰ از ۴ نامزد واجد ادامه
+    </div>
+  </header>
+  <div class="bar">
+    <div class="filters" role="group" aria-label="نمایش براساس نتیجه">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">همه</button>
+      <button type="button" class="filter" data-filter="best" aria-pressed="false"><i class="dot" aria-hidden="true"></i>بهترین محفوظ</button>
+      <button type="button" class="filter" data-filter="promising" aria-pressed="false"><i class="dot" aria-hidden="true"></i>امیدوارکننده</button>
+      <button type="button" class="filter" data-filter="failed" aria-pressed="false"><i class="dot" aria-hidden="true"></i>تأیید نشد</button>
+      <button type="button" class="filter" data-filter="control" aria-pressed="false"><i class="dot" aria-hidden="true"></i>کنترل و تشخیص</button>
+      <button type="button" class="filter" data-filter="pending" aria-pressed="false"><i class="dot" aria-hidden="true"></i>باز یا در انتظار</button>
+      <button type="button" class="filter" data-filter="untested" aria-pressed="false"><i class="dot" aria-hidden="true"></i>آزموده‌نشده</button>
+    </div>
+    <div class="graph-tools" role="group" aria-label="کنترل نمای درخت">
+      <button id="zoom-out" type="button" class="tool" aria-label="کوچک‌نمایی">−</button>
+      <span id="zoom-value" class="zoom muted" aria-live="polite">۱۰۰٪</span>
+      <button id="zoom-in" type="button" class="tool" aria-label="بزرگ‌نمایی">+</button>
+      <button id="zoom-fit" type="button" class="tool">جا دادن</button>
+      <button id="toggle-all" type="button" class="tool" aria-pressed="false">همهٔ برگ‌ها</button>
+    </div>
+  </div>
+  <div class="work-area">
+    <section class="graph-shell" aria-labelledby="graph-heading">
+      <div class="graph-top">
+        <h2 id="graph-heading">نقشهٔ شاخه‌ها</h2>
+        <p class="muted" id="graph-count" role="status" aria-live="polite">۱۱ شاخه · ۶۴ برگ</p>
+      </div>
+      <div id="graph-viewport" tabindex="0" aria-label="نمودار درختی آزمایش‌ها" aria-describedby="graph-help">
+        <div id="graph-space">
+          <div id="graph-canvas">
+            <svg id="graph-edges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+            <div id="graph-nodes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <aside class="detail" aria-labelledby="detail-heading">
+      <h2 id="detail-heading">جزئیات انتخاب‌شده</h2>
+      <div id="graph-detail" aria-live="polite" aria-atomic="true">
+        <p>روی یکی از گره‌های نمودار بزن.</p>
+      </div>
+      <p class="muted" id="graph-help">برای جابه‌جایی، زمینهٔ نمودار را بکش یا پیمایش کن.</p>
+    </aside>
+  </div>
+  <section id="fit-charts" class="fit-charts" aria-labelledby="fit-charts-heading" tabindex="-1" hidden>
+    <header class="fit-charts-top">
+      <div>
+        <h2 id="fit-charts-heading">نمودارهای انسان و مدل</h2>
+        <p id="fit-charts-model" class="muted"></p>
+      </div>
+      <div class="fit-charts-actions">
+        <a id="fit-charts-full" target="_blank" rel="noopener">باز کردن اندازهٔ کامل</a>
+        <button id="fit-charts-back" class="tool" type="button">بازگشت به درخت</button>
+      </div>
+    </header>
+    <figure>
+      <div class="fit-chart-scroll" tabindex="0" aria-label="نمودارها، قابل پیمایش در صفحهٔ کوچک">
+        <img id="fit-charts-image" alt="">
+      </div>
+      <figcaption class="muted">برای هر کلاس، از چپ به راست: دقت انتخاب، میانگین زمان تصمیم، میانگین زمان واکنش و میانگین اطمینان. نقاط از پنج بخش کنارگذاشته‌شده بر اساس منبع تصویر آمده‌اند.</figcaption>
+    </figure>
+  </section>
+  <p class="footnote">R1، R3 و R10 شمار تکرارهای واقعی ونگ برای هر محرک‌اند. بهترین‌های محفوظ هنوز هر دو معیار انتخاب و دقت را پاس نکرده‌اند.</p>
+  <p class="footnote">بنفش، طرح‌های مشخصی را نشان می‌دهد که در سوابق بررسی‌شده تا ۱۰ نوامبر نتیجهٔ اجرایی ندارند. امید به بهبود یک فرضیه است. روی هر برگ، دلیل، اولویت، آزمون پیشنهادی و مدرک پژوهش را ببین. انتخاب هر تنظیم تازه با TRAIN انجام می‌شود.</p>
+</main>
+<script id="tree-data" type="application/json">[
+  {
+    "title": "مدل بینایی",
+    "leaves": [
+      {
+        "status": "control",
+        "title": "وزن آماده و پیش‌پردازش مرجع",
+        "note": "دقت LogReg تمیز در سه‌کلاسه ۶۸٫۵۲٪ و در چهارکلاسه ۹۷٫۲۲٪ بود. خوانش شمارش اسپایک به‌ترتیب ۶۰٫۱۹٪ و ۸۸٫۸۹٪ بود."
+      },
+      {
+        "status": "failed",
+        "title": "پیش‌پردازش زمینهٔ خاکستری",
+        "note": "بایاس اسب در سه‌کلاسه و گلابی در چهارکلاسه بیشتر شد."
+      },
+      {
+        "status": "control",
+        "title": "کنترل پتانسیل، LogReg و SVM",
+        "note": "برای تفکیک تصویر، LogReg در ۸ از ۸ حالت و SVM مرجع در ۳ از ۸ حالت نتیجهٔ معتبر داشت."
+      },
+      {
+        "status": "promising",
+        "title": "STDP و R-STDP با تصاویر نویزی",
+        "note": "R-STDP کلاس‌محور با حداکثر ۸ برندهٔ واقعی در Conv3، با Conv1 و Conv2 ثابت، در هر دو بهترین نسخه به‌کار رفت."
+      },
+      {
+        "status": "control",
+        "title": "وزن اصلی، فقط تغییر آستانه، وزن آموزش‌دیده",
+        "note": "دقت متوازن نویزی TRAIN در سه‌کلاسه ۵۷٫۲، ۶۲٫۷ و ۶۱٫۹٪ و در چهارکلاسه ۸۸٫۵، ۸۸٫۴ و ۸۸٫۵٪ بود."
+      },
+      {
+        "status": "control",
+        "title": "تاریخچهٔ برنده، آستانهٔ وابسته به ورودی و بودجهٔ سیناپسی",
+        "note": "وزن‌های معتبر این شاخه‌ها حفظ شدند. بهترین برازش‌ها به شاخهٔ R-STDP چندبرنده تعلق دارند."
+      },
+      {
+        "status": "failed",
+        "title": "نرمال‌سازی سیناپسی",
+        "note": "تلاش‌های نامعتبر از مقایسهٔ علمی حذف و در سوابق حفظ شدند."
+      },
+      {
+        "status": "failed",
+        "title": "Surrogate Gradient در Conv3 سه‌کلاسه",
+        "note": "در آزمون جفت‌شده از STDP کلاس‌محور بهتر نشد. هیچ جایگزینی برای بهترین برازش معرفی نشد."
+      }
+    ]
+  },
+  {
+    "title": "استخراج شواهد و اتصال Conv3 به ونگ",
+    "leaves": [
+      {
+        "status": "control",
+        "title": "جمع سراسری، حضور سراسری و جمع ناحیه‌ای ۳×۳",
+        "note": "هر سه نمایش ۳۰ بین زمانی و فقط نخستین شلیک را حفظ کردند."
+      },
+      {
+        "status": "failed",
+        "title": "کانال منحصراً کلاس‌گزین",
+        "note": "در چهارکلاسه برای گاو کانال اختصاصی کافی پیدا نشد."
+      },
+      {
+        "status": "promising",
+        "title": "تجمیع نرم و Ridge زمانی یا مشترک",
+        "note": "اتصال‌های منعطف‌تر روی ونگ اجرا شدند. خط پایهٔ اولیه زیر نویز بی‌تصمیمی زیادی داشت."
+      },
+      {
+        "status": "promising",
+        "title": "ناحیه‌ای ۳×۳ و RFF علّی ۲۵۶",
+        "note": "نمایش مشترک هر دو بهترین نسخه، با ۲۵۶ ویژگی در هر بین زمانی."
+      },
+      {
+        "status": "failed",
+        "title": "RFF128، RFF512 و حذف RFF",
+        "note": "۵۱۲ در یک پایلوت سه‌کلاسه بهتر شد، اما فقط ۲ از ۵ بخش را گذراند. در چهارکلاسه هیچ جایگزینی همهٔ شروط را پاس نکرد. آزمون خطی انسانی سه‌کلاسه به سقف زمان خورد."
+      },
+      {
+        "status": "promising",
+        "title": "آموزش اتصال با نسبت پاسخ‌های انسانی TRAIN",
+        "note": "پس از Ridge/MSE و cross-entropy، سه‌کلاسه در ۳ از ۵ بخش منبع واجد آزمون ونگ شد. وزن هر کلاس در هر بخش بین تصاویر مشترک است."
+      },
+      {
+        "status": "failed",
+        "title": "اتصال انسانی چهارکلاسه و لینک softplus",
+        "note": "غربال نخست ۰ از ۵ بخش بود. بهبود جانشین آگاه از ونگ هم به انتخاب بهتر در مدار واقعی تبدیل نشد. اتصال TRAIN تصویری حفظ شد."
+      },
+      {
+        "status": "failed",
+        "title": "اصلاح رتبه‌یک، اندازهٔ گام و اختلاط کلاس‌ها پس از ReLU",
+        "note": "برخی خطاها کمتر شدند، اما انتخاب یا بی‌تصمیمی بدتر شد."
+      }
+    ]
+  },
+  {
+    "title": "مدار ونگ و انتقال شواهد به تصمیم",
+    "leaves": [
+      {
+        "status": "control",
+        "title": "ونگ کامل ۲۰۰۰نورونی",
+        "note": "فعالیت زمینه، تحریک برابر، ترجیح نوبتی و تطابق CPU–CUDA برای هر دو مسئله بررسی شدند."
+      },
+      {
+        "status": "promising",
+        "title": "gain، کنتراست و مدت ورودی",
+        "note": "کاهش کنتراست به توزیع انتخاب در خط سه‌کلاسه کمک کرد. پاسخ به این تغییر بین تنظیمات فرق داشت."
+      },
+      {
+        "status": "failed",
+        "title": "پس‌زمینه و واریانس پس‌زمینه",
+        "note": "با ضریب‌های ۰٫۹۷۵ و ۱٫۰۲۵ هر ۲۰ بخش مرجع را نگه داشتند. افزایش واریانس پس‌زمینه بی‌تصمیمی را بیشتر کرد."
+      },
+      {
+        "status": "failed",
+        "title": "ثابت‌های زمانی غشا و مهار و NMDA بدون جبران بار",
+        "note": "کنترل‌های مدار یا شروط رفتاری برتری پایداری نشان ندادند."
+      },
+      {
+        "status": "promising",
+        "title": "NMDA ۷۵ میلی‌ثانیه با جبران بار",
+        "note": "در پایلوت سه‌کلاسه خطای مشترک ۵٫۶۴٪ کمتر شد."
+      },
+      {
+        "status": "failed",
+        "title": "تأیید بزرگ‌تر NMDA و آزمون ۱۲۰ میلی‌ثانیه",
+        "note": "تأیید ۷۵ میلی‌ثانیه بایاس اسب را بدتر کرد. در شاخهٔ ۱۲۰ میلی‌ثانیه خطای انتخاب ۴٫۱۳٪ بیشتر شد."
+      },
+      {
+        "status": "failed",
+        "title": "نوسان حسی و gain مشترک جمعیت‌ها",
+        "note": "بعضی خطاهای انتخاب کمتر شد، اما در تأیید گسترده‌تر بایاس یا بی‌تصمیمی شروط را رد کرد."
+      },
+      {
+        "status": "failed",
+        "title": "آستانه و زمان خوانش",
+        "note": "آستانهٔ پایین‌تر، آستانهٔ کاهشی، شروع دیرتر، مکث طولانی‌تر و حاشیهٔ نرخ همهٔ شروط انتخاب را نگذراندند."
+      }
+    ]
+  },
+  {
+    "title": "برازش انتخاب، زمان و اطمینان",
+    "leaves": [
+      {
+        "status": "control",
+        "title": "پروتکل رفتار انسان",
+        "note": "۲۰ نفر در هر مسئله، ۲۵٬۲۰۰ مشاهده و پنج سطح نویز. پنج بخش منبع و پنج بخش فرد. TRAIN تصویری و TRAIN رفتاری جدا هستند."
+      },
+      {
+        "status": "promising",
+        "title": "نگاشت تجربی زمان عصبی به DT و RT",
+        "note": "میانگین زمان‌های پیش‌بینی‌شده به انسان نزدیک شدند. واحد گزارش زمان انسانی میلی‌ثانیه است."
+      },
+      {
+        "status": "control",
+        "title": "فاصلهٔ نرخ برنده و نفر دوم، انتگرال فاصله و تطبیق هیستوگرام",
+        "note": "خوانش‌ها و کالیبراسیون‌های اطمینان با دادهٔ TRAIN مقایسه شدند."
+      },
+      {
+        "status": "promising",
+        "title": "افزودن زمان عصبی به فاصلهٔ نرخ",
+        "note": "خطای میانگین اطمینان خط سه‌کلاسه از ۹٫۶۵ به ۷٫۷۱ رسید."
+      },
+      {
+        "status": "failed",
+        "title": "فاصلهٔ پس از تصمیم و قدرت ورودی",
+        "note": "بهبود پایدار در بهترین برازش کلی دیده نشد."
+      },
+      {
+        "status": "promising",
+        "title": "اطمینان ۳ یا ۵ دسته‌ای",
+        "note": "در یک بخش کنارگذاشتهٔ چهارکلاسه خطا از ۷٫۱۰ به ۶٫۸۳ و ۶٫۷۰ رسید. کنترل بدون تصویر ۵٫۹۰ بود."
+      }
+    ]
+  },
+  {
+    "title": "جست‌وجوی واقعی پارامترها با اجرای کامل ونگ",
+    "leaves": [
+      {
+        "status": "promising",
+        "title": "Ax و BoTorch روی شش پارامتر با اتصال ثابت",
+        "note": "سه‌کلاسه t11 خطای مشترک TRAIN را ۴٫۳۶٪ کم کرد. چهارکلاسه در این مرحله جایگزین واجد شرایط پیدا نکرد."
+      },
+      {
+        "status": "promising",
+        "title": "انتقال محدود شواهد بین کلاس‌ها با جست‌وجوی بیزی",
+        "note": "چهارکلاسه t5 در TRAIN و R1 حدود ۶٫۵۲٪ بهتر شد. سه‌کلاسه از این خانواده نامزد واجد ادامه نداشت."
+      },
+      {
+        "status": "promising",
+        "title": "افزایش نوسان حسی چهارکلاسه در R1",
+        "note": "این تغییر در پایلوت تک‌تکراری بهبود اولیه نشان داد."
+      },
+      {
+        "status": "failed",
+        "title": "تأیید جفت‌شدهٔ نوسان حسی چهارکلاسه در R3",
+        "note": "۴٬۳۲۰ مسیر بررسی شدند. هر دو حالت از حد مجاز بی‌تصمیمی عبور کردند."
+      },
+      {
+        "status": "failed",
+        "title": "مقیاس‌دهی محدود وزن‌های مشترک کلاس‌ها",
+        "note": "تلاش‌های قبلی شروط انتخاب را پاس نکردند. مرجع حفظ شد."
+      }
+    ]
+  },
+  {
+    "title": "کنترل‌ها و محل خطای باقی‌مانده",
+    "leaves": [
+      {
+        "status": "control",
+        "title": "خوانش مستقیم شواهد و مسابقهٔ ساده",
+        "note": "روی بعضی معیارهای انتخاب در TRAIN از ونگ مرجع بهتر بودند."
+      },
+      {
+        "status": "control",
+        "title": "مدار با بازگشت خاموش",
+        "note": "مدار اجرا شد، اما کنترل پاسخ به ورودی ضعیف را نگذراند."
+      },
+      {
+        "status": "control",
+        "title": "پیش‌بین بدون اطلاعات تصویر",
+        "note": "در چند مقایسه، میانگین اطمینان را با خطای کمتری بازتولید کرد."
+      },
+      {
+        "status": "control",
+        "title": "ردیابی شواهد در نویز ۹۲٪",
+        "note": "در سه‌کلاسه شواهد اسب در ۷ از ۱۰ تصویر گاو تا ۳۰۰ میلی‌ثانیه جلو بود. در چهارکلاسه فنجان در هر ۱۰ تصویر نمونه، پیش از ونگ هم جلو بود."
+      }
+    ]
+  },
+  {
+    "title": "آخرین پایلوت، ۱۰ نوامبر",
+    "leaves": [
+      {
+        "status": "control",
+        "title": "بازپخش CUDA 12.8.93",
+        "note": "کامپایل و هر دو بازپخش مرجع مستقل تأیید شدند. ۴۲۳ فایل این کنترل حفظ شد."
+      },
+      {
+        "status": "failed",
+        "title": "سه‌کلاسه، دو اصلاح وزن مشترک کلاس‌ها",
+        "note": "هر دو خطای انتخاب و دقت را بیشتر کردند. یکی بایاس را از ۲٫۴۷ به ۱٫۴۰ واحد درصد کاهش داد، ولی شروط دیگر را رد کرد."
+      },
+      {
+        "status": "failed",
+        "title": "چهارکلاسه، دو ترکیب gain و کنتراست",
+        "note": "حالت ملایم خطای دقت را کمی کم کرد، اما JSD بدتر شد و ۱ از ۲۰۰ بی‌تصمیمی داشت. حالت قوی‌تر خطای انتخاب، دقت و بایاس را بیشتر کرد."
+      },
+      {
+        "status": "failed",
+        "title": "نتیجهٔ پایلوت ۷۰۰ مسیر واقعی",
+        "note": "۰ از ۴ نامزد تازه واجد برازش زمان و اطمینان شدند. نسخه‌های برتر محفوظ‌اند."
+      },
+      {
+        "status": "pending",
+        "title": "موج مشترک شش‌حسابی",
+        "note": "شش نوت‌بوک آماده‌اند و هنوز ارسال نشده‌اند."
+      }
+    ]
+  },
+  {
+    "title": "بهترین شاخه‌های محفوظ و پرسش‌های باز",
+    "leaves": [
+      {
+        "status": "best",
+        "title": "سه‌کلاسه · اتصال TRAIN انسانی · R1",
+        "fitFigure": {"path": "./3class_best_fit_by_class.svg", "width": 1498, "height": 874},
+        "note": "R-STDP K8 و RFF256، اتصال انسانی هر بخش با برگشت به مرجع در بعضی بخش‌ها، کنتراست منتخب و نگاشت اطمینان. دقت انسان ۵۸٫۰۱٪ و مدل ۶۵٫۳۷٪. JSD ۰٫۰۹۵۳؛ خطای دقت ۱۷٫۲۱ واحد درصد. خطای DT و RT به‌ترتیب ۵۹ و ۸۸ میلی‌ثانیه. خطای اطمینان ۷٫۷۱ از ۱۰۰."
+      },
+      {
+        "status": "best",
+        "title": "چهارکلاسه · اتصال ثابت TRAIN تصویری · R10",
+        "fitFigure": {"path": "./4class_best_fit_by_class.svg", "width": 1498, "height": 1099},
+        "note": "R-STDP K8 و RFF256، اتصال تصویری ثابت و ونگ مرجع با ۱۰ تکرار واقعی. دقت انسان ۸۳٫۶۹٪ و مدل ۹۱٫۸۳٪. JSD ۰٫۰۷۷۷؛ خطای دقت ۱۱٫۹۴ واحد درصد. خطای DT و RT به‌ترتیب ۸۰ و ۱۰۶ میلی‌ثانیه. خطای اطمینان ۷٫۴۲ از ۱۰۰."
+      },
+      {
+        "status": "pending",
+        "title": "سهم واقعی بازگشت ونگ",
+        "note": "مقایسهٔ منصفانهٔ هم‌ورودی با خوانش ساده و مدار بازگشت خاموش هنوز نتیجهٔ قطعی ندارد."
+      },
+      {
+        "status": "pending",
+        "title": "تغییرات ساختاری و تأیید نهایی",
+        "note": "برازش کلاسیک کامل مدار، استفاده از خروجی خام ۱۵×۱۵، تغییر ساختار SNN، افزایش نورون‌ها و تأیید هویت نهایی R10 برای هر مسئله بازند."
+      }
+    ]
+  },
+  {
+    "title": "ایده‌های آزموده‌نشدهٔ امیدبخش",
+    "note": "این طرح‌های مشخص در سوابق بررسی‌شده نتیجهٔ اجرایی ندارند. ترتیب بر اساس شواهد فعلی و هزینهٔ آزمون است.",
+    "leaves": [
+      {
+        "status": "untested",
+        "title": "سه‌کلاسه · کنتراست کمتر فقط در ابتدای ورودی",
+        "note": "در ۱۰ تصویر گاو با نویز ۹۲٪، شواهد اسب در ۷ تصویر تا ۳۰۰ میلی‌ثانیه جلو بود و تا پایان پنجره فقط در ۳ تصویر. افزایش تأخیر خوانش قبلاً آزموده شد و شروط انتخاب را رد کرد.",
+        "plan": {
+          "priority": "۱ · آزمون مستقیم انتخاب سه‌کلاسه",
+          "why": "کم‌کردن اختلاف نرخ گزینه‌ها فقط در ابتدای پنجره ممکن است از برنده‌شدن زودهنگام اسب بکاهد و به شواهد بعدی فرصت اثرگذاری بدهد. مجموع نرخ گزینه‌ها در هر بین ثابت می‌ماند.",
+          "test": "یک برنامهٔ مشترک برای همهٔ تصاویر و کلاس‌ها: کنتراست کمتر در ۳۰۰ میلی‌ثانیهٔ اول ورودی و مقدار مرجع پس از آن. در ونگ کامل، روی منابع TRAIN همتا با جریان تصادفی مشترک، خطای گاو و سگ به اسب، recall اسب، JSD و بی‌تصمیمی را بررسی کن.",
+          "sources": [
+            "research/GOAL36_INPUT_DECISION_LOCALIZATION_20261110.json",
+            "research/GOAL36_REFERENCE_REPEAT_AUDIT_20261110.json",
+            "research/PROTECTED_TEMPORAL_READOUT_RESULT_20261104_v30.json"
+          ]
+        }
+      },
+      {
+        "status": "untested",
+        "title": "چهارکلاسه · اتصال با دو هدف تصویری و رفتاری",
+        "note": "اتصال تصویری و انسانی جداگانه آزموده شده‌اند. نسخهٔ انسانی قبلی به وزن تصویری نزدیک نگه داشته شد. در این پیشنهاد، خطای برچسب تصویر خودش یک جملهٔ فعال و جدا در تابع هزینه است.",
+        "plan": {
+          "priority": "۲ · ابتدا چهارکلاسه، سپس سه‌کلاسه در صورت نتیجه",
+          "why": "در نمونهٔ نویز ۹۲٪، فنجان برای هر ۱۰ تصویر فنجان پیش از ورود به ونگ هم جلو بود. هدف تصویری می‌تواند جدایی کلاس‌ها را نگه دارد و هدف رفتاری به اتصال یاد بدهد انسان در همان تصویر معمولاً کدام گزینه‌های دیگر را انتخاب می‌کند.",
+          "test": "با همان ویژگی RFF256 و همان یک مجموعه وزن مشترک برای هر کلاس، چند وزن ترکیب محدود را در TRAIN داخلی انتخاب کن. سه کنترلِ تصویری، انسانی و ترکیبی را با ونگ یکسان مقایسه کن. انتخاب‌های اشتباه و بی‌تصمیمی را جدا بررسی کن.",
+          "sources": [
+            "research/GOAL36_INPUT_DECISION_LOCALIZATION_20261110.json",
+            "research/HUMAN_GUIDED_BRIDGE_LIKELIHOOD_20261102.json",
+            "research/NATIVE_LINK_HUMAN_REVIEW_20261102.json"
+          ]
+        }
+      },
+      {
+        "status": "untested",
+        "title": "زمان و اطمینان · نگاشت با تفاوت‌های پایدار افراد",
+        "note": "تفاوت افراد روی منابع تصویری جداگانه پایدار بود. مخلوط‌های قبلی gain در سطح تصمیم آزموده شدند و شروط انتخاب را نگذراندند. این پیشنهاد فقط به نگاشت گزارش رفتاری مربوط است.",
+        "plan": {
+          "priority": "موازی و کم‌هزینه · معیار فرعی",
+          "why": "یک نگاشت گروهی با تغییرپذیری محدود بین افراد ممکن است دامنهٔ زمان و اطمینان را دقیق‌تر بازسازی کند. مسیرهای ذخیره‌شده برای آزمون اولیه کافی‌اند.",
+          "test": "نگاشت مشترک فعلی را با یک مدل سلسله‌مراتبی کوچک مقایسه کن. پیش‌بینی فرد کنارگذاشته‌شده را از توزیع افراد TRAIN بساز. خروجی عددی اطمینان، روابط با زمان و خطا، و پیش‌بین بدون تصویر را حفظ کن.",
+          "sources": [
+            "research/STABLE_SUBJECT_SENSITIVITY_REVIEW_20261104_v30.json",
+            "research/HUMAN_HETEROGENEITY_AUDIT_20261101.json",
+            "research/POPULATION_COMMON_GAIN_RESULT_20261104_v30.json"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "آزمون‌های ناتمام یا آمادهٔ تأیید",
+    "note": "برای هر برگ مشخص است کدام بخش اجرا یا آماده شده و برای نتیجهٔ معتبر چه مقایسه‌ای باقی مانده است.",
+    "leaves": [
+      {
+        "status": "pending",
+        "title": "سه‌کلاسه · اطمینان با قدرت علّی شواهد",
+        "note": "روی پنج بخش داخلی TRAIN در یک زمینهٔ سه‌کلاسه، افزودن قدرت شواهد خطای میانگین اطمینان را در t11 از ۱۲٫۷۱ به ۱۱٫۸۰ و در مرجع همتا از ۱۳٫۳۵ به ۱۲٫۲۳ رساند. انتقال به بخش‌های اصلی کنارگذاشته‌شده تأیید نشده است.",
+        "plan": {
+          "priority": "موازی و کم‌هزینه · بهترین شاهد فعلی برای اطمینان سه‌کلاسه",
+          "why": "قدرت شواهدِ در دسترس تا لحظهٔ تصمیم می‌تواند تفاوت بین دو انتخاب با فاصلهٔ نرخ مشابه را توضیح دهد. آزمون اولیهٔ هم‌خانواده در چهارکلاسه بهتر نشد.",
+          "test": "با همان مسیرهای ثابت، فاصلهٔ نرخ و زمان عصبی را با نسخهٔ دارای یک متغیر قدرت شواهد مقایسه کن. پس از قفل‌کردن نگاشت روی TRAIN، خطای عددی و ارتباط اطمینان با درست/غلط و زمان را در بخش‌های کنارگذاشته بسنج.",
+          "sources": [
+            "research/GOAL34_ADAPTIVE_RESULTS_AND_ALLCLASS_DIAGNOSIS_20261105.json",
+            "research/CAUSAL_INPUT_CONFIDENCE_REVIEW_20261104_v30.json"
+          ]
+        }
+      },
+      {
+        "status": "pending",
+        "title": "اطمینان ۳ و ۵ دسته‌ای · تکمیل مقایسه",
+        "note": "در یک بخش منبع کنارگذاشتهٔ چهارکلاسه خطای عددی پس از نگاشت از ۷٫۱۰ به ۶٫۸۴ و ۶٫۷۰ رسید؛ پیش‌بین بدون تصویر همان بخش ۵٫۹۰ بود. نتیجهٔ همهٔ بخش‌ها و انتقال همین آزمون به سه‌کلاسه باز است.",
+        "plan": {
+          "priority": "فرعی · پس از بررسی اطمینان عددی",
+          "why": "طبقه‌بندی ممکن است تفاوت استفاده از مقیاس اطمینان را بهتر بازتاب دهد. نتیجهٔ فعلی هنوز مزیت اطلاعات تصویر را نشان نمی‌دهد.",
+          "test": "هر سه نگاشت عددی، سه‌دسته‌ای و پنج‌دسته‌ای را با مرزهای ثابت و کالیبراسیون TRAIN همتا در بخش‌های اصلی منبع و فرد مقایسه کن. معیار اصلی همچنان خطای اطمینان عددی است.",
+          "sources": [
+            "research/INCUMBENT_ORDINAL_HELD_COMPARISON_20261105_v32.json",
+            "research/BEST_CONFIDENCE_CATEGORY_DISPLAY_20261105_v32.json"
+          ]
+        }
+      },
+      {
+        "status": "pending",
+        "title": "سهم ونگ · مقایسهٔ هم‌ورودی و بازگشت روشن/خاموش",
+        "note": "خوانش ساده در بخشی از داده‌ها آزموده شده است. نسخهٔ قبلی بازگشت خاموش کنترل پاسخ به ورودی ضعیف را نگذراند. مقایسهٔ کامل و همتا برای ورودی منتخب باقی مانده است.",
+        "plan": {
+          "priority": "بالا برای اعتبار علمی · پس از یک نامزد واجد شروط انتخاب",
+          "why": "اگر اصلاح اتصال با خوانش ساده هم به همان اندازه کمک کند، نتیجه برای نسبت‌دادن به دینامیک ونگ کافی نیست. مقایسهٔ هم‌ورودی این دو اثر را جدا می‌کند.",
+          "test": "ورودی مرجع و منتخب را با ونگ کامل و شمارندهٔ ساده، با بودجهٔ کالیبراسیون یکسان، مقایسه کن. برای کنترل بازگشت، نخست بازپخش دقیق ON و کنترل‌های بدون تحریک، تحریک برابر و ترجیح ضعیف را برای OFF تأیید کن.",
+          "sources": [
+            "research/GOAL36_WANG_ATTRIBUTION_PROTOCOL_20261110.json"
+          ]
+        }
+      },
+      {
+        "status": "pending",
+        "title": "جست‌وجوی مشترک Ax · دوازده پیشنهاد آماده",
+        "note": "دوازده پیشنهاد ترکیب وزن اتصال، gain و کنتراست برای موج مشترک ثبت شدند. در سوابق این موج امتیاز رفتاری تأییدشده ندارند. چهار نامزد پایلوت همتا هیچ‌کدام شروط انتخاب را نگذراندند.",
+        "plan": {
+          "priority": "مشروط · پس از شاهد انتخاب و بررسی قرارداد اجرا",
+          "why": "جست‌وجوی مشترک می‌تواند تعامل اتصال با شدت ورودی را بسنجد. شکست پایلوت همتا احتمال سود جست‌وجوی وسیع روی همان جهت را پایین می‌آورد.",
+          "test": "برابری ورودی، نسخهٔ CUDA و بودجه را بررسی کن. فقط در صورت وجود شاهد تازه، پیشنهادهای متمایز را با اجرای واقعی مدار و کنترلِ فقط gain و کنتراست امتیاز بده. خروجی جانشین را نتیجهٔ مدار حساب نکن.",
+          "sources": [
+            "research/GOAL36_JOINT_SCREEN_EXECUTION_20261110_04.json",
+            "research/GOAL36_CHOICE_SCREEN_20261110_02.json",
+            "research/HUMAN_FIT_GOAL_20261110_v36.json"
+          ]
+        }
+      },
+      {
+        "status": "pending",
+        "title": "برازش کلاسیک خود ونگ در برابر روش بیزی",
+        "note": "هم‌ترازی همهٔ محرک‌ها آماده شد و برخی پارامترهای داخلی با Ax آزموده شدند. مقایسهٔ کنترل‌شدهٔ Powell با روش بیزی روی خودِ مدار اجرا نشده است. Powell قبلاً در نگاشت اطمینان استفاده شد.",
+        "plan": {
+          "priority": "مشروط · پس از یافتن یک بلوک حساس و مفید",
+          "why": "مقایسه مشخص می‌کند با تعداد برابر اجرای مدار، کدام روش برای همین مسئله انتخاب‌ها و زمان‌ها را بهتر بازسازی می‌کند. ارزش شروع با پارامترهایی بیشتر است که پاسخ مدار به آن‌ها اندازه‌گیری شده باشد.",
+          "test": "با اتصال ثابت، همان تابع هزینه و تعداد یکسان اجرای واقعی، یک بلوک کوچک مثل زمان و قدرت NMDA با کنترل بار سیناپسی را مقایسه کن. اول حساسیت و شروط انتخاب را بسنج؛ گسترش به شش پارامتر را به نتیجه موکول کن.",
+          "sources": [
+            "research/CLASSICAL_WANG_FULL_COVERAGE_SCOPE_20261104_v30.json",
+            "research/GOAL33_NATIVE_WAVE_04_REVIEW_20261105.json"
+          ]
+        }
+      },
+      {
+        "status": "pending",
+        "title": "تأیید نهایی بهترین هویت‌ها · پوشش R10",
+        "note": "مرجع چهارکلاسه ده تکرار واقعی دارد. سه‌کلاسهٔ محفوظ در مقایسهٔ اصلی R1 و دارای اتصال‌های وابسته به بخش است. یک هویت نهاییِ پذیرفته‌شده برای هر دو مسئله هنوز نداریم.",
+        "plan": {
+          "priority": "گام نهایی · پس از احراز بهبود انتخاب، زمان و اطمینان",
+          "why": "تکرارهای واقعی نشان می‌دهند نتیجه تا چه حد به تصادف مدار حساس است. پوشش همهٔ محرک‌ها و هر دو نوع جداسازی، اعتبار نتیجه را روشن می‌کند.",
+          "test": "یک هویت برای هر مسئله قفل کن. ۵۴۰ و ۷۲۰ محرک را با حداقل ده تکرار واقعی همان هویت بررسی کن و عدم‌قطعیت انسانی و عصبی را جدا گزارش بده. خروجی‌های معتبر موجود همان هویت قابل استفاده‌اند.",
+          "sources": [
+            "research/HUMAN_FIT_GOAL_20261110_v36.json",
+            "research/CURRENT_BEST_FIT_DISPLAY_20261103.json"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "حالت‌های آزموده‌نشدهٔ مشروط به گلوگاه",
+    "note": "این گزینه‌ها می‌توانند جای گلوگاه را مشخص کنند. هزینهٔ بیشترشان زمانی توجیه دارد که آزمون ساده‌تر نشانه‌ای از همان گلوگاه بدهد.",
+    "leaves": [
+      {
+        "status": "untested",
+        "title": "اطمینان · استفاده از همهٔ جمعیت‌های رقیب",
+        "note": "فاصلهٔ نسبی نرخ قبلاً آزموده شد و شروط را نگذراند. تمرکز فعالیت جمعیت‌ها هم توصیفی بررسی شد. خوانش احتمالاتی کالیبره‌شده و وابسته به زمان روی بهترین هویت‌های فعلی نتیجهٔ تأییدشده ندارد.",
+        "plan": {
+          "priority": "اکتشافی و کم‌هزینه · شاهد فعلی ضعیف",
+          "why": "دو مسیر با فاصلهٔ برنده و نفر دومِ برابر می‌توانند فعالیت متفاوتی در گزینه‌های دیگر داشته باشند. این تفاوت ممکن است بخشی از اطمینان را توضیح دهد. نرخ شلیک به‌خودی‌خود احتمال درستی پاسخ نیست.",
+          "test": "با مسیرهای ذخیره‌شدهٔ TRAIN ابتدا بررسی کن اطلاعات همهٔ جمعیت‌ها فراتر از فاصلهٔ نرخ، زمان و قدرت شواهد کمک می‌کند یا نه. فقط با بهبود داخلی پایدار، یک خوانش کوچک را قفل و در دادهٔ کنارگذاشته ارزیابی کن.",
+          "sources": [
+            "research/CONFIDENCE_PRIOR_STUDY_SCOPE_AUDIT_20261102.json",
+            "research/CURRENT_CHOICE_RELIABILITY_REVIEW_20261102.json"
+          ]
+        }
+      },
+      {
+        "status": "untested",
+        "title": "زمان گزارش · offset تجربی و مرحلهٔ تکمیل پاسخ",
+        "note": "کد offset تجربی آزمون مصنوعی دارد. برازش واقعی آن و مدل متکی به مسیر حرکت ماوس تأیید نشده‌اند. ابهام نسخهٔ تاریخی جلسات و تفکیک زمانی ثبت مسیر باید حفظ شود.",
+        "plan": {
+          "priority": "پایین · فقط برای خطای زمانی باقی‌مانده",
+          "why": "بخشی از اختلاف زمان گزارش می‌تواند پس از تصمیم عصبی ایجاد شود. نسبت‌دادن همهٔ آن به ثابت‌های زمانی ونگ ممکن است مسیر برازش را منحرف کند. offset تجربی، زمان فیزیولوژیک شناسایی‌شده نیست.",
+          "test": "ابتدا مبدأ تایمر و رخدادهای همان جلسات را ممیزی کن. اگر residual زمانی منظم باقی بود، نگاشت فعلی را با یک offset محدود و کنترل offset صفر در TRAIN مقایسه کن. استفاده از مسیر ماوس به کیفیت و منشأ ثبت آن مشروط است.",
+          "sources": [
+            "behavioral/research/offset_observation.py",
+            "research/GOAL_APPROACH_COVERAGE_20261102_v27.json",
+            "research/HUMAN_FIT_GOAL_20261101.json"
+          ]
+        }
+      },
+      {
+        "status": "untested",
+        "title": "Conv3 · اتصال تنک از موقعیت نورون‌ها در ۱۵×۱۵",
+        "note": "اتصال کانال منحصراً کلاس‌گزین، تجمیع ۳×۳ و حذف RFF روی ویژگی‌های تجمیعی آزموده شدند. اتصال تنک مستقیم از موقعیت نورون‌های Conv3 به شواهد کلاس‌ها ارزیابی رفتاری همتا ندارد.",
+        "plan": {
+          "priority": "مشروط · اگر تجمیع مکانی اطلاعات را از بین ببرد",
+          "why": "تجمیع ممکن است دو تصویر متفاوت را شبیه کند. انتخاب تعداد کمی موقعیت پایدار می‌تواند اطلاعات مکانی مفید را نگه دارد. اتصال کامل حدود ۹۰ هزار موقعیت دارد و مستعد بیش‌برازش است.",
+          "test": "ابتدا روی TRAIN، نمایش تنک اولین اسپایک‌ها را با ۳×۳ مقایسه کن. فقط موقعیت‌های پایدار بین بخش‌های منبع را نگه دار. وزن‌های هر کلاس برای همهٔ تصاویر مشترک باشند. فقط در صورت بهبود، مدار کامل را اجرا کن.",
+          "sources": [
+            "research/GOAL_APPROACH_COVERAGE_20261102_v27.json",
+            "research/CONV3_RFF_ABLATION_RESULT_20261106.json"
+          ]
+        }
+      },
+      {
+        "status": "untested",
+        "title": "آموزش بینایی · مقایسهٔ کنترل‌شدهٔ نویز و حجم TRAIN",
+        "note": "آموزش با نویز قبلاً اجرا شده است. مقایسهٔ همتای نویز مستقل و تجمعی با تصویرهای منبع، بودجه و مقدار TRAIN برابر کامل نشده است.",
+        "plan": {
+          "priority": "مشروط · اگر افت اطلاعات بینایی زیر نویز تأیید شود",
+          "why": "شیوهٔ ساخت نویز یا پوشش منابع آموزش می‌تواند تعیین کند کدام ویژگی‌ها در نویز بالا باقی می‌مانند. مقایسهٔ همتا اثر این عامل را از تعداد تصاویر جدا می‌کند.",
+          "test": "یک مقایسهٔ کوچک با کنترل تمیز، منبع و seed ثبت‌شده اجرا کن. تصاویر واقعی انسان را ثابت نگه دار و checkpoint را با TRAIN تصویری انتخاب کن. کیفیت شواهد را پیش از اجرای ونگ بسنج.",
+          "sources": [
+            "research/GOAL_APPROACH_COVERAGE_20261101.json",
+            "research/GOAL_APPROACH_COVERAGE_20261102_v27.json"
+          ]
+        }
+      },
+      {
+        "status": "untested",
+        "title": "SG چهارکلاسه یا آموزش لایه‌های اولیه",
+        "note": "آزمون همتای قبلی SG روی Conv3 سه‌کلاسه بود. SG چهارکلاسه و آزمون کنترل‌شدهٔ لایه‌های اولیه برای همین گلوگاه بازند.",
+        "plan": {
+          "priority": "پایین · پس از تشخیص ضعف نمایش بینایی",
+          "why": "اگر اطلاعات کلاس در Conv3 از بین برود، تغییر قاعدهٔ آموزش آن لایه ارزش آزمون دارد. آموزش لایه‌های اولیه فقط وقتی مفید است که تحلیل لایه‌به‌لایه مشکل را به همان‌جا برساند.",
+          "test": "ابتدا Conv3 چهارکلاسه را با شروع، داده و بودجهٔ همتای R-STDP مقایسه کن. نتیجهٔ SG را به عنوان کنترل بهینه‌سازی گزارش کن. آزاد کردن لایه‌های اولیه را به ممیزی نمایش آن‌ها موکول کن.",
+          "sources": [
+            "research/GOAL_APPROACH_COVERAGE_20261101.json",
+            "research/GOAL_APPROACH_COVERAGE_20261102_v27.json"
+          ]
+        }
+      },
+      {
+        "status": "untested",
+        "title": "Conv1 · افزایش کانال از ۴ به ۱۶",
+        "note": "این تغییر ساختاریِ مشخص در گزارش پوشش به تعویق افتاده است.",
+        "plan": {
+          "priority": "پایین · فقط با شاهد محدودیت ظرفیت Conv1",
+          "why": "اگر ویژگی‌های پایه در نویز کافی نباشند، کانال‌های بیشتر ممکن است اطلاعات بیشتری نگه دارند. وقتی شواهد ورودی از قبل به‌خوبی جدا باشند، این تغییر توضیح مستقیمی برای اختلاف رفتار انسان ندارد.",
+          "test": "با معماری سه‌لایه، TRAIN و بودجهٔ همتا، ابتدا کیفیت نمایش لایه‌های اولیه را مقایسه کن. فقط نسخه‌ای که در دادهٔ کنارگذاشتهٔ تصویری برتر است وارد آزمون اتصال و ونگ شود.",
+          "sources": [
+            "research/GOAL_APPROACH_COVERAGE_20261101.json",
+            "research/HUMAN_FIT_GOAL_20261110_v36.json"
+          ]
+        }
+      },
+      {
+        "status": "untested",
+        "title": "ونگ · ۳۰۰۰ و ۴۰۰۰ نورون در کل مدار",
+        "note": "طرح مقیاس جمعیت نوشته شد. اجراهای فعلی مدار ۲۰۰۰نورونی‌اند. پیشنهاد جدید ۱۰۰۰ نورون به‌ازای هر گزینه در شمار کل مدار است.",
+        "plan": {
+          "priority": "پایین · فقط اگر ورودی مناسب باشد و گلوگاه در مدار بماند",
+          "why": "اندازهٔ جمعیت، نوسان نرخ و رقابت را تغییر می‌دهد. کاهش نوسان می‌تواند در چهارکلاسهٔ بیش‌ازحد دقیق حتی اختلاف با انسان را بیشتر کند.",
+          "test": "ابتدا تخصیص تحریکی، مهاری و انتخابی و مقیاس رسانایی را قفل کن. کنترل‌های پایه و بازتولیدپذیری را با ورودی ثابت اجرا کن و سپس توزیع انتخاب را با مرجع ۲۰۰۰نورونی مقایسه کن.",
+          "sources": [
+            "research/WANG_POPULATION_SCALING_SCOPE_20261104_v30.json",
+            "research/GOAL_APPROACH_COVERAGE_20261101.json"
+          ]
+        }
+      }
+    ]
+  }
+]</script>
+<script src="./tree.js?v=3" defer></script>
+<script src="./live.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+(() => {
+    "use strict";
+
+    const get = (id) => document.getElementById(id);
+    const source = get("tree-data");
+    const viewport = get("graph-viewport");
+    const space = get("graph-space");
+    const canvas = get("graph-canvas");
+    const edges = get("graph-edges");
+    const nodes = get("graph-nodes");
+    const detail = get("graph-detail");
+    const fitCharts = get("fit-charts");
+    const fitModel = get("fit-charts-model");
+    const fitImage = get("fit-charts-image");
+    const fitFull = get("fit-charts-full");
+    const fitBack = get("fit-charts-back");
+    const count = get("graph-count");
+    const zoomValue = get("zoom-value");
+    const zoomIn = get("zoom-in");
+    const zoomOut = get("zoom-out");
+    const zoomFit = get("zoom-fit");
+    const toggleAll = get("toggle-all");
+    if (!source || !viewport || !space || !canvas || !edges || !nodes || !detail) return;
+
+    const branches = JSON.parse(source.textContent);
+    const statuses = {
+        best: "بهترین محفوظ",
+        promising: "امیدوارکننده",
+        failed: "تأیید نشد",
+        control: "کنترل و تشخیص",
+        pending: "آماده یا در انتظار",
+        untested: "آزموده‌نشده",
+    };
+    const filters = Array.from(document.querySelectorAll("[data-filter]"));
+    const fa = new Intl.NumberFormat("fa-IR");
+    const svg = "http://www.w3.org/2000/svg";
+    const rootTitle = "مدل بینایی، ونگ و برازش رفتار انسان";
+    const initialBranch = Math.min(6, branches.length - 1);
+    const totalLeaves = branches.reduce((total, branch) => total + branch.leaves.length, 0);
+    const open = new Set(initialBranch >= 0 ? [initialBranch] : []);
+    let selected = initialBranch >= 0 ? {branch: initialBranch} : {};
+    let filter = "all";
+    let scale = 1;
+    let size = {width: 1, height: 1};
+    let priorWidth = 0;
+    let scaleChosen = false;
+    let pan = null;
+
+    function matching(branch) {
+        return branch.leaves
+            .map((leaf, index) => ({...leaf, index}))
+            .filter((leaf) => filter === "all" || leaf.status === filter);
+    }
+
+    function desktopLayout(groups) {
+        const rootX = 650;
+        const branchX = 342;
+        const leafX = 20;
+        const branchHeight = 48;
+        const leafHeight = 48;
+        const leafStep = 58;
+        const margin = 20;
+        const multi = groups.filter((group) => group.visible.length).length > 1;
+        const heights = groups.map(({visible}) => multi
+            ? Math.max(60, visible.length * leafStep + 8)
+            : 60);
+        const spineHeight = heights.reduce((sum, height) => sum + height, 0);
+        const tallestLeaves = Math.max(0, ...groups.map(({visible}) => visible.length * leafStep));
+        const contentHeight = Math.max(spineHeight, tallestLeaves);
+        let y = margin + (contentHeight - spineHeight) / 2;
+        const layouts = groups.map((group, index) => {
+            const centerY = y + heights[index] / 2;
+            y += heights[index];
+            const stackHeight = Math.max(0, (group.visible.length - 1) * leafStep + leafHeight);
+            const top = Math.max(margin, Math.min(centerY - stackHeight / 2, margin + contentHeight - stackHeight));
+            return {
+                branch: {x: branchX, y: centerY - branchHeight / 2, w: 248, h: branchHeight},
+                leaves: group.visible.map((_, leaf) => ({
+                    x: leafX, y: top + leaf * leafStep, w: 262, h: leafHeight,
+                })),
+            };
+        });
+        return {
+            width: 894,
+            height: contentHeight + 2 * margin,
+            root: {x: rootX, y: margin + (contentHeight - 76) / 2, w: 224, h: 76},
+            groups: layouts,
+            narrow: false,
+        };
+    }
+
+    function mobileLayout(groups, viewportWidth) {
+        const width = Math.max(268, viewportWidth);
+        const root = {x: 12, y: 12, w: width - 24, h: 58};
+        let y = 94;
+        const layouts = groups.map(({visible}) => {
+            const branch = {x: 12, y, w: width - 44, h: 48};
+            y += 58;
+            const leaves = visible.map(() => {
+                const leaf = {x: 12, y, w: width - 70, h: 51};
+                y += 59;
+                return leaf;
+            });
+            if (leaves.length) y += 6;
+            return {branch, leaves};
+        });
+        return {width, height: y + 8, root, groups: layouts, narrow: true};
+    }
+
+    function addText(parent, tag, text, className) {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        element.textContent = text;
+        parent.append(element);
+        return element;
+    }
+
+    function node(fragment, key, kind, title, box, options = {}) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "node node-" + kind + (options.empty ? " is-empty" : "");
+        button.dataset.nodeKey = key;
+        if (options.status) button.dataset.status = options.status;
+        button.setAttribute("aria-pressed", String(Boolean(options.selected)));
+        if (kind === "branch") button.setAttribute("aria-expanded", String(Boolean(options.expanded)));
+        if (options.selected) button.classList.add("is-selected");
+        Object.assign(button.style, {
+            left: box.x + "px",
+            top: box.y + "px",
+            width: box.w + "px",
+            height: box.h + "px",
+        });
+        button.title = title;
+        if (options.index !== undefined) addText(button, "span", fa.format(options.index), "node-index");
+        addText(button, "span", title, "node-label");
+        if (options.count !== undefined) addText(button, "span", fa.format(options.count), "node-count");
+        fragment.append(button);
+    }
+
+    function edge(fragment, from, to, kind, options = {}) {
+        const fromY = from.y + from.h / 2;
+        const toY = to.y + to.h / 2;
+        const toX = to.x + to.w;
+        let command;
+        if (options.narrow && kind === "root") {
+            const rail = from.x + from.w;
+            const stem = from.y + from.h;
+            command = "M " + rail + " " + stem + " V " + toY + " H " + toX;
+        } else if (options.narrow) {
+            const rail = from.x + from.w - 8;
+            command = "M " + rail + " " + (from.y + from.h) + " V " + toY + " H " + toX;
+        } else {
+            const fromX = from.x;
+            const midX = (fromX + toX) / 2;
+            command = "M " + fromX + " " + fromY + " C " + midX + " " + fromY + ", "
+                + midX + " " + toY + ", " + toX + " " + toY;
+        }
+        const path = document.createElementNS(svg, "path");
+        path.setAttribute("d", command);
+        path.setAttribute("class", "edge edge-" + kind + (options.selected ? " is-selected" : ""));
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "currentColor");
+        path.setAttribute("vector-effect", "non-scaling-stroke");
+        if (options.status) path.setAttribute("data-status", options.status);
+        fragment.append(path);
+    }
+
+    function applyScale(next, anchor) {
+        const bounded = Math.max(0.20, Math.min(2, next));
+        const center = anchor && {
+            x: (viewport.scrollLeft + anchor.x) / scale,
+            y: (viewport.scrollTop + anchor.y) / scale,
+        };
+        scale = bounded;
+        canvas.style.transform = "scale(" + scale + ")";
+        space.style.width = Math.ceil(size.width * scale) + "px";
+        space.style.height = Math.ceil(size.height * scale) + "px";
+        if (center) {
+            viewport.scrollLeft = center.x * scale - anchor.x;
+            viewport.scrollTop = center.y * scale - anchor.y;
+        }
+        if (zoomValue) zoomValue.textContent = fa.format(Math.round(scale * 100)) + "٪";
+        if (zoomOut) zoomOut.disabled = scale <= 0.20;
+        if (zoomIn) zoomIn.disabled = scale >= 2;
+    }
+
+    function fit() {
+        scaleChosen = true;
+        applyScale(Math.min(1, viewport.clientWidth / size.width, viewport.clientHeight / size.height));
+        viewport.scrollLeft = 0;
+        viewport.scrollTop = 0;
+    }
+
+    function detailFor(groups) {
+        detail.replaceChildren();
+        const group = groups[selected.branch];
+        const leaf = group?.leaves.find((item) => item.index === selected.leaf);
+        const figure = leaf?.fitFigure;
+        fitCharts.hidden = !figure;
+        if (figure && fitImage.getAttribute("src") !== figure.path) {
+            fitModel.textContent = leaf.title;
+            fitImage.alt = leaf.title + "، مقایسهٔ انسان و مدل در دقت، زمان تصمیم، زمان واکنش و اطمینان";
+            fitImage.width = figure.width;
+            fitImage.height = figure.height;
+            fitImage.src = figure.path;
+            fitFull.href = figure.path;
+            fitImage.parentElement.scrollLeft = 0;
+        }
+        if (!group) {
+            addText(detail, "h3", "نمای کلی پروژه", "detail-title");
+            addText(detail, "p", "شاخه‌ها را باز کنید و یک نتیجه را برای دیدن جزئیات انتخاب کنید.", "detail-note");
+            return;
+        }
+        if (leaf) {
+            addText(detail, "p", group.branch.title, "detail-parent");
+            const badge = addText(detail, "span", statuses[leaf.status] || "", "detail-status");
+            badge.dataset.status = leaf.status;
+            addText(detail, "h3", leaf.title, "detail-title");
+            addText(detail, "p", leaf.note, "detail-note");
+            if (leaf.plan) {
+                const list = document.createElement("dl");
+                list.className = "detail-plan";
+                for (const [label, value] of [
+                    ["اولویت پیشنهادی", leaf.plan.priority],
+                    ["دلیل بررسی", leaf.plan.why],
+                    ["آزمون پیشنهادی", leaf.plan.test],
+                ]) {
+                    addText(list, "dt", label);
+                    addText(list, "dd", value);
+                }
+                addText(list, "dt", "مدرک پژوهش");
+                const sources = document.createElement("dd");
+                for (const file of leaf.plan.sources) {
+                    addText(sources, "code", file).dir = "ltr";
+                }
+                list.append(sources);
+                detail.append(list);
+            }
+            return;
+        }
+        addText(detail, "h3", group.branch.title, "detail-title");
+        if (group.branch.note) addText(detail, "p", group.branch.note, "detail-note");
+        if (!group.leaves.length) {
+            addText(detail, "p", "برای فیلتر فعلی نتیجه‌ای در این شاخه نیست.", "detail-note");
+            return;
+        }
+        const list = document.createElement("ul");
+        list.className = "detail-leaves";
+        for (const entry of group.leaves) {
+            const item = document.createElement("li");
+            const button = addText(item, "button", entry.title, "detail-leaf");
+            button.type = "button";
+            button.dataset.nodeKey = "leaf:" + selected.branch + ":" + entry.index;
+            button.dataset.status = entry.status;
+            list.append(item);
+        }
+        detail.append(list);
+    }
+
+    function render() {
+        const width = viewport.clientWidth;
+        if (width <= 0) return;
+        priorWidth = width;
+        const groups = branches.map((branch, index) => {
+            const leaves = matching(branch);
+            return {branch, leaves, visible: open.has(index) ? leaves : []};
+        });
+        const layout = width <= 620 ? mobileLayout(groups, width) : desktopLayout(groups);
+        size = {width: layout.width, height: layout.height};
+        for (const layer of [canvas, nodes]) {
+            layer.style.width = size.width + "px";
+            layer.style.height = size.height + "px";
+        }
+        edges.setAttribute("width", String(size.width));
+        edges.setAttribute("height", String(size.height));
+        edges.setAttribute("viewBox", "0 0 " + size.width + " " + size.height);
+        const nodeFragment = document.createDocumentFragment();
+        const edgeFragment = document.createDocumentFragment();
+        const activeKey = document.activeElement && document.activeElement.dataset.nodeKey;
+        node(nodeFragment, "root", "root", rootTitle, layout.root, {selected: selected.branch === undefined});
+        let shown = 0;
+        let drawn = 0;
+        groups.forEach((group, index) => {
+            const positions = layout.groups[index];
+            const focused = selected.branch === index;
+            shown += group.leaves.length;
+            drawn += group.visible.length;
+            edge(edgeFragment, layout.root, positions.branch, "root", {narrow: layout.narrow, selected: focused});
+            node(nodeFragment, "branch:" + index, "branch", group.branch.title, positions.branch, {
+                index: index + 1, count: group.leaves.length, selected: focused && selected.leaf === undefined,
+                expanded: open.has(index), empty: group.leaves.length === 0,
+            });
+            group.visible.forEach((leaf, i) => {
+                const active = focused && selected.leaf === leaf.index;
+                edge(edgeFragment, positions.branch, positions.leaves[i], "leaf", {
+                    narrow: layout.narrow, status: leaf.status, selected: active,
+                });
+                node(nodeFragment, "leaf:" + index + ":" + leaf.index, "leaf", leaf.title, positions.leaves[i], {
+                    status: leaf.status, selected: active,
+                });
+            });
+        });
+        edges.replaceChildren(edgeFragment);
+        nodes.replaceChildren(nodeFragment);
+        detailFor(groups);
+        if (count) {
+            count.textContent = fa.format(shown) + " از " + fa.format(totalLeaves)
+                + " نتیجه · " + fa.format(drawn) + " گره باز";
+        }
+        const eligible = groups.map((group, i) => group.leaves.length ? i : -1).filter((i) => i >= 0);
+        const allOpen = eligible.length > 0 && eligible.every((i) => open.has(i));
+        if (toggleAll) {
+            toggleAll.disabled = eligible.length === 0;
+            toggleAll.setAttribute("aria-pressed", String(allOpen));
+            toggleAll.textContent = allOpen ? "بستن همهٔ شاخه‌ها" : "باز کردن همهٔ شاخه‌ها";
+        }
+        const initialScale = layout.narrow ? 1 : Math.min(1, width / size.width);
+        applyScale(scaleChosen ? scale : initialScale);
+        if (activeKey) {
+            const active = Array.from(nodes.querySelectorAll("[data-node-key]"))
+                .find((element) => element.dataset.nodeKey === activeKey);
+            if (active) active.focus({preventScroll: true});
+        }
+    }
+
+    function choose(event) {
+        const button = event.target.closest("[data-node-key]");
+        if (!button) return;
+        const [type, branchKey, leafKey] = button.dataset.nodeKey.split(":");
+        if (type === "root") {
+            selected = {};
+        } else {
+            const branch = Number(branchKey);
+            if (type === "leaf") {
+                open.add(branch);
+                selected = {branch, leaf: Number(leafKey)};
+            } else {
+                if (open.has(branch)) open.delete(branch);
+                else if (matching(branches[branch]).length) open.add(branch);
+                selected = {branch};
+            }
+        }
+        render();
+        if (type === "leaf" && !fitCharts.hidden) {
+            fitCharts.focus({preventScroll: true});
+            fitCharts.scrollIntoView({block: "start"});
+        }
+    }
+
+    nodes.addEventListener("click", choose);
+    detail.addEventListener("click", choose);
+    fitBack.addEventListener("click", () => {
+        const leaf = nodes.querySelector('[data-node-key="leaf:' + selected.branch + ':' + selected.leaf + '"]');
+        const target = leaf || viewport;
+        target.focus({preventScroll: true});
+        target.scrollIntoView({block: "center", inline: "nearest"});
+    });
+    filters.forEach((button) => {
+        button.addEventListener("click", () => {
+            filter = button.dataset.filter;
+            filters.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+            const current = branches[selected.branch];
+            const first = branches.findIndex((branch) => matching(branch).length);
+            if (!current || !matching(current).length) selected = first >= 0 ? {branch: first} : {};
+            else if (!matching(current).some((leaf) => leaf.index === selected.leaf)) {
+                selected = {branch: selected.branch};
+            }
+            if (selected.branch !== undefined) open.add(selected.branch);
+            render();
+            const branchNode = nodes.querySelector('[data-node-key="branch:' + selected.branch + '"]');
+            if (branchNode) {
+                viewport.scrollTop = branchNode.offsetTop * scale
+                    - (viewport.clientHeight - branchNode.offsetHeight * scale) / 2;
+            }
+        });
+    });
+    if (toggleAll) toggleAll.addEventListener("click", () => {
+        const allOpen = toggleAll.getAttribute("aria-pressed") === "true";
+        open.clear();
+        if (!allOpen) {
+            branches.forEach((branch, index) => { if (matching(branch).length) open.add(index); });
+        } else if (selected.branch !== undefined) {
+            selected = {branch: selected.branch};
+        }
+        render();
+    });
+    function zoomBy(multiplier) {
+        scaleChosen = true;
+        applyScale(scale * multiplier, {x: viewport.clientWidth / 2, y: viewport.clientHeight / 2});
+    }
+    if (zoomIn) zoomIn.addEventListener("click", () => zoomBy(1.18));
+    if (zoomOut) zoomOut.addEventListener("click", () => zoomBy(1 / 1.18));
+    if (zoomFit) zoomFit.addEventListener("click", fit);
+
+    viewport.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("button, a")) return;
+        pan = {
+            pointer: event.pointerId, x: event.clientX, y: event.clientY,
+            left: viewport.scrollLeft, top: viewport.scrollTop,
+        };
+        viewport.setPointerCapture(event.pointerId);
+        viewport.classList.add("is-panning");
+        event.preventDefault();
+    });
+    viewport.addEventListener("pointermove", (event) => {
+        if (!pan || pan.pointer !== event.pointerId) return;
+        viewport.scrollLeft = pan.left + pan.x - event.clientX;
+        viewport.scrollTop = pan.top + pan.y - event.clientY;
+    });
+    function endPan(event) {
+        if (!pan || pan.pointer !== event.pointerId) return;
+        pan = null;
+        viewport.classList.remove("is-panning");
+    }
+    for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) {
+        viewport.addEventListener(event, endPan);
+    }
+
+    render();
+    if (typeof ResizeObserver === "function") {
+        new ResizeObserver(() => { if (viewport.clientWidth !== priorWidth) render(); }).observe(viewport);
+    } else {
+        window.addEventListener("resize", render);
+    }
+})();
+
