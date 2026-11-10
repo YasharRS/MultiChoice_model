@@ -1,0 +1,65 @@
+{
+  "schema": "goal36_CUDA_compile_proof_retry_v1",
+  "recorded_at": "2026-11-10T15:33:57.898337+00:00",
+  "diagnosis": "Brian2 CurrentDeviceProxy forwards reads but assignment to compile_source stays on the proxy. The concrete builder returned after compile with matching C++17 flags, leaving the verification hook uncalled. Saved neural replays did not run.",
+  "correction": "Resolve the active concrete device before intercepting compile_source. Reject a missing hook call and restore the previous concrete method after build.",
+  "failed_v1_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\independent_smoke_review_01.json",
+    "sha256": "9cd3f74d12c131a5c889ffa033691423dafea28d553e42e724ee4b75f6cd7654"
+  },
+  "all_published_files": 411,
+  "failed_inventory": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\artifact_inventory\\wang-cxx17-smoke.json",
+    "sha256": "44f3d0bd4c76ac3e18b95630778888dc2ddaec3e62519fcb7c0ac23a172177dc"
+  },
+  "retained_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\account_costs_after_smoke_01.json",
+    "sha256": "04f6e67db8c5296b0f5ff13857c00e6f670c9e0781bb013a47af45a2c8f3470a"
+  },
+  "live_log": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\artifact_backups\\wang-cxx17-smoke\\c614e37d33cf\\v1\\live-kernel.log",
+    "sha256": "05527af53359ae47e9806d16f60bbe374e8caa683b05c543b76d96a09b716056"
+  },
+  "protected_fixture": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\artifact_backups\\wang-cxx17-smoke\\c614e37d33cf\\v1\\report-c00baf097eb0fc.json",
+    "sha256": "7d6ac3fbf795a9e87df02cedfdafbc91e79f78b20d35963369a2a0137b40b370"
+  },
+  "verified_compiler_makefiles": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\artifact_backups\\wang-cxx17-smoke\\c614e37d33cf\\v1\\gate_makefile-977c5e41c93208.txt",
+      "sha256": "e80045a96a94cf376a6cdd8a5732c2b6095ee372c6c90d5f986495251bd8cb86"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\artifact_backups\\wang-cxx17-smoke\\c614e37d33cf\\v1\\native_makefile-7f926314f78102.txt",
+      "sha256": "d45a26f863ce689dd08f216799137dcc52cc3762cf765b78332ee283afb0a01f"
+    }
+  ],
+  "old_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t134640z\\jobs_manifest.json",
+    "sha256": "af1c66621f177265a787c507010e25a20f1bf40f1e93653848a31ca391ff153c"
+  },
+  "replacement_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t153435z\\jobs_manifest.json",
+    "sha256": "42ad300222f87d7e1e90ad70938770151b3358450030a88b0e6be14f3f711e47"
+  },
+  "replacement_preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\column-cxx17-smoke-20261110t153435z\\preparation.json",
+    "sha256": "36c17af5a3a6e95b2625f37ff1f951617d04b13540eeffd39495b7229bc8a3ab"
+  },
+  "changed_archive_members": [
+    "decision/cuda_toolchain.py",
+    "source_manifest.json"
+  ],
+  "scientific_job_unchanged": true,
+  "replacement_remote_submissions_at_registration": 0,
+  "pinned_local_brian2": "2.10.1",
+  "local_regression_tests_passed": 10,
+  "regression_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tests\\test_cuda_toolchain.py",
+    "sha256": "fcdbb606d054f6c525f47df0c7cb23ac7e722d49f5f31c4d6d8925d57eee9b37"
+  },
+  "max_new_exact_smoke_attempts": 1,
+  "matched_and_joint_require_new_compiler_bundles": true,
+  "saved_reference_replay_still_required": true,
+  "raw_humans_uploaded": false
+}

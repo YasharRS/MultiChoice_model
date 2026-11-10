@@ -295,9 +295,9 @@ def goal36_entries(round_id,root):
     """Discover only the registered Goal 36 lanes, including unsubmitted jobs."""
     root=Path(root).resolve()
     research=root/'research'
-    registration=research/'GOAL36_EXECUTION_20261110_03.json'
-    if not registration.is_file():
-        registration=research/'GOAL36_EXECUTION_20261110_02.json'
+    revisions=sorted(research.glob('GOAL36_EXECUTION_20261110_[0-9][0-9].json'))
+    if not revisions:return []
+    registration=revisions[-1]
     current=_small_json(registration)
     if (current.get('schema')!='goal36_execution_20261110_v1'
             or current.get('app_goal_status')!='active'):
@@ -325,12 +325,14 @@ def goal36_entries(round_id,root):
                 manifest=bound(spec['manifest'],dist)
                 state=Path(_small_json(bound(spec['preparation'],work))['state'])
             else:
-                joint_registration=research/'GOAL36_JOINT_SCREEN_EXECUTION_20261110_02.json'
-                if not joint_registration.is_file():
-                    joint_registration=research/'GOAL36_JOINT_SCREEN_EXECUTION_20261110.json'
-                spec=_small_json(joint_registration)
-                if (spec.get('schema')!='goal36_offline_joint_execution_v1'
-                        or bound(spec['original_execution'],research)!=registration):
+                joint_revisions=sorted(research.glob('GOAL36_JOINT_SCREEN_EXECUTION_20261110*.json'),reverse=True)
+                for joint_registration in joint_revisions:
+                    spec=_small_json(joint_registration)
+                    if (spec.get('schema')=='goal36_offline_joint_execution_v1'
+                            and spec.get('original_execution',{}).get('path')==str(registration)
+                            and bound(spec['original_execution'],research)==registration):
+                        break
+                else:
                     continue
                 manifest=bound(spec['jobs_manifest'],dist)
                 state=Path(spec['state'])
@@ -345,6 +347,8 @@ def goal36_entries(round_id,root):
             if any(entry['saved'].get('version_number') is None and entry['saved'].get('status') in ACTIVE
                    for entry in entries):
                 continue
+            if lane=='smoke':
+                entries[0]['goal36_smoke_registration']=spec
             if lane=='joint' and entries:
                 entries[0]['goal36_details']=goal36_joint_status(entries,joint_registration,spec)
             lanes.extend(dict(entry,goal36_lane=lane) for entry in entries)
@@ -381,6 +385,63 @@ def goal36_queue_age(row,saved):
     except (KeyError,TypeError,ValueError):
         return None
     return dict(seconds=seconds,checked_at=checked) if seconds>=0 and start.tzinfo and end.tzinfo else None
+
+
+def goal36_smoke_worker_phase(lines):
+    markers={
+        'WANG_SMOKE compile original full Wang science graph':'compile',
+        'WANG_SMOKE replay baseline':'baseline',
+        'WANG_SMOKE replay parent':'parent',
+    }
+    order=('fixture','compile','baseline','parent','worker_complete')
+    observed=set()
+    for line in lines:
+        if line in markers:
+            observed.add(markers[line])
+        elif re.fullmatch(r'WANG_SMOKE protected CPU/CUDA fixture on PCI [0-9a-fA-F]{4,8}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-7]',line):
+            observed.add('fixture')
+        elif line.startswith('WANG_FINISHED '):
+            try:
+                payload=json.loads(line.split(' ',1)[1])
+                if (payload.get('status')=='complete' and payload.get('new_human_fits')==0
+                        and payload.get('human_fit_accepted') is False):
+                    observed.add('worker_complete')
+            except (ValueError,AttributeError):
+                pass
+    return next((phase for phase in reversed(order) if phase in observed),None)
+
+
+def goal36_smoke_review_verified(row,entry):
+    if row.get('status')!='COMPLETE' or type(row.get('version')) is not int or row['version']!=1:
+        return False
+    spec=entry['goal36_smoke_registration']
+    server=spec.get('server_submission')
+    if not isinstance(server,dict):return False
+    folder=entry['state_path'].parent.resolve()
+    review=_small_json(folder/'independent_smoke_review_01.json')
+    if (review.get('schema')!='independent_Wang_CXX17_smoke_review_v1'
+            or review.get('ref')!=spec['ref'] or review.get('version')!=1
+            or review.get('kaggle_status')!='COMPLETE' or review.get('status')!='technical_smoke_verified'
+            or review.get('rollout_eligible') is not True or review.get('jobs')!=spec['jobs']
+            or review.get('server')!=server
+            or review.get('new_candidate_measurements')!=0 or review.get('Ax_observations')!=0):
+        return False
+    controller=_small_json(folder/'smoke_controller.json')
+    if (controller.get('schema')!='column_joint_cuda_smoke_controller_v1' or controller.get('ref')!=spec['ref']
+            or controller.get('version')!=1 or controller.get('status')!='terminal_preserved'
+            or controller.get('exact_status')!='COMPLETE' or controller.get('backup_complete') is not True
+            or controller.get('jobs_manifest_sha256')!=spec['jobs']['sha256']
+            or controller.get('server_audit_sha256')!=server.get('sha256')):
+        return False
+    paths={'deployment':folder/'terminal_deployment_01.json',
+           'artifact_inventory':folder/'artifact_inventory'/(entry['job']['job']+'.json')}
+    try:
+        return (review['deployment']['sha256']==controller['terminal_sha256']
+                and all(Path(review[key]['path']).resolve()==path
+                        and hashlib.sha256(path.read_bytes()).hexdigest()==review[key]['sha256']
+                        for key,path in paths.items()))
+    except (KeyError,TypeError,ValueError,OSError):
+        return False
 
 
 def latest_round(root=ROOT):
@@ -619,6 +680,8 @@ def enrich(row,entry,now):
         row.pop('paired_training',None)
         row.pop('progress',None)
     captured=retained_lines(entry)+row.get('all_lines',row.get('lines',[]))
+    if entry.get('goal36_lane')=='smoke':
+        row['goal36_smoke_worker_phase']=goal36_smoke_worker_phase(captured) if exact_paired_stream(row,entry) else None
     for line in captured:
         if line.startswith(('VISION_GPU ','WANG_GPU ')):
             try:
@@ -1677,6 +1740,8 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
                          'matched':'Goal36 matched ownTRAIN pilot',
                          'joint':'Goal36 reserved joint ownTRAIN pilot'}[lane]
             row['goal36_queue_age']=goal36_queue_age(row,entry['saved'])
+            if lane=='smoke':
+                row['goal36_smoke_review_verified']=goal36_smoke_review_verified(row,entry)
             if row.get('version') is None:
                 row['url']=''
                 row['stage_line']='Prepared locally; no submitted version'

@@ -226,6 +226,25 @@ def goal36_queue_label(row,now):
     return 'In queue '+elapsed+(' at last check' if since is not None and since>120 else '')
 
 
+def goal36_smoke_phase(row):
+    if row.get('goal36_lane')!='smoke':return ''
+    status=row.get('status')
+    last={'fixture':'protected CPU/CUDA fixture started',
+          'compile':'full Wang compilation started',
+          'baseline':'baseline replay started',
+          'parent':'fixed-parent replay started',
+          'worker_complete':'worker reported completion'}.get(row.get('goal36_smoke_worker_phase'))
+    if status=='ERROR':
+        return 'Smoke failed'+(' · last log: '+last if last else ' · check preserved logs')
+    if status=='COMPLETE' and row.get('goal36_smoke_review_verified') is True:
+        return 'Independent CUDA smoke verified'
+    if status=='COMPLETE' or status=='RUNNING' and row.get('goal36_smoke_worker_phase')=='worker_complete':
+        return 'Worker ended · independent review pending'
+    if status=='RUNNING':
+        return 'Last log: '+last if last else 'Waiting for a smoke worker milestone'
+    return ''
+
+
 def goal36_runtime_note(details,now):
     parts=[]
     sources=details.get('private_sources')
@@ -271,6 +290,8 @@ def overview_panel(value,now,width,height=42):
         label=Text('Not submitted' if prepared else status,style='yellow' if prepared else COLORS.get(status,'white'))
         queued=goal36_queue_label(row,now)
         if queued:label.append('\n'+queued,style='dim')
+        smoke_phase=goal36_smoke_phase(row)
+        if smoke_phase:label.append('\n'+smoke_phase,style='red' if status=='ERROR' else 'dim')
         if 'Ax_trial_index' in row:
             label.append(f"\nAx trial {row['Ax_trial_index']} / "+('BO' if 'qLogNEI' in row.get('Ax_method','') else 'explore'),style='bright_cyan')
         if not compact and status in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED'):
@@ -441,6 +462,8 @@ def background_failure(row):
 
 def phase(row):
     status=row.get('status','UNKNOWN');p=progress(row);name=row.get('progress',{}).get('phase','')
+    smoke_phase=goal36_smoke_phase(row)
+    if smoke_phase:return smoke_phase
     if status in ('PREPARED_NOT_SUBMITTED','NOT_SUBMITTED'):
         return 'Prepared locally; not submitted to Kaggle'
     if status=='COMPLETE':

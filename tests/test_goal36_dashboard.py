@@ -37,13 +37,14 @@ def goal36(tmp_path):
         state = write(folder / 'deployment.json', dict(run_id=run, jobs=saved))
         return jobs, manifest, state['path'], folder
 
-    smoke, smoke_jobs, smoke_state, _ = bank('smoke', ['yasharrs'])
+    smoke, smoke_jobs, smoke_state, smoke_folder = bank('smoke', ['yasharrs'])
     _, matched_jobs, matched_state, matched_folder = bank('matched', ['yasharrs', 'yasharrshahir'])
     _, joint_jobs, joint_state, _ = bank('joint', [
         'yasharrs', 'yasharrshahir', 'yshahir', 'aahm18766', 'ibrainbytes', 'barekati77'])
     execution = write(root / 'research/GOAL36_EXECUTION_20261110_02.json', dict(
         schema='goal36_execution_20261110_v1', app_goal_status='active',
-        smoke=dict(jobs=smoke_jobs, deployment=smoke_state, ref=smoke[0]['kernel_slug'], version=1),
+        smoke=dict(jobs=smoke_jobs, deployment=smoke_state, ref=smoke[0]['kernel_slug'], version=1,
+                   server_submission=write(smoke_folder/'server_submission_validation_01.json',dict(version=1))),
         matched=dict(manifest=matched_jobs, preparation=write(matched_folder / 'preparation.json',
                                                               dict(state=matched_state)))))
     write(root / 'research/GOAL36_JOINT_SCREEN_EXECUTION_20261110.json', dict(
@@ -146,3 +147,51 @@ def test_goal36_counts_only_matching_private_sources_and_waiter(tmp_path):
     write(waiter,dict(data,registration=dict(data['registration'],sha256='foreign')))
     details=next(e['goal36_details'] for e in watch.goal36_entries(round_id,root) if 'goal36_details' in e)
     assert details=={'private_sources':dict(ready=5,total=6)}
+
+
+def test_goal36_smoke_tracks_exact_worker_milestones_and_terminal_failure(tmp_path):
+    root,round_id,smoke=goal36(tmp_path)
+    entry=next(e for e in watch.goal36_entries(round_id,root) if e['goal36_lane']=='smoke')
+    now=datetime.now(timezone.utc)
+    row=dict(account='yasharrs',version=1,status='RUNNING',goal36_lane='smoke',
+             url='https://www.kaggle.com/code/'+smoke)
+    markers=[('WANG_SMOKE protected CPU/CUDA fixture on PCI 0000:00:04.0','fixture'),
+             ('WANG_SMOKE compile original full Wang science graph','compile'),
+             ('WANG_SMOKE replay baseline','baseline'),('WANG_SMOKE replay parent','parent')]
+    assert ui.goal36_smoke_phase(watch.enrich(dict(row,lines=[]),entry,now))=='Waiting for a smoke worker milestone'
+    for marker,stage in markers:
+        current=watch.enrich(dict(row,lines=[marker]),entry,now)
+        assert current['goal36_smoke_worker_phase']==stage
+        assert ui.goal36_smoke_phase(current).startswith('Last log:')
+    mixed=watch.enrich(dict(row,lines=[markers[-1][0],markers[0][0]]),entry,now)
+    assert mixed['goal36_smoke_worker_phase']=='parent'
+    wrong=watch.enrich(dict(row,version=2,lines=[markers[-1][0]]),entry,now)
+    assert wrong['goal36_smoke_worker_phase'] is None
+    failed=watch.enrich(dict(row,status='ERROR',lines=[markers[1][0]]),entry,now)
+    assert ui.goal36_smoke_phase(failed)=='Smoke failed · last log: full Wang compilation started'
+    finished=watch.enrich(dict(row,lines=['WANG_FINISHED '+json.dumps(dict(
+        status='complete',new_human_fits=0,human_fit_accepted=False))]),entry,now)
+    assert ui.goal36_smoke_phase(finished)=='Worker ended · independent review pending'
+
+
+def test_goal36_smoke_accepts_only_bound_independent_terminal_review(tmp_path):
+    root,round_id,smoke=goal36(tmp_path)
+    entry=next(e for e in watch.goal36_entries(round_id,root) if e['goal36_lane']=='smoke')
+    spec=entry['goal36_smoke_registration']
+    folder=entry['state_path'].parent
+    terminal=write(folder/'terminal_deployment_01.json',dict(ref=smoke,status='COMPLETE'))
+    inventory=write(folder/'artifact_inventory'/f"{entry['job']['job']}.json",dict(backup_complete=True))
+    write(folder/'smoke_controller.json',dict(schema='column_joint_cuda_smoke_controller_v1',
+          ref=smoke,version=1,status='terminal_preserved',exact_status='COMPLETE',backup_complete=True,
+          jobs_manifest_sha256=spec['jobs']['sha256'],server_audit_sha256=spec['server_submission']['sha256'],
+          terminal_sha256=terminal['sha256']))
+    write(folder/'independent_smoke_review_01.json',dict(schema='independent_Wang_CXX17_smoke_review_v1',
+          ref=smoke,version=1,kaggle_status='COMPLETE',status='technical_smoke_verified',rollout_eligible=True,
+          jobs=spec['jobs'],server=spec['server_submission'],new_candidate_measurements=0,Ax_observations=0,
+          deployment=terminal,artifact_inventory=inventory))
+    row=dict(status='COMPLETE',version=1,goal36_lane='smoke')
+    row['goal36_smoke_review_verified']=watch.goal36_smoke_review_verified(row,entry)
+    assert ui.goal36_smoke_phase(row)=='Independent CUDA smoke verified'
+    assert not watch.goal36_smoke_review_verified(dict(row,status='RUNNING'),entry)
+    Path(inventory['path']).write_text('{}')
+    assert not watch.goal36_smoke_review_verified(row,entry)

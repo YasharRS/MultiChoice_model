@@ -108,6 +108,13 @@ def build_with_verified_standard(device, directory, **build_kwargs):
     """Check the generated Makefile immediately before Brian2 invokes make."""
     if "directory" in build_kwargs:
         raise TypeError("Pass the build directory as the second argument only")
+    from brian2.devices.device import CurrentDeviceProxy, get_device
+
+    # br.device forwards attribute reads. Assigning to it shadows the method
+    # on the proxy while the concrete build still invokes its own compiler.
+    if isinstance(device, CurrentDeviceProxy):
+        device = get_device()
+    instance_override = "compile_source" in vars(device)
     original_compile = device.compile_source
     checks = {}
 
@@ -120,9 +127,14 @@ def build_with_verified_standard(device, directory, **build_kwargs):
     device.compile_source = guarded_compile
     try:
         device.build(directory=str(directory), **build_kwargs)
+        if not checks:
+            raise RuntimeError("Generated CUDA Makefile verification did not run")
         return dict(checks)
     finally:
-        device.compile_source = original_compile
+        if instance_override:
+            device.compile_source = original_compile
+        else:
+            del device.compile_source
 
 
 def configure_brian2cuda(brain):

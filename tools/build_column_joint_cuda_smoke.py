@@ -35,10 +35,11 @@ OLD_RUN = "column-joint-20261106t160106z"
 OLD_JOBS = ROOT / "dist/kaggle_parallel_vision" / OLD_RUN / "jobs_manifest.json"
 REFERENCE_DIR = "validation_evidence/protected_kinetics"
 WORKER = "behavioral/research/column_joint_cuda_smoke.py"
+TOOLCHAIN = "decision/cuda_toolchain.py"
 FIXED_SOURCES = {
     WORKER,
     "behavioral/research/column_joint_gpu.py",
-    "decision/cuda_toolchain.py",
+    TOOLCHAIN,
     "decision/protected_kinetic_validation.py",
 }
 ACCOUNT = "yasharrs"
@@ -101,17 +102,20 @@ def write_bundle(destination, parent, retained_source, references, fixed_sources
     return source
 
 
-def build(stamp, retry_from=None):
+def build(stamp, retry_from=None, *, refresh_toolchain=False):
     if not re.fullmatch(r"\d{8}t\d{6}z", stamp):
         raise ValueError("Use a fresh canonical UTC stamp")
     verify_native_worker(ROOT)
     fixed_sources = {name: (ROOT / name).read_bytes() for name in FIXED_SOURCES}
+    if refresh_toolchain and retry_from is None:
+        raise ValueError("A toolchain repair needs its exact previous smoke manifest")
     if retry_from is not None:
         original, = read(retry_from)["jobs"]
         if original["stage"] != STAGE or original["account"] != ACCOUNT or sha(original["bundle_path"]) != original["bundle_sha256"]:
             raise ValueError("Use the retained exact technical smoke source for a retry")
+        refreshed = {TOOLCHAIN} if refresh_toolchain else {WORKER}
         with zipfile.ZipFile(original["bundle_path"]) as archive:
-            for name in FIXED_SOURCES - {WORKER}:
+            for name in FIXED_SOURCES - refreshed:
                 fixed_sources[name] = archive.read(name)
     prior = next(job for job in read(OLD_JOBS)["jobs"] if job["account"] == ACCOUNT)
     if sha(prior["bundle_path"]) != prior["bundle_sha256"]:
@@ -238,5 +242,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stamp", required=True)
     parser.add_argument("--retry-from", type=Path, help="Retain the other fixed source members from this smoke manifest")
+    parser.add_argument("--refresh-toolchain", action="store_true", help="Refresh only the toolchain source for a retry")
     args = parser.parse_args()
-    print(json.dumps(build(args.stamp, args.retry_from)))
+    print(json.dumps(build(args.stamp, args.retry_from, refresh_toolchain=args.refresh_toolchain)))
