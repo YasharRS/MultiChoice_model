@@ -1,5 +1,7 @@
 import hashlib
 import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from rich.console import Console
 
@@ -21,13 +23,18 @@ def goal36(tmp_path):
         run = f'goal36-{lane}'
         stage = 'column_joint_cuda_reference_smoke' if lane == 'smoke' else 'precontrast_column_joint_native_optimization'
         jobs = [dict(job=f'point-{index}', account=account, kernel_slug=f'{account}/{run}-{index}',
-                     n_choices=3, gpu_required=True, run_id=run) for index, account in enumerate(accounts)]
+                     n_choices=3, gpu_required=True, run_id=run,
+                     bundle_input=dict(ref=f'{account}/source-{index}',sha256=f'source-sha-{index}'))
+                for index, account in enumerate(accounts)]
         manifest = write(root / 'dist/kaggle_parallel_vision' / run / 'jobs_manifest.json', dict(
             schema='parallel_vision_jobs_v1', round_id=round_id, run_id=run, stage=stage, jobs=jobs))
         folder = root.parent / 'work/kaggle_parallel_vision' / run
-        state = write(folder / 'deployment.json', dict(run_id=run, jobs={
-            j['job']: dict(ref=j['kernel_slug'], version_number=1 if lane == 'smoke' else None,
-                           status='QUEUED' if lane == 'smoke' else 'PREPARED_NOT_SUBMITTED') for j in jobs}))
+        now=datetime.now(timezone.utc)
+        saved={j['job']: dict(ref=j['kernel_slug'], version_number=1 if lane == 'smoke' else None,
+                             status='QUEUED' if lane == 'smoke' else 'PREPARED_NOT_SUBMITTED') for j in jobs}
+        if lane=='smoke':
+            saved[jobs[0]['job']].update(submitted_at=(now-timedelta(minutes=68)).isoformat(),checked_at=now.isoformat())
+        state = write(folder / 'deployment.json', dict(run_id=run, jobs=saved))
         return jobs, manifest, state['path'], folder
 
     smoke, smoke_jobs, smoke_state, _ = bank('smoke', ['yasharrs'])
@@ -45,8 +52,33 @@ def goal36(tmp_path):
     return root, round_id, smoke[0]['kernel_slug']
 
 
+def prestage(root):
+    registration=root/'research/GOAL36_JOINT_SCREEN_EXECUTION_20261110.json'
+    spec=json.loads(registration.read_text())
+    binding=dict(path=str(registration),sha256=hashlib.sha256(registration.read_bytes()).hexdigest())
+    manifest=spec['jobs_manifest']
+    work=Path(spec['state']).parent
+    folder=work/'prestaged_goal36_sources_01'
+    write(folder/'registration.json',dict(schema='goal36_six_private_source_prestage_v1',joint_execution=binding,
+                                         jobs=manifest,raw_human_uploads=False,notebook_submissions=0))
+    controller_jobs={}
+    for job in json.loads(Path(manifest['path']).read_text())['jobs']:
+        source=job['bundle_input']
+        path=folder/'private_sources'/(job['job']+'.json')
+        write(path,dict(ref=source['ref'],bundle_sha256=source['sha256'],version=1,is_private=True,
+                        status='ready_private_v1',notebook_submitted=False))
+        controller_jobs[job['job']]=dict(account=job['account'],ref=source['ref'],journal=str(path),status='ready_private_v1')
+    write(folder/'source_upload_controller.json',dict(schema='column_joint_source_upload_v1',run_id=work.name,
+          jobs_manifest=manifest['path'],jobs_manifest_sha256=manifest['sha256'],jobs=controller_jobs,notebook_submissions=0))
+    write(work/'joint_dispatch_wait_01.json',dict(schema='finite_goal36_joint_dispatch_wait_v1',registration=binding,
+          status='waiting_for_exact_dependency_reviews',updated_at=datetime.now(timezone.utc).isoformat(),
+          poll_seconds=60,dispatch_attempted=False))
+    return work,folder
+
+
 def test_default_goal36_tracks_smoke_and_both_prepared_banks(tmp_path, monkeypatch):
     root, round_id, smoke = goal36(tmp_path)
+    prestage(root)
     calls = []
 
     def poll(job, saved, _lines):
@@ -65,6 +97,10 @@ def test_default_goal36_tracks_smoke_and_both_prepared_banks(tmp_path, monkeypat
     assert len(prepared) == 8
     assert all(row['version'] is None and not row['gpu_fresh'] and not row['url'] for row in prepared)
     assert value['context']['fit_report'] == {}
+    assert value['goal36_details']['private_sources'] == dict(ready=6,total=6)
+    assert value['goal36_details']['waiter']['dispatch_attempted'] is False
+    queued,=[row for row in cards if row['status']=='QUEUED']
+    assert queued['goal36_queue_age']['seconds']==68*60
 
     console = Console(record=True, width=120, height=44)
     console.print(ui.build_dashboard(value, width=120, height=44, overview=True))
@@ -72,6 +108,9 @@ def test_default_goal36_tracks_smoke_and_both_prepared_banks(tmp_path, monkeypat
     assert 'CUDA smoke v1 QUEUED' in rendered
     assert 'Matched 2 prepared' in rendered and 'Joint 6 prepared' in rendered
     assert 'Human fit: NOT ACCEPTED' in rendered and 'Not submitted' in rendered
+    assert 'In queue 1h 08m' in rendered
+    assert 'Private sources staged 6/6' in rendered
+    assert 'Joint waiter: waiting for independent reviews' in rendered
 
 
 def test_goal36_never_reads_a_changed_manifest_or_other_round(tmp_path):
@@ -94,3 +133,16 @@ def test_goal36_retry_uses_only_joint_registration_bound_to_current_smoke(tmp_pa
     prior = json.loads((research / 'GOAL36_JOINT_SCREEN_EXECUTION_20261110.json').read_text())
     write(research / 'GOAL36_JOINT_SCREEN_EXECUTION_20261110_02.json', dict(prior, original_execution=current))
     assert len(watch.goal36_entries(round_id, root)) == 9
+
+
+def test_goal36_counts_only_matching_private_sources_and_waiter(tmp_path):
+    root,round_id,_=goal36(tmp_path)
+    work,folder=prestage(root)
+    journal=folder/'private_sources/point-0.json'
+    source=json.loads(journal.read_text())
+    write(journal,dict(source,bundle_sha256='foreign'))
+    waiter=work/'joint_dispatch_wait_01.json'
+    data=json.loads(waiter.read_text())
+    write(waiter,dict(data,registration=dict(data['registration'],sha256='foreign')))
+    details=next(e['goal36_details'] for e in watch.goal36_entries(round_id,root) if 'goal36_details' in e)
+    assert details=={'private_sources':dict(ready=5,total=6)}

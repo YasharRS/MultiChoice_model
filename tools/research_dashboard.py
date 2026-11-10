@@ -217,6 +217,37 @@ def account_rows(value):
     return rows
 
 
+def goal36_queue_label(row,now):
+    queue=row.get('goal36_queue_age')
+    if row.get('status')!='QUEUED' or not queue:
+        return ''
+    elapsed=duration(queue['seconds'])
+    since=age(queue['checked_at'],now)
+    return 'In queue '+elapsed+(' at last check' if since is not None and since>120 else '')
+
+
+def goal36_runtime_note(details,now):
+    parts=[]
+    sources=details.get('private_sources')
+    if sources:
+        parts.append(f"Private sources staged {sources['ready']}/{sources['total']}")
+    waiter=details.get('waiter')
+    if waiter:
+        status=waiter['status']
+        phase={'waiting_for_exact_dependency_reviews':'waiting for independent reviews',
+               'executing_once':'gated dispatch started',
+               'execution_returned':'dispatch ended',
+               'dependency_or_gate_blocked':'dependency or gate blocked',
+               'execution_needs_reconciliation':'dispatch needs reconciliation',
+               'wait_window_elapsed':'wait window ended'}.get(status,status.replace('_',' '))
+        elapsed=age(waiter.get('updated_at'),now)
+        detail=f'Joint waiter: {phase}'
+        if elapsed is not None:
+            detail+=' · '+duration(elapsed)+' since update'
+        parts.append(detail)
+    return '\n'.join(parts)
+
+
 def overview_panel(value,now,width,height=42):
     compact=width<110 or len(account_rows(value))>4 and height<50
     table=Table(box=box.SIMPLE_HEAVY,expand=True,padding=(0,1))
@@ -238,6 +269,8 @@ def overview_panel(value,now,width,height=42):
         if row.get('version'):title.append(f" / v{row['version']}",style='dim')
         prepared=row.get('goal36_lane') and status=='PREPARED_NOT_SUBMITTED'
         label=Text('Not submitted' if prepared else status,style='yellow' if prepared else COLORS.get(status,'white'))
+        queued=goal36_queue_label(row,now)
+        if queued:label.append('\n'+queued,style='dim')
         if 'Ax_trial_index' in row:
             label.append(f"\nAx trial {row['Ax_trial_index']} / "+('BO' if 'qLogNEI' in row.get('Ax_method','') else 'explore'),style='bright_cyan')
         if not compact and status in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED'):
@@ -288,6 +321,8 @@ def overview_panel(value,now,width,height=42):
     causal_submitted=any(r.get('job_spec',{}).get('controlled_coupling_design')=='causal_train_v1' and r.get('version') for r in value['rows'])
     if value.get('goal36'):
         note.append('\n'+value['active_goal_stage'],style='white')
+        details=goal36_runtime_note(value.get('goal36_details',{}),now)
+        if details:note.append('\n'+details,style='dim')
     elif stage.get('evidence_status')=='prepared_not_submitted' and not causal_submitted:
         note.append('\nNext connector: NOT SUBMITTED.' if compact else '\nNext connector evidence: prepared locally; NOT SUBMITTED to Kaggle.',style='yellow')
     elif stage.get('name'):
@@ -452,6 +487,8 @@ def card(row,now,width,height=36):
     prepared=row.get('goal36_lane') and status=='PREPARED_NOT_SUBMITTED'
     status_line=Text('Not submitted' if prepared else f'Kaggle {status}',style='yellow' if prepared else COLORS.get(status,'white'))
     if not prepared:status_line.append(f"  |  v{row.get('version','?')}",style='dim')
+    queued=goal36_queue_label(row,now)
+    if queued:status_line.append('  |  '+queued,style='dim')
     table.add_row(status_line);table.add_row(Text(phase(row),style='bold'))
     failure=row.get('failure_message') or row.get('error') or row.get('log_error')
     if failure and status in ('ERROR','READ_ERROR'):table.add_row(Text(safe_message(str(failure))[:160],style='red' if status=='ERROR' else 'yellow'))

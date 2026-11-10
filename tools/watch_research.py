@@ -252,6 +252,45 @@ def poll_entry(entry):
             note='Prepared locally; no submitted version or live GPU measurement exists')
     return poll_one(entry['job'],entry['saved'],100)
 
+def goal36_joint_status(entries,registration,spec):
+    """Read only receipts tied to this exact joint registration and source set."""
+    work=entries[0]['state_path'].parent
+    binding=dict(path=str(registration),sha256=hashlib.sha256(registration.read_bytes()).hexdigest())
+    result={}
+    waiter=_small_json(work/'joint_dispatch_wait_01.json')
+    if (waiter.get('schema')=='finite_goal36_joint_dispatch_wait_v1' and waiter.get('registration')==binding
+            and isinstance(waiter.get('status'),str) and type(waiter.get('dispatch_attempted')) is bool):
+        result['waiter']={key:waiter.get(key) for key in ('status','updated_at','poll_seconds','dispatch_attempted')}
+
+    folder=work/'prestaged_goal36_sources_01'
+    prep=_small_json(folder/'registration.json')
+    controller=_small_json(folder/'source_upload_controller.json')
+    manifest=spec['jobs_manifest']
+    if (prep.get('schema')!='goal36_six_private_source_prestage_v1' or prep.get('joint_execution')!=binding
+            or prep.get('jobs')!=manifest or prep.get('raw_human_uploads') is not False
+            or prep.get('notebook_submissions')!=0 or controller.get('schema')!='column_joint_source_upload_v1'
+            or controller.get('run_id')!=work.name or controller.get('jobs_manifest')!=manifest['path']
+            or controller.get('jobs_manifest_sha256')!=manifest['sha256'] or controller.get('notebook_submissions')!=0):
+        return result
+    ready=0
+    for entry in entries:
+        job=entry['job']
+        expected=job['bundle_input']
+        journal=folder/'private_sources'/(job['job']+'.json')
+        reported=controller.get('jobs',{}).get(job['job'],{})
+        if (reported.get('journal')!=str(journal) or reported.get('status')!='ready_private_v1'
+                or reported.get('account')!=job['account'] or reported.get('ref')!=expected['ref']):
+            continue
+        source=_small_json(journal)
+        if (source.get('status')=='ready_private_v1' and source.get('ref')==expected['ref']
+                and source.get('bundle_sha256')==expected['sha256'] and source.get('is_private') is True
+                and type(source.get('version')) is int and source['version']==1
+                and source.get('notebook_submitted') is False):
+            ready+=1
+    result['private_sources']=dict(ready=ready,total=len(entries))
+    return result
+
+
 def goal36_entries(round_id,root):
     """Discover only the registered Goal 36 lanes, including unsubmitted jobs."""
     root=Path(root).resolve()
@@ -306,6 +345,8 @@ def goal36_entries(round_id,root):
             if any(entry['saved'].get('version_number') is None and entry['saved'].get('status') in ACTIVE
                    for entry in entries):
                 continue
+            if lane=='joint' and entries:
+                entries[0]['goal36_details']=goal36_joint_status(entries,joint_registration,spec)
             lanes.extend(dict(entry,goal36_lane=lane) for entry in entries)
         except (OSError,ValueError,KeyError,TypeError):
             continue
@@ -326,6 +367,20 @@ def goal36_view(rows):
                 statuses[status]=statuses.get(status,0)+1
             labels.append(name+' '+', '.join(f'{n} {status}' for status,n in statuses.items()))
     return ' | '.join(labels)
+
+
+def goal36_queue_age(row,saved):
+    """Elapsed queue time at the last confirmed exact-version status check."""
+    if row.get('status')!='QUEUED' or row.get('version')!=1:
+        return None
+    checked=row.get('checked_at') or saved.get('checked_at')
+    try:
+        start=datetime.fromisoformat(saved['submitted_at'])
+        end=datetime.fromisoformat(checked)
+        seconds=(end-start).total_seconds()
+    except (KeyError,TypeError,ValueError):
+        return None
+    return dict(seconds=seconds,checked_at=checked) if seconds>=0 and start.tzinfo and end.tzinfo else None
 
 
 def latest_round(root=ROOT):
@@ -1621,6 +1676,7 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
             row['role']={'smoke':'Goal36 full-Wang CUDA validation',
                          'matched':'Goal36 matched ownTRAIN pilot',
                          'joint':'Goal36 reserved joint ownTRAIN pilot'}[lane]
+            row['goal36_queue_age']=goal36_queue_age(row,entry['saved'])
             if row.get('version') is None:
                 row['url']=''
                 row['stage_line']='Prepared locally; no submitted version'
@@ -1637,8 +1693,9 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
             stage_line='No job assigned in this round',job_spec=dict(gpu_required=False),gpu_fresh=False,url='')])
     rows=ordered
     if goal36:
+        details=next((entry['goal36_details'] for entry in goal36 if 'goal36_details' in entry),{})
         return dict(round_id=round_id,related_rounds=linked,rows=rows,local=[],updated_at=now,
-                    active_goal_stage='Goal36 | '+goal36_view(rows),goal36=True)
+                    active_goal_stage='Goal36 | '+goal36_view(rows),goal36=True,goal36_details=details)
     current_compare=repeat_compare_view(entries)
     if current_compare:
         return dict(round_id=round_id,related_rounds=linked,rows=rows,local=[],updated_at=now,
@@ -1990,6 +2047,10 @@ def loop(round_id,args,root=ROOT):
         value=snapshot(current,root,memory,jobs_path=getattr(args,'jobs',None),state_path=getattr(args,'state',None))
         from tools.kaggle_account_quota import snapshot as quota_snapshot
         value['account_quotas']=quota_snapshot(Path(root).parent/'work/dashboard_live_20261031/account_gpu_quotas.json')
+        if getattr(args,'html_snapshot',None):
+            from tools.export_research_dashboard import export_html
+            export_html(dashboard_context(value,root),args.html_snapshot,
+                        refresh_seconds=None if args.once else args.interval)
         return value
     if not args.plain and not args.once:
         try:
@@ -2006,4 +2067,5 @@ def loop(round_id,args,root=ROOT):
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--round-id');p.add_argument('--once',action='store_true');p.add_argument('--plain',action='store_true');p.add_argument('--interval',type=float,default=30)
+    p.add_argument('--html-snapshot',type=Path,help='Refresh a local browser copy of the terminal snapshot')
     a=p.parse_args();raise SystemExit(loop(a.round_id or latest_round(),a))
