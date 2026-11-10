@@ -1,0 +1,53 @@
+{
+  "schema": "goal36_exact_TRAIN_R0_input_localization_receipt_v1",
+  "registered_at_utc": "2026-11-10T13:18:58.464139+00:00",
+  "status": "verified_descriptive_cached_TRAIN_diagnostic",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261110_v36.json",
+    "sha256": "5bf27ef03a4de9a4d703c15a29f2510a3ba7ad9646fbdbaa8fe0bc7a62e9790b"
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\coupled_column_wang_20261106\\audit_goal36_input_decision_localization_20261110.py",
+    "sha256": "c9e5b90ac0ea533679dc891cd0e1ca88581eeaa4521c43e19974e70bfdce9c86"
+  },
+  "aggregate_report": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\coupled_column_wang_20261106\\goal36_input_decision_localization_20261110_01.json",
+    "sha256": "3adbb4b1b5835beda1f4c31292b5bc0c13be80b87dbc2b99f81c429080474a21"
+  },
+  "tracked_source": {
+    "path": "tools/audit_goal36_input_decision_localization.py",
+    "sha256": "c9e5b90ac0ea533679dc891cd0e1ca88581eeaa4521c43e19974e70bfdce9c86"
+  },
+  "independent_reproduction": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\coupled_column_wang_20261106\\goal36_input_decision_localization_independent_02.json",
+    "sha256": "86d1c7522737efc58378c0993f5f917a9bfad62f9e7c480bdf523435a35d8278",
+    "aggregate_and_provenance_match": true,
+    "only_differences": ["created_at_utc", "source"]
+  },
+  "command_from_repository": "..\\work\\vision_runtime\\Scripts\\python.exe -B tools\\audit_goal36_input_decision_localization.py --output <new-work-output-path.json>",
+  "coverage": "350 exact protected R0 endpoints aligned to sealed source_0 ownTRAIN aggregates. All 40 focus programs rehashed and verified bit-exact against actual archived additional Poisson Hz.",
+  "findings": {
+    "K3_cow_to_horse_at_92_percent": "Human horse fraction .245; Wang horse 5/10. Horse leads integrated input on 7/10, 4/10 and 3/10 images at fixed elapsed 300, 500 and 1000 ms. All 5 Wang horse choices had horse leading at 300 ms and at observed decision time. Four occurred at the 300 ms decision floor.",
+    "K4_cup_at_92_percent": "Human cup fraction .66; Wang cup 10/10. Cup leads integrated input on all 10 at native decision time and over the full window. The strongest-cup preference is already present before Wang on this support."
+  },
+  "prior_temporal_negative": {
+    "review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\PROTECTED_TEMPORAL_READOUT_RESULT_20261104_v30.json",
+      "sha256": "31d596b1c754b5123ba01e4996e3fa606881fde9a3514acc504b5ecee8cc8ee7"
+    },
+    "t11_followup": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL34_K3_NEXT_REPAIR_AUDIT_20261105.json",
+      "sha256": "9dcf200166ad16aa7d7c7c730433d8625132ef8ea05cd9bb20563c9a9bf27e0c"
+    },
+    "disposition": "Later gate, longer dwell, positive margin and higher threshold all failed original choice guards in the earlier same-head control. Keep the locked readout and do not retry delay alone."
+  },
+  "scope_limit": "Ten source images per focal cell and one actual native repeat per image. Native-time rank uses observed stopping time. No recurrence attribution or held human-fit claim.",
+  "raw_human_rows_read": false,
+  "held_outcomes_read": false,
+  "imagewise_response_fractions_exported": false,
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "new_remote_submissions": 0,
+  "model_or_criteria_changed": false,
+  "goal_complete": false
+}
