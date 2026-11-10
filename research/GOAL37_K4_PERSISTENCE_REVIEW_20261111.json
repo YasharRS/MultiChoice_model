@@ -1,0 +1,125 @@
+{
+  "schema": "goal37_K4_persistence_scientific_review_v1",
+  "recorded_at": "2026-11-10T22:54:21.145445+00:00",
+  "status": "closed_negative_CPU_diagnostic_no_native_escalation",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+    "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+  },
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K4_PERSISTENCE_20261111_02.json",
+    "sha256": "8a9e72ff63fcd4be00453b01de6bcb81a7e2f6a10603f5e33c17e346ee54c75a"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_persistence_probe_02\\result.json",
+    "sha256": "2912cbfeadd5203b4b88c006cd679c12122d5f77fc65b4ff563761b91e48cddb"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_persistence_probe_02\\independent_replay_01.json",
+    "sha256": "6ba3ef7eb79e2218facdb6643431c8158d6e9936c5ebba15c1ec5e6c10351434"
+  },
+  "image_diagnostics": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_persistence_probe_02\\image_diagnostics.npz",
+    "sha256": "3bc6a32b85d66a507c6e4b5a6e25dcfbd3f85c084c5435c4f91ad1a193343256"
+  },
+  "preserved_first_attempt": {
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K4_PERSISTENCE_20261111.json",
+      "sha256": "73f275db3a053620d03af564868f96d3ec733bbbf9a852936940a88112455366"
+    },
+    "failure": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_persistence_failure_01\\failure.json",
+      "sha256": "9fc96a0f4ac71ff3129087491a76a5056b0f85a880111d0e295d66945125a437"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_persistence_failure_01\\failed_probe_source.py",
+      "sha256": "52a72c3009a90f06a0093a089f38f002f066191c84876288f301fe5a06914e40"
+    },
+    "cause": "Floating-point numerical reconstruction differences, maximum6.55e-15, failed strict byte-equality guard before outcomes. Corrective run uses the unchanged byte-exact authoritative frozen evidence, with independently declared reconstruction tolerance1e-12 before outcomes.",
+    "human_targets_opened": false
+  },
+  "task": "4class",
+  "context": "source_0",
+  "mapping_sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c",
+  "formula": "q_t=max(0,e_t-e_(t-1)),e_-1=0;one_global_clean_visual_TRAIN_mean_integral_gain",
+  "scaling": {
+    "global_gain_factor": 10.953245407280479,
+    "images": 1496,
+    "baseline_mean_integral": 0.71731635024899,
+    "adapted_mean_integral": 0.06548893260185691
+  },
+  "original_positive_scale95": 1.1304641207245285,
+  "ownTRAIN_images": 560,
+  "human_TRAIN_rows": 11200,
+  "baseline": {
+    "choice_jsd": 0.03285013676216344,
+    "accuracy_mae": 0.07633435178107659,
+    "fractional_CE": 1.6919893187501198,
+    "argmax_balanced_accuracy": 0.9446428571428571,
+    "argmax_recall": [
+      0.9214285714285714,
+      0.9357142857142857,
+      0.95,
+      0.9714285714285714
+    ],
+    "zero_fraction": 0.0,
+    "tie_fraction": 0.0
+  },
+  "adapted": {
+    "choice_jsd": 0.08168638807185867,
+    "accuracy_mae": 0.20060050334695162,
+    "fractional_CE": 1.7228694178745514,
+    "argmax_balanced_accuracy": 0.9107142857142858,
+    "argmax_recall": [
+      0.8142857142857143,
+      0.9357142857142857,
+      0.9571428571428572,
+      0.9357142857142857
+    ],
+    "zero_fraction": 0.0,
+    "tie_fraction": 0.0
+  },
+  "independent_response_bias": {
+    "baseline": 0.040892703943321694,
+    "adapted": 0.10059556171165274
+  },
+  "diagnostic_guards": {
+    "lower_JSD": false,
+    "lower_accuracy_error": false,
+    "lower_CE": false,
+    "no_more_zero": true,
+    "no_more_ties": true,
+    "all_class_recall_positive": true,
+    "above_chance": true,
+    "native_Hz_valid": true
+  },
+  "maximum_adapted_Hz": 2797.8562579702525,
+  "maximum_native_step_probability": 0.27978562579702526,
+  "Hz_domain_valid": true,
+  "native_eligible": false,
+  "supports_prospective_native_review": false,
+  "decision": "Preserve this one scientific negative and do not launch native Wang for this operator. Keep the current baseline and assess a different failure-directed hypothesis only with new evidence.",
+  "scope": "CPU fractional-evidence/argmax comparison on original source0 TRAIN only. This is not a Wang result, final-model selection or a global impossibility result.",
+  "costs": {
+    "corrective_registration_CPU_seconds": 0.375,
+    "corrective_registration_wall_seconds": 0.375,
+    "producer_CPU_seconds": 0.421875,
+    "producer_wall_seconds": 0.4529999999795109,
+    "review_CPU_seconds": 0.09375,
+    "review_wall_seconds": 0.10899999993853271,
+    "initial_failure_wall_seconds": 1.8297666,
+    "initial_failure_CPU_seconds": null,
+    "initial_failure_CPU_limit": "Not instrumented; not reported as zero"
+  },
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "new_remote_submissions": 0,
+  "held_outcomes_read": false,
+  "SNN_retrained": false,
+  "connector_refitted": false,
+  "Wang_simulated": false,
+  "time_or_confidence_fitted": false,
+  "protected_best_changed": false,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

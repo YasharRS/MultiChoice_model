@@ -1,0 +1,75 @@
+{
+  "schema": "reproducible_behavioral_fitting_plan_v1",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+    "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+  },
+  "recorded_at": "2026-11-10T22:12:05.129367+00:00",
+  "name": "Goal37 explicit dual-supervision K4 ownTRAIN screen",
+  "dependencies": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_DUAL_BRIDGE_K4_20261111.json",
+      "sha256": "746a06bc7891336cdf593c84f16e2c5130375457537b5197ac21e545de9e8a32"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_dual_input_inspection_01.json",
+      "sha256": "2190149ca805dbb2958f77b649f0c3c1b355093f41405498aead7a19695e00f8"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_numeric_control_01\\report.json",
+      "sha256": "7401204aa4c7f8cea923261433f93ec874c4b2b111095769c2559b41b0320a5b"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_dual_supervision_bridge.py",
+      "sha256": "d6ce7b8d20a4c78deb4a6b06bb0bf122cbe7aa7da4ed4bda2ad24025bf59f9eb"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\dual_supervision_bridge.py",
+      "sha256": "8e9db1278a2750ee5320ca89ccd8c006057a6c9ec425418931b53bf833a1673d"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\human_spike_likelihood.py",
+      "sha256": "f2cab0f6cb1ff8847e8175125721518f120295e23d60a67cad49eb752b9c9d04"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\human_spike_bridge.py",
+      "sha256": "ccd5cfceb60c145a521753252549a3ad2e7cad4c2843deea5dd7f8936391fdbf"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\bridge\\cumulative_kernel.py",
+      "sha256": "3bffa744fba4a02ebcdbaf338664e877aeab219f010912681919e96b77a5782e"
+    }
+  ],
+  "max_parallel": 2,
+  "scientific_acceptance": "Original full Goal37 endpoints remain unchanged. A completed CPU screen is not a human-fit success.",
+  "steps": [
+    {
+      "id": "K4_dual_TRAIN",
+      "interpreter": "numerical",
+      "program": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_dual_supervision_bridge.py",
+        "sha256": "d6ce7b8d20a4c78deb4a6b06bb0bf122cbe7aa7da4ed4bda2ad24025bf59f9eb"
+      },
+      "arguments": [
+        "fit",
+        "--registration",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_DUAL_BRIDGE_K4_20261111.json",
+        "--output",
+        "{output}/products/K4_dual_TRAIN"
+      ],
+      "outputs": [
+        {
+          "path": "{output}/products/K4_dual_TRAIN/run.json",
+          "statuses": [
+            "CPU_screen_complete"
+          ],
+          "status_pointer": "/status"
+        }
+      ],
+      "timeout_seconds": 1900,
+      "terminal_exit_codes": [
+        0
+      ]
+    }
+  ]
+}

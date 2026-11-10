@@ -1,0 +1,95 @@
+{
+  "schema": "goal37_temporal_contrast_registration_v1",
+  "recorded_at": "2026-11-10T22:08:44.392661+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+    "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+  },
+  "task": "3class",
+  "context": "source_0",
+  "early_elapsed_ms": 300.0,
+  "early_multipliers": [
+    1.0,
+    0.5
+  ],
+  "parent_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\column-joint-matched-20261110t171700z\\jobs_manifest.json",
+    "sha256": "450f16a349fe639ae8a4fd43aed7c585984e2e30c2d349f4dc975aacf2cf1550"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "raw_human_uploads": false,
+  "scientific_scope": "One paired 150-source0-ownTRAIN-image input-timing control. Original readout/circuit, scale, seeds and slots fixed. Not held scoring or finalfit.",
+  "original_choice_screen": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL36_CHOICE_SCREEN_20261110_02.json",
+    "sha256": "21c0af1a2e262aa32e6f9df90f69feb3a44c7178fbded0f3b569b3e8587ca5dd"
+  },
+  "input_clock": {
+    "onset_simulation_ms": 50,
+    "end_early_simulation_ms": 350,
+    "offset_simulation_ms": 1050,
+    "duration_ms": 3000
+  },
+  "source_bindings": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\temporal_contrast.py",
+      "sha256": "620049bd994c3c07666f15cc1cae90e96925092d8faa40991795a8305326be89"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\temporal_contrast_input.py",
+      "sha256": "4e4c4cbbe79756b616d795273bc3e442cf7cdada1caed9491f1471dec9c10918"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\temporal_contrast_plan.py",
+      "sha256": "8716e7e2a995ccd95e5b97eedf99dd6631516c4207d1bbfeb33ece86d87c936f"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\temporal_contrast_gpu.py",
+      "sha256": "0087b9fed4c83593205a79b3c989c3d28c3f9535551fa643f1142ea2ee295cfc"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\goal37_temporal_source.py",
+      "sha256": "d607e0f59abb25c2f30044fa6221c7b5deb474c67ceb82d4ed027a8e5f53ae42"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\build_goal37_temporal_contrast.py",
+      "sha256": "843485f2d404d5f479c846fdd289736a45a2f97c70621d2dc4f0dbd4e4f27eeb"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\collect_goal37_temporal_contrast.py",
+      "sha256": "8351c0b41896600ea2cec1bd494d5656584232521aebb4fc91752870edb35d51"
+    }
+  ],
+  "source_shards": [
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2
+    ]
+  ],
+  "accounts": [
+    "yasharrs",
+    "yshahir",
+    "aahm18766"
+  ],
+  "contract_neurons": 2000,
+  "replicas_per_device": 20,
+  "dt_ms": 0.1,
+  "integrator": "Euler",
+  "dtype": "float64",
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL36_PRIOR_JOINT_COSTS_20261110.json",
+    "sha256": "f3c7b80dccc4b4f2e4e637cc10c05db4733b05537854a60e104298660131b001"
+  },
+  "new_native_paths_expected": 300,
+  "held_outcomes_read": false,
+  "goal_complete": false
+}

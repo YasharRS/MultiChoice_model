@@ -1,0 +1,186 @@
+{
+  "schema": "reproducible_behavioral_fitting_plan_v1",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+    "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+  },
+  "recorded_at": "2026-11-10T22:34:11.579451+00:00",
+  "name": "Goal37 reproducible parallel CPU bridge and paired native temporal-control stages",
+  "max_parallel": 2,
+  "dependencies": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_DUAL_BRIDGE_K4_20261111.json",
+      "sha256": "746a06bc7891336cdf593c84f16e2c5130375457537b5197ac21e545de9e8a32"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_dual_input_inspection_01.json",
+      "sha256": "2190149ca805dbb2958f77b649f0c3c1b355093f41405498aead7a19695e00f8"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_numeric_control_01\\report.json",
+      "sha256": "7401204aa4c7f8cea923261433f93ec874c4b2b111095769c2559b41b0320a5b"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_dual_supervision_bridge.py",
+      "sha256": "d6ce7b8d20a4c78deb4a6b06bb0bf122cbe7aa7da4ed4bda2ad24025bf59f9eb"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\dual_supervision_bridge.py",
+      "sha256": "8e9db1278a2750ee5320ca89ccd8c006057a6c9ec425418931b53bf833a1673d"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\human_spike_likelihood.py",
+      "sha256": "f2cab0f6cb1ff8847e8175125721518f120295e23d60a67cad49eb752b9c9d04"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\human_spike_bridge.py",
+      "sha256": "ccd5cfceb60c145a521753252549a3ad2e7cad4c2843deea5dd7f8936391fdbf"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\bridge\\cumulative_kernel.py",
+      "sha256": "3bffa744fba4a02ebcdbaf338664e877aeab219f010912681919e96b77a5782e"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_TEMPORAL_CONTRAST_20261111_02.json",
+      "sha256": "71c03b3b609310efb90b31a731312eb29d1263cf9fae62be21ed8c7be15aa4ac"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_goal37_temporal_preparation.py",
+      "sha256": "59eb65de1ee49d995c5a3776965722920c80d8d82705291f4cc6f4875fe51cb3"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\run_goal37_temporal.py",
+      "sha256": "5d070e59fe69e8571923f7fd8c2d26705289c586e4fa424d3add473f9a9c34d4"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\score_goal37_temporal.py",
+      "sha256": "86f6c092163c9928cee43e43261c64ebfac27dd445418c21a7f48d87f00de0f8"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\build_goal37_temporal_contrast.py",
+      "sha256": "5fafb639895515f57d7341112a6bd7821f7f925a859b71736033ffc006aaedc7"
+    }
+  ],
+  "explanation": "One replay command for registered stages. Use a fresh output directory. Native source upload/submission and full preservation are automatic after scientific and technical gates. No new held tuning or promotion follows a scientific negative.",
+  "steps": [
+    {
+      "id": "K4_dual_TRAIN",
+      "interpreter": "numerical",
+      "program": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_dual_supervision_bridge.py",
+        "sha256": "d6ce7b8d20a4c78deb4a6b06bb0bf122cbe7aa7da4ed4bda2ad24025bf59f9eb"
+      },
+      "arguments": [
+        "fit",
+        "--registration",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_DUAL_BRIDGE_K4_20261111.json",
+        "--output",
+        "{output}/products/K4_dual_TRAIN"
+      ],
+      "outputs": [
+        {
+          "path": "{output}/products/K4_dual_TRAIN/run.json",
+          "statuses": [
+            "CPU_screen_complete"
+          ],
+          "status_pointer": "/status"
+        }
+      ],
+      "timeout_seconds": 1900,
+      "terminal_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "K3_prepare",
+      "interpreter": "numerical",
+      "program": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\prepare_goal37_temporal_run.py",
+        "sha256": "1b187067ea10a92d782454372d1322ece7754f65bbb86b0eb07f33428e7d7154"
+      },
+      "arguments": [
+        "--registration",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_TEMPORAL_CONTRAST_20261111_02.json",
+        "--stamp",
+        "{run_stamp}",
+        "--receipt",
+        "{output}/products/native_preparation.json"
+      ],
+      "outputs": [
+        {
+          "path": "{output}/products/native_preparation.json",
+          "status_pointer": "/status",
+          "statuses": [
+            "prepared_and_reviewed"
+          ]
+        }
+      ],
+      "timeout_seconds": 600,
+      "terminal_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "K4_TRAIN_review",
+      "interpreter": "numerical",
+      "program": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_dual_supervision_bridge.py",
+        "sha256": "041ef0ea4f75ea4a44532b32326d94c35a316887330926622e0f1a0ae238e45f"
+      },
+      "requires": [
+        "K4_dual_TRAIN"
+      ],
+      "arguments": [
+        "--fits",
+        "{output}/products/K4_dual_TRAIN",
+        "--registration",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_DUAL_BRIDGE_K4_20261111.json",
+        "--output",
+        "{output}/products/K4_dual_review"
+      ],
+      "outputs": [
+        {
+          "path": "{output}/products/K4_dual_review/TRAIN_verification.json",
+          "status_pointer": "/status",
+          "statuses": [
+            "verified"
+          ]
+        }
+      ],
+      "timeout_seconds": 300,
+      "terminal_exit_codes": [
+        0
+      ]
+    },
+    {
+      "id": "K3_native",
+      "interpreter": "api",
+      "program": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\execute_prepared_temporal_run.py",
+        "sha256": "aa0700acc474c4019f6498033e67eea6a2a85d34e737cbfc881c0a271876e2a4"
+      },
+      "requires": [
+        "K3_prepare"
+      ],
+      "arguments": [
+        "--receipt",
+        "{output}/products/native_preparation.json",
+        "--output",
+        "{output}/products/native_result.json"
+      ],
+      "outputs": [
+        {
+          "path": "{output}/products/native_result.json",
+          "status_pointer": "/status",
+          "statuses": [
+            "TRAIN_review_ready"
+          ]
+        }
+      ],
+      "timeout_seconds": 90000,
+      "terminal_exit_codes": [
+        0
+      ]
+    }
+  ]
+}

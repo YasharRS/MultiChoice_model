@@ -20,6 +20,10 @@
         no_new_choice_qualified_candidate: "نامزد تازه‌ای شروط انتخاب را نگذراند",
         PREPARED_NOT_SUBMITTED: "آماده برای ارسال پس از بررسی",
         column_joint_actual_image_R1: "پایلوت اتصال و ورودی ونگ · یک تکرار واقعی",
+        goal37_temporal_contrast_actual_image_R1: "کنترل زمان‌بندی شواهد سه‌کلاسه · اجرای واقعی ونگ",
+        parallel_gpu_validation_and_compile: "آماده‌سازی و کامپایل GPU",
+        CPU_screen_complete: "پایان غربال CPU",
+        running: "در حال برازش",
         "Finished; published results available": "اجرا پایان یافته و خروجی‌ها منتشر شده‌اند",
     };
     const number = new Intl.NumberFormat("fa-IR", {maximumFractionDigits: 1});
@@ -117,6 +121,9 @@
     const freshness = make("p", "live-freshness", "", meta);
     const totals = make("div", "live-totals", undefined, panel);
     totals.setAttribute("aria-label", "خلاصهٔ اجراها");
+    const localProgress = make("section", "live-message", undefined, panel);
+    localProgress.setAttribute("aria-label", "پیشرفت ثبت‌شدهٔ برازش محلی");
+    localProgress.hidden = true;
     const grid = make("div", "live-grid", undefined, panel);
     make("p", "live-footnote",
         "سهمیهٔ حساب با استفادهٔ واقعی GPU فرق دارد. پایان اجرا به‌تنهایی به معنی تأیید نتیجهٔ پژوهش نیست.",
@@ -132,6 +139,10 @@
         const state = make("span", "live-gpu-state", "", section);
         const measured = make("small", "live-gpu-age", "", section);
         const devices = Array.isArray(gpu.devices) ? gpu.devices : [];
+        const loads = devices.filter((device) => numeric(device.utilization_percent)
+            && device.utilization_percent >= 0 && device.utilization_percent <= 100)
+            .map((device) => formatted(device.utilization_percent, "٪"));
+        if (loads.length) make("span", "live-gpu-summary", loads.join(" / "), section).dir = "ltr";
         for (const device of devices) {
             const row = make("div", "live-device", undefined, section);
             const index = Number.isInteger(device.index) ? device.index : "?";
@@ -159,18 +170,30 @@
         const title = url ? make("a", "live-job-ref", job.ref || job.id, header)
             : make("span", "live-job-ref", job.ref || job.id || "اجرای بدون شناسه", header);
         title.dir = "ltr";
+        title.title = safe(job.ref || job.id || "");
         if (url) {
             title.href = url;
             title.target = "_blank";
             title.rel = "noopener noreferrer";
         }
+        const details = make("details", "live-logs");
+        const key = account + ":" + (job.ref || job.id || "");
+        details.dataset.logKey = key;
+        details.open = openDetails.has(key);
+        const summary = make("summary", "", "جزئیات و لاگ‌ها", details);
+        summary.dataset.liveFocus = key;
+        details.addEventListener("toggle", () => {
+            if (details.open) openDetails.add(key);
+            else openDetails.delete(key);
+        });
         make("p", "live-version", Number.isInteger(job.version)
             ? "نسخهٔ دقیق " + number.format(job.version) + " · وضعیت از API کگل"
-            : "نسخه‌ای ارسال نشده است.", article);
+            : "نسخه‌ای ارسال نشده است.", details);
         const current = job.phase || job.stage;
         if (current) make("p", "live-phase", phases[current] || current, article);
         if (job.batches && numeric(job.batches.done) && numeric(job.batches.total) && job.batches.total > 0) {
-            const progress = make("div", "live-progress-block", undefined, article);
+            const terminal = ["COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED"].includes(job.status);
+            const progress = make("div", "live-progress-block", undefined, terminal ? details : article);
             const ratio = Math.max(0, Math.min(1, job.batches.done / job.batches.total));
             make("p", "", "آخرین لاگ پیشرفت · " + number.format(job.batches.done) + " از " + number.format(job.batches.total)
                 + " دسته · " + number.format(ratio * 100) + "٪", progress);
@@ -180,31 +203,23 @@
             bar.setAttribute("aria-label", "دسته‌های گزارش‌شده");
         }
         renderGPU(job, article);
+        renderGPU(job, details);
         const artifacts = job.artifacts || {};
         if (numeric(artifacts.verified_files)) {
             make("p", "live-artifacts", number.format(artifacts.verified_files) + " فایل کنترل‌شده"
-                + (numeric(artifacts.bytes) ? " · " + formatted(artifacts.bytes / 1048576) + " مگابایت" : ""), article);
+                + (numeric(artifacts.bytes) ? " · " + formatted(artifacts.bytes / 1048576) + " مگابایت" : ""), details);
         }
         if (job.checked_at) {
-            const checked = make("p", "live-checked", "بررسی نسخهٔ دقیق " + stamp(job.checked_at), article);
+            const checked = make("p", "live-checked", "بررسی نسخهٔ دقیق " + stamp(job.checked_at), details);
             checked.dataset.checkedAt = job.checked_at;
         }
         if (job.cli) {
-            const cli = make("p", "live-cli", undefined, article);
+            const cli = make("p", "live-cli", undefined, details);
             make("strong", "", "CLI · آخرین نسخه", cli);
             make("span", "", " " + statusText(job.cli.status) + " · " + stamp(job.cli.checked_at), cli);
             if (job.cli.error) make("small", "", "دریافت CLI ناموفق بود.", cli);
         }
-        const details = make("details", "live-logs", undefined, article);
-        const key = account + ":" + (job.ref || job.id || "");
-        details.dataset.logKey = key;
-        details.open = openDetails.has(key);
-        const summary = make("summary", "", "لاگ‌های اخیر", details);
-        summary.dataset.liveFocus = key;
-        details.addEventListener("toggle", () => {
-            if (details.open) openDetails.add(key);
-            else openDetails.delete(key);
-        });
+        article.append(details);
         const lines = Array.isArray(job.logs) ? job.logs : [];
         if (lines.length) {
             make("pre", "", lines.slice(-16).map(safe).join("\n"), details).dir = "ltr";
@@ -246,6 +261,18 @@
         const byName = new Map(accounts.map((account) => [account.account, account]));
         const shown = roster.map((account) => byName.get(account) || {account, jobs: [], quota: {}});
         stage.textContent = safe(phases[data.stage] || data.stage || "مرحله در انتظار دریافت است.");
+        localProgress.replaceChildren();
+        const local = Array.isArray(data.local) ? data.local : [];
+        localProgress.hidden = local.length === 0;
+        for (const fit of local) {
+            make("strong", "", "اتصال دوهدفهٔ چهارکلاسه · آخرین پیشرفت ثبت‌شده", localProgress);
+            make("p", "", (phases[fit.status] || fit.status) + " · "
+                + formatted(fit.attempts_complete) + " تلاش ذخیره‌شده"
+                + " · محاسبهٔ CPU " + formatted(fit.charged_process_seconds, " ثانیه"), localProgress);
+            if (fit.stage) make("small", "", fit.stage + " · بخش داخلی "
+                + (numeric(fit.inner_fold) ? number.format(fit.inner_fold + 1) : "—")
+                + " · وزن تصویری " + formatted(fit.mixing), localProgress);
+        }
         totals.replaceChildren();
         const jobs = shown.flatMap((account) => Array.isArray(account.jobs) ? account.jobs : []);
         const counts = [

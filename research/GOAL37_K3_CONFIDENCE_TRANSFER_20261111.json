@@ -1,0 +1,113 @@
+{
+  "schema": "goal37_locked_K3_confidence_transfer_v1",
+  "registered_at": "2026-11-10T22:41:50.796873+00:00",
+  "task": "3class",
+  "context": "source_0",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+    "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "measurement": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t11\\result.json",
+    "sha256": "9f1f0f51ffe4d8e0a0d195acd11fbba4de1e468d11d4cedf3b2656a6d9eaf7d9"
+  },
+  "TRAIN_summary": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_strength_fit_01\\TRAIN_summary.json",
+    "sha256": "d5c045cb30200784ae1c9217a5598342052ec0183ae1d2885cc88086ac8f2065"
+  },
+  "TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_strength_fit_TRAIN_review_01.json",
+    "sha256": "cdef93037c2fefe1980d17de71eaa7f96424ac7cdde2fb393d4fba794d14b423"
+  },
+  "primary_family": "M2",
+  "secondary_family": "M1",
+  "native_paths": 540,
+  "TRAIN_images": 420,
+  "held_images": 120,
+  "held_human_rows": 2400,
+  "output_root": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_confidence_transfer_01",
+  "primary": "Arithmetic mean numeric confidence by true class and noise, original TRAIN C margin; pooled mean descriptive.",
+  "secondary": [
+    "noise-level curves",
+    "correct/error means",
+    "per-image confidence",
+    "confidence versus neural/human times"
+  ],
+  "frozen_selection": "M2 for both arms, fixed by old five inner TRAIN folds; M1 is secondary, no held selection.",
+  "limitations": [
+    "One source context, same-cohort adaptive internal conditional observer transfer, not whole-pipeline validation.",
+    "Native choices and DT/RT calibration unchanged; no full human-fit acceptance or new best-model promotion.",
+    "Unique-native-decision confidence is compared to all valid human confidence; omissions remain explicit.",
+    "64 fixed observation quadrature points are not independent neural repeats."
+  ],
+  "required_evaluation_release": "Separate root-issued SHA-bound authorization after independent input review.",
+  "new_fits": 0,
+  "new_neural_paths": 0,
+  "raw_human_uploads": false,
+  "held_human_outcomes_read": false,
+  "source_sha256": {
+    "tools/transfer_goal37_confidence.py": "5a88c4915e52a6852d25d100a39aa7125c4eab5b22417e38a249948273acef34",
+    "tools/fit_incumbent_strength_observer.py": "41c41a56ea82946d0c7439f708242240cba6204b34d7519327bcbfe04a890fbb",
+    "tools/review_incumbent_strength_inputs.py": "b87e4f1a180e93b4c4ddce30a55512c0e5f7b3a891fb994b14c73eaa5cdb815d",
+    "tools/review_incumbent_strength_fits.py": "04232ee3dffba0edfad1a6ba95dec424cf649813759cb9afbcfa6a3c883f7ad2",
+    "behavioral/research/incumbent_strength_observer.py": "0ad59a18f69af38024c05c65d10ed6951c344528fe1d276c34bba5ffe8ab2500",
+    "behavioral/research/mean_confidence_transfer.py": "54f39b0ea7aecb636be09a48fbee787a17819d1af5cb121dfb02e77d14d5bb37",
+    "behavioral/pilot/observation.py": "e7d7645634d473482e4e61bf6068f454fb1b079ff3a3e31dc21bcdc1d18b1b42",
+    "behavioral/research/pooled_observation.py": "925e421e313102c202da0186a4e5be5cdc2ed14a95e218db5242d0e6a2dd048e",
+    "behavioral/research/population_gain_fit.py": "5b39855c30e8eedf9ad25eb13b34abdd9b3e49d9951ec5d5500c31e737c7b410",
+    "tools/windows_artifact_inventory.py": "031d91e884ebefcc525b12cf9b77bd9b4ce8686d6b81c6e4305e4bffd8ede21f",
+    "tools/review_synaptic_precision_readback.py": "256bfd47173f439d131e9d721255d82621dc87864fd50f67a12f0e49d3e2ac23",
+    "tools/summarize_pooled_human_fit.py": "76ac0d2219c49ce6fe69b1ba11f489c92b43b1ec1db4a203d6f90a09b8cf85f4",
+    "bridge/schedule.py": "6b93ca89ca1f2337ce5322891acf766a2f72d99f93f8901fe70416fa7e27554b"
+  },
+  "arms": {
+    "candidate": {
+      "endpoint": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\verified_native_01\\wang-g33ax-3c-t11_endpoints.jsonl",
+        "sha256": "bd1a5fbe0b9d77ca490781701b73b1bdef5a01834224890d36a79bf24c58e9ca"
+      },
+      "bank": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\verified_native_01\\comparison.json",
+        "sha256": "94dfe82fb4ebbcc9691297d277b45702378c4a3e40bce173dab2c46eb7ed990a"
+      },
+      "M1": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_strength_fit_01\\candidate\\fullTRAIN\\M1.json",
+        "sha256": "84c4ec88c540190df5d8b5c20426f32736bf338ca447d7fa30c42b704b54cfe6"
+      },
+      "M2": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_strength_fit_01\\candidate\\fullTRAIN\\M2.json",
+        "sha256": "8e14d17c00720bb417d5c6f567ad3049b32725fd54a3c6f05b3469cd22813a6e"
+      },
+      "noimage": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_strength_fit_01\\candidate\\fullTRAIN\\noimage_TRAIN.json",
+        "sha256": "9b110d5c2d370b28069245b8adc779c39d9b3cb4be403687ee65ec987c06eb0d"
+      }
+    },
+    "reference": {
+      "endpoint": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal32-six-intrinsic-initial-20261104t210000z\\verified_native_01\\wang-g32-3c-p0_endpoints.jsonl",
+        "sha256": "e7486d7837ff7b6bd268829a98a8e46328782fa068af9c984a3445d65cbedfad"
+      },
+      "bank": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal32-six-intrinsic-initial-20261104t210000z\\verified_native_01\\comparison.json",
+        "sha256": "f91624dc3e9ec23387f3b56c7c361cbbc7450bba79af0db2f56e2c5e31786711"
+      },
+      "M1": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_strength_fit_01\\reference\\fullTRAIN\\M1.json",
+        "sha256": "fe77d2188062685e916aa2b951b5a2285dfec88d34b28c4a9ac4e87cb6fb4ca5"
+      },
+      "M2": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_strength_fit_01\\reference\\fullTRAIN\\M2.json",
+        "sha256": "02ec79fe4f450bebb025026be06d88e32a19eb547e42e085a011c266c039a953"
+      },
+      "noimage": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_strength_fit_01\\reference\\fullTRAIN\\noimage_TRAIN.json",
+        "sha256": "9b110d5c2d370b28069245b8adc779c39d9b3cb4be403687ee65ec987c06eb0d"
+      }
+    }
+  }
+}

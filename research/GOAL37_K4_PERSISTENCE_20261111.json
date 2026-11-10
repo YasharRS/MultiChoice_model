@@ -1,0 +1,126 @@
+{
+  "schema": "goal37_K4_persistence_probe_registration_v1",
+  "recorded_at": "2026-11-10T22:46:17.181315+00:00",
+  "task": "4class",
+  "context": "source_0",
+  "inspection": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_dual_input_inspection_01.json",
+    "sha256": "2190149ca805dbb2958f77b649f0c3c1b355093f41405498aead7a19695e00f8"
+  },
+  "prepared_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\manifest.json",
+    "sha256": "a017d20c03a54a27c6cb77f33fcdae834a92e54ca46036edaad39026e2370c04"
+  },
+  "worker_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\4class\\worker_plan.json",
+    "sha256": "dd5525376303dbf1a0ccf45d0d90405f08bcf45b02b112e5036251911025e604"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "targets": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\4class\\source_0_TRAIN.npz",
+    "sha256": "789fe42c26c59370175fdb6537454f9e81fdb2241956ffc9954ad005999fa8da"
+  },
+  "frozen_capsule": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\4class_portable\\evidence_inputs\\manifest.json",
+    "sha256": "8886b21926b73ea1868c22f4dfdcc9501a3025f82f243f1f204bd6f26e2705e6"
+  },
+  "frozen_noisy_evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\4class_portable\\evidence_inputs\\test_noisy.npz",
+    "sha256": "420627fd9bbcf5cfc7e01387966ca08ec6ecdb4387a59b5331cea4bfaaf336bc"
+  },
+  "features": {
+    "phi": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\4class\\frozen_phi.npy",
+      "sha256": "d885049d97048c13861792001290759aef0c46d95d97d818aaa202284feb5a38"
+    },
+    "clean_phi": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\4class\\clean_visual_TRAIN_phi.npy",
+      "sha256": "aeffd3ef7a048fe9eb89ad7730300042e22bb07ee345b241d558c6f38c5acf24"
+    },
+    "prior": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\4class\\visual_prior.npy",
+      "sha256": "760c79fbc64847642c6cc7c4ae16f22b6db8af99817df2968862b1bfb7e2dee2"
+    },
+    "fixed_basis_manifest": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\4class_portable\\evidence_inputs\\manifest.json",
+      "sha256": "8886b21926b73ea1868c22f4dfdcc9501a3025f82f243f1f204bd6f26e2705e6"
+    },
+    "fixed_visual_mapping": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\4class_portable\\evidence_inputs\\mapping.npz",
+      "sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+    },
+    "spike_cache_proof": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\frozen_case_analysis_4class\\verified\\comparison.json",
+      "sha256": "a79fa5996a670e2a91acf1bc824bc82cc2ca5341e5e2c9c1c0357f54cab01b98"
+    }
+  },
+  "source_sha256": {
+    "tools/probe_goal37_k4_persistence.py": "52a72c3009a90f06a0093a089f38f002f066191c84876288f301fe5a06914e40",
+    "behavioral/research/human_spike_bridge.py": "ccd5cfceb60c145a521753252549a3ad2e7cad4c2843deea5dd7f8936391fdbf"
+  },
+  "original_TRAIN_signature": "be3b98d268aff6b11d5a1eccb38d41fc5f9d0de5d9e9ae627181dbc58e418c76",
+  "formula": "q_t=max(0,e_t-e_(t-1)),e_-1=0;one_global_clean_visual_TRAIN_mean_integral_gain",
+  "scaling": {
+    "global_gain_factor": 10.953245407280479,
+    "images": 1496,
+    "baseline_mean_integral": 0.71731635024899,
+    "adapted_mean_integral": 0.06548893260185691
+  },
+  "old_positive_scale95": 1.1304641207245285,
+  "native_gain_multiplier": 8.0,
+  "lengths_s": [
+    0.03330000000000001,
+    0.03339999999999999,
+    0.033299999999999996,
+    0.03330000000000001,
+    0.033400000000000006,
+    0.03329999999999998,
+    0.03330000000000001,
+    0.033400000000000034,
+    0.033299999999999955,
+    0.03330000000000001,
+    0.033400000000000034,
+    0.033299999999999955,
+    0.03330000000000001,
+    0.033400000000000034,
+    0.033299999999999955,
+    0.033300000000000066,
+    0.03339999999999998,
+    0.033299999999999955,
+    0.033300000000000066,
+    0.03339999999999998,
+    0.033299999999999955,
+    0.033300000000000066,
+    0.03339999999999998,
+    0.033299999999999955,
+    0.033300000000000066,
+    0.03339999999999998,
+    0.033299999999999955,
+    0.033300000000000066,
+    0.03339999999999998,
+    0.033299999999999955
+  ],
+  "dt_ms": 0.1,
+  "modeled_input_ms": [
+    50,
+    1050
+  ],
+  "classes": [
+    "car",
+    "cow",
+    "cup",
+    "pear"
+  ],
+  "diagnostic_gate": "Lower fractional JSD,accuracyMAE andCE;no increase in zero/tie;positive recall everyclass;argmax abovechance;validHz",
+  "CE_log_floor": 1e-12,
+  "human_outcomes_opened": false,
+  "held_outcomes_read": false,
+  "raw_humans_uploaded": false,
+  "SNN_retrained": false,
+  "connector_refitted": false,
+  "Wang_simulated": false,
+  "scope": "New post-head input-adaptation diagnostic; fixed RFF and weights. No claim that q counts spike events."
+}

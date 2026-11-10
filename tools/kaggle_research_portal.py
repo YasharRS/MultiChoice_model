@@ -106,8 +106,12 @@ def public_snapshot(value, quotas, cli_statuses, now=None):
         job["cli"] = (dict(status=_text(cli.get("latest_status") or "READ_ERROR", 50), scope="latest",
                            checked_at=_stamp(cli.get("checked_at")), error=_text(cli.get("error"))) if cli else None)
         accounts[account]["jobs"].append(job)
+    local = [{key: _text(row.get(key)) if key not in ("attempts_complete", "charged_process_seconds", "inner_fold", "mixing")
+              else _number(row.get(key))
+              for key in ("task", "status", "stage", "context", "attempts_complete", "charged_process_seconds", "inner_fold", "mixing", "measured_at")}
+             for row in value.get("portal_local", [])]
     return dict(schema="local_kaggle_research_portal_v1", updated_at=_stamp(value.get("updated_at", now)),
-                stage=_text(value.get("active_goal_stage"), 1200), accounts=list(accounts.values()))
+                stage=_text(value.get("active_goal_stage"), 1200), accounts=list(accounts.values()), local=local)
 
 
 class SnapshotReader:
@@ -125,8 +129,30 @@ class SnapshotReader:
     def __call__(self):
         from tools.kaggle_portal_cli import read_status, read_quota
 
+        execution = dashboard.read_json(self.root / "research/GOAL37_EXECUTION_20261111.json")
+        goal37 = execution.get("schema") == "goal37_reproducible_fitting_execution_v1"
+        native = execution.get("native_preparation") if goal37 else None
+        keywords = {}
+        if native:
+            path = Path(native["path"]).resolve()
+            if not path.is_relative_to(self.root.parent / "work") or dashboard.read_json(path).get("schema") != "goal37_temporal_offline_preparation_v1":
+                raise ValueError("Registered Goal37 portal preparation differs")
+            from tools.protected_kinetic_api import sha
+            prep = dashboard.read_json(path)
+            if sha(path) != native["sha256"] or sha(prep["jobs_manifest"]["path"]) != prep["jobs_manifest"]["sha256"]:
+                raise ValueError("Goal37 portal manifest binding changed")
+            keywords = dict(jobs_path=prep["jobs_manifest"]["path"], state_path=prep["state"]["path"])
         value = watch_research.dashboard_context(
-            watch_research.snapshot(self.round_id, self.root, self.memory), self.root)
+            watch_research.snapshot(self.round_id, self.root, self.memory, **keywords), self.root)
+        if goal37:
+            value["active_goal_stage"] = "Goal37 | اصلاح زمان‌بندی سه‌کلاسه و اتصال دوهدفهٔ چهارکلاسه"
+            cpu = self.root.parent / "work/pooled_human_fit_20261111_v37/cpu_execution_01/products/K4_dual_TRAIN"
+            progress, state = dashboard.read_json(cpu / "progress.json"), dashboard.read_json(cpu / "run.json")
+            if progress:
+                progress.update(status=state.get("status", progress.get("status")),
+                                attempts_complete=len(state.get("attempts", {})),
+                                charged_process_seconds=state.get("charged_process_seconds"))
+                value["portal_local"] = [progress]
         now = utcnow()
         pending_quota = [account for account in ACCOUNTS
                          if (dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) is None

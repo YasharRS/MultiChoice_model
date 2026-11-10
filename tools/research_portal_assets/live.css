@@ -74,6 +74,11 @@ a.live-job-ref { text-decoration: underline; text-underline-offset: 3px; }
 .live-device-name { font: .73rem/1.6 "Segoe UI", Arial, sans-serif; color: #4c637a; }
 .live-device strong { font-size: .85rem; color: #345b7e; }
 .live-device small { width: 100%; color: #75899b; font-size: .68rem; }
+.live-job > .live-gpu .live-device { display: none; }
+.live-logs .live-gpu-summary { display: none; }
+.live-job > .live-gpu { font-size: .73rem; }
+.live-job-ref { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-logs > summary { padding: 5px 0; }
 .live-artifacts { color: #536c83; font-size: .72rem; margin-top: 8px; }
 .live-cli { font-size: .68rem; color: #728398; margin-top: 5px; }
 .live-cli strong { font-weight: 600; }

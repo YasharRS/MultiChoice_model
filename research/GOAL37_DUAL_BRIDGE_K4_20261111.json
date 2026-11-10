@@ -1,0 +1,52 @@
+{
+  "schema": "dual_supervision_bridge_TRAIN_screen_v1",
+  "recorded_at": "2026-11-10T22:12:05.118996+00:00",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+    "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+  },
+  "prepared_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\manifest.json",
+    "sha256": "a017d20c03a54a27c6cb77f33fcdae834a92e54ca46036edaad39026e2370c04"
+  },
+  "input_inspection": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_dual_input_inspection_01.json",
+    "sha256": "2190149ca805dbb2958f77b649f0c3c1b355093f41405498aead7a19695e00f8"
+  },
+  "task": "4class",
+  "contexts": [
+    "source_0"
+  ],
+  "lambdas": [
+    0,
+    0.25,
+    1
+  ],
+  "alpha": 0.01,
+  "optimizer_options": {
+    "maxiter": 2000,
+    "maxls": 50,
+    "ftol": 1e-14,
+    "gtol": 1e-07
+  },
+  "acceptance_gradient_inf": 0.0001,
+  "tie_break": "more_visual_supervision",
+  "fit_seconds": 120,
+  "worker_watchdog_seconds": 1800,
+  "source_sha256": {
+    "tools/fit_dual_supervision_bridge.py": "d6ce7b8d20a4c78deb4a6b06bb0bf122cbe7aa7da4ed4bda2ad24025bf59f9eb",
+    "behavioral/research/dual_supervision_bridge.py": "8e9db1278a2750ee5320ca89ccd8c006057a6c9ec425418931b53bf833a1673d",
+    "behavioral/research/human_spike_likelihood.py": "f2cab0f6cb1ff8847e8175125721518f120295e23d60a67cad49eb752b9c9d04",
+    "behavioral/research/human_spike_bridge.py": "ccd5cfceb60c145a521753252549a3ad2e7cad4c2843deea5dd7f8936391fdbf",
+    "bridge/cumulative_kernel.py": "3bffa744fba4a02ebcdbaf338664e877aeab219f010912681919e96b77a5782e"
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_bridge_numeric_control_01\\report.json",
+    "sha256": "7401204aa4c7f8cea923261433f93ec874c4b2b111095769c2559b41b0320a5b"
+  },
+  "held_outcomes_used": false,
+  "raw_humans_uploaded": false,
+  "native_jobs": 0,
+  "evidence_scope": "Original frozen noisy features are only interpreted within ownTRAIN targets. Outer-held targets not opened. One shared outputhead per context, no image-specific weights.",
+  "native_escalation": "Independent accepted fits and original multi-context ownTRAIN gate required. This one-context screen alone never declares native eligibility for the full task."
+}

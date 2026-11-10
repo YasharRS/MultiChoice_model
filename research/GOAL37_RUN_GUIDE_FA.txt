@@ -1,0 +1,80 @@
+راهنمای اجرای قابل تکرار Goal ۳۷
+
+این فرمان‌ها از ریشهٔ مخزن Multichoice_model اجرا می‌شوند. فایل طرح، ورودی‌ها، قاعدهٔ انتخاب و هش کدها را ثبت می‌کند. خروجی هر بار باید مسیر تازه‌ای در پوشهٔ work داشته باشد.
+
+۱. بررسی طرح کامل بدون شروع محاسبه یا ارسال نوت‌بوک
+
+& 'C:\Users\YRS\AppData\Local\Programs\Python\Python313\python.exe' -B tools\run_behavioral_fitting.py --plan research\GOAL37_PARALLEL_REPLAY_PLAN_20261111.json --output ..\work\goal37_replay_new --inspect
+
+۲. اجرای دوبارهٔ مراحل ثبت‌شده
+
+& 'C:\Users\YRS\AppData\Local\Programs\Python\Python313\python.exe' -B tools\run_behavioral_fitting.py --plan research\GOAL37_PARALLEL_REPLAY_PLAN_20261111.json --output ..\work\goal37_replay_new --run
+
+این اجرای بازتولید، اتصال چهارکلاسه را با سه وزن ترکیب دوباره می‌آموزد، کنترل زمان‌بندی سه‌کلاسه را با شناسه‌های تازه آماده و مستقل بررسی می‌کند، و پس از عبور از کنترل‌ها روی سه حساب GPU اجرا می‌کند. جمع‌آوری همهٔ خروجی‌ها، بررسی منبع و شلیک‌ها، ترکیب سه بخش داده، امتیاز انتخاب و کالیبراسیون زمان و اطمینانِ فقط نامزد واجد شرایط، خودکارند. اعتبارسنجی مستقل اتصال CPU نیز در طرح آمده است.
+
+برای همان سؤال علمی، اجرای فعلی را ادامه بده. اجرای بازتولیدِ تازه محاسبات و هزینهٔ تازه دارد. نتیجهٔ ضعیف سبب تکرار خودکار همان مدل نمی‌شود.
+
+۳. وضعیت و ادامهٔ اجرای قبلی
+
+& 'C:\Users\YRS\AppData\Local\Programs\Python\Python313\python.exe' -B tools\run_behavioral_fitting.py --plan research\GOAL37_PARALLEL_REPLAY_PLAN_20261111.json --output ..\work\goal37_replay_new --status
+
+& 'C:\Users\YRS\AppData\Local\Programs\Python\Python313\python.exe' -B tools\run_behavioral_fitting.py --plan research\GOAL37_PARALLEL_REPLAY_PLAN_20261111.json --output ..\work\goal37_replay_new --resume
+
+ادامه، طرح و خروجی‌های کامل قبلی را با هش تطبیق می‌دهد. اگر وضعیت یک فرایند یا ارسال قبلی نامعلوم باشد، نیاز به تطبیق ثبت می‌شود تا اجرای تکراری ایجاد نشود. فرایند بومی ونگ نیز قفل و رسید مستقل خودش را دارد.
+
+۴. فرمان‌های مستقل
+
+یادگیری اتصال
+tools\fit_dual_supervision_bridge.py inspect --help
+tools\fit_dual_supervision_bridge.py fit --help
+
+بررسی مستقل اتصال
+tools\review_dual_supervision_bridge.py --help
+
+آماده‌سازی کنترل ورودی ونگ و بررسی مستقل آن
+tools\prepare_goal37_temporal_run.py --help
+tools\review_goal37_temporal_preparation.py --help
+
+اجرای آماده‌شده، حفظ خروجی‌ها و امتیازدهی
+tools\run_goal37_temporal.py --help
+tools\collect_goal37_temporal_contrast.py --help
+tools\score_goal37_temporal.py --help
+
+مدیریت آرشیو خصوصی و بازیابی
+tools\private_artifact_archive.py --help
+
+فرمان‌های آماده‌سازی، برازش و بررسی عددی با ..\work\vision_runtime\Scripts\python.exe اجرا می‌شوند. احراز حساب، ارسال، وضعیت و دانلود با Python313 اجرا می‌شوند. فایل طرح این انتخاب را خودکار انجام می‌دهد.
+
+۵. وضعیت اجرای شروع‌شده در این جلسه
+
+CPU
+طرح research\GOAL37_CPU_FITTING_PLAN_20261111.json
+خروجی ..\work\pooled_human_fit_20261111_v37\cpu_execution_01
+۱۰ تلاش واقعی انجام شد. بررسی مستقل، ۶ برازش همگرا و ۴ نامعتبر را تأیید کرد. کنترل با وزن تصویری صفر انتخاب شد و شرط بهبود هم‌زمان معیارهای انتخاب را نگذراند. اتصال جدید هنوز مجوز انتقال به ونگ ندارد.
+
+GPU
+آماده‌سازی ..\work\kaggle_parallel_vision\goal37-temporal-contrast-20261110t221623z\preparation.json
+کنترلر ..\work\kaggle_parallel_vision\goal37-temporal-contrast-20261110t221623z\goal37_temporal_controller.json
+سه نوت‌بوک نسخهٔ ۱ برای ۱۵۰ تصویر و دو حالت همتا، در مجموع ۳۰۰ مسیر واقعی برنامه‌ریزی شده‌اند. وضعیت لحظه‌ای از پرتال خوانده شود.
+
+۶. بهینه‌سازی پارامترهای ونگ
+
+مرحلهٔ جاری یک کنترل مشخص ورودی و آموزش اتصال است. پس از تأیید ورودی منتخب، طرح مستقلِ بلوک پارامترهای ونگ ثبت می‌شود. برنامه‌های Ax/BoTorch موجود برای پیشنهاد و ثبت اندازه‌گیری واقعی استفاده خواهند شد. تاریخچهٔ دارای اتصال، ورودی، تابع هدف یا زمینهٔ متفاوت وارد یک بهینه‌ساز نمی‌شود. خروجی جانشین به‌جای اجرای مدار گزارش نمی‌شود.
+
+فایل‌های موجود برای چرخهٔ پارامترهای ونگ
+tools\goal33_ax_optimizer.py
+tools\run_goal33_ax_loop.py
+tools\propose_goal36_joint_ax.py
+
+این فایل‌ها وضعیت ask/tell، اجرای واقعی و جمع‌آوری را برنامه‌نویسی کرده‌اند. ثبت هرکدام به هویت و پروتکل همان مطالعه بسته است. برای اتصال یا ورودی منتخب تازه، ثبت سازگار تازه لازم است. اجرای طرح قدیمی روی ورودی جدید مجاز نیست.
+
+۷. نتایج و معیار پایان
+
+pipeline.json وضعیت مراحل اجرایی را ثبت می‌کند. پایان یک مرحله، پذیرش انسانی کل Goal نیست. نتیجهٔ نهایی به همهٔ معیارهای جداگانهٔ انتخاب، دقت، میانگین DT، RT و اطمینان و یک هویت ثابت با پوشش کامل R10 برای هر دو مسئله نیاز دارد.
+
+پرتال
+http://127.0.0.1:8766/?view=live
+
+بازیابی آرشیوهای منتقل‌شده
+..\work\private_archive_reclaim_20261111_01
+..\work\private_visual_archive_20261111_01\archive_summary.json
