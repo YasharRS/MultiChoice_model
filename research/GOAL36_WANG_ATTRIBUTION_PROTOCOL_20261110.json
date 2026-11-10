@@ -1,0 +1,191 @@
+{
+  "schema": "goal36_prospective_wang_attribution_protocol_v1",
+  "registered_at_utc": "2026-11-10T13:07:36.465984+00:00",
+  "status": "design_only_waiting_for_choice_qualified_candidate",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261110_v36.json",
+    "sha256": "5bf27ef03a4de9a4d703c15a29f2510a3ba7ad9646fbdbaa8fe0bc7a62e9790b"
+  },
+  "choice_screen": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL36_CHOICE_SCREEN_20261110_02.json",
+    "sha256": "21c0af1a2e262aa32e6f9df90f69feb3a44c7178fbded0f3b569b3e8587ca5dd"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "observer_contract": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\COLUMN_JOINT_NATIVE_REGISTRATION_20261106.json",
+    "sha256": "1f252821bdb9864f49f277dc20c8aa3e6428e0889f5591cf5595cdda4ee19b3f"
+  },
+  "matched_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\column-joint-matched-20261110t125615z\\jobs_manifest.json",
+    "sha256": "78342cd44735fc5db6bccd14ba32984c1f6260374d887dd2f6f6c34968f8270f"
+  },
+  "reserved_joint_jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\column-joint-20261110t125616z\\jobs_manifest.json",
+    "sha256": "3ea186b4f1d62dae4b812bbdfb15868ced62bc0c5da91621dd1c02972cc6634f"
+  },
+  "cache_overlap_proof": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\coupled_column_wang_20261106\\goal36_attribution_cache_overlap_20261110_01.json",
+    "sha256": "fd9b602cf0ac2964d4b394b29ad5974c6980a7edc3bd2cdee8b694d7fd896b56"
+  },
+  "source_sha256": {
+    "behavioral/research/column_joint.py": "8edcae9ac50ed93a8c0c4a17059614484b27d4c0f5a8ec6feb2d80f8a6f8b57f",
+    "bridge/schedule.py": "6b93ca89ca1f2337ce5322891acf766a2f72d99f93f8901fe70416fa7e27554b",
+    "behavioral/research/bernoulli_race.py": "4737441f871c2f67fb1a6368597bfe808e7d19f69af7fbad10422030fcbb74a2",
+    "behavioral/research/intrinsic_plan.py": "266db25fbadc57e175b966d76be7d495feec5c9ff712528c1368c77c78d6fd33",
+    "behavioral/research/control_eligibility.py": "4fbbcc984759a1c33a6c660f356f1b183aee4ef8ac9a4ad9f2ca3a027738623f",
+    "tools/check_simple_race_control.py": "447fe9bcb6bfa390f06e3ba65fa134bf829fdd50f926a6b2c448ecb077b03586",
+    "tools/score_column_joint_owntrain.py": "1c52a9b371418fed22608ed82a48f1c55132a8e4b3cc59a426e7e8ceefccb3e0",
+    "behavioral/research/goal32_native_objective.py": "eca107496d0e6d24509a89a456bec62693d470ec0d95634b76aa63ec95d50fb2",
+    "behavioral/research/nmda_charge_reporting.py": "f68db5dd99454109de7a58f478fa5d6be9542bf1f1a2b4f65d8f633164d037b0",
+    "behavioral/research/wang_bo_observation.py": "48c5124208cd59d2284bc91f1c658ccd0ea47e60ba497e7d15fff3b839075423",
+    "tools/review_nmda_charge_observers.py": "78d2f8202e6dc2daa2909ed7e709b2ce279d833b4a73c1b04431f6ebba9a1fb4",
+    "tools/review_wang_bo_observers.py": "c833240e144a8f7a8f128ea3ca9225d896f5301477d19c504116606ace47cc23",
+    "decision/synaptic_precision_graph.py": "a951d389441ebc00aba7c6999364b6ec42f4ade922329d2f8906302404c077a3",
+    "decision/recurrence_ablation_graph.py": "bf8721bc36663f19420e9fb46963cad085052f0a9cfd90eaebe1481c3e3d68e1"
+  },
+  "trigger": "Independent actual full-Wang bank verification and a noncached candidate that passes the original ownTRAIN choice screen, every separate guard and positive choice-component reduction. No attribution pilot or calibration is authorized by a candidate still queued, a cached boundary failure or a surrogate score.",
+  "first_test": {
+    "question": "Does the qualified change improve the behavioral fit more in the full Wang decision system than in an independent counter given the identical input?",
+    "arms": [
+      "protected input with verified native Wang",
+      "qualified input with verified native Wang",
+      "protected input with independent Bernoulli counter",
+      "qualified input with independent Bernoulli counter"
+    ],
+    "support": {
+      "context": "source_0",
+      "scope": "all prospectively selected ownTRAIN images and all original participant rows for those images",
+      "images": {
+        "3class": 150,
+        "4class": 200
+      },
+      "participant_rows": {
+        "3class": 3000,
+        "4class": 4000
+      },
+      "noise_levels": [
+        0.68,
+        0.74,
+        0.8,
+        0.86,
+        0.92
+      ],
+      "repeat_indices": [
+        0
+      ],
+      "pair_keys": [
+        "task",
+        "index",
+        "source_id",
+        "label",
+        "noise_level",
+        "repeat",
+        "expected_slot"
+      ],
+      "native_seed": 2026110201,
+      "candidate_AND_reference_require_exact_full_coverage": true
+    },
+    "sensory_identity": "Use the original source_0 class ordering and exact float64, nonnegative, ordered 30-bin evidence for each arm after column scaling and contrast. Apply each arm's actual gain (nominal 16 K3 or 8 K4 times 2^log2_gain) and same frozen task q95 via 40*gain/q95 Hz. Set RaceSetting.contrast=1 on already transformed evidence. Prove exact bin boundaries and rate identity on dt=.1 ms, sensory 50–1050 ms, simulation through 3000 ms. Strict probability-domain check, no clipping or image-wise normalization.",
+    "counter": {
+      "bound_choices": [
+        8,
+        32,
+        64,
+        128
+      ],
+      "readout": "First common integer event bound wins, same-tick ties and never-reaching-bound timeouts remain distinct. No forced decision, leak, background or recurrent input. Use seconds from physical sensory onset and rectified winner-minus-largest-other causal 50 ms counter event-rate gap. No copying or clamping Wang latencies.",
+      "stream": "Bind the original task PCG64 uniform template generated with seed 2026110307 and select its repeat-zero slice at the registered slots. Share the CPU template across counter arms and bounds. Pair support and slots across mechanisms, with no claim of CPU/CUDA random-stream equality.",
+      "nominal_controls": "Before image scoring, reuse intrinsic_plan.control_evidence for zero extra sensory drive, equal 40 Hz and rotating preferred 40 Hz base at c=.256. Use the registered nominal slot program and same uniforms for all counter bounds. Cross-check with independent scalar_path. Qualify a bound if zero-drive non-timeouts <=1/20, weak preferred unique fraction >=.5, preferred accuracy >1/K and all class recalls positive. Report equal-drive responses. Pick highest nominal preferred accuracy, tie to lower bound, common to both counter arms. If none passes, preserve failure and do not expand or select on image/human data. Zero-drive silence is expected by construction in this background-free counter."
+    },
+    "wang_readout": "Preserve the locked 20 Hz, causal 50 ms, sustained 50 ms readout and gate fraction .25 K3 or 0 K4. The counter uses its own bound without that dwell/gate. The four-arm test compares complete predictive decision systems; a difference does not identify recurrence alone.",
+    "evaluation": {
+      "choice_guards": [
+        "choice_jsd",
+        "accuracy_mae",
+        "max_response_bias",
+        "tie_fraction",
+        "timeout_fraction"
+      ],
+      "nonworse_tolerance": 1e-12,
+      "fit": "Use own_rows to filter source_0 TRAIN before parsing outcomes. Keep original endpoint masks, source/subject-balanced weights and TRAIN human–human margins. Use matrix_result for per-class/noise choices including ties and omissions, then calibrate_and_verify with the original budget and independent replay: K3 M1 gap+latency, K4 parametric gap, matched time maps. Keep all separate choice guard outcomes. A choice-ineligible arm, a missing decision condition or nonconverged calibration receives no valid complete joint score. No older counter observer or reduced-subset calibration may substitute.",
+      "confidence_families": {
+        "3class": "M1",
+        "4class": "parametric"
+      },
+      "attempt_watchdogs_seconds": {
+        "histogram": 10.0,
+        "confidence": 120.0,
+        "parametric": 120.0
+      },
+      "max_nfev": 2000,
+      "decision": "Report choice JSD, accuracy error, class response bias, tie/timeout rates and mean DT, RT and numeric confidence errors separately. For four jointly scoreable arms, report the improvement B = J(protected input) - J(qualified input) in each backend and B_Wang - B_counter. The claim that the qualified change helps more with Wang is contradicted on this pilot if B_Wang - B_counter <= 0. If the qualified counter has J <= the qualified Wang J and all five separate choice metrics nonworse at the registered tolerance, it matches or beats this Wang predictive operating point. These are descriptive falsification checks, not statistical equivalence or positive evidence of causal recurrence. Missing/ineligible arms cannot establish superiority. No threshold or model is selected on held outcomes.",
+      "uncertainty": "Pair source blocks with all five noises together; any within-pilot sensitivity must resample the same sources/subjects across arms. An R0 result does not estimate independent neural-repeat uncertainty. Even complete pilot support is an internal TRAIN comparison."
+    }
+  },
+  "cache_scope": {
+    "K3_neutral_counter": {
+      "diagnostic_only": true,
+      "paired_R0_paths": 60,
+      "sources_per_class_in_class_order": [
+        4,
+        3,
+        5
+      ],
+      "class_by_noise_cells": 15,
+      "unique_choices_by_archived_bound": {
+        "8": 60,
+        "32": 60,
+        "64": 59,
+        "128": 58
+      },
+      "minimum_unique_per_cell_at_each_bound": 3,
+      "missing_full_pilot_paths": 90,
+      "historical_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\BOUNDED_COUPLING_COUNTER_REVIEW_20261103_v29.json",
+        "sha256": "baa3970a82e8dbc138fab1748ca8f3d6c8c9f30c6ec74a1d98846e51051cd9e1"
+      },
+      "limitation": "Exact neutral t11 input overlap only. Its 12 sources support a descriptive paired sensitivity, not a precise generalization claim or a full candidate comparison. Earlier 135-image R3 review found 0/12 counter settings passed all five guards."
+    },
+    "K4_reference_OFF": {
+      "paired_R0_paths": 75,
+      "class_by_noise_cells": 20,
+      "missing_full_pilot_paths": 125,
+      "matching_changed_input_paths": 0,
+      "readout_eligible": false,
+      "weak_preferred_unique": "6/16",
+      "background_crossings_at_35_Hz": "0/20",
+      "background_crossings_at_20_Hz_in_nominal_study": "20/20"
+    },
+    "K3_OFF": {
+      "reusable_exact_paths": 0,
+      "readout_eligible": false,
+      "weak_preferred_unique": "3/15",
+      "reason": "Old protected mapping and recurrence graph do not match the current t11 identity and synaptic-precision circuit."
+    },
+    "K4_counter": {
+      "overlapping_stimuli": 80,
+      "exact_reference_settings": 0
+    },
+    "historical_OFF_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\NATIVE_IMAGE_RESULT_REVIEW_20261104_v30.json",
+      "sha256": "ce0a40b8b859c9827fafdeb0ca8f5450b223c367e8fc8342883d95e5b7a7f1f3"
+    }
+  },
+  "later_causal_recurrence_test": {
+    "trigger": "Only after a useful choice-qualified candidate and a justified question about recurrence; no new GPU work for this protocol before that gate.",
+    "design": "Build binary recurrent-E and recurrent-I switches on the exact current synaptic-precision graph, with validated zero recurrent AMPA/NMDA/GABA contributions when OFF, preserving every nonrecurrent parameter, input Hz schedule, seed, slot, circuit size and simulation clock. Require exact ON replay of preserved spike counts and canonical raster on actual input, independent CPU/CUDA fixtures and matched device/slot conditions. A legacy OFF array can be reused only if the exact intervention and eligible locked readout are independently established for that cell.",
+    "qualification": "Prospectively qualify ON and OFF on zero/equal/weak rotating preferred nominal input using fixed eligibility thresholds before image/human scores. Use one common readout if both qualify for a fixed-readout ablation. If a separately label-free calibrated readout is needed, report that comparison as a separate system-level result with identical calibration opportunity. The failed OFF35 settings are preserved; no threshold matching on human curves, retrospective gate relaxation or claim of necessity from failed OFF."
+  },
+  "final_scope": "Original Goal36 acceptance requires a new qualified matched held-source and held-subject comparison after selection lock, one final full-circuit identity per task, all 540/720 noisy stimuli and >=10 actual matched native repeats per stimulus for each final Wang identity. Compare all primary endpoints and fair reference/no-image controls using original margins, with separate human and neural uncertainty. The TRAIN R0 pilot, the 60-path cache and the historical OFF archive cannot satisfy final acceptance or establish population-independent generalization.",
+  "candidate_selected": false,
+  "human_outcomes_read": false,
+  "held_human_outcomes_read": false,
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "new_remote_submissions": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

@@ -206,6 +206,8 @@ def account_rows(value):
     rows=[]
     scope={r['account'] for r in value['rows'] if r.get('job_spec',{}).get('current_goal32_six_intrinsic') is True
            or r.get('job_spec',{}).get('current_six_intrinsic') is True}
+    if value.get('goal36'):
+        scope={r['account'] for r in value['rows'] if r.get('goal36_lane') or r.get('status') in ACTIVE}
     names=((*[a for a in ACCOUNTS if a in scope],*sorted(scope-set(ACCOUNTS))) if scope else
            (*ACCOUNTS,*sorted(({r['account'] for r in value['rows']}|set(value.get('account_quotas',{})))-set(ACCOUNTS))))
     for account in names:
@@ -229,10 +231,13 @@ def overview_panel(value,now,width,height=42):
         paired=spec.get('family')=='paired_sg_stdp'
         subtitle=(name or 'No submitted notebook') if width>=110 else ('SG / class-STDP pilot' if paired else
             str(spec['n_choices'])+' choices' if spec.get('n_choices') else 'CPU audit' if not spec.get('gpu_required',True) else 'Last notebook' if name else 'No notebook')
+        if row.get('goal36_lane') and width<110:
+            subtitle={'smoke':'CUDA smoke','matched':'Matched pilot','joint':'Joint pilot'}[row['goal36_lane']]
         if len(subtitle)>43:subtitle=subtitle[:40]+'...'
         title.append('\n'+subtitle,style='dim')
         if row.get('version'):title.append(f" / v{row['version']}",style='dim')
-        label=Text(status,style=COLORS.get(status,'white'))
+        prepared=row.get('goal36_lane') and status=='PREPARED_NOT_SUBMITTED'
+        label=Text('Not submitted' if prepared else status,style='yellow' if prepared else COLORS.get(status,'white'))
         if 'Ax_trial_index' in row:
             label.append(f"\nAx trial {row['Ax_trial_index']} / "+('BO' if 'qLogNEI' in row.get('Ax_method','') else 'explore'),style='bright_cyan')
         if not compact and status in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED'):
@@ -281,7 +286,9 @@ def overview_panel(value,now,width,height=42):
              'Live status could not be read for every account; activity is unconfirmed.')
     note=Text(message,style='bold bright_cyan' if active else 'bold yellow')
     causal_submitted=any(r.get('job_spec',{}).get('controlled_coupling_design')=='causal_train_v1' and r.get('version') for r in value['rows'])
-    if stage.get('evidence_status')=='prepared_not_submitted' and not causal_submitted:
+    if value.get('goal36'):
+        note.append('\n'+value['active_goal_stage'],style='white')
+    elif stage.get('evidence_status')=='prepared_not_submitted' and not causal_submitted:
         note.append('\nNext connector: NOT SUBMITTED.' if compact else '\nNext connector evidence: prepared locally; NOT SUBMITTED to Kaggle.',style='yellow')
     elif stage.get('name'):
         note.append('\nProject stage: '+stage['name'].replace('_',' '),style='white')
@@ -335,7 +342,7 @@ def artifacts_panel(value,height):
 
 def current_rows(value):
     focus=value.get('context',{}).get('focus_run_id')
-    return [r for r in value['rows'] if r.get('status') in ACTIVE or
+    return [r for r in value['rows'] if r.get('status') in ACTIVE or r.get('goal36_lane') or
             focus is not None and r.get('job_spec',{}).get('run_id')==focus]
 
 
@@ -442,7 +449,9 @@ def card(row,now,width,height=36):
     if paired and (type(row.get('version')) is not int or row['version']!=1):training={}
     status=row.get('status','UNKNOWN');p=progress(row)
     table=Table.grid(expand=True);table.add_column(ratio=1)
-    status_line=Text(f'Kaggle {status}',style=COLORS.get(status,'white'));status_line.append(f"  |  v{row.get('version','?')}",style='dim')
+    prepared=row.get('goal36_lane') and status=='PREPARED_NOT_SUBMITTED'
+    status_line=Text('Not submitted' if prepared else f'Kaggle {status}',style='yellow' if prepared else COLORS.get(status,'white'))
+    if not prepared:status_line.append(f"  |  v{row.get('version','?')}",style='dim')
     table.add_row(status_line);table.add_row(Text(phase(row),style='bold'))
     failure=row.get('failure_message') or row.get('error') or row.get('log_error')
     if failure and status in ('ERROR','READ_ERROR'):table.add_row(Text(safe_message(str(failure))[:160],style='red' if status=='ERROR' else 'yellow'))
@@ -491,12 +500,14 @@ def card(row,now,width,height=36):
                  'Last reported work budget: ' if paired else 'Work budget left: ')
     line=timer_label+duration(remaining)
     if estimate is not None:line+=f" | ETA ~{duration(estimate)}"
-    if status not in ACTIVE:line='Last work time: '+duration(report.get('elapsed_seconds'))+' | run ended'
+    if prepared:line='Worker starts after submission'
+    elif status not in ACTIVE:line='Last work time: '+duration(report.get('elapsed_seconds'))+' | run ended'
     table.add_row(Text(line,style='dim'))
     old=age(report.get('measured_at'),now)
     if old is not None and status in ACTIVE:table.add_row(Text('Worker event: '+duration(old)+' ago'+(' | progress unverified' if old>300 and status=='RUNNING' else ''),style='yellow' if old>300 and status=='RUNNING' else 'dim'))
     backup=row.get('backup',{});available=backup.get('available_files',0);downloaded=backup.get('downloaded_files',0);details=row.get('artifact_details',{})
-    if not available:preservation='Outputs: awaiting Kaggle publication'
+    if prepared:preservation='Outputs: no submitted version'
+    elif not available:preservation='Outputs: awaiting Kaggle publication'
     else:preservation=f"Backup: {downloaded}/{available} files | {size(details.get('bytes'))}"
     table.add_row(Text(preservation,style='green' if available and backup.get('backup_complete') else 'yellow'))
     if details.get('errors'):table.add_row(Text(details['errors'][0][:130],style='yellow'))
@@ -516,7 +527,8 @@ def card(row,now,width,height=36):
             comparison.add_row(name,str(candidate.get('gain','--')),str(int(candidate.get('window_ms',0))),f'{done}/{len(matching)}')
         table.add_row(comparison)
         table.add_row(Text('Coverage reconstructed from downloaded native activity.' if raw else 'Batch log is the last reported checkpoint; raw coverage is checked separately.',style='dim'))
-    title=Text(f"[{row.get('display_index','?')}] {k} CHOICES  /  {row['account']}",style='bold bright_cyan')
+    lane={'smoke':'CUDA SMOKE','matched':'MATCHED PILOT','joint':'JOINT PILOT'}.get(row.get('goal36_lane'))
+    title=Text(f"[{row.get('display_index','?')}] {lane or f'{k} CHOICES'}  /  {row['account']}",style='bold bright_cyan')
     if safe_url(row.get('url')):title.stylize('link '+row['url'])
     return Panel(table,title=title,border_style=COLORS.get(status,'grey50'),padding=(0,1))
 

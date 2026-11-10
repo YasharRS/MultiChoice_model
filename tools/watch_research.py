@@ -252,6 +252,76 @@ def poll_entry(entry):
             note='Prepared locally; no submitted version or live GPU measurement exists')
     return poll_one(entry['job'],entry['saved'],100)
 
+def goal36_entries(round_id,root):
+    """Discover only the registered Goal 36 lanes, including unsubmitted jobs."""
+    root=Path(root).resolve()
+    registration=root/'research/GOAL36_EXECUTION_20261110_02.json'
+    current=_small_json(registration)
+    if (current.get('schema')!='goal36_execution_20261110_v1'
+            or current.get('app_goal_status')!='active'):
+        return []
+    dist=root/'dist/kaggle_parallel_vision'
+    work=root.parent/'work/kaggle_parallel_vision'
+
+    def bound(spec,parent):
+        path=Path(spec['path']).resolve()
+        if not path.is_relative_to(parent) or hashlib.sha256(path.read_bytes()).hexdigest()!=spec['sha256']:
+            raise ValueError('Goal36 registration binding differs')
+        return path
+
+    lanes=[]
+    for lane,stage in (('smoke','column_joint_cuda_reference_smoke'),
+                       ('matched','precontrast_column_joint_native_optimization'),
+                       ('joint','precontrast_column_joint_native_optimization')):
+        try:
+            if lane=='smoke':
+                spec=current[lane]
+                manifest=bound(spec['jobs'],dist)
+                state=Path(spec['deployment'])
+            elif lane=='matched':
+                spec=current[lane]
+                manifest=bound(spec['manifest'],dist)
+                state=Path(_small_json(bound(spec['preparation'],work))['state'])
+            else:
+                spec=_small_json(root/'research/GOAL36_JOINT_SCREEN_EXECUTION_20261110.json')
+                if (spec.get('schema')!='goal36_offline_joint_execution_v1'
+                        or bound(spec['original_execution'],root/'research')!=registration):
+                    continue
+                manifest=bound(spec['jobs_manifest'],dist)
+                state=Path(spec['state'])
+            if state.resolve()!=work/manifest.parent.name/'deployment.json':
+                continue
+            if _small_json(manifest).get('stage')!=stage:
+                continue
+            entries=explicit_entries(manifest,state,round_id)
+            if lane=='smoke' and (len(entries)!=1 or entries[0]['saved'].get('version_number')!=spec['version']
+                                  or spec['version']!=1 or entries[0]['job']['kernel_slug']!=spec['ref']):
+                continue
+            if any(entry['saved'].get('version_number') is None and entry['saved'].get('status') in ACTIVE
+                   for entry in entries):
+                continue
+            lanes.extend(dict(entry,goal36_lane=lane) for entry in entries)
+        except (OSError,ValueError,KeyError,TypeError):
+            continue
+    return lanes
+
+
+def goal36_view(rows):
+    names={'smoke':'CUDA smoke','matched':'Matched','joint':'Joint'}
+    labels=[]
+    for lane,name in names.items():
+        selected=[row for row in rows if row.get('goal36_lane')==lane]
+        if lane=='smoke' and selected:
+            labels.append(f"{name} v{selected[0]['version']} {selected[0]['status']}")
+        elif selected:
+            statuses={}
+            for row in selected:
+                status='prepared' if row['status']=='PREPARED_NOT_SUBMITTED' else row['status']
+                statuses[status]=statuses.get(status,0)+1
+            labels.append(name+' '+', '.join(f'{n} {status}' for status,n in statuses.items()))
+    return ' | '.join(labels)
+
+
 def latest_round(root=ROOT):
     entries=submitted(root)
     if not entries:raise ValueError('No submitted research round')
@@ -1521,7 +1591,11 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
     explicit=jobs_path is not None or state_path is not None
     if explicit and (jobs_path is None or state_path is None):raise ValueError('Explicit jobs and state must be paired')
     discovered=explicit_entries(jobs_path,state_path,round_id) if explicit else [e for e in submitted(root) if e['round_id'] in linked]
-    entries=pick(discovered);now=datetime.now(timezone.utc);rows=[]
+    goal36=[] if explicit else goal36_entries(round_id,root)
+    if goal36:
+        # Preserve other active work without polling unrelated terminal history.
+        discovered=[entry for entry in discovered if entry['saved'].get('status') in ACTIVE]
+    entries=goal36+pick(discovered);now=datetime.now(timezone.utc);rows=[]
     with ThreadPoolExecutor(max_workers=4) as pool:
         pending=[pool.submit(poll_entry,e) for e in entries]
         for entry,future in zip(entries,pending):
@@ -1535,6 +1609,16 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
     if memory is not None:rows=memory.update(round_id,rows,now)
     rows=[enrich(row,entry,now) for row,entry in zip(rows,entries)]
     for row,entry in zip(rows,entries):
+        lane=entry.get('goal36_lane')
+        if lane:
+            row['goal36_lane']=lane
+            row['role']={'smoke':'Goal36 full-Wang CUDA validation',
+                         'matched':'Goal36 matched ownTRAIN pilot',
+                         'joint':'Goal36 reserved joint ownTRAIN pilot'}[lane]
+            if row.get('version') is None:
+                row['url']=''
+                row['stage_line']='Prepared locally; no submitted version'
+            continue
         if applies_v30(v30_review,entry['job']):
             row['stage_line']=v30_job_line(v30_review,entry['job'])
             row['role']=row.get('role','').replace('human-fit score pending','reviewed pilot; no accepted human fit')
@@ -1546,6 +1630,9 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
         ordered.extend(matches or [dict(account=account,job=account+'-idle',version=None,status='IDLE',role='No job assigned',
             stage_line='No job assigned in this round',job_spec=dict(gpu_required=False),gpu_fresh=False,url='')])
     rows=ordered
+    if goal36:
+        return dict(round_id=round_id,related_rounds=linked,rows=rows,local=[],updated_at=now,
+                    active_goal_stage='Goal36 | '+goal36_view(rows),goal36=True)
     current_compare=repeat_compare_view(entries)
     if current_compare:
         return dict(round_id=round_id,related_rounds=linked,rows=rows,local=[],updated_at=now,
@@ -1834,23 +1921,35 @@ def local_label(progress):
 def dashboard_context(value,root=ROOT):
     from tools.research_dashboard import attach_context,artifact_categories
     compare=value.get('goal34_repeat_compare');precision=value.get('goal34_precision')
-    if not compare and not precision:return attach_context(value,root)
-    scope=compare or precision;predicate=repeat_compare_job if compare else precision_job
-    kind='Goal34_paired_R3_choice_confirmation' if compare else 'Goal34_precision_pending'
-    name='Goal34 fixed a1/a1.5 paired R3 choice confirmation' if compare else 'Goal34 frozen incumbent / mean-matched sensory variance'
+    goal36=value.get('goal36')
+    if not compare and not precision and not goal36:return attach_context(value,root)
+    if goal36:
+        scoped=[row for row in value['rows'] if row.get('goal36_lane')]
+        focus=next((row for row in scoped if row.get('status') in ACTIVE),scoped[0])
+        run=focus['job_spec']['run_id']
+        kind='Goal36_native_pilot_pending';name=value['active_goal_stage']
+    else:
+        scope=compare or precision;run=scope['run_id']
+        kind='Goal34_paired_R3_choice_confirmation' if compare else 'Goal34_precision_pending'
+        name='Goal34 fixed a1/a1.5 paired R3 choice confirmation' if compare else 'Goal34 frozen incumbent / mean-matched sensory variance'
     result=dict(value)
     if compare:
         result.pop('goal33',None);result.pop('goal34_precision',None)
-    context=dict(focus_run_id=scope['run_id'],
+    context=dict(focus_run_id=run,
         fit_report={},fit_report_kind=kind,report_is_previous_stage=False,
         result_directory=None,backup_directory=None,history=[],research_stage=dict(
             name=name,
-            visual_status='complete_verified',human_goal_complete=False))
+            visual_status=None if goal36 else 'complete_verified',human_goal_complete=False))
     for row in result['rows']:
-        if not predicate(row.get('job_spec',{})):continue
+        if goal36:
+            if not row.get('goal36_lane'):continue
+        elif not (repeat_compare_job if compare else precision_job)(row.get('job_spec',{})):
+            continue
         context['history'].append(dict(account=row['account'],ref=row['job_spec']['kernel_slug'],
             version=row.get('version'),status=row.get('status')))
-        folder=Path(row['state_directory']);context['backup_directory']=str(folder)
+        folder=Path(row['state_directory'])
+        if not goal36 or row['job_spec']['run_id']==run:
+            context['backup_directory']=str(folder)
         inv=_small_json(folder/'artifact_inventory'/(row.get('job',row['job_spec']['job'])+'.json'))
         if inv.get('ref')!=row['job_spec']['kernel_slug'] or inv.get('version_number')!=row.get('version'):continue
         row['artifact_details']=dict(bytes=inv.get('downloaded_bytes',0),
