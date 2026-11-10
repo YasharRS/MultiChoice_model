@@ -114,6 +114,19 @@ def test_default_goal36_tracks_smoke_and_both_prepared_banks(tmp_path, monkeypat
     assert 'Joint waiter: waiting for independent reviews' in rendered
 
 
+def test_goal36_displays_active_runtime_without_app_goal(tmp_path):
+    root, round_id, _ = goal36(tmp_path)
+    registration = root / 'research/GOAL36_EXECUTION_20261110_02.json'
+    current = json.loads(registration.read_text())
+    current.pop('app_goal_status')
+    current['runtime_status'] = 'active'
+    joint = root / 'research/GOAL36_JOINT_SCREEN_EXECUTION_20261110.json'
+    joint_spec = json.loads(joint.read_text())
+    joint_spec['original_execution'] = write(registration, current)
+    write(joint, joint_spec)
+    assert len(watch.goal36_entries(round_id, root)) == 9
+
+
 def test_goal36_never_reads_a_changed_manifest_or_other_round(tmp_path):
     root, round_id, _ = goal36(tmp_path)
     assert watch.goal36_entries('different-round', root) == []

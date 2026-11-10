@@ -299,8 +299,8 @@ def goal36_entries(round_id,root):
     if not revisions:return []
     registration=revisions[-1]
     current=_small_json(registration)
-    if (current.get('schema')!='goal36_execution_20261110_v1'
-            or current.get('app_goal_status')!='active'):
+    runtime_status=current.get('runtime_status',current.get('app_goal_status'))
+    if current.get('schema')!='goal36_execution_20261110_v1' or runtime_status!='active':
         return []
     dist=root/'dist/kaggle_parallel_vision'
     work=root.parent/'work/kaggle_parallel_vision'
