@@ -135,7 +135,8 @@ class SnapshotReader:
         keywords = {}
         if native:
             path = Path(native["path"]).resolve()
-            if not path.is_relative_to(self.root.parent / "work") or dashboard.read_json(path).get("schema") != "goal37_temporal_offline_preparation_v1":
+            if not path.is_relative_to(self.root.parent / "work") or dashboard.read_json(path).get("schema") not in (
+                    "goal37_temporal_offline_preparation_v1", "goal37_recurrence_offline_preparation_v1"):
                 raise ValueError("Registered Goal37 portal preparation differs")
             from tools.protected_kinetic_api import sha
             prep = dashboard.read_json(path)
@@ -145,7 +146,7 @@ class SnapshotReader:
         value = watch_research.dashboard_context(
             watch_research.snapshot(self.round_id, self.root, self.memory, **keywords), self.root)
         if goal37:
-            value["active_goal_stage"] = "Goal37 | اصلاح زمان‌بندی سه‌کلاسه و اتصال دوهدفهٔ چهارکلاسه"
+            value["active_goal_stage"] = execution.get("portal_stage") or "Goal37 | اصلاح زمان‌بندی سه‌کلاسه و اتصال دوهدفهٔ چهارکلاسه"
             cpu = self.root.parent / "work/pooled_human_fit_20261111_v37/cpu_execution_01/products/K4_dual_TRAIN"
             progress, state = dashboard.read_json(cpu / "progress.json"), dashboard.read_json(cpu / "run.json")
             if progress:
@@ -153,6 +154,16 @@ class SnapshotReader:
                                 attempts_complete=len(state.get("attempts", {})),
                                 charged_process_seconds=state.get("charged_process_seconds"))
                 value["portal_local"] = [progress]
+            loop_spec = execution.get("recurrence_loop", {})
+            if loop_spec.get("path"):
+                loop_path = Path(loop_spec["path"]).resolve()
+                if not loop_path.is_relative_to(self.root.parent / "work"):
+                    raise ValueError("The registered local fit status escaped project work")
+                loop = dashboard.read_json(loop_path)
+                if loop.get("schema") == "goal37_finite_native_recurrence_loop_v1":
+                    value["portal_local"] = [dict(task="both", status=loop.get("status"),
+                        stage=loop.get("stage"), attempts_complete=loop.get("new_native_point_reviews", 0),
+                        measured_at=loop.get("updated_at"))]
         now = utcnow()
         pending_quota = [account for account in ACCOUNTS
                          if (dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) is None

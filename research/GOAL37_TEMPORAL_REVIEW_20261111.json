@@ -1,0 +1,132 @@
+{
+  "schema": "goal37_temporal_scientific_review_v1",
+  "status": "independently_verified_negative_TRAIN_control",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_TEMPORAL_CONTRAST_20261111_02.json",
+    "sha256": "71c03b3b609310efb90b31a731312eb29d1263cf9fae62be21ed8c7be15aa4ac"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-temporal-contrast-20261110t221623z\\independent_review_01\\review.json",
+    "sha256": "4e5d73501f16f6c4cfba4b269deec1d1552cc6698870499733fb5536f37020af"
+  },
+  "review_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-temporal-contrast-20261110t221623z\\independent_review_01\\review_temporal.py",
+    "sha256": "e78f4d76866e6140fef03e813d361dd8ee14208330cad6cb96fd1d9b4ee039f4"
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-temporal-contrast-20261110t221623z\\verified_01\\comparison.json",
+    "sha256": "ca137ef7cf2ef8ab2ce7be2e16f092605ca0e5c9d8ad362391d6b8ddc8060212"
+  },
+  "choice_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-temporal-contrast-20261110t221623z\\ownTRAIN_review_01\\choice_result.json",
+    "sha256": "275416c2d58eebe137d56f2a46b45b591bca0e98acf926eb0af35b50acee649e"
+  },
+  "observer_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-temporal-contrast-20261110t221623z\\ownTRAIN_review_01\\observer_result.json",
+    "sha256": "37317568c59a6fe9f5ed00bc3a9276e5824a7df2b885a904deef526f277b49bb"
+  },
+  "scope": "Three disjoint K3 source_0 ownTRAIN source shards, 150 images across five noises, paired native R1 baseline and early-contrast-half; no held evaluation or final identity selection.",
+  "coverage": {
+    "native_paths": 300,
+    "unique_images": 150,
+    "independent_repeats": 1,
+    "disjoint_shards": 3,
+    "ownTRAIN_human_rows": 3000,
+    "participants": 20,
+    "class_noise_groups": 15
+  },
+  "published_files": 2034,
+  "published_bytes": 70235909,
+  "all_available_artifacts_SHA256_replayed": true,
+  "CPU_CUDA_and_fixed_parent_controls_replayed": true,
+  "exact_archived_baseline_replay_images": 150,
+  "independent_choice_metrics": {
+    "reference": {
+      "metrics": {
+        "choice_jsd": 0.05177942893510772,
+        "accuracy_mae": 0.12733333333333333,
+        "max_response_bias": 0.024666666666666667,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "choice_component": 2.3789140764848975
+    },
+    "candidate": {
+      "metrics": {
+        "choice_jsd": 0.054034572713091714,
+        "accuracy_mae": 0.12933333333333333,
+        "max_response_bias": 0.024666666666666667,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "choice_component": 2.4626678693050437
+    }
+  },
+  "original_five_guards": {
+    "choice_jsd": false,
+    "accuracy_mae": false,
+    "max_response_bias": true,
+    "tie_fraction": true,
+    "timeout_fraction": true
+  },
+  "changed_choice_images": 5,
+  "observer_fit_status": "not_run_choice_gate_failed",
+  "joint_objective": null,
+  "native_worker_costs": [
+    {
+      "job": "wang-g37tc-3c-s0",
+      "account": "yasharrs",
+      "ref": "yasharrs/wang-g37tc-3c-s0-20261110t221623z",
+      "version": 1,
+      "worker_wall_seconds": 1491.408247242,
+      "assigned_devices": 2,
+      "allocated_device_wall_seconds_estimate": 2982.816494484,
+      "official_billed_gpu_seconds": null,
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-temporal-contrast-20261110t221623z\\artifact_backups\\wang-g37tc-3c-s0\\be82bbe134fe\\v1\\report-519704df2efbc5.json",
+        "sha256": "b324fa8e9c226321aaa2c02bfdd13d7a4ac1752f5ea8e81c4d6b53173554b33e"
+      }
+    },
+    {
+      "job": "wang-g37tc-3c-s1",
+      "account": "yshahir",
+      "ref": "yshahir/wang-g37tc-3c-s1-20261110t221623z",
+      "version": 1,
+      "worker_wall_seconds": 1550.822079389,
+      "assigned_devices": 2,
+      "allocated_device_wall_seconds_estimate": 3101.644158778,
+      "official_billed_gpu_seconds": null,
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-temporal-contrast-20261110t221623z\\artifact_backups\\wang-g37tc-3c-s1\\9d0657c4cf13\\v1\\report-519704df2efbc5.json",
+        "sha256": "54a5b3e2dc43db538a00fe294a229ec73dae18a82bea01d0d53e8cfe8ac1b25d"
+      }
+    },
+    {
+      "job": "wang-g37tc-3c-s2",
+      "account": "aahm18766",
+      "ref": "aahm18766/wang-g37tc-3c-s2-20261110t221623z",
+      "version": 1,
+      "worker_wall_seconds": 1547.2734754360001,
+      "assigned_devices": 2,
+      "allocated_device_wall_seconds_estimate": 3094.5469508720003,
+      "official_billed_gpu_seconds": null,
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-temporal-contrast-20261110t221623z\\artifact_backups\\wang-g37tc-3c-s2\\09f7f0e7d6f4\\v1\\report-519704df2efbc5.json",
+        "sha256": "cf63bc1c9231f0328355dde25914ff46bef7faf86a1decfa8869fcfa016b7016"
+      }
+    }
+  ],
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL36_PRIOR_JOINT_COSTS_20261110.json",
+    "sha256": "f3c7b80dccc4b4f2e4e637cc10c05db4733b05537854a60e104298660131b001"
+  },
+  "all_prior_costs_preserved": true,
+  "additional_independent_reviewer_process_seconds": 27.875,
+  "interpretation": "Halving only early sensory evidence contrast (first300ms after onset), preserving fixed connector and recurrent circuit, changed only5/150 unique choices and slightly worsened both response-distribution JSD and accuracy discrepancy. Bias and missing-decision metrics stayed unchanged. This does not establish that all temporal approaches fail.",
+  "decision": "Preserve the protected incumbent; do not promote this exact candidate or retry this scientific negative result unchanged.",
+  "held_outcomes_read": false,
+  "new_fit_or_simulation": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "created_at": "2026-11-10T23:00:43.807895+00:00"
+}

@@ -78,3 +78,32 @@ http://127.0.0.1:8766/?view=live
 بازیابی آرشیوهای منتقل‌شده
 ..\work\private_archive_reclaim_20261111_01
 ..\work\private_visual_archive_20261111_01\archive_summary.json
+
+۸. بلوک تازهٔ برازش واقعی ونگ
+
+ثبت علمی: research\GOAL37_RECURRENCE_INTERACTION_20261111_02.json
+سه پارامتر مشترک در روش و جدا در مقدار: w_plus، inhibition_scale، nmda_conductance_scale.
+اتصال، gain، کنتراست، پنجره و خوانش ثابت‌اند. مرکز سه‌کلاسه نامزد t11 با شواهد انسانی TRAIN؛ مرکز چهارکلاسه مرجع اصلی با اتصال تصویری است. این‌ها مراکز مطالعه‌اند و مدل نهایی پذیرفته‌شده نیستند.
+
+هر مسئله از یک اندازه‌گیری واقعی محفوظ و سه نقطهٔ Sobol شروع می‌شود. فقط اندازه‌گیری‌های کامل واقعی، همگرا و مستقل‌بررسی‌شده به Ax می‌رسند. پس از آن حداکثر سه پیشنهاد qLogNEI مقید و نویزآگاه اجرا می‌شود. امتیاز جانشین نتیجهٔ مدار نیست. شکست کنترل فعالیت زمینه/تحریک ترجیحی، پیش از اجرای تصاویر ذخیره می‌شود؛ چنین نقطه‌ای امتیاز ساختگی دریافت نمی‌کند.
+
+خروجی فعلی
+..\work\pooled_human_fit_20261111_v37\recurrence_execution_01
+
+وضعیت
+& 'C:\Users\YRS\AppData\Local\Programs\Python\Python313\python.exe' -B -m tools.run_goal37_recurrence_loop --registration research\GOAL37_RECURRENCE_INTERACTION_20261111_02.json --output ..\work\pooled_human_fit_20261111_v37\recurrence_execution_01 --status
+
+ادامهٔ خودکار همین اجرا، فقط وقتی کنترلر قبلی واقعاً پایان یافته باشد
+& 'C:\Users\YRS\AppData\Local\Programs\Python\Python313\python.exe' -B -m tools.run_goal37_recurrence_runtime --execution-registration research\GOAL37_CPU_RUNTIME_REPAIR_20261111.json --output ..\work\pooled_human_fit_20261111_v37\recurrence_execution_01
+
+اصلاح محیط فقط مرحلهٔ ساخت آزمون CPU را با wang_runtime اجرا می‌کند. محیط محاسبات رفتار vision_runtime و محیط پیشنهادهای بیزی goal33_ax_runtime ثابت‌اند. هر شش درخواست اولیه عیناً حفظ شده‌اند. دو تلاش متوقفِ محلی، هزینه‌ها و علت اصلاح در technical_retry_01 و technical_retry_02 باقی‌اند. هیچ نوت‌بوک Kaggle در آن دو تلاش ارسال نشده بود.
+
+فرمان‌های اجزای مستقل
+پیشنهاد/ثبت: tools\goal37_recurrence_optimizer.py initialize / ask / tell / export / recover با goal33_ax_runtime
+آماده‌سازی: tools\build_goal37_recurrence_jobs.py --requests REQUESTS --registration REG --run-id FRESH_ID با wang_runtime
+بررسی ورودی: tools\review_goal37_recurrence_preparation.py --preparation PREP --output FRESH_PROOF با vision_runtime
+ارسال/پیگیری/حفظ/جمع‌آوری: tools\run_goal37_recurrence_native.py --preparation PREP --execute با Python313
+امتیاز واقعی: tools\score_goal37_recurrence_point.py --registration REG --bank BANK --task TASK --candidate ID --output FRESH با vision_runtime
+بررسی مستقل امتیاز: tools\review_goal37_recurrence_point.py --fits FITS --registration REG --output FRESH با vision_runtime
+
+برای بازتولید تازهٔ این بلوک، آماده‌سازی CPU باید با wang_runtime انجام شود. ثبت اصلاح محیط مخصوص ادامهٔ همین اجرای محفوظ است و مسیر تازه یا درخواست اولیهٔ دوباره را نمی‌پذیرد. فرمان‌های اجزا برای مطالعهٔ ثبت‌شدهٔ تازه نیز در دسترس‌اند.

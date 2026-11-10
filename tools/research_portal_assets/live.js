@@ -21,6 +21,8 @@
         PREPARED_NOT_SUBMITTED: "آماده برای ارسال پس از بررسی",
         column_joint_actual_image_R1: "پایلوت اتصال و ورودی ونگ · یک تکرار واقعی",
         goal37_temporal_contrast_actual_image_R1: "کنترل زمان‌بندی شواهد سه‌کلاسه · اجرای واقعی ونگ",
+        goal37_recurrence_interaction_full_noisy_native_R1: "برازش رقابت ونگ · اجرای تصاویر نویزی",
+        fixed_parent_native_anchor: "بازپخش نسخهٔ محفوظ",
         parallel_gpu_validation_and_compile: "آماده‌سازی و کامپایل GPU",
         CPU_screen_complete: "پایان غربال CPU",
         running: "در حال برازش",
@@ -265,6 +267,20 @@
         const local = Array.isArray(data.local) ? data.local : [];
         localProgress.hidden = local.length === 0;
         for (const fit of local) {
+            if (fit.task === "both") {
+                const step = fit.stage || "initialize";
+                const caption = step.startsWith("ask") ? "پیشنهاد پارامترهای بعدی"
+                    : step.startsWith("prepare") ? "آماده‌سازی اجرای مدار"
+                    : step.startsWith("input-review") ? "بررسی ورودی‌های اجرا"
+                    : step.startsWith("native") ? "راه‌اندازی و پیگیری کگل"
+                    : step.startsWith("score") ? "محاسبهٔ خطای رفتاری"
+                    : step.startsWith("tell") ? "ثبت نتیجه در بهینه‌ساز" : "آماده‌سازی بهینه‌ساز";
+                const state = fit.status === "needs_cause_review" ? "نیاز به بررسی خطا"
+                    : fit.status === "finite_block_complete" ? "این دور پایان یافت" : caption;
+                make("strong", "", "برازش پارامترهای ونگ · سه و چهارکلاسه", localProgress);
+                make("p", "", state + " · " + formatted(fit.attempts_complete) + " نامزد بررسی‌شده", localProgress);
+                continue;
+            }
             make("strong", "", "اتصال دوهدفهٔ چهارکلاسه · آخرین پیشرفت ثبت‌شده", localProgress);
             make("p", "", (phases[fit.status] || fit.status) + " · "
                 + formatted(fit.attempts_complete) + " تلاش ذخیره‌شده"
