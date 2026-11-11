@@ -188,7 +188,10 @@ def score_pilot(registration, digest, bank_path, bank_digest, task, output):
         raw = make_native(model[arm], target.k)
         with reserve(WORK / "cpu_fit_slots", timeout=30), threadpool_limits(limits=1):
             start = time.thread_time()
-            fit = fit_observer(target, raw)
+            try:
+                fit = fit_observer(target, raw)
+            except (RuntimeError, FloatingPointError) as exc:
+                fit = dict(status="invalid", error=str(exc), exception=type(exc).__name__)
             elapsed = time.thread_time() - start
         metrics = score_one(target, model[arm], fit, norms)
         scores[arm] = dict(fit=fit, metrics=metrics, charged_cpu_seconds=elapsed)
