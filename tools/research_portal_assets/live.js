@@ -87,12 +87,16 @@
         item.dataset.liveStatus = status;
         return item;
     }
-    function metric(parent, title, value, note) {
-        const row = make("div", "live-metric", undefined, parent);
-        make("span", "live-metric-name", title, row);
-        make("strong", "", value, row);
-        if (note) make("small", "", note, row);
-        return row;
+    function disclosure(parent, className, key) {
+        const details = make("details", className, undefined, parent);
+        const summary = make("summary", "", undefined, details);
+        summary.dataset.liveFocus = key;
+        details.open = openDetails.has(key);
+        details.addEventListener("toggle", () => {
+            if (details.open) openDetails.add(key);
+            else openDetails.delete(key);
+        });
+        return {details, summary};
     }
     function validKaggleURL(value) {
         if (typeof value !== "string") return null;
@@ -110,43 +114,50 @@
     panel.dir = "rtl";
     const heading = make("header", "live-heading", undefined, panel);
     const headingText = make("div", "", undefined, heading);
-    make("p", "live-eyebrow", "شش حساب کگل · وضعیت زنده", headingText);
-    make("h1", "", "داشبورد اجراها", headingText);
-    make("p", "live-subtitle", "وضعیت، سهمیه و پیشرفت از دریافت‌های ثبت‌شدهٔ کگل", headingText);
-    const refresh = make("button", "live-refresh", "بررسی دوبارهٔ کگل", heading);
+    make("h1", "", "اجراهای زنده", headingText);
+    const freshness = make("p", "live-freshness", "", headingText);
+    const refresh = make("button", "live-refresh", "به‌روزرسانی کگل", heading);
     refresh.type = "button";
     const banner = make("p", "live-message", "در انتظار نخستین دریافت…", panel);
     banner.setAttribute("role", "status");
     banner.setAttribute("aria-live", "polite");
-    const meta = make("div", "live-meta", undefined, panel);
-    const stage = make("p", "live-stage", "مرحله در حال دریافت است.", meta);
-    const freshness = make("p", "live-freshness", "", meta);
+    const stage = make("p", "live-stage", "", panel);
     const totals = make("div", "live-totals", undefined, panel);
     totals.setAttribute("aria-label", "خلاصهٔ اجراها");
-    const localProgress = make("section", "live-message", undefined, panel);
+    const grid = make("div", "live-grid", undefined, panel);
+    const columns = make("div", "live-columns", undefined, grid);
+    columns.setAttribute("aria-hidden", "true");
+    for (const title of ["حساب", "نوت‌بوک", "وضعیت", "دسته‌ها در لاگ", "GPU"]) make("span", "", title, columns);
+    const accountsList = make("div", "", undefined, grid);
+    const localProgress = make("section", "live-local", undefined, panel);
     localProgress.setAttribute("aria-label", "پیشرفت ثبت‌شدهٔ برازش محلی");
     localProgress.hidden = true;
-    const grid = make("div", "live-grid", undefined, panel);
-    make("p", "live-footnote",
-        "سهمیهٔ حساب با استفادهٔ واقعی GPU فرق دارد. پایان اجرا به‌تنهایی به معنی تأیید نتیجهٔ پژوهش نیست.",
-        panel);
 
-    function renderGPU(job, parent) {
+    function renderGPU(job, parent, compact = false) {
         const gpu = job.gpu || {};
-        const section = make("div", "live-gpu", undefined, parent);
+        const section = make("span", compact ? "live-gpu live-gpu-compact" : "live-gpu", undefined, parent);
         section.dataset.sampleAt = gpu.measured_at || "";
         section.dataset.sampleAge = numeric(gpu.age_seconds) ? gpu.age_seconds : "";
         section.dataset.sampleReceived = receivedAt;
-        section.dataset.reportedFresh = gpu.fresh === true ? "true" : "false";
-        const state = make("span", "live-gpu-state", "", section);
-        const measured = make("small", "live-gpu-age", "", section);
+        section.dataset.reportedFresh = job.status === "RUNNING" && gpu.fresh === true ? "true" : "false";
         const devices = Array.isArray(gpu.devices) ? gpu.devices : [];
         const loads = devices.filter((device) => numeric(device.utilization_percent)
             && device.utilization_percent >= 0 && device.utilization_percent <= 100)
             .map((device) => formatted(device.utilization_percent, "٪"));
-        if (loads.length) make("span", "live-gpu-summary", loads.join(" / "), section).dir = "ltr";
+        if (compact) {
+            if (loads.length) {
+                const load = make("span", "live-gpu-load", loads.join(" / "), section);
+                load.dir = "ltr";
+                load.setAttribute("aria-label", "استفادهٔ زندهٔ GPU " + loads.join(" / "));
+            }
+            const empty = make("span", "live-gpu-empty", "—", section);
+            empty.title = "نمونهٔ زندهٔ GPU در دسترس نیست";
+            return;
+        }
+        make("span", "live-gpu-state", "", section).dataset.gpuState = "true";
+        make("small", "live-gpu-age", "", section).dataset.gpuAge = "true";
         for (const device of devices) {
-            const row = make("div", "live-device", undefined, section);
+            const row = make("span", "live-device", undefined, section);
             const index = Number.isInteger(device.index) ? device.index : "?";
             const name = device.name || "GPU";
             make("span", "live-device-name", "GPU " + index + " · " + name, row).dir = "ltr";
@@ -159,101 +170,99 @@
                     + " از " + formatted(device.memory_total_bytes / 1073741824) + " گیگابایت حافظه", row);
             }
         }
-        if (!devices.length) make("span", "live-muted", "اندازه‌گیری استفادهٔ GPU موجود نیست.", section);
-        state.dataset.gpuState = "true";
-        measured.dataset.gpuAge = "true";
     }
 
     function renderJob(job, parent, account) {
-        const article = make("section", "live-job", undefined, parent);
-        const header = make("div", "live-job-heading", undefined, article);
-        badge(job.status || "UNKNOWN", header);
-        const url = validKaggleURL(job.url);
-        const title = url ? make("a", "live-job-ref", job.ref || job.id, header)
-            : make("span", "live-job-ref", job.ref || job.id || "اجرای بدون شناسه", header);
+        const key = account + ":" + (job.ref || job.id || "") + ":" + (job.version ?? "");
+        const {details, summary: header} = disclosure(parent, "live-job", key);
+        const ref = job.ref || job.id || "اجرای بدون شناسه";
+        const name = make("span", "live-job-name", undefined, header);
+        const title = make("span", "live-job-ref", ref.split("/").pop(), name);
         title.dir = "ltr";
-        title.title = safe(job.ref || job.id || "");
+        title.title = safe(ref);
+        if (Number.isInteger(job.version)) make("span", "live-job-version", "v" + job.version, name).dir = "ltr";
+        badge(job.status || "UNKNOWN", header);
+        const batches = job.batches;
+        const hasProgress = batches && numeric(batches.done) && numeric(batches.total) && batches.total > 0;
+        const progress = make("span", "live-progress-block", undefined, header);
+        if (hasProgress) {
+            const count = make("span", "", number.format(batches.done) + " / " + number.format(batches.total), progress);
+            count.dir = "ltr";
+            const caption = "آخرین لاگ · " + number.format(batches.done) + " از " + number.format(batches.total) + " دسته";
+            count.title = caption;
+            count.setAttribute("aria-label", caption);
+            if (job.status === "RUNNING") {
+                const bar = make("progress", "live-progress", undefined, progress);
+                bar.max = batches.total;
+                bar.value = batches.done;
+                bar.setAttribute("aria-label", "پیشرفت اجرا");
+            }
+        } else make("span", "live-muted", "—", progress);
+        renderGPU(job, header, true);
+        const arrow = make("span", "live-chevron", undefined, header);
+        arrow.setAttribute("aria-hidden", "true");
+        const content = make("div", "live-job-detail", undefined, details);
+        const url = validKaggleURL(job.url);
         if (url) {
-            title.href = url;
-            title.target = "_blank";
-            title.rel = "noopener noreferrer";
+            const link = make("a", "live-job-link", ref, content);
+            link.dir = "ltr";
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.dataset.liveFocus = key + ":link";
         }
-        const details = make("details", "live-logs");
-        const key = account + ":" + (job.ref || job.id || "");
-        details.dataset.logKey = key;
-        details.open = openDetails.has(key);
-        const summary = make("summary", "", "جزئیات و لاگ‌ها", details);
-        summary.dataset.liveFocus = key;
-        details.addEventListener("toggle", () => {
-            if (details.open) openDetails.add(key);
-            else openDetails.delete(key);
-        });
         make("p", "live-version", Number.isInteger(job.version)
             ? "نسخهٔ دقیق " + number.format(job.version) + " · وضعیت از API کگل"
-            : "نسخه‌ای ارسال نشده است.", details);
+            : "نسخه‌ای ارسال نشده است.", content);
         const current = job.phase || job.stage;
-        if (current) make("p", "live-phase", phases[current] || current, article);
-        if (job.batches && numeric(job.batches.done) && numeric(job.batches.total) && job.batches.total > 0) {
-            const terminal = ["COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED"].includes(job.status);
-            const progress = make("div", "live-progress-block", undefined, terminal ? details : article);
-            const ratio = Math.max(0, Math.min(1, job.batches.done / job.batches.total));
-            make("p", "", "آخرین لاگ پیشرفت · " + number.format(job.batches.done) + " از " + number.format(job.batches.total)
-                + " دسته · " + number.format(ratio * 100) + "٪", progress);
-            const bar = make("progress", "live-progress", undefined, progress);
-            bar.max = job.batches.total;
-            bar.value = job.batches.done;
-            bar.setAttribute("aria-label", "دسته‌های گزارش‌شده");
-        }
-        renderGPU(job, article);
-        renderGPU(job, details);
+        if (current) make("p", "live-phase", phases[current] || current, content);
+        if (job.error) make("p", "live-job-error", job.error, content);
+        renderGPU(job, content);
         const artifacts = job.artifacts || {};
         if (numeric(artifacts.verified_files)) {
             make("p", "live-artifacts", number.format(artifacts.verified_files) + " فایل کنترل‌شده"
-                + (numeric(artifacts.bytes) ? " · " + formatted(artifacts.bytes / 1048576) + " مگابایت" : ""), details);
+                + (numeric(artifacts.bytes) ? " · " + formatted(artifacts.bytes / 1048576) + " مگابایت" : ""), content);
         }
         if (job.checked_at) {
-            const checked = make("p", "live-checked", "بررسی نسخهٔ دقیق " + stamp(job.checked_at), details);
-            checked.dataset.checkedAt = job.checked_at;
+            make("p", "live-checked", "بررسی نسخهٔ دقیق " + stamp(job.checked_at), content);
         }
         if (job.cli) {
-            const cli = make("p", "live-cli", undefined, details);
+            const cli = make("p", "live-cli", undefined, content);
             make("strong", "", "CLI · آخرین نسخه", cli);
             make("span", "", " " + statusText(job.cli.status) + " · " + stamp(job.cli.checked_at), cli);
             if (job.cli.error) make("small", "", "دریافت CLI ناموفق بود.", cli);
         }
-        article.append(details);
         const lines = Array.isArray(job.logs) ? job.logs : [];
         if (lines.length) {
-            make("pre", "", lines.slice(-16).map(safe).join("\n"), details).dir = "ltr";
+            make("pre", "", lines.slice(-16).map(safe).join("\n"), content).dir = "ltr";
         } else {
-            make("p", "live-muted", "لاگی برای این نسخه دریافت نشده است.", details);
+            make("p", "live-muted", "لاگی برای این نسخه دریافت نشده است.", content);
         }
     }
 
     function renderAccount(account, parent) {
         const card = make("article", "live-account", undefined, parent);
-        const header = make("header", "live-account-heading", undefined, card);
-        make("h2", "", account.account, header).dir = "ltr";
-        make("span", "live-account-role", "حساب محاسباتی", header);
+        const {details: quotaBox, summary: header} = disclosure(card, "live-quota", "quota:" + account.account);
+        make("span", "live-account-name", account.account, header).dir = "ltr";
         const quota = account.quota || {};
-        const quotaBox = make("div", "live-quota", undefined, card);
         quotaBox.dataset.quotaAt = quota.checked_at || "";
         quotaBox.dataset.quotaStatus = quota.status || "";
-        const available = numeric(quota.remaining_hours);
-        metric(quotaBox, "GPU باقی‌مانده", available ? formatted(quota.remaining_hours, " ساعت") : "دریافت نشده",
-            numeric(quota.total_hours) ? "از " + formatted(quota.total_hours, " ساعت") : "");
-        make("p", "live-quota-age", "", quotaBox);
+        make("span", "live-quota-remaining", "سهمیهٔ GPU " + formatted(quota.remaining_hours, " ساعت"), header);
+        const quotaDetail = make("div", "live-quota-detail", undefined, quotaBox);
+        make("p", "live-quota-age", "", quotaDetail);
+        if (numeric(quota.total_hours)) make("p", "", "سهمیهٔ کل " + formatted(quota.total_hours, " ساعت"), quotaDetail);
         if (numeric(quota.used_hours) && numeric(quota.total_hours) && quota.total_hours > 0) {
-            const progress = make("progress", "live-quota-progress", undefined, quotaBox);
+            const progress = make("progress", "live-quota-progress", undefined, quotaDetail);
             progress.max = quota.total_hours;
             progress.value = Math.max(0, Math.min(quota.total_hours, quota.used_hours));
             progress.setAttribute("aria-label", "سهمیهٔ مصرف‌شدهٔ حساب");
         }
-        const jobs = Array.isArray(account.jobs) ? account.jobs : [];
-        if (!jobs.length) {
-            make("p", "live-empty", "کاری برای این حساب در نمای فعلی ثبت نشده است.", card);
+        const jobs = make("div", "live-account-jobs", undefined, card);
+        const rows = Array.isArray(account.jobs) ? account.jobs : [];
+        if (!rows.length) {
+            make("p", "live-empty", "اجرایی ثبت نشده", jobs);
         } else {
-            jobs.forEach((job) => renderJob(job, card, account.account));
+            rows.forEach((job) => renderJob(job, jobs, account.account));
         }
     }
 
@@ -262,6 +271,8 @@
         const accounts = Array.isArray(data.accounts) ? data.accounts : [];
         const byName = new Map(accounts.map((account) => [account.account, account]));
         const shown = roster.map((account) => byName.get(account) || {account, jobs: [], quota: {}});
+        const running = (account) => (account.jobs || []).some((job) => job.status === "RUNNING");
+        shown.sort((a, b) => Number(running(b)) - Number(running(a)));
         stage.textContent = safe(phases[data.stage] || data.stage || "مرحله در انتظار دریافت است.");
         localProgress.replaceChildren();
         const local = Array.isArray(data.local) ? data.local : [];
@@ -291,18 +302,20 @@
         }
         totals.replaceChildren();
         const jobs = shown.flatMap((account) => Array.isArray(account.jobs) ? account.jobs : []);
-        const counts = [
-            ["RUNNING", "در حال اجرا"], ["QUEUED", "در صف"], ["COMPLETE", "پایان‌یافته"],
-            ["PREPARED_NOT_SUBMITTED", "آماده"], ["ERROR", "خطای اجرا"],
-        ];
-        counts.forEach(([status, title]) => {
-            const box = make("div", "live-total", undefined, totals);
-            box.dataset.liveStatus = status;
-            make("strong", "", number.format(jobs.filter((job) => job.status === status).length), box);
-            make("span", "", title, box);
-        });
-        grid.replaceChildren();
-        shown.forEach((account) => renderAccount(account, grid));
+        const counts = new Map();
+        for (const {status} of jobs) counts.set(status, (counts.get(status) || 0) + 1);
+        for (const status of ["RUNNING", "QUEUED", "COMPLETE", "PENDING", "PREPARED_NOT_SUBMITTED",
+            "ERROR", "CANCEL_ACKNOWLEDGED", "READ_ERROR"]) {
+            const count = counts.get(status) || 0;
+            if (count || status === "RUNNING" || status === "QUEUED") {
+                const item = make("span", "live-total", undefined, totals);
+                item.dataset.liveStatus = status;
+                make("strong", "", number.format(count), item);
+                make("span", "", statusText(status), item);
+            }
+        }
+        accountsList.replaceChildren();
+        shown.forEach((account) => renderAccount(account, accountsList));
         if (focused) {
             const target = Array.from(grid.querySelectorAll("[data-live-focus]"))
                 .find((element) => element.dataset.liveFocus === focused);
@@ -318,13 +331,12 @@
             return;
         }
         const seconds = age(latest.updated_at);
-        freshness.textContent = latest.updated_at
-            ? "آخرین دریافت " + stamp(latest.updated_at) + " · " + duration(seconds) + " پیش"
+        freshness.textContent = seconds !== null
+            ? (seconds > 90 ? "دریافت قدیمی · " : "آخرین دریافت · ") + duration(seconds) + " پیش"
             : "اولین بررسی کگل در حال انجام است.";
-        if (latest.started_at) {
-            const elapsed = age(latest.started_at);
-            freshness.textContent += " · زمان فعالیت نمایشگر " + duration(elapsed);
-        }
+        if (seconds !== null && latest.refreshing) freshness.textContent += " · در حال بررسی";
+        freshness.title = stamp(latest.updated_at) + " · بررسی کگل هر "
+            + number.format(latest.refresh_interval_seconds || 30) + " ثانیه";
         if (seconds !== null && seconds > 90) freshness.classList.add("is-stale");
         else freshness.classList.remove("is-stale");
         panel.querySelectorAll(".live-gpu").forEach((element) => {
@@ -337,6 +349,7 @@
                 && sampleAge !== null && sampleAge <= 90;
             element.classList.toggle("is-live", current);
             const state = element.querySelector("[data-gpu-state]");
+            if (!state) return;
             state.textContent = current ? "نمونهٔ زندهٔ GPU"
                 : sampleAge !== null ? "نمونهٔ قدیمی GPU" : "استفادهٔ GPU اندازه‌گیری نشده";
             element.querySelector("[data-gpu-age]").textContent = sampleAge !== null
@@ -355,6 +368,7 @@
 
     function message(text, isError = false) {
         banner.textContent = safe(text);
+        banner.hidden = !text;
         banner.classList.toggle("is-error", isError);
     }
     function schedule() {
@@ -400,9 +414,7 @@
                 render(data);
             } else updateAges();
             if (data.error) message("بررسی کگل با خطا روبه‌رو شد. آخرین وضعیت ثبت‌شده نمایش داده می‌شود. " + safe(data.error), true);
-            else if (data.refreshing) message("بررسی کگل در حال انجام است؛ صفحه با دریافت بعدی به‌روز می‌شود.");
-            else message("نمایش وضعیت هر ۳ ثانیه تازه می‌شود؛ بررسی کگل هر "
-                + number.format(data.refresh_interval_seconds || 30) + " ثانیه انجام می‌شود.");
+            else message("");
         } catch (error) {
             message(error.name === "AbortError"
                 ? "پاسخ نمایشگر دیر رسید. آخرین اطلاعات روی صفحه حفظ شده است."
