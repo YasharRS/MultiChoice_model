@@ -253,3 +253,10 @@ python -B -m tools.fit_goal37_k3_linear_event run --registration NEW_LINEAR_REGI
 python -B -m tools.fit_goal37_k3_linear_event resume --registration NEW_LINEAR_REGISTRATION.json
 
 عملگر پراکندهٔ رویدادهای اول، همان جمع علّی و گرادیان تابع هزینهٔ قبلی را با ورودی کم‌حجم‌تر محاسبه می‌کند. پس از توقف قطعی فرایند، ادامه فقط از ثبت معتبر همان اجرا انجام می‌شود. برازش فقط در صورت همگرایی و بازبینی مستقل با عملگر قبلی امتیاز می‌گیرد.
+
+۲۲. قید کیفیت دیداری در اصلاح وزن‌های چهارکلاسه
+
+python -B -m tools.fit_goal37_k4_constrained_brier register --registration NEW_CONSTRAINED_PLAN.json --output NEW_CONSTRAINED_RUN
+python -B -m tools.fit_goal37_k4_constrained_brier run --registration NEW_CONSTRAINED_PLAN.json --registration-sha256 CONSTRAINED_PLAN_SHA256
+
+هر گام ابتدا خطای رفتاری را در تقریب محلی کم می‌کند و باید قید کیفیت دیداری را بگذراند. خطای واقعی رفتار، خطای برچسب‌های تمیز و نرخ‌های ورودی دوباره در مدل غیرخطی محاسبه می‌شوند. در این مرحله سه بخش داخلی source_0 بررسی شدند. قاعده برای بخش‌های دیگر ثابت است.
