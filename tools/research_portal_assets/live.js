@@ -8,11 +8,12 @@
 
     const roster = ["yasharrs", "yasharrshahir", "yshahir", "aahm18766", "ibrainbytes", "barekati77"];
     const labels = {
-        RUNNING: "در حال اجرا", QUEUED: "در صف", PENDING: "در انتظار",
+        RUNNING: "در حال اجرا", QUEUED: "در صف", PENDING: "در انتظار", CANCEL_REQUESTED: "در حال لغو",
         COMPLETE: "پایان اجرا", ERROR: "خطای اجرا", CANCEL_ACKNOWLEDGED: "لغو تأییدشده",
         PREPARED_NOT_SUBMITTED: "آماده · ارسال نشده", NOT_SUBMITTED: "ارسال نشده",
         IDLE: "کاری در این نما ثبت نشده", READ_ERROR: "دریافت ناموفق", UNKNOWN: "نامشخص",
     };
+    const priority = ["RUNNING", "QUEUED", "PENDING", "CANCEL_REQUESTED", "READ_ERROR", "UNKNOWN"];
     const phases = {
         matched_TRAIN_pilot_review_ready: "بررسی پایلوت آموزش آماده است",
         monitoring_two_exact_matched_jobs: "پیگیری دو پایلوت دقیق",
@@ -116,22 +117,33 @@
     const headingText = make("div", "", undefined, heading);
     make("h1", "", "اجراهای زنده", headingText);
     const freshness = make("p", "live-freshness", "", headingText);
-    const refresh = make("button", "live-refresh", "به‌روزرسانی کگل", heading);
+    const refresh = make("button", "live-refresh", "تازه‌سازی", heading);
     refresh.type = "button";
-    const banner = make("p", "live-message", "در انتظار نخستین دریافت…", panel);
+    const banner = make("p", "live-message", "", panel);
+    banner.hidden = true;
     banner.setAttribute("role", "status");
     banner.setAttribute("aria-live", "polite");
     const stage = make("p", "live-stage", "", panel);
-    const totals = make("div", "live-totals", undefined, panel);
-    totals.setAttribute("aria-label", "خلاصهٔ اجراها");
-    const grid = make("div", "live-grid", undefined, panel);
-    const columns = make("div", "live-columns", undefined, grid);
-    columns.setAttribute("aria-hidden", "true");
-    for (const title of ["حساب", "نوت‌بوک", "وضعیت", "دسته‌ها در لاگ", "GPU"]) make("span", "", title, columns);
-    const accountsList = make("div", "", undefined, grid);
-    const localProgress = make("section", "live-local", undefined, panel);
-    localProgress.setAttribute("aria-label", "پیشرفت ثبت‌شدهٔ برازش محلی");
-    localProgress.hidden = true;
+    const activeList = make("section", "live-active", undefined, panel);
+    activeList.setAttribute("aria-label", "اجراهای در جریان و وضعیت‌های نامشخص");
+    const secondary = make("div", "live-secondary", undefined, panel);
+    const history = disclosure(secondary, "live-section", "section:history");
+    const quotas = disclosure(secondary, "live-section", "section:quotas");
+    const localPanel = disclosure(secondary, "live-section", "section:local");
+    for (const section of [history, quotas, localPanel]) section.details.hidden = true;
+    make("span", "", "حساب‌ها و سهمیهٔ GPU", quotas.summary);
+    make("span", "", "برازش محلی", localPanel.summary);
+    const historyList = make("div", "live-section-body", undefined, history.details);
+    const quotaList = make("div", "live-quota-list live-section-body", undefined, quotas.details);
+    const localProgress = make("div", "live-local live-section-body", undefined, localPanel.details);
+
+    function renderJobList(rows, parent) {
+        const grid = make("div", "live-grid", undefined, parent);
+        const columns = make("div", "live-columns", undefined, grid);
+        columns.setAttribute("aria-hidden", "true");
+        for (const title of ["نوت‌بوک", "وضعیت", "دسته‌ها", "GPU"]) make("span", "", title, columns);
+        rows.forEach(({job, account}) => renderJob(job, grid, account));
+    }
 
     function renderGPU(job, parent, compact = false) {
         const gpu = job.gpu || {};
@@ -177,6 +189,7 @@
         const {details, summary: header} = disclosure(parent, "live-job", key);
         const ref = job.ref || job.id || "اجرای بدون شناسه";
         const name = make("span", "live-job-name", undefined, header);
+        make("span", "live-job-account", account, name).dir = "ltr";
         const title = make("span", "live-job-ref", ref.split("/").pop(), name);
         title.dir = "ltr";
         title.title = safe(ref);
@@ -240,14 +253,14 @@
         }
     }
 
-    function renderAccount(account, parent) {
-        const card = make("article", "live-account", undefined, parent);
-        const {details: quotaBox, summary: header} = disclosure(card, "live-quota", "quota:" + account.account);
+    function renderQuota(account, parent) {
+        const {details: quotaBox, summary: header} = disclosure(parent, "live-quota", "quota:" + account.account);
         make("span", "live-account-name", account.account, header).dir = "ltr";
         const quota = account.quota || {};
         quotaBox.dataset.quotaAt = quota.checked_at || "";
         quotaBox.dataset.quotaStatus = quota.status || "";
-        make("span", "live-quota-remaining", "سهمیهٔ GPU " + formatted(quota.remaining_hours, " ساعت"), header);
+        make("span", "live-quota-remaining", numeric(quota.remaining_hours)
+            ? formatted(quota.remaining_hours, " ساعت باقی‌مانده") : "سهمیه نامشخص", header);
         const quotaDetail = make("div", "live-quota-detail", undefined, quotaBox);
         make("p", "live-quota-age", "", quotaDetail);
         if (numeric(quota.total_hours)) make("p", "", "سهمیهٔ کل " + formatted(quota.total_hours, " ساعت"), quotaDetail);
@@ -257,13 +270,6 @@
             progress.value = Math.max(0, Math.min(quota.total_hours, quota.used_hours));
             progress.setAttribute("aria-label", "سهمیهٔ مصرف‌شدهٔ حساب");
         }
-        const jobs = make("div", "live-account-jobs", undefined, card);
-        const rows = Array.isArray(account.jobs) ? account.jobs : [];
-        if (!rows.length) {
-            make("p", "live-empty", "اجرایی ثبت نشده", jobs);
-        } else {
-            rows.forEach((job) => renderJob(job, jobs, account.account));
-        }
     }
 
     function render(data) {
@@ -271,12 +277,11 @@
         const accounts = Array.isArray(data.accounts) ? data.accounts : [];
         const byName = new Map(accounts.map((account) => [account.account, account]));
         const shown = roster.map((account) => byName.get(account) || {account, jobs: [], quota: {}});
-        const running = (account) => (account.jobs || []).some((job) => job.status === "RUNNING");
-        shown.sort((a, b) => Number(running(b)) - Number(running(a)));
-        stage.textContent = safe(phases[data.stage] || data.stage || "مرحله در انتظار دریافت است.");
+        stage.textContent = safe(phases[data.stage] || data.stage || "");
+        stage.hidden = !stage.textContent;
         localProgress.replaceChildren();
         const local = Array.isArray(data.local) ? data.local : [];
-        localProgress.hidden = local.length === 0;
+        localPanel.details.hidden = local.length === 0;
         for (const fit of local) {
             if (fit.task === "both") {
                 const step = fit.stage || "initialize";
@@ -300,26 +305,32 @@
                 + (numeric(fit.inner_fold) ? number.format(fit.inner_fold + 1) : "—")
                 + " · وزن تصویری " + formatted(fit.mixing), localProgress);
         }
-        totals.replaceChildren();
-        const jobs = shown.flatMap((account) => Array.isArray(account.jobs) ? account.jobs : []);
-        const counts = new Map();
-        for (const {status} of jobs) counts.set(status, (counts.get(status) || 0) + 1);
-        for (const status of ["RUNNING", "QUEUED", "COMPLETE", "PENDING", "PREPARED_NOT_SUBMITTED",
-            "ERROR", "CANCEL_ACKNOWLEDGED", "READ_ERROR"]) {
-            const count = counts.get(status) || 0;
-            if (count || status === "RUNNING" || status === "QUEUED") {
-                const item = make("span", "live-total", undefined, totals);
-                item.dataset.liveStatus = status;
-                make("strong", "", number.format(count), item);
-                make("span", "", statusText(status), item);
-            }
+        const rows = shown.flatMap(({account, jobs}) => Array.isArray(jobs)
+            ? jobs.map((job) => ({account, job})) : []);
+        const rank = ({job}) => priority.indexOf(job.status || "UNKNOWN");
+        const active = rows.filter((row) => rank(row) >= 0).sort((a, b) => rank(a) - rank(b));
+        const other = rows.filter((row) => rank(row) < 0);
+        activeList.replaceChildren();
+        if (active.length) {
+            renderJobList(active, activeList);
+        } else {
+            make("p", "live-empty", latest.updated_at
+                ? "در آخرین بررسی، اجرایی در جریان یا در صف ثبت نشده است."
+                : "در انتظار نخستین بررسی کگل…", activeList);
         }
-        accountsList.replaceChildren();
-        shown.forEach((account) => renderAccount(account, accountsList));
+        history.details.hidden = other.length === 0;
+        history.summary.textContent = "سایر اجراها (" + number.format(other.length) + ")";
+        historyList.replaceChildren();
+        if (other.length) renderJobList(other, historyList);
+        quotas.details.hidden = false;
+        quotaList.replaceChildren();
+        shown.forEach((account) => renderQuota(account, quotaList));
         if (focused) {
-            const target = Array.from(grid.querySelectorAll("[data-live-focus]"))
+            const target = Array.from(panel.querySelectorAll("[data-live-focus]"))
                 .find((element) => element.dataset.liveFocus === focused);
-            if (target) target.focus({preventScroll: true});
+            if (target?.closest(".live-section") === history.details && !history.details.open) {
+                history.summary.focus({preventScroll: true});
+            } else if (target) target.focus({preventScroll: true});
         }
         updateAges();
     }

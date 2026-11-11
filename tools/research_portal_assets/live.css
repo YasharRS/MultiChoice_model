@@ -9,14 +9,14 @@
 }
 .portal-nav button:focus-visible { outline: 3px solid #1767b5; outline-offset: 3px; }
 [data-portal-view].is-active { background: #214a74; color: #fff; border-color: #214a74; }
+body:has(#live-dashboard:not([hidden])) .portal-nav { max-width: 1120px; }
 #live-dashboard {
-    --account-width: 11rem;
-    --job-columns: minmax(0, 1fr) 8rem 6.5rem 6rem 1rem;
-    max-width: 1500px; margin: auto; padding: 18px clamp(12px, 3vw, 42px) 26px;
+    --job-columns: minmax(0, 1fr) 7rem 5.25rem 6.75rem 1.5rem;
+    max-width: 1120px; margin: auto; padding: 14px clamp(12px, 3vw, 42px) 26px;
     color: #1c3049;
 }
-.live-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
-.live-heading h1 { font-size: clamp(1.45rem, 3vw, 1.9rem); }
+.live-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 6px; }
+.live-heading h1 { font-size: clamp(1.35rem, 3vw, 1.65rem); }
 .live-freshness { color: #556982; font-size: .75rem; }
 .live-freshness.is-stale { color: #87551f; }
 .live-refresh {
@@ -30,42 +30,40 @@
 }
 .live-message { background: #eaf2fb; border: 1px solid #c9dcef; border-radius: 7px; padding: 5px 10px; font-size: .8rem; margin-bottom: 8px; }
 .live-message.is-error { color: #8b361f; background: #fff0e9; border-color: #eac6b5; }
-.live-stage { color: #445d76; font-size: .8rem; overflow-wrap: anywhere; }
-.live-totals { display: flex; gap: 5px; flex-wrap: wrap; margin: 7px 0 12px; }
-.live-total { display: inline-flex; align-items: baseline; gap: 5px; padding: 1px 8px; font-size: .75rem; border: 1px solid #d4e0eb; border-radius: 6px; background: #fff; }
-.live-total strong { font-size: .87rem; }
-.live-total[data-live-status="RUNNING"] { color: #216244; }
+.live-stage { color: #445d76; font-size: .8rem; margin-bottom: 8px; overflow-wrap: anywhere; }
 .live-grid { background: #fff; border: 1px solid #d2dfec; border-radius: 10px; }
-.live-columns, .live-account { display: grid; grid-template-columns: var(--account-width) minmax(0, 1fr); }
 .live-columns {
-    grid-template-columns: var(--account-width) var(--job-columns); gap: 0;
+    display: grid; grid-template-columns: var(--job-columns);
     background: #eef4fa; color: #4c6279; font-size: .73rem; font-weight: 700;
     border-radius: 9px 9px 0 0; padding-block: 6px;
 }
 .live-columns > span, .live-job > summary > span { min-width: 0; }
 .live-columns > span { padding-inline-start: 12px; }
-.live-account { border-top: 1px solid #e0e9f2; }
-.live-account-jobs, .live-quota { min-width: 0; }
-.live-job + .live-job { border-top: 1px solid #edf2f7; }
-.live-account summary { list-style: none; cursor: pointer; }
-.live-account summary::-webkit-details-marker { display: none; }
-.live-job > summary, .live-quota > summary { min-height: 50px; }
-.live-quota { background: #f8fbfe; border-inline-end: 1px solid #e7eef5; }
-.live-account:last-child .live-quota { border-end-start-radius: 9px; }
-.live-quota > summary { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 4px 12px; line-height: 1.45; }
+.live-job + .live-job { border-top: 1px solid #e6edf5; }
+.live-job > summary, .live-quota > summary, .live-section > summary { min-height: 44px; cursor: pointer; }
+.live-job > summary, .live-quota > summary { list-style: none; }
+.live-job > summary::-webkit-details-marker, .live-quota > summary::-webkit-details-marker { display: none; }
+.live-secondary { display: grid; gap: 5px; margin-top: 8px; }
+.live-section { border: 1px solid #dbe5ef; border-radius: 8px; background: #fff; }
+.live-section > summary { padding: 10px 12px; font-size: .8rem; color: #354f69; font-weight: 700; }
+.live-section-body { padding: 0 10px 9px; }
+.live-quota-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 5px; }
+.live-quota { background: #f8fbfe; border: 1px solid #e7eef5; border-radius: 6px; min-width: 0; }
+.live-quota > summary { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 10px; line-height: 1.45; }
 .live-account-name { color: #173e65; font: 700 .89rem/1.5 "Segoe UI", Arial, sans-serif; overflow-wrap: anywhere; }
 .live-quota-remaining { color: #506a82; font-size: .69rem; }
 .live-quota.is-stale .live-quota-remaining { color: #87551f; }
-.live-job > summary:hover, .live-quota > summary:hover { background: #f0f6fc; }
+.live-job > summary:hover, .live-quota > summary:hover, .live-section > summary:hover { background: #f0f6fc; }
 .live-quota-detail { color: #51677d; font-size: .7rem; padding: 0 12px 8px; }
 .live-job > summary { display: grid; grid-template-columns: var(--job-columns); align-items: center; }
 .live-job > summary > span:not(.live-chevron) { margin-inline-start: 12px; }
-.live-job-name { display: flex; align-items: center; gap: 5px; padding-inline-end: 7px; }
+.live-job-name { display: flex; align-items: center; gap: 6px; padding-inline-end: 7px; }
+.live-job-account { flex: 0 0 auto; max-width: 9rem; overflow: hidden; text-overflow: ellipsis; color: #496480; font: 700 .73rem/1.5 "Segoe UI", Arial, sans-serif; }
 .live-job-ref { color: #254b72; font: .83rem/1.5 "Segoe UI", Arial, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
 .live-job-version { flex: 0 0 auto; font: .67rem/1.5 "Segoe UI", Arial, sans-serif; color: #52677f; border: 1px solid #dce7ef; border-radius: 4px; padding: 0 3px; }
 .live-status { justify-self: start; font-size: .69rem; font-weight: 700; line-height: 1.5; padding: 3px 6px; border-radius: 5px; color: #51647a; background: #f0f4f8; }
 .live-status[data-live-status="RUNNING"] { background: #e5f4ed; color: #216244; }
-.live-status[data-live-status="QUEUED"], .live-status[data-live-status="PENDING"] { background: #fff2d6; color: #755006; }
+.live-status[data-live-status="QUEUED"], .live-status[data-live-status="PENDING"], .live-status[data-live-status="CANCEL_REQUESTED"] { background: #fff2d6; color: #755006; }
 .live-status[data-live-status="COMPLETE"] { background: #e9f2ff; color: #255c8b; }
 .live-status[data-live-status="ERROR"], .live-status[data-live-status="READ_ERROR"] { background: #ffefea; color: #963f2a; }
 .live-progress-block, .live-gpu-compact { color: #486680; font-size: .74rem; }
@@ -75,7 +73,7 @@
 .live-quota-progress::-moz-progress-bar, .live-progress::-moz-progress-bar { background: #3880b6; }
 .live-gpu-compact .live-gpu-load, .live-gpu-compact.is-live .live-gpu-load + .live-gpu-empty { display: none; }
 .live-gpu-compact.is-live .live-gpu-load { display: inline; color: #216244; font-weight: 700; }
-.live-chevron { width: .42rem; height: .42rem; border: solid #607892; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.live-chevron { justify-self: center; width: .42rem; height: .42rem; border: solid #607892; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .live-job[open] .live-chevron { transform: rotate(225deg); }
 .live-job[open] > summary, .live-quota[open] > summary { background: #f4f8fc; }
 .live-job-detail { padding: 7px 12px 12px; color: #536c83; font-size: .76rem; background: #fafcfe; overflow-wrap: anywhere; }
@@ -89,21 +87,17 @@
 .live-device-name { font-family: "Segoe UI", Arial, sans-serif; }
 .live-job-detail pre { margin: 6px 0 0; padding: 8px; max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #f0f5fa; color: #354d65; border: 1px solid #e0e8f0; border-radius: 6px; font: 11px/1.65 Consolas, "Courier New", monospace; }
 .live-muted, .live-empty { color: #5d7288; font-size: .75rem; }
-.live-empty { padding: 12px; }
-.live-local { margin-top: 10px; color: #4c6279; font-size: .78rem; }
+.live-empty { padding: 10px 12px; background: #fff; border: 1px solid #dbe5ef; border-radius: 8px; }
+.live-local { color: #4c6279; font-size: .78rem; }
 .live-local p { display: inline; margin-inline-start: 8px; }
 .live-local small { display: block; }
-@media (max-width: 800px) {
-    #live-dashboard { --account-width: 8.75rem; --job-columns: minmax(0, 1fr) 6.5rem 4.1rem 4.2rem 1rem; }
+@media (max-width: 740px) {
+    #live-dashboard { --job-columns: minmax(0, 1fr) 6.25rem 4rem 5.75rem 1.5rem; }
 }
 @media (max-width: 580px) {
+    .portal-nav button { font-size: .8rem; }
     .live-columns { display: none; }
-    .live-account { display: block; }
-    .live-account:first-child { border-top: 0; }
-    .live-quota { border-inline-end: 0; border-bottom: 1px solid #e7eef5; }
-    .live-account:first-child .live-quota { border-radius: 9px 9px 0 0; }
-    .live-quota > summary { flex-direction: row; align-items: center; justify-content: space-between; min-height: 30px; }
-    .live-job > summary { grid-template-columns: auto auto 1fr 1rem; row-gap: 4px; min-height: 52px; padding-block: 5px; }
+    .live-job > summary { grid-template-columns: auto auto minmax(0, 1fr) 1.5rem; row-gap: 4px; min-height: 52px; padding-block: 5px; }
     .live-job-name { grid-column: 1 / 4; }
     .live-chevron { grid-column: 4; grid-row: 1; }
     .live-job > summary > .live-status { grid-column: 1; }
