@@ -31,3 +31,18 @@ python -B -m tools.run_goal38_descriptive_native --preparation NATIVE_PREPARATIO
 ۱۱. شاخهٔ هدف ۳۸ نمودارهای کامل هر دو مسئله را نشان می‌دهد. تب زنده اجرای دقیق آزمون ۶۰تصویری را در زمان فعالیت نمایش می‌دهد. برای آماده‌سازی محلی چهارکلاسه از tools/build_goal38_k4_image_oracle.py و برای امتیاز ثابت از tools/score_goal38_k4_image_oracle.py استفاده کنید. شروع GPU نیازمند پایان و ذخیرهٔ اجرای فعال و بررسی دوبارهٔ فضای کافی است.
 
 ۱۲. tools/finish_goal38_image_oracle.py بعد از پایان کنترلر و ذخیرهٔ کامل، خروجی را مستقل بررسی و با ثبت قبلی امتیازدهی می‌کند. برای اجرای نخست چهارکلاسه، فلگ --wait-for-preservation در tools/run_goal38_k4_image_oracle.py منتظر ذخیرهٔ کامل آزمون سه‌کلاسه می‌ماند. بررسی تازهٔ فضا و سهمیه پیش از ارسال انجام می‌شود. شاخه‌های تشخیصی درخت از همین نتیجهٔ تأییدشده به‌روز می‌شوند.
+
+۱۳. نسخهٔ توصیفیِ کل داده با خوانش انتخاب از مسیرهای واقعی ونگ
+
+python -B -m tools.fit_goal38_full_corpus_choice_reporting register --output NEW_REGISTRATION.json
+python -B -m tools.fit_goal38_full_corpus_choice_reporting run --registration NEW_REGISTRATION.json --sha256 REGISTRATION_SHA256 --output NEW_FIT_DIR
+python -B -m tools.review_goal38_full_corpus_choice_reporting --comparison NEW_FIT_DIR/comparison.json --sha256 COMPARISON_SHA256 --output NEW_REVIEW_DIR
+python -B -m tools.plot_goal38_full_corpus_choice_reporting --review NEW_REVIEW_DIR/independent_review.json --output NEW_REVIEW_DIR/prototype_accuracy.png
+
+ثبت، دو تلاش اولیه و برازش نهایی در GOAL38_DESCRIPTIVE_READOUT_RESUMPTION_20261111.json مشخص‌اند. پایتون محاسباتی از work/vision_runtime می‌آید. وزن‌های گزارش بر اساس یک مسیر واقعی موجود برای هر محرک و همان پاسخ‌های انسانیِ کل داده به دست آمده‌اند. برای بازپخش وزن‌های ذخیره‌شده از predict_report_probabilities در بازبین استفاده شود. نرمال‌سازی ذخیره‌شده و بردار ویژگی تا لحظهٔ تصمیم کافی‌اند. رکوردهای تساوی و بی‌پاسخی به‌صورت دسته‌های جدا باقی می‌مانند. نمودار و جدول میانگین‌ها به‌تفکیک کلاس و نویز در پوشهٔ بازبینی هستند.
+
+۱۴. آزمون فنی دقت عددی CUDA
+
+python -B -m tools.run_goal38_fixture_precision --preparation PREPARATION.json --sha256 PREPARATION_SHA256 --offline-review PORTABLE_REVIEW.json
+
+دستور با پایتون احراز هویت مجزای Kaggle اجرا می‌شود. خروجی نسخهٔ ۱ ثبت‌شده کامل حفظ شد. آزمون تکرار صفر، رانش عددی در رسانایی NMDA و ولتاژ را حتی با ورودی یکسان نشان داد. برچسب نهایی اجرای فنی ERROR حفظ شده است. فایل technical_terminal_review_01.json نتیجهٔ بررسی جداگانهٔ آرایه‌ها را دارد. پرتال این شاخه روی http://127.0.0.1:8768/?view=live است.

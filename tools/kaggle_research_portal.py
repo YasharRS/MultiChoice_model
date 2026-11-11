@@ -569,8 +569,56 @@ class SnapshotReader:
             if quota.get("checked_at"):
                 self.quotas[account] = quota
 
+    def _descriptive_restart(self, record, read_status, read_quota):
+        package_ref = record.get("active_native_preparation")
+        prep = _bound_work_document(self.root, package_ref)
+        manifest = _bound_work_document(self.root, prep.get("jobs"), jobs_manifest=True)
+        verified = _bound_work_document(self.root, record.get("independent_review"))
+        state = dashboard.managed(prep.get("state"), self.root)
+        official = _bound_work_document(self.root, record.get("official_submission"))
+        if (verified.get("status") != "verified_descriptive_prototype"
+                or prep.get("schema") != "goal38_pool_common_fixture_precision_retry_v1"
+                or state is None or official.get("status") != "verified" or len(manifest.get("jobs", [])) != 1):
+            raise ValueError("Exact verified prototype and technical notebook required")
+        job, = manifest["jobs"]
+        if job["kernel_slug"] != official["jobs"][0]["ref"] or official["jobs"][0]["version"] != 1:
+            raise ValueError("Technical notebook identity changed")
+        snap = watch_research.dashboard_context(watch_research.snapshot(
+            self.round_id, self.root, self.memory, jobs_path=prep["jobs"]["path"], state_path=state), self.root)
+        controller = dashboard.read_json(state.with_name("precision_controller.json"))
+        if controller.get("preparation") != package_ref:
+            raise ValueError("Technical controller no longer matches its preparation")
+        snap["active_goal_stage"] = "هدف ۳۸ · نسخهٔ اولیهٔ هر دو مسئله تأیید شد"
+        snap["portal_local"] = []
+        for task in ("3class", "4class"):
+            values = verified["results"][task]["fitted"]["trajectory_and_noise"]
+            if not values["passed_all"]:
+                raise ValueError("Independent endpoint checks did not pass")
+            score = 100. * values["metrics"]["accuracy_mae"]
+            snap["portal_local"].append(dict(task=task, status="verified",
+                stage=f"نسخهٔ توصیفی · خطای دقت {score:.2f} واحد درصد · پنج معیار در محدوده",
+                measured_at=verified.get("recorded_at")))
+        now = utcnow()
+        q_age = dashboard.age(self.quotas.get("yasharrs", {}).get("checked_at"), now)
+        if q_age is None or q_age > 120:
+            try:
+                q = read_quota("yasharrs", "yasharrs")
+            except Exception as error:
+                q = dict(status="unavailable", error=_text(error))
+            if q.get("status") == "available":
+                self.quotas["yasharrs"] = q
+        try:
+            latest = read_status(job)
+        except Exception as error:
+            latest = dict(status="READ_ERROR", error=_text(error))
+        return public_snapshot(snap, self.quotas, {job["kernel_slug"]: latest})
+
     def __call__(self):
         from tools.kaggle_portal_cli import read_status, read_quota
+
+        restart = dashboard.read_json(self.root / "research/GOAL38_DESCRIPTIVE_READOUT_RESUMPTION_20261111.json")
+        if restart.get("schema") == "goal38_descriptive_prototype_resumption_v1":
+            return self._descriptive_restart(restart, read_status, read_quota)
 
         goal38 = dashboard.read_json(self.root / "research/GOAL38_EXECUTION_20261111.json")
         pointer = dashboard.read_json(self.root / "research/CURRENT_HUMAN_FIT_GOAL.json")
