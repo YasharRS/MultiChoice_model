@@ -231,3 +231,10 @@ python -B -m tools.extract_goal37_k3_competition_held_endpoints --lock NEW_HELD_
 python -B -m tools.transfer_goal37_k3_competition_history evaluate --lock NEW_HELD_LOCK.json --lock-sha256 HELD_LOCK_SHA256 --extraction NEW_HELD_ENDPOINTS/extraction.json --output NEW_HELD_RESULT
 
 فاصلهٔ نرخ‌ها و زمان عصبی در لحظهٔ انتخاب جدید از شمارش خام محاسبه می‌شوند. پس از گذر از معیارهای TRAIN، نگاشت اصلی M1، نگاشت بازبرازش‌شده، مرجع و پیش‌بین بدون اطلاعات تصویر پیش از ارزیابی قفل می‌شوند. هر تصویر یک مسیر واقعی موجود دارد. این مقایسه به بخش اولِ جداسازی منبع تصویر محدود است.
+
+۱۹. کران تأخیر علّی ورودی سه‌کلاسه
+
+python -B -m tools.screen_goal37_k3_input_delay_bound --register NEW_DELAY_PLAN.json
+python -B -m tools.screen_goal37_k3_input_delay_bound --plan NEW_DELAY_PLAN.json --plan-sha256 DELAY_PLAN_SHA256 --output NEW_DELAY_RESULT.json
+
+برای هر گزینه بیشترین برتری ممکن در بازهٔ تأخیر صفر تا ۱۰۰ میلی‌ثانیه حساب می‌شود. این کران به هر تصویر و گزینه اجازهٔ تأخیر جداگانه می‌دهد. محاسبه از همان ۴۲۰ ورودی TRAIN و دو پیشوند ۳۰۰ و ۱۰۰۰ میلی‌ثانیه استفاده می‌کند و فقط رتبهٔ ورودی را گزارش می‌دهد.

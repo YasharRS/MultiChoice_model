@@ -1,0 +1,131 @@
+{
+  "schema": "goal37_k3_input_delay_bound_review_seal_v1",
+  "status": "verified_weak_relative_input_no_delay_candidate",
+  "recorded_at": "2026-11-11T04:15:28.005560+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_t11_input_delay_bound_registration_01.json",
+    "sha256": "dda5ef81177cd6c6737bd2239816295c74099e5194df0601cd877d89df3e7103"
+  },
+  "result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_t11_input_delay_bound_01.json",
+    "sha256": "0cbf59e249a4eb80f4f705e5fa4b891c8aabd25abf38c61904ff6d209ddd84c7"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_t11_input_delay_bound_independent_01.json",
+    "sha256": "c8ff83b0b0dcc8843d3162e4aed40abd452fdd1a165cb4eb76d374322687643f"
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\screen_goal37_k3_input_delay_bound.py",
+    "sha256": "4ef16494b9317b66540be07ccb97869aa4db0d8a79efc160f6d8316c75f88ed7"
+  },
+  "reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\review_K3_t11_input_delay_bound_01.py",
+    "sha256": "968c62dfcae5ed77f4c86ec5bf33b4dcae18962728f418ced7af98bd644d447e"
+  },
+  "previous_cost_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K3_COMPETITION_HISTORY_TRANSFER_20261111.json",
+    "sha256": "2019ee70243b76b015a28eaa35584e51628a365d0eff50e116b391c0cff97b6d"
+  },
+  "maximum_delay_ms": 100,
+  "ownTRAIN_images": 420,
+  "cells_verified": 30,
+  "focal_cow92": [
+    {
+      "prefix_ms": 300.0,
+      "true_class": "cow",
+      "noise": 0.92,
+      "images": 28,
+      "ordinary_leaders": {
+        "cow": 12,
+        "dog": 0,
+        "horse": 16
+      },
+      "optimistic_attainable_leaders": {
+        "cow": 28,
+        "dog": 28,
+        "horse": 28
+      },
+      "additional_attainable_leaders": {
+        "cow": 16,
+        "dog": 28,
+        "horse": 12
+      },
+      "median_t50_ms": {
+        "cow": 597.8293244328671,
+        "dog": 601.0846565554203,
+        "horse": 594.2388271782522
+      },
+      "positive_support": {
+        "cow": 28,
+        "dog": 28,
+        "horse": 28
+      },
+      "paired_dog_relative_to_strongest_full_window_rival": {
+        "integrated_rate_ratio_median": 0.8543606003908616,
+        "t50_difference_median_ms": -0.31682350510737933,
+        "positive_timing_pairs": 28,
+        "t50_dog_lag_above_one_bin": 0
+      }
+    },
+    {
+      "prefix_ms": 1000.0,
+      "true_class": "cow",
+      "noise": 0.92,
+      "images": 28,
+      "ordinary_leaders": {
+        "cow": 17,
+        "dog": 1,
+        "horse": 10
+      },
+      "optimistic_attainable_leaders": {
+        "cow": 27,
+        "dog": 10,
+        "horse": 18
+      },
+      "additional_attainable_leaders": {
+        "cow": 10,
+        "dog": 9,
+        "horse": 8
+      },
+      "median_t50_ms": {
+        "cow": 597.8293244328671,
+        "dog": 601.0846565554203,
+        "horse": 594.2388271782522
+      },
+      "positive_support": {
+        "cow": 28,
+        "dog": 28,
+        "horse": 28
+      },
+      "paired_dog_relative_to_strongest_full_window_rival": {
+        "integrated_rate_ratio_median": 0.8490484095269819,
+        "t50_difference_median_ms": -0.31682350510737933,
+        "positive_timing_pairs": 28,
+        "t50_dog_lag_above_one_bin": 0
+      }
+    }
+  ],
+  "reachable_classes": {
+    "300.0": {
+      "0": 2,
+      "2": 1,
+      "3": 417
+    },
+    "1000.0": {
+      "1": 223,
+      "2": 116,
+      "3": 81
+    }
+  },
+  "charges_process_seconds": {
+    "registration": 0.0,
+    "producer": 0.015625,
+    "independent": 0.125
+  },
+  "decision": "Exact relative dog input is weak early and full-window with no consistent half-mass lag. The optimistic per-image delay changes ranks too broadly to justify a fixed delay intervention.",
+  "held_human_outcomes_read": false,
+  "new_native_paths": 0,
+  "protected_best_retained": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
