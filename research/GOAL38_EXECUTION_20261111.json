@@ -1,7 +1,7 @@
 {
   "schema": "goal38_full_corpus_prototype_execution_v1",
   "status": "active_unachieved",
-  "updated_at": "2026-11-11T07:43:36.912903+00:00",
+  "updated_at": "2026-11-11T07:53:55.620694+00:00",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v38.json",
     "sha256": "65483e750ad75f3c950d9b8b7446432a82fd866989b9e302aecf4b6c449273d7"
@@ -29,7 +29,7 @@
   "stages": {
     "full_corpus_shared_connector": "both_independently_verified",
     "full_corpus_native_prototype": "both_verified_scored_original_references_retained",
-    "image_specific_input_control": "K3_private_exact_v1_running_K4_package_verified_not_submitted",
+    "image_specific_input_control": "K3_exact_v1_active_local_postprocessing_waiting_K4_guarded_first_dispatch_waiting",
     "existing_K4_pilot": "independently_verified_native_negative_preserved_reference",
     "original_validation": "preserved",
     "full_corpus_reference": "both_independently_verified"
@@ -243,14 +243,23 @@
       "journal_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k3-20261111t063724z\\image_oracle_controller.json",
       "version": 1,
       "ref": "yasharrs/wang-g38-oracle-3c-20261111t063724z"
+    },
+    "local_postprocess": {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\finish_goal38_image_oracle.py",
+        "sha256": "9d7c61c4322577109387be78e6c2e95f1ab4a1c9929609e81c150f1375365492"
+      },
+      "observed_pid": 2240,
+      "journal_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k3-20261111t063724z\\image_oracle_postprocess_01.json",
+      "remote_actions": 0
     }
   },
   "portal_queue_aware": {
     "route": "http://127.0.0.1:8767/?view=live",
-    "local_server_pid_at_recheck": 20196,
+    "local_server_pid_at_recheck": 20984,
     "source": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\kaggle_research_portal.py",
-      "sha256": "5e7b8b7584e84d5fa04abd5661ef82cc2a4e1bf125806e91d07f3dbf1e8d4c29"
+      "sha256": "9c3710704982269c1e3f1c84e71ffb29a9cfb4e8769decc0cbf717ac86ed5afa"
     },
     "order": [
       "4class",
@@ -388,7 +397,7 @@
     "route": "http://127.0.0.1:8767/?view=graph",
     "runtime_index": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\experiment_tree_panel_20261110\\dist\\index.html",
-      "sha256": "b5896a2f2f53830cb6265c17f52c15cc15971e2c4e90aaf3731860010b7dbd5e"
+      "sha256": "151cd29195c264c0afb04d8bf4ed791f5fb5a383f11829db328fda6b177d2e61"
     },
     "runtime_tree_script": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\experiment_tree_panel_20261110\\dist\\tree.js",
@@ -406,7 +415,9 @@
       "sha256": "f49655e35dfc72747883d0a07487a63b728042ba424e70456342d2e1123d260e"
     },
     "active_exact_oracle_ref": "yasharrs/wang-g38-oracle-3c-20261111t063724z",
-    "active_exact_oracle_version": 1
+    "active_exact_oracle_version": 1,
+    "both_oracle_live_handoff_verified": true,
+    "verified_oracle_scores_follow_local_receipts": true
   },
   "kagitch_local_roster_check": {
     "version": "1.5.3",
@@ -457,7 +468,7 @@
     },
     "controller": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\run_goal38_k4_image_oracle.py",
-      "sha256": "bce696dfd0159e36158e2ad092e358d19149beba7702df6e4133f37a23549c34"
+      "sha256": "5f994575f2ce18fa89f09a34574d1e5747260e220acd2eff340bf4356d1b491b"
     },
     "terminal_collector": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\collect_goal38_k4_image_oracle.py",
@@ -472,6 +483,20 @@
       "native_submission_observed": false,
       "standalone_forecast_bytes_including_reserve": 581959680,
       "remaining_gate_at_check": "preserved_and_exited_K3_oracle_controller"
+    },
+    "local_postprocess": {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\finish_goal38_image_oracle.py",
+        "sha256": "9d7c61c4322577109387be78e6c2e95f1ab4a1c9929609e81c150f1375365492"
+      },
+      "journal_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k4-20261111t073553z\\image_oracle_postprocess_01.json"
+    },
+    "dispatch_after_preservation": {
+      "observed_pid": 17628,
+      "log": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k4-20261111t073553z\\oracle_wait_01.stdout.log",
+      "limit_seconds": 4500,
+      "first_submission_only": true,
+      "remote_submissions_observed": 0
     }
   },
   "two_task_descriptive_report": {
@@ -506,5 +531,9 @@
     "original_descriptive_parameters_transferred": false,
     "new_candidate_held_release_qualified": false,
     "next_scope": "Use the native input diagnostic to select a failure-directed ownTRAIN mechanism, then require separate original held folds and final same-identity R10."
+  },
+  "exact_run_cost_snapshot": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\goal38_run_cost_snapshot_01.json",
+    "sha256": "648d448a7e0b46653f028085eb480a47b56956b659e1a9e432ca773aac898878"
   }
 }

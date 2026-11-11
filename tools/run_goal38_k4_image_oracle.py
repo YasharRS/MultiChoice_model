@@ -354,15 +354,54 @@ def run(preparation,digest):
             return 2
 
 
+def wait_for_preservation(preparation, digest):
+    context = check_package(preparation, digest)
+    predecessor = checked(active_goal()["K3_input_oracle_package"]["preparation"])
+    journal = predecessor.parent/"image_oracle_controller.json"
+    initial = read(journal)
+    require(initial["schema"] == K3_CONTROLLER and initial["preparation"] == bind(predecessor),
+            "Use the registered exact K3 oracle controller")
+    previous = None
+    pending = "Exact K3 oracle must finish preservation and its controller exit"
+    disk = "Free space is below the standalone K4 forecast after the K3 backup"
+    with state_lock(context["state"].parent/"image_oracle_wait_for_preservation"):
+        cutoff = time.monotonic()+75*60
+        while time.monotonic() < cutoff:
+            report = local_readiness(context)
+            require(report["mode"] == "first_submission", "Schedule only the first exact K4 oracle submission")
+            if report["execution_ready"]:
+                return run(preparation,digest)
+            blockers = report["blockers"]
+            require(pending in blockers and all(reason in (pending,disk) for reason in blockers),
+                    "K4 oracle readiness requires reconciliation: " + "; ".join(blockers))
+            current = read(journal)
+            require(current["preparation"] == initial["preparation"] and current["pid"] == initial["pid"],
+                    "Observe the original exact K3 oracle controller")
+            if not process_matches(current["pid"],K3_MODULE,"--preparation",predecessor):
+                final = local_readiness(context)
+                require(final["mode"] == "first_submission" and final["execution_ready"],
+                        "K3 controller exited; K4 readiness requires reconciliation: " + "; ".join(final["blockers"]))
+                return run(preparation,digest)
+            if blockers != previous:
+                print(json.dumps(dict(status="waiting_for_preserved_K3_oracle",blockers=blockers,new_remote_actions=0)),flush=True)
+                previous = blockers
+            time.sleep(15)
+    raise TimeoutError("K3 oracle preservation wait ended before any K4 submission")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--preparation", type=Path, required=True)
     parser.add_argument("--sha256", required=True)
-    parser.add_argument("--check", action="store_true", help="Verify local package and readiness without remote actions")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Verify local package and readiness without remote actions")
+    mode.add_argument("--wait-for-preservation", action="store_true", help="Submit once after exact K3 oracle preservation")
     args = parser.parse_args()
     if args.check:
         print(json.dumps(local_readiness(check_package(args.preparation, args.sha256))))
         return
+    if args.wait_for_preservation:
+        raise SystemExit(wait_for_preservation(args.preparation,args.sha256))
     raise SystemExit(run(args.preparation, args.sha256))
 
 

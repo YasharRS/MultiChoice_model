@@ -464,36 +464,48 @@ def test_tree_progress_projection_blocks_extra_keys_and_arbitrary_figure():
 
 
 
-def oracle_portal_case(root, execution):
+def oracle_portal_case(root, execution, task="3class"):
     from tools.protected_kinetic_api import bind
 
-    run = root.parent / "work" / "oracle-k3"
+    number = task[0]
+    run_id = f"oracle-k{number}"
+    run = root.parent / "work" / run_id
     run.mkdir()
     state = run / "deployment.json"
-    manifest = root / "dist" / "kaggle_parallel_vision" / "oracle.json"
-    manifest.parent.mkdir(parents=True)
-    ref = "yasharrs/wang-oracle"
+    manifest = root / "dist" / "kaggle_parallel_vision" / (run_id+".json")
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    ref = "yasharrs/wang-"+run_id
     fingerprint = "a" * 64
     image = "gcr.io/pinned/image"
-    job = dict(job="oracle", run_id="oracle-k3", kernel_slug=ref, account="yasharrs", profile="yasharrs",
-               tasks=["3class"], expected_version_number=1, required_docker_image=image, required_nvcc_version="12.8.93")
-    portal.write_json(manifest, dict(schema="parallel_vision_jobs_v1", run_id="oracle-k3", jobs=[job]))
-    portal.write_json(state, dict(run_id="oracle-k3", jobs={"oracle": dict(
+    job = dict(job="oracle", run_id=run_id, kernel_slug=ref, account="yasharrs", profile="yasharrs",
+               tasks=[task], expected_version_number=1, required_docker_image=image, required_nvcc_version="12.8.93")
+    portal.write_json(manifest, dict(schema="parallel_vision_jobs_v1", run_id=run_id, jobs=[job]))
+    portal.write_json(state, dict(run_id=run_id, jobs={"oracle": dict(
         ref=ref, version_number=1, status="RUNNING", source_fingerprint=fingerprint)}))
     prep = run / "preparation.json"
-    portal.write_json(prep, dict(schema=portal.ORACLE_PREPARATION, task="3class", goal=execution["goal"],
+    portal.write_json(prep, dict(schema=portal.ORACLE_PREPARATIONS[task], task=task, goal=execution["goal"],
                                  jobs_manifest=bind(manifest), state=bind(state), expected_kernel_ref=ref,
-                                 expected_version=1, notebook_source_fingerprint=fingerprint))
+                                 expected_version=1, notebook_source_fingerprint=fingerprint,
+                                 native_paths_planned=60 if task=="3class" else 80))
     proof = run / "package_validation_01.json"
-    portal.write_json(proof, dict(schema="goal38_K3_image_oracle_offline_package_verification_v1",
-                                  status="verified_prepared_not_submitted", preparation=bind(prep), candidate_paths=60))
     registration = run / "registration.json"
-    portal.write_json(registration, {"scope": "test"})
-    execution["K3_input_oracle_package"] = dict(
+    if task == "3class":
+        portal.write_json(proof, dict(schema="goal38_K3_image_oracle_offline_package_verification_v1",
+                                      status="verified_prepared_not_submitted", preparation=bind(prep), candidate_paths=60))
+        portal.write_json(registration, {"scope": "test"})
+    else:
+        portal.write_json(proof, dict(schema="goal38_K4_image_oracle_package_validation_v1",
+            status="verified_offline_not_submitted", preparation=bind(prep), isolated_zip_import=True,
+            raw_human_data_included=False))
+        full = run/"full-registration.json"
+        portal.write_json(full, dict(goal=execution["goal"]))
+        portal.write_json(registration, dict(schema="goal38_K4_image_oracle_score_registration_v1",
+            preparation=bind(prep), candidate_outcomes_read=False, full_score_registration=bind(full)))
+    execution[f"K{number}_input_oracle_package"] = dict(
         preparation=bind(prep), independent_package_validation=bind(proof), descriptive_score_registration=bind(registration))
     controller = run / "image_oracle_controller.json"
     portal.write_json(controller, dict(
-        schema=portal.ORACLE_CONTROLLER, status="monitoring_exact_version", preparation=bind(prep),
+        schema=portal.ORACLE_CONTROLLERS[task], status="monitoring_exact_version", preparation=bind(prep),
         package_review=bind(proof), score_registration=bind(registration), submission_intent=True,
         ref=ref, version=1, exact_status="RUNNING"))
     server = run / "server_submission_validation_01.json"
@@ -507,17 +519,19 @@ def oracle_portal_case(root, execution):
     return state, manifest, controller, server, job
 
 
-def test_goal38_oracle_live_reuses_one_snapshot_and_one_cli_read(tmp_path, monkeypatch):
+@pytest.mark.parametrize("task", ("3class", "4class"))
+def test_goal38_oracle_live_reuses_one_snapshot_and_one_cli_read(tmp_path, monkeypatch, task):
     from tools import kaggle_portal_cli as cli
 
     root, execution, _ = goal38_queue_case(tmp_path)
-    state, manifest, _, _, job = oracle_portal_case(root, execution)
+    state, manifest, _, _, job = oracle_portal_case(root, execution, task)
+    total = 6 if task == "3class" else 8
     snapshots, cli_reads = [], []
 
     def snapshot(*args, jobs_path, state_path):
         snapshots.append((Path(jobs_path), Path(state_path)))
         return {"rows": [dict(account="yasharrs", job="oracle", version=1, status="RUNNING",
-                              job_spec=job, progress=dict(batches_done=2, batches_total=6)),
+                              job_spec=job, progress=dict(batches_done=2, batches_total=total)),
                          dict(account="yasharrs", job="old", version=1, status="COMPLETE",
                               job_spec=dict(kernel_slug="yasharrs/old")),
                          dict(account="yasharrs", job="oracle", version=2, status="RUNNING", job_spec=job)]}
@@ -533,8 +547,40 @@ def test_goal38_oracle_live_reuses_one_snapshot_and_one_cli_read(tmp_path, monke
     assert only_job(result)["ref"] == job["kernel_slug"]
     assert only_job(result)["version"] == 1
     assert only_job(result)["batches"]["done"] == 2
-    assert result["tree_progress"]["K3_oracle"]["status"] == "running"
-    assert "2 از 6" in result["tree_progress"]["K3_oracle"]["note"]
+    oracle = result["tree_progress"][f"K{task[0]}_oracle"]
+    assert oracle["status"] == "running"
+    assert f"2 از {total}" in oracle["note"]
+
+
+@pytest.mark.parametrize("task,count", (("3class", 60), ("4class", 80)))
+def test_oracle_tree_switches_only_after_exact_bank_and_score(tmp_path, task, count):
+    from tools.protected_kinetic_api import bind
+
+    root, execution, _ = goal38_queue_case(tmp_path)
+    state, _, _, _, _ = oracle_portal_case(root, execution, task)
+    key = "K"+task[0]
+    oracle = execution[f"{key}_input_oracle_package"]
+    journal = state.with_name("image_oracle_postprocess_01.json")
+    bank, score = (state.with_name(name) for name in ("bank.json", "score.json"))
+    source_path = root/"tools/finish_goal38_image_oracle.py"
+    source_path.parent.mkdir(exist_ok=True)
+    source_path.write_text("# fixed local postprocessor", encoding="utf8")
+    source = bind(source_path)
+    oracle["local_postprocess"] = dict(journal_path=str(journal), source=source)
+    portal.write_json(bank, dict(schema=f"verified_goal38_{key}_image_oracle_R0_v1", status="verified",
+                                 preparation=oracle["preparation"], native_data_paths=count))
+    portal.write_json(score, dict(schema=f"goal38_{key}_image_oracle_descriptive_score_v1", status="scored_diagnostic",
+        scope=f"same_cohort_target_informed_{key}_R0_diagnostic_only", bank=bind(bank),
+        registration=oracle["descriptive_score_registration"], original_stimuli=count, original_observations=20*count,
+        new_observer_fits=0, candidate_eligible_as_final_model=False, protected_R0={"metrics": {"choice_jsd": .1}},
+        candidate={"metrics": {"choice_jsd": .09}}))
+    portal.write_json(journal, dict(schema="goal38_image_oracle_postprocess_v1", status="scored_diagnostic", task=task,
+        source=source, preparation=oracle["preparation"], registration=oracle["descriptive_score_registration"],
+        native_bank=bind(bank), score=bind(score)))
+    assert "0.1000 → 0.0900" in portal._goal38_tree_progress(root, execution, [])[key+"_oracle"]["note"]
+    record = portal.dashboard.read_json(bank)
+    portal.write_json(bank, dict(record, native_data_paths=count-1))
+    assert portal._goal38_tree_progress(root, execution, [])[key+"_oracle"]["status"] != "control"
 
 
 @pytest.mark.parametrize("tamper", ("server", "controller", "manifest", "deployment_version"))
