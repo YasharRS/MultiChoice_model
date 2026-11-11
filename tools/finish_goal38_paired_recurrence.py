@@ -8,7 +8,7 @@ import sys
 
 from tools.kaggle_parallel_vision import now, state_lock, write_json
 from tools.protected_kinetic_api import bind, read
-from tools.validate_goal38_reporting_folds import checked, require
+from tools.validate_goal38_reporting_folds import GOAL_WORK, checked, require
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,12 +40,14 @@ def readiness(registration):
 
 
 def finish(registration, output):
+    output = output.resolve()
+    require(output.is_relative_to(GOAL_WORK.resolve()) and output.parent.is_dir() and not output.exists(),
+            "Choose a fresh output under the Goal 38 fitting work directory")
     state = readiness(registration)
     if not state["ready"]:
         print(json.dumps({"status": "waiting_for_exact_terminal_backups", "jobs": state["rows"]}))
         return 3
 
-    output = output.resolve()
     with state_lock(output):
         output.mkdir()
         logdir = output / "logs"
@@ -105,9 +107,12 @@ def finish(registration, output):
         held_choice_ref = bind(held_choice)
         invoke("choice_uncertainty", "tools.uncertainty_goal38_paired_recurrence_choice",
                "--held", held_choice_ref["path"], "--held-sha256", held_choice_ref["sha256"], "--output", uncertainty)
+        continuous = output / "continuous_uncertainty.json"
+        invoke("continuous_uncertainty", "tools.uncertainty_goal38_paired_recurrence_observers",
+               "--review-directory", output, "--output", continuous)
         result = dict(schema="goal38_paired_recurrence_full_review_v1", status="paired_R3_endpoints_reported",
                       registration=registration, TRAIN_freeze=bind(freeze), choice=bind(held_choice),
-                      observers=held_observers, choice_uncertainty=bind(uncertainty), continuous_uncertainty_review_pending=True,
+                      observers=held_observers, choice_uncertainty=bind(uncertainty), continuous_uncertainty=bind(continuous),
                       final_R10=False, human_fit_accepted=False, goal_complete=False, recorded_at=now())
         write_json(output / "comparison.json", result)
     return 0
