@@ -612,6 +612,20 @@ class SnapshotReader:
                 snap["portal_local"].append(dict(task=task, status="verified",
                     stage=f"تصاویر کنارگذاشته‌شده · خطای دقت از {prior:.2f} به {current:.2f} واحد درصد · توزیع انتخاب {count}/5 بخش در محدوده",
                     measured_at=review.get("recorded_at")))
+        if record.get("clock_attribution_review"):
+            attribution = _bound_work_document(self.root, record["clock_attribution_review"])
+            if (attribution.get("status") != "independently_verified_clock_attribution"
+                    or attribution.get("choice_metrics_replayed") != 160
+                    or attribution.get("observation_metrics_replayed") != 240):
+                raise ValueError("Exact clock and report comparison required")
+            snap["active_goal_stage"] = "هدف ۳۸ · مقایسهٔ شواهد مستقیم و فعالیت ونگ"
+            for task in ("3class", "4class"):
+                choices = attribution["tasks"][task]["choice"]["source"]
+                wang = 100 * choices["wang_fixed_1000ms"]["mean_errors"]["accuracy_mae"]
+                direct = 100 * choices["direct_fixed_1000ms"]["mean_errors"]["accuracy_mae"]
+                snap["portal_local"].append(dict(task=task, status="verified",
+                    stage=f"پنجرهٔ همسان · خطای دقت ونگ {wang:.2f} و خوانش مستقیم {direct:.2f} واحد درصد",
+                    measured_at=attribution.get("recorded_at")))
         now = utcnow()
         q_age = dashboard.age(self.quotas.get("yasharrs", {}).get("checked_at"), now)
         if q_age is None or q_age > 120:
