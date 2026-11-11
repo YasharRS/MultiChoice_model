@@ -1,7 +1,7 @@
 {
   "schema": "goal38_full_corpus_prototype_execution_v1",
   "status": "active_unachieved",
-  "updated_at": "2026-11-11T07:40:32.351499+00:00",
+  "updated_at": "2026-11-11T07:43:36.912903+00:00",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v38.json",
     "sha256": "65483e750ad75f3c950d9b8b7446432a82fd866989b9e302aecf4b6c449273d7"
@@ -322,6 +322,10 @@
     "confidence_comparison_source": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_goal38_k4_shared_start_confidence.py",
       "sha256": "4fa8d86c87f6fe7d428be1242b5e76c03a337ce136e9bade265944cc95b6c8b1"
+    },
+    "protected_single_repeat_variability": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K4_protected_single_repeat_variability_01.json",
+      "sha256": "efca5b550203fbf34c557a60543edbe7c25ea6043796bce154206b3f7b20db1d"
     }
   },
   "K3_full_corpus_native": {
@@ -450,6 +454,24 @@
     "scorer": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\score_goal38_k4_image_oracle.py",
       "sha256": "ae7e73408bd3e954d3fdcbf49804020ccac86b8d4e4240be16454ea03fe50496"
+    },
+    "controller": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\run_goal38_k4_image_oracle.py",
+      "sha256": "bce696dfd0159e36158e2ad092e358d19149beba7702df6e4133f37a23549c34"
+    },
+    "terminal_collector": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\collect_goal38_k4_image_oracle.py",
+      "sha256": "f35b3085948ac6864bbcea445dbe98f287840fecbfb7b505752066a30a9a1f36"
+    },
+    "local_checks": {
+      "exact_archived_paths_rebuilt": 80,
+      "original_native_groups": 32,
+      "original_shards": 3,
+      "verified_portable_source_members": 367,
+      "worker_CUDA_packed_parity_still_required": true,
+      "native_submission_observed": false,
+      "standalone_forecast_bytes_including_reserve": 581959680,
+      "remaining_gate_at_check": "preserved_and_exited_K3_oracle_controller"
     }
   },
   "two_task_descriptive_report": {
@@ -459,5 +481,30 @@
   "terminal_frozen_duplicate_storage_receipt": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\terminal_duplicate_storage_receipt_02.json",
     "sha256": "a2df881b501f9d114959cef1ee08a8b0087b60fd983eab28e01e953103ba290a"
+  },
+  "original_validation_resumption_audit": {
+    "preserved_Goal37_definition": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+      "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+    },
+    "existing_protected_R10_comparison": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_reference_R10_comparison_01\\comparison.json",
+      "sha256": "5bbb29c1c1d7c21583c481b2ffb52de41c9781121de7c7f13dc57a29da8f351b"
+    },
+    "K3_prior_held_recurrence_negative": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_RECURRENCE_WAVE2_REVIEW_20261111.json",
+      "sha256": "93fe923c068550bc2269935c132c6eafb7914d88ea8218e4775eedf1122550a3"
+    },
+    "K3_prior_held_competition_negative": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K3_COMPETITION_HISTORY_TRANSFER_20261111.json",
+      "sha256": "2019ee70243b76b015a28eaa35584e51628a365d0eff50e116b391c0cff97b6d"
+    },
+    "K4_prior_constrained_native_ownTRAIN": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-k4-constrained-20261111t050045z\\verified_constrained_01\\comparison.json",
+      "sha256": "fee1d6fd1f793abd3cb4c04e39928c72fe8f141f7ef2c19067f29f5f6ad32639"
+    },
+    "original_descriptive_parameters_transferred": false,
+    "new_candidate_held_release_qualified": false,
+    "next_scope": "Use the native input diagnostic to select a failure-directed ownTRAIN mechanism, then require separate original held folds and final same-identity R10."
   }
 }
