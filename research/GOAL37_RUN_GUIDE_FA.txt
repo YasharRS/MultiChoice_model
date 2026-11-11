@@ -152,3 +152,21 @@ python -B -m tools.continue_goal37_dual_supervision execute --plan VERIFIED_PLAN
 python -B -m tools.review_goal37_dual_warm_continuation --plan VERIFIED_PLAN.json --output NEW_REVIEW.json
 
 نتیجهٔ ثبت‌شده در GOAL37_K4_DUAL_WARM_REVIEW_20261111.json است. هر چهار ادامهٔ source_0 نامعتبر ماندند. هدف، سنجش یک ادامهٔ عددی از وزن‌های دقیق بایگانی‌شده بود. دادهٔ کنارگذاشته‌شده و ونگ در این مرحله استفاده نشدند.
+
+۱۲. مقایسهٔ هموار اتصال دوهدفهٔ چهارکلاسه
+
+با vision_runtime، طرح inspect را با نتیجهٔ ادامهٔ عددی ثبت کنید. execute فقط شش برازش روی سه بخش داخلی source_0 را انجام می‌دهد. برای ادامهٔ یک اجرای متوقف‌شده، ابتدا نبودن فرایند و انطباق فایل‌های قصد اجرا و نتیجه را بررسی کنید و سپس --resume را اضافه کنید. اجرای ثبت‌شده کامل است و می‌توان با دستور سوم نتیجهٔ موجود را بدون برازش دوباره بازبینی کرد.
+
+python -B -m tools.fit_goal37_k4_convex_dual inspect --review-seal research/GOAL37_DUAL_BRIDGE_REVIEW_20261111.json --previous-result VERIFIED_WARM_RESULT.json --plan-output NEW_PLAN.json --fit-output NEW_RESULT_FOLDER
+python -B -m tools.fit_goal37_k4_convex_dual execute --plan VERIFIED_PLAN.json
+python -B -m tools.review_goal37_k4_convex_dual --comparison VERIFIED_COMPARISON.json --output NEW_REVIEW.json
+
+softmax فقط در آموزش استفاده می‌شود. ارزیابی با شواهد یکسوشدهٔ هر بین و همان مقیاس TRAIN انجام می‌شود. نتیجهٔ GOAL37_K4_CONVEX_DUAL_REVIEW_20261111.json شرط انتقال به ونگ را نگذراند.
+
+۱۳. سنجش اطلاعات باقیماندهٔ Conv3 در سه‌کلاسه
+
+با vision_runtime، دستور inspect هویت شواهد t11، گروه‌بندی و نرخ واقعی هر تصویر را بازسازی می‌کند و بدون برازش گزارش می‌دهد. run یک مقایسهٔ تشخیصی با هشت مؤلفهٔ ثابت و سه بخش داخلی اصلی است. اجرای ثبت‌شده کامل است. همان خروجی را بازبینی کنید.
+
+python -B -m tools.screen_goal37_k3_residual_information inspect --plan research/GOAL37_K3_RESIDUAL_INFORMATION_20261111.json --sha256 42f15f24cf89a3af61c0d5d0da45a0bf503127f487fd3114046a4b7467ad39c8
+
+کلاس واقعی و سطح نویز فقط برای کنترل آماری به کار می‌روند. وزن 9506 قبلاً روی کل source_0 TRAIN آموزش دیده و این مقایسه به همان اتصال مشروط است. احتمال‌های تشخیصی به ونگ وارد نمی‌شوند.

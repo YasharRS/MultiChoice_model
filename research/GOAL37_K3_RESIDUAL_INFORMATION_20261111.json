@@ -1,0 +1,105 @@
+{
+  "schema": "goal37_K3_residual_information_plan_v1",
+  "status": "prospective_frozen_before_conditional_fit",
+  "task": "3class",
+  "context": "source_0",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+    "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+  },
+  "protected_best": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
+    "sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d"
+  },
+  "recurrence_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_RECURRENCE_WAVE2_REVIEW_20261111.json",
+    "sha256": "93fe923c068550bc2269935c132c6eafb7914d88ea8218e4775eedf1122550a3"
+  },
+  "temporal_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_TEMPORAL_REVIEW_20261111.json",
+    "sha256": "b887ac82af031cdf447401e5154a35aa97c6352b6cdd8c91f381a1890d008824"
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\recurrence_wave02_costs_01.json",
+    "sha256": "940b7c607702f2ecab0b870d5857a38bc9699f433acd7deba074b3539ec1fada"
+  },
+  "fixed_head_sha256": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591",
+  "fixed_TRAIN_signature": "c7a195f91c4bb112ed11280be60c8cbda40eaffb62c1cc2a8e6d403e74f8477d",
+  "policy": {
+    "early_seconds": 0.3,
+    "full_seconds": 1.0,
+    "residual_rank": 8,
+    "base_l2": 0.02,
+    "residual_l2": 0.1,
+    "fit_watchdog_seconds": 20.0,
+    "minimum_pooled_relative_CE_gain": 0.01,
+    "required_inner_fold_wins": 3,
+    "nonworse_tolerance": 1e-12
+  },
+  "fixed_circuit_and_input": "3class source_0 9506/t11 exact frozen human-TRAIN head, existing threshold and RFF256, contrast .25, gain16, visual q95 1.0730018794008156, 50-1050 ms input, no new native simulation",
+  "hypothesis": "The dog underresponse on high-noise cow images is concentrated when the integrated dog sensory input ranks last even at the full window. Test whether the fixed causal regional RFF representation contains image-specific choice information not captured by present early/full class evidence. Similar global changes have previously failed or traded error across cells.",
+  "diagnostic_only": "No changed connector, Wang input, causal claim, decision times, or confidence fits. 9506 was trained on all source_0 TRAIN and therefore already saw the images in all three conditional inner validation blocks. This is incremental conditional predictive evidence, not an unbiased whole-pipeline validation.",
+  "design": {
+    "samples": "420 original noisy ownTRAIN images from 84 sources and all 8400 eligible choice rows; 20 original participants/image, all 15 balanced stimulus class x noise cells. Exact original archived 3 inner source splits, all 5 noise levels for a source kept together.",
+    "baseline": "Same 15 nuisance one-hot cells plus six frozen physical class integrals (0.300 s and 1.000 s), RMS scaled using only inner TRAIN, plus early zero/tie indicators. True stimulus labels and noise levels are nuisance covariates for this CPU diagnostic only.",
+    "residual": "Mean first 0.300 s of causal frozen RFF256. Fit weighted least-squares projection of those features on baseline design, then a fixed eight-dimensional residual PCA using inner TRAIN only. Singular-value scales are fitted on inner TRAIN only. Concatenate this block to the same baseline; no hyperparameter grid, threshold selection, retraining, or native weights.",
+    "objective": "Original balanced fractional-choice crossentropy target and two orthogonal zero-sum class logits per feature, plus fixed ridge weights .02 for baseline and .10 for the eight residual features. Both arms start zero and refit with the same bounded L-BFGS-B protocol. Solver success, finite loss/parameters, no increase versus start, gradient_inf <=1e-4.",
+    "zero_tie": "Raw early zero/tie flags are explicit baseline features. Raw full zero/tie are shared across both arms: same smoothed integrated evidence CE contribution and explicit omission/tie in original choice diagnostics. Fitted exact output ties stay separate in diagnostics. No row trimming or fabricated decision.",
+    "gate": "Complete six converged fits. Augmentation must improve pooled out-of-inner-fold CE by at least 1%, reduce CE in all 3 original inner folds, and not worsen pooled original JSD, accuracy MAE, maximum balanced signed-response bias magnitude, ties or timeouts at absolute tolerance 1e-12. Preserve all 15 cell distributions and CE. These rules are prospective; diagnostic scores do not count as native acceptance.",
+    "if_pass": "Independent replay then a separate preregistration for a narrowly bounded class-shared connector perturbation on actual native paired trajectories. No nuisance covariates, human targets, or diagnostic probabilities enter Wang. No automatic promotion.",
+    "if_fail": "Keep K3 protected incumbent. Close only this diagnostic intervention. No broader grid or new GPU run for the unchanged proposal."
+  },
+  "outer_held_outcomes_allowed": false,
+  "native_jobs_allowed": 0,
+  "current_model_changed": false,
+  "independent_review_required": true,
+  "inputs": {
+    "protocol": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+      "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+    },
+    "worker_plan": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\3class\\worker_plan.json",
+      "sha256": "3b007238cd3c6b170b522f1c74f6921b40a4d243e756a38e0fc6ff66eab518e2"
+    },
+    "phi": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\3class\\frozen_phi.npy",
+      "sha256": "7b1e0188b1ee8a74292cafeafbe7d6566f64ceb7aa9d9a0d5e83a64b735f1316"
+    },
+    "counts": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\3class\\source_0_TRAIN.npz",
+      "sha256": "2a71df4c3937be593284647100c9b8822ca5fafad1fdcc22592f464c27f84799"
+    },
+    "frozen_input_report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\frozen_input_audit_01\\3class\\report.json",
+      "sha256": "8001050fd384ff8f5254fd3d8351899144c2268880e6b7a209ef4578c4b741e3"
+    },
+    "frozen_inputs": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\frozen_input_audit_01\\3class\\TRAIN_input_arrays.npz",
+      "sha256": "861af5bb32f89e0777af7691947ffdb490aa8b98c05936eb84418a418ac34740"
+    },
+    "head": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-incumbent-wang-20261103t103824z\\portable\\human_evidence\\source_0\\head.npy",
+      "sha256": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591"
+    },
+    "t11_objective": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t11\\result.json",
+      "sha256": "9f1f0f51ffe4d8e0a0d195acd11fbba4de1e468d11d4cedf3b2656a6d9eaf7d9"
+    },
+    "t11_endpoints": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\verified_native_01\\wang-g33ax-3c-t11_endpoints.jsonl",
+      "sha256": "bd1a5fbe0b9d77ca490781701b73b1bdef5a01834224890d36a79bf24c58e9ca"
+    }
+  },
+  "source_sha256_LF": {
+    "tools/screen_goal37_k3_residual_information.py": "3dcff4ad83cb39940d29c6e6ecec865c14d23b75f6b90031c091750294fa1738",
+    "behavioral/research/human_spike_bridge.py": "ccd5cfceb60c145a521753252549a3ad2e7cad4c2843deea5dd7f8936391fdbf",
+    "behavioral/research/human_spike_likelihood.py": "f2cab0f6cb1ff8847e8175125721518f120295e23d60a67cad49eb752b9c9d04",
+    "tools/cpu_fit_slots.py": "1af0cd682d1456328388c9a9a98e9fcc34be63c192e93df015aec8a7a9bbe93e",
+    "tools/kaggle_parallel_vision.py": "446348947fb33035e20d57055c79f4a062a2a7e247d799cd893ae6986ccbd172"
+  },
+  "output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_conditional_residual_information_01",
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "goal_complete": false
+}

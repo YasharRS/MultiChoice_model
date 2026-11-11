@@ -1,0 +1,66 @@
+{
+  "schema": "goal37_K4_convex_dual_review_seal_v1",
+  "recorded_at": "2026-11-11T02:23:11.028763+00:00",
+  "status": "verified_all_six_converged_visual_mix_negative",
+  "plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_convex_dual_plan_01.json",
+    "sha256": "229db034c02784ef9d5d324cb1c3fc1e506b206f5aab3f73ab3f240759245559"
+  },
+  "result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_convex_dual_01\\comparison.json",
+    "sha256": "487d27776b304d160af75b9cf3b71da092a632227cbd6ed378dabad4c4c29e5d"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_convex_dual_independent_01.json",
+    "sha256": "6122e95b92ec2dda75ab4d576228c5a79fc27e4332b6a0a8a43fa4c67fe6345a"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_goal37_k4_convex_dual.py",
+    "sha256": "1d6fe0e315c575c4ea4cab4e37b661fa2bdc79bbff638883afd4852e5300f3ff"
+  },
+  "reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_goal37_k4_convex_dual.py",
+    "sha256": "57b54960bf72100213d8af10f4306f299791ef5f28e1fa608aa48408b06ede00"
+  },
+  "previous_warm_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K4_DUAL_WARM_REVIEW_20261111.json",
+    "sha256": "e32538a473f1a631a7fd3516424234565da92fec2271a41c49c00f95d19b886e"
+  },
+  "terminal_exit_code": 0,
+  "scope": "Four-choice original source_0 ownTRAIN, three original inner source-group partitions",
+  "valid_fits": 6,
+  "selected_mixing": 0.0,
+  "original_clean_TRAIN_q95": 1.1304641207245285,
+  "mean_physical_validation_human_CE": {
+    "0.0": 1.39806245572791,
+    "0.25": 1.4708714039122348
+  },
+  "mean_physical_choice_diagnostics": {
+    "0.0": {
+      "choice_jsd": 0.046485604871986864,
+      "accuracy_mae": 0.09281810493828839,
+      "argmax_balanced_accuracy": 0.9
+    },
+    "0.25": {
+      "choice_jsd": 0.0511605935536057,
+      "accuracy_mae": 0.09944841046374715,
+      "argmax_balanced_accuracy": 0.8803703703703704
+    }
+  },
+  "original_visual_diagnostic": {
+    "choice_jsd": 0.04269549664546357,
+    "accuracy_mae": 0.08720803191993814,
+    "argmax_balanced_accuracy": 0.945
+  },
+  "new_attempt_CPU_seconds_included_in_controller": 0.171875,
+  "new_controller_CPU_seconds": 0.578125,
+  "planning_CPU_seconds": 0.4375,
+  "independent_review_CPU_seconds": 0.75,
+  "original_outer_holdout_read": false,
+  "new_native_jobs": 0,
+  "final_refits": 0,
+  "protected_fits_retained": true,
+  "branch_disposition": "Close this signed-score training objective. Its convergence did not transfer to improved original physical evidence diagnostics.",
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

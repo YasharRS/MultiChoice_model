@@ -1,0 +1,87 @@
+{
+  "schema": "goal37_K3_residual_information_review_seal_v1",
+  "recorded_at": "2026-11-11T02:27:09.185689+00:00",
+  "status": "verified_conditional_residual_gate_not_passed",
+  "plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K3_RESIDUAL_INFORMATION_20261111.json",
+    "sha256": "42f15f24cf89a3af61c0d5d0da45a0bf503127f487fd3114046a4b7467ad39c8"
+  },
+  "result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_conditional_residual_information_01\\report.json",
+    "sha256": "3526aa3d2b32b45c6561422b856a6e22c238268d077f11848ac4cf6b5ec434f1"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_conditional_residual_information_review_01.json",
+    "sha256": "ab5706f3b4a799cf779703ef296a31c0b38c43961228db455d53365b6f6e1e55"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\screen_goal37_k3_residual_information.py",
+    "sha256": "3dcff4ad83cb39940d29c6e6ecec865c14d23b75f6b90031c091750294fa1738"
+  },
+  "reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\review_K3_residual_information_01.py",
+    "sha256": "d69e471119df8fd1c70e023872506aca6c3107a8c90ccd673196cf34d1d3d9f8"
+  },
+  "terminal_exit_code": 0,
+  "scope": "Conditional on the frozen 9506 head already learned using full source_0 ownTRAIN. Original three inner grouped source folds.",
+  "exact_input_reproduced": true,
+  "images": 420,
+  "ownTRAIN_observations": 8400,
+  "valid_fits": 6,
+  "localized_native_R0": [
+    {
+      "elapsed_seconds": 0.3,
+      "cow92_images": 28,
+      "dog_strictly_last_input_images": 21,
+      "human_dog_fraction": 0.2880952380952381,
+      "native_dog_fraction": 0.047619047619047616
+    },
+    {
+      "elapsed_seconds": 1.0,
+      "cow92_images": 28,
+      "dog_strictly_last_input_images": 23,
+      "human_dog_fraction": 0.2869565217391305,
+      "native_dog_fraction": 0.08695652173913043
+    }
+  ],
+  "inner_fold_wins": 0,
+  "pooled_relative_CE_change": 0.004304534264897175,
+  "conditional_choice_guards": {
+    "choice_jsd": false,
+    "accuracy_mae": false,
+    "max_response_bias": false,
+    "tie_fraction": true,
+    "timeout_fraction": true
+  },
+  "pooled_diagnostics": {
+    "baseline": {
+      "fractional_CE": 0.999668997001724,
+      "choice_jsd": 0.017364918540052964,
+      "accuracy_mae": 0.14009688344040983,
+      "max_response_bias": 0.002301449868780605,
+      "tie_fraction": 0.0,
+      "timeout_fraction": 0.0
+    },
+    "residual": {
+      "fractional_CE": 1.0039721064528733,
+      "choice_jsd": 0.017722270497421515,
+      "accuracy_mae": 0.14199816703695312,
+      "max_response_bias": 0.002890163975261693,
+      "tie_fraction": 0.0,
+      "timeout_fraction": 0.0
+    }
+  },
+  "new_attempt_CPU_seconds_included_in_producer": 0.09375,
+  "new_producer_CPU_seconds": 0.203125,
+  "independent_review_CPU_seconds": 1.15625,
+  "previous_goal_cost_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K4_CONVEX_DUAL_REVIEW_20261111.json",
+    "sha256": "50cdf3b2ae8663f3d8ff0be87c67e9219867c7f8bb844f9e898d06a7b8ced721"
+  },
+  "outer_held_outcomes_scored": false,
+  "new_native_jobs": 0,
+  "protected_fits_retained": true,
+  "branch_disposition": "Preserve this negative rank-eight early-feature result. No evidence from this screen justifies native transfer, and it does not rule out other information in Conv3.",
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
