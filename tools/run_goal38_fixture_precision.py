@@ -35,6 +35,12 @@ def check(preparation, digest, offline):
     require(ref["sha256"] == digest and p["schema"] == SCHEMA and o["preparation"] == ref
             and o["status"] == "verified_offline_before_submission" and o["bundle"] == p["source_bundle"],
             "An exact locally verified precision retry is required")
+    module = p.get("review_module", "repair_goal38_pool_common_precision")
+    require(module in {"repair_goal38_pool_common_precision", "repair_goal38_pool_common_voltage"},
+            "Unsupported fixture review source")
+    if module == "repair_goal38_pool_common_voltage":
+        require(p["source"] == o["source"] == bind(ROOT / "tools" / (module + ".py")),
+                "Exact independent voltage review source required")
     m = Path(p["jobs"]["path"])
     require(bind(m) == p["jobs"], "Exact manifest changed")
     job, = read(m)["jobs"]
@@ -142,7 +148,7 @@ def run(preparation, digest, offline):
                 return 2
             review = work / "independent_fixture_review_01.json"
             if not review.exists():
-                call("repair_goal38_pool_common_precision", "review", "--preparation", preparation,
+                call(prep.get("review_module", "repair_goal38_pool_common_precision"), "review", "--preparation", preparation,
                      "--terminal", terminal, "--official", official, "--output", review, numeric=True)
             require(read(review)["status"] == "verified_fixture_transport", "Exact independent review did not pass")
             stamp("verified_fixture_transport", terminal=bind(terminal), independent_review=bind(review))
