@@ -220,3 +220,14 @@ python -B -m tools.audit_goal37_k3_competition_history --register NEW_HISTORY_PL
 python -B -m tools.audit_goal37_k3_competition_history --plan NEW_HISTORY_PLAN.json --plan-sha256 HISTORY_PLAN_SHA256 --output NEW_HISTORY_RESULT.json
 
 در زمان تصمیم، همان گزینهٔ پیشتاز باید دست‌کم در دو سوم پنجرهٔ علّی ۱۵۰ میلی‌ثانیه‌ای پیشتاز یکتا بوده باشد. آستانهٔ ۲۰ هرتز و پایداری ۵۰ میلی‌ثانیهٔ نسخهٔ مرجع نیز برقرارند. این غربال ۴۲۰ مسیر TRAIN و ۴۰ مسیر کنترل را پوشش می‌دهد. برازش زمان و اطمینان و مقایسه روی ۱۲۰ تصویر کنارگذاشته‌شده مراحل جداگانه‌اند.
+
+۱۸. مقایسهٔ خوانش سه‌کلاسه با نگاشت یکسان و نگاشت بازبرازش‌شده
+
+python -B -m tools.extract_goal37_k3_competition_endpoints --seal-sha256 K3_REVIEW_SHA256 --output NEW_TRAIN_ENDPOINTS
+python -B -m tools.fit_goal37_k3_competition_history register --extraction NEW_TRAIN_ENDPOINTS/extraction.json --output NEW_OBSERVER_REGISTRATION.json
+python -B -m tools.fit_goal37_k3_competition_history fit --registration NEW_OBSERVER_REGISTRATION.json --output NEW_TRAIN_FIT
+python -B -m tools.transfer_goal37_k3_competition_history lock --training NEW_TRAIN_FIT/run.json --review INDEPENDENT_TRAIN_REVIEW.json --output NEW_HELD_LOCK.json
+python -B -m tools.extract_goal37_k3_competition_held_endpoints --lock NEW_HELD_LOCK.json --lock-sha256 HELD_LOCK_SHA256 --output NEW_HELD_ENDPOINTS
+python -B -m tools.transfer_goal37_k3_competition_history evaluate --lock NEW_HELD_LOCK.json --lock-sha256 HELD_LOCK_SHA256 --extraction NEW_HELD_ENDPOINTS/extraction.json --output NEW_HELD_RESULT
+
+فاصلهٔ نرخ‌ها و زمان عصبی در لحظهٔ انتخاب جدید از شمارش خام محاسبه می‌شوند. پس از گذر از معیارهای TRAIN، نگاشت اصلی M1، نگاشت بازبرازش‌شده، مرجع و پیش‌بین بدون اطلاعات تصویر پیش از ارزیابی قفل می‌شوند. هر تصویر یک مسیر واقعی موجود دارد. این مقایسه به بخش اولِ جداسازی منبع تصویر محدود است.
