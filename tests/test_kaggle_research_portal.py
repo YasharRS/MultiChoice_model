@@ -147,6 +147,105 @@ def test_prepared_notebooks_do_not_trigger_cli_status_reads(tmp_path, monkeypatc
     assert job["gpu"]["fresh"] is False
 
 
+def goal38_queue_case(tmp_path):
+    from tools.protected_kinetic_api import bind
+
+    root = tmp_path / "repo"
+    research = root / "research"
+    research.mkdir(parents=True)
+    work = tmp_path / "work"
+    sequence = work / "sequence"
+    sequence.mkdir(parents=True)
+    goal = {"path": str(research / "goal.json"), "sha256": "1" * 64}
+    packages = {}
+    for task in ("4class", "3class"):
+        run = work / task
+        run.mkdir()
+        jobs, state = run / "jobs.json", run / "deployment.json"
+        portal.write_json(jobs, {"job": "wang-" + task})
+        portal.write_json(state, {"version": 1 if task == "4class" else None})
+        prep = run / "preparation.json"
+        portal.write_json(prep, {"schema": "goal38_descriptive_native_preparation_v1", "task": task,
+                                 "jobs_manifest": bind(jobs), "state": bind(state)})
+        packages[task] = bind(prep)
+    registration = work / "registration.json"
+    order = ["4class", "3class"]
+    portal.write_json(registration, {"schema": "goal38_sequential_native_registration_v1", "goal": goal,
+                                     "packages": packages, "order": order, "output": str(sequence)})
+    journal = sequence / "queue.json"
+    execution = {"schema": "goal38_full_corpus_prototype_execution_v1", "goal": goal,
+                 "native_preparations": packages, "active_native_preparation": packages["4class"],
+                 "native_dispatch_queue": {"registration": bind(registration), "journal_path": str(journal), "order": order},
+                 "portal_local_rows": [{"task": "3class", "status": "PREPARED_NOT_SUBMITTED", "stage": "Waiting for K4"}]}
+    portal.write_json(research / "GOAL38_EXECUTION_20261111.json", execution)
+    portal.write_json(research / "CURRENT_HUMAN_FIT_GOAL.json", {"revision": 38, "goal": goal})
+    return root, execution, journal
+
+
+def test_goal38_snapshot_switches_registered_queue_without_restarting(tmp_path, monkeypatch):
+    from tools import kaggle_portal_cli as cli
+
+    root, execution, journal = goal38_queue_case(tmp_path)
+    queue = execution["native_dispatch_queue"]
+    journal_state = {"schema": "goal38_sequential_native_execution_v1", "registration": queue["registration"],
+                     "active_task": "4class"}
+    portal.write_json(journal, journal_state)
+    cli_reads = []
+
+    def snapshot(*args, jobs_path, state_path):
+        job = portal.dashboard.read_json(jobs_path)["job"]
+        version = portal.dashboard.read_json(state_path)["version"]
+        status = "RUNNING" if version else "PREPARED_NOT_SUBMITTED"
+        return {"rows": [{"account": "yasharrs", "job": job, "version": version,
+                          "status": status, "job_spec": {"kernel_slug": "yasharrs/" + job}}]}
+
+    monkeypatch.setattr(portal.watch_research, "snapshot", snapshot)
+    monkeypatch.setattr(portal.watch_research, "dashboard_context", lambda result, root: result)
+    monkeypatch.setattr(portal, "utcnow", lambda: NOW)
+    monkeypatch.setattr(cli, "read_status", lambda job: cli_reads.append(job["kernel_slug"]) or {})
+    monkeypatch.setattr(cli, "read_quota", lambda *args: dict(status="available", checked_at=NOW.isoformat()))
+    reader = portal.SnapshotReader(root, "test-round", tmp_path / "public_status.json")
+    initial = reader()
+    assert only_job(initial)["ref"] == "yasharrs/wang-4class"
+    assert initial["local"][0]["task"] == "3class"
+
+    portal.write_json(journal, dict(journal_state, active_task="3class",
+                                    active_preparation=execution["native_preparations"]["3class"]))
+    switched = reader()
+    assert only_job(switched)["ref"] == "yasharrs/wang-3class"
+    assert only_job(switched)["status"] == "PREPARED_NOT_SUBMITTED"
+    assert switched["local"] == []
+    assert cli_reads == ["yasharrs/wang-4class"]
+
+    k3_prep = portal.dashboard.read_json(execution["native_preparations"]["3class"]["path"])
+    portal.write_json(k3_prep["state"]["path"], {"version": 1})
+    submitted = reader()
+    assert only_job(submitted)["ref"] == "yasharrs/wang-3class"
+    assert only_job(submitted)["version"] == 1
+    assert cli_reads == ["yasharrs/wang-4class", "yasharrs/wang-3class"]
+
+
+@pytest.mark.parametrize("mismatch", ("registration_hash", "journal_binding", "wrong_package", "wrong_journal_path"))
+def test_goal38_queue_mismatch_falls_back_to_registered_static_package(tmp_path, mismatch):
+    root, execution, journal = goal38_queue_case(tmp_path)
+    queue = execution["native_dispatch_queue"]
+    state = {"schema": "goal38_sequential_native_execution_v1", "registration": queue["registration"],
+             "active_task": "3class", "active_preparation": execution["native_preparations"]["3class"]}
+    if mismatch == "registration_hash":
+        queue["registration"] = dict(queue["registration"], sha256="0" * 64)
+    elif mismatch == "journal_binding":
+        state["registration"] = dict(queue["registration"], sha256="0" * 64)
+    elif mismatch == "wrong_package":
+        state["active_preparation"] = execution["native_preparations"]["4class"]
+    elif mismatch == "wrong_journal_path":
+        journal = journal.with_name("other.json")
+        queue["journal_path"] = str(journal)
+    portal.write_json(journal, state)
+    assert portal._goal38_active_preparation(root, execution) == (execution["active_native_preparation"], None)
+
+
+
+
 def test_manual_refresh_requests_coalesce_and_obey_cooldown(monkeypatch):
     seconds = [100.]
     monkeypatch.setattr(portal.time, "monotonic", lambda: seconds[0])

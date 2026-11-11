@@ -5,6 +5,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import datetime, timezone
+from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import math
@@ -135,6 +136,61 @@ def public_snapshot(value, quotas, cli_statuses, now=None):
                 stage=_text(value.get("active_goal_stage"), 1200), accounts=list(accounts.values()), local=local)
 
 
+def _goal38_active_preparation(root, execution):
+    fallback = execution.get("active_native_preparation"), None
+    queue = execution.get("native_dispatch_queue")
+    if not isinstance(queue, dict):
+        return fallback
+    registration = queue.get("registration")
+    if not isinstance(registration, dict):
+        return fallback
+    registration_path = dashboard.managed(registration.get("path"), root)
+    journal_path = dashboard.managed(queue.get("journal_path"), root)
+    if registration_path is None or journal_path is None:
+        return fallback
+    try:
+        payload = registration_path.read_bytes()
+        if sha256(payload).hexdigest() != registration.get("sha256"):
+            return fallback
+        plan = json.loads(payload)
+    except (OSError, ValueError):
+        return fallback
+    if not isinstance(plan, dict):
+        return fallback
+    output = dashboard.managed(plan.get("output"), root)
+    packages = plan.get("packages")
+    order = ["4class", "3class"]
+    if (plan.get("schema") != "goal38_sequential_native_registration_v1"
+            or not execution.get("goal") or plan.get("goal") != execution["goal"]
+            or plan.get("order") != order or queue.get("order") != order
+            or not isinstance(packages, dict) or set(packages) != set(order)
+            or packages != execution.get("native_preparations")
+            or output is None or journal_path != output / "queue.json"):
+        return fallback
+    journal = dashboard.read_json(journal_path)
+    if (not isinstance(journal, dict) or journal.get("schema") != "goal38_sequential_native_execution_v1"
+            or journal.get("registration") != registration or journal.get("active_task") not in order):
+        return fallback
+    task = journal["active_task"]
+    active = packages[task]
+    if not isinstance(active, dict) or journal.get("active_preparation", active) != active:
+        return fallback
+    path = dashboard.managed(active.get("path"), root)
+    if path is None:
+        return fallback
+    try:
+        payload = path.read_bytes()
+        if sha256(payload).hexdigest() != active.get("sha256"):
+            return fallback
+        preparation = json.loads(payload)
+    except (OSError, ValueError):
+        return fallback
+    if (not isinstance(preparation, dict) or preparation.get("schema") != "goal38_descriptive_native_preparation_v1"
+            or preparation.get("task") != task):
+        return fallback
+    return active, task
+
+
 class SnapshotReader:
     def __init__(self, root, round_id, cache):
         self.root = Path(root)
@@ -155,7 +211,8 @@ class SnapshotReader:
         active_goal38 = (pointer.get("revision") == 38
                          and goal38.get("schema") == "goal38_full_corpus_prototype_execution_v1"
                          and pointer.get("goal") == goal38.get("goal"))
-        active_prototype = goal38.get("active_native_preparation") if active_goal38 else None
+        active_prototype, prototype_task = (_goal38_active_preparation(self.root, goal38) if active_goal38
+                                            else (None, None))
         if active_goal38 and not active_prototype:
             value = dict(active_goal_stage=goal38.get("portal_stage"), updated_at=goal38.get("updated_at"),
                          portal_local=goal38.get("portal_local_rows", []))
@@ -247,7 +304,10 @@ class SnapshotReader:
                     measured_at=execution.get("updated_at"))]
         if active_goal38:
             value["active_goal_stage"] = goal38.get("portal_stage")
-            value["portal_local"] = goal38.get("portal_local_rows", [])
+            value["portal_local"] = [
+                row for row in goal38.get("portal_local_rows", [])
+                if not (row.get("task") == prototype_task and row.get("status") == "PREPARED_NOT_SUBMITTED")
+            ]
             if prototype_state:
                 controller = dashboard.read_json(prototype_state.with_name("descriptive_native_controller.json"))
                 if (controller.get("schema") == "goal38_descriptive_native_controller_v1"
