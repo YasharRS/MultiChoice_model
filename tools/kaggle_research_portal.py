@@ -115,7 +115,7 @@ def public_snapshot(value, quotas, cli_statuses, now=None):
         logs = row.get("all_lines") or row.get("lines") or []
         job = dict(id=_text(row.get("job"), 160), ref=ref, version=version,
                    status=status, checked_at=_stamp(row.get("checked_at")),
-                   source="Kaggle CLI + exact-version API" if version else "local preparation",
+                   source=_text(row.get("source_label") or ("Kaggle CLI + exact-version API" if version else "local preparation")),
                    url="https://www.kaggle.com/code/" + ref if ref and version else None,
                    phase=_text(row.get("progress", {}).get("phase")),
                    stage=_text(row.get("stage_line") or row.get("role"), 850),
@@ -149,6 +149,23 @@ class SnapshotReader:
 
     def __call__(self):
         from tools.kaggle_portal_cli import read_status, read_quota
+
+        goal38 = dashboard.read_json(self.root / "research/GOAL38_EXECUTION_20261111.json")
+        pointer = dashboard.read_json(self.root / "research/CURRENT_HUMAN_FIT_GOAL.json")
+        if (pointer.get("revision") == 38 and goal38.get("schema") == "goal38_full_corpus_prototype_execution_v1"
+                and pointer.get("goal") == goal38.get("goal") and not goal38.get("active_native_preparation")):
+            value = dict(active_goal_stage=goal38.get("portal_stage"), updated_at=goal38.get("updated_at"),
+                         portal_local=goal38.get("portal_local_rows", []))
+            launch = dashboard.read_json(Path(goal38["old_K4_pilot"]["path"]))
+            controller = dashboard.read_json(Path(goal38["old_K4_artifact_controller"]["path"]))
+            if controller.get("exact_status") == "COMPLETE" and launch.get("ref") == controller.get("ref"):
+                bank = dashboard.read_json(Path(goal38.get("previous_pilot_native_bank", {}).get("path", "")))
+                value["rows"] = [dict(account="ibrainbytes", job="wang-g37-k4b", version=1, status="COMPLETE",
+                                      job_spec=dict(kernel_slug=launch["ref"]), checked_at=controller.get("updated_at"),
+                                      source_label="Archived exact-version API",
+                                      stage_line="پایلوت قبلی چهارکلاسه · خروجی ذخیره و مقایسه شد",
+                                      artifact_details=dict(verified_files=bank.get("published_files_rehashed")))]
+            return public_snapshot(value, self.quotas, {})
 
         execution = dashboard.read_json(self.root / "research/GOAL37_EXECUTION_20261111.json")
         goal37 = execution.get("schema") == "goal37_reproducible_fitting_execution_v1"

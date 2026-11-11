@@ -1569,3 +1569,8 @@ tools/linear_lbfgsb_checkpoint.py -text whitespace=blank-at-eol,-blank-at-eof,sp
 # Preserve the exact source bytes in the K4 constrained connector capsule.
 behavioral/research/constrained_brier_native_gpu.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 bridge/constrained_brier_capsule.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Goal38 descriptive registrations bind exact source and goal bytes.
+tools/*goal38*.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+research/GOAL38*.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+research/HUMAN_FIT_GOAL_20261111_v38* -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol

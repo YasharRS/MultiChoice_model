@@ -1,0 +1,153 @@
+{
+  "schema": "full_corpus_prototype_then_pooled_validation_goal_v38",
+  "revision": 38,
+  "recorded_at": "2026-11-11T05:58:22.767789+00:00",
+  "date_tehran": "2026-11-11",
+  "status": "active_unachieved",
+  "title": "Fast full-corpus human-behavior reconstruction before Goal37 validation",
+  "previous_goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+    "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+  },
+  "previous_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_EXECUTION_20261111.json",
+    "sha256": "a4d58079c6dbfe39aa3d952107307dc867f208f3839b7ce4662070410a207e97"
+  },
+  "readable_definition": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v38_FA.txt",
+    "sha256": "3dc4779f0e50e14890a8e87fe9547fc7eacbafbd01d7829ef1a56892c88b7f92"
+  },
+  "original_data": {
+    "observations": 25200,
+    "participants_per_task": 20,
+    "noisy_stimuli": {
+      "3class": 540,
+      "4class": 720
+    },
+    "original_data_unchanged": true,
+    "primary": [
+      "response distributions and accuracy",
+      "arithmetic meanDT",
+      "arithmetic meanRT",
+      "arithmetic meanconfidence"
+    ],
+    "primary_strata": "true class x noise",
+    "secondary": [
+      "psychometric and confidence noise slopes",
+      "correct/error conditional confidence",
+      "image-level response patterns",
+      "time/confidence distributions",
+      "confidence-time/image associations",
+      "ties/timeouts and class bias"
+    ]
+  },
+  "original_protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "protected_best": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
+    "sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d"
+  },
+  "native_contract": {
+    "neurons_per_circuit": 2000,
+    "independent_circuits_per_device": 20,
+    "dt_ms": 0.1,
+    "integrator": "Euler",
+    "dtype": "float64",
+    "NMDA_delay_refractory_and_replica_isolation_required": true,
+    "zero_evidence_zero_extra_sensory": true,
+    "raw_nonnegative_evidence_to_Poisson_Hz": true,
+    "no_classifier_probability_input": true,
+    "no_image_noise_normalization": true
+  },
+  "storage_policy": {
+    "authorization": "User explicitly authorizes private Kaggle dataset archives to manage disk on all available accounts.",
+    "priority": "Reuse and freshly verify existing private archives before uploading duplicates.",
+    "verification": [
+      "Exact private dataset/ref/version",
+      "Complete file inventory",
+      "Fresh full-stream byte count and SHA256",
+      "Current dependency exclusion and local path containment",
+      "Durable local index and reproducible restore command"
+    ],
+    "eviction": "Only the exact independently verified inactive payloads may be removed locally. Current human data, active code, inputs, optimizer state and checkpoints remain available.",
+    "reserve_bytes": 536870912,
+    "source_or_output_sharing": "Private datasets only, isolated existing authentication, no raw human observation upload."
+  },
+  "priorities": [
+    {
+      "priority": 1,
+      "id": "fast_full_corpus_prototype",
+      "required_observations": 25200,
+      "participants_per_task": 20,
+      "noisy_stimuli": {
+        "3class": 540,
+        "4class": 720
+      },
+      "regime": "descriptive_full_corpus_no_held_claim",
+      "purpose": "Fit response probabilities and condition means in both tasks from the same original observed cohort.",
+      "shared_connector": "One task-specific matrix, shared across all images and time bins; per-image observed fractions are targets.",
+      "starting_connectors": "Start from exact K3 protected 9506/t11 and K4 protected W0 when independently verified; keep original frozen checkpoint, features, clock and static native gain scaling.",
+      "initial_CPU_fit": "One registered regularized constrained Gauss-Newton half step per task. Exact human Brier plus ridge must improve, clean visual Brier nonworsening relative to own starting head, zero and Hz guards. Review independently.",
+      "actual_native": "Paired full Wang with fixed circuit for head transfer, then measured noise-aware BO of small input/competition block with fixed head; use archived exact baselines, not as new candidate paths. Expand parameter set only when evidence supports it.",
+      "observation": "Matched task-wise DT/RT/confidence calibration; report separate class/noise means and categorical losses, including bias/ties/timeout.",
+      "rapid_diagnostic": "Run one bounded image-specific relative rate correction on preregistered balanced support. Same physical simulator and raw Hz. Never promote image-index lookup as shared connector.",
+      "acceptance": "Report all metrics and support against the matched full-corpus native incumbent, simple readout and no-image controls. Flag endpoints outside original human-human margins. A lower joint score alone is insufficient."
+    },
+    {
+      "priority": 2,
+      "id": "complete_existing_K4_pilot",
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K4_CONSTRAINED_NATIVE_LAUNCH_20261111.json",
+        "sha256": "e531706d68787aae133666dd1105bb33767cbf7069e33c16ee062aaefc5399c1"
+      },
+      "rule": "Already-submitted exact v1 independently collect and score on original source_0 ownTRAIN pilot only. No resubmission or transfer from full-corpus fit."
+    },
+    {
+      "priority": 3,
+      "id": "resume_goal37_validation",
+      "original_goal": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+        "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+      },
+      "original_execution": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_EXECUTION_20261111.json",
+        "sha256": "a4d58079c6dbfe39aa3d952107307dc867f208f3839b7ce4662070410a207e97"
+      },
+      "rule": "Keep original five source and five subject folds, fixed original TRAIN margins, failure-directed K3 and K4 work, separate choice/DT/RT/accuracy/confidence, fair controls and original final single-identity full-coverage R10 for each task."
+    }
+  ],
+  "isolation": {
+    "regimes": [
+      "full_corpus_descriptive",
+      "original_protocol_01_ownTRAIN_and_held"
+    ],
+    "transfer_full_corpus_parameters_into_held_validation": false,
+    "prior_reports_and_models_immutable": true,
+    "raw_human_rows_local": true,
+    "private_GPU_sources_only": true
+  },
+  "accounts": {
+    "K3": [
+      "yasharrs",
+      "yshahir",
+      "aahm18766"
+    ],
+    "K4": [
+      "yasharrshahir/personal",
+      "ibrainbytes",
+      "barekati77"
+    ],
+    "policy": "Dynamic queue on live verified quota, storage and active runs. Parallel independent qualified work; multiple jobs per account only where the platform accepts and it helps throughput. Do not assume simultaneous executions. No duplicate submissions."
+  },
+  "efficiency": {
+    "max_local_single_thread_fit_workers": 2,
+    "paired_random_streams": true,
+    "reuse_exact_caches": true,
+    "charge_failed_attempts": true,
+    "retry_only_cause_verified_technical_failure": true,
+    "latest_portal": "http://127.0.0.1:8767/?view=live"
+  },
+  "final_acceptance": "Both useful full-corpus descriptive prototypes plus completion and audit of original Goal37 validation contracts."
+}
