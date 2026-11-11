@@ -1,0 +1,103 @@
+{
+  "schema": "goal37_k4_readout_bound_review_seal_v1",
+  "recorded_at": "2026-11-11T02:45:29.959440+00:00",
+  "status": "verified_fixed_20Hz_readout_family_cannot_reach_choice_margin",
+  "task": "4class",
+  "omission_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_paired_R3_omission_bound_plan_01.json",
+    "sha256": "8847e509836920f2d96da54e39c360a805207db051e086135946e0f71447fefe"
+  },
+  "reachability_plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K4_READOUT_REACHABILITY_20261111.json",
+    "sha256": "cdaa897497eb3dc1cadacd682fb1d2dc142e5d65f7b12653a9cd3a7be466fe05"
+  },
+  "omission_producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_goal37_k4_omission_bound.py",
+    "sha256": "244dc1a4619c9529515c6f7787ef178262f118d8349c8af2771838907954ebef"
+  },
+  "reachability_producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_goal37_k4_readout_reachability.py",
+    "sha256": "1a550a9ce67a6615efbf0090786cc78beed489a3add867bf2b787a7af7f8d665"
+  },
+  "bound_producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\score_goal37_k4_readout_bounds.py",
+    "sha256": "10863e102d364ff2b79a530d2b227c993591bc9dc05442a9ab6b32f3f794a5db"
+  },
+  "omission_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_paired_R3_omission_bound_01.json",
+    "sha256": "0953d12273ddffe15b2af4c64f56682f1daf30750006fd384c5c371ac4a80f59"
+  },
+  "reachability_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_paired_R3_readout_reachability_01.json",
+    "sha256": "15eccbbc6b68f43a164b26fcabeb30fabef1d25123432c9e0ecdb75c20eb012c"
+  },
+  "bound_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_paired_R3_readout_oracle_bound_01.json",
+    "sha256": "530fe61fc8830b2e81b24cc1da037f73d5e175e9a1e5b5f2d56055b50d1bf638"
+  },
+  "independent_omission_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_paired_R3_omission_bound_independent_01.json",
+    "sha256": "42e36bcb041fc97e0783227d885550e15562e1af9fa0f069f3f109cf9cacea8e"
+  },
+  "independent_raw_reachability_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_paired_R3_readout_reachability_review_01.json",
+    "sha256": "97f2230db97db3bcd6487482091395df52056f289e9849b55d5208ddf9d34fbb"
+  },
+  "independent_exact_and_relaxed_bound_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_paired_R3_readout_oracle_independent_01.json",
+    "sha256": "3de594d4a51f60aa958f95b7718af725b5d5617fe73a00fdbd2e63d8ed16ec35"
+  },
+  "previous_goal_cost_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K3_ARCHIVED_GAIN_HULL_REVIEW_20261111.json",
+    "sha256": "aea1b75e15d2582823828861afc20a1b0846908bc7b860fcb05f51bad48bffc4"
+  },
+  "original_source_context": "source_0",
+  "actual_paired_paths": 3360,
+  "native_batches": 216,
+  "rehashed_files": 436,
+  "original_human_TRAIN_rows": 11200,
+  "original_HH_margins": {
+    "choice_jsd": 0.02060268567679652,
+    "accuracy": 0.07506249999999996,
+    "DT": 0.14454913946823436,
+    "RT": 0.2758656762320607,
+    "C": 10.432085939412417
+  },
+  "forced_omissions_even_without_dwell": {
+    "a1": 5,
+    "a1p5": 4
+  },
+  "reference_omissions": 1,
+  "optimistic_a1p5_decision_preserving_bounds": {
+    "original_50ms_dwell": {
+      "minimum_accuracy_mae": 0.07574404761904761,
+      "minimum_accuracy_mae_exact": "509/6720",
+      "minimum_choice_JSD": 0.04654695732191891,
+      "can_reach_accuracy_margin": false,
+      "can_reach_choice_JSD_margin": false
+    },
+    "optimistic_no_dwell": {
+      "minimum_accuracy_mae": 0.07098214285714285,
+      "minimum_accuracy_mae_exact": "159/2240",
+      "minimum_choice_JSD": 0.044838484528763385,
+      "can_reach_accuracy_margin": true,
+      "can_reach_choice_JSD_margin": false
+    }
+  },
+  "broadest_relaxed_choice_JSD_lower_bound": 0.040073818666695994,
+  "a1p5_min_ordinary_correctness_changes_under_omission_only_best_case": 36,
+  "actual_CPU_seconds": {
+    "omission_producer": 2.34375,
+    "omission_independent": 1.890625,
+    "reachability_producer": 13.84375,
+    "reachability_independent": 11.890625,
+    "bound_producer": 0.28125,
+    "bound_independent": 0.3125
+  },
+  "scope": "Existing a1/a1.5 source_0 TRAIN paths, reachable unique leaders above 20 Hz. Optimistic bounds are not causal readouts or altered observations. No general exclusion of lower thresholds, other evidence, different circuits or all possible readouts.",
+  "outer_held_outcomes_scored": false,
+  "new_native_paths": 0,
+  "protected_fits_retained": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

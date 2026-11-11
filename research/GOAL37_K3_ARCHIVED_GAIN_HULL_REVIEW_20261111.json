@@ -1,0 +1,97 @@
+{
+  "schema": "goal37_k3_archived_gain_hull_review_seal_v1",
+  "recorded_at": "2026-11-11T02:43:53.815608+00:00",
+  "status": "verified_archived_gain_mixture_exclusion",
+  "plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K3_ARCHIVED_GAIN_HULL_20261111.json",
+    "sha256": "1934b5ab3a7ec8cf72b38838f367e035f80985e679ded3bf0e4cc2201c311b65"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_goal37_gain_hull.py",
+    "sha256": "ae90360c57762531a4a3778cca77ee45bb41bfdaaffc8b241b6fc3ae9d320cea"
+  },
+  "result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_archived_gain_hull_01.json",
+    "sha256": "893dc53383722c01c3067cc2b3e5e9a03442d84bddb483310c69f7d6e5e6ce45"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_archived_gain_hull_independent_01.json",
+    "sha256": "70dcd8ab6467f570ef483fd8f5e3264cc2a65c98b8ddda323bd8d1fb13c5d27b"
+  },
+  "reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_goal37_k3_archived_gain_hull.py",
+    "sha256": "a261b4a84077029594ac855c5db0b0b64de2e1f297d17f44c747bbd66ee8e45b"
+  },
+  "previous_goal_cost_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K3_RESIDUAL_INFORMATION_REVIEW_20261111.json",
+    "sha256": "9797635544ecda1a9e0c067348ee0b45ab95c2847b25ea6466572e529d19283f"
+  },
+  "task": "3class",
+  "original_source_context": "source_0",
+  "historical_head_sha256": "80dac5c591ea3201765031cd3f090da826952cc6c764b9999ab938924a483405",
+  "arm_gain_factors": [
+    1.0,
+    0.5,
+    1.25,
+    2.0
+  ],
+  "checked_full_native_paths": 5040,
+  "scopes": {
+    "full_420": {
+      "limiting_choice_column": 2,
+      "signed_bias": "263/6300",
+      "native_paths_per_arm": 1260,
+      "human_rows": 8400,
+      "coefficients": [
+        -7,
+        13,
+        9
+      ],
+      "reference_choice_loss": 1.5050885656946997
+    },
+    "complement_270": {
+      "limiting_choice_column": 1,
+      "signed_bias": "-197/4050",
+      "native_paths_per_arm": 810,
+      "human_rows": 5400,
+      "coefficients": [
+        40,
+        2,
+        -1
+      ],
+      "reference_choice_loss": 2.4224829415746543
+    }
+  },
+  "certified_lower_worst_ratio": 0.9999999989588756,
+  "best_feasible_worst_ratio": 1.0,
+  "independent_bias_and_continuity_bound": {
+    "eliminated_integer_coefficients": [
+      353,
+      31
+    ],
+    "nonreference_mass_bound": 1.8305949008498584e-10,
+    "nonreference_mass_bound_exact": "3231/17650000000000",
+    "JSD_improvement_bound_bits": 6.643167281488997e-09,
+    "absolute_choice_loss_improvement_bound": 2.1475509267339118e-07,
+    "relative_choice_loss_improvement_bounds": {
+      "full_420": 1.4268601700144286e-07,
+      "complement_270": 8.865081730309184e-08
+    }
+  },
+  "previous_original_required_relative_gain": 0.05,
+  "preserved_fixed_20261104_gain_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\LOG_GAIN_CONFIRMATION_RESULT_20261104_v30.json",
+    "sha256": "9e877ba87d44cbb2a99c00628c11fa0deaf6d4fc15e7103c5d608a7dc75c4693"
+  },
+  "actual_CPU_seconds": {
+    "producer": 1.265625,
+    "independent_raw": 0.5625,
+    "independent_review": 0.59375
+  },
+  "scope": "A shared mixture of four historical 80dac gain marginals under the original simultaneous full/complement guards. No exclusion of a different head, new gain, or stimulus-dependent intervention.",
+  "outer_held_outcomes_scored": false,
+  "new_native_paths": 0,
+  "protected_fits_retained": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

@@ -170,3 +170,19 @@ softmax فقط در آموزش استفاده می‌شود. ارزیابی با
 python -B -m tools.screen_goal37_k3_residual_information inspect --plan research/GOAL37_K3_RESIDUAL_INFORMATION_20261111.json --sha256 42f15f24cf89a3af61c0d5d0da45a0bf503127f487fd3114046a4b7467ad39c8
 
 کلاس واقعی و سطح نویز فقط برای کنترل آماری به کار می‌روند. وزن 9506 قبلاً روی کل source_0 TRAIN آموزش دیده و این مقایسه به همان اتصال مشروط است. احتمال‌های تشخیصی به ونگ وارد نمی‌شوند.
+
+۱۴. بررسی حدود بهبود با اجراهای ذخیره‌شده
+
+سه‌کلاسه. audit_goal37_gain_hull با بانک R3 ثبت‌شدهٔ قدیمی 80dac اجرا می‌شود. همان بردار وزن سراسری باید هر دو مجموعهٔ full_420 و complement_270 را با پنج شرط اصلی بگذراند. بازبینی مستقل از شمارش خام، کران تحلیلی را محاسبه می‌کند.
+
+python -B -m tools.audit_goal37_gain_hull --plan research/GOAL37_K3_ARCHIVED_GAIN_HULL_20261111.json --sha256 PLAN_SHA256 --output NEW_HULL_REPORT.json
+python -B -m tools.review_goal37_k3_archived_gain_hull --report VERIFIED_HULL_REPORT.json --plan-sha256 PLAN_SHA256 --output NEW_REVIEW.json
+
+چهارکلاسه. audit_goal37_k4_omission_bound دادهٔ تجمعی TRAIN را برای بررسی فرضی پاسخ‌های حذف‌شده با همان ۱۶۸۰ مسیر برای هر بازو به کار می‌برد. audit_goal37_k4_readout_reachability تمام ۳۳۶۰ مسیر واقعی a1 و a1.5 را از فایل‌های شمارش اسپایک بازخوانی می‌کند. score_goal37_k4_readout_bounds کران جداگانهٔ خطای دقت و توزیع انتخاب را به دست می‌آورد.
+
+python -B -m tools.audit_goal37_k4_omission_bound prepare --plan NEW_PLAN.json --output NEW_REPORT.json
+python -B -m tools.audit_goal37_k4_omission_bound audit --plan VERIFIED_OMISSION_PLAN.json --sha256 OMISSION_PLAN_SHA256
+python -B -m tools.audit_goal37_k4_readout_reachability --plan research/GOAL37_K4_READOUT_REACHABILITY_20261111.json --sha256 REACH_PLAN_SHA256 --output NEW_REACH_REPORT.json
+python -B -m tools.score_goal37_k4_readout_bounds --reachability VERIFIED_REACH_REPORT.json --reachability-sha256 REACH_REPORT_SHA256 --omission VERIFIED_OMISSION_REPORT.json --omission-sha256 OMISSION_REPORT_SHA256 --output NEW_BOUND_REPORT.json
+
+این کران‌ها به مدل‌ها، شرایط و مسیرهای ذخیره‌شده محدودند. در آزمون کران، برای هر مسیر می‌توان بهترین انتخاب قابل‌دسترسی را مستقل از مسیرهای دیگر انتخاب کرد. خروجی این محاسبه یک قاعدهٔ تصمیم علّی نیست و جایگزین پاسخ واقعی ونگ نمی‌شود.

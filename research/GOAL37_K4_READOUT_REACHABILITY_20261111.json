@@ -1,0 +1,47 @@
+{
+  "schema": "goal37_k4_readout_reachability_plan_v1",
+  "status": "registered_before_full_trace_replay",
+  "recorded_at": "2026-11-11T02:38:59.311723+00:00",
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_goal37_k4_readout_reachability.py",
+    "sha256": "1a550a9ce67a6615efbf0090786cc78beed489a3add867bf2b787a7af7f8d665"
+  },
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+    "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K3_RESIDUAL_INFORMATION_REVIEW_20261111.json",
+    "sha256": "9797635544ecda1a9e0c067348ee0b45ab95c2847b25ea6466572e529d19283f"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "prior_omission_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL35_K4_REPEAT_AND_OMISSION_REVIEW_20261105.json",
+    "sha256": "37877e54d1b13931560f3bf848cbc31bd9e211d61e9f68414ecfb0b18170ef9a"
+  },
+  "paired_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal34-incumbent-repeat-compare-20261105t091334z\\paired_R3_choice_review_01\\comparison.json",
+    "sha256": "bf1b396a19f2a4e64845e48125e67e54f46c5c0b67af895f1f38121113510d54"
+  },
+  "arms": [
+    "a1",
+    "a1p5"
+  ],
+  "policy": {
+    "rule": "gated_sustained_same_winner",
+    "threshold_hz": 20.0,
+    "margin_hz": 0.0,
+    "dwell_ms": 50.0,
+    "gate_fraction": 0.0
+  },
+  "primary": "For every actual paired R3 ownTRAIN path, determine all populations that could satisfy the exact original 20 Hz strict winner and 50 ms dwell rule somewhere on its post-onset trajectory.",
+  "secondary": "Drop dwell only to form an even more optimistic reachability bound, not to select a replacement readout.",
+  "scope": "3360 saved full 2000-neuron paths across two arms, 560 original source_0 TRAIN images and three actual repeats each. Flexible retiming oracle permits independently chosen eligible ticks; not a causal decision policy.",
+  "raw_human_rows_opened": false,
+  "outer_held_outcomes_scored": false,
+  "new_native_paths": 0,
+  "goal_complete": false
+}
