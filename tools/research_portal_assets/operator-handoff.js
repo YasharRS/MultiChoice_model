@@ -84,6 +84,18 @@ function badge(row) {
     return item;
 }
 
+function manualCudaProof(pack, row) {
+    const proof = pack.cuda_proof;
+    if (row?.last_check !== "verified" || row.kaggle_status !== "COMPLETE" || row.ref !== pack.ref
+        || !Number.isSafeInteger(proof?.version) || proof.version < 1 || proof.version !== row.version
+        || typeof proof.sha256 !== "string" || !/^[0-9a-f]{64}$/i.test(proof.sha256)
+        || !Array.isArray(proof.devices) || !proof.devices.length
+        || !proof.devices.every(device => typeof device === "string" && device.trim())) return null;
+    const result = node("p", `خروجی CUDA نسخهٔ ${proof.version} تأیید شد · `, "note");
+    result.append(node("bdi", proof.devices.join(", ")));
+    return result;
+}
+
 function renderPackages() {
     packageList.replaceChildren(...packages.map(pack => {
         const card = node("div", null, "package");
@@ -106,6 +118,8 @@ function renderPackages() {
         });
         actions.append(download, fill);
         card.append(top, actions);
+        const proof = manualCudaProof(pack, current);
+        if (proof) card.append(proof);
         return card;
     }));
 }
