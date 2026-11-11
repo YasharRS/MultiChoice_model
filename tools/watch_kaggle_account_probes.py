@@ -27,6 +27,61 @@ COLORS = {"QUEUED": "yellow", "RUNNING": "cyan", "COMPLETE": "green",
           "ERROR": "red", "READ_ERROR": "yellow", "CANCEL_ACKNOWLEDGED": "dim"}
 
 
+def read_probe(job, saved, state_path):
+    if type(saved.get("version_number")) is not int or saved["version_number"] != 1:
+        raise ValueError("Expected the submitted exact Version 1")
+    try:
+        row = poll_one(job, saved, lines=100)
+    except Exception as exc:
+        row = dict(status="READ_ERROR", error=dict(message=safe_message(exc)),
+                   url="https://www.kaggle.com/code/" + job["kernel_slug"])
+    lines = row.get("all_lines", row.get("lines", []))
+    retained = state_path.parent / "outputs" / job["job"] / "kernel.log"
+    if retained.is_file() and retained.stat().st_size < 2 * 1024**2:
+        try:
+            lines = [*_event_lines(json.loads(retained.read_text(encoding="utf-8"))), *lines]
+        except (OSError, ValueError, TypeError):
+            pass
+    report, gpu, stage = None, None, "Waiting for worker logs"
+    for line in lines:
+        if line.startswith("GPU_ACCOUNT_PROBE compiling"):
+            stage = "Compiling CUDA float64 kernel"
+        elif line.startswith("GPU_ACCOUNT_PROBE measuring"):
+            stage = "Computing on actual CUDA devices"
+        for prefix in ("WANG_GPU ", "GPU_ACCOUNT_PROBE_FINISHED "):
+            if not line.startswith(prefix):
+                continue
+            try:
+                value = json.loads(line[len(prefix):])
+                if not isinstance(value, dict):
+                    continue
+                if prefix == "WANG_GPU ":
+                    if (value.get("ref") == job["kernel_slug"]
+                            and type(value.get("version_number")) is int
+                            and value["version_number"] == 1
+                            and (gpu is None or value.get("measured_at", "") >= gpu.get("measured_at", ""))):
+                        gpu = value
+                elif (value.get("ref") == job["kernel_slug"]
+                      and type(value.get("version")) is int and value["version"] == 1):
+                    report = value
+            except (ValueError, TypeError):
+                pass
+    if row["status"] == "QUEUED":
+        stage = "Waiting in Kaggle queue"
+    elif report:
+        stage = ("CUDA + float64 PASSED" if report.get("status") == "passed"
+                 else safe_message(report.get("error", "CUDA qualification failed"), 180))
+    elif row["status"] == "ERROR":
+        stage = row.get("failure_message") or "Run failed; waiting for published error"
+    elif row["status"] == "READ_ERROR":
+        stage = row.get("error", {}).get("message", "Status read unavailable")
+    return dict(account=job["account"], ref=job["kernel_slug"], version=1,
+                status=row["status"], stage=stage, gpu=gpu, report=report,
+                submitted_at=saved.get("submitted_at"), checked_at=row.get("checked_at"),
+                url=row["url"], all_lines=lines)
+
+
+
 def snapshot(jobs_path, state_path):
     manifest = json.loads(jobs_path.read_text(encoding="utf-8-sig"))
     state = json.loads(state_path.read_text(encoding="utf-8-sig"))
@@ -38,58 +93,12 @@ def snapshot(jobs_path, state_path):
     jobs = manifest["jobs"]
 
     def one(job):
-        saved = state["jobs"][job["job"]]
-        if type(saved.get("version_number")) is not int or saved["version_number"] != 1:
-            raise ValueError("Expected the submitted exact Version 1")
-        try:
-            row = poll_one(job, saved, lines=100)
-        except Exception as exc:
-            row = dict(status="READ_ERROR", error=dict(message=safe_message(exc)),
-                       url="https://www.kaggle.com/code/" + job["kernel_slug"])
-        lines = row.get("all_lines", row.get("lines", []))
-        retained = state_path.parent / "outputs" / job["job"] / "kernel.log"
-        if retained.is_file() and retained.stat().st_size < 2 * 1024**2:
-            try:
-                lines = [*_event_lines(json.loads(retained.read_text(encoding="utf-8"))), *lines]
-            except (OSError, ValueError, TypeError):
-                pass
-        report, gpu, stage = None, None, "Waiting for worker logs"
-        for line in lines:
-            if line.startswith("GPU_ACCOUNT_PROBE compiling"):
-                stage = "Compiling CUDA float64 kernel"
-            elif line.startswith("GPU_ACCOUNT_PROBE measuring"):
-                stage = "Computing on actual CUDA devices"
-            for prefix in ("WANG_GPU ", "GPU_ACCOUNT_PROBE_FINISHED "):
-                if not line.startswith(prefix):
-                    continue
-                try:
-                    value = json.loads(line[len(prefix):])
-                    if not isinstance(value, dict):
-                        continue
-                    if prefix == "WANG_GPU ":
-                        if (value.get("ref") == job["kernel_slug"]
-                                and type(value.get("version_number")) is int
-                                and value["version_number"] == 1
-                                and (gpu is None or value.get("measured_at", "") >= gpu.get("measured_at", ""))):
-                            gpu = value
-                    elif (value.get("ref") == job["kernel_slug"]
-                          and type(value.get("version")) is int and value["version"] == 1):
-                        report = value
-                except (ValueError, TypeError):
-                    pass
-        if row["status"] == "QUEUED":
-            stage = "Waiting in Kaggle queue"
-        elif report:
-            stage = ("CUDA + float64 PASSED" if report.get("status") == "passed"
-                     else safe_message(report.get("error", "CUDA qualification failed"), 180))
-        elif row["status"] == "ERROR":
-            stage = row.get("failure_message") or "Run failed; waiting for published error"
-        elif row["status"] == "READ_ERROR":
-            stage = row.get("error", {}).get("message", "Status read unavailable")
-        return dict(account=job["account"], ref=job["kernel_slug"], version=1,
-                    status=row["status"], stage=stage, gpu=gpu, report=report,
-                    submitted_at=saved.get("submitted_at"), checked_at=row.get("checked_at"),
-                    url=row["url"])
+        saved = state["jobs"].get(job["job"], {})
+        if not saved.get("version_number"):
+            return dict(account=job["account"], ref=job["kernel_slug"], version=None,
+                        status="NOT_SUBMITTED", stage="Prepared; no submitted version", gpu=None, report=None,
+                        url="https://www.kaggle.com/code/" + job["kernel_slug"], checked_at=None)
+        return read_probe(job, saved, state_path)
 
     with ThreadPoolExecutor(max_workers=parallel_workers(len(jobs))) as pool:
         rows = list(pool.map(one, jobs))

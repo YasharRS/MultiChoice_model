@@ -106,10 +106,16 @@ compute windows in that short test are an observation, not a concurrency cap.
 python -X utf8 -m tools.watch_kaggle_vision --jobs JOBS --state STATE --interval 10
 ```
 
-The portal's account execution page reads the same local qualification registry.
+Use `http://127.0.0.1:8767/?view=live` for the browser monitor. It follows the newest
+submitted batch and other active jobs automatically, showing every assigned
+account, exact-version status, worker progress, logs and GPU measurements.
 Queue status, running notebook status and measured GPU activity are separate.
-The optional owner-delegation/OAuth tools remain available in a collapsed section
-for external collaborators; they are not the default path for registered accounts.
+Completed samples are historical. Old account-page bookmarks redirect to this
+view; manual upload, receipt and OAuth panels are no longer served.
+Kagitch provides the isolated profiles/credential storage. Submission, exact
+version status, log streams and the parallel monitor use the official Kaggle SDK.
+The official Kaggle CLI supplies supplementary status/quota reads in older
+research views. Monitoring never switches the shared active Kaggle account.
 
 The matched connector/input pilot uses `tools/build_coupling_readout_bank.py`,
 `tools/fit_coupling_humans.py`, `tools/review_coupling_humans.py` and

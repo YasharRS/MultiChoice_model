@@ -341,9 +341,21 @@ def test_failed_refresh_keeps_previous_status_and_sanitizes_error():
     assert state.snapshot()["accounts"] == good["accounts"]
 
 
+def test_polling_interval_includes_time_spent_reading_kaggle(monkeypatch):
+    state = portal.PortalState(lambda: {}, interval=15)
+    waits = []
+    state._stop = SimpleNamespace(is_set=lambda: bool(waits))
+    state._wake = SimpleNamespace(wait=lambda duration: waits.append(duration))
+    state.refresh_once = lambda: True
+    ticks = iter((100., 104.))
+    monkeypatch.setattr(portal.time, "monotonic", lambda: next(ticks))
+    state._run()
+    assert waits == [11.]
+
+
 def handler_response(tmp_path, path, *, method="GET", origin=None,
                      site=None, host="127.0.0.1:8766", state=None, receipts=None, payload=None,
-                     oauth=None, smoke=None, cookie=None):
+                     oauth=None, smoke=None, cookie=None, execution_only=False):
     """Exercise routing and origin checks using buffers, with no socket."""
     handler = portal.PortalHandler.__new__(portal.PortalHandler)
     handler.path = path
@@ -362,7 +374,7 @@ def handler_response(tmp_path, path, *, method="GET", origin=None,
         handler.rfile = BytesIO(body)
     handler.server = SimpleNamespace(
         server_port=8766, static_root=tmp_path.resolve(),
-        portal_state=state or portal.PortalState(lambda: {}), operator_receipts=receipts,
+        portal_state=None if execution_only else (state or portal.PortalState(lambda: {})), operator_receipts=receipts,
         portal_oauth=oauth, oauth_smoke=smoke)
     handler.wfile = BytesIO()
     response = {"headers": {}}
@@ -459,10 +471,16 @@ def test_operator_routes_register_check_and_forget_exact_versions(tmp_path):
     assert calls == [("barekati77/example-smoke", 2)]
 
 
-def test_operator_assets_expose_only_download_packages(tmp_path):
-    for name in ("operator-handoff.html", "operator-handoff.js", "operator-smoke.json", "operator-smoke-yshahir.zip"):
+def test_removed_manual_assets_are_not_served_and_old_page_redirects(tmp_path):
+    for name in ("operator-handoff.js", "operator-smoke.json", "operator-smoke-yshahir.zip"):
         (tmp_path / name).write_bytes(b"artifact")
-        assert handler_response(tmp_path, "/" + name)["body"] == b"artifact"
+        assert handler_response(tmp_path, "/" + name)["code"] == 404
+    redirected = handler_response(tmp_path, "/operator-handoff.html")
+    assert redirected["code"] == 303
+    assert redirected["headers"]["location"] == "/?view=live"
+    old_port = handler_response(tmp_path, "/?view=live", execution_only=True)
+    assert old_port["code"] == 303
+    assert old_port["headers"]["location"] == "http://127.0.0.1:8767/?view=live"
     (tmp_path / "viewer-jobs.json").write_text("{}", encoding="utf-8")
     assert handler_response(tmp_path, "/viewer-jobs.json")["code"] == 404
 

@@ -183,6 +183,14 @@ three-account activity overlap are preserved in
 `research/KAGGLE_PARALLEL_GPU_VALIDATION_20261111.json`; these observations are
 not a platform concurrency limit.
 
+The browser monitor is `http://127.0.0.1:8767/?view=live`. Under the adopted
+registered-profile policy it discovers the newest submitted batch on each
+refresh and retains older active jobs across batches. All assigned accounts,
+including a failed backup, remain visible. Ended jobs show their last measurements
+and completed-batch results open automatically. Server polling is every 15 seconds
+on this workstation; the browser updates sample ages every second. The former
+8771 account-page port redirects here. It does not submit, retry or cancel jobs.
+
 `tools/collect_kaggle_vision_results.py --inputs OUTPUTS --jobs-manifest PATH --output COMPARISON`
 validates the intended three final jobs and writes comparison JSON, Markdown and
 CSV. Use `--allow-partial` for diagnostic reports before all conditions finish.

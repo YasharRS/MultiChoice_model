@@ -57,6 +57,7 @@
     const openDetails = new Set();
     let latest = null;
     let lastSignature = "";
+    let renderedBatch = null;
     let receivedAt = 0;
     let activeView = "tree";
     let timer = null;
@@ -136,7 +137,7 @@
     panel.dir = "rtl";
     const heading = make("header", "live-heading", undefined, panel);
     const headingText = make("div", "", undefined, heading);
-    make("h1", "", "اجراهای زنده", headingText);
+    make("h1", "", "روند اجراهای موازی", headingText);
     const freshness = make("p", "live-freshness", "", headingText);
     const refresh = make("button", "live-refresh", "تازه‌سازی", heading);
     refresh.type = "button";
@@ -300,8 +301,7 @@
     function render(data) {
         const focused = document.activeElement && document.activeElement.dataset.liveFocus;
         const accounts = Array.isArray(data.accounts) ? data.accounts : [];
-        const byName = new Map(accounts.map((account) => [account.account, account]));
-        const shown = roster.map((account) => byName.get(account) || {account, jobs: [], quota: {}});
+        const shown = accounts.length ? accounts : roster.map((account) => ({account, jobs: [], quota: {}}));
         stage.textContent = safe(phases[data.stage] || data.stage || "");
         stage.hidden = !stage.textContent;
         localProgress.replaceChildren();
@@ -336,6 +336,13 @@
         const rank = ({job}) => priority.indexOf(job.status || "UNKNOWN");
         const active = rows.filter((row) => rank(row) >= 0).sort((a, b) => rank(a) - rank(b));
         const other = rows.filter((row) => rank(row) < 0);
+        if (data.batch?.run_id) {
+            stage.textContent += " · " + number.format(rows.length) + " اجرا · "
+                + number.format(active.length) + " فعال/در انتظار · "
+                + number.format(rows.filter(({job}) => job.status === "COMPLETE").length) + " پایان‌یافته · "
+                + number.format(rows.filter(({job}) => job.status === "ERROR").length) + " خطا";
+            stage.hidden = false;
+        }
         activeList.replaceChildren();
         if (active.length) {
             renderJobList(active, activeList);
@@ -345,7 +352,11 @@
                 : "در انتظار نخستین بررسی کگل…", activeList);
         }
         history.details.hidden = other.length === 0;
-        history.summary.textContent = "سایر اجراها (" + number.format(other.length) + ")";
+        history.summary.textContent = (data.batch ? "اجراهای پایان‌یافته و ارسال‌نشده (" : "سایر اجراها (") + number.format(other.length) + ")";
+        if (data.batch?.run_id && renderedBatch !== data.batch.run_id) {
+            renderedBatch = data.batch.run_id;
+            if (!active.length && other.length) history.details.open = true;
+        }
         historyList.replaceChildren();
         if (other.length) renderJobList(other, historyList);
         quotas.details.hidden = false;
@@ -469,7 +480,7 @@
     }
 
     function switchView(view, writeHistory) {
-        activeView = view === "live" ? "live" : "tree";
+        activeView = view === "tree" || view === "graph" ? "tree" : "live";
         panel.hidden = activeView !== "live";
         tree.hidden = activeView === "live";
         navigation.forEach((button) => {

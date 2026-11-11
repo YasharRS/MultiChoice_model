@@ -30,9 +30,7 @@ from tools.watch_kaggle_vision import SnapshotMemory, _account_name
 ROOT = Path(__file__).resolve().parents[1]
 ACCOUNTS = dashboard.GOAL36_ACCOUNTS
 ASSETS = frozenset({
-    "index.html", "tree.js", "live.js", "live.css", "operator-handoff.html", "operator-handoff.js",
-    "operator-smoke.json",
-    *(f"operator-smoke-{account}.zip" for account in ACCOUNTS),
+    "index.html", "tree.js", "live.js", "live.css",
     "3class_best_fit_by_class.svg", "4class_best_fit_by_class.svg",
     "goal38_k3_class_noise.svg", "goal38_k4_class_noise.svg",
 })
@@ -139,8 +137,9 @@ def _public_tree_progress(value):
 def public_snapshot(value, quotas, cli_statuses, now=None):
     """Project only display fields. Never serialize manifests or deployment state."""
     now = now or utcnow()
+    order = value.get("account_order", ACCOUNTS)
     accounts = {account: dict(account=account, role="compute", quota=_quota(quotas.get(account, {})), jobs=[])
-                for account in ACCOUNTS}
+                for account in order if _account_name(account)}
     for row in value.get("rows", []):
         account = row.get("account")
         if account not in accounts or row.get("status") == "IDLE":
@@ -186,9 +185,11 @@ def public_snapshot(value, quotas, cli_statuses, now=None):
               else _number(row.get(key))
               for key in ("task", "status", "stage", "context", "attempts_complete", "charged_process_seconds", "inner_fold", "mixing", "measured_at")}
              for row in value.get("portal_local", [])]
+    batch = value.get("parallel_batch")
+    batch = ({key: _text(batch.get(key), 160) for key in ("run_id", "stage")} if isinstance(batch, dict) else None)
     return dict(schema="local_kaggle_research_portal_v1", updated_at=_stamp(value.get("updated_at", now)),
                 stage=_text(value.get("active_goal_stage"), 1200), accounts=list(accounts.values()), local=local,
-                tree_progress=_public_tree_progress(value))
+                tree_progress=_public_tree_progress(value), batch=batch)
 
 
 def _goal38_active_preparation(root, execution):
@@ -588,6 +589,8 @@ class SnapshotReader:
         self.round_id = round_id
         self.cache = Path(cache)
         self.memory = SnapshotMemory()
+        from tools.kaggle_parallel_monitor import ParallelReader
+        self.parallel = ParallelReader(self.root, self.cache)
         self.quotas = dashboard.read_json(self.root.parent / "work/dashboard_live_20261031/account_gpu_quotas.json")
         cli_quotas = dashboard.read_json(self.cache.parent / "portal_cli_quotas.json")
         for account, quota in cli_quotas.items():
@@ -598,6 +601,10 @@ class SnapshotReader:
         from tools.kaggle_portal_cli import read_status, read_quota
 
         goal38 = dashboard.read_json(self.root / "research/GOAL38_EXECUTION_20261111.json")
+        if goal38.get("primary_GPU_account_plan", {}).get("mode") == "isolated_registered_profiles":
+            value = self.parallel()
+            value["tree_progress"] = _public_tree_progress(dict(tree_progress=_goal38_tree_progress(self.root, goal38, [])))
+            return value
         pointer = dashboard.read_json(self.root / "research/CURRENT_HUMAN_FIT_GOAL.json")
         active_goal38 = (pointer.get("revision") == 38
                          and goal38.get("schema") == "goal38_full_corpus_prototype_execution_v1"
@@ -821,8 +828,9 @@ class PortalState:
 
     def _run(self):
         while not self._stop.is_set():
+            started = time.monotonic()
             self.refresh_once()
-            self._wake.wait(self.interval)
+            self._wake.wait(max(0, self.interval - (time.monotonic() - started)))
 
     def start(self):
         if self._thread is not None:
@@ -957,6 +965,10 @@ class PortalHandler(BaseHTTPRequestHandler):
             return self._json(dict(error="Invalid local host"), 403)
         parsed = urlsplit(self.path)
         route = unquote(parsed.path)
+        if route == "/operator-handoff.html" or (route == "/" and self.server.portal_state is None):
+            destination = (f"http://127.0.0.1:{getattr(self.server, 'live_port', 8767)}/?view=live"
+                           if self.server.portal_state is None else "/?view=live")
+            return self._respond(b"", "text/plain; charset=utf-8", 303, [("Location", destination)])
         if route == "/api/execution":
             try:
                 return self._json(local_execution_snapshot())
@@ -978,7 +990,7 @@ class PortalHandler(BaseHTTPRequestHandler):
                 return self._json(dict(error="پرتال نتوانست پروندهٔ رسیدها را بخواند."), 500)
         name = route.lstrip("/")
         if route == "/":
-            name = "operator-handoff.html" if self.server.portal_state is None else "index.html"
+            name = "index.html"
         if name not in ASSETS:
             return self._json(dict(error="Not found"), 404)
         path = (self.server.static_root / name).resolve()
@@ -1010,12 +1022,14 @@ def main(argv=None):
     parser.add_argument("--interval", type=int, default=30)
     parser.add_argument("--round-id", default="20261031t201300z")
     parser.add_argument("--execution-only", "--handoff-only", dest="handoff_only", action="store_true",
-                        help="Serve registered-account execution status and optional delegated receipts beside a running dashboard")
+                        help="Keep an old port as a redirect to the main live portal")
+    parser.add_argument("--live-port", type=int, default=8767, help="Main live portal port for old bookmarks")
     parser.add_argument("--oauth-client-id", help="Public Kaggle OAuth client ID registered for this localhost port")
     args = parser.parse_args(argv)
     root = args.directory.resolve(strict=True)
-    index = "operator-handoff.html" if args.handoff_only else "index.html"
-    if not (root / index).is_file():
+    if args.handoff_only and (args.port == args.live_port or not 1 <= args.live_port <= 65535):
+        raise ValueError("A redirect port must point to a different valid live portal port")
+    if not args.handoff_only and not (root / "index.html").is_file():
         raise ValueError("Portal assets are unavailable")
     state = None
     if not args.handoff_only:
@@ -1025,6 +1039,7 @@ def main(argv=None):
         server = ThreadingHTTPServer(("127.0.0.1", args.port), PortalHandler)
         server.static_root = root
         server.portal_state = state
+        server.live_port = args.live_port
         server.operator_receipts = OperatorReceipts(args.cache.parent / "operator_runs.json", ACCOUNTS)
         if args.oauth_client_id:
             from tools.kaggle_oauth_smoke import OAuthSmoke
@@ -1032,7 +1047,7 @@ def main(argv=None):
             oauth = PortalOAuth(args.oauth_client_id, f"http://localhost:{args.port}{CALLBACK}", ACCOUNTS)
             server.portal_oauth = oauth
             server.oauth_smoke = OAuthSmoke(args.cache.parent / "oauth_smoke", ACCOUNTS, oauth.access_token)
-        suffix = "/operator-handoff.html" if args.handoff_only else "/?view=live"
+        suffix = "/?view=live"
         hostname = "localhost" if args.oauth_client_id else "127.0.0.1"
         print(f"Local research portal http://{hostname}:{args.port}{suffix}", flush=True)
         if state is not None:
