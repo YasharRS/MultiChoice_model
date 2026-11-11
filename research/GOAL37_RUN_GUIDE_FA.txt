@@ -128,3 +128,17 @@ http://127.0.0.1:8766/?view=live
 - حلقهٔ جدید یک دور باقی‌مانده را تمام می‌کند و متوقف می‌شود؛ دور سوم خودکار یا بازنشانی شرط توقف وجود ندارد.
 
 بهبود ۲٫۸۵٪ سه‌کلاسه صرفاً نتیجهٔ source_0 روی TRAIN با یک تکرار است. انتخاب و دقت هنوز بیرون دامنهٔ اصلی انسان–انسان‌اند. نسخهٔ برندهٔ نهایی، ده بخش اعتبارسنجی و R10 کامل هر دو مسئله هنوز لازم‌اند.
+
+
+۱۰. اثر پارامترهای بازگشتی بر انتخاب و انتقال مشروط
+
+با vision_runtime و از ریشهٔ مخزن اجرا کنید. گزارش نخست همهٔ سلول‌های کلاس و نویز را با پاسخ‌های بومی همتا در TRAIN مقایسه می‌کند.
+
+python -B -m tools.audit_goal37_recurrence_effects --handoff REVIEWED_MEASUREMENTS --output NEW_TRAIN_REPORT.json
+
+پس از پایان و بررسی هر دو دور، دستور lock با J ثبت‌شده و شروط انتخاب موجود حداکثر یک نامزد را برای هر مسئله تعیین می‌کند. کالیبراسیون TRAIN مرجع و نامزد و پیش‌بین بدون تصویر در قفل ثبت می‌شوند. دستور evaluate با هش همان قفل، پنج خطا و حدود انسان–انسان را در بخش کنارگذاشته‌شدهٔ source_0 گزارش می‌کند.
+
+python -B -m tools.transfer_goal37_recurrence lock --registration research\GOAL37_RECURRENCE_FEASIBILITY_20261111.json --wave1-loop WAVE1_LOOP.json --wave2-loop WAVE2_LOOP.json --output NEW_LOCK.json
+python -B -m tools.transfer_goal37_recurrence evaluate --lock NEW_LOCK.json --lock-sha256 LOCK_SHA256 --output NEW_COMPARISON.json
+
+دامنهٔ انتقال یک تکرار بومی برای هر تصویر و تنها بخش کنارگذاشته‌شدهٔ source_0 است. انتخاب پارامترها از TRAIN همین بخش استفاده کرده است. برای ارزیابی کامل، انتخاب مدل و کالیبراسیون هر بخش باید از TRAIN همان بخش انجام شوند و مدل نهایی به پوشش کامل R10 نیاز دارد.

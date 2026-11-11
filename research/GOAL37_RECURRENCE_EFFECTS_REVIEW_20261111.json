@@ -1,0 +1,62 @@
+{
+  "schema": "goal37_recurrence_paired_effects_review_v1",
+  "status": "independently_verified_TRAIN_diagnostic",
+  "recorded_at": "2026-11-11T01:10:36.289563+00:00",
+  "report": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\recurrence_wave01_paired_effects_01.json",
+    "sha256": "4c376bfbb5e90b45ab708d00b11464821e3ce83a513a3d24073780c00f7a21c3"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\recurrence_wave01_effects_figure_01\\verification.json",
+    "sha256": "fc18c5faf267be663d30ba0c19e2b495bc886dcecc2aab0b9d3b5b1559d1ef11"
+  },
+  "figure": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\recurrence_wave01_effects_figure_01\\wave01_paired_choice_errors.png",
+    "sha256": "ba194338697b121456deeb42104361d4c1888171448517b34e5f04a2e1bea25b"
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_goal37_recurrence_effects.py",
+    "sha256": "a8116962948bf2bba68e48a47f8b9ef8156104a7274ead02d6d42a606ca00328"
+  },
+  "findings": {
+    "K3_trial_1": {
+      "changed_choices": 13,
+      "paired_images": 420,
+      "cow_at_92_percent_noise": {
+        "changed_choices": 0,
+        "model_horse_fraction": 0.2857142857142857,
+        "human_horse_fraction": 0.2839285714285757,
+        "model_dog_fraction": 0.10714285714285714,
+        "human_dog_fraction": 0.291071428571433
+      }
+    },
+    "K4_trial_1": {
+      "changed_choices": 11,
+      "paired_images": 560,
+      "cup_at_92_percent_noise": {
+        "changed_choices": 0,
+        "model_accuracy": 0.9285714285714286,
+        "human_accuracy": 0.6571428571428555
+      },
+      "pear_at_92_percent_noise": {
+        "changed_choices": 0,
+        "model_accuracy": 0.8928571428571429,
+        "human_accuracy": 0.6107142857142857
+      }
+    }
+  },
+  "verified_cells": 50,
+  "nominal_only_rejections": 3,
+  "scope": "Source0 original TRAIN, one paired native trajectory per stimulus, identical sensory programs and physical streams in each contrast",
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\recurrence_wave01_costs_01.json",
+    "sha256": "719a57cc3d8cf692a083801c88aa4881b5b1adea603f78fa6ea86dc61c85fb1e"
+  },
+  "actual_producer_CPU_seconds": 8.453125,
+  "independent_audit_and_figure_costs_in_proof": true,
+  "held_human_outcomes_read": false,
+  "new_fits": 0,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
