@@ -30,6 +30,7 @@ from tools.collect_goal38_k3_image_oracle import (
     readout_values, require, write_rows,
 )
 from tools.goal38_k4_oracle_worker_source import MODULE, render
+from tools.verify_goal38_k4_oracle_serializer_retry import corrected_worker
 from tools.kaggle_parallel_vision import prepare_job, state_lock, write_json
 from tools.protected_kinetic_api import bind, read, sha
 from tools.review_synaptic_precision_readback import verify_receipt
@@ -60,16 +61,43 @@ def worker_contract():
 oracle, WORKER_SHA = worker_contract()
 
 
+def repaired_worker_sha(prep, package):
+    ref = prep.get('serializer_repair')
+    if ref is None:
+        require('serializer_repair' not in package, 'Unregistered serializer repair')
+        return None
+    proof = read(checked(ref))
+    failed = read(checked(proof['failure']))
+    original = read(checked(proof['failed_preparation']))
+    worker = checked(proof['worker_source'])
+    require(package.get('serializer_repair') == ref
+            and proof['schema'] == 'goal38_K4_oracle_serializer_retry_proof_v1'
+            and proof['status'] == 'verified_offline_no_remote_actions'
+            and proof['failed_preparation']['sha256'] == EXPECTED_PREP
+            and proof['original_worker_sha256'] == WORKER_SHA
+            and proof['locked_guard_failure_reproduced'] is True and proof['serializer_tested_actual_anchor'] is True
+            and proof['exact_native_and_archived_metadata'] is True and proof['new_native_paths'] == proof['new_fits'] == 0
+            and proof['archived_replay']['status'] == 'verified'
+            and failed['status'] == 'verified_cause_preserved' and failed['native_image_paths'] == 0
+            and original['input_preparation'] == prep['input_preparation']
+            and original['offline_worker_verification'] == prep['offline_worker_verification']
+            and worker.read_bytes() == corrected_worker(render()),
+            'The registered K4 retry changes more than verified serializer metadata')
+    return proof['worker_source']['sha256']
+
+
 def load_local_contract(preparation, digest):
-    require(digest == EXPECTED_PREP and sha(preparation) == digest and preparation.is_relative_to(WORK),
+    require(sha(preparation) == digest and preparation.is_relative_to(WORK),
             'Exact sealed K4 oracle preparation required')
     prep = read(preparation)
     job, = read(checked(prep['jobs_manifest']))['jobs']
     old = read(checked(prep['input_preparation']))
     offline = read(checked(prep['offline_worker_verification']))
     package_path = preparation.parent / 'package_validation_01.json'
-    require(sha(package_path) == EXPECTED_PACKAGE, 'Exact local package validation required')
     package = read(package_path)
+    repair = repaired_worker_sha(prep, package)
+    require(repair is not None or (digest == EXPECTED_PREP and sha(package_path) == EXPECTED_PACKAGE),
+            'Exact original or technically repaired K4 package validation required')
     require(prep['schema'] == 'goal38_K4_image_oracle_notebook_preparation_v1'
             and prep['status'] == 'prepared_not_submitted' and prep['task'] == oracle.TASK
             and prep['source_bundle'] == dict(path=job['bundle_path'], sha256=job['bundle_sha256'])
@@ -99,6 +127,9 @@ def load_local_contract(preparation, digest):
 
 def verify_source(prep, job, inv, temporary):
     prefix = 'wang_code/' + job['bundle_sha256'][:16] + '/'
+    package = read(Path(prep['package_validation_path']))
+    repair = repaired_worker_sha(prep, package)
+    worker_sha = repair or WORKER_SHA
     with ZipFile(checked(prep['source_bundle'])) as archive:
         manifest_bytes = archive.read('source_manifest.json')
         manifest = json.loads(manifest_bytes)
@@ -107,7 +138,8 @@ def verify_source(prep, job, inv, temporary):
         require(manifest['schema'] == 'goal38_K4_image_oracle_immutable_source_v1' and manifest['task'] == oracle.TASK
                 and set(names) == set(members) | {'source_manifest.json'} and len(names) == len(set(names))
                 and sha256(manifest_bytes).hexdigest() == job['source_manifest_sha256']
-                and members[MODULE] == WORKER_SHA and manifest['derived_coarse_behavior_conditioned_rates'] is True
+                and members[MODULE] == worker_sha and manifest['derived_coarse_behavior_conditioned_rates'] is True
+                and (repair is None or manifest.get('serializer_repair_sha256') == prep['serializer_repair']['sha256'])
                 and all(manifest[key] is False for key in ('contains_human_data', 'human_outcomes_included',
                                                          'contains_vision_weights', 'human_response_targets_included'))
                 and manifest['local_input_preparation_sha256'] == prep['input_preparation']['sha256']
