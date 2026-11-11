@@ -1,7 +1,7 @@
 {
   "schema": "goal38_full_corpus_prototype_execution_v1",
   "status": "active_unachieved",
-  "updated_at": "2026-11-11T11:16:26.388561+00:00",
+  "updated_at": "2026-11-11T11:25:00.237754+00:00",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v38.json",
     "sha256": "65483e750ad75f3c950d9b8b7446432a82fd866989b9e302aecf4b6c449273d7"
@@ -76,16 +76,16 @@
     {
       "task": "3class",
       "status": "verified",
-      "stage": "۵۴۰ مسیر جفت‌شده بررسی شد؛ مرجع محفوظ بهتر ماند",
+      "stage": "حد خوش‌بینانهٔ انتخاب با زمان ثابت در ۱۵ گروه TRAIN تأیید شد",
       "attempts_complete": 1,
-      "measured_at": "2026-11-11T07:36:55.711694+00:00"
+      "measured_at": "2026-11-11T11:25:00.237754+00:00"
     },
     {
       "task": "4class",
       "status": "verified",
-      "stage": "۷۲۰ مسیر بررسی شد؛ آزمون ۸۰تصویری بسته‌بندی شده است",
+      "stage": "۸۰ مسیر تشخیصی با مرجع جفت‌شده امتیازدهی شد؛ مرجع محفوظ ماند",
       "attempts_complete": 1,
-      "measured_at": "2026-11-11T07:36:55.711694+00:00"
+      "measured_at": "2026-11-11T11:25:00.237754+00:00"
     }
   ],
   "full_corpus_connector_producer": {
@@ -1081,5 +1081,73 @@
     "new_native_paths": 0,
     "new_fits": 0,
     "decision": "Close unchanged repeats. Test whether simultaneous ownTRAIN choice and accuracy guards are feasible at fixed decision times before designing another readout."
+  },
+  "K3_joint_fixed_time": {
+    "status": "verified_optimistic_aggregate_witness",
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_joint_fixed_time_registration_01.json",
+      "sha256": "4e99cd14a0125f7d265442b1986cc2f2a0645f0b5cd5bb6923fa1d42c3ae9964"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_goal38_k3_joint_fixed_time.py",
+      "sha256": "6fdbeee90585215e9dc6d7617a9cfe1a08e9819cc570156c997f5345fd92a401"
+    },
+    "result": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_joint_fixed_time_diagnostic_01.json",
+      "sha256": "18d8e94d5106bc964ba986600716dd486e8b9fa78982a5776f4fe3bd99b88751"
+    },
+    "support": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_same_time_rival_bound_01.json",
+      "sha256": "ea5ea85e38cd1ac3bd78626e6fc7c4cae1351c7caf5a6095f46463a3059d59bb"
+    },
+    "context": "source_0",
+    "original_native_paths": 420,
+    "original_human_observations_represented": 8400,
+    "baseline": {
+      "choice_jsd": 0.02535426589938442,
+      "accuracy_mae": 0.12130952380952381,
+      "max_response_bias": 0.03630952380952381,
+      "easy_accuracy_mae": 0.07172619047619047,
+      "cow92_dog": 0.10714285714285714
+    },
+    "primary_metrics": {
+      "choice_jsd": 0.002412181267072102,
+      "accuracy_mae": 0.002074829931972789,
+      "max_response_bias": 0.001879251700680272,
+      "easy_accuracy_mae": 0.0,
+      "cow92_dog": 0.2910714285714286
+    },
+    "original_limits": {
+      "choice_jsd": 0.01554102469316175,
+      "accuracy_mae": 0.08929166666666662,
+      "max_response_bias": 0.03630952380952381
+    },
+    "secondary_metrics": {
+      "choice_jsd": 0.002412181267072102,
+      "accuracy_mae": 0.002074829931972789,
+      "max_response_bias": 0.001879251700680272,
+      "easy_accuracy_mae": 0.0,
+      "cow92_dog": 0.2910714285714286
+    },
+    "secondary_limits": {
+      "choice_jsd": 0.01554102469316175,
+      "accuracy_mae": 0.08929166666666662,
+      "max_response_bias": 0.03630952380952381,
+      "easy_accuracy_mae": 0.07172619047619047
+    },
+    "independent_review": {
+      "all_15_allocations_reproduced_with_rational_active_sets": true,
+      "jointly_certified_jsd_upper_bound": 0.002412181267072113,
+      "exact_accuracy_mae": "61/29400",
+      "exact_bias": "221/117600",
+      "exact_cow92_dog": "163/560",
+      "synthetic_rational_edge_cases": 2000
+    },
+    "process_seconds": 0.0,
+    "wall_seconds": 0.007734299986623228,
+    "held_outcomes_read": false,
+    "new_native_paths": 0,
+    "new_fits": 0,
+    "decision": "Advance one shared causal pre-dwell readout screen on original inner TRAIN groups. Keep exact decision ticks and omissions. No model selection or held access from the aggregate witness."
   }
 }
