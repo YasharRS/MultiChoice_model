@@ -199,6 +199,15 @@ notebooks are listed per account; active candidates among the three newest can
 be discovered without local manifests. The SDK confirms their version before
 reading exact status/logs. The UI and API age cached measurements when served.
 
+The research tree uses `?view=tree` on the same port. Visible clients fetch every
+15 seconds and reconcile current exact-version leaves while preserving historical
+branches, selections and protected bests. Its semantic journal changes only for
+new runs/batches, phase or completed-batch changes, preservation and validated
+review evidence. Poll clocks, GPU samples, quota and logs do not create research
+achievements. A completed job stays pending preservation/scientific review.
+The current-position panel separates last-read and last-effective-change times,
+shows recent observed steps and warns on failed/stale reads or history-save errors.
+
 `tools/collect_kaggle_vision_results.py --inputs OUTPUTS --jobs-manifest PATH --output COMPARISON`
 validates the intended three final jobs and writes comparison JSON, Markdown and
 CSV. Use `--allow-partial` for diagnostic reports before all conditions finish.

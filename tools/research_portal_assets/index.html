@@ -28,6 +28,15 @@ h2 { font-size: 1.05rem; }
 .intro p { margin-top: 4px; }
 .snapshot { border: 1px solid #d3e0ed; border-inline-start: 4px solid #5076a1; background: var(--paper); padding: 8px 13px; border-radius: 8px; font-size: .88rem; }
 .snapshot strong { color: #254c77; display: block; }
+.tree-current { margin-bottom: 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); padding: 13px 15px; }
+.tree-current h2 { color: #254c77; }
+.tree-current p { margin-top: 5px; }
+.tree-current a { color: var(--blue); }
+.tree-current .tree-feed-error { color: #8b3728; background: #fff3e8; border-radius: 6px; padding: 6px 9px; }
+.tree-current .tree-feed-error[hidden] { display: none; }
+.tree-step-list { display: grid; gap: 6px; margin-bottom: 0; padding-inline-start: 24px; font-size: .87rem; }
+.tree-step-list time { color: var(--muted); font-size: .82rem; margin-inline-start: 7px; }
+.tree-step-list p { margin-top: 0; color: var(--muted); }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 9px 14px; flex-wrap: wrap; margin-bottom: 10px; }
 .filters, .graph-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 button { font: inherit; color: var(--ink); cursor: pointer; }
@@ -150,6 +159,19 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
       برازش توصیفی رفتار همان شرکت‌کنندگان
     </div>
   </header>
+  <section class="tree-current" aria-labelledby="tree-current-heading">
+    <h2 id="tree-current-heading">الآن کجاییم</h2>
+    <span id="tree-current-status" class="detail-status" hidden></span>
+    <p id="tree-current-title">در انتظار دریافت وضعیت جاری پژوهش</p>
+    <p id="tree-current-note" class="muted">وضعیت اجرا و نتیجهٔ بررسی علمی جداگانه ثبت می‌شوند؛ بهترین‌های محفوظ با پایان یک اجرا تغییر نمی‌کنند.</p>
+    <p id="tree-update-times" class="muted">آخرین تغییر مؤثر و زمان خواندن پس از اتصال نمایش داده می‌شوند.</p>
+    <p id="tree-feed-error" class="tree-feed-error" role="status" aria-live="polite" hidden></p>
+    <p><a href="/?view=live">مشاهدهٔ جزئیات اجراهای زنده</a></p>
+    <details>
+      <summary>گام‌های مؤثر اخیر</summary>
+      <ol id="tree-recent-steps" class="tree-step-list"><li>هنوز گامی از گزارش خودکار دریافت نشده است.</li></ol>
+    </details>
+  </section>
   <div class="bar">
     <div class="filters" role="group" aria-label="نمایش براساس نتیجه">
       <button type="button" class="filter" data-filter="all" aria-pressed="true">همه</button>

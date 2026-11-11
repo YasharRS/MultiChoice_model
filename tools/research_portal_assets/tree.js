@@ -22,6 +22,12 @@
     const zoomOut = get("zoom-out");
     const zoomFit = get("zoom-fit");
     const toggleAll = get("toggle-all");
+    const currentTitle = get("tree-current-title");
+    const currentStatus = get("tree-current-status");
+    const currentNote = get("tree-current-note");
+    const updateTimes = get("tree-update-times");
+    const feedBanner = get("tree-feed-error");
+    const recentSteps = get("tree-recent-steps");
     if (!source || !treePanel || !viewport || !space || !canvas || !edges || !nodes || !detail) return;
 
     const branches = JSON.parse(source.textContent);
@@ -44,7 +50,6 @@
     const progressFigures = new Map(progressLeaves.filter((leaf) => leaf.fitFigure)
         .map((leaf) => [leaf.progressKey, leaf.fitFigure]));
     const defaultFitCaption = fitCaption.textContent;
-    const totalLeaves = branches.reduce((total, branch) => total + branch.leaves.length, 0);
     const open = new Set(initialBranch >= 0 ? [initialBranch] : []);
     let selected = initialBranch >= 0 ? {branch: initialBranch} : {};
     let filter = "all";
@@ -55,6 +60,164 @@
     let pan = null;
     let progressTimer;
     let progressInFlight = false;
+    let dynamicInitialized = false;
+    let treeTouched = false;
+    let lastTreeState = null;
+    let lastMonitor = {};
+    let feedError = "";
+    let stepsSignature = "";
+    const treeClock = new Intl.DateTimeFormat("fa-IR", {
+        month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Tehran",
+    });
+
+    function publicText(value, limit = 1800) {
+        return typeof value === "string" ? value.slice(0, limit) : "";
+    }
+
+    function officialNotebookURL(value) {
+        if (typeof value !== "string") return null;
+        try {
+            const url = new URL(value);
+            return url.protocol === "https:" && url.hostname === "www.kaggle.com"
+                && !url.username && !url.password && !url.port && !url.search && !url.hash
+                && /^\/code\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/?$/.test(url.pathname) ? url.href : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function treeStamp(value) {
+        const parsed = Date.parse(value);
+        return Number.isFinite(parsed) ? treeClock.format(parsed) + " تهران" : "هنوز ثبت نشده";
+    }
+
+    function updateFeedHealth() {
+        if (!feedBanner) return;
+        if (!lastTreeState) {
+            feedBanner.textContent = feedError;
+            feedBanner.hidden = !feedError;
+            return;
+        }
+        const checked = Date.parse(lastTreeState.checked_at);
+        const age = (Date.now() - checked) / 1000;
+        const stale = !Number.isFinite(age) || age < -1 || age > 90;
+        let warning = feedError;
+        if (!warning && ["error", "stale", "degraded"].includes(lastMonitor.state)) {
+            warning = "خواندن وضعیت اجراها متوقف یا ناقص است؛ آخرین وضعیت ثبت‌شده نمایش داده می‌شود.";
+        }
+        if (!warning && stale) warning = "گزارش درخت قدیمی است؛ زمان آخرین خواندن را بررسی کن.";
+        if (lastTreeState.persistence_error) warning += (warning ? " " : "")
+            + "ذخیرهٔ تاریخچهٔ گام‌ها ناموفق بود؛ وضعیت موجود روی صفحه حفظ شده است.";
+        if (Number(lastTreeState.read_errors) > 0) warning += (warning ? " " : "")
+            + "خواندن بخشی از شواهد پژوهش ناموفق بود؛ اطلاعات قبلی تا خواندن موفق بعدی حفظ شده است.";
+        feedBanner.textContent = warning;
+        feedBanner.hidden = !warning;
+    }
+
+    function updateTreeState(state, monitor) {
+        if (!state || state.schema !== "research_tree_state_v1" || !Array.isArray(state.branches)) return false;
+        let changed = false;
+        let initialSelection = null;
+        let nextFocusKey;
+        for (const incoming of state.branches) {
+            // Runtime discovery owns this branch; historical reviewed results
+            // and protected best leaves remain owned by their original records.
+            if (!incoming || incoming.id !== "current-runs" || !Array.isArray(incoming.leaves)) continue;
+            let branchIndex = branches.findIndex((branch) => branch.id === incoming.id);
+            if (branchIndex < 0) {
+                branchIndex = branches.length;
+                branches.push({id: incoming.id, title: "اجرای پژوهش جاری", note: "", leaves: []});
+                changed = true;
+            }
+            const branch = branches[branchIndex];
+            const selectedId = selected.branch === branchIndex ? branch.leaves[selected.leaf]?.id : null;
+            const focusParts = document.activeElement?.dataset.nodeKey?.split(":") || [];
+            const focusedHere = focusParts[0] === "leaf" && Number(focusParts[1]) === branchIndex;
+            const focusedId = focusedHere ? branch.leaves[Number(focusParts[2])]?.id : null;
+            const incomingIds = new Set();
+            const note = publicText(incoming.note);
+            if (branch.note !== note) { branch.note = note; changed = true; }
+            for (const entry of incoming.leaves) {
+                if (!entry || typeof entry.id !== "string" || !entry.id || entry.id.length > 300) continue;
+                incomingIds.add(entry.id);
+                const next = {
+                    id: entry.id, title: publicText(entry.title, 350) || "گام پژوهش",
+                    status: Object.hasOwn(statuses, entry.status) && !["best", "promising"].includes(entry.status)
+                        ? entry.status : "control",
+                    note: publicText(entry.note), url: officialNotebookURL(entry.url),
+                };
+                const index = branch.leaves.findIndex((leaf) => leaf.id === next.id);
+                if (index < 0) { branch.leaves.push(next); changed = true; }
+                else if (JSON.stringify(branch.leaves[index]) !== JSON.stringify(next)) {
+                    Object.assign(branch.leaves[index], next);
+                    changed = true;
+                }
+            }
+            // This one dynamic branch is an authoritative bounded snapshot.
+            // Match IDs before pruning so retained selections survive reindexing.
+            const retained = branch.leaves.filter((leaf) => incomingIds.has(leaf.id));
+            if (retained.length !== branch.leaves.length) { branch.leaves = retained; changed = true; }
+            if (selectedId) {
+                const index = branch.leaves.findIndex((leaf) => leaf.id === selectedId);
+                selected = index < 0 ? {branch: branchIndex} : {branch: branchIndex, leaf: index};
+            }
+            if (focusedHere) {
+                const index = branch.leaves.findIndex((leaf) => leaf.id === focusedId);
+                nextFocusKey = index < 0 ? "branch:" + branchIndex : "leaf:" + branchIndex + ":" + index;
+            }
+            if (!dynamicInitialized && branch.leaves.length) {
+                dynamicInitialized = true;
+                if (!treeTouched) {
+                    open.add(branchIndex);
+                    selected = {branch: branchIndex};
+                    initialSelection = branchIndex;
+                    changed = true;
+                }
+            }
+        }
+        lastTreeState = state;
+        lastMonitor = monitor && typeof monitor === "object" ? monitor : {};
+        if (currentTitle) currentTitle.textContent = publicText(state.current?.title, 350) || "وضعیت جاری پژوهش";
+        if (currentStatus) {
+            const status = Object.hasOwn(statuses, state.current?.status)
+                && !["best", "promising"].includes(state.current.status) ? state.current.status : "control";
+            currentStatus.textContent = statuses[status];
+            currentStatus.dataset.status = status;
+            currentStatus.hidden = false;
+        }
+        if (currentNote) currentNote.textContent = publicText(state.current?.note);
+        if (updateTimes) updateTimes.textContent = "آخرین تغییر مؤثر: " + treeStamp(state.changed_at)
+            + " · آخرین خواندن: " + treeStamp(state.checked_at);
+        const steps = (Array.isArray(state.recent_steps) ? state.recent_steps : [])
+            .filter((step) => step && typeof step.id === "string")
+            .slice().sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0)).slice(0, 6);
+        const signature = JSON.stringify(steps);
+        if (recentSteps && signature !== stepsSignature) {
+            stepsSignature = signature;
+            recentSteps.replaceChildren();
+            if (!steps.length) addText(recentSteps, "li", "هنوز تغییر مؤثری ثبت نشده است.");
+            for (const step of steps) {
+                const item = addText(recentSteps, "li", "");
+                addText(item, "strong", publicText(step.title, 350) || "گام پژوهش");
+                const time = addText(item, "time", treeStamp(step.at));
+                if (Number.isFinite(Date.parse(step.at))) time.dateTime = step.at;
+                if (step.note) addText(item, "p", publicText(step.note));
+            }
+        }
+        updateFeedHealth();
+        if (changed) {
+            const position = {left: viewport.scrollLeft, top: viewport.scrollTop};
+            render(nextFocusKey);
+            viewport.scrollLeft = position.left;
+            viewport.scrollTop = position.top;
+            if (initialSelection !== null) {
+                const initialNode = nodes.querySelector('[data-node-key="branch:' + initialSelection + '"]');
+                if (initialNode) viewport.scrollTop = initialNode.offsetTop * scale
+                    - (viewport.clientHeight - initialNode.offsetHeight * scale) / 2;
+            }
+        }
+        return true;
+    }
 
     function matching(branch) {
         return branch.leaves
@@ -195,6 +358,7 @@
     }
 
     function fit() {
+        treeTouched = true;
         scaleChosen = true;
         applyScale(Math.min(1, viewport.clientWidth / size.width, viewport.clientHeight / size.height));
         viewport.scrollLeft = 0;
@@ -230,6 +394,13 @@
             badge.dataset.status = leaf.status;
             addText(detail, "h3", leaf.title, "detail-title");
             addText(detail, "p", leaf.note, "detail-note");
+            const notebook = officialNotebookURL(leaf.url);
+            if (notebook) {
+                const link = addText(detail, "a", "مشاهدهٔ نوت‌بوک در Kaggle");
+                link.href = notebook;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            }
             if (leaf.plan) {
                 const list = document.createElement("dl");
                 list.className = "detail-plan";
@@ -270,7 +441,7 @@
         detail.append(list);
     }
 
-    function render() {
+    function render(focusKey) {
         const width = viewport.clientWidth;
         if (width <= 0) return;
         priorWidth = width;
@@ -289,7 +460,8 @@
         edges.setAttribute("viewBox", "0 0 " + size.width + " " + size.height);
         const nodeFragment = document.createDocumentFragment();
         const edgeFragment = document.createDocumentFragment();
-        const activeKey = document.activeElement && document.activeElement.dataset.nodeKey;
+        const activeKey = typeof focusKey === "string" ? focusKey
+            : document.activeElement && document.activeElement.dataset.nodeKey;
         node(nodeFragment, "root", "root", rootTitle, layout.root, {selected: selected.branch === undefined});
         let shown = 0;
         let drawn = 0;
@@ -317,6 +489,7 @@
         nodes.replaceChildren(nodeFragment);
         detailFor(groups);
         if (count) {
+            const totalLeaves = branches.reduce((total, branch) => total + branch.leaves.length, 0);
             count.textContent = fa.format(shown) + " از " + fa.format(totalLeaves)
                 + " نتیجه · " + fa.format(drawn) + " گره باز";
         }
@@ -339,6 +512,7 @@
     function choose(event) {
         const button = event.target.closest("[data-node-key]");
         if (!button) return;
+        treeTouched = true;
         const [type, branchKey, leafKey] = button.dataset.nodeKey.split(":");
         if (type === "root") {
             selected = {};
@@ -370,6 +544,7 @@
     });
     filters.forEach((button) => {
         button.addEventListener("click", () => {
+            treeTouched = true;
             filter = button.dataset.filter;
             filters.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
             const current = branches[selected.branch];
@@ -388,6 +563,7 @@
         });
     });
     if (toggleAll) toggleAll.addEventListener("click", () => {
+        treeTouched = true;
         const allOpen = toggleAll.getAttribute("aria-pressed") === "true";
         open.clear();
         if (!allOpen) {
@@ -398,6 +574,7 @@
         render();
     });
     function zoomBy(multiplier) {
+        treeTouched = true;
         scaleChosen = true;
         applyScale(scale * multiplier, {x: viewport.clientWidth / 2, y: viewport.clientHeight / 2});
     }
@@ -407,6 +584,7 @@
 
     viewport.addEventListener("pointerdown", (event) => {
         if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest("button, a")) return;
+        treeTouched = true;
         pan = {
             pointer: event.pointerId, x: event.clientX, y: event.clientY,
             left: viewport.scrollLeft, top: viewport.scrollTop,
@@ -454,7 +632,7 @@
     const treeVisible = () => !document.hidden && !treePanel.hidden;
     async function pollProgress() {
         clearTimeout(progressTimer);
-        if (!treeVisible() || progressInFlight || !progressLeaves.length) return;
+        if (!treeVisible() || progressInFlight) return;
         progressInFlight = true;
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 15000);
@@ -462,13 +640,24 @@
             const response = await fetch("/api/status", {
                 cache: "no-store", credentials: "same-origin", signal: controller.signal,
             });
-            if (response.ok && treeVisible()) updateProgress((await response.json())?.tree_progress);
+            if (!response.ok) throw new Error("status unavailable");
+            const data = await response.json();
+            if (!data || typeof data !== "object") throw new Error("invalid status");
+            if (treeVisible()) {
+                feedError = data.error ? "خواندن وضعیت پژوهش با خطا روبه‌رو شد؛ آخرین اطلاعات ثبت‌شده حفظ شده است." : "";
+                updateProgress(data.tree_progress);
+                if (!updateTreeState(data.tree_state, data.monitor)) {
+                    feedError = "گزارش گام‌های جاری پژوهش در دسترس نیست؛ آخرین درخت ثبت‌شده نمایش داده می‌شود.";
+                }
+                updateFeedHealth();
+            }
         } catch {
-            // Preserve the last available snapshot when the local status feed is unavailable.
+            feedError = "اتصال به گزارش خودکار پژوهش برقرار نشد؛ آخرین درخت و انتخاب شما حفظ شده است.";
+            updateFeedHealth();
         } finally {
             clearTimeout(timeout);
             progressInFlight = false;
-            if (treeVisible()) progressTimer = setTimeout(pollProgress, 30000);
+            if (treeVisible()) progressTimer = setTimeout(pollProgress, 15000);
         }
     }
 
@@ -480,6 +669,7 @@
     }
     new MutationObserver(pollProgress).observe(treePanel, {attributes: true, attributeFilter: ["hidden"]});
     document.addEventListener("visibilitychange", pollProgress);
+    setInterval(() => { if (treeVisible()) updateFeedHealth(); }, 1000);
     pollProgress();
 })();
 

@@ -186,3 +186,24 @@ def test_new_cli_version_is_discovered_after_exact_completion_without_deployment
         (ref, 1, "COMPLETE"), (ref, 2, "RUNNING")}
     assert versions_polled == [1, 1, 1, 2]
     assert state_path.read_bytes() == deployment
+
+
+@pytest.mark.parametrize("change", ["none", "wrong_version", "wrong_ref", "wrong_schema", "stale", "still_running"])
+def test_preservation_progress_is_bound_to_exact_inventory_and_terminal_state(tmp_path, change):
+    entry = dict(job=dict(job="test", kernel_slug="owner/test"), state_path=tmp_path / "deployment.json")
+    row = dict(version=2, status="COMPLETE")
+    inventory = dict(schema="vision_artifact_inventory_v1", ref="owner/test", version_number=2,
+                     session_status="COMPLETE", backup_complete=True, downloaded_files=2,
+                     available_files=2, downloaded_bytes=120, files=[dict(backup_status="verified"), dict(backup_status="downloaded")])
+    if change == "wrong_version": inventory["version_number"] = 1
+    if change == "wrong_ref": inventory["ref"] = "owner/other"
+    if change == "wrong_schema": inventory["schema"] = "other"
+    if change == "stale": inventory["listing_stale"] = True
+    if change == "still_running": row["status"] = "RUNNING"
+    write_json(tmp_path / "artifact_inventory/test.json", inventory)
+    result = monitor.artifact_progress(entry, row)
+    if change.startswith("wrong_"):
+        assert result == {}
+    else:
+        assert result["verified_files"] == 1 and result["downloaded_files"] == 2
+        assert result["backup_complete"] is (change == "none")

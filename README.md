@@ -91,6 +91,16 @@ visible. GPU use comes only from validated notebook measurements; historical,
 queued, failed or stale samples cannot claim to be live, including cached API
 responses after a refresh failure. Terminal dashboards remain optional diagnostics.
 
+The research tree at `http://127.0.0.1:8767/?view=tree` uses the same automatic
+feed. Its current-position panel and dynamic run branch follow exact versions,
+phases, completed batches, identity-bound preservation inventories and validated
+review records. The last meaningful change is separate from the last read.
+The bounded journal survives service restarts in
+`../work/kaggle_live_portal/research_tree_state.json`; its times record when a
+change was observed. Runtime completion never changes a protected best result.
+New research workflows must expose their producing records to this reader; see
+`AGENTS.md` for the ongoing research-update requirement.
+
 ### Default parallel Kaggle execution
 
 Use the locally registered Kagitch profiles with the shared

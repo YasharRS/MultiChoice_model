@@ -175,9 +175,18 @@ def public_snapshot(value, quotas, cli_statuses, now=None):
                    stage=_text(row.get("stage_line") or row.get("role"), 850),
                    batches=batches, gpu=dict(fresh=fresh, age_seconds=age,
                        measured_at=_stamp(gpu.get("measured_at")) if identity_matches else None, devices=devices),
-                   artifacts=dict(verified_files=_number(artifacts.get("verified_files")), bytes=_number(artifacts.get("bytes"))),
+                   artifacts=dict(verified_files=_number(artifacts.get("verified_files")), bytes=_number(artifacts.get("bytes")),
+                       downloaded_files=_number(artifacts.get("downloaded_files")),
+                       available_files=_number(artifacts.get("available_files")),
+                       backup_complete=artifacts.get("backup_complete") is True),
                    logs=[_text(line, 700) for line in logs[-12:]],
                    error=_text(row.get("error", {}).get("message") if isinstance(row.get("error"), dict) else row.get("error")))
+        tasks = spec.get("tasks")
+        job["task"] = tasks[0] if isinstance(tasks, list) and len(tasks) == 1 and tasks[0] in {"3class", "4class"} else None
+        native_plan = spec.get("native_plan")
+        repeat = native_plan.get("repeat") if isinstance(native_plan, dict) else None
+        job["repeat"] = repeat if type(repeat) is int and repeat >= 0 else None
+        job["research_stage"] = _text(spec.get("stage"), 160)
         job["cli"] = (dict(status=_text(cli.get("latest_status") or "READ_ERROR", 50), scope="latest",
                            checked_at=_stamp(cli.get("checked_at")), error=_text(cli.get("error"))) if cli else None)
         accounts[account]["jobs"].append(job)
@@ -591,7 +600,9 @@ class SnapshotReader:
         self.parallel_only = parallel_only
         self.memory = SnapshotMemory()
         from tools.kaggle_parallel_monitor import ParallelReader
+        from tools.research_tree_state import ResearchTreeTracker
         self.parallel = ParallelReader(self.root, self.cache)
+        self.tree = ResearchTreeTracker(self.cache.with_name("research_tree_state.json"))
         self.quotas = dashboard.read_json(self.root.parent / "work/dashboard_live_20261031/account_gpu_quotas.json")
         cli_quotas = dashboard.read_json(self.cache.parent / "portal_cli_quotas.json")
         for account, quota in cli_quotas.items():
@@ -602,12 +613,24 @@ class SnapshotReader:
         self.parallel.close()
 
     def __call__(self):
+        value = self._read()
+        value["tree_state"] = self.tree.update(value)
+        return value
+
+    def _read(self):
         from tools.kaggle_portal_cli import read_status, read_quota
 
         goal38 = dashboard.read_json(self.root / "research/GOAL38_EXECUTION_20261111.json")
         if self.parallel_only or goal38.get("primary_GPU_account_plan", {}).get("mode") == "isolated_registered_profiles":
             value = self.parallel()
-            value["tree_progress"] = _public_tree_progress(dict(tree_progress=_goal38_tree_progress(self.root, goal38, [])))
+            rows = []
+            for account in value.get("accounts", []):
+                for job in account.get("jobs", []):
+                    batches = job.get("batches") or {}
+                    rows.append(dict(job_spec=dict(kernel_slug=job.get("ref")), version=job.get("version"),
+                        status=job.get("status"), progress=dict(phase=job.get("phase"),
+                            batches_done=batches.get("done"), batches_total=batches.get("total"))))
+            value["tree_progress"] = _public_tree_progress(dict(tree_progress=_goal38_tree_progress(self.root, goal38, rows)))
             return value
         pointer = dashboard.read_json(self.root / "research/CURRENT_HUMAN_FIT_GOAL.json")
         active_goal38 = (pointer.get("revision") == 38

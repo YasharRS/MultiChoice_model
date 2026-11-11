@@ -13,6 +13,32 @@ from tools.kaggle_live_sources import OfficialSources
 ACTIVE = {"RUNNING", "QUEUED", "SUBMITTED", "PENDING", "COMPILING", "CANCEL_REQUESTED", "READ_ERROR"}
 
 
+def artifact_progress(entry, row):
+    """Read preservation counters only for this exact notebook version."""
+    job = entry["job"]
+    folder = entry["state_path"].parent / "artifact_inventory"
+    path = folder / (job["job"] + ".json")
+    if path.parent != folder or type(row.get("version")) is not int or row["version"] < 1:
+        return {}
+    try:
+        saved = json.loads(path.read_text(encoding="utf-8-sig"))
+        if (saved.get("schema") != "vision_artifact_inventory_v1" or saved.get("ref") != job["kernel_slug"]
+                or type(saved.get("version_number")) is not int
+                or saved.get("version_number") != row["version"]):
+            return {}
+        def count(key):
+            value = saved.get(key)
+            return value if type(value) is int and value >= 0 else None
+        files = saved.get("files", [])
+        verified = sum(isinstance(f, dict) and f.get("backup_status") == "verified" for f in files) if isinstance(files, list) else None
+        return dict(verified_files=verified, downloaded_files=count("downloaded_files"),
+                    available_files=count("available_files"), bytes=count("downloaded_bytes"),
+                    backup_complete=bool(saved.get("backup_complete") is True and not saved.get("listing_stale")
+                        and saved.get("session_status") in TERMINAL and row.get("status") in TERMINAL))
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
+
+
 def entries(root, terminal=()):
     root = Path(root)
     try:
@@ -137,6 +163,7 @@ class ParallelReader:
                 row["stage_line"] = entry["job"].get("family", "Waiting for worker progress")
             if probe_stage:
                 row["stage_line"] = probe_stage
+            row["artifact_details"] = artifact_progress(entry, row)
             sample = row.get("gpu")
             if sample:
                 checked = validate_telemetry(dict(sample, schema="vision_gpu_telemetry_v1"), entry["job"], entry["saved"], now=stamp)

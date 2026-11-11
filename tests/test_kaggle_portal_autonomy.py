@@ -27,6 +27,33 @@ def test_explicit_parallel_service_does_not_depend_on_research_plan_updates(monk
     assert result["monitor"]["service"] == "kaggle_parallel_live"
 
 
+def test_parallel_tree_receives_current_exact_rows_and_adds_automatic_state(monkeypatch, tmp_path):
+    from tools import kaggle_parallel_monitor
+
+    class Parallel:
+        def __init__(self, *args):
+            pass
+
+        def __call__(self):
+            return dict(updated_at=NOW.isoformat(), batch=dict(run_id="new-run", stage="research"),
+                accounts=[dict(account="owner", jobs=[dict(ref="owner/notebook", version=3,
+                    status="RUNNING", phase="measuring", batches=dict(done=2, total=9))])])
+
+    seen = []
+    def progress(root, execution, rows):
+        seen.extend(rows)
+        return dict(K3_oracle=dict(status="running", note="Current exact run"))
+
+    monkeypatch.setattr(kaggle_parallel_monitor, "ParallelReader", Parallel)
+    monkeypatch.setattr(portal.dashboard, "read_json", lambda path: {})
+    monkeypatch.setattr(portal, "_goal38_tree_progress", progress)
+    result = portal.SnapshotReader(tmp_path, "future-round", tmp_path / "status.json", parallel_only=True)()
+    assert seen[0]["job_spec"]["kernel_slug"] == "owner/notebook"
+    assert seen[0]["version"] == 3 and seen[0]["progress"]["batches_done"] == 2
+    assert result["tree_state"]["branches"][0]["leaves"][0]["id"] == "owner/notebook@3"
+    assert result["tree_progress"]["K3_oracle"]["status"] == "running"
+
+
 def cached_value(*, sample_age=0, poll_age=0, status="RUNNING", monitor=None):
     measured = (NOW - timedelta(seconds=sample_age)).isoformat()
     checked = (NOW - timedelta(seconds=poll_age)).isoformat()
