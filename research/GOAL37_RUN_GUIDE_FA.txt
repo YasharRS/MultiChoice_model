@@ -213,3 +213,10 @@ python -B -m tools.audit_goal37_k3_readout_bounds --register NEW_K3_BOUND_PLAN.j
 python -B -m tools.audit_goal37_k3_readout_bounds --plan NEW_K3_BOUND_PLAN.json --plan-sha256 K3_BOUND_PLAN_SHA256 --output NEW_K3_BOUND_RESULT.json
 
 این بررسی ۴۲۰ مسیر واقعیِ ذخیره‌شده را بازخوانی می‌کند. با آستانهٔ ثابت ۲۰ هرتز، امکان انتخاب‌های دیگر را در دو حالت ۵۰ میلی‌ثانیه پایداری و بدون آن می‌سنجد. اجازهٔ انتخاب زمان جداگانه در هر مسیر، کران خوش‌بینانه می‌دهد. حداقل دو خطا ممکن است از زمان‌های متفاوت به دست آید. آزمون یک خوانش علّی مشترک مرحلهٔ جداگانه‌ای است.
+
+۱۷. آزمون یک خوانش علّی با سابقهٔ رقابت
+
+python -B -m tools.audit_goal37_k3_competition_history --register NEW_HISTORY_PLAN.json
+python -B -m tools.audit_goal37_k3_competition_history --plan NEW_HISTORY_PLAN.json --plan-sha256 HISTORY_PLAN_SHA256 --output NEW_HISTORY_RESULT.json
+
+در زمان تصمیم، همان گزینهٔ پیشتاز باید دست‌کم در دو سوم پنجرهٔ علّی ۱۵۰ میلی‌ثانیه‌ای پیشتاز یکتا بوده باشد. آستانهٔ ۲۰ هرتز و پایداری ۵۰ میلی‌ثانیهٔ نسخهٔ مرجع نیز برقرارند. این غربال ۴۲۰ مسیر TRAIN و ۴۰ مسیر کنترل را پوشش می‌دهد. برازش زمان و اطمینان و مقایسه روی ۱۲۰ تصویر کنارگذاشته‌شده مراحل جداگانه‌اند.

@@ -1,0 +1,109 @@
+{
+  "schema": "goal37_k3_causal_competition_history_review_seal_v1",
+  "status": "verified_ownTRAIN_choice_improvement_both_choice_margins_still_exceeded",
+  "recorded_at": "2026-11-11T03:49:59.751412+00:00",
+  "previous_cost_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K3_T11_READOUT_BOUND_REVIEW_20261111.json",
+    "sha256": "a7134683a638664388476b5b5b7407edcbc9e499c247d61b476e03b8f25aaeb3"
+  },
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_t11_competition_history_registration_01.json",
+    "sha256": "67a73a708269611ded03558d47b0c1cf273cc0992c021fe6c224768a0bad968d"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_t11_competition_history_01.json",
+    "sha256": "6d4865c70a727a35f0c3dc48e331540039fd3b4df455a05c6024c89bfa92094b"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_t11_competition_history_independent_01.json",
+    "sha256": "1c9f05802d586f4c84510ba8288cc06d1b05de188938b74ff35edecf28740337"
+  },
+  "exact_full_R0_availability": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_t11_held_archive_availability_01.json",
+    "sha256": "c4508abab2551f50ccf18db1dc8514738613452b035457c921265b57de1251fe"
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_goal37_k3_competition_history.py",
+    "sha256": "07a1494fbea46916978c34e1bc17eabe978bbe85d312ed4b6d6d96f960f5566f"
+  },
+  "reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\review_K3_t11_competition_history_01.py",
+    "sha256": "901845f17981a0e5fb3068ea1460ad568f9d615c7f16da78afe470d655866453"
+  },
+  "verified_ownTRAIN_paths": 420,
+  "verified_nominal_paths": 40,
+  "original_observations_represented": 8400,
+  "original_margins": {
+    "choice_jsd": 0.01554102469316175,
+    "accuracy": 0.08929166666666662,
+    "DT": 0.16051783287973342,
+    "RT": 0.25536332912496246,
+    "C": 10.672943696394576
+  },
+  "choice_metrics": {
+    "reference": {
+      "choice_jsd": 0.02535426589938442,
+      "accuracy_mae": 0.12130952380952381,
+      "max_response_bias": 0.03630952380952381,
+      "tie_fraction": 0.0,
+      "timeout_fraction": 0.004761904761904762
+    },
+    "candidate": {
+      "choice_jsd": 0.023925190948200052,
+      "accuracy_mae": 0.11773809523809524,
+      "max_response_bias": 0.03154761904761905,
+      "tie_fraction": 0.0,
+      "timeout_fraction": 0.004761904761904762
+    }
+  },
+  "choice_guards": {
+    "choice_jsd": true,
+    "accuracy_mae": true,
+    "max_response_bias": true,
+    "tie_fraction": true,
+    "timeout_fraction": true
+  },
+  "nominal_controls_eligible": true,
+  "paired_neural_timing": {
+    "reference_decisions": 418,
+    "candidate_decisions": 418,
+    "paired_decisions": 418,
+    "delayed": 104,
+    "mean_paired_delay_ms": 14.130622009569379,
+    "paired_delay_quantiles_10_50_90_max_ms": [
+      0.0,
+      0.0,
+      46.800000000000004,
+      482.8
+    ],
+    "changed_states": 7
+  },
+  "cow92": {
+    "reference_decisions": 28,
+    "candidate_decisions": 28,
+    "paired_decisions": 28,
+    "delayed": 7,
+    "mean_paired_delay_ms": 15.957142857142857,
+    "paired_delay_quantiles_10_50_90_max_ms": [
+      0.0,
+      0.0,
+      49.900000000000006,
+      173.3
+    ],
+    "changed_states": 0
+  },
+  "charges_process_seconds": {
+    "registration": 0.03125,
+    "producer": 2.03125,
+    "independent": 1.46875,
+    "archive_availability": 0.625
+  },
+  "next": "Extract exact causal decision gaps and latencies for ownTRAIN only. Compare matched original observers. If justified, lock the identical policy and observers before one evaluation on the existing 120 source_0 held R0 paths.",
+  "held_human_outcomes_read": false,
+  "new_native_paths": 0,
+  "new_fits": 0,
+  "readout_promoted": false,
+  "protected_best_retained": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

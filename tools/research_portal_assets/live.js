@@ -28,6 +28,7 @@
         goal37_composition_ownTRAIN_paired_K4_R0: "چهارکلاسه · پایلوت جفت‌شدهٔ ورودی",
         fixed_parent_native_anchor: "بازپخش نسخهٔ محفوظ",
         parallel_gpu_validation_and_compile: "آماده‌سازی و کامپایل GPU",
+        paired_native_anchors_and_controls: "بازپخش مرجع و اجرای کنترل‌ها",
         CPU_screen_complete: "پایان غربال CPU",
         running: "در حال برازش",
         "Finished; published results available": "اجرا پایان یافته و خروجی‌ها منتشر شده‌اند",
