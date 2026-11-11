@@ -1,0 +1,265 @@
+{
+  "schema": "goal38_paired_recurrence_behavioral_review_registration_v1",
+  "status": "registered_after_nominal_controls_before_new_native_results_and_held_scoring",
+  "recorded_at": "2026-11-11T17:08:12.171426+00:00",
+  "run_id": "goal38-paired-recurrence-20261111t170030z",
+  "preparation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-paired-recurrence-20261111t170030z\\preparation.json",
+    "sha256": "8b55f81bff8d6ca45e62f6e5f56f443254cf495b428f46e54967092894f6cbc7"
+  },
+  "server_submission": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-paired-recurrence-20261111t170030z\\server_submission_validation_01.json",
+    "sha256": "cf07f5d89628c9b719173134f62b37e2d894064daee11404488e683ea13f14a9"
+  },
+  "input_rehearsal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-paired-recurrence-20261111t170030z\\cold_source_preflight.json",
+    "sha256": "adbd2e214358eb8387ca08ea809626339a886fbd157af2954c48fd744a1a5254"
+  },
+  "jobs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\dist\\kaggle_parallel_vision\\goal38-paired-recurrence-20261111t170030z\\jobs_manifest.json",
+    "sha256": "caa04d31216c66ec3f7e5e9c055ea14552dfffb790bc9cbb7b6631dc1d10eaac"
+  },
+  "original_fold_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\reporting_original_folds_registration_01.json",
+    "sha256": "fae8433d794533819d7552194e5b712c3bef4e950eee6f59a43dcef754b9a3f9"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "original_trial_file_identity": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\phase1_data_02\\trials.csv",
+    "sha256": "590c2c6d5cca779476997af94557e560766297ae6a45e1f734850b3336c6ef45"
+  },
+  "original_R10_reference_and_observer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\current_reference_R10_comparison_01\\comparison.json",
+    "sha256": "5bbb29c1c1d7c21583c481b2ffb52de41c9781121de7c7f13dc57a29da8f351b"
+  },
+  "code": {
+    "native_verifier": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\collect_goal38_paired_recurrence.py",
+      "sha256": "1d8b34e7228d0acf9bc89c5a15ba84e4703b22a7d750a3033d49f85fe60d834c"
+    },
+    "fixed_readout": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\compare_goal38_fixed_clock_wang.py",
+      "sha256": "e49ba2f2d3c66043c8fbcb695d089e829e0a8756cf8fb39576710a2cbc3bf6b7"
+    },
+    "causal_readout": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\behavioral\\research\\accumulated_readout.py",
+      "sha256": "25a2a300da71f80bc478e5e58fdc6649ac3205f582025f3a78211d9c9815a863"
+    },
+    "matched_observation_fit": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\fit_goal38_accumulated_wang.py",
+      "sha256": "057a2a9c48ae7c3ea6e50cc47ab5bc5319b63115923f2907b80488a67f0e49b2"
+    }
+  },
+  "native_readiness": {
+    "require": "All six exact-v1 official receipts, full artifact preservation, two distinct GPUs per shard, exact CPU/CUDA and archived ON-anchor replays, verified parameters, original Hz/seed/slot pairing, and complete independently collected native coverage. Preserve any failure separately.",
+    "original_images": {
+      "3class": 540,
+      "4class": 720
+    },
+    "actual_repeats": [
+      0,
+      1,
+      2
+    ],
+    "fresh_OFF_paths": 3180,
+    "reused_verified_OFF_paths": 600,
+    "archived_matched_ON_paths": 3780,
+    "software_conditions": "Same task-specific frozen SNN, visual-only connector, original stimulus window/clock, full 2,000-neuron geometry, matched random streams. Only both recurrent synaptic switches change from one to zero. Anchors and controls never count as scored trials."
+  },
+  "evaluation": {
+    "partitions": "Use the original five source and five subject folds and original noise/class balancing. Fit each observer on its own TRAIN only and freeze input identities, rule, coefficients and eligibility before reading that fold's held outcomes. Preserve every original observed trial.",
+    "primary_choice_attribution": "For each pair use identical 1000 ms from onset, equal-weight three actual repeats, and the unique accumulated selective-spike count leader. Equal positive leaders remain ties. Zero activity remains a timeout. No human-calibrated choice rule.",
+    "direct_evidence": "Compare unique leader of the same nonnegative matched sensory Hz dose integrated over actual 30 bin durations on the 0.1 ms schedule. Keep positive ties and silent timeouts. Compare choice and accuracy; a fixed physical cutoff supplies no human DT or RT. Independently retain the protocol's ownTRAIN no-image predictor.",
+    "secondary_wang_reports": "Use the same causal accumulated-spike rule for both circuits at 5 ms observation steps, 250 ms minimum exposure, 50 ms stable unique-winner dwell, and cutoff 1000 ms after onset. Use the one archived label-free nominal background threshold per task/mode from controls below with multiplier 1. No post hoc threshold choice; differing thresholds define a secondary calibrated comparison and must not replace the primary identical-readout attribution.",
+    "secondary_observers": "Fit the same original 7-parameter time/numeric confidence observation family independently for ON and OFF using the identical ownTRAIN support, single-thread watchdog, evaluation limits, fit stages and success guard. Decision time and confidence input are observed crossing latency and cumulative winner-minus-runner-up mean rate. Preserve ties/timeouts and undefined continuous groups, and score only a valid frozen calibration.",
+    "readout_controls": {
+      "3class": {
+        "ON": {
+          "version": 1,
+          "ref": "yasharrs/wang-r10-3c-s0-20261101t213001z",
+          "batch_indices": [
+            0,
+            1
+          ],
+          "boundary": 3.315398907929359,
+          "background_unique_decisions": 1,
+          "preferred": {
+            "n": 15,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 0.9333333333333333,
+            "recall": [
+              1.0,
+              1.0,
+              0.8
+            ],
+            "eligible": true,
+            "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+          },
+          "files": {
+            "yasharrs/wang-r10-3c-s0-20261101t213001z/1/human_outputs/batches/batch_0000/batch.json": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\artifact_backups\\wang-r10-3c-s0\\d705db74b35c\\v1\\batch-e4422d0eb33e00.json",
+              "sha256": "45350b230e2653382796aca38d91f9d62ae0e2fa28c3da49976e07f1171cebe1"
+            },
+            "yasharrs/wang-r10-3c-s0-20261101t213001z/1/human_outputs/batches/batch_0000/activity.npz": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\artifact_backups\\wang-r10-3c-s0\\d705db74b35c\\v1\\activity-8a404eed6385f9.npz",
+              "sha256": "7332624290e21d990690b1158d2053b32259b0f34fc65d300a7ee78b6f010610"
+            },
+            "yasharrs/wang-r10-3c-s0-20261101t213001z/1/human_outputs/batches/batch_0001/batch.json": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\artifact_backups\\wang-r10-3c-s0\\d705db74b35c\\v1\\batch-481819ca0ec030.json",
+              "sha256": "2b1b3297b2289ea47498da74236c4df313cd4c9c2c42bb257634d42a5d6591a6"
+            },
+            "yasharrs/wang-r10-3c-s0-20261101t213001z/1/human_outputs/batches/batch_0001/activity.npz": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\artifact_backups\\wang-r10-3c-s0\\d705db74b35c\\v1\\activity-e1cd45167f70db.npz",
+              "sha256": "09836e19ced361e53349c83f2cb4040227ca39ea80df9d7344f61bc784078e65"
+            }
+          }
+        },
+        "OFF": {
+          "version": 1,
+          "ref": "aahm18766/wang-off-3c-20261104t111745z",
+          "batch_indices": [
+            3,
+            4
+          ],
+          "boundary": 1.2061709917584589,
+          "background_unique_decisions": 1,
+          "preferred": {
+            "n": 15,
+            "unique_fraction": 1.0,
+            "preferred_accuracy": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "eligible": true,
+            "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+          },
+          "files": {
+            "aahm18766/wang-off-3c-20261104t111745z/1/human_outputs/batches/batch_0003/batch.json": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\artifact_backups\\wang-off-3c\\6c255cd9e6f9\\v1\\batch-bb8baac7820af1.json",
+              "sha256": "d25e083633745c68f54bc70714e33daa22025e52f63f58443e19462ee475f477"
+            },
+            "aahm18766/wang-off-3c-20261104t111745z/1/human_outputs/batches/batch_0003/activity.npz": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\artifact_backups\\wang-off-3c\\6c255cd9e6f9\\v1\\activity-6306db2f1d03cd.npz",
+              "sha256": "226c18709b54ad7071e258b00273fc830e0205cb72e43bd3ed7521c526abbc20"
+            },
+            "aahm18766/wang-off-3c-20261104t111745z/1/human_outputs/batches/batch_0004/batch.json": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\artifact_backups\\wang-off-3c\\6c255cd9e6f9\\v1\\batch-040e4c4070a3d7.json",
+              "sha256": "01258a1129fe2cb04dd81bf33494bdf9eb1d668744a89101a62f9c03b62a6c21"
+            },
+            "aahm18766/wang-off-3c-20261104t111745z/1/human_outputs/batches/batch_0004/activity.npz": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\artifact_backups\\wang-off-3c\\6c255cd9e6f9\\v1\\activity-1777afe4fd3218.npz",
+              "sha256": "3b731af81c903eb71cba6b7ee18d35cd4c8c9c11374df373cecc204a1efea1bd"
+            }
+          }
+        },
+        "max_abs_matched_nominal_rate_difference_hz": [
+          0.0,
+          7.105427357601002e-15
+        ]
+      },
+      "4class": {
+        "ON": {
+          "version": 1,
+          "ref": "aahm18766/wang-r10-4c-s1-20261101t213001z",
+          "batch_indices": [
+            0,
+            1
+          ],
+          "boundary": 2.5175440748900675,
+          "background_unique_decisions": 1,
+          "preferred": {
+            "n": 16,
+            "unique_fraction": 0.875,
+            "preferred_accuracy": 0.75,
+            "recall": [
+              1.0,
+              0.5,
+              0.75,
+              0.75
+            ],
+            "eligible": true,
+            "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+          },
+          "files": {
+            "aahm18766/wang-r10-4c-s1-20261101t213001z/1/human_outputs/batches/batch_0000/batch.json": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\artifact_backups\\wang-r10-4c-s1\\7baed19c47ef\\v1\\batch-e4422d0eb33e00.json",
+              "sha256": "80bd5a078ec941d06be2065c4fd17a645130fbd8424309512277e1c6b97433c5"
+            },
+            "aahm18766/wang-r10-4c-s1-20261101t213001z/1/human_outputs/batches/batch_0000/activity.npz": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\artifact_backups\\wang-r10-4c-s1\\7baed19c47ef\\v1\\activity-8a404eed6385f9.npz",
+              "sha256": "da51092f04d6245c6a9a87e497216751499f392f38b0e3b9384fc73292716db0"
+            },
+            "aahm18766/wang-r10-4c-s1-20261101t213001z/1/human_outputs/batches/batch_0001/batch.json": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\artifact_backups\\wang-r10-4c-s1\\7baed19c47ef\\v1\\batch-481819ca0ec030.json",
+              "sha256": "405c0583f2a25bd0b14184fe910702f40fdaba7363c3c8c9d14ae045978483e5"
+            },
+            "aahm18766/wang-r10-4c-s1-20261101t213001z/1/human_outputs/batches/batch_0001/activity.npz": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\artifact_backups\\wang-r10-4c-s1\\7baed19c47ef\\v1\\activity-e1cd45167f70db.npz",
+              "sha256": "70546cd0bc5da971546fcefeac6dba484ac03081a376f6cad64234a337a399af"
+            }
+          }
+        },
+        "OFF": {
+          "version": 1,
+          "ref": "barekati77/wang-off-4c-20261104t111745z",
+          "batch_indices": [
+            3,
+            4
+          ],
+          "boundary": 1.2061709917584589,
+          "background_unique_decisions": 1,
+          "preferred": {
+            "n": 16,
+            "unique_fraction": 0.875,
+            "preferred_accuracy": 0.875,
+            "recall": [
+              1.0,
+              0.5,
+              1.0,
+              1.0
+            ],
+            "eligible": true,
+            "interpretation": "Minimal nominal 40 Hz control responsiveness, not a statistical capacity proof or human-fit acceptance criterion."
+          },
+          "files": {
+            "barekati77/wang-off-4c-20261104t111745z/1/human_outputs/batches/batch_0003/batch.json": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\artifact_backups\\wang-off-4c\\350cf61e496c\\v1\\batch-bb8baac7820af1.json",
+              "sha256": "932c7023e9907ea2c7b11ad2f1fa6a8192f1f0b916989e89170813ceec20517e"
+            },
+            "barekati77/wang-off-4c-20261104t111745z/1/human_outputs/batches/batch_0003/activity.npz": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\artifact_backups\\wang-off-4c\\350cf61e496c\\v1\\activity-6306db2f1d03cd.npz",
+              "sha256": "aeaac6fd977b42982f665e676fab7c2db8f5fa8839057e7cf8baa432e50959f3"
+            },
+            "barekati77/wang-off-4c-20261104t111745z/1/human_outputs/batches/batch_0004/batch.json": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\artifact_backups\\wang-off-4c\\350cf61e496c\\v1\\batch-040e4c4070a3d7.json",
+              "sha256": "8661974a69ee188abe1a3cc47a5936da6e4a27feac153444ac234835f013954c"
+            },
+            "barekati77/wang-off-4c-20261104t111745z/1/human_outputs/batches/batch_0004/activity.npz": {
+              "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal30-native-images-20261104t111745z\\artifact_backups\\wang-off-4c\\350cf61e496c\\v1\\activity-1777afe4fd3218.npz",
+              "sha256": "17257d6b65ddc0012e6ee59ae6189789f6d366082d65e2b4e9cfda70543b83e9"
+            }
+          }
+        },
+        "max_abs_matched_nominal_rate_difference_hz": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "endpoints": "Separately report response distribution JSD, accuracy MAE, mean DT MAE, mean RT MAE and mean numeric confidence MAE by class and noise, together with choice bias, ties, timeouts, decision coverage and missing groups. Report primary fold outcomes separately and the original 200 ownTRAIN human-human margins. Include matched R3 reference and separate original protected R10 provenance. Never let a joint score hide a failing endpoint.",
+    "uncertainty": "Pair recurrence outcomes by stimulus, seed and slot. Resample source-image and subject groups for human uncertainty and separate dependence-aware neural repeat summaries. Report intervals by task.",
+    "interpretation": "Ablation effect conditional on these two frozen visual connectors, the same cohort and the tested native parameters. Secondary observation mappings are explicit calibration, not physiology. The fixed-readout comparison neither selects a new head nor certifies necessity over all optimized comparators. The existing qualified K4 and failure-directed K3 fit work remains separate."
+  },
+  "training_new_human_connector": false,
+  "fitting_performed": false,
+  "human_outcomes_opened": false,
+  "new_native_outputs_opened": false,
+  "population_generalization_claim": false,
+  "final_R10_claim": false,
+  "goal_complete": false
+}
