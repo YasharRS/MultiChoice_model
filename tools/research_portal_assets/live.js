@@ -1,6 +1,23 @@
 (() => {
     "use strict";
 
+    const liveOrigin = document.querySelector('meta[name="research-portal-live-origin"]')?.content;
+    const page = new URL(window.location.href);
+    if (liveOrigin) {
+        const canonical = new URL(liveOrigin);
+        const loopback = new Set(["127.0.0.1", "localhost"]);
+        if (canonical.protocol === "http:" && loopback.has(canonical.hostname) && loopback.has(page.hostname)
+                && page.origin !== canonical.origin) {
+            const next = new URL(canonical.origin);
+            next.pathname = page.pathname;
+            next.search = page.search;
+            next.hash = page.hash;
+            if (!next.searchParams.has("view")) next.searchParams.set("view", "live");
+            window.location.replace(next.href);
+            return;
+        }
+    }
+
     const panel = document.getElementById("live-dashboard");
     const tree = document.getElementById("research-tree-panel");
     const navigation = Array.from(document.querySelectorAll("[data-portal-view]"));
@@ -199,6 +216,8 @@
         title.title = safe(ref);
         if (Number.isInteger(job.version)) make("span", "live-job-version", "v" + job.version, name).dir = "ltr";
         badge(job.status || "UNKNOWN", header);
+        const current = job.phase || job.stage || "";
+        const phase = current.split(" | ", 1)[0];
         const batches = job.batches;
         const hasProgress = batches && numeric(batches.done) && numeric(batches.total) && batches.total > 0;
         const progress = make("span", "live-progress-block", undefined, header);
@@ -208,7 +227,9 @@
             const caption = "آخرین لاگ · " + number.format(batches.done) + " از " + number.format(batches.total) + " دسته";
             count.title = caption;
             count.setAttribute("aria-label", caption);
-            if (job.status === "RUNNING") {
+            if (job.status === "RUNNING" && batches.done === 0 && phase === "parallel_gpu_validation_and_compile") {
+                make("small", "live-muted", "کنترل و کامپایل", progress);
+            } else if (job.status === "RUNNING") {
                 const bar = make("progress", "live-progress", undefined, progress);
                 bar.max = batches.total;
                 bar.value = batches.done;
@@ -232,8 +253,7 @@
             ? "نسخهٔ دقیق " + number.format(job.version) + " · وضعیت از API کگل"
             : job.status === "SUBMISSION_UNCONFIRMED" ? "نسخهٔ ارسال‌شده تأیید نشده است."
                 : "نسخه‌ای ارسال نشده است.", content);
-        const current = job.phase || job.stage;
-        if (current) make("p", "live-phase", phases[current] || current, content);
+        if (current) make("p", "live-phase", phases[current] || phases[phase] || current, content);
         if (job.error) make("p", "live-job-error", job.error, content);
         renderGPU(job, content);
         const artifacts = job.artifacts || {};
@@ -302,7 +322,8 @@
                 make("p", "", state + " · " + formatted(fit.attempts_complete) + " نامزد بررسی‌شده", localProgress);
                 continue;
             }
-            make("strong", "", "اتصال دوهدفهٔ چهارکلاسه · آخرین پیشرفت ثبت‌شده", localProgress);
+            const taskName = {"3class": "سه‌کلاسه", "4class": "چهارکلاسه"}[fit.task];
+            make("strong", "", taskName || fit.task || "محاسبهٔ محلی", localProgress);
             make("p", "", (phases[fit.status] || fit.status) + " · "
                 + formatted(fit.attempts_complete) + " تلاش ذخیره‌شده"
                 + " · محاسبهٔ CPU " + formatted(fit.charged_process_seconds, " ثانیه"), localProgress);
