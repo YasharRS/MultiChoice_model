@@ -201,5 +201,8 @@ python -B -m tools.review_goal37_sensory_composition_preparation --preparation N
 python -B -m tools.run_goal37_sensory_composition --preparation VERIFIED_PREPARATION.json
 python -B -m tools.run_goal37_sensory_composition --preparation VERIFIED_PREPARATION.json --execute
 python -B -m tools.score_goal37_sensory_composition --bank VERIFIED_NATIVE_BANK.json --registration research/GOAL37_K4_SENSORY_COMPOSITION_CHOICE_20261111.json --output NEW_CHOICE_REPORT.json
+python -B -m tools.review_goal37_sensory_composition_choices --score NEW_CHOICE_REPORT.json --output NEW_INDEPENDENT_REVIEW.json
 
 ساخت و بازبینی بسته محلی‌اند. بررسی مستقل هش فایل‌های تنظیم ارسال و هم‌ترازی ورودی هر ۲۰۰ تصویر را ثبت می‌کند. اجرای کنترلر از مفسر API با احراز هویت جداگانه انجام می‌شود. پس از قطع محلی، همان دستور اجرا و همان شناسهٔ آماده‌سازی حفظ می‌شود. ابتدا زنده‌بودن کنترلر و فرزند ثبت‌شده بررسی شود. ارسال نامشخص باید با وضعیت رسمی همان شناسه حل شود تا ارسال دوباره اتفاق نیفتد.
+
+بازبینی امتیاز انتخاب از شمارش مستقیم پاسخ‌ها در ۲۰ حالت کلاس و نویز استفاده می‌کند. هر حالت ۱۰ مسیر واقعی مدل و ۲۰۰ پاسخ انسانی دارد. پنج شرط انتخاب و هر دو مقایسه با مرجع دوباره محاسبه می‌شوند. این غربال فقط برای بخش آموزش است.
