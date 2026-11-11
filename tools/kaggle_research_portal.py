@@ -16,6 +16,7 @@ import threading
 import time
 from urllib.parse import unquote, urlsplit
 
+from tools.kaggle_operator_handoff import OperatorReceipts, ReceiptCheckBusy, ReceiptNotFound
 from tools.kaggle_parallel_vision import safe_message, state_lock, write_json
 from tools import research_dashboard as dashboard
 from tools import watch_research
@@ -24,7 +25,9 @@ from tools.watch_kaggle_vision import SnapshotMemory
 ROOT = Path(__file__).resolve().parents[1]
 ACCOUNTS = dashboard.GOAL36_ACCOUNTS
 ASSETS = frozenset({
-    "index.html", "tree.js", "live.js", "live.css",
+    "index.html", "tree.js", "live.js", "live.css", "operator-handoff.html", "operator-handoff.js",
+    "operator-smoke.json",
+    *(f"operator-smoke-{account}.zip" for account in ACCOUNTS),
     "3class_best_fit_by_class.svg", "4class_best_fit_by_class.svg",
     "goal38_k3_class_noise.svg", "goal38_k4_class_noise.svg",
 })
@@ -825,13 +828,41 @@ class PortalHandler(BaseHTTPRequestHandler):
     def _json(self, value, code=200):
         self._respond(json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8"), code=code)
 
+    def _operator_action(self, action):
+        if self.headers.get_content_type() != "application/json":
+            return self._json(dict(error="رسید را از فرم همین پرتال بفرست."), 415)
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 1 <= length <= 1024:
+                raise ValueError("اندازهٔ رسید معتبر نیست.")
+            payload = json.loads(self.rfile.read(length))
+        except (ValueError, UnicodeError):
+            return self._json(dict(error="قالب رسید معتبر نیست."), 400)
+        try:
+            return self._json(action(payload))
+        except ReceiptNotFound as exc:
+            return self._json(dict(error=str(exc)), 404)
+        except ReceiptCheckBusy as exc:
+            return self._json(dict(error=str(exc)), 409)
+        except ValueError as exc:
+            return self._json(dict(error=_text(exc)), 400)
+        except (OSError, KeyError, TypeError):
+            return self._json(dict(error="پرتال نتوانست پروندهٔ رسیدها را بخواند یا ذخیره کند."), 500)
+
     def do_GET(self):
         if not self._allowed_host():
             return self._json(dict(error="Invalid local host"), 403)
         route = unquote(urlsplit(self.path).path)
-        if route == "/api/status":
+        if route == "/api/status" and self.server.portal_state is not None:
             return self._json(self.server.portal_state.snapshot())
-        name = "index.html" if route == "/" else route.lstrip("/")
+        if route == "/api/operator-runs":
+            try:
+                return self._json(self.server.operator_receipts.snapshot())
+            except (OSError, ValueError, KeyError, TypeError):
+                return self._json(dict(error="پرتال نتوانست پروندهٔ رسیدها را بخواند."), 500)
+        name = route.lstrip("/")
+        if route == "/":
+            name = "operator-handoff.html" if self.server.portal_state is None else "index.html"
         if name not in ASSETS:
             return self._json(dict(error="Not found"), 404)
         path = (self.server.static_root / name).resolve()
@@ -843,10 +874,14 @@ class PortalHandler(BaseHTTPRequestHandler):
         origins = (f"http://127.0.0.1:{self.server.server_port}", f"http://localhost:{self.server.server_port}")
         if (not self._allowed_host() or self.headers.get("Origin") not in (*origins, None)
                 or self.headers.get("Sec-Fetch-Site") == "cross-site"):
-            return self._json(dict(error="Only the local portal may refresh"), 403)
-        if urlsplit(self.path).path != "/api/refresh":
-            return self._json(dict(error="Not found"), 404)
-        return self._json(dict(accepted=self.server.portal_state.request_refresh()), 202)
+            return self._json(dict(error="Only the local portal may send requests"), 403)
+        route = urlsplit(self.path).path
+        if route == "/api/refresh" and self.server.portal_state is not None:
+            return self._json(dict(accepted=self.server.portal_state.request_refresh()), 202)
+        for suffix, action in (("", "register"), ("/check", "refresh"), ("/forget", "forget")):
+            if route == "/api/operator-runs" + suffix:
+                return self._operator_action(getattr(self.server.operator_receipts, action))
+        return self._json(dict(error="Not found"), 404)
 
 
 def main(argv=None):
@@ -856,22 +891,30 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument("--interval", type=int, default=30)
     parser.add_argument("--round-id", default="20261031t201300z")
+    parser.add_argument("--handoff-only", action="store_true", help="Serve receipts and downloads beside a running dashboard")
     args = parser.parse_args(argv)
     root = args.directory.resolve(strict=True)
-    if not (root / "index.html").is_file():
+    index = "operator-handoff.html" if args.handoff_only else "index.html"
+    if not (root / index).is_file():
         raise ValueError("Portal assets are unavailable")
-    reader = SnapshotReader(ROOT, args.round_id, args.cache)
-    state = PortalState(reader, args.interval, args.cache)
+    state = None
+    if not args.handoff_only:
+        reader = SnapshotReader(ROOT, args.round_id, args.cache)
+        state = PortalState(reader, args.interval, args.cache)
     with state_lock(args.cache):
         server = ThreadingHTTPServer(("127.0.0.1", args.port), PortalHandler)
         server.static_root = root
         server.portal_state = state
-        print(f"Local research portal http://127.0.0.1:{args.port}/?view=live", flush=True)
-        state.start()
+        server.operator_receipts = OperatorReceipts(args.cache.parent / "operator_runs.json", ACCOUNTS)
+        suffix = "/operator-handoff.html" if args.handoff_only else "/?view=live"
+        print(f"Local research portal http://127.0.0.1:{args.port}{suffix}", flush=True)
+        if state is not None:
+            state.start()
         try:
             server.serve_forever()
         finally:
-            state.close()
+            if state is not None:
+                state.close()
             server.server_close()
 
 

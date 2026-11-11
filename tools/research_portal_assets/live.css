@@ -3,12 +3,12 @@
     display: flex; flex-wrap: wrap; gap: 8px; max-width: 1500px; margin: auto;
     padding: 16px clamp(12px, 3vw, 42px) 0;
 }
-.portal-nav button {
+.portal-nav :is(button, a) {
     border: 1px solid #c7d6e6; border-radius: 8px; background: white;
-    padding: 7px 13px; font: inherit; color: #214a74; cursor: pointer;
+    padding: 7px 13px; font: inherit; color: #214a74; cursor: pointer; text-decoration: none;
 }
-.portal-nav button:focus-visible { outline: 3px solid #1767b5; outline-offset: 3px; }
-[data-portal-view].is-active { background: #214a74; color: #fff; border-color: #214a74; }
+.portal-nav :is(button, a):focus-visible { outline: 3px solid #1767b5; outline-offset: 3px; }
+.portal-nav :is([data-portal-view].is-active, [aria-current="page"]) { background: #214a74; color: #fff; border-color: #214a74; }
 body:has(#live-dashboard:not([hidden])) .portal-nav { max-width: 1120px; }
 #live-dashboard {
     --job-columns: minmax(0, 1fr) 7rem 5.25rem 6.75rem 1.5rem;
@@ -96,7 +96,7 @@ body:has(#live-dashboard:not([hidden])) .portal-nav { max-width: 1120px; }
     #live-dashboard { --job-columns: minmax(0, 1fr) 6.25rem 4rem 5.75rem 1.5rem; }
 }
 @media (max-width: 580px) {
-    .portal-nav button { font-size: .8rem; }
+    .portal-nav :is(button, a) { font-size: .8rem; }
     .live-columns { display: none; }
     .live-job > summary { grid-template-columns: auto auto minmax(0, 1fr) 1.5rem; row-gap: 4px; min-height: 52px; padding-block: 5px; }
     .live-job-name { grid-column: 1 / 4; }

@@ -312,7 +312,7 @@ def test_failed_refresh_keeps_previous_status_and_sanitizes_error():
 
 
 def handler_response(tmp_path, path, *, method="GET", origin=None,
-                     site=None, host="127.0.0.1:8766", state=None):
+                     site=None, host="127.0.0.1:8766", state=None, receipts=None, payload=None):
     """Exercise routing and origin checks using buffers, with no socket."""
     handler = portal.PortalHandler.__new__(portal.PortalHandler)
     handler.path = path
@@ -322,9 +322,14 @@ def handler_response(tmp_path, path, *, method="GET", origin=None,
         handler.headers["Origin"] = origin
     if site is not None:
         handler.headers["Sec-Fetch-Site"] = site
+    if payload is not None:
+        body = json.dumps(payload).encode("utf-8")
+        handler.headers["Content-Type"] = "application/json"
+        handler.headers["Content-Length"] = str(len(body))
+        handler.rfile = BytesIO(body)
     handler.server = SimpleNamespace(
         server_port=8766, static_root=tmp_path.resolve(),
-        portal_state=state or portal.PortalState(lambda: {}))
+        portal_state=state or portal.PortalState(lambda: {}), operator_receipts=receipts)
     handler.wfile = BytesIO()
     response = {"headers": {}}
     handler.send_response = lambda code: response.update(code=code)
@@ -392,6 +397,40 @@ def test_local_refresh_has_one_action_and_unknown_post_has_none(tmp_path):
     assert handler_response(tmp_path, "/api/cancel", method="POST", state=state)["code"] == 404
     assert calls == [1]
 
+
+
+def test_operator_routes_register_check_and_forget_exact_versions(tmp_path):
+    calls = []
+
+    def check(ref, version):
+        calls.append((ref, version))
+        return dict(kaggle_status="COMPLETE", last_check="verified", verified_at="2026-11-11T09:00:00+00:00")
+
+    receipts = portal.OperatorReceipts(tmp_path / "receipts.json", portal.ACCOUNTS, check=check)
+    endpoint = "/api/operator-runs"
+    target = dict(ref="barekati77/example-smoke", version=2)
+    local = dict(method="POST", origin="http://127.0.0.1:8766", payload=target, receipts=receipts)
+    assert handler_response(tmp_path, endpoint + "/check", **local)["code"] == 404
+    assert handler_response(tmp_path, endpoint, **dict(local, origin="https://example.invalid"))["code"] == 403
+    added = handler_response(tmp_path, endpoint, **local)
+    assert added["code"] == 200
+    assert json.loads(added["body"])["runs"][0]["last_check"] == "registered"
+    assert calls == []
+    verified = handler_response(tmp_path, endpoint + "/check", **local)
+    assert json.loads(verified["body"])["runs"][0]["kaggle_status"] == "COMPLETE"
+    assert calls == [("barekati77/example-smoke", 2)]
+    assert handler_response(tmp_path, endpoint, receipts=receipts)["body"] == verified["body"]
+    removed = handler_response(tmp_path, endpoint + "/forget", **local)
+    assert json.loads(removed["body"])["runs"] == []
+    assert calls == [("barekati77/example-smoke", 2)]
+
+
+def test_operator_assets_expose_only_download_packages(tmp_path):
+    for name in ("operator-handoff.html", "operator-handoff.js", "operator-smoke.json", "operator-smoke-yshahir.zip"):
+        (tmp_path / name).write_bytes(b"artifact")
+        assert handler_response(tmp_path, "/" + name)["body"] == b"artifact"
+    (tmp_path / "viewer-jobs.json").write_text("{}", encoding="utf-8")
+    assert handler_response(tmp_path, "/viewer-jobs.json")["code"] == 404
 
 
 def test_tree_progress_uses_only_verified_review_and_fixed_figure(tmp_path):
