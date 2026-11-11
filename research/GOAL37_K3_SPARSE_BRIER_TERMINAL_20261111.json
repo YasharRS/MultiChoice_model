@@ -1,0 +1,45 @@
+{
+  "schema": "goal37_k3_sparse_brier_terminal_seal_v1",
+  "recorded_at": "2026-11-11T05:02:03.250376+00:00",
+  "status": "terminal_zero_valid_inner_scores",
+  "first_solver": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_sparse_brier_gn_01\\comparison.json",
+    "sha256": "b3833061c2d6a21f6e890903f140da47bfaecdf76068400ab1608208717d53fd"
+  },
+  "direct_solver_technical_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_sparse_brier_row_space_01\\comparison.json",
+    "sha256": "848348ca23e40d0fe3a62c0f389bbadd571f5cb3b4777b32665474221030dd63"
+  },
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K3_LINEAR_EVENT_TERMINAL_20261111.json",
+    "sha256": "b4e59ab0dccc89f8476bafd102a20da6ac90b072faede5b86edfed9cf81646d8"
+  },
+  "producer_source_bindings": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_goal37_k3_sparse_brier.py",
+      "sha256": "21f0fcad99adb341d33158c5fb7530a5145cfa575c00fef78a127baee6e52425"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\repair_goal37_k3_sparse_brier_row_space.py",
+      "sha256": "3862cf35ff2cc5a7706422b30b3bf132a5428aa1a4504ec4e6e640d0bbde3ff2"
+    }
+  ],
+  "attempt_states": [
+    "invalid_CG",
+    "invalid_CG",
+    "invalid_CG"
+  ],
+  "direct_attempt_states": [
+    "iteration_limit",
+    "iteration_limit",
+    "iteration_limit"
+  ],
+  "attempt_process_seconds": 12.34375,
+  "direct_process_seconds": 15.484375,
+  "total_valid_inner_scores": 0,
+  "held_human_outcomes_read": false,
+  "new_native_paths": 0,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "disposition": "CG cap failure was technically repaired by the exact row-space SPD solver. All full nonlinear fits still fail the fixed gradient guard. Preserve protected K3 and do not repeat the same solve."
+}

@@ -27,6 +27,16 @@ ASSETS = frozenset({
     "3class_best_fit_by_class.svg", "4class_best_fit_by_class.svg",
 })
 PROFILES = {account: "personal" if account == "yasharrshahir" else account for account in ACCOUNTS}
+CONSTRAINED_PHASES = {
+    "checking_exact_state": "چهارکلاسه · بررسی وضعیت اجرای جفت‌شده",
+    "private_source_upload": "چهارکلاسه · بارگذاری بستهٔ خصوصی آزمون اتصال",
+    "submitting_once": "چهارکلاسه · ارسال آزمون اتصال به کگل",
+    "monitoring_exact_version": "چهارکلاسه · اجرای جفت‌شدهٔ اتصال روی ونگ",
+    "native_artifacts_preserved": "چهارکلاسه · خروجی آزمون اتصال ذخیره شد",
+    "technical_failure_preserved": "چهارکلاسه · خروجی‌های اجرای ناموفق ذخیره شد",
+    "needs_reconciliation": "چهارکلاسه · بازبینی وضعیت آزمون اتصال",
+    "storage_required_before_submission": "چهارکلاسه · فضای دریافت کافی نیست",
+}
 COMPOSITION_PHASES = {
     "private_source_upload": "چهارکلاسه · آماده‌سازی ورودی خصوصی",
     "submitting_once": "چهارکلاسه · ارسال دو پایلوت به کگل",
@@ -142,25 +152,32 @@ class SnapshotReader:
 
         execution = dashboard.read_json(self.root / "research/GOAL37_EXECUTION_20261111.json")
         goal37 = execution.get("schema") == "goal37_reproducible_fitting_execution_v1"
-        native = (execution.get("sensory_composition_native_preparation")
+        constrained = execution.get("K4_constrained_native_preparation") if goal37 else None
+        native = (constrained or execution.get("sensory_composition_native_preparation")
                   or execution.get("native_preparation")) if goal37 else None
         keywords = {}
         composition_state = None
+        constrained_state = None
         if native:
             path = Path(native["path"]).resolve()
             if not path.is_relative_to(self.root.parent / "work") or dashboard.read_json(path).get("schema") not in (
                     "goal37_temporal_offline_preparation_v1", "goal37_recurrence_offline_preparation_v1",
-                    "goal37_sensory_composition_offline_preparation_v1"):
+                    "goal37_sensory_composition_offline_preparation_v1", "goal37_k4_constrained_native_preparation_v1"):
                 raise ValueError("Registered Goal37 portal preparation differs")
             from tools.protected_kinetic_api import sha
             prep = dashboard.read_json(path)
             if sha(path) != native["sha256"] or sha(prep["jobs_manifest"]["path"]) != prep["jobs_manifest"]["sha256"]:
                 raise ValueError("Goal37 portal manifest binding changed")
             keywords = dict(jobs_path=prep["jobs_manifest"]["path"], state_path=prep["state"]["path"])
-            if prep["schema"] == "goal37_sensory_composition_offline_preparation_v1":
-                composition_state = Path(prep["state"]["path"]).resolve()
-                if not composition_state.is_relative_to(self.root.parent / "work"):
-                    raise ValueError("Composition deployment escaped project work")
+            if prep["schema"] in ("goal37_sensory_composition_offline_preparation_v1",
+                                  "goal37_k4_constrained_native_preparation_v1"):
+                deployment = Path(prep["state"]["path"]).resolve()
+                if not deployment.is_relative_to(self.root.parent / "work"):
+                    raise ValueError("Goal37 pilot deployment escaped project work")
+                if prep["schema"] == "goal37_k4_constrained_native_preparation_v1":
+                    constrained_state = deployment
+                else:
+                    composition_state = deployment
         value = watch_research.dashboard_context(
             watch_research.snapshot(self.round_id, self.root, self.memory, **keywords), self.root)
         if goal37:
@@ -195,6 +212,15 @@ class SnapshotReader:
                         if (attempt.get("ref") == row.get("job_spec", {}).get("kernel_slug")
                                 and row.get("version") is None and last_error.get("action") == "submit"):
                             row.update(status="SUBMISSION_UNCONFIRMED", error=last_error)
+            if constrained_state:
+                pilot = dashboard.read_json(constrained_state.with_name("constrained_connector_controller.json"))
+                if (pilot.get("schema") == "goal37_k4_constrained_connector_controller_v1"
+                        and pilot.get("preparation") == constrained):
+                    value["active_goal_stage"] = CONSTRAINED_PHASES.get(
+                        pilot.get("status"), value["active_goal_stage"])
+                value["portal_local"] = [dict(task="4class", status="verified",
+                    stage="بازبرازش اتصال در پنج بخش TRAIN", attempts_complete=5,
+                    measured_at=execution.get("updated_at"))]
         now = utcnow()
         pending_quota = [account for account in ACCOUNTS
                          if (dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) is None

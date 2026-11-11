@@ -274,3 +274,13 @@ python -B -m tools.refit_goal37_k4_constrained_brier register --registration NEW
 python -B -m tools.refit_goal37_k4_constrained_brier run --registration NEW_REFIT_PLAN.json --registration-sha256 REFIT_PLAN_SHA256
 
 بازبرازش پس از تأیید مستقل غربال و فقط با وزن مرجع و نیم‌گام ثبت‌شده انجام می‌شود. پنج وزن مستقل به بخش‌های منبع اصلی تعلق دارند. ارزیابی ونگ به بازبینی مستقل بازبرازش و آزمون‌های فنی خود نیاز دارد.
+
+۲۵. پایلوت چهارکلاسه با اتصال جدید و مرجع جفت‌شده
+
+python -B -m tools.prepare_goal37_k4_constrained_pilot --refit REFIT/comparison.json --review INDEPENDENT_REFIT_REVIEW.json --output NEW_INPUT_DIRECTORY
+python -B -m tools.review_goal37_k4_constrained_pilot --preparation NEW_INPUT_DIRECTORY/preparation.json --sha256 INPUT_SHA256 --output NEW_INPUT_REVIEW_DIRECTORY
+python -B -m tools.build_goal37_k4_constrained_native --review NEW_INPUT_REVIEW_DIRECTORY/input_review.json --sha256 REVIEW_SHA256 --stamp NEW_UTC_STAMP --account ibrainbytes
+python -B -m tools.run_goal37_k4_constrained_native --preparation NATIVE_PREPARATION.json --sha256 NATIVE_PREPARATION_SHA256 --check
+python -B -m tools.run_goal37_k4_constrained_native --preparation NATIVE_PREPARATION.json --sha256 NATIVE_PREPARATION_SHA256
+
+پس از تأیید مستقل بسته، اجرای آخر با پایتون احراز هویت جداگانهٔ Kaggle اجرا می‌شود. همین فرمان برای ادامهٔ همان نسخه به کار می‌رود. ۲۰۰ محرک از بخش آموزش منبع اول با همان گروه فیزیکی، slot و seed مرجع محفوظ ارزیابی می‌شوند. اجرای کنترل‌های روی هر دو GPU قبل از داده لازم است. ادامه، نسخهٔ دوم نمی‌سازد.

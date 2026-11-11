@@ -1565,3 +1565,7 @@ behavioral/research/paired_sensory*.py -text whitespace=blank-at-eol,-blank-at-e
 tools/paired_sensory*.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 bridge/linear_event_operator.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 tools/linear_lbfgsb_checkpoint.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve the exact source bytes in the K4 constrained connector capsule.
+behavioral/research/constrained_brier_native_gpu.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+bridge/constrained_brier_capsule.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
