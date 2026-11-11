@@ -5,10 +5,29 @@ const ownerStatus = document.querySelector("#owner-status");
 const message = document.querySelector("#receipt-message");
 const packageList = document.querySelector("#smoke-packages");
 const receiptList = document.querySelector("#operator-receipts");
+const oauthConfig = document.querySelector("#oauth-config");
+const oauthAccounts = document.querySelector("#oauth-accounts");
+const oauthSmoke = document.querySelector("#oauth-smoke");
+const oauthCheck = document.querySelector("#oauth-check");
+const oauthMessage = document.querySelector("#oauth-message");
+const oauthRound = document.querySelector("#oauth-round");
 const refPattern = /^[a-z0-9_][a-z0-9_-]{0,63}\/[a-z0-9][a-z0-9_-]{0,95}$/;
 let packages = [];
 let runs = [];
 let busy = false;
+let oauthSnapshot = null;
+let oauthBusy = false;
+let oauthPoll = null;
+let oauthRevision = 0;
+const oauthActivePhases = new Set(["preparing", "submitting", "running"]);
+const oauthPhaseLabels = {
+    preparing: "بررسی دسترسی و سهمیه",
+    submitting: "ارسال نوت‌بوک‌ها",
+    running: "در انتظار نتیجهٔ Kaggle",
+    ambiguous: "نیازمند تطبیق رسید ارسال",
+    finished: "دور به پایان رسید",
+    preflight_failed: "بررسی پیش از ارسال ناموفق بود",
+};
 
 function node(tag, text, className) {
     const element = document.createElement(tag);
@@ -135,7 +154,7 @@ function renderRuns() {
 
 function setBusy(value) {
     busy = value;
-    for (const button of document.querySelectorAll("main button")) button.disabled = value;
+    for (const button of document.querySelectorAll("main section:not(#oauth-panel) button")) button.disabled = value;
 }
 
 async function update(suffix, target) {
@@ -179,9 +198,149 @@ form.addEventListener("submit", event => {
     }
 });
 
+function oauthSay(text, error = false) {
+    oauthMessage.textContent = text;
+    oauthMessage.dataset.error = String(error);
+}
+
+function renderOAuth() {
+    const configured = oauthSnapshot?.configured === true;
+    const accounts = oauthSnapshot?.accounts || [];
+    const round = oauthSnapshot?.latest_round;
+    const connected = accounts.filter(account => account.connected === true).length;
+    if (configured) {
+        oauthConfig.textContent = `${connected} از ${accounts.length} حساب متصل‌اند. با اتصال هر ۶ حساب، پرتال برای هر حساب یک نوت‌بوک آزمون خصوصی می‌فرستد.`;
+    } else {
+        oauthConfig.textContent = oauthSnapshot?.reason
+            || "تنظیمات OAuth در دسترس نیست. ثبت برنامه نزد Kaggle و تنظیم شناسهٔ آن در پرتال را بررسی کن.";
+    }
+    oauthAccounts.replaceChildren(...accounts.map(account => {
+        const card = node("div", null, "package");
+        const top = node("div", null, "package-top");
+        const indicator = node("span", account.connected ? "متصل" : "در انتظار تأیید صاحب حساب", "status");
+        indicator.dataset.tone = account.connected ? "ok" : "neutral";
+        top.append(node("bdi", account.owner), indicator);
+        const action = account.connected ? "disconnect" : "connect";
+        const button = node("button", account.connected ? "قطع اتصال در پرتال" : "اتصال در Kaggle");
+        button.type = "button";
+        button.disabled = oauthBusy || !configured;
+        button.setAttribute("aria-label", button.textContent + " " + account.owner);
+        button.addEventListener("click", () => oauthUpdate(action, account.owner));
+        card.append(top, button);
+        return card;
+    }));
+    oauthSmoke.disabled = oauthBusy || !configured || accounts.length !== 6 || connected !== 6 || round !== null;
+    oauthCheck.hidden = !round;
+    oauthCheck.disabled = oauthBusy || !configured || !round;
+    renderOAuthRound(round);
+    clearTimeout(oauthPoll);
+    oauthPoll = !oauthBusy && oauthActivePhases.has(round?.phase)
+        ? setTimeout(readOAuthProgress, 4000) : null;
+}
+
+function renderOAuthRound(round) {
+    oauthRound.replaceChildren();
+    if (!round) return;
+    const title = node("p", "دور آزمون · ", "note");
+    title.append(node("bdi", round.id));
+    if (round.phase) title.append(document.createTextNode(" · "), node("bdi", oauthPhaseLabels[round.phase] || round.phase));
+    oauthRound.append(title);
+    for (const run of round.runs || []) {
+        const row = node("div", null, "package");
+        const details = node("div", null, "receipt-title");
+        details.append(node("bdi", run.owner));
+        if (refPattern.test(run.ref || "") && run.ref.startsWith(run.owner + "/")) {
+            const link = node("a");
+            link.append(node("bdi", run.ref));
+            link.href = "https://www.kaggle.com/code/" + run.ref;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            details.append(link);
+        }
+        if (Number.isSafeInteger(run.version) && run.version > 0) {
+            details.append(node("span", "نسخهٔ " + run.version));
+        }
+        details.append(node("bdi", run.status, "status"));
+        row.append(details);
+        if (run.cuda_verified === true) {
+            const proof = node("p", "خروجی محاسبهٔ CUDA تأیید شد.", "note");
+            if (run.devices?.length) proof.append(document.createTextNode(" · "), node("bdi", run.devices.join(", ")));
+            row.append(proof);
+        }
+        oauthRound.append(row);
+    }
+}
+
+async function readOAuthProgress() {
+    const revision = oauthRevision;
+    try {
+        const snapshot = await request("/api/oauth");
+        if (revision === oauthRevision) oauthSnapshot = snapshot;
+    } catch {
+        // Keep the last displayed snapshot and try the local status again.
+    }
+    if (revision === oauthRevision) renderOAuth();
+}
+
+async function oauthUpdate(action, owner) {
+    if (oauthBusy) return;
+    oauthRevision += 1;
+    oauthBusy = true;
+    renderOAuth();
+    oauthSay("در حال انجام درخواست…");
+    let redirecting = false;
+    try {
+        const snapshot = await request("/api/oauth/" + action, owner ? {owner} : {});
+        if (action === "connect") {
+            const url = new URL(snapshot.url);
+            if (url.protocol !== "https:" || !["www.kaggle.com", "kaggle.com"].includes(url.host)
+                || url.username || url.password || url.pathname !== "/api/v1/oauth2/authorize") {
+                throw new Error("Unexpected authorization destination");
+            }
+            window.location.assign(url.href);
+            redirecting = true;
+        } else {
+            oauthSnapshot = snapshot;
+            oauthSay(action === "disconnect" ? "اتصال محلی حساب برداشته شد." : "آخرین وضعیت دور آزمون دریافت شد.");
+        }
+    } catch {
+        oauthSay("پرتال نتوانست درخواست را انجام دهد. وضعیت اتصال و دور آزمون را بررسی کن.", true);
+        if (action === "smoke" || action === "check") {
+            try {
+                oauthSnapshot = await request("/api/oauth");
+            } catch {
+                oauthSnapshot = null;
+            }
+        }
+    } finally {
+        oauthBusy = redirecting;
+        renderOAuth();
+    }
+}
+
+oauthSmoke.addEventListener("click", () => oauthUpdate("smoke"));
+oauthCheck.addEventListener("click", () => oauthUpdate("check"));
+
+function showOAuthCallback() {
+    const url = new URL(window.location.href);
+    const result = url.searchParams.get("oauth");
+    if (result === "connected") {
+        oauthSay("اتصال حساب تأیید شد.");
+    } else if (result === "error") {
+        oauthSay("اتصال تأیید نشد. نشست حساب موردنظر و مجوز در Kaggle را بررسی کن.", true);
+    } else {
+        return;
+    }
+    url.searchParams.delete("oauth");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+}
+
 async function start() {
     setBusy(true);
-    const [smoke, receipts] = await Promise.allSettled([request("/operator-smoke.json"), request("/api/operator-runs")]);
+    showOAuthCallback();
+    const [smoke, receipts, oauth] = await Promise.allSettled([
+        request("/operator-smoke.json"), request("/api/operator-runs"), request("/api/oauth"),
+    ]);
     if (receipts.status === "fulfilled") {
         runs = receipts.value.runs;
         renderRuns();
@@ -194,6 +353,8 @@ async function start() {
     } else {
         packageList.replaceChildren(node("p", "بسته‌های آزمون در دسترس نیستند.", "muted"));
     }
+    if (oauth.status === "fulfilled") oauthSnapshot = oauth.value;
+    renderOAuth();
     setBusy(false);
 }
 

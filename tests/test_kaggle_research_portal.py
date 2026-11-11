@@ -312,7 +312,8 @@ def test_failed_refresh_keeps_previous_status_and_sanitizes_error():
 
 
 def handler_response(tmp_path, path, *, method="GET", origin=None,
-                     site=None, host="127.0.0.1:8766", state=None, receipts=None, payload=None):
+                     site=None, host="127.0.0.1:8766", state=None, receipts=None, payload=None,
+                     oauth=None, smoke=None, cookie=None):
     """Exercise routing and origin checks using buffers, with no socket."""
     handler = portal.PortalHandler.__new__(portal.PortalHandler)
     handler.path = path
@@ -322,6 +323,8 @@ def handler_response(tmp_path, path, *, method="GET", origin=None,
         handler.headers["Origin"] = origin
     if site is not None:
         handler.headers["Sec-Fetch-Site"] = site
+    if cookie is not None:
+        handler.headers["Cookie"] = cookie
     if payload is not None:
         body = json.dumps(payload).encode("utf-8")
         handler.headers["Content-Type"] = "application/json"
@@ -329,7 +332,8 @@ def handler_response(tmp_path, path, *, method="GET", origin=None,
         handler.rfile = BytesIO(body)
     handler.server = SimpleNamespace(
         server_port=8766, static_root=tmp_path.resolve(),
-        portal_state=state or portal.PortalState(lambda: {}), operator_receipts=receipts)
+        portal_state=state or portal.PortalState(lambda: {}), operator_receipts=receipts,
+        portal_oauth=oauth, oauth_smoke=smoke)
     handler.wfile = BytesIO()
     response = {"headers": {}}
     handler.send_response = lambda code: response.update(code=code)
@@ -431,6 +435,45 @@ def test_operator_assets_expose_only_download_packages(tmp_path):
         assert handler_response(tmp_path, "/" + name)["body"] == b"artifact"
     (tmp_path / "viewer-jobs.json").write_text("{}", encoding="utf-8")
     assert handler_response(tmp_path, "/viewer-jobs.json")["code"] == 404
+
+
+def test_oauth_connect_binds_callback_to_browser_and_does_not_echo_code(tmp_path):
+    calls = []
+    oauth = SimpleNamespace(redirect_uri="http://localhost:8766/oauth/callback",
+                            begin=lambda owner: ("https://www.kaggle.com/api/v1/oauth2/authorize?state=fixture", "fixture"),
+                            finish=lambda state, code: calls.append((state, code)))
+    connect = "/api/oauth/connect"
+    localhost = dict(host="localhost:8766", oauth=oauth)
+    post = dict(method="POST", payload={"owner": "yasharrs"}, **localhost)
+    assert handler_response(tmp_path, connect, **post)["code"] == 403
+    assert handler_response(tmp_path, connect, **post, origin="https://example.invalid")["code"] == 403
+    started = handler_response(tmp_path, connect, **post, origin="http://localhost:8766")
+    assert started["code"] == 200
+    cookie = started["headers"]["set-cookie"]
+    assert "HttpOnly" in cookie and "SameSite=Lax" in cookie and "Path=/oauth/callback" in cookie
+    callback = "/oauth/callback?code=one-time-code&state=fixture"
+    rejected = handler_response(tmp_path, callback, cookie="research_portal_oauth=other", **localhost)
+    assert rejected["headers"]["location"].endswith("oauth=error") and calls == []
+    finished = handler_response(tmp_path, callback, cookie=cookie.split(";")[0], **localhost)
+    assert finished["code"] == 303 and finished["headers"]["location"].endswith("oauth=connected")
+    assert calls == [("fixture", "one-time-code")]
+    assert b"one-time-code" not in finished["body"] and "one-time-code" not in str(finished["headers"])
+
+
+def test_oauth_smoke_route_requires_all_accounts(tmp_path):
+    connected = {portal.ACCOUNTS[0]}
+    calls = []
+    oauth = SimpleNamespace(redirect_uri="http://localhost:8766/oauth/callback",
+                            accounts_snapshot=lambda: [{"owner": owner, "connected": owner in connected}
+                                                       for owner in portal.ACCOUNTS])
+    smoke = SimpleNamespace(start=lambda: calls.append("start"), snapshot=lambda: None)
+    kwargs = dict(method="POST", origin="http://localhost:8766", host="localhost:8766",
+                  payload={}, oauth=oauth, smoke=smoke)
+    assert handler_response(tmp_path, "/api/oauth/smoke", **kwargs)["code"] == 400
+    assert calls == []
+    connected.update(portal.ACCOUNTS)
+    assert handler_response(tmp_path, "/api/oauth/smoke", **kwargs)["code"] == 200
+    assert calls == ["start"]
 
 
 def test_tree_progress_uses_only_verified_review_and_fixed_figure(tmp_path):

@@ -42,8 +42,9 @@ button.primary { min-height: 38px; background: var(--blue); border-color: var(--
 button:disabled { opacity: .6; cursor: wait; }
 :is(input, select, button, a, summary):focus-visible { outline: 3px solid #1767b5; outline-offset: 2px; }
 .note, .receipt-meta { color: var(--muted); font-size: .83rem; margin-top: 4px; }
-#receipt-message { margin-top: 5px; color: #21573c; font-size: .88rem; }
-#receipt-message[data-error="true"] { color: #873818; }
+#receipt-message, #oauth-message { margin-top: 5px; color: #21573c; font-size: .88rem; }
+#receipt-message[data-error="true"], #oauth-message[data-error="true"] { color: #873818; }
+.oauth-actions { margin-top: 9px; }
 .receipt-list { display: grid; gap: 7px; margin-top: 9px; }
 .receipt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 13px; }
 .receipt-title { display: flex; gap: 6px 9px; align-items: baseline; flex-wrap: wrap; }
@@ -64,10 +65,22 @@ button:disabled { opacity: .6; cursor: wait; }
 <main>
   <header>
     <h1>تحویل اجرا به همکاران</h1>
-    <p>هر همکار نوت‌بوک خصوصی را از حساب خودش اجرا می‌کند. این پرتال لینک و شمارهٔ نسخه را نگه می‌دارد و وضعیت همان نسخه را از Kaggle می‌خواند.</p>
+    <p>ارسال اجرا با مجوز صاحب حساب یا ثبت رسید اجرایی که از Kaggle فرستاده شده است.</p>
   </header>
+  <section id="oauth-panel" aria-labelledby="oauth-heading">
+    <h2 id="oauth-heading">اتصال حساب‌ها و آزمون موازی</h2>
+    <p class="guide" id="oauth-config">در حال بررسی تنظیمات OAuth…</p>
+    <p class="note">هر صاحب حساب با نشست خودش در Kaggle دسترسی را تأیید کند. برای نشانی محلی پرتال، تأیید را روی همان دستگاه کامل کند.</p>
+    <div class="package-grid" id="oauth-accounts"></div>
+    <div class="actions oauth-actions">
+      <button class="primary" id="oauth-smoke" type="button" disabled>اجرای آزمون GPU روی هر ۶ حساب</button>
+      <button id="oauth-check" type="button" disabled hidden>بررسی وضعیت آزمون‌ها</button>
+    </div>
+    <p id="oauth-message" role="status" aria-live="polite"></p>
+    <div class="receipt-list" id="oauth-round"></div>
+  </section>
   <section aria-labelledby="smoke-heading">
-    <h2 id="smoke-heading">بسته‌های آزمون GPU</h2>
+    <h2 id="smoke-heading">بسته‌های آزمون GPU برای ارسال دستی</h2>
     <p class="guide">بستهٔ حساب را دانلود و باز کن. صاحب حساب در پوشهٔ بسته این دستور را اجرا می‌کند.</p>
     <p><code class="command">kaggle kernels push -p . --accelerator NvidiaTeslaT4</code></p>
     <p class="note">پس از ارسال، لینک و شمارهٔ نسخه را برای ثبت در پرتال بفرستد. برای استعلام نوت‌بوک خصوصی، در <bdi>Share</bdi> به <bdi>yasharrs</bdi> دسترسی <bdi>Can view</bdi> بدهد.</p>

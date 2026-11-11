@@ -6,6 +6,8 @@ from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from datetime import datetime, timezone
 from hashlib import sha256
+from hmac import compare_digest
+from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import math
@@ -14,9 +16,10 @@ from pathlib import Path
 import re
 import threading
 import time
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from tools.kaggle_operator_handoff import OperatorReceipts, ReceiptCheckBusy, ReceiptNotFound
+from tools.kaggle_portal_oauth import CALLBACK, STATE_LIFETIME, OAuthError, PortalOAuth
 from tools.kaggle_parallel_vision import safe_message, state_lock, write_json
 from tools import research_dashboard as dashboard
 from tools import watch_research
@@ -808,13 +811,15 @@ class PortalState:
 
 
 class PortalHandler(BaseHTTPRequestHandler):
+    oauth_cookie = "research_portal_oauth"
+
     def log_message(self, format, *args):
         pass
 
     def _allowed_host(self):
         return self.headers.get("Host") in (f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}")
 
-    def _respond(self, body, content_type="application/json; charset=utf-8", code=200):
+    def _respond(self, body, content_type="application/json; charset=utf-8", code=200, headers=()):
         self.send_response(code)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
@@ -822,13 +827,15 @@ class PortalHandler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'")
+        for key, value in headers:
+            self.send_header(key, value)
         self.end_headers()
         self.wfile.write(body)
 
-    def _json(self, value, code=200):
-        self._respond(json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8"), code=code)
+    def _json(self, value, code=200, headers=()):
+        self._respond(json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8"), code=code, headers=headers)
 
-    def _operator_action(self, action):
+    def _operator_action(self, action, respond=None):
         if self.headers.get_content_type() != "application/json":
             return self._json(dict(error="رسید را از فرم همین پرتال بفرست."), 415)
         try:
@@ -839,20 +846,99 @@ class PortalHandler(BaseHTTPRequestHandler):
         except (ValueError, UnicodeError):
             return self._json(dict(error="قالب رسید معتبر نیست."), 400)
         try:
-            return self._json(action(payload))
+            return (respond or self._json)(action(payload))
         except ReceiptNotFound as exc:
             return self._json(dict(error=str(exc)), 404)
         except ReceiptCheckBusy as exc:
             return self._json(dict(error=str(exc)), 409)
+        except OAuthError as exc:
+            return self._json(dict(error=str(exc)), 400)
         except ValueError as exc:
             return self._json(dict(error=_text(exc)), 400)
         except (OSError, KeyError, TypeError):
             return self._json(dict(error="پرتال نتوانست پروندهٔ رسیدها را بخواند یا ذخیره کند."), 500)
 
+    def _oauth_snapshot(self):
+        oauth = getattr(self.server, "portal_oauth", None)
+        accounts = [{"owner": owner, "connected": False} for owner in ACCOUNTS]
+        if oauth is None:
+            return dict(configured=False, reason="ثبت کلاینت OAuth نزد Kaggle و تنظیم Client ID لازم است.",
+                        accounts=accounts, latest_round=None)
+        return dict(configured=True, reason=None, accounts=oauth.accounts_snapshot(),
+                    latest_round=self.server.oauth_smoke.snapshot())
+
+    def _oauth_callback(self, query):
+        oauth = getattr(self.server, "portal_oauth", None)
+        result = "error"
+        if oauth is not None and self.headers.get("Host") == urlsplit(oauth.redirect_uri).netloc:
+            try:
+                params = parse_qs(query, max_num_fields=10)
+                (state,) = params.get("state", ())
+                cookie = SimpleCookie(self.headers.get("Cookie", ""))
+                if not state.isascii() or not compare_digest(state, cookie[self.oauth_cookie].value):
+                    raise OAuthError("Invalid OAuth browser state")
+                codes = params.get("code", [])
+                code = codes[0] if len(codes) == 1 and "error" not in params else None
+                oauth.finish(state, code)
+                result = "connected"
+            except (ValueError, CookieError, KeyError, TypeError):
+                pass
+        self._respond(b"", code=303, headers=(
+            ("Location", f"/operator-handoff.html?oauth={result}"),
+            ("Set-Cookie", f"{self.oauth_cookie}=; Max-Age=0; Path={CALLBACK}; HttpOnly; SameSite=Lax"),
+        ))
+
+    def _oauth_post(self, route):
+        oauth = getattr(self.server, "portal_oauth", None)
+        if oauth is None:
+            return self._json(dict(error=self._oauth_snapshot()["reason"]), 503)
+        host = urlsplit(oauth.redirect_uri).netloc
+        if self.headers.get("Host") != host or self.headers.get("Origin") != f"http://{host}":
+            return self._json(dict(error=f"پرتال را در http://{host} باز کن."), 403)
+
+        def owner(payload):
+            if not isinstance(payload, dict) or set(payload) != {"owner"}:
+                raise OAuthError("صاحب حساب را انتخاب کن.")
+            return payload["owner"]
+
+        def connected_response(value):
+            url, state = value
+            cookie = f"{self.oauth_cookie}={state}; Max-Age={STATE_LIFETIME}; Path={CALLBACK}; HttpOnly; SameSite=Lax"
+            return self._json(dict(url=url), headers=(("Set-Cookie", cookie),))
+
+        def apply(payload):
+            if route == "/api/oauth/disconnect":
+                oauth.disconnect(owner(payload))
+            else:
+                if payload != {}:
+                    raise OAuthError("درخواست آزمون معتبر نیست.")
+                try:
+                    if route == "/api/oauth/smoke":
+                        if not all(row["connected"] for row in oauth.accounts_snapshot()):
+                            raise OAuthError("ابتدا اتصال هر شش حساب را کامل کن.")
+                        self.server.oauth_smoke.start()
+                    else:
+                        self.server.oauth_smoke.refresh()
+                except RuntimeError:
+                    raise ReceiptCheckBusy("آزمون موجود را بررسی کن. ارسال دوباره برای این نوبت انجام نمی‌شود.") from None
+            return self._oauth_snapshot()
+
+        if route == "/api/oauth/connect":
+            return self._operator_action(lambda payload: oauth.begin(owner(payload)), connected_response)
+        return self._operator_action(apply)
+
     def do_GET(self):
         if not self._allowed_host():
             return self._json(dict(error="Invalid local host"), 403)
-        route = unquote(urlsplit(self.path).path)
+        parsed = urlsplit(self.path)
+        route = unquote(parsed.path)
+        if route == CALLBACK:
+            return self._oauth_callback(parsed.query)
+        if route == "/api/oauth":
+            try:
+                return self._json(self._oauth_snapshot())
+            except (OAuthError, OSError, ValueError):
+                return self._json(dict(error="خواندن اتصال OAuth یا وضعیت آزمون ممکن نشد."), 500)
         if route == "/api/status" and self.server.portal_state is not None:
             return self._json(self.server.portal_state.snapshot())
         if route == "/api/operator-runs":
@@ -876,6 +962,8 @@ class PortalHandler(BaseHTTPRequestHandler):
                 or self.headers.get("Sec-Fetch-Site") == "cross-site"):
             return self._json(dict(error="Only the local portal may send requests"), 403)
         route = urlsplit(self.path).path
+        if route in ("/api/oauth/connect", "/api/oauth/disconnect", "/api/oauth/smoke", "/api/oauth/check"):
+            return self._oauth_post(route)
         if route == "/api/refresh" and self.server.portal_state is not None:
             return self._json(dict(accepted=self.server.portal_state.request_refresh()), 202)
         for suffix, action in (("", "register"), ("/check", "refresh"), ("/forget", "forget")):
@@ -892,6 +980,7 @@ def main(argv=None):
     parser.add_argument("--interval", type=int, default=30)
     parser.add_argument("--round-id", default="20261031t201300z")
     parser.add_argument("--handoff-only", action="store_true", help="Serve receipts and downloads beside a running dashboard")
+    parser.add_argument("--oauth-client-id", help="Public Kaggle OAuth client ID registered for this localhost port")
     args = parser.parse_args(argv)
     root = args.directory.resolve(strict=True)
     index = "operator-handoff.html" if args.handoff_only else "index.html"
@@ -906,8 +995,15 @@ def main(argv=None):
         server.static_root = root
         server.portal_state = state
         server.operator_receipts = OperatorReceipts(args.cache.parent / "operator_runs.json", ACCOUNTS)
+        if args.oauth_client_id:
+            from tools.kaggle_oauth_smoke import OAuthSmoke
+
+            oauth = PortalOAuth(args.oauth_client_id, f"http://localhost:{args.port}{CALLBACK}", ACCOUNTS)
+            server.portal_oauth = oauth
+            server.oauth_smoke = OAuthSmoke(args.cache.parent / "oauth_smoke", ACCOUNTS, oauth.access_token)
         suffix = "/operator-handoff.html" if args.handoff_only else "/?view=live"
-        print(f"Local research portal http://127.0.0.1:{args.port}{suffix}", flush=True)
+        hostname = "localhost" if args.oauth_client_id else "127.0.0.1"
+        print(f"Local research portal http://{hostname}:{args.port}{suffix}", flush=True)
         if state is not None:
             state.start()
         try:
