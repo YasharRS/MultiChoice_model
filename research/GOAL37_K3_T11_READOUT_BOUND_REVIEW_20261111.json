@@ -1,0 +1,76 @@
+{
+  "schema": "goal37_k3_t11_readout_bound_review_seal_v1",
+  "status": "verified_optimistic_headroom_for_cached_causal_readout_diagnostic",
+  "recorded_at": "2026-11-11T03:39:48.259807+00:00",
+  "previous_cost_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K4_SENSORY_COMPOSITION_SCORER_QA_20261111.json",
+    "sha256": "68265f2340239d1c703b3ba7dc5736d5d54885b55e9324fab35a3390888b4791"
+  },
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_t11_readout_bound_registration_01.json",
+    "sha256": "194db7d3496085e03cfccd3ea43d660504d94ff51d6c157ec897f12b4a07ea66"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_t11_readout_bound_01.json",
+    "sha256": "baf061279b202b3c54b77511810d6048c338ef764702e099a459c74f070290ae"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_t11_readout_bound_independent_01.json",
+    "sha256": "c5a73cd8c9e3ea2d74c5c056046bab33936f348d0c1dd9d4b094810cdd14a144"
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_goal37_k3_readout_bounds.py",
+    "sha256": "f01c317b70635dde8666b70868058f8dbfe86f686e72985be85c28d842cdb53f"
+  },
+  "reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\review_K3_t11_readout_bound_01.py",
+    "sha256": "69ca68d8631fb548f3ac25a8a9420ed22082fb2a4ec7ab926b1e9c6a84ed0b7b"
+  },
+  "verified_raw_paths": 420,
+  "verified_raw_files": 81,
+  "ownTRAIN_human_aggregate_represented": 8400,
+  "original": {
+    "choice_jsd": 0.02535426589938443,
+    "accuracy_mae": 0.12130952380952381
+  },
+  "independent_oracle_bounds": {
+    "dwell50_from_onset": {
+      "min_choice_jsd": 0.0028346092846759114,
+      "min_accuracy_mae": 0.009166666666666667,
+      "min_accuracy_mae_exact": "11/1200",
+      "possible_global_omission_counts": [
+        2
+      ]
+    },
+    "no_dwell_from_onset": {
+      "min_choice_jsd": 0.0025923579874180297,
+      "min_accuracy_mae": 0.009166666666666667,
+      "min_accuracy_mae_exact": "11/1200",
+      "possible_global_omission_counts": [
+        2
+      ]
+    }
+  },
+  "original_margins": {
+    "choice_jsd": 0.01554102469316175,
+    "accuracy": 0.08929166666666662,
+    "DT": 0.16051783287973342,
+    "RT": 0.25536332912496246,
+    "C": 10.672943696394576
+  },
+  "charges_process_seconds": {
+    "preliminary": 1.953125,
+    "registration": 0.015625,
+    "producer": 2.109375,
+    "independent": 1.59375
+  },
+  "scope": "Fixed 20 Hz and archived full Wang trajectories. Per-path timing and separate objective minima are optimistic.",
+  "next": "One prospective class-symmetric causal readout on preserved counts, with original separate guards and time checks.",
+  "held_human_outcomes_read": false,
+  "native_runs": 0,
+  "new_fits": 0,
+  "readout_selected": false,
+  "protected_best_retained": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
