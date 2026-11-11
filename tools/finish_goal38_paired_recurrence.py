@@ -101,9 +101,13 @@ def finish(registration, output):
 
         with ThreadPoolExecutor(max_workers=2) as pool:
             held_observers = dict(pool.map(score_observer, observation.items()))
+        uncertainty = output / "choice_uncertainty.json"
+        held_choice_ref = bind(held_choice)
+        invoke("choice_uncertainty", "tools.uncertainty_goal38_paired_recurrence_choice",
+               "--held", held_choice_ref["path"], "--held-sha256", held_choice_ref["sha256"], "--output", uncertainty)
         result = dict(schema="goal38_paired_recurrence_full_review_v1", status="paired_R3_endpoints_reported",
                       registration=registration, TRAIN_freeze=bind(freeze), choice=bind(held_choice),
-                      observers=held_observers, human_and_neural_uncertainty_review_pending=True,
+                      observers=held_observers, choice_uncertainty=bind(uncertainty), continuous_uncertainty_review_pending=True,
                       final_R10=False, human_fit_accepted=False, goal_complete=False, recorded_at=now())
         write_json(output / "comparison.json", result)
     return 0
