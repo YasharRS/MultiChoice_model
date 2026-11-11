@@ -1,7 +1,7 @@
 {
   "schema": "goal38_full_corpus_prototype_execution_v1",
   "status": "active_unachieved",
-  "updated_at": "2026-11-11T07:53:55.620694+00:00",
+  "updated_at": "2026-11-11T11:16:26.388561+00:00",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v38.json",
     "sha256": "65483e750ad75f3c950d9b8b7446432a82fd866989b9e302aecf4b6c449273d7"
@@ -71,7 +71,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-k4-constrained-20261111t050045z\\ownTRAIN_choice_01.json",
     "sha256": "24b1bcf9118b9455ce9da4edec906d1cf6cd6f7cfb4606679a5efd41cbcdeb8d"
   },
-  "portal_stage": "هدف ۳۸ · هر دو اتصال بررسی شدند؛ آزمون ۶۰تصویری سه‌کلاسه روی Kaggle",
+  "portal_stage": "هدف ۳۸ · هر دو آزمون تشخیصی ورودی امتیازدهی شدند",
   "portal_local_rows": [
     {
       "task": "3class",
@@ -505,7 +505,7 @@
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\run_goal38_k4_image_oracle.py",
       "sha256": "5f994575f2ce18fa89f09a34574d1e5747260e220acd2eff340bf4356d1b491b"
     },
-    "status": "exact_corrective_v1_submitted",
+    "status": "terminal_scored_diagnostic",
     "new_GPU_runs": 1,
     "rendered_worker_sha256": "1c9370d9cd2812b5144704ae3a826d1d8704e6d0c9e38ce96dce5de6b0326098",
     "preparation": {
@@ -568,6 +568,67 @@
         "sha256": "2be1d5a6e63dac05c3924848d8bbc5ed74c69e4b112e48d907866e0348eb1be2"
       },
       "postprocessor_pid": 12592
+    },
+    "terminal_review": {
+      "ref": "yasharrs/wang-g38-oracle-4c-20261111t083035z",
+      "version": 1,
+      "terminal": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k4-20261111t083035z\\terminal_deployment_01.json",
+        "sha256": "0e9059564ddc95591e8a5b17ca7aa8938bc5d2e878047163b7cd3e373c47f3cb"
+      },
+      "postprocess": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k4-20261111t083035z\\image_oracle_postprocess_01.json",
+        "sha256": "ea3024ee01ed35996faa43ba5350c83aa7816ce39f9362b0ba8773a6e02fcb9f"
+      },
+      "native_bank": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k4-20261111t083035z\\verified_01\\comparison.json",
+        "sha256": "057a7528d9aa49db283b0ddab690e993b4c1d19911ac10b7ef8567aedc65cb7f"
+      },
+      "endpoint_metadata_repair": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k4-20261111t083035z\\endpoint_metadata_repair_01\\repair.json",
+        "sha256": "9d714f5211037d914885aea7f1dc4f4a7673c18437512772c75a83d9cd1b749f"
+      },
+      "score": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K4_image_oracle_score_01.json",
+        "sha256": "7d4b2c7f66c0598901287cb705e2f6627672e2566862cbcf46d444f64a800e6c"
+      },
+      "figure_report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K4_image_oracle_figures_01\\figure.json",
+        "sha256": "5044dc3f4ea2ebfff4ea2ef3297c607efe575a0d3ad7881beb8c571109df8ecf"
+      },
+      "figure": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K4_image_oracle_figures_01\\choice_confidence_gap.png",
+        "sha256": "10ce9520bd1568468868836873e6f8f2a13f3a6a57ba03d199337b46f43be504"
+      },
+      "published_files_rehashed": 613,
+      "paired_stimuli": 80,
+      "original_observations": 1600,
+      "native_repeats_per_image": 1,
+      "changed_choice_states": 5,
+      "descriptive_only": true,
+      "protected_R0_metrics": {
+        "choice_jsd": 0.10333682452555085,
+        "accuracy_mae": 0.13812499999999991,
+        "max_response_bias": 0.09812500000000005,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0,
+        "DT_mean_mae_s": 0.13427401479732587,
+        "RT_mean_mae_s": 0.17509476631783757,
+        "C_mean_mae": 8.78761589599265
+      },
+      "candidate_metrics": {
+        "choice_jsd": 0.09939613086632837,
+        "accuracy_mae": 0.12812499999999996,
+        "max_response_bias": 0.11062500000000006,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0,
+        "DT_mean_mae_s": 0.13895505241277625,
+        "RT_mean_mae_s": 0.17950654606814812,
+        "C_mean_mae": 8.971476979210468
+      },
+      "candidate_eligible_as_final_model": false,
+      "held_generalization_established": false,
+      "decision": "Preserve the mixed diagnostic; retain the existing best and do not promote image-specific input."
     }
   },
   "two_task_descriptive_report": {
@@ -944,5 +1005,81 @@
         "sha256": "8e5e8f9cddc44c9f81941e4cccfb892dce1778dd930dcaa5f42531926635e377"
       }
     }
-  ]
+  ],
+  "K3_t11_archived_repeat_disagreement": {
+    "status": "verified_archived_R3_diagnostic",
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_t11_archived_repeat_disagreement_01.json",
+      "sha256": "c21288a1a98a77a5bd04d38a1d1fb0cf30ac940b3615cdc28aabe95344a5f1ff"
+    },
+    "source_files": [
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\audit_goal38_k3_t11_archived_repeat_disagreement.py",
+        "sha256": "f0bde6b767491441a4b3da75e728ab469bc004394d73e62653c00e9176e3e297"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\replay_goal38_k3_t11_archived_repeat_inventory.py",
+        "sha256": "857fee4e638471a7a4f331d6c7192ae8f33ce9bd5e15018691f9592ccba032eb"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\replay_goal38_k3_t11_archived_repeat_legacy_schema.py",
+        "sha256": "a8e933d569f90b5f968e7041d91409d5a46f29e7817863630b3b84410b571fdc"
+      }
+    ],
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_t11_archived_repeat_disagreement_registration_01.json",
+      "sha256": "420de87282cd90239c190d36bd947557ea897a3d8470ca34c1fa25373294dee6"
+    },
+    "technical_repair": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_t11_archived_repeat_disagreement_repair_execution_02.json",
+      "sha256": "e2fcefdd6923d74404466f102c18e1a1148cf242db9890b0954db65947cda508"
+    },
+    "ownTRAIN_source_fold": "source_0",
+    "original_stimuli": 150,
+    "original_human_observations": 3000,
+    "actual_native_paths": 450,
+    "repeats_per_image": 3,
+    "macro": {
+      "human_human": 0.5181052631578947,
+      "model_model": 0.12666666666666668,
+      "human_model": 0.5157777777777778,
+      "cross_excess": 0.1933918128654971,
+      "human_minus_model_disagreement": 0.3914385964912281
+    },
+    "pooled_R3": {
+      "choice_jsd": 0.040538969189000705,
+      "accuracy_mae": 0.1262222222222222,
+      "max_response_bias": 0.00511111111111113,
+      "choice_within_original_margin": false,
+      "accuracy_within_original_margin": false,
+      "ties": 0.0,
+      "timeouts": 0.0
+    },
+    "source_leave_one_out": {
+      "human_human": {
+        "min": 0.5113918128654971,
+        "max": 0.5258557504873295
+      },
+      "model_model": {
+        "min": 0.10913580246913582,
+        "max": 0.1323456790123457
+      },
+      "human_model": {
+        "min": 0.5036913580246913,
+        "max": 0.5281358024691357
+      },
+      "cross_excess": {
+        "min": 0.1814327485380117,
+        "max": 0.20032813515269654
+      },
+      "human_minus_model_disagreement": {
+        "min": 0.38313970110461343,
+        "max": 0.40386224821312544
+      }
+    },
+    "held_outcomes_read": false,
+    "new_native_paths": 0,
+    "new_fits": 0,
+    "decision": "Close unchanged repeats. Test whether simultaneous ownTRAIN choice and accuracy guards are feasible at fixed decision times before designing another readout."
+  }
 }
