@@ -584,10 +584,11 @@ def _goal38_tree_progress(root, execution, rows):
 
 
 class SnapshotReader:
-    def __init__(self, root, round_id, cache):
+    def __init__(self, root, round_id, cache, *, parallel_only=False):
         self.root = Path(root)
         self.round_id = round_id
         self.cache = Path(cache)
+        self.parallel_only = parallel_only
         self.memory = SnapshotMemory()
         from tools.kaggle_parallel_monitor import ParallelReader
         self.parallel = ParallelReader(self.root, self.cache)
@@ -597,11 +598,14 @@ class SnapshotReader:
             if quota.get("checked_at"):
                 self.quotas[account] = quota
 
+    def close(self):
+        self.parallel.close()
+
     def __call__(self):
         from tools.kaggle_portal_cli import read_status, read_quota
 
         goal38 = dashboard.read_json(self.root / "research/GOAL38_EXECUTION_20261111.json")
-        if goal38.get("primary_GPU_account_plan", {}).get("mode") == "isolated_registered_profiles":
+        if self.parallel_only or goal38.get("primary_GPU_account_plan", {}).get("mode") == "isolated_registered_profiles":
             value = self.parallel()
             value["tree_progress"] = _public_tree_progress(dict(tree_progress=_goal38_tree_progress(self.root, goal38, [])))
             return value
@@ -791,11 +795,43 @@ class PortalState:
     def snapshot(self):
         with self._lock:
             value = deepcopy(self._value)
+            has_value = bool(self._value)
             value.update(started_at=self._started_at, refreshing=self._refreshing,
                          error=self._error, refresh_interval_seconds=self.interval)
             value.setdefault("updated_at", None)
             value.setdefault("accounts", [dict(account=account, role="compute", quota={}, jobs=[]) for account in ACCOUNTS])
-            return value
+        stamp = utcnow()
+        monitor = value.get("monitor")
+        monitor = dict(monitor) if isinstance(monitor, dict) else {}
+        refreshed = monitor.get("last_refresh_at") or value["updated_at"]
+        refreshed_at = dashboard.timestamp(refreshed)
+        poll_age = (stamp - refreshed_at).total_seconds() if refreshed_at else None
+        stale = poll_age is None or not 0 <= poll_age <= max(90, 3 * self.interval)
+        if value["error"]:
+            health = "error"
+        elif stale:
+            health = "idle" if not refreshed and not has_value else "stale"
+        else:
+            health = monitor.get("state")
+            if health not in {"degraded", "idle", "error", "stale"}:
+                health = "healthy"
+        monitor.update(last_refresh_at=_stamp(refreshed), poll_age_seconds=poll_age,
+                       target_interval_seconds=self.interval, state=health, automatic=True)
+        value["monitor"] = monitor
+        for account in value["accounts"]:
+            for job in account.get("jobs", []):
+                gpu = job.get("gpu")
+                if not isinstance(gpu, dict):
+                    continue
+                measured = dashboard.timestamp(gpu.get("measured_at"))
+                age = (stamp - measured).total_seconds() if measured else None
+                checked = dashboard.timestamp(job.get("checked_at"))
+                check_age = (stamp - checked).total_seconds() if checked else None
+                api_current = not job.get("checked_at") or (check_age is not None and 0 <= check_age <= 90)
+                gpu.update(age_seconds=age, fresh=bool(gpu.get("fresh") and job.get("status") == "RUNNING"
+                    and health not in {"error", "stale"} and not stale and api_current
+                    and age is not None and 0 <= age <= 90))
+        return value
 
     def request_refresh(self):
         with self._lock:
@@ -841,6 +877,9 @@ class PortalState:
     def close(self):
         self._stop.set()
         self._wake.set()
+        close = getattr(self.refresh, "close", None)
+        if close:
+            close()
 
 
 class PortalHandler(BaseHTTPRequestHandler):
@@ -993,8 +1032,11 @@ class PortalHandler(BaseHTTPRequestHandler):
             name = "index.html"
         if name not in ASSETS:
             return self._json(dict(error="Not found"), 404)
-        path = (self.server.static_root / name).resolve()
-        if path.parent != self.server.static_root or not path.is_file():
+        source_assets = getattr(self.server, "source_assets", None)
+        asset_root = (source_assets if source_assets and name in {"index.html", "tree.js", "live.js", "live.css"}
+                      else self.server.static_root)
+        path = (asset_root / name).resolve()
+        if path.parent != asset_root or not path.is_file():
             return self._json(dict(error="Not found"), 404)
         self._respond(path.read_bytes(), mimetypes.guess_type(name)[0] or "application/octet-stream")
 
@@ -1021,6 +1063,7 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument("--interval", type=int, default=30)
     parser.add_argument("--round-id", default="20261031t201300z")
+    parser.add_argument("--parallel", action="store_true", help="Read registered accounts independently of historical research plans")
     parser.add_argument("--execution-only", "--handoff-only", dest="handoff_only", action="store_true",
                         help="Keep an old port as a redirect to the main live portal")
     parser.add_argument("--live-port", type=int, default=8767, help="Main live portal port for old bookmarks")
@@ -1033,11 +1076,12 @@ def main(argv=None):
         raise ValueError("Portal assets are unavailable")
     state = None
     if not args.handoff_only:
-        reader = SnapshotReader(ROOT, args.round_id, args.cache)
+        reader = SnapshotReader(ROOT, args.round_id, args.cache, parallel_only=args.parallel)
         state = PortalState(reader, args.interval, args.cache)
     with state_lock(args.cache):
         server = ThreadingHTTPServer(("127.0.0.1", args.port), PortalHandler)
         server.static_root = root
+        server.source_assets = ROOT / "tools/research_portal_assets"
         server.portal_state = state
         server.live_port = args.live_port
         server.operator_receipts = OperatorReceipts(args.cache.parent / "operator_runs.json", ACCOUNTS)

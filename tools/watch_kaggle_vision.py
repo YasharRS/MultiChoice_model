@@ -57,12 +57,14 @@ def latest_submitted(root=ROOT):
             submitted = [item for item in state.get("jobs", {}).values() if isinstance(item, dict)
                          and isinstance(item.get("version_number"), int)
                          and not isinstance(item.get("version_number"), bool) and item["version_number"] > 0]
-            if not submitted:
+            uncertain = [item for item in state.get("jobs", {}).values() if isinstance(item, dict)
+                         and item.get("last_error", {}).get("action") == "submit"]
+            if not submitted and not uncertain:
                 continue
             times = []
-            for item in submitted:
+            for item in submitted + uncertain:
                 try:
-                    stamp = datetime.fromisoformat(str(item.get("submitted_at", "")).replace("Z", "+00:00"))
+                    stamp = datetime.fromisoformat(str(item.get("submitted_at") or item.get("last_error", {}).get("at", "")).replace("Z", "+00:00"))
                     if stamp.tzinfo is not None:
                         times.append(stamp.timestamp())
                 except (ValueError, OverflowError):

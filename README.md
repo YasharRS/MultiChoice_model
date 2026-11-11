@@ -62,29 +62,34 @@ weights are distinct; a saved baseline is not evidence of successful retraining.
 Checkpoint metadata includes a training cursor and policy counters; automated
 checkpoint restoration is not yet implemented.
 
-The integrated read-only terminal viewer now selects a submitted research round
-and displays the selected batch's accounts, local fitting progress and exact-version GPU
-samples. Stale samples are labeled historical. Run it with the Python environment
-that has the Kaggle SDK and the locally configured isolated account profiles:
+The browser portal is the primary live display at
+`http://127.0.0.1:8767/?view=live`. Its background process reads Kaggle directly;
+closing this chat or browser does not stop polling or GPU jobs.
 
 ```powershell
-python tools/watch_kaggle_vision.py
+python -X utf8 -m tools.kaggle_live_portal start
+python -X utf8 -m tools.kaggle_live_portal status
 ```
 
-On the configured Windows workstation, `tools/start_kaggle_dashboard.ps1` opens
-the full-screen viewer with the existing isolated credentials. It refreshes every
-30 seconds without blocking keyboard input during network reads. The account
-strip includes the tracked accounts; `Tab` switches task pages on smaller
-terminals. Number keys open the displayed notebook links, `D` shows input conditions,
-`L` worker messages, `H` saved history, `C` recorded local CPU progress, `B` the
-backup folder and `F` the latest validated human comparison. `R` refreshes and
-`Q` closes only the viewer.
+The launcher starts one detached service or reuses the running one. The normal
+`start_kaggle_dashboard.ps1` entry also selects the portal; `-Terminal` explicitly
+requests the optional terminal diagnostic. Frontend files are served from the
+repository, so no manual copy into runtime folders is required.
+The service follows registered accounts independently of the current research
+goal's manually recorded plan.
 
-Kaggle status, last reported batch, backup completeness and independent raw
-verification remain separate. GPU utilization is labeled `LIVE` only for an
-authenticated sample of the exact notebook/version, at most 90 seconds old,
-while its run is active. A completed notebook's last sample is historical.
-The full-screen renderer requires `rich==15.0.0`; `--plain` retains the text view.
+Exact-version SDK status/logs are polled every 15 seconds. Independent official
+CLI workers cross-check latest-version status every 30 seconds, discover recent
+owned notebooks every 60 seconds and read account quota every 120 seconds.
+Discovery is bounded to ten recent notebooks per account; the three newest are
+checked for active external jobs. Such jobs get an SDK-verified version before
+being monitored. CLI latest-version status stays separate from pinned-version
+status. Slow CLI calls never block the exact-version polling loop.
+
+Provider timestamps, automatic-worker health and stale/error indicators are
+visible. GPU use comes only from validated notebook measurements; historical,
+queued, failed or stale samples cannot claim to be live, including cached API
+responses after a refresh failure. Terminal dashboards remain optional diagnostics.
 
 ### Default parallel Kaggle execution
 

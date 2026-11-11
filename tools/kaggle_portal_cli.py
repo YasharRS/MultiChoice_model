@@ -5,8 +5,10 @@ SDK status and worker telemetry remain separate dashboard fields.
 """
 from __future__ import annotations
 
+import csv
 from datetime import datetime, timezone
 import hashlib
+import io
 import json
 import math
 import os
@@ -125,8 +127,10 @@ def _invoke(command, account, profile, ref=None):
         arguments = ["kernels", "status", ref]
     elif command == "quota" and ref is None:
         arguments = ["quota", "--format", "json"]
+    elif command == "inventory" and ref is None:
+        arguments = ["kernels", "list", "--mine", "--sort-by", "dateRun", "--page-size", "10", "--csv"]
     else:
-        raise ValueError("Only portal status and quota reads are allowed")
+        raise ValueError("Only portal status, quota, and bounded inventory reads are allowed")
     environment = isolated_environment(account, profile)
     try:
         completed = subprocess.run(
@@ -159,6 +163,57 @@ def read_status(job):
         result.update(status="available", latest_status=status, message=output.strip())
     except Exception as exc:
         result.update(status="unavailable", latest_status=None, error=safe_message(exc))
+    return dict(result, checked_at=_now())
+
+
+def read_inventory(account, profile):
+    """Read at most ten owned notebooks, without guessing their version or status.
+
+    The installed CLI emits a pagination notice before CSV and ``Not found`` for
+    an empty account. Pagination tokens and unselected metadata stay private.
+    ``last_run_time`` is the CLI's notebook metadata, never a live measurement.
+    """
+    result = dict(account=account, profile=profile, source="official_kaggle_cli_inventory",
+                  scope="recent_owned_notebooks", limit=10, sort_by="dateRun", kernels=[])
+    try:
+        output = _invoke("inventory", account, profile).strip().lstrip("\ufeff")
+        while output.startswith(("Warning:", "Next Page Token = ")):
+            _, separator, output = output.partition("\n")
+            if not separator:
+                raise ValueError("Official CLI inventory is missing after its notice")
+            output = output.lstrip()
+        if output == "Not found":
+            return dict(result, status="available", checked_at=_now())
+        reader = csv.DictReader(io.StringIO(output, newline=""), strict=True)
+        fields = reader.fieldnames
+        if not fields or len(set(fields)) != len(fields) or not {"ref", "title", "lastRunTime"} <= set(fields):
+            raise ValueError("Official CLI inventory CSV columns are unavailable")
+        kernels, seen = [], set()
+        for row in reader:
+            if len(kernels) >= result["limit"]:
+                raise ValueError("Official CLI inventory exceeds the requested row limit")
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError("Official CLI inventory CSV row is malformed")
+            ref = row["ref"].strip()
+            if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", ref):
+                raise ValueError("Official CLI inventory notebook reference is malformed")
+            if ref.split("/", 1)[0].lower() != account.lower():
+                raise ValueError("Official CLI inventory notebook owner differs from the assigned account")
+            if ref.lower() in seen:
+                raise ValueError("Official CLI inventory contains a duplicate notebook")
+            seen.add(ref.lower())
+            stamp = row["lastRunTime"].strip()
+            if stamp in {"", "None"}:
+                stamp = None
+            else:
+                if len(stamp) > 100 or not re.match(r"\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d", stamp):
+                    raise ValueError("Official CLI inventory last-run timestamp is malformed")
+                datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+            title = safe_message(" ".join(row["title"].split()), max_length=300)
+            kernels.append(dict(ref=ref, title=title, last_run_time=stamp, version=None))
+        result.update(status="available", kernels=kernels)
+    except Exception as exc:
+        result.update(status="unavailable", kernels=[], error=safe_message(exc))
     return dict(result, checked_at=_now())
 
 

@@ -3,7 +3,8 @@ param(
     [switch]$Plain,
     [string]$Jobs,
     [string]$State,
-    [double]$Interval = 30
+    [double]$Interval = 30,
+    [switch]$Terminal
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,6 +16,12 @@ if (-not (Test-Path -LiteralPath $kaggleDashboardPython)) {
 try { $Host.UI.RawUI.WindowTitle = 'Kaggle Live Dashboard | GPU usage + remaining quota' } catch { }
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $env:PYTHONUTF8 = '1'
+if (-not $Terminal -and -not $Jobs -and -not $State -and -not $Plain) {
+    $portalLauncher = Join-Path $PSScriptRoot 'kaggle_live_portal.py'
+    $portalAction = if ($Once) { 'status' } else { 'start' }
+    & $kaggleDashboardPython -B -X utf8 $portalLauncher $portalAction
+    exit $LASTEXITCODE
+}
 $kaggleDashboardArguments = @($kaggleDashboardScript)
 if ([bool]$Jobs -ne [bool]$State) { throw 'Provide both -Jobs and -State, or omit both.' }
 if ($Jobs) { $kaggleDashboardArguments += @('--jobs', $Jobs, '--state', $State) }

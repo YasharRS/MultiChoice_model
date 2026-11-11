@@ -1,0 +1,185 @@
+{
+  "schema": "parallel_autonomous_portal_verification_v1",
+  "checked_at": "2026-11-11T17:29:56.932731+00:00",
+  "url": "http://127.0.0.1:8767/?view=live",
+  "service_pid": 12512,
+  "service_mode": "detached_parallel",
+  "first_updated_at": "2026-11-11T17:26:10.778263+00:00",
+  "next_updated_at": "2026-11-11T17:29:47.187776+00:00",
+  "monitor": {
+    "service": "kaggle_parallel_live",
+    "automatic": true,
+    "state": "healthy",
+    "last_remote_success_at": "2026-11-11T17:29:42.767689+00:00",
+    "exact_version_successes": 6,
+    "read_errors": 0,
+    "providers": [
+      "official_kaggle_cli",
+      "official_kaggle_sdk",
+      "notebook_gpu_telemetry"
+    ],
+    "cli_inventory_checked_at": "2026-11-11T17:29:17.140282+00:00",
+    "cli_inventory_accounts": 7,
+    "cli_status_checked_at": "2026-11-11T17:29:31.323630+00:00",
+    "cli_pending": 11,
+    "inventory_interval_seconds": 60,
+    "cli_status_interval_seconds": 30,
+    "last_refresh_at": "2026-11-11T17:29:47.187776+00:00",
+    "poll_age_seconds": 9.743824,
+    "target_interval_seconds": 15
+  },
+  "jobs": [
+    {
+      "account": "yasharrs",
+      "ref": "yasharrs/wang-g38-off-3c-r0-20261111t170030z",
+      "version": 1,
+      "status": "RUNNING",
+      "checked_at": "2026-11-11T17:29:42.363555+00:00",
+      "cli": {
+        "status": "RUNNING",
+        "scope": "latest",
+        "checked_at": "2026-11-11T17:29:30.916522+00:00",
+        "error": ""
+      },
+      "gpu_fresh": true,
+      "gpu_measured_at": "2026-11-11T17:29:44.799607+00:00",
+      "devices": 2
+    },
+    {
+      "account": "yasharrshahir",
+      "ref": "yasharrshahir/wang-g38-off-4c-r0-20261111t170030z",
+      "version": 1,
+      "status": "RUNNING",
+      "checked_at": "2026-11-11T17:29:42.473258+00:00",
+      "cli": {
+        "status": "RUNNING",
+        "scope": "latest",
+        "checked_at": "2026-11-11T17:29:29.614737+00:00",
+        "error": ""
+      },
+      "gpu_fresh": true,
+      "gpu_measured_at": "2026-11-11T17:29:41.220409+00:00",
+      "devices": 2
+    },
+    {
+      "account": "yshahir",
+      "ref": "yshahir/wang-g38-off-3c-r1-20261111t170030z",
+      "version": 1,
+      "status": "RUNNING",
+      "checked_at": "2026-11-11T17:29:42.695625+00:00",
+      "cli": {
+        "status": "RUNNING",
+        "scope": "latest",
+        "checked_at": "2026-11-11T17:29:30.380585+00:00",
+        "error": ""
+      },
+      "gpu_fresh": true,
+      "gpu_measured_at": "2026-11-11T17:29:45.024750+00:00",
+      "devices": 2
+    },
+    {
+      "account": "aahm18766",
+      "ref": "aahm18766/wang-g38-off-3c-r2-20261111t170030z",
+      "version": 1,
+      "status": "RUNNING",
+      "checked_at": "2026-11-11T17:29:42.767689+00:00",
+      "cli": {
+        "status": "RUNNING",
+        "scope": "latest",
+        "checked_at": "2026-11-11T17:29:30.963080+00:00",
+        "error": ""
+      },
+      "gpu_fresh": true,
+      "gpu_measured_at": "2026-11-11T17:29:37.041725+00:00",
+      "devices": 2
+    },
+    {
+      "account": "ibrainbytes",
+      "ref": "ibrainbytes/wang-g38-off-4c-r1-20261111t170030z",
+      "version": 1,
+      "status": "RUNNING",
+      "checked_at": "2026-11-11T17:29:42.684911+00:00",
+      "cli": {
+        "status": "RUNNING",
+        "scope": "latest",
+        "checked_at": "2026-11-11T17:29:31.305459+00:00",
+        "error": ""
+      },
+      "gpu_fresh": true,
+      "gpu_measured_at": "2026-11-11T17:29:43.891724+00:00",
+      "devices": 2
+    },
+    {
+      "account": "barekati77",
+      "ref": "barekati77/wang-g38-off-4c-r2-20261111t170030z",
+      "version": 1,
+      "status": "RUNNING",
+      "checked_at": "2026-11-11T17:29:42.352858+00:00",
+      "cli": {
+        "status": "RUNNING",
+        "scope": "latest",
+        "checked_at": "2026-11-11T17:29:31.060449+00:00",
+        "error": ""
+      },
+      "gpu_fresh": true,
+      "gpu_measured_at": "2026-11-11T17:29:43.602866+00:00",
+      "devices": 2
+    }
+  ],
+  "quota_sources": [
+    {
+      "account": "yasharrs",
+      "source": "official_kaggle_cli_account_quota",
+      "checked_at": "2026-11-11T17:28:16.663357+00:00"
+    },
+    {
+      "account": "yasharrshahir",
+      "source": "official_kaggle_cli_account_quota",
+      "checked_at": "2026-11-11T17:28:13.860898+00:00"
+    },
+    {
+      "account": "yshahir",
+      "source": "official_kaggle_cli_account_quota",
+      "checked_at": "2026-11-11T17:28:18.826847+00:00"
+    },
+    {
+      "account": "thisisyrs",
+      "source": "official_kaggle_cli_account_quota",
+      "checked_at": "2026-11-11T17:28:18.682788+00:00"
+    },
+    {
+      "account": "aahm18766",
+      "source": "official_kaggle_cli_account_quota",
+      "checked_at": "2026-11-11T17:28:15.625423+00:00"
+    },
+    {
+      "account": "ibrainbytes",
+      "source": "official_kaggle_cli_account_quota",
+      "checked_at": "2026-11-11T17:28:18.343711+00:00"
+    },
+    {
+      "account": "barekati77",
+      "source": "official_kaggle_cli_account_quota",
+      "checked_at": "2026-11-11T17:28:19.048419+00:00"
+    }
+  ],
+  "launcher_repeat_reuses_process": true,
+  "primary_monitor_ports": [
+    8767
+  ],
+  "redirect_ports": [
+    8771
+  ],
+  "retired_monitor_ports": [
+    8768,
+    8769
+  ],
+  "source_assets_verified": 4,
+  "javascript_parse_checks_passed": 2,
+  "powershell_parse_check_passed": true,
+  "regression_tests_passed": 343,
+  "cli_inventory_limit_per_account": 10,
+  "cli_external_active_candidates_per_account": 3,
+  "new_gpu_submissions_by_this_check": 0,
+  "gpu_cancellations_by_this_check": 0
+}

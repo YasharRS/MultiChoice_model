@@ -190,6 +190,14 @@ including a failed backup, remain visible. Ended jobs show their last measuremen
 and completed-batch results open automatically. Server polling is every 15 seconds
 on this workstation; the browser updates sample ages every second. The former
 8771 account-page port redirects here. It does not submit, retry or cancel jobs.
+Use `python -X utf8 -m tools.kaggle_live_portal start` to launch the detached,
+self-updating service and `status` to inspect it. Repeating `start` reuses the
+running service. No GPT turn, open terminal or manual JSON edit is involved.
+Official CLI reads run independently: latest status every 30 seconds, recent
+notebook inventory every 60 seconds, quota every 120 seconds. Up to ten recent
+notebooks are listed per account; active candidates among the three newest can
+be discovered without local manifests. The SDK confirms their version before
+reading exact status/logs. The UI and API age cached measurements when served.
 
 `tools/collect_kaggle_vision_results.py --inputs OUTPUTS --jobs-manifest PATH --output COMPARISON`
 validates the intended three final jobs and writes comparison JSON, Markdown and

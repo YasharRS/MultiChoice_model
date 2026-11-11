@@ -8,6 +8,7 @@ from tools.kaggle_account_quota import account_profiles, snapshot as quota_snaps
 from tools.watch_kaggle_vision import SnapshotMemory, latest_submitted, poll_one
 from tools.watch_kaggle_account_probes import read_probe
 from tools.vision_gpu_telemetry import validate_telemetry
+from tools.kaggle_live_sources import OfficialSources
 
 ACTIVE = {"RUNNING", "QUEUED", "SUBMITTED", "PENDING", "COMPILING", "CANCEL_REQUESTED", "READ_ERROR"}
 
@@ -22,6 +23,11 @@ def entries(root, terminal=()):
     candidates.extend((p, root.parent / "work/kaggle_parallel_vision" / p.parent.name / "deployment.json", False)
                       for p in (root / "dist/kaggle_parallel_vision").glob("*/jobs_manifest.json")
                       if p != latest_jobs)
+    candidates.extend((p, root.parent / "work/kaggle_reference_control" / p.parent.name / "deployment.json", False)
+                      for p in (root / "dist/kaggle_reference_control").glob("*/jobs_manifest.json") if p != latest_jobs)
+    for stage in ("extract", "evaluate"):
+        candidates.extend((p, root.parent / "work/kaggle_fast_vision" / p.parent.parent.name / stage / "deployment.json", False)
+                          for p in (root / "dist/kaggle_fast_vision").glob(f"*/{stage}/jobs_manifest.json") if p != latest_jobs)
     selected, seen, batch = [], set(), None
     for jp, sp, latest in candidates:
         try:
@@ -53,6 +59,12 @@ class ParallelReader:
     def __init__(self, root, cache):
         self.root, self.cache = Path(root), Path(cache)
         self.terminal, self.memory = set(), SnapshotMemory()
+        self.official = OfficialSources()
+        self.remote = {}
+        self.last_remote_success_at = None
+
+    def close(self):
+        self.official.close()
 
     def __call__(self):
         from tools import watch_research
@@ -60,7 +72,26 @@ class ParallelReader:
 
         batch, selected = entries(self.root, self.terminal)
         profiles = registered_profiles()
-        roster = list(account_profiles(profiles))
+        assignments = account_profiles(profiles)
+        roster = list(assignments)
+        official = self.official.snapshot(assignments, [dict(e["job"], allow_new_version=(
+            e["saved"].get("status") in TERMINAL
+            or (e["job"]["kernel_slug"], e["saved"].get("version_number")) in self.terminal)) for e in selected])
+        known = {(e["job"]["kernel_slug"], e["saved"].get("version_number")) for e in selected}
+        for ref, version in official.get("version", {}).items():
+            status = official.get("status", {}).get(ref, {})
+            account = ref.split("/", 1)[0]
+            key = ref, version.get("version_number")
+            if (version.get("status") != "available" or status.get("latest_status") not in ACTIVE
+                    or account not in assignments or key in self.terminal or key in known):
+                continue
+            job = dict(job="cli-" + ref.split("/", 1)[1], account=account, profile=assignments[account],
+                       kernel_slug=ref, family="Discovered by official Kaggle CLI")
+            self.remote[key] = dict(job=job, saved=dict(ref=ref, version_number=version["version_number"],
+                                   status=status["latest_status"]), state_path=self.cache.parent / "remote" / job["job"] / "deployment.json")
+        for key, entry in self.remote.items():
+            if key not in known and key not in self.terminal:
+                selected.append(entry)
         def one(entry):
             job, saved = entry["job"], entry["saved"]
             if not saved.get("version_number") and saved.get("last_error", {}).get("action") == "submit":
@@ -114,11 +145,29 @@ class ParallelReader:
             row["source_label"] = "Kaggle exact-version API"
             if row.get("account") not in roster:
                 roster.append(row["account"])
-        quotas = quota_snapshot(self.cache.parent / "parallel_account_quotas.json", profiles=profiles)
+        cli_quotas = {a: q for a, q in official.get("quota", {}).items() if q.get("status") == "available"}
+        quotas = (dict(cli_quotas) if len(cli_quotas) == len(assignments)
+                  else quota_snapshot(self.cache.parent / "parallel_account_quotas.json", profiles=profiles))
+        for account, quota in official.get("quota", {}).items():
+            if quota.get("status") == "available":
+                quotas[account] = quota
         stage = ("اجراهای موازی · آخرین دسته: " + batch["run_id"] if batch
-                 else "هنوز دستهٔ ارسال‌شده‌ای ثبت نشده است")
+                 else "اجراهای کشف‌شده از CLI رسمی Kaggle" if rows else "هنوز دستهٔ ارسال‌شده‌ای ثبت نشده است")
         if batch and batch["stage"] == "gpu_account_qualification":
             stage += " · تست دسترسی GPU؛ نتیجهٔ علمی محسوب نمی‌شود"
         value = dict(rows=rows, account_order=roster, updated_at=stamp, active_goal_stage=stage, parallel_batch=batch)
-        result = public_snapshot(value, quotas, {}, stamp)
+        result = public_snapshot(value, quotas, official.get("status", {}), stamp)
+        successful = [row.get("checked_at") for row in rows if row.get("checked_at") and row.get("status") not in
+                      ("READ_ERROR", "NOT_SUBMITTED", "SUBMISSION_UNCONFIRMED")]
+        if successful:
+            self.last_remote_success_at = max(successful)
+        failures = sum(row.get("status") == "READ_ERROR" for row in rows)
+        result["monitor"] = dict(service="kaggle_parallel_live", automatic=True,
+            state="degraded" if failures else "healthy" if successful else "idle",
+            last_remote_success_at=self.last_remote_success_at, exact_version_successes=len(successful), read_errors=failures,
+            providers=["official_kaggle_cli", "official_kaggle_sdk", "notebook_gpu_telemetry"],
+            cli_inventory_checked_at=max((r.get("checked_at", "") for r in official.get("inventory", {}).values()), default=None),
+            cli_inventory_accounts=sum(r.get("status") == "available" for r in official.get("inventory", {}).values()),
+            cli_status_checked_at=max((r.get("checked_at", "") for r in official.get("status", {}).values()), default=None),
+            cli_pending=official.get("pending", 0), inventory_interval_seconds=60, cli_status_interval_seconds=30)
         return result

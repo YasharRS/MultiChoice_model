@@ -29,9 +29,9 @@
         COMPLETE: "پایان اجرا", ERROR: "خطای اجرا", CANCEL_ACKNOWLEDGED: "لغو تأییدشده",
         PREPARED_NOT_SUBMITTED: "آماده · ارسال نشده", NOT_SUBMITTED: "ارسال نشده",
         IDLE: "کاری در این نما ثبت نشده", READ_ERROR: "دریافت ناموفق", UNKNOWN: "نامشخص",
-        SUBMISSION_UNCONFIRMED: "ارسال نامشخص",
+        SUBMISSION_UNCONFIRMED: "ارسال نامشخص", SUBMITTED: "ارسال شد", COMPILING: "در حال کامپایل",
     };
-    const priority = ["RUNNING", "QUEUED", "PENDING", "CANCEL_REQUESTED", "SUBMISSION_UNCONFIRMED", "READ_ERROR", "UNKNOWN"];
+    const priority = ["RUNNING", "COMPILING", "QUEUED", "SUBMITTED", "PENDING", "CANCEL_REQUESTED", "SUBMISSION_UNCONFIRMED", "READ_ERROR", "UNKNOWN"];
     const phases = {
         matched_TRAIN_pilot_review_ready: "بررسی پایلوت آموزش آماده است",
         monitoring_two_exact_matched_jobs: "پیگیری دو پایلوت دقیق",
@@ -139,6 +139,7 @@
     const headingText = make("div", "", undefined, heading);
     make("h1", "", "روند اجراهای موازی", headingText);
     const freshness = make("p", "live-freshness", "", headingText);
+    const provider = make("p", "live-freshness", "خواندن خودکار از CLI و API رسمی Kaggle", headingText);
     const refresh = make("button", "live-refresh", "تازه‌سازی", heading);
     refresh.type = "button";
     const banner = make("p", "live-message", "", panel);
@@ -379,6 +380,13 @@
             return;
         }
         const seconds = age(latest.updated_at);
+        const monitor = latest.monitor || {};
+        provider.textContent = "به‌روزرسانی خودکار · CLI رسمی و API نسخهٔ دقیق Kaggle";
+        if (monitor.cli_inventory_checked_at) provider.textContent += " · کشف ران‌ها " + stamp(monitor.cli_inventory_checked_at);
+        if (monitor.last_remote_success_at) provider.title = "آخرین خواندن موفق از Kaggle: " + stamp(monitor.last_remote_success_at);
+        const unhealthy = ["error", "stale", "degraded"].includes(monitor.state);
+        if (unhealthy) provider.textContent += " · دریافت داده نیاز به بررسی دارد";
+        provider.classList.toggle("is-stale", unhealthy);
         freshness.textContent = seconds !== null
             ? (seconds > 90 ? "دریافت قدیمی · " : "آخرین دریافت · ") + duration(seconds) + " پیش"
             : "اولین بررسی کگل در حال انجام است.";
@@ -462,6 +470,8 @@
                 render(data);
             } else updateAges();
             if (data.error) message("بررسی کگل با خطا روبه‌رو شد. آخرین وضعیت ثبت‌شده نمایش داده می‌شود. " + safe(data.error), true);
+            else if (["stale", "error", "degraded"].includes(data.monitor?.state))
+                message("دریافت مستقیم از Kaggle متوقف یا ناقص شده است؛ زمان آخرین بررسی را ببین.", true);
             else message("");
         } catch (error) {
             message(error.name === "AbortError"

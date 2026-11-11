@@ -319,7 +319,8 @@ def test_inflight_refresh_cannot_be_duplicated():
     assert state.snapshot()["refreshing"] is False
 
 
-def test_failed_refresh_keeps_previous_status_and_sanitizes_error():
+def test_failed_refresh_keeps_previous_status_and_sanitizes_error(monkeypatch):
+    monkeypatch.setattr(portal, "utcnow", lambda: NOW)
     calls = []
     good = project(snapshot_input("COMPLETE"))
 

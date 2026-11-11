@@ -11,6 +11,14 @@ from tools import watch_research
 from tools.kaggle_parallel_vision import write_json
 
 
+@pytest.fixture(autouse=True)
+def isolated_official_sources(monkeypatch):
+    class OfflineSources:
+        def snapshot(self, *args):return dict(inventory={}, status={}, quota={}, version={}, pending=0)
+        def close(self):pass
+    monkeypatch.setattr(monitor, "OfficialSources", OfflineSources)
+
+
 def batch(root, run, accounts, when, status="RUNNING"):
     jp = root / "dist/kaggle_parallel_vision" / run / "jobs_manifest.json"
     sp = root.parent / "work/kaggle_parallel_vision" / run / "deployment.json"
@@ -83,6 +91,33 @@ def test_uncertain_submission_is_never_reported_as_not_submitted_or_resubmitted(
     assert result["accounts"][1]["jobs"][0]["status"] == "SUBMISSION_UNCONFIRMED"
 
 
+def test_new_batch_with_no_confirmed_versions_still_surfaces_submission_uncertainty(tmp_path):
+    root=tmp_path/"repo"
+    batch(root,"older",["first"],"2026-11-11T12:00:00+00:00","COMPLETE")
+    jp,sp=batch(root,"uncertain",["second"],"2026-11-11T13:00:00+00:00")
+    state=json.loads(sp.read_text())
+    state["jobs"]["job-second"].update(version_number=None,last_error=dict(action="submit",at="2026-11-11T13:00:01+00:00"))
+    write_json(sp,state)
+    latest,rows=monitor.entries(root)
+    assert latest["run_id"]=="uncertain" and len(rows)==1
+
+
+@pytest.mark.parametrize("family,stage",[("kaggle_reference_control",None),("kaggle_fast_vision","extract"),("kaggle_fast_vision","evaluate")])
+def test_older_active_reference_and_fast_jobs_remain_visible(tmp_path,family,stage):
+    root=tmp_path/"repo"
+    jp,sp=batch(root,"older",["first"],"2026-11-11T12:00:00+00:00")
+    target_jobs=root/"dist"/family/"older"
+    target_state=root.parent/"work"/family/"older"
+    if stage:target_jobs/=stage;target_state/=stage
+    manifest=json.loads(jp.read_text());state=json.loads(sp.read_text())
+    if stage:manifest["stage"]=stage;state["stage"]=stage
+    write_json(target_jobs/"jobs_manifest.json",manifest);write_json(target_state/"deployment.json",state)
+    jp.unlink();sp.unlink()
+    batch(root,"newer",["second"],"2026-11-11T13:00:00+00:00","COMPLETE")
+    latest,rows=monitor.entries(root)
+    assert latest["run_id"]=="newer" and {e["job"]["account"] for e in rows}=={"first","second"}
+
+
 def test_adopted_portal_policy_selects_parallel_reader_instead_of_old_goal_oracle(tmp_path):
     root = tmp_path / "repo"
     write_json(root / "research/GOAL38_EXECUTION_20261111.json", dict(primary_GPU_account_plan=dict(mode="isolated_registered_profiles")))
@@ -91,3 +126,63 @@ def test_adopted_portal_policy_selects_parallel_reader_instead_of_old_goal_oracl
     reader.parallel = lambda: dict(expected)
     result = reader()
     assert result["stage"] == "current batch" and result["batch"]["run_id"] == "newer"
+
+
+def test_active_cli_notebook_is_discovered_without_a_local_job_manifest(tmp_path, monkeypatch):
+    root = tmp_path / "repo"
+    batch(root, "bound", ["first"], "2026-11-11T12:00:00+00:00", "COMPLETE")
+    monkeypatch.setattr(monitor, "registered_profiles", lambda: dict(first=dict(name="first", role="compute")))
+    monkeypatch.setattr(monitor, "quota_snapshot", lambda *a, **kw: {})
+    def poll(job, saved, lines):
+        return dict(job=job["job"], account=job["account"], job_spec=job, version=saved["version_number"],
+                    status="RUNNING" if job["kernel_slug"]=="first/external" else "COMPLETE",
+                    checked_at=datetime.now(timezone.utc).isoformat())
+    monkeypatch.setattr(monitor, "poll_one", poll)
+    reader = monitor.ParallelReader(root, tmp_path / "cache.json")
+    reader.official.snapshot = lambda *args: dict(
+        version={"first/external": dict(status="available", version_number=3)},
+        status={"first/external": dict(status="available", latest_status="RUNNING", checked_at="2026-11-11T12:00:00+00:00")})
+    result = reader()
+    external = next(j for a in result["accounts"] for j in a["jobs"] if j["ref"]=="first/external")
+    assert external["version"] == 3 and external["status"] == "RUNNING"
+    assert external["cli"]["scope"] == "latest"
+
+
+def test_new_cli_version_is_discovered_after_exact_completion_without_deployment_updates(tmp_path, monkeypatch):
+    root = tmp_path / "repo"
+    _, state_path = batch(root, "bound", ["first"], "2026-11-11T12:00:00+00:00", "RUNNING")
+    deployment = state_path.read_bytes()
+    ref = "first/bound"
+    monkeypatch.setattr(monitor, "registered_profiles", lambda: dict(first=dict(name="first", role="compute")))
+    monkeypatch.setattr(monitor, "quota_snapshot", lambda *a, **kw: {})
+    versions_polled, discovery_allowed = [], []
+
+    def poll(job, saved, lines):
+        versions_polled.append(saved["version_number"])
+        return dict(job=job["job"], account=job["account"], job_spec=job, version=saved["version_number"],
+                    status="COMPLETE" if saved["version_number"] == 1 else "RUNNING",
+                    checked_at=datetime.now(timezone.utc).isoformat(), all_lines=[])
+
+    def official(assignments, jobs):
+        discovery_allowed.append(jobs[0]["allow_new_version"])
+        # During resolution the old metadata may still be cached. It must not
+        # resurrect v1; only independently resolved v2 can create a new row.
+        resolved_version = 2 if len(discovery_allowed) >= 3 else 1
+        return dict(version={ref: dict(status="available", version_number=resolved_version)},
+                    status={ref: dict(status="available", latest_status="RUNNING")})
+
+    monkeypatch.setattr(monitor, "poll_one", poll)
+    reader = monitor.ParallelReader(root, tmp_path / "cache.json")
+    reader.official.snapshot = official
+    reader()
+    assert (ref, 1) in reader.terminal and not reader.remote
+    waiting = reader()
+    assert not reader.remote
+    assert [j["version"] for a in waiting["accounts"] for j in a["jobs"]] == [1]
+    result = reader()
+    jobs = [j for a in result["accounts"] for j in a["jobs"]]
+    assert discovery_allowed == [False, True, True]
+    assert {(j["ref"], j["version"], j["status"]) for j in jobs} == {
+        (ref, 1, "COMPLETE"), (ref, 2, "RUNNING")}
+    assert versions_polled == [1, 1, 1, 2]
+    assert state_path.read_bytes() == deployment
