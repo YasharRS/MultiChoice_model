@@ -531,7 +531,8 @@ def test_goal38_oracle_live_reuses_one_snapshot_and_one_cli_read(tmp_path, monke
     def snapshot(*args, jobs_path, state_path):
         snapshots.append((Path(jobs_path), Path(state_path)))
         return {"rows": [dict(account="yasharrs", job="oracle", version=1, status="RUNNING",
-                              job_spec=job, progress=dict(batches_done=2, batches_total=total)),
+                              job_spec=job, progress=dict(batches_done=2, batches_total=total,
+                                  phase=f"goal38_K{task[0]}_image_oracle_packed_neutral_anchor")),
                          dict(account="yasharrs", job="old", version=1, status="COMPLETE",
                               job_spec=dict(kernel_slug="yasharrs/old")),
                          dict(account="yasharrs", job="oracle", version=2, status="RUNNING", job_spec=job)]}
@@ -549,7 +550,7 @@ def test_goal38_oracle_live_reuses_one_snapshot_and_one_cli_read(tmp_path, monke
     assert only_job(result)["batches"]["done"] == 2
     oracle = result["tree_progress"][f"K{task[0]}_oracle"]
     assert oracle["status"] == "running"
-    assert f"2 از {total}" in oracle["note"]
+    assert "بازپخش مرجع" in oracle["note"] and f"2 از {total}" in oracle["note"]
 
 
 @pytest.mark.parametrize("task,count", (("3class", 60), ("4class", 80)))
@@ -613,6 +614,28 @@ def test_oracle_tree_switches_only_after_exact_bank_and_score(tmp_path, task, co
     record = portal.dashboard.read_json(bank)
     portal.write_json(bank, dict(record, native_data_paths=count-1))
     assert portal._goal38_tree_progress(root, execution, [])[key+"_oracle"]["status"] != "control"
+
+
+def test_direction_screen_tree_requires_locked_result(tmp_path):
+    from tools.protected_kinetic_api import bind
+
+    root, execution, _ = goal38_queue_case(tmp_path)
+    work = root.parent / "work"
+    registration, report = (work / name for name in ("direction_registration.json", "direction_report.json"))
+    portal.write_json(registration, {"status": "sealed_before_new_outcomes"})
+    record = dict(schema="goal38_K3_direction_radial_ownTRAIN_mechanism_v1", registration=bind(registration),
+                  status="input_mechanism_guards_not_passed", ownTRAIN_images=420, held_outcomes_read=False,
+                  new_native_paths=0, reports={"300": {"arms": {
+                      "identity": {"winner": {"choice_jsd": .0471}},
+                      "direction_only": {"winner": {"choice_jsd": .0890}},
+                  }}})
+    portal.write_json(report, record)
+    execution["original_validation_resumption_audit"] = {"K3_direction_radial_ownTRAIN": {
+        "registration": bind(registration), "report": bind(report)}}
+    result = portal._goal38_tree_progress(root, execution, [])["K3_direction_radial"]
+    assert result["status"] == "failed" and "0.0471 → 0.0890" in result["note"]
+    portal.write_json(report, dict(record, held_outcomes_read=True))
+    assert "K3_direction_radial" not in portal._goal38_tree_progress(root, execution, [])
 
 
 @pytest.mark.parametrize("tamper", ("server", "controller", "manifest", "deployment_version"))

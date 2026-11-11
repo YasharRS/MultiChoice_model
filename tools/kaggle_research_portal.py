@@ -29,7 +29,7 @@ ASSETS = frozenset({
     "goal38_k3_class_noise.svg", "goal38_k4_class_noise.svg",
 })
 PROFILES = {account: "personal" if account == "yasharrshahir" else account for account in ACCOUNTS}
-TREE_KEYS = ("K4", "K4_controls", "K3", "K3_oracle", "K4_oracle")
+TREE_KEYS = ("K4", "K4_controls", "K3", "K3_oracle", "K3_direction_radial", "K4_oracle")
 TREE_STATUSES = {"best", "promising", "failed", "control", "pending", "running", "untested"}
 TREE_FIGURES = {"K3": "./goal38_k3_class_noise.svg", "K4": "./goal38_k4_class_noise.svg"}
 ORACLE_PREPARATION = "goal38_K3_image_oracle_notebook_preparation_v1"
@@ -347,6 +347,15 @@ def _goal38_run_progress(root, preparation, rows, *, oracle_task=None, submissio
     if status in ("RUNNING", "COMPILING"):
         batches = dashboard.progress(live)
         note = "نسخهٔ دقیق ۱ در حال اجراست."
+        if oracle_task:
+            phase = live.get("progress", {}).get("phase")
+            phase_prefix = f"goal38_K{oracle_task[0]}_image_oracle_"
+            if phase == "parallel_gpu_validation_and_compile":
+                return dict(status="running", note="نسخهٔ دقیق ۱ در مرحلهٔ کامپایل و کنترل اولیهٔ GPU است.")
+            if phase == phase_prefix + "packed_neutral_anchor":
+                note = "نسخهٔ دقیق ۱ در مرحلهٔ بازپخش مرجع است."
+            elif phase == phase_prefix + "coarse_share_R0":
+                note = "نسخهٔ دقیق ۱ در مرحلهٔ اجرای ورودی تغییریافته است."
         if batches and type(batches["done"]) is int and type(batches["total"]) is int:
             note += f" {batches['done']} از {batches['total']} دسته ثبت شده است."
         return dict(status="running", note=note)
@@ -525,6 +534,20 @@ def _goal38_tree_progress(root, execution, rows):
         state = _goal38_run_progress(root, package, rows, oracle_task=task, submission_verified=submission is not None)
         if state:
             progress[key+"_oracle"] = dict(status=state["status"], note=f"آزمون تشخیصی {label} تصویر. " + state["note"])
+    control = execution.get("original_validation_resumption_audit", {}).get("K3_direction_radial_ownTRAIN", {})
+    report = _bound_work_document(root, control.get("report"))
+    if (report.get("schema") == "goal38_K3_direction_radial_ownTRAIN_mechanism_v1"
+            and report.get("registration") == control.get("registration")
+            and report.get("status") == "input_mechanism_guards_not_passed"
+            and report.get("ownTRAIN_images") == 420 and report.get("held_outcomes_read") is False
+            and report.get("new_native_paths") == 0):
+        arms = report.get("reports", {}).get("300", {}).get("arms", {})
+        before, after = (_number(arms.get(arm, {}).get("winner", {}).get("choice_jsd"))
+                         for arm in ("identity", "direction_only"))
+        if before is not None and after is not None:
+            progress["K3_direction_radial"] = dict(status="failed", note=(
+                f"در ۴۲۰ محرک بخش آموزش، خطای برنده‌های ورودی در ۳۰۰ میلی‌ثانیهٔ اول {before:.4f} → {after:.4f}. "
+                "کنترل به اجرای ونگ نرسید."))
     return progress
 
 
