@@ -1,0 +1,67 @@
+{
+  "schema": "goal37_k3_linear_event_launch_seal_v1",
+  "status": "one_exact_objective_worker_verified_live",
+  "recorded_at": "2026-11-11T04:29:21.523178+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_linear_event_registration_01.json",
+    "sha256": "0d6086c85502e7f9c542748d7dc63f3c3d83c8f1e270272ffc95f64373902330"
+  },
+  "actual_TRAIN_fixture": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_linear_event_original_TRAIN_fixture_01.json",
+    "sha256": "9de79303a941e6639195f69bbf32c400adffb9bde4fb91a9eb3b83dab9e80a01"
+  },
+  "controller_result_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K3_linear_event_01\\result.json",
+  "process_id": 17464,
+  "observed_session": 76997,
+  "reference_no_RFF_prior": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_rff_ablation_20261106_02\\3class\\linear_3600\\models.npz",
+    "sha256": "28b6730273af2404410f3c859dc41ee64b90f7d7b88366bb9391f28beffbb417"
+  },
+  "earlier_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CONV3_RFF_ABLATION_RESULT_20261106.json",
+    "sha256": "24e837653ce20d5fdefe65834dfe7fe5745daafe4812cda0e3bf49045935b714"
+  },
+  "previous_cost_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K4_PHYSICAL_BRIER_REVIEW_20261111.json",
+    "sha256": "7f95f231b1ae45a715cb74213d435fcc10bb2d846e31b99282c199c3c713e54d"
+  },
+  "source_bindings": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_goal37_k3_linear_event.py",
+      "sha256": "52fc24c0ae0e00e5c01402e9238bfa67236673b2f0c48a367e7d96acc4c640e6"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\linear_lbfgsb_checkpoint.py",
+      "sha256": "92836c8a4960f63e35fda30b5e11b9626d5915c84fb65b4fba7575c09421e2c9"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\bridge\\linear_event_operator.py",
+      "sha256": "60b6d8136ab2fbdd061fd211d2aacc67968f3f9663cece2f1c287f6196879cca"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\bridge\\representation_ablation.py",
+      "sha256": "3b4d4af900975c179d435190e92769caef777eadc22c812fc38dcfdee61d4d62"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\bridge\\cumulative_kernel.py",
+      "sha256": "3bffa744fba4a02ebcdbaf338664e877aeab219f010912681919e96b77a5782e"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\run_conv3_rff_ablation.py",
+      "sha256": "a1584b13325c99991a51146f8b402f1ee08f14034f1b5d91065791b0902e80e5"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\human_spike_bridge.py",
+      "sha256": "ccd5cfceb60c145a521753252549a3ad2e7cad4c2843deea5dd7f8936391fdbf"
+    }
+  ],
+  "original_ownTRAIN_support": "three grouped source_0 folds",
+  "reason": "The old linear CE fits hit watchdogs. First-event CSR plus causal forward and reverse accumulation accelerates the same objective and keeps original convergence and validation guards.",
+  "fixture_scope": "30 original ownTRAIN images. 3.742 times faster objective and gradient evaluation in this fixture.",
+  "held_human_outcomes_read": false,
+  "remote_jobs": 0,
+  "fit_result_verified": false,
+  "protected_best_retained": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

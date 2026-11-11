@@ -245,3 +245,11 @@ python -B -m tools.fit_goal37_k4_physical_brier register --registration NEW_BRIE
 python -B -m tools.fit_goal37_k4_physical_brier run --registration NEW_BRIER_PLAN.json --registration-sha256 BRIER_PLAN_SHA256
 
 نسبت شواهد غیرمنفی در تابع هزینهٔ TRAIN وارد می‌شود. گام برآوردشده فقط در صورت کاهش خطای واقعیِ TRAIN و معتبر بودن نرخ‌ها پذیرفته می‌شود. سه بخش داخلی، هدف رفتاری و ترکیب آن با برچسب دیداریِ تمیز را جدا بررسی می‌کنند. ورودی حسی برای اجرای بعدی همچنان شواهد خام خواهد بود.
+
+۲۱. ادامهٔ برازش خطی سه‌کلاسه بدون RFF
+
+python -B -m tools.fit_goal37_k3_linear_event register --output NEW_LINEAR_REGISTRATION.json --run-output NEW_LINEAR_RUN
+python -B -m tools.fit_goal37_k3_linear_event run --registration NEW_LINEAR_REGISTRATION.json
+python -B -m tools.fit_goal37_k3_linear_event resume --registration NEW_LINEAR_REGISTRATION.json
+
+عملگر پراکندهٔ رویدادهای اول، همان جمع علّی و گرادیان تابع هزینهٔ قبلی را با ورودی کم‌حجم‌تر محاسبه می‌کند. پس از توقف قطعی فرایند، ادامه فقط از ثبت معتبر همان اجرا انجام می‌شود. برازش فقط در صورت همگرایی و بازبینی مستقل با عملگر قبلی امتیاز می‌گیرد.
