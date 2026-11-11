@@ -144,3 +144,26 @@ def test_cpu_stage_never_reserves_gpu_and_pins_feature_version(submission, monke
 def test_remote_output_paths_cannot_escape(tmp_path, name):
     with pytest.raises(ValueError):
         launcher.safe_output_path(tmp_path, name)
+
+
+def test_probe_download_preserves_cuda_report_and_gpu_samples(submission, monkeypatch):
+    import requests
+    module = sys.modules["kagglesdk.kernels.types.kernels_api_service"]
+    module.ApiListKernelSessionOutputRequest = SimpleNamespace
+    files = [SimpleNamespace(file_name=name, url="https://example.invalid/output")
+             for name in ("gpu_access_report.json", "gpu_samples.jsonl")]
+    submission.api.list_kernel_session_output = Mock(return_value=SimpleNamespace(files=files, log="", next_page_token=""))
+    monkeypatch.setattr(launcher, "status_request", lambda *args: dict(status="COMPLETE"))
+
+    class Download:
+        def __enter__(self):return self
+        def __exit__(self, *args):pass
+        def raise_for_status(self):pass
+        def iter_content(self, chunk_size):yield b'{"fixture":true}\n'
+
+    monkeypatch.setattr(requests, "get", lambda *args, **kwargs: Download())
+    result = launcher.download_one(dict(submission.job, stage="gpu_account_qualification"),
+                                   dict(version_number=1), submission.state)
+    assert result["download_status"] == "downloaded"
+    assert {f["name"] for f in result["downloads"]} == {"gpu_access_report.json", "gpu_samples.jsonl"}
+    assert all(Path(f["path"]).is_file() and f["sha256"] for f in result["downloads"])

@@ -66,6 +66,30 @@ def test_projection_keeps_all_compute_accounts_and_serializes_only_public_fields
     assert not {"job_spec", "deployment", "credential", "token", "all_lines", "source_path"} & all_keys(result)
 
 
+def test_default_execution_uses_registered_profiles_without_oauth_or_secret_projection(tmp_path):
+    from tools.kaggle_gpu_qualification import SCHEMA
+
+    profiles = dict(personal=dict(name="personal", token=SECRET),
+                    thisisyrs=dict(name="thisisyrs", role="backup"))
+    registry = tmp_path / "qualification.json"
+    portal.write_json(registry, dict(schema=SCHEMA, accounts=dict(
+        yasharrshahir=dict(profile="personal", status="passed", devices=2, token=SECRET, source_path="C:/private/probe"),
+        thisisyrs=dict(profile="thisisyrs", status="failed", error="Bearer " + SECRET))))
+    result = portal.local_execution_snapshot(profiles, registry)
+    assert result["mode"] == "isolated_registered_profiles"
+    assert result["requires_oauth"] is result["requires_manual_handoff"] is False
+    assert result["qualified_accounts"] == ["yasharrshahir"]
+    assert result["accounts"][1]["qualification"] == "failed"
+    assert SECRET not in json.dumps(result) and "C:/private" not in json.dumps(result)
+
+
+def test_execution_status_endpoint_is_read_only_and_does_not_need_oauth(tmp_path, monkeypatch):
+    expected = dict(mode="isolated_registered_profiles", requires_oauth=False, accounts=[])
+    monkeypatch.setattr(portal, "local_execution_snapshot", lambda: expected)
+    response = handler_response(tmp_path, "/api/execution")
+    assert response["code"] == 200 and json.loads(response["body"]) == expected
+
+
 def test_untrusted_reference_or_external_link_is_never_exported_as_a_notebook_link():
     value = snapshot_input()
     row = value["rows"][0]
@@ -146,6 +170,12 @@ def test_prepared_notebooks_do_not_trigger_cli_status_reads(tmp_path, monkeypatc
     assert job["status"] == "PREPARED_NOT_SUBMITTED"
     assert job["version"] is None and job["url"] is None and job["cli"] is None
     assert job["gpu"]["fresh"] is False
+
+
+def test_superseded_serial_queue_cannot_select_current_work(tmp_path):
+    root, execution, _ = goal38_queue_case(tmp_path)
+    execution["native_dispatch_queue"]["applies_to_new_work"] = False
+    assert portal._goal38_active_preparation(root, execution) == (execution["active_native_preparation"], None)
 
 
 def goal38_queue_case(tmp_path):

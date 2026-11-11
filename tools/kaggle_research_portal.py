@@ -20,10 +20,12 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from tools.kaggle_operator_handoff import OperatorReceipts, ReceiptCheckBusy, ReceiptNotFound
 from tools.kaggle_portal_oauth import CALLBACK, STATE_LIFETIME, OAuthError, PortalOAuth
-from tools.kaggle_parallel_vision import safe_message, state_lock, write_json
+from tools.kaggle_parallel_vision import parallel_workers, registered_profiles, safe_message, state_lock, write_json
+from tools.kaggle_account_quota import account_profiles
+from tools.kaggle_gpu_qualification import REGISTRY, read_registry
 from tools import research_dashboard as dashboard
 from tools import watch_research
-from tools.watch_kaggle_vision import SnapshotMemory
+from tools.watch_kaggle_vision import SnapshotMemory, _account_name
 
 ROOT = Path(__file__).resolve().parents[1]
 ACCOUNTS = dashboard.GOAL36_ACCOUNTS
@@ -66,6 +68,29 @@ COMPOSITION_PHASES = {
 
 def utcnow():
     return datetime.now(timezone.utc)
+
+
+def local_execution_snapshot(profiles=None, registry_path=None):
+    """Project local capability evidence without credentials or remote actions."""
+    profiles = registered_profiles() if profiles is None else profiles
+    registry = read_registry(Path(registry_path) if registry_path is not None else REGISTRY)
+    accounts = []
+    for account, profile in account_profiles(profiles).items():
+        if not _account_name(account) or not _account_name(profile):
+            continue
+        record = registry["accounts"].get(account.lower(), {})
+        status = record.get("status", "unverified")
+        if status != "failed" and record.get("profile") != profile:
+            status = "unverified"
+        accounts.append(dict(account=account, profile=profile, qualification=status,
+                             devices=record.get("devices") if status == "passed" else None,
+                             recorded_at=record.get("recorded_at"),
+                             error=safe_message(record.get("error", "")) if status == "failed" else None))
+    qualified = [row["account"] for row in accounts if row["qualification"] == "passed"]
+    return dict(mode="isolated_registered_profiles", requires_oauth=False, requires_manual_handoff=False,
+                checked_at=utcnow().isoformat(), accounts=accounts, qualified_accounts=qualified,
+                local_workers=parallel_workers(len(qualified)) if qualified else 0,
+                remote_start_policy="Kaggle queue; qualification is historical evidence, not live GPU use")
 
 
 def _stamp(value):
@@ -169,7 +194,7 @@ def public_snapshot(value, quotas, cli_statuses, now=None):
 def _goal38_active_preparation(root, execution):
     fallback = execution.get("active_native_preparation"), None
     queue = execution.get("native_dispatch_queue")
-    if not isinstance(queue, dict):
+    if not isinstance(queue, dict) or queue.get("applies_to_new_work") is False:
         return fallback
     registration = queue.get("registration")
     if not isinstance(registration, dict):
@@ -932,6 +957,11 @@ class PortalHandler(BaseHTTPRequestHandler):
             return self._json(dict(error="Invalid local host"), 403)
         parsed = urlsplit(self.path)
         route = unquote(parsed.path)
+        if route == "/api/execution":
+            try:
+                return self._json(local_execution_snapshot())
+            except (OSError, ValueError, KeyError, TypeError):
+                return self._json(dict(error="خواندن پروفایل‌ها یا نتیجهٔ تست GPU ممکن نشد."), 503)
         if route == CALLBACK:
             return self._oauth_callback(parsed.query)
         if route == "/api/oauth":
@@ -979,7 +1009,8 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=8766)
     parser.add_argument("--interval", type=int, default=30)
     parser.add_argument("--round-id", default="20261031t201300z")
-    parser.add_argument("--handoff-only", action="store_true", help="Serve receipts and downloads beside a running dashboard")
+    parser.add_argument("--execution-only", "--handoff-only", dest="handoff_only", action="store_true",
+                        help="Serve registered-account execution status and optional delegated receipts beside a running dashboard")
     parser.add_argument("--oauth-client-id", help="Public Kaggle OAuth client ID registered for this localhost port")
     args = parser.parse_args(argv)
     root = args.directory.resolve(strict=True)

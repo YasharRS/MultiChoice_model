@@ -1,6 +1,9 @@
 param(
     [switch]$Once,
-    [switch]$Plain
+    [switch]$Plain,
+    [string]$Jobs,
+    [string]$State,
+    [double]$Interval = 30
 )
 
 $ErrorActionPreference = 'Stop'
@@ -13,6 +16,9 @@ try { $Host.UI.RawUI.WindowTitle = 'Kaggle Live Dashboard | GPU usage + remainin
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $env:PYTHONUTF8 = '1'
 $kaggleDashboardArguments = @($kaggleDashboardScript)
+if ([bool]$Jobs -ne [bool]$State) { throw 'Provide both -Jobs and -State, or omit both.' }
+if ($Jobs) { $kaggleDashboardArguments += @('--jobs', $Jobs, '--state', $State) }
+$kaggleDashboardArguments += @('--interval', $Interval)
 if ($Once) { $kaggleDashboardArguments += '--once' }
 if ($Plain) { $kaggleDashboardArguments += '--plain' }
 & $kaggleDashboardPython @kaggleDashboardArguments

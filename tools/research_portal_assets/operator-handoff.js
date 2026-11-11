@@ -372,4 +372,35 @@ async function start() {
     setBusy(false);
 }
 
-start();
+async function refreshLocalExecution() {
+    const status = document.querySelector("#local-execution-status");
+    const cards = document.querySelector("#local-execution-accounts");
+    try {
+        const snapshot = await request("/api/execution");
+        status.textContent = `${snapshot.qualified_accounts.length} اکانت با تست موفق GPU؛ اجرای مستقیم با احراز هویت جداگانه`;
+        const labels = {passed: "تست CUDA موفق", failed: "کار GPU متوقف تا تست موفق جدید", unverified: "تست GPU ثبت نشده"};
+        cards.replaceChildren(...snapshot.accounts.map(row => {
+            const card = node("article", "", "package");
+            const title = node("div", "", "package-top");
+            title.append(node("bdi", row.account), node("span", labels[row.qualification] || labels.unverified, "status"));
+            card.append(title);
+            if (row.qualification === "passed") card.append(node("p", `${row.devices} دستگاه GPU در آخرین تست`, "note"));
+            if (row.error) card.append(node("p", row.error, "note"));
+            return card;
+        }));
+    } catch {
+        status.textContent = "خواندن وضعیت پروفایل‌های محلی ممکن نشد؛ نمای اجراهای زنده و لانچر پروژه در دسترس‌اند.";
+    }
+}
+
+const delegatedExecution = document.querySelector("#delegated-execution");
+let delegatedLoaded = false;
+delegatedExecution.addEventListener("toggle", () => {
+    if (delegatedExecution.open && !delegatedLoaded) {
+        delegatedLoaded = true;
+        start();
+    }
+});
+if (new URL(window.location.href).searchParams.has("oauth")) delegatedExecution.open = true;
+refreshLocalExecution();
+setInterval(refreshLocalExecution, 10000);

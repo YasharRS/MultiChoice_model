@@ -8,7 +8,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 import json
 
-from tools.kaggle_parallel_vision import account_client,registered_profiles,state_lock,write_json,safe_message
+from tools.kaggle_parallel_vision import account_client,registered_profiles,state_lock,write_json,safe_message,parallel_workers
 
 BASE_PROFILES={'yasharrs':'yasharrs','yasharrshahir':'personal','yshahir':'yshahir','thisisyrs':'thisisyrs'}
 
@@ -51,7 +51,7 @@ def snapshot(path,profiles=None,*,fetch=query,ttl=120):
                     old=dict(cached.get(account,{}));old.update(account=account,profile=profile,status='unavailable',
                         error=safe_message(type(exc).__name__),last_attempt_at=now.isoformat())
                     return account,old
-            with ThreadPoolExecutor(max_workers=6) as pool:
+            with ThreadPoolExecutor(max_workers=parallel_workers(len(pending))) as pool:
                 for account,value in pool.map(one,pending.items()):cached[account]=value
             write_json(path,cached)
     except RuntimeError:

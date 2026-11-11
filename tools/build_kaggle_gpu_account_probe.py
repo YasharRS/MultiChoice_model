@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
 import nbformat
 from behavioral.pilot.common import sha, write
 from tools.kaggle_parallel_vision import registered_profiles
+from tools.kaggle_account_quota import account_profiles
 from tools.prepare_t4_vision_retry import GPU_IMAGE
 
 
@@ -112,19 +113,23 @@ if report['status']!='passed':raise RuntimeError('GPU qualification failed; see 
 
 def build(round_id, accounts):
     profiles = registered_profiles()
-    if not re.fullmatch(r'[a-z0-9]+', round_id) or len(set(accounts)) != len(accounts):
+    assignments = account_profiles(profiles)
+    if not re.fullmatch(r'[a-z0-9]+', round_id) or not accounts or len(set(accounts)) != len(accounts):
         raise ValueError('Unique registered accounts and a safe phase identifier required')
     run_id = round_id + '-account-gpu-probes'
     target = ROOT / 'dist/kaggle_parallel_vision' / run_id
     if target.exists():
         raise FileExistsError('Do not replace or automatically retry qualification')
+    for account in accounts:
+        if account not in assignments:
+            raise ValueError('Explicit isolated registered account required')
+        if len('gpu-qualification-' + account + '-' + round_id) > 50:
+            raise ValueError('Account/phase identifier makes the Kaggle title longer than 50 characters')
     jobs = []
     for account in accounts:
-        if account not in profiles or profiles[account]['name'] != account:
-            raise ValueError('Explicit isolated registered account required')
         name = 'gpu-qualification-' + account
         folder = target / name
-        job = dict(job=name, account=account, profile=account, kernel_slug=account+'/'+name+'-'+round_id,
+        job = dict(job=name, account=account, profile=assignments[account], kernel_slug=account+'/'+name+'-'+round_id,
             run_id=run_id, round_id=round_id, stage='gpu_account_qualification', tasks=[], profiles=[],
             directory=str(folder.resolve()), expected_input_versions={}, wall_seconds=300,
             round_account_budget_seconds=14400, family='Real CUDA and float64 access; no scientific model',
@@ -150,7 +155,15 @@ def build(round_id, accounts):
     return dict(jobs=str(manifest),state=str(ROOT.parent/'work/kaggle_parallel_vision'/run_id/'deployment.json'))
 
 
-if __name__=='__main__':
+def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--round-id',required=True);parser.add_argument('--accounts',nargs='+',required=True)
-    args=parser.parse_args();print(json.dumps(build(args.round_id,args.accounts)))
+    parser.add_argument('--round-id',required=True)
+    selection=parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument('--accounts',nargs='+')
+    selection.add_argument('--all-accounts',action='store_true',help='Probe every registered compute/backup account, including personal aliases')
+    args=parser.parse_args(argv);print(json.dumps(build(args.round_id,args.accounts if args.accounts else list(account_profiles()))))
+    return 0
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تحویل اجرا به همکاران</title>
+<title>اجرای موازی اکانت‌ها</title>
 <link rel="stylesheet" href="./live.css?v=handoff">
 <style>
 :root { color-scheme: light; --ink: #182a40; --muted: #4d6178; --line: #d4e0ec; --blue: #245c9b; }
@@ -54,19 +54,30 @@ button:disabled { opacity: .6; cursor: wait; }
   .receipt { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
-<script src="./operator-handoff.js" defer></script>
+<script src="./operator-handoff.js?v=registered-profiles" defer></script>
 </head>
 <body>
 <nav class="portal-nav" aria-label="بخش‌های پرتال">
   <a href="./?view=live">اجراهای زنده</a>
   <a href="./?view=graph">درخت آزمایش‌ها و بهترین فیت</a>
-  <a href="./operator-handoff.html" aria-current="page">تحویل به همکاران</a>
+  <a href="./operator-handoff.html" aria-current="page">اجرای موازی اکانت‌ها</a>
 </nav>
 <main>
   <header>
-    <h1>تحویل اجرا به همکاران</h1>
-    <p>ارسال اجرا با مجوز صاحب حساب یا ثبت رسید اجرایی که از Kaggle فرستاده شده است.</p>
+    <h1>اجرای موازی اکانت‌ها</h1>
+    <p>روش اصلی این دستگاه، اجرای مستقیم با پروفایل‌های ثبت‌شدهٔ Kagitch و احراز هویت جداگانهٔ هر اکانت است.</p>
   </header>
+  <section aria-labelledby="local-execution-heading">
+    <h2 id="local-execution-heading">اکانت‌های آمادهٔ اجرای GPU</h2>
+    <p class="guide">برای اکانت‌های ثبت‌شده، اجرای موازی از لانچر پروژه انجام می‌شود. اتصال OAuth یا واگذاری دستی پیش‌نیاز این مسیر نیست.</p>
+    <p class="note">وضعیت زیر نتیجهٔ آخرین تست واقعی CUDA است. زمان شروع هر job به صف Kaggle بستگی دارد؛ این کارت‌ها مصرف زندهٔ GPU را نشان نمی‌دهند.</p>
+    <p id="local-execution-status" role="status" aria-live="polite">در حال خواندن وضعیت اکانت‌ها…</p>
+    <div class="package-grid" id="local-execution-accounts"></div>
+    <p class="guide"><a href="./?view=live">مشاهدهٔ روند اجراها و اندازه‌گیری‌های GPU</a></p>
+  </section>
+  <details id="delegated-execution">
+    <summary>روش اختیاری واگذاری به همکاران و اتصال OAuth</summary>
+    <p class="note">این مسیر برای همکاری با صاحبان حساب‌های دیگر نگه داشته شده است. برای اجرای مستقیم روی اکانت‌های ثبت‌شدهٔ این دستگاه از بخش بالا استفاده می‌شود.</p>
   <section id="oauth-panel" aria-labelledby="oauth-heading">
     <h2 id="oauth-heading">اتصال حساب‌ها و آزمون موازی</h2>
     <p class="guide" id="oauth-config">در حال بررسی تنظیمات OAuth…</p>
@@ -119,6 +130,7 @@ button:disabled { opacity: .6; cursor: wait; }
     <h2 id="receipts-heading">رسیدهای ثبت‌شده</h2>
     <div class="receipt-list" id="operator-receipts"><p class="muted">در حال خواندن رسیدها…</p></div>
   </section>
+  </details>
 </main>
 </body>
 </html>

@@ -18,9 +18,53 @@ import sys
 import tempfile
 from urllib.parse import urlsplit
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 
 TERMINAL = {"COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED"}
 CAPACITY_WORDS = ("capacity", "no available", "unavailable", "not available")
+
+
+def parallel_workers(count):
+    """Size local API concurrency to the batch; Kaggle schedules GPU sessions."""
+    return max(1, min(32, count))
+
+
+def validate_batch(manifest, state, profiles=None):
+    """Reject ambiguous assignments before any worker can submit remote work."""
+    jobs = manifest.get("jobs")
+    if not isinstance(jobs, list) or not jobs:
+        raise ValueError("A nonempty jobs list is required")
+    expected_accounts = {}
+    if profiles is not None:
+        from tools.kaggle_account_quota import account_profiles
+        expected_accounts = {profile: account.lower() for account, profile in account_profiles(profiles).items()}
+    names, refs, assignments = set(), set(), {}
+    for job in jobs:
+        name, account, profile, ref = (job.get(k) for k in ("job", "account", "profile", "kernel_slug"))
+        if not all(isinstance(v, str) and v for v in (name, account, profile, ref)):
+            raise ValueError("Every job needs a name, account, profile and kernel_slug")
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+            raise ValueError("Job names must be safe unique identifiers")
+        if name.lower() in names or ref.lower() in refs:
+            raise ValueError("Duplicate job name or notebook ref; no work submitted")
+        if ref.count("/") != 1 or ref.split("/", 1)[0].lower() != account.lower():
+            raise ValueError("Assigned account and notebook owner differ")
+        if profile in assignments and assignments[profile] != account.lower():
+            raise ValueError("One profile cannot authenticate two different accounts")
+        if profiles is not None and profile not in profiles:
+            raise ValueError("Assigned account profile is not registered: " + profile)
+        if profile in expected_accounts and expected_accounts[profile] != account.lower():
+            raise ValueError("Registered profile belongs to a different account: " + profile)
+        previous = state.get("jobs", {}).get(name, {})
+        for field, expected in (("account", account), ("profile", profile), ("ref", ref)):
+            if field in previous and previous[field] != expected:
+                raise ValueError("Saved deployment assignment differs from prepared job")
+        names.add(name.lower())
+        refs.add(ref.lower())
+        assignments[profile] = account.lower()
 
 
 def now():
@@ -227,9 +271,12 @@ def prepare_job(job):
 def preflight_one(job, _previous, _state_path):
     if job.get("stage") == "vision_wang_bridge" and not job.get("scientific_preflight", {}).get("eligible"):
         raise RuntimeError("Scientific preflight stop: empty class population; remote execution is disabled")
+    from tools.kaggle_gpu_qualification import check_gpu_qualification
+    metadata, _, _ = prepare_job(job)
+    qualification = check_gpu_qualification(job, metadata)
     from kagglesdk.datasets.types.dataset_api_service import ApiGetDatasetRequest, ApiListDatasetFilesRequest
-    prepare_job(job)
-    result = {"job": job["job"], "account": job["account"], "checked_at": now(), "datasets": {}}
+    result = {"job": job["job"], "account": job["account"], "checked_at": now(),
+              "datasets": {}, "gpu_qualification": qualification}
     with account_client(job) as client:
         api = client.datasets.dataset_api_client
         for slug, expected in job["expected_input_versions"].items():
@@ -326,11 +373,13 @@ def adopt_existing(client, job, existing, fingerprint):
 def submit_one(job, previous, state_path):
     if job.get("stage") == "vision_wang_bridge" and not job.get("scientific_preflight", {}).get("eligible"):
         raise RuntimeError("Scientific preflight stop: empty class population; refusing to submit")
-    from kagglesdk.kernels.types.kernels_api_service import ApiSaveKernelRequest
     metadata, source, fingerprint = prepare_job(job)
     enable_gpu = metadata.get("enable_gpu", True)
     if not isinstance(enable_gpu, bool):
         raise ValueError("enable_gpu must be a boolean")
+    from tools.kaggle_gpu_qualification import check_gpu_qualification
+    check_gpu_qualification(job, metadata)
+    from kagglesdk.kernels.types.kernels_api_service import ApiSaveKernelRequest
     requested_machine = metadata.get("machine_shape", "NvidiaTeslaP100") if enable_gpu else None
     if enable_gpu and requested_machine not in {"NvidiaTeslaP100", "NvidiaTeslaT4"}:
         raise RuntimeError("Prepared notebook must request P100 or T4")
@@ -448,7 +497,10 @@ def download_one(job, previous, state_path):
             for file in response.files or []:
                 name = file.file_name
                 basename = PurePosixPath(name.replace("\\", "/")).name.lower()
-                if not (basename.endswith(".zip") and "report" in basename or basename in {"remote_job.json", "remote_job_manifest.json", "summary.json", "summary.csv"} or basename.endswith(".log")):
+                if not (job.get("stage") == "gpu_account_qualification"
+                        or basename.endswith(".zip") and "report" in basename
+                        or basename in {"remote_job.json", "remote_job_manifest.json", "summary.json", "summary.csv"}
+                        or basename.endswith(".log")):
                     continue
                 path = safe_output_path(root, name)
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -461,7 +513,7 @@ def download_one(job, previous, state_path):
                             if chunk:
                                 target.write(chunk)
                     os.replace(temporary, path)
-                downloaded.append({"path": str(path), "bytes": path.stat().st_size, "sha256": digest(path.read_bytes())})
+                downloaded.append({"name": name, "path": str(path), "bytes": path.stat().st_size, "sha256": digest(path.read_bytes())})
             token = response.next_page_token
             if not token:
                 break
@@ -489,14 +541,23 @@ def execute(args):
     state = json.loads(args.state.read_text(encoding="utf-8")) if args.state.exists() else {"schema": "parallel_vision_deployment_v1", "run_id": manifest["run_id"], "jobs": {}}
     if state["run_id"] != manifest["run_id"]:
         raise ValueError("Deployment state belongs to another run")
+    validate_batch(manifest, state, registered_profiles() if args.action in ("preflight", "submit") else None)
     state["jobs_manifest"] = str(args.jobs.resolve())
     function = {"preflight": preflight_one, "submit": submit_one, "status": status_one, "download": download_one}[args.action]
     if args.action == "submit":
         for job in manifest["jobs"]:
             if not state["jobs"].get(job["job"], {}).get("preflight", {}).get("ok"):
                 raise RuntimeError("All assigned accounts must pass preflight before submission")
+        from tools.kaggle_gpu_qualification import check_gpu_qualification
+        for job in manifest["jobs"]:
+            metadata, _, _ = prepare_job(job)
+            check_gpu_qualification(job, metadata)
     failures = 0
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    workers = parallel_workers(len(manifest["jobs"]))
+    state["parallelism"] = dict(local_workers=workers, jobs=len(manifest["jobs"]),
+                               accounts=len({j["account"].lower() for j in manifest["jobs"]}),
+                               scope="Local API requests; Kaggle controls queue/start times")
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         pending = {pool.submit(function, job, dict(state["jobs"].get(job["job"], {})), args.state): job for job in manifest["jobs"]}
         for future in as_completed(pending):
             job = pending[future]
@@ -515,7 +576,7 @@ def execute(args):
                     entry["preflight"] = {"ok": False}
             state["updated_at"] = now()
             write_json(args.state, state)
-            print(json.dumps({"job": job["job"], "action": args.action, "status": entry.get("status"), "version": entry.get("version_number"), "preflight": entry.get("preflight", {}).get("ok"), "error": entry.get("last_error"), "log_tail": entry.get("log_tail") if args.action == "status" else None}, ensure_ascii=False), flush=True)
+            print(json.dumps({"job": job["job"], "action": args.action, "status": entry.get("status"), "version": entry.get("version_number"), "preflight": entry.get("preflight", {}).get("ok"), "gpu_qualification": entry.get("preflight", {}).get("gpu_qualification"), "error": entry.get("last_error"), "log_tail": entry.get("log_tail") if args.action == "status" else None}, ensure_ascii=False), flush=True)
     return 1 if failures else 0
 
 

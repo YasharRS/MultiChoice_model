@@ -1,0 +1,51 @@
+{
+  "schema": "kaggle_parallel_main_adoption_v1",
+  "recorded_at": "2026-11-11T16:45:37.939177+00:00",
+  "main_before_merge": "42b9ad1bf268ce18980a53c07a92bf32087ec0c0",
+  "parallel_fix_commit": "ff5dda655880a02a6879c9549486d2d9524988be",
+  "default_execution": "isolated_registered_profiles",
+  "requires_oauth_client_registration": false,
+  "requires_manual_owner_handoff": false,
+  "independent_work_policy": "Parallel jobs on qualified registered accounts after quota/input/storage checks; preserve scientific dependencies and exact existing submissions.",
+  "superseded_defaults": [
+    "single-account serial dispatch for new independent work",
+    "OAuth setup and manual owner handoff as prerequisites for registered accounts"
+  ],
+  "historical_or_optional": [
+    "Original serial queue and its preserved outputs",
+    "Explicitly selected external-owner OAuth/handoff tools"
+  ],
+  "hardware_receipt": {
+    "path": "research\\KAGGLE_PARALLEL_GPU_VALIDATION_20261111.json",
+    "sha256": "6c9afe1e165fdc489513bd3103dde13c1a4e3671ddbc94f68bea535c46543c26"
+  },
+  "live_portals": [
+    {
+      "port": 8767,
+      "pid": 5752
+    },
+    {
+      "port": 8771,
+      "pid": 13628
+    }
+  ],
+  "endpoint_verification": {
+    "registered_profiles": 7,
+    "previously_qualified_GPU_accounts": 6,
+    "mode": "isolated_registered_profiles",
+    "requires_oauth": false
+  },
+  "regression_tests_passed": 270,
+  "javascript_syntax_verified": true,
+  "visual_browser_check": "Unavailable browser host; HTTP assets and execution API verified",
+  "other_main_research_records_preserved": true,
+  "new_scientific_GPU_submissions": 0,
+  "sources": {
+    "tools/kaggle_parallel_vision.py": "e6396a6018dbea4bf6b4344d5748e90ccbb5becde159726aeb12a7b3a5eebe2e",
+    "tools/kaggle_gpu_qualification.py": "a5141302be1e580881460d910bfe828916f1bca1ddfa653f3d3ebc8b54ab35d7",
+    "tools/kaggle_research_portal.py": "479bad83e2a02812b7aab377642a4a74bab403e7fd009f345f71dfef386f0087",
+    "tools/research_portal_assets/operator-handoff.html": "1198465c8a3777d003989a1e3c8fa46ec64b5809ac7e88c3662676baf30ca368",
+    "tools/research_portal_assets/operator-handoff.js": "941c083de62394210c933f11fe7574a0598555d5fbefa3909b329eb5905ce1bc",
+    "research/GOAL38_EXECUTION_20261111.json": "cb4c9665aadcb4795e4c66af70cd037640f744661b76531da6c0273470fe3dd8"
+  }
+}

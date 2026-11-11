@@ -63,7 +63,7 @@ Checkpoint metadata includes a training cursor and policy counters; automated
 checkpoint restoration is not yet implemented.
 
 The integrated read-only terminal viewer now selects a submitted research round
-and displays all four accounts, local fitting progress and exact-version GPU
+and displays the selected batch's accounts, local fitting progress and exact-version GPU
 samples. Stale samples are labeled historical. Run it with the Python environment
 that has the Kaggle SDK and the locally configured isolated account profiles:
 
@@ -74,8 +74,8 @@ python tools/watch_kaggle_vision.py
 On the configured Windows workstation, `tools/start_kaggle_dashboard.ps1` opens
 the full-screen viewer with the existing isolated credentials. It refreshes every
 30 seconds without blocking keyboard input during network reads. The account
-strip always includes all four accounts; `Tab` switches task pages on smaller
-terminals. `1`–`4` open the displayed notebook links, `D` shows input conditions,
+strip includes the tracked accounts; `Tab` switches task pages on smaller
+terminals. Number keys open the displayed notebook links, `D` shows input conditions,
 `L` worker messages, `H` saved history, `C` recorded local CPU progress, `B` the
 backup folder and `F` the latest validated human comparison. `R` refreshes and
 `Q` closes only the viewer.
@@ -86,37 +86,30 @@ authenticated sample of the exact notebook/version, at most 90 seconds old,
 while its run is active. A completed notebook's last sample is historical.
 The full-screen renderer requires `rich==15.0.0`; `--plain` retains the text view.
 
-### Six-account Kaggle OAuth smoke test
+### Default parallel Kaggle execution
 
-Ask [Kaggle support](https://www.kaggle.com/contact#/other/issue) to register a public
-OAuth client for the research portal with PKCE S256 and the exact callback
-`http://localhost:8769/oauth/callback`. Request `kernels.get:*`, `kernels.update:*`
-and `kernels.execute:*` for private notebooks. See the
-[Kaggle OAuth documentation](https://www.kaggle.com/docs/api).
+Use the locally registered Kagitch profiles with the shared
+`tools/kaggle_parallel_vision.py` launcher. Each account authenticates separately;
+local concurrency follows the prepared job count. Registered accounts on this
+workstation do not require a new OAuth client, repeated owner consent or manual
+notebook handoff. Parallel independent work uses the verified accounts, with
+fresh quota, private-input access and storage checks before dispatch.
 
-On the Windows workstation, relaunch the local handoff service with the
-registered public ID. From the repository, using the Python environment with the
-Kaggle SDK and Windows keyring installed, run:
+The [parallel execution guide](VISION_README.md#parallel-private-kaggle-runs)
+documents preparation, preflight, submission, preservation and GPU qualification.
+The [recorded hardware test](research/KAGGLE_PARALLEL_GPU_VALIDATION_20261111.json)
+verified six accounts with two T4s each. `thisisyrs` failed and remains blocked
+for GPU work until a new successful qualification is recorded. Three overlapping
+compute windows in that short test are an observation, not a concurrency cap.
 
 ```powershell
-python -m tools.kaggle_research_portal --handoff-only --port 8769 `
-  --directory '..\work\experiment_tree_panel_20261110\operator_handoff_public_02' `
-  --cache '..\work\experiment_tree_panel_20261110\operator_handoff_runtime_02\service.json' `
-  --oauth-client-id '<registered-public-client-id>'
+python -X utf8 -m tools.watch_kaggle_vision --jobs JOBS --state STATE --interval 10
 ```
 
-Each owner opens [the portal on that workstation](http://localhost:8769/operator-handoff.html),
-selects their account, and consents while signed in to Kaggle as that owner.
-The callback must return to the browser that started the connection. Refresh
-grants are stored in Windows Credential Manager. If owners need to authorize
-from their own remote devices, ask Kaggle about registering an organization
-client with an HTTPS callback.
-
-Once all six cards show a connection, start the single GPU smoke round. The
-portal sends one private synthetic notebook per account. Use **Check smoke
-status** to refresh the exact versions and retrieve CUDA proof from their
-outputs. The portal records each submission intent before contacting Kaggle and
-checks ambiguous submissions by their exact reference.
+The portal's account execution page reads the same local qualification registry.
+Queue status, running notebook status and measured GPU activity are separate.
+The optional owner-delegation/OAuth tools remain available in a collapsed section
+for external collaborators; they are not the default path for registered accounts.
 
 The matched connector/input pilot uses `tools/build_coupling_readout_bank.py`,
 `tools/fit_coupling_humans.py`, `tools/review_coupling_humans.py` and

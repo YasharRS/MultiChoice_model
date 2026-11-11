@@ -155,12 +155,38 @@
     "remote_attempts": 0
   },
   "primary_GPU_account_plan": {
-    "account": "yasharrs",
-    "order": [
-      "4class",
-      "3class"
+    "mode": "isolated_registered_profiles",
+    "status": "active_policy_for_new_independent_work",
+    "updated_at": "2026-11-11T16:39:15.921131+00:00",
+    "accounts": [
+      "yasharrs",
+      "yasharrshahir",
+      "yshahir",
+      "aahm18766",
+      "ibrainbytes",
+      "barekati77"
     ],
-    "reason": "K4 larger measured connector gain; serial exact controller under one account. Match raw archives for both. K3 readiness and oracle work proceed locally."
+    "profiles": {
+      "yasharrs": "yasharrs",
+      "yasharrshahir": "personal",
+      "yshahir": "yshahir",
+      "aahm18766": "aahm18766",
+      "ibrainbytes": "ibrainbytes",
+      "barekati77": "barekati77"
+    },
+    "launcher": "tools/kaggle_parallel_vision.py",
+    "local_parallelism": "Dynamic worker count; no fixed three- or six-account limit",
+    "qualification": {
+      "path": "research\\KAGGLE_PARALLEL_GPU_VALIDATION_20261111.json",
+      "sha256": "6c9afe1e165fdc489513bd3103dde13c1a4e3671ddbc94f68bea535c46543c26"
+    },
+    "blocked_GPU_accounts": [
+      "thisisyrs"
+    ],
+    "requires_oauth_client_registration": false,
+    "requires_manual_owner_handoff": false,
+    "dispatch": "Assign independent, scientifically reviewed work across qualified accounts after fresh quota, private-input access, active-run and storage checks. Preserve task dependencies and immutable scientific registrations.",
+    "queue": "Kaggle controls session start times; queued jobs are not computing. Reconcile existing intents instead of duplicate submissions."
   },
   "native_package_reviews": {
     "3class": {
@@ -192,7 +218,10 @@
       "4class",
       "3class"
     ],
-    "no_second_GPU_monitor": true
+    "no_second_GPU_monitor": true,
+    "status": "historical_serial_queue",
+    "applies_to_new_work": false,
+    "superseded_by": "primary_GPU_account_plan"
   },
   "K3_input_oracle_runtime_preflight": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\goal38_k3_image_oracle_runtime_preflight_01\\preflight.json",
@@ -1401,5 +1430,16 @@
     "next_gate": "Measure new package and preservation footprint; run exact original t11 GPU anchor and synthetic two-replica CUDA transport before any behavioral candidate paths.",
     "free_bytes_measured": 398143488,
     "storage_comparison": "Read-only audit found roughly 164 MB reclaimable through byte-identical verified aliases. Prior comparable K3 submission required about 574 MB free. New-package forecast remains to be measured."
+  },
+  "historical_single_account_GPU_plan": {
+    "account": "yasharrs",
+    "order": [
+      "4class",
+      "3class"
+    ],
+    "reason": "K4 larger measured connector gain; serial exact controller under one account. Match raw archives for both. K3 readiness and oracle work proceed locally.",
+    "status": "superseded",
+    "applies_to_new_work": false,
+    "superseded_by": "primary_GPU_account_plan"
   }
 }

@@ -98,7 +98,7 @@ def _event_lines(event):
         line = line.strip()
         if line:
             prefix = "[stderr] " if stream == "stderr" else ""
-            structured = line.startswith(("VISION_GPU ", "VISION_TRAIN ", "VISION_CACHE ", "RESEARCH_AUDIT ", "WANG_GPU ", "WANG_PROGRESS ", "WANG_STAGE ", "WANG_FINISHED "))
+            structured = line.startswith(("VISION_GPU ", "VISION_TRAIN ", "VISION_CACHE ", "RESEARCH_AUDIT ", "WANG_GPU ", "WANG_PROGRESS ", "WANG_STAGE ", "WANG_FINISHED ", "GPU_ACCOUNT_PROBE_FINISHED "))
             # Paired learning reports include both arms' class/noise counters
             # and prior TRAIN diagnostics. Cutting those at2KiB breaks JSON and
             # hides all later progress. Keep a bounded,redacted32KiB record.
@@ -843,6 +843,13 @@ def main(argv=None):
         research_round=None
         if args.jobs:
             manifest=json.loads(Path(args.jobs).read_text(encoding='utf-8-sig'))
+            if manifest.get('stage') == 'gpu_account_qualification':
+                from tools.watch_kaggle_account_probes import main as probe_view
+                forwarded = ['--jobs', str(args.jobs), '--state', str(args.state),
+                             '--interval', str(args.interval), '--timezone', args.timezone]
+                if args.once:forwarded.append('--once')
+                if args.plain:forwarded.append('--plain')
+                return probe_view(forwarded)
             research_round=_research_manifest_round(manifest,watch_research)
         else:
             try:research_round=watch_research.latest_round(ROOT)
