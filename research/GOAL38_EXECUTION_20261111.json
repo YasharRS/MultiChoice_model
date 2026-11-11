@@ -1,7 +1,7 @@
 {
   "schema": "goal38_full_corpus_prototype_execution_v1",
   "status": "active_unachieved",
-  "updated_at": "2026-11-11T07:27:36.251765+00:00",
+  "updated_at": "2026-11-11T07:29:26.181093+00:00",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v38.json",
     "sha256": "65483e750ad75f3c950d9b8b7446432a82fd866989b9e302aecf4b6c449273d7"
@@ -29,7 +29,7 @@
   "stages": {
     "full_corpus_shared_connector": "both_independently_verified",
     "full_corpus_native_prototype": "K4_verified_scored_reference_retained_K3_exact_v1_running",
-    "image_specific_input_control": "K3_package_verified_waiting_primary_GPU_K4_runtime_verified_offline",
+    "image_specific_input_control": "K3_waiting_for_exact_K3_backup_before_first_GPU_submission_K4_runtime_verified_offline",
     "existing_K4_pilot": "independently_verified_native_negative_preserved_reference",
     "original_validation": "preserved",
     "full_corpus_reference": "both_independently_verified"
@@ -218,7 +218,14 @@
     },
     "controller": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\run_goal38_k3_image_oracle.py",
-      "sha256": "bb52d6cd91839145564027497e4f9710cdea3d470e188c35cf115c197ede377d"
+      "sha256": "1d507a85a59b7df0f4a90ee166fa78a501331e54b60790810e4ff87b3560b4a5"
+    },
+    "dispatch_after_preservation": {
+      "observed_pid": 7656,
+      "log": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k3-20261111t063724z\\oracle_wait_01.stdout.log",
+      "limit_seconds": 900,
+      "first_submission_only": true,
+      "remote_submissions_observed": 0
     }
   },
   "portal_queue_aware": {

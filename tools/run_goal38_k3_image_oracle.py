@@ -344,15 +344,49 @@ def run(preparation,digest):
             return 2
 
 
+def wait_for_preservation(preparation, digest):
+    context = check_package(preparation, digest)
+    execution = active_goal()
+    queue = execution["native_dispatch_queue"]
+    registration = checked(queue["registration"])
+    journal_path = Path(queue["journal_path"]).resolve()
+    require(journal_path == Path(read(registration)["output"]).resolve()/"queue.json", "Exact native queue required")
+    previous = None
+    with state_lock(context["state"].parent/"image_oracle_wait_for_preservation"):
+        cutoff = time.monotonic()+15*60
+        while time.monotonic() < cutoff:
+            report = local_readiness(context)
+            require(report["mode"] == "first_submission", "Only one new exact oracle submission may follow preservation")
+            if report["execution_ready"]:
+                return run(preparation, digest)
+            blockers = report["blockers"]
+            pending = "The exact K4 and K3 queue terminals are not both preserved"
+            require(pending in blockers and all(reason in (pending,"Free space is below the registered remaining forecast")
+                                                for reason in blockers), "Oracle waits for preservation: " + "; ".join(blockers))
+            journal = read(journal_path)
+            require(journal["registration"] == queue["registration"] and process_matches(
+                journal["pid"],"tools.queue_goal38_descriptive_native","--registration",registration),
+                "Observe the exact native queue before scheduling the oracle")
+            if blockers != previous:
+                print(json.dumps(dict(status="waiting_for_preserved_K3",blockers=blockers,new_remote_actions=0)),flush=True)
+                previous = blockers
+            time.sleep(15)
+    raise TimeoutError("Preservation wait ended before any oracle submission")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--preparation",type=Path,required=True)
     parser.add_argument("--sha256",required=True)
-    parser.add_argument("--check",action="store_true",help="Verify local package and readiness without remote actions")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check",action="store_true",help="Verify local package and readiness without remote actions")
+    mode.add_argument("--wait-for-preservation",action="store_true",help="Start once after the exact predecessor backups")
     args = parser.parse_args()
     if args.check:
         print(json.dumps(local_readiness(check_package(args.preparation,args.sha256))))
         return
+    if args.wait_for_preservation:
+        raise SystemExit(wait_for_preservation(args.preparation,args.sha256))
     raise SystemExit(run(args.preparation,args.sha256))
 
 
