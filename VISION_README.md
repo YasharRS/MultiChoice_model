@@ -132,9 +132,56 @@ Only scikit-learn may need a small version-pinned PyPI download. Torch is preser
 `tools/kaggle_parallel_vision.py --jobs PATH --state PATH --action ACTION` supports
 `preflight`, `submit`, `status` and `download`. It reads registered Kagitch profiles,
 uses explicit per-account credentials, and never switches shared credential files.
-Submission requires all three preflights, private notebooks, matching code hashes
+Submission requires every assigned job to pass preflight, private notebooks, matching code hashes
 and expected input versions. Submission intent journals and a process lock prevent
 blind retries. This tool intentionally submits remote work only for `submit`.
+
+Local API concurrency follows the batch size (up to 32 workers); there is no
+three-account or six-account limit. Duplicate job names/notebook refs, conflicting
+profile assignments and changed deployment identities are rejected before work
+starts. The deployment's `parallelism` field records the local worker/account
+counts. Kaggle controls queue delays and session start times separately.
+
+For a new or repaired account, prepare a private hardware qualification with
+`python -m tools.build_kaggle_gpu_account_probe --round-id UTCSTAMP --all-accounts`
+or select explicit usernames with `--accounts`. The `personal` profile resolves
+to `yasharrshahir`; no shared account switch is needed. Preparation alone does
+not submit work. Use the returned jobs/state paths with the launcher actions:
+
+```powershell
+python -m tools.kaggle_parallel_vision --jobs JOBS --state STATE --action preflight
+python -m tools.kaggle_parallel_vision --jobs JOBS --state STATE --action submit
+python -m tools.watch_kaggle_vision --jobs JOBS --state STATE --interval 10
+# After every job is terminal, preserve the complete small probe outputs:
+python -m tools.kaggle_parallel_vision --jobs JOBS --state STATE --action download
+python -m tools.kaggle_gpu_qualification --jobs JOBS --state STATE
+```
+
+Choose a new lowercase UTC stamp such as `20261111t154023z` for each probe batch.
+Do not submit another batch to work around a queued or ambiguous submission.
+The familiar watcher routes explicit probe manifests to the seven-or-more-account
+probe view; `Ctrl+C` closes only the viewer. The Python command above works
+without enabling PowerShell scripts. Where PowerShell scripts are already
+permitted, `tools/start_kaggle_dashboard.ps1 -Jobs JOBS -State STATE -Interval 10`
+opens the same view.
+
+The qualification recorder verifies the prepared notebook fingerprint, exact
+version/account, terminal state, artifact SHA256 hashes and real per-device CUDA
+activity. It stores results in the workspace's
+`../work/kaggle_parallel_vision/account_gpu_qualification.json`, outside Git.
+Both preflight and submission reject GPU work on an account whose latest recorded
+probe failed. CPU work and qualification probes remain available; recording a
+new successful probe enables the account again. Older evidence cannot overwrite
+a newer result. An account with no matching record is labeled `unverified`;
+remaining quota alone is not hardware qualification.
+
+Queue status, `RUNNING`, and measured GPU activity are distinct observations.
+Short tests can pass on every account without overlapping on all of them.
+The live display marks completed/stale device samples `LAST`, never `LIVE`.
+The observed six successful accounts, failed backup, source/artifact hashes and
+three-account activity overlap are preserved in
+`research/KAGGLE_PARALLEL_GPU_VALIDATION_20261111.json`; these observations are
+not a platform concurrency limit.
 
 `tools/collect_kaggle_vision_results.py --inputs OUTPUTS --jobs-manifest PATH --output COMPARISON`
 validates the intended three final jobs and writes comparison JSON, Markdown and
