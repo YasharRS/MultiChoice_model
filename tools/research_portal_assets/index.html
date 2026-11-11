@@ -44,6 +44,7 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
 :is([data-status=failed], [data-filter=failed]) { --category:#ba4447; --fill:#fcebed; --category-ink:#85292e; }
 :is([data-status=control], [data-filter=control]) { --category:#61758d; --fill:#edf2f7; --category-ink:#34495e; }
 :is([data-status=pending], [data-filter=pending]) { --category:#a9761f; --fill:#fff4dc; --category-ink:#62430e; }
+:is([data-status=running], [data-filter=running]) { --category:#087b85; --fill:#e3f6f7; --category-ink:#07535b; }
 :is([data-status=untested], [data-filter=untested]) { --category:#7651a8; --fill:#f3ecfc; --category-ink:#4e2a7c; }
 .zoom { min-width: 45px; text-align: center; font-variant-numeric: tabular-nums; }
 .work-area { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 285px); gap: 12px; align-items: start; }
@@ -140,13 +141,13 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
 <main id="research-tree-panel">
   <header class="intro">
     <div>
-      <p class="eyebrow">سه و چهار گزینه‌ای · ثبت نتایج تا ۱۰ نوامبر ۲۰۲۶</p>
+      <p class="eyebrow">آزمایش‌های سه و چهارگزینه‌ای</p>
       <h1>درخت پژوهش SNN و ونگ</h1>
       <p class="muted">یک شاخه را انتخاب کن و روی برگ بزن تا نتیجه را ببینی.</p>
     </div>
     <div class="snapshot">
-      <strong>آخرین پایلوت</strong>
-      ۷۰۰ مسیر واقعی · ۰ از ۴ نامزد واجد ادامه
+      <strong>آخرین شاخه · هدف ۳۸</strong>
+      برازش توصیفی رفتار همان شرکت‌کنندگان
     </div>
   </header>
   <div class="bar">
@@ -156,6 +157,7 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
       <button type="button" class="filter" data-filter="promising" aria-pressed="false"><i class="dot" aria-hidden="true"></i>امیدوارکننده</button>
       <button type="button" class="filter" data-filter="failed" aria-pressed="false"><i class="dot" aria-hidden="true"></i>تأیید نشد</button>
       <button type="button" class="filter" data-filter="control" aria-pressed="false"><i class="dot" aria-hidden="true"></i>کنترل و تشخیص</button>
+      <button type="button" class="filter" data-filter="running" aria-pressed="false"><i class="dot" aria-hidden="true"></i>در حال اجرا</button>
       <button type="button" class="filter" data-filter="pending" aria-pressed="false"><i class="dot" aria-hidden="true"></i>باز یا در انتظار</button>
       <button type="button" class="filter" data-filter="untested" aria-pressed="false"><i class="dot" aria-hidden="true"></i>آزموده‌نشده</button>
     </div>
@@ -171,7 +173,7 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
     <section class="graph-shell" aria-labelledby="graph-heading">
       <div class="graph-top">
         <h2 id="graph-heading">نقشهٔ شاخه‌ها</h2>
-        <p class="muted" id="graph-count" role="status" aria-live="polite">۱۱ شاخه · ۶۴ برگ</p>
+        <p class="muted" id="graph-count" role="status" aria-live="polite"></p>
       </div>
       <div id="graph-viewport" tabindex="0" aria-label="نمودار درختی آزمایش‌ها" aria-describedby="graph-help">
         <div id="graph-space">
@@ -205,14 +207,51 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
       <div class="fit-chart-scroll" tabindex="0" aria-label="نمودارها، قابل پیمایش در صفحهٔ کوچک">
         <img id="fit-charts-image" alt="">
       </div>
-      <figcaption class="muted">برای هر کلاس، از چپ به راست: دقت انتخاب، میانگین زمان تصمیم، میانگین زمان واکنش و میانگین اطمینان. نقاط از پنج بخش کنارگذاشته‌شده بر اساس منبع تصویر آمده‌اند.</figcaption>
+      <figcaption id="fit-charts-caption" class="muted">برای هر کلاس، از چپ به راست دقت انتخاب، میانگین زمان تصمیم، میانگین زمان واکنش و میانگین اطمینان آمده‌اند. نقاط از پنج بخش کنارگذاشته‌شده بر اساس منبع تصویر به دست آمده‌اند.</figcaption>
     </figure>
   </section>
   <p class="footnote">R1، R3 و R10 شمار تکرارهای واقعی ونگ برای هر محرک‌اند. بهترین‌های محفوظ هنوز هر دو معیار انتخاب و دقت را پاس نکرده‌اند.</p>
-  <p class="footnote">بنفش، طرح‌های مشخصی را نشان می‌دهد که در سوابق بررسی‌شده تا ۱۰ نوامبر نتیجهٔ اجرایی ندارند. امید به بهبود یک فرضیه است. روی هر برگ، دلیل، اولویت، آزمون پیشنهادی و مدرک پژوهش را ببین. انتخاب هر تنظیم تازه با TRAIN انجام می‌شود.</p>
+  <p class="footnote">بنفش نشان‌دهندهٔ طرح‌هایی است که در سوابق بررسی‌شده نتیجهٔ اجرایی ندارند. شاخهٔ هدف ۳۸ برازش توصیفی کل دادهٔ همان شرکت‌کنندگان را جداگانه نشان می‌دهد.</p>
 </main>
 <script id="tree-data" type="application/json">
 [
+  {
+    "id": "goal38",
+    "title": "هدف ۳۸ · برازش توصیفی کل داده",
+    "note": "اتصال هر مسئله بین همهٔ محرک‌های آن مشترک است. این شاخه نتایج روی همان شرکت‌کنندگان را نشان می‌دهد، نتایج اعتبارسنجی کنارگذاشته‌شده در شاخه‌های قبلی حفظ شده‌اند.",
+    "leaves": [
+      {
+        "progressKey": "K4",
+        "status": "failed",
+        "title": "چهارکلاسه · نتیجه تأیید شد، مرجع حفظ شد",
+        "note": "۷۲۰ محرک نویزی و ۱۴٬۴۰۰ مشاهده از ۲۰ نفر. فاصلهٔ توزیع انتخاب از ۰٫۰۵۱۷ به ۰٫۰۵۰۱ رسید، خطای دقت ۹٫۵ واحد درصد ماند. خطای DT از ۵۹٫۷ به ۵۶٫۲ و RT از ۷۵٫۴ به ۷۴٫۴ میلی‌ثانیه رسید. خطای اطمینان از ۵٫۵۷ به ۶٫۳۸ افزایش یافت و امتیاز کل از ۰٫۹۲۲ به ۰٫۹۳۰ رسید. نامزد جای مرجع را نگرفت.",
+        "fitFigure": {
+          "path": "./goal38_k4_class_noise.svg",
+          "width": 1008,
+          "height": 720,
+          "caption": "مقایسهٔ چهارکلاسه روی هر ۷۲۰ محرک نویزی و همان ۲۰ شرکت‌کننده. مدل‌ها با یک تکرار واقعی برای هر محرک مقایسه شده‌اند. این شکل برازش توصیفی کل داده را نشان می‌دهد."
+        }
+      },
+      {
+        "progressKey": "K4_controls",
+        "status": "control",
+        "title": "چهارکلاسه · مقایسه با خوانش ساده و مدل فقط نویز",
+        "note": "خطای مشترک نامزد ۰٫۹۳۰، مرجع همتا ۰٫۹۲۲، خوانش ساده ۱٫۰۳۱ و مدل فقط نویز ۳٫۸۸۴ بود. مقدار کمتر بهتر است. مدل فقط نویز در خطای میانگین زمان و اطمینان بهتر بود."
+      },
+      {
+        "progressKey": "K3",
+        "status": "pending",
+        "title": "سه‌کلاسه · اتصال مشترک در مدار کامل",
+        "note": "پوشش برنامه‌ریزی‌شده ۵۴۰ محرک نویزی است. وضعیت اجرا پس از دریافت اطلاعات پرتال به‌روز می‌شود."
+      },
+      {
+        "progressKey": "K3_oracle",
+        "status": "pending",
+        "title": "سه‌کلاسه · کنترل اکتشافی ویژهٔ تصویر",
+        "note": "آزمون ۶۰ محرک برای بررسی حد اثر ورودی ویژهٔ تصویر آماده است. هدف اتصال مشترک در برگ جداگانه دنبال می‌شود."
+      }
+    ]
+  },
   {
     "title": "مدل بینایی",
     "leaves": [
@@ -896,16 +935,17 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
       {
         "status": "promising",
         "title": "چهارکلاسه · اصلاح رفتاری با قید حفظ کیفیت دیداری",
-        "note": "در بخش اولِ منبع تصویر، خطای توزیع انتخاب از ۰٫۰۴۲۷ به ۰٫۰۴۰۶ و خطای دقت از ۸٫۷۲ به ۸٫۱۳ واحد درصد رسید. خطای دیداری تمیز در هر سه بخش داخلی کاهش یافت. بررسی روی بخش‌های منبع دیگر برای انتقال به ونگ لازم است.",
+        "note": "غربال اتصال در هر پنج بخش منبع تصویر تأیید شد. میانگین خطای توزیع انتخاب از ۰٫۰۳۸۲ به ۰٫۰۳۶۲ و خطای دقت از ۸٫۱۰ به ۷٫۶۰ واحد درصد رسید. در پایلوت ۲۰۰ تصویری ونگ، فقط دو پاسخ تغییر کرد و خطای انتخاب بیشتر شد؛ مرجع حفظ شد.",
         "sources": [
-          "research/GOAL37_K4_CONSTRAINED_BRIER_REVIEW_20261111.json"
+          "research/GOAL37_K4_CONSTRAINED_SOURCE_EXTENSION_20261111.json",
+          "research/GOAL38_EXECUTION_20261111.json"
         ]
       }
     ]
   }
 ]
 </script>
-<script src="./tree.js?v=3" defer></script>
+<script src="./tree.js?v=4" defer></script>
 <script src="./live.js?v=compact" defer></script>
 </body>
 </html>

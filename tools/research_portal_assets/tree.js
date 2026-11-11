@@ -3,6 +3,7 @@
 
     const get = (id) => document.getElementById(id);
     const source = get("tree-data");
+    const treePanel = get("research-tree-panel");
     const viewport = get("graph-viewport");
     const space = get("graph-space");
     const canvas = get("graph-canvas");
@@ -14,13 +15,14 @@
     const fitImage = get("fit-charts-image");
     const fitFull = get("fit-charts-full");
     const fitBack = get("fit-charts-back");
+    const fitCaption = get("fit-charts-caption");
     const count = get("graph-count");
     const zoomValue = get("zoom-value");
     const zoomIn = get("zoom-in");
     const zoomOut = get("zoom-out");
     const zoomFit = get("zoom-fit");
     const toggleAll = get("toggle-all");
-    if (!source || !viewport || !space || !canvas || !edges || !nodes || !detail) return;
+    if (!source || !treePanel || !viewport || !space || !canvas || !edges || !nodes || !detail) return;
 
     const branches = JSON.parse(source.textContent);
     const statuses = {
@@ -29,13 +31,19 @@
         failed: "تأیید نشد",
         control: "کنترل و تشخیص",
         pending: "آماده یا در انتظار",
+        running: "در حال اجرا",
         untested: "آزموده‌نشده",
     };
     const filters = Array.from(document.querySelectorAll("[data-filter]"));
     const fa = new Intl.NumberFormat("fa-IR");
     const svg = "http://www.w3.org/2000/svg";
     const rootTitle = "مدل بینایی، ونگ و برازش رفتار انسان";
-    const initialBranch = Math.min(6, branches.length - 1);
+    const latestBranch = branches.findIndex((branch) => branch.id === "goal38");
+    const initialBranch = latestBranch >= 0 ? latestBranch : Math.min(6, branches.length - 1);
+    const progressLeaves = branches[latestBranch]?.leaves.filter((leaf) => leaf.progressKey) ?? [];
+    const progressFigures = new Map(progressLeaves.filter((leaf) => leaf.fitFigure)
+        .map((leaf) => [leaf.progressKey, leaf.fitFigure]));
+    const defaultFitCaption = fitCaption.textContent;
     const totalLeaves = branches.reduce((total, branch) => total + branch.leaves.length, 0);
     const open = new Set(initialBranch >= 0 ? [initialBranch] : []);
     let selected = initialBranch >= 0 ? {branch: initialBranch} : {};
@@ -45,6 +53,8 @@
     let priorWidth = 0;
     let scaleChosen = false;
     let pan = null;
+    let progressTimer;
+    let progressInFlight = false;
 
     function matching(branch) {
         return branch.leaves
@@ -197,14 +207,17 @@
         const leaf = group?.leaves.find((item) => item.index === selected.leaf);
         const figure = leaf?.fitFigure;
         fitCharts.hidden = !figure;
-        if (figure && fitImage.getAttribute("src") !== figure.path) {
+        if (figure) {
             fitModel.textContent = leaf.title;
+            fitCaption.textContent = figure.caption || defaultFitCaption;
             fitImage.alt = leaf.title + "، مقایسهٔ انسان و مدل در دقت، زمان تصمیم، زمان واکنش و اطمینان";
-            fitImage.width = figure.width;
-            fitImage.height = figure.height;
-            fitImage.src = figure.path;
-            fitFull.href = figure.path;
-            fitImage.parentElement.scrollLeft = 0;
+            if (fitImage.getAttribute("src") !== figure.path) {
+                fitImage.width = figure.width;
+                fitImage.height = figure.height;
+                fitImage.src = figure.path;
+                fitFull.href = figure.path;
+                fitImage.parentElement.scrollLeft = 0;
+            }
         }
         if (!group) {
             addText(detail, "h3", "نمای کلی پروژه", "detail-title");
@@ -416,11 +429,57 @@
         viewport.addEventListener(event, endPan);
     }
 
+    function updateProgress(progress) {
+        let changed = false;
+        for (const leaf of progressLeaves) {
+            const entry = progress?.[leaf.progressKey];
+            if (!entry) continue;
+            const next = {
+                status: Object.hasOwn(statuses, entry.status) ? entry.status : leaf.status,
+                title: typeof entry.title === "string" && entry.title ? entry.title : leaf.title,
+                note: typeof entry.note === "string" && entry.note ? entry.note : leaf.note,
+            };
+            const figure = progressFigures.get(leaf.progressKey);
+            const path = typeof entry.fitFigure === "string" ? entry.fitFigure : entry.fitFigure?.path;
+            if (figure && (path === figure.path || path === figure.path.slice(2))) next.fitFigure = figure;
+            for (const [key, value] of Object.entries(next)) {
+                if (leaf[key] === value) continue;
+                leaf[key] = value;
+                changed = true;
+            }
+        }
+        if (changed) render();
+    }
+
+    const treeVisible = () => !document.hidden && !treePanel.hidden;
+    async function pollProgress() {
+        clearTimeout(progressTimer);
+        if (!treeVisible() || progressInFlight || !progressLeaves.length) return;
+        progressInFlight = true;
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        try {
+            const response = await fetch("/api/status", {
+                cache: "no-store", credentials: "same-origin", signal: controller.signal,
+            });
+            if (response.ok && treeVisible()) updateProgress((await response.json())?.tree_progress);
+        } catch {
+            // Preserve the last available snapshot when the local status feed is unavailable.
+        } finally {
+            clearTimeout(timeout);
+            progressInFlight = false;
+            if (treeVisible()) progressTimer = setTimeout(pollProgress, 30000);
+        }
+    }
+
     render();
     if (typeof ResizeObserver === "function") {
         new ResizeObserver(() => { if (viewport.clientWidth !== priorWidth) render(); }).observe(viewport);
     } else {
         window.addEventListener("resize", render);
     }
+    new MutationObserver(pollProgress).observe(treePanel, {attributes: true, attributeFilter: ["hidden"]});
+    document.addEventListener("visibilitychange", pollProgress);
+    pollProgress();
 })();
 

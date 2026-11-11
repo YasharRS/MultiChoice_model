@@ -1,7 +1,7 @@
 {
   "schema": "goal38_full_corpus_prototype_execution_v1",
   "status": "active_unachieved",
-  "updated_at": "2026-11-11T06:50:08.500336+00:00",
+  "updated_at": "2026-11-11T07:13:30.965069+00:00",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v38.json",
     "sha256": "65483e750ad75f3c950d9b8b7446432a82fd866989b9e302aecf4b6c449273d7"
@@ -28,7 +28,7 @@
   "portal": "http://127.0.0.1:8767/?view=live",
   "stages": {
     "full_corpus_shared_connector": "both_independently_verified",
-    "full_corpus_native_prototype": "K4_exact_v1_running_serial_K3_dispatch_controller_live",
+    "full_corpus_native_prototype": "K4_verified_scored_reference_retained_K3_exact_v1_running",
     "image_specific_input_control": "K3_private_notebook_package_offline_verified_not_submitted",
     "existing_K4_pilot": "independently_verified_native_negative_preserved_reference",
     "original_validation": "preserved",
@@ -71,21 +71,14 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-k4-constrained-20261111t050045z\\ownTRAIN_choice_01.json",
     "sha256": "24b1bcf9118b9455ce9da4edec906d1cf6cd6f7cfb4606679a5efd41cbcdeb8d"
   },
-  "portal_stage": "Goal ۳۸ · اجرای چهارکلاسه روی ۷۲۰ محرک، سه‌کلاسه آمادهٔ ارسال",
+  "portal_stage": "Goal ۳۸ · چهارکلاسه بررسی شد، سه‌کلاسه در Kaggle",
   "portal_local_rows": [
     {
       "task": "4class",
       "status": "verified",
-      "stage": "ورودی و مرجع جفت‌شدهٔ ۷۲۰ محرک",
+      "stage": "۷۲۰ مسیر جفت‌شده بررسی شد؛ مرجع محفوظ بهتر ماند",
       "attempts_complete": 1,
-      "measured_at": "2026-11-11T06:34:21.399496+00:00"
-    },
-    {
-      "task": "3class",
-      "status": "PREPARED_NOT_SUBMITTED",
-      "stage": "۵۴۰ محرک آماده؛ ارسال پس از ذخیرهٔ اجرای چهارکلاسه",
-      "attempts_complete": 1,
-      "measured_at": "2026-11-11T06:34:21.399496+00:00"
+      "measured_at": "2026-11-11T07:08:26.710088+00:00"
     }
   ],
   "full_corpus_connector_producer": {
@@ -132,8 +125,8 @@
     }
   },
   "active_native_preparation": {
-    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-native-4class-20261111t061510z\\preparation.json",
-    "sha256": "619723e5cd0a487b7d89c3ae0e3a9314e38e26701a29f46c06a7d280c8cb3a93"
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-native-3class-20261111t061620z\\preparation.json",
+    "sha256": "85f0791b1b49352693141a2fefc7022ffdb0877fc0117d62c2c0cf8b9193e358"
   },
   "native_score_registration": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\native_score_registration_01.json",
@@ -222,14 +215,18 @@
     "terminal_collector": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\collect_goal38_k3_image_oracle.py",
       "sha256": "e1982566a8f567f8c09aaf3e4b9c54175df2c2a06a90408dec7f29ab353c281c"
+    },
+    "controller": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\run_goal38_k3_image_oracle.py",
+      "sha256": "bb52d6cd91839145564027497e4f9710cdea3d470e188c35cf115c197ede377d"
     }
   },
   "portal_queue_aware": {
     "route": "http://127.0.0.1:8767/?view=live",
-    "local_server_pid_at_recheck": 8384,
+    "local_server_pid_at_recheck": 5036,
     "source": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\kaggle_research_portal.py",
-      "sha256": "84409ac078d16f4cdb356fefd9ce494ee486fe810cc7fe2c4d84d21734b1fcf3"
+      "sha256": "ce3995d2ebac60faac852b2daa80a500b87def616a30a3509e31e0703f70d8da"
     },
     "order": [
       "4class",
@@ -244,5 +241,88 @@
   "terminal_duplicate_storage_receipt": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\terminal_duplicate_storage_receipt_01.json",
     "sha256": "3917a0ece1466a47ffaae1f0094e6770b1ad120e5bcba9194fb95247b00967b7"
+  },
+  "full_corpus_reviews": {
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K4_full_corpus_score_review_02.json",
+      "sha256": "460bc146323e3c05d4336b95a616d7e3796489b3be309ca88a0fa665712ea8e2"
+    }
+  },
+  "full_corpus_figures": {
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K4_full_corpus_figures_01\\figures.json",
+      "sha256": "4f6dcff06a266c049821a70146805a2636264f020cebe471d930e7061ecaa286"
+    }
+  },
+  "K4_full_corpus_native": {
+    "verified_bank": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-native-4class-20261111t061510z\\verified_full_01\\comparison.json",
+      "sha256": "737451a938803dbefde479a11249c3135aa08e45f8d3da98f03f991de86c2e8f"
+    },
+    "score": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K4_full_corpus_score_02.json",
+      "sha256": "3085521e5a9c2dfb64c16b625464bf561c9bd6d04fd3c59b32455f5149271373"
+    },
+    "original_score_path_failure_log": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\native_sequence_01\\4class-score.log",
+      "sha256": "6edea6f3000ae2f9c9f3289fa39d1dd6b3473eb66a0b23d40b0b3fde0e04b7a0"
+    },
+    "original_score_wall_seconds": 4.623198,
+    "recovered_score_log": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K4_full_corpus_score_02.log",
+      "sha256": "bf3ad1a5973a11bc0aeb77c1362fc122decd079e9224707d68a822b19db53106"
+    },
+    "recovered_score_actual_process_seconds": 3.078125,
+    "archived_reference_retained": true,
+    "descriptive_accepted": false
+  },
+  "K3_full_corpus_native": {
+    "official_exact_v1": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-native-3class-20261111t061620z\\server_submission_validation_01.json",
+      "sha256": "dc9cdb00469c13180c54e713d6f24128db04c685bb9ec1a8173ac29d8e74cef1"
+    },
+    "known_score_output_path_correction_required": true,
+    "same_registered_score_directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38",
+    "controller_pid_at_recheck": 15540
+  },
+  "terminal_endpoint_storage_receipts": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\terminal_endpoint_storage_receipt_01.json",
+      "sha256": "c24d656980d43672e245ea406f10d6a66c3704984a46ac22ed1f43a1afaa9244"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\terminal_endpoint_storage_receipt_02.json",
+      "sha256": "394dab66c3e28f2fd40b1d57f0298b2ea43982949bc033c9f4be0bbc32e25534"
+    }
+  ],
+  "portal_tree_progress": {
+    "route": "http://127.0.0.1:8767/?view=graph",
+    "runtime_index": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\experiment_tree_panel_20261110\\dist\\index.html",
+      "sha256": "2c897b4531cb97ced228fee36d978f652107d6adb2c1ecf8f481424a2059a987"
+    },
+    "runtime_tree_script": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\experiment_tree_panel_20261110\\dist\\tree.js",
+      "sha256": "a88a5329e7ddbc7db30c1e6fd81a94cc6fcb943d49bd6f1aa27435e50d5870ef"
+    },
+    "K4_local_figure": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\experiment_tree_panel_20261110\\dist\\goal38_k4_class_noise.svg",
+      "sha256": "8e19b6c80490d66dd6476863d30f38ade2593915cef86b353140c6ef911b469a"
+    },
+    "uses_existing_cached_status": true,
+    "visible_tree_refresh_seconds": 30,
+    "new_Kaggle_calls_per_tree_refresh": 0
+  },
+  "kagitch_local_roster_check": {
+    "version": "1.5.3",
+    "registered_profiles": 6,
+    "local_credentials_available": 6,
+    "shared_default_files_changed": false,
+    "additional_remote_probe_submissions": 0,
+    "organization_delegation_configured_in_project": false,
+    "separate_account_operator_probe_template": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\gpu-queue-probe-20261110t175004z\\gpu-queue-probe\\probe.ipynb",
+      "sha256": "58d4439f899ee3cd6962142890ba9f806febc24efea6796c1a056b223c29d1c1"
+    }
   }
 }

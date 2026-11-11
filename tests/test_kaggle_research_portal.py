@@ -390,3 +390,73 @@ def test_local_refresh_has_one_action_and_unknown_post_has_none(tmp_path):
     assert calls == [1]
     assert handler_response(tmp_path, "/api/cancel", method="POST", state=state)["code"] == 404
     assert calls == [1]
+
+
+
+def test_tree_progress_uses_only_verified_review_and_fixed_figure(tmp_path):
+    from tools.protected_kinetic_api import bind
+
+    root, execution, _ = goal38_queue_case(tmp_path)
+    review = tmp_path / "work" / "review.json"
+    record = dict(schema="goal38_descriptive_native_score_review_v1", status="verified", task="4class",
+                  scope="same_cohort_full_corpus_descriptive", held_generalization_established=False,
+                  native_paths=720, human_observations=14400, descriptive_accepted=False,
+                  joint_score=dict(candidate=.9301, protected_R0=.9218, simple=1.0311, noise_only=3.8843))
+    portal.write_json(review, record)
+    execution["full_corpus_reviews"] = {"4class": bind(review)}
+    projected = portal.public_snapshot({"tree_progress": portal._goal38_tree_progress(root, execution, [])}, {}, {}, NOW)
+    assert projected["tree_progress"]["K4"]["status"] == "failed"
+    assert "0.9301" in projected["tree_progress"]["K4"]["note"]
+    assert projected["tree_progress"]["K4"]["fitFigure"] == "./goal38_k4_class_noise.svg"
+    assert projected["tree_progress"]["K4_controls"]["status"] == "control"
+    assert str(review) not in json.dumps(projected)
+    portal.write_json(review, dict(record, descriptive_accepted=True))
+    progress = portal._goal38_tree_progress(root, execution, [])
+    assert "K4" not in progress and "K4_controls" not in progress
+
+
+def test_tree_progress_live_exact_version_and_oracle_preparation(tmp_path):
+    from tools.protected_kinetic_api import bind
+
+    root, _, _ = goal38_queue_case(tmp_path)
+    def prepared(task, name, schema, version, status):
+        work = tmp_path / "work" / name
+        work.mkdir()
+        manifest = root / "dist" / "kaggle_parallel_vision" / f"{name}.json"
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        ref = "yasharrs/" + name
+        portal.write_json(manifest, dict(schema="parallel_vision_jobs_v1", run_id=name,
+                                        jobs=[dict(job=name, kernel_slug=ref)]))
+        state = work / "deployment.json"
+        portal.write_json(state, dict(run_id=name, jobs={name: dict(ref=ref, version_number=version, status=status)}))
+        prep = work / "preparation.json"
+        portal.write_json(prep, dict(schema=schema, task=task, jobs_manifest=bind(manifest), state=bind(state)))
+        return bind(prep), state
+
+    k3, state = prepared("3class", "native-k3", "goal38_descriptive_native_preparation_v1", 1, "RUNNING")
+    oracle, _ = prepared("3class", "oracle-k3", "goal38_K3_image_oracle_notebook_preparation_v1", None,
+                         "PREPARED_NOT_SUBMITTED")
+    proof = tmp_path / "work" / "oracle-proof.json"
+    portal.write_json(proof, dict(schema="goal38_K3_image_oracle_offline_package_verification_v1",
+                                  status="verified_prepared_not_submitted", preparation=oracle, candidate_paths=60))
+    execution = {"native_preparations": {"3class": k3},
+                 "K3_input_oracle_package": {"preparation": oracle, "independent_package_validation": bind(proof)}}
+    rows = [dict(version=2, status="RUNNING", job_spec=dict(kernel_slug="yasharrs/native-k3"),
+                 progress=dict(batches_done=31, batches_total=31)),
+            dict(version=1, status="RUNNING", job_spec=dict(kernel_slug="yasharrs/native-k3"),
+                 progress=dict(batches_done=12, batches_total=31))]
+    progress = portal._goal38_tree_progress(root, execution, rows)
+    assert progress["K3"]["status"] == "running" and "12" in progress["K3"]["note"] and "31" in progress["K3"]["note"]
+    assert progress["K3_oracle"]["status"] == "pending" and "۶۰" in progress["K3_oracle"]["note"]
+    portal.write_json(state, dict(run_id="native-k3", jobs={"native-k3": dict(
+        ref="yasharrs/native-k3", version_number=1, status="COMPLETE")}))
+    progress = portal._goal38_tree_progress(root, execution, [])
+    assert progress["K3"]["status"] == "running" and "ذخیره" in progress["K3"]["note"]
+
+
+def test_tree_progress_projection_blocks_extra_keys_and_arbitrary_figure():
+    value = {"tree_progress": {"K4": {"status": "failed", "note": "No promotion", "fitFigure": "../secret.svg",
+                                      "token": SECRET}, "private": {"status": "best", "note": SECRET}}}
+    result = portal.public_snapshot(value, {}, {}, NOW)
+    assert result["tree_progress"] == {"K4": {"status": "failed", "note": "No promotion"}}
+    assert SECRET not in json.dumps(result)
