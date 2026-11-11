@@ -1,7 +1,7 @@
 {
   "schema": "goal38_full_corpus_prototype_execution_v1",
   "status": "active_unachieved",
-  "updated_at": "2026-11-11T11:31:50.708758+00:00",
+  "updated_at": "2026-11-11T11:48:09.702711+00:00",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v38.json",
     "sha256": "65483e750ad75f3c950d9b8b7446432a82fd866989b9e302aecf4b6c449273d7"
@@ -32,7 +32,8 @@
     "image_specific_input_control": "K3_scored_no_promotion_K4_corrective_entered_candidate_batches",
     "existing_K4_pilot": "independently_verified_native_negative_preserved_reference",
     "original_validation": "preserved",
-    "full_corpus_reference": "both_independently_verified"
+    "full_corpus_reference": "both_independently_verified",
+    "K3_pool_common_sensory": "CPU_fixture_verified_CUDA_pending"
   },
   "goal_complete": false,
   "compute_policy": {
@@ -71,15 +72,15 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal37-k4-constrained-20261111t050045z\\ownTRAIN_choice_01.json",
     "sha256": "24b1bcf9118b9455ce9da4edec906d1cf6cd6f7cfb4606679a5efd41cbcdeb8d"
   },
-  "portal_stage": "هدف ۳۸ · هر دو آزمون تشخیصی ورودی امتیازدهی شدند",
+  "portal_stage": "هدف ۳۸ · کنترل محلیِ ورودی سه‌کلاسه تأیید شد",
   "portal_local_rows": [
     {
       "task": "3class",
       "status": "verified",
-      "stage": "خوانش تاریخچهٔ نرخ‌ها در سه بخش TRAIN بررسی شد؛ مرجع محفوظ ماند",
-      "attempts_complete": 2,
-      "measured_at": "2026-11-11T11:31:50.708758+00:00",
-      "charged_process_seconds": 2.625
+      "stage": "کنترل شلیک هم‌زمان در دو مدار کامل روی CPU؛ آزمون GPU و برازش در انتظار",
+      "attempts_complete": 3,
+      "measured_at": "2026-11-11T11:47:30.968591+00:00",
+      "charged_process_seconds": 18.765625
     },
     {
       "task": "4class",
@@ -1265,5 +1266,140 @@
     "new_native_paths": 0,
     "model_promoted": false,
     "decision": "Close this shared two-parameter fixed-clock rule. Keep the aggregate feasibility result and preserved best. Next prioritize a label-free native variability canary with exact replay and nominal controls, after storage forecasting."
+  },
+  "K3_pool_common_sensory_canary": {
+    "status": "offline_moments_and_full_Brian_CPU_transport_verified",
+    "evidence": {
+      "moment_registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_pool_poisson_fixture_registration_01.json",
+        "sha256": "2969b9fa3cfb413b8872becfe4b1361690fbf9fa7ceec30b41bd6ef259abb298"
+      },
+      "moment_result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_pool_poisson_fixture_01.json",
+        "sha256": "8b1dd358e36370b9df4a09d07eafad2a4abd1d415d6608ccbdb2bf5e2af361e5"
+      },
+      "failed_cpu_registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_pool_common_native_cpu_registration_01.json",
+        "sha256": "10c03e22cd9046021b5ab45877b092a5ec1faaa77521cedcb64a34a193524265"
+      },
+      "failed_cpu_result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_pool_common_native_cpu_01.json",
+        "sha256": "f438a299699849c05e966bb13be4704fdf53470a353c4aae69507c8b151faa87"
+      },
+      "failed_cpu_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\verify_goal38_pool_poisson_native_cpu_attempt01.py",
+        "sha256": "eaab0953e27b83ec65493e820602997bceb0af69714647afddb770549ba2ac92"
+      },
+      "cpu_registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_pool_common_native_cpu_registration_02.json",
+        "sha256": "142244c749c5a589d9571b0d51e27b98cd624e390df196a153cbaa0fa9ef36cc"
+      },
+      "cpu_result": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_pool_common_native_cpu_02.json",
+        "sha256": "16373d97f1407958fa63adb06be06db17e24e9569af27e087e26e2281e33c83d"
+      }
+    },
+    "runtime_sources": [
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\verify_goal38_pool_poisson_native_cpu.py",
+        "sha256": "740b367e0e171ac02002c6e4a061244854086393ed2e36be9b90715dcb172159"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\goal38_pool_common_sensory.py",
+        "sha256": "9f1f2b0c2ba98f40148363b35dd203f283804e3ce586aa16eab0ebcde1500199"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\synaptic_precision_graph.py",
+        "sha256": "a951d389441ebc00aba7c6999364b6ec42f4ade922329d2f8906302404c077a3"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\synaptic_precision.py",
+        "sha256": "d7dccb78cefa5ce4e53c8e7a0fcaf3120c07bbe05dd36f0c8fe9a367da9e770e"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\config.py",
+        "sha256": "2728f258c09da7fc0c726b68ff655b6d2ad8a8d4859491a5143bcd696f5ffa25"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\inputs.py",
+        "sha256": "68313929aace7d81b725053128cb21b8fa9deb7b8cdd6f143fac91178fc32cb3"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\decision\\validation.py",
+        "sha256": "be5210113b38d9ba84c1293831d4950594f13d70a4d1c0ba689881f5e368b2ef"
+      }
+    ],
+    "offline_source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\verify_goal38_pool_poisson_moments.py",
+      "sha256": "54af5e6fd1f5e7dde09a25a39d863fe00231291ed1a2766b6a0070b0b9483661"
+    },
+    "rho": "1/239",
+    "preserved_marginal": "Per-cell Bernoulli event probability and variance",
+    "expected_pooled_count_variance_ratio": 2.0,
+    "scope": "Three-choice t11 physical circuit, two independent full replicas, short synthetic rates",
+    "failed_attempt_cause": "NumPy copy=False retained the Windows intc scalar type rejected by the Brian2 integer-index guard",
+    "correction": "Exact-value dtype copy scoped to the Windows CPU fixture only",
+    "cpu_measurements": {
+      "zero_mode_exact": true,
+      "non_target_input_exact": true,
+      "unaffected_replica_exact": true,
+      "reference_target_quiet_tick_events": 11,
+      "reference_target_event_tick_events": 19,
+      "forced_quiet_tick_events": 0,
+      "forced_volley_events": 240,
+      "target_amplitude_change_at_event": 0.08400000000000002,
+      "active_table_sha256": "0343cb666dbe5c2eea9a0879611e75519d2206e7ca15001a5ba6c086b0021c95",
+      "active_table_switches": 11,
+      "active_table_volleys": 0,
+      "verified_source_event_counts": {
+        "background_e": 382676,
+        "background_i": 95680,
+        "stimulus_e": 14794
+      },
+      "compared_state_fields": [
+        "e_spike_indices",
+        "e_spike_times_ms",
+        "e_state_V_mV",
+        "e_state_gea",
+        "e_state_gen",
+        "e_state_gi",
+        "e_state_indices",
+        "e_state_spre",
+        "e_state_times_ms",
+        "e_state_xpre",
+        "i_spike_indices",
+        "i_spike_times_ms",
+        "i_state_V_mV",
+        "i_state_gea",
+        "i_state_gen",
+        "i_state_gi",
+        "i_state_indices",
+        "i_state_times_ms",
+        "pool_counts",
+        "pool_times_ms"
+      ]
+    },
+    "charges": {
+      "offline_moments": {
+        "process_seconds": 14.5625,
+        "wall_seconds": 14.886576400022022
+      },
+      "first_CPU_attempt": {
+        "process_seconds": 0.28125,
+        "wall_seconds": 0.2953931000083685
+      },
+      "corrected_CPU_attempt": {
+        "process_seconds": 3.921875,
+        "wall_seconds": 3.944514899980277
+      }
+    },
+    "human_outcomes_read": false,
+    "new_fits": 0,
+    "new_native_gpu_paths": 0,
+    "cuda_verified": false,
+    "model_promoted": false,
+    "next_gate": "Measure new package and preservation footprint; run exact original t11 GPU anchor and synthetic two-replica CUDA transport before any behavioral candidate paths.",
+    "free_bytes_measured": 398143488,
+    "storage_comparison": "Read-only audit found roughly 164 MB reclaimable through byte-identical verified aliases. Prior comparable K3 submission required about 574 MB free. New-package forecast remains to be measured."
   }
 }
