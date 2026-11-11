@@ -1,7 +1,7 @@
 {
   "schema": "goal38_full_corpus_prototype_execution_v1",
   "status": "active_unachieved",
-  "updated_at": "2026-11-11T06:21:18.860210+00:00",
+  "updated_at": "2026-11-11T06:34:21.399496+00:00",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v38.json",
     "sha256": "65483e750ad75f3c950d9b8b7446432a82fd866989b9e302aecf4b6c449273d7"
@@ -28,8 +28,8 @@
   "portal": "http://127.0.0.1:8767/?view=live",
   "stages": {
     "full_corpus_shared_connector": "both_independently_verified",
-    "full_corpus_native_prototype": "K4_exact_v1_running_K3_full_package_ready",
-    "image_specific_input_control": "K3_60_inputs_prepared_with_actual_neutral_CUDA_parity_gate",
+    "full_corpus_native_prototype": "K4_exact_v1_running_serial_K3_dispatch_controller_live",
+    "image_specific_input_control": "K3_runtime_and_packed_replay_guard_verified_offline_packaging_pending",
     "existing_K4_pilot": "independently_verified_native_negative_preserved_reference",
     "original_validation": "preserved",
     "full_corpus_reference": "both_independently_verified"
@@ -74,18 +74,18 @@
   "portal_stage": "Goal ۳۸ · اجرای چهارکلاسه روی ۷۲۰ محرک، سه‌کلاسه آمادهٔ ارسال",
   "portal_local_rows": [
     {
-      "task": "3class",
-      "status": "verified",
-      "stage": "اتصال و ورودی مدار کامل روی کل داده",
-      "attempts_complete": 1,
-      "measured_at": "2026-11-11T06:14:45.281391+00:00"
-    },
-    {
       "task": "4class",
       "status": "verified",
-      "stage": "اتصال و ورودی مدار کامل روی کل داده",
+      "stage": "ورودی و مرجع جفت‌شدهٔ ۷۲۰ محرک",
       "attempts_complete": 1,
-      "measured_at": "2026-11-11T06:14:45.281391+00:00"
+      "measured_at": "2026-11-11T06:34:21.399496+00:00"
+    },
+    {
+      "task": "3class",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "stage": "۵۴۰ محرک آماده؛ ارسال پس از ذخیرهٔ اجرای چهارکلاسه",
+      "attempts_complete": 1,
+      "measured_at": "2026-11-11T06:34:21.399496+00:00"
     }
   ],
   "full_corpus_connector_producer": {
@@ -177,5 +177,27 @@
   "K3_input_oracle_preparation": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\goal38_k3_image_oracle_preparation_01\\preparation.json",
     "sha256": "30c2e7bce775a0317521312b623335dc805a43f198a3865a99d9405aaec5bde0"
+  },
+  "native_dispatch_queue": {
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\native_sequence_registration_01.json",
+      "sha256": "ff8898ed8a00308325d760775a5b9a2b4f4fe55c0b426eae9625106126943893"
+    },
+    "journal_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\native_sequence_01\\queue.json",
+    "observed_pid": 2072,
+    "unified_exec_session": 78516,
+    "order": [
+      "4class",
+      "3class"
+    ],
+    "no_second_GPU_monitor": true
+  },
+  "K3_input_oracle_runtime_preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\goal38_k3_image_oracle_runtime_preflight_01\\preflight.json",
+    "sha256": "cf8c0f338d6f020610284405673c3eeba159f0382b4a9b97b9e761e38804ddc7"
+  },
+  "fixed_head_next_block_diagnostic": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\fixed_head_next_block_diagnostic_01.json",
+    "sha256": "260a2f68cec7696af2ffe7bcd4ab6f6e89ea2b73a2a339b47d39db436648f4c1"
   }
 }
