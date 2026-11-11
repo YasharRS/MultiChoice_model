@@ -1,7 +1,7 @@
 {
   "schema": "goal38_full_corpus_prototype_execution_v1",
   "status": "active_unachieved",
-  "updated_at": "2026-11-11T07:17:06.829308+00:00",
+  "updated_at": "2026-11-11T07:21:20.788332+00:00",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v38.json",
     "sha256": "65483e750ad75f3c950d9b8b7446432a82fd866989b9e302aecf4b6c449273d7"
@@ -29,7 +29,7 @@
   "stages": {
     "full_corpus_shared_connector": "both_independently_verified",
     "full_corpus_native_prototype": "K4_verified_scored_reference_retained_K3_exact_v1_running",
-    "image_specific_input_control": "K3_private_notebook_package_offline_verified_not_submitted",
+    "image_specific_input_control": "K3_package_verified_waiting_primary_GPU_K4_local_inputs_sealed",
     "existing_K4_pilot": "independently_verified_native_negative_preserved_reference",
     "original_validation": "preserved",
     "full_corpus_reference": "both_independently_verified"
@@ -274,7 +274,11 @@
     },
     "recovered_score_actual_process_seconds": 3.078125,
     "archived_reference_retained": true,
-    "descriptive_accepted": false
+    "descriptive_accepted": false,
+    "paired_choice_residuals": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K4_choice_residuals_01.json",
+      "sha256": "1abd889d025c728d38c7a2b93d17327aca0f6d141f1b989da58379720ba9a316"
+    }
   },
   "K3_full_corpus_native": {
     "official_exact_v1": {
@@ -303,6 +307,10 @@
     {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\terminal_endpoint_storage_receipt_02.json",
       "sha256": "394dab66c3e28f2fd40b1d57f0298b2ea43982949bc033c9f4be0bbc32e25534"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\terminal_endpoint_storage_receipt_03.json",
+      "sha256": "7d5b9559745ebc04a983dfae012c563152732473f6b5340e51c0f0f7b3cc7c6b"
     }
   ],
   "portal_tree_progress": {
@@ -334,5 +342,20 @@
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\gpu-queue-probe-20261110t175004z\\gpu-queue-probe\\probe.ipynb",
       "sha256": "58d4439f899ee3cd6962142890ba9f806febc24efea6796c1a056b223c29d1c1"
     }
+  },
+  "K4_input_oracle_package": {
+    "offline_preparation": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\goal38_k4_image_oracle_preparation_01\\preparation.json",
+      "sha256": "40dac898ad255afd7e9f7fdd7977ebcca6f42d66bcba6ec53c562f8abd3cabc2"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\prepare_goal38_k4_image_oracle.py",
+      "sha256": "a8e0935ef2585b47418fc15b69f0e564b32b30610f4701ad255d59bd2e8a769d"
+    },
+    "planned_native_images": 80,
+    "archived_neural_batches_verified": 32,
+    "slot_preserving_packs": 8,
+    "new_GPU_runs": 0,
+    "required_real_packed_neutral_gate": true
   }
 }
