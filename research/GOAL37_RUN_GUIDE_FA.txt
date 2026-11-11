@@ -142,3 +142,13 @@ python -B -m tools.transfer_goal37_recurrence lock --registration research\GOAL3
 python -B -m tools.transfer_goal37_recurrence evaluate --lock NEW_LOCK.json --lock-sha256 LOCK_SHA256 --output NEW_COMPARISON.json
 
 دامنهٔ انتقال یک تکرار بومی برای هر تصویر و تنها بخش کنارگذاشته‌شدهٔ source_0 است. انتخاب پارامترها از TRAIN همین بخش استفاده کرده است. برای ارزیابی کامل، انتخاب مدل و کالیبراسیون هر بخش باید از TRAIN همان بخش انجام شوند و مدل نهایی به پوشش کامل R10 نیاز دارد.
+
+۱۱. بازبینی ادامهٔ عددی اتصال چهارکلاسه
+
+با vision_runtime و از ریشهٔ مخزن، ابتدا دستور inspect را برای ثبت طرح و اتصال هش وزن‌های ذخیره‌شده اجرا کنید. execute فقط برای طرح بررسی‌شده با پوشهٔ خروجی تازه است. برای اجرای ثبت‌شدهٔ این مطالعه، از نتیجهٔ موجود و دستور بازبینی استفاده کنید.
+
+python -B -m tools.continue_goal37_dual_supervision inspect --review-seal research/GOAL37_DUAL_BRIDGE_REVIEW_20261111.json --plan-output NEW_PLAN.json --fit-output NEW_RESULT_FOLDER
+python -B -m tools.continue_goal37_dual_supervision execute --plan VERIFIED_PLAN.json
+python -B -m tools.review_goal37_dual_warm_continuation --plan VERIFIED_PLAN.json --output NEW_REVIEW.json
+
+نتیجهٔ ثبت‌شده در GOAL37_K4_DUAL_WARM_REVIEW_20261111.json است. هر چهار ادامهٔ source_0 نامعتبر ماندند. هدف، سنجش یک ادامهٔ عددی از وزن‌های دقیق بایگانی‌شده بود. دادهٔ کنارگذاشته‌شده و ونگ در این مرحله استفاده نشدند.

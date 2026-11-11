@@ -1,0 +1,90 @@
+{
+  "schema": "goal37_K4_dual_warm_review_seal_v1",
+  "recorded_at": "2026-11-11T02:16:07.701100+00:00",
+  "status": "verified_no_positive_visual_weight_qualified",
+  "terminal_session": 34139,
+  "terminal_exit_code": 0,
+  "plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_dual_warm_continuation_plan_01.json",
+    "sha256": "b2bd12e02c664038a5fe43c357dcee07ac0ec4e9663fad11796eef725d057b06"
+  },
+  "result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_dual_warm_continuation_01\\comparison.json",
+    "sha256": "f0c2914624fdffccb59b9dd7709d05ce787bab16168da76f79a55beb45870034"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_dual_warm_continuation_review_01.json",
+    "sha256": "9ca66156b61544043e3a728744a59af7248fa11b8d5f4ddd06d0a605b2dc1b13"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\continue_goal37_dual_supervision.py",
+    "sha256": "330cbef38efeac27267559644c63f0ca493d12d46f63dbe08f1088d72b5bb2d8"
+  },
+  "reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_goal37_dual_warm_continuation.py",
+    "sha256": "eb946a9eb8c9de28f14034e7a1cb951c73f106b7f3260df981c0250612dfca6d"
+  },
+  "prior_K4_original_cpu_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_dual_TRAIN_review_02\\TRAIN_verification.json",
+    "sha256": "04d1506b92f883a40b3a2324f74b6ae20652f551a4de4d4b0b819067f6e86c98"
+  },
+  "prior_goal_cost_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\recurrence_wave02_costs_01.json",
+    "sha256": "940b7c607702f2ecab0b870d5857a38bc9699f433acd7deba074b3539ec1fada"
+  },
+  "original_producer_CPU_seconds": 402.09375,
+  "new_attempt_CPU_seconds_included_in_controller": 56.609375,
+  "new_controller_CPU_seconds": 56.921875,
+  "new_controller_wall_seconds": 57.71799999999348,
+  "planning_CPU_seconds": 0.453125,
+  "warm_objective_only_replay_CPU_seconds": 0.34375,
+  "independent_prelaunch_CPU_seconds": 2.4375,
+  "independent_terminal_CPU_seconds": 2.765625,
+  "original_ownTRAIN_observations": 11200,
+  "invalid_attempts": [
+    {
+      "key": "source_0_inner0_l1p0",
+      "status": "invalid_nonconverged_or_worse",
+      "gradient_inf": 0.0003007986497327545,
+      "iterations": 130,
+      "warm_objective_reduction": 2.9972180293214024e-09,
+      "process_seconds": 9.0
+    },
+    {
+      "key": "source_0_inner1_l1p0",
+      "status": "invalid_nonconverged_or_worse",
+      "gradient_inf": 0.0001285393692399689,
+      "iterations": 197,
+      "warm_objective_reduction": 3.8160130610975784e-10,
+      "process_seconds": 11.21875
+    },
+    {
+      "key": "source_0_inner2_l0p25",
+      "status": "invalid_nonconverged_or_worse",
+      "gradient_inf": 0.00010064765737057696,
+      "iterations": 448,
+      "warm_objective_reduction": 7.798365175837318e-09,
+      "process_seconds": 34.015625
+    },
+    {
+      "key": "source_0_inner2_l1p0",
+      "status": "invalid_nonconverged_or_worse",
+      "gradient_inf": 0.00017641058709155603,
+      "iterations": 33,
+      "warm_objective_reduction": 2.7989166540010046e-11,
+      "process_seconds": 2.375
+    }
+  ],
+  "reused_valid_inner_fits": 5,
+  "eligible_mean_inner_human_CE": {
+    "0.0": 0.7019181195867056
+  },
+  "selected_mixing": 0.0,
+  "native_jobs": 0,
+  "held_outcomes_scored": false,
+  "final_refit": false,
+  "branch_disposition": "Close unchanged nonsmooth objective and solver. No further restarts from these weights.",
+  "protected_fits_retained": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}
