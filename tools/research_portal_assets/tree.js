@@ -30,18 +30,25 @@
     const recentSteps = get("tree-recent-steps");
     const activeLocations = get("tree-active-locations");
     const jumpActive = get("jump-active");
+    const selectAll = get("filter-all");
+    const resetFilters = get("reset-filters");
+    const search = get("tree-search");
+    const filterSummary = get("filter-summary");
+    const graphEmpty = get("graph-empty");
     if (!source || !treePanel || !viewport || !space || !canvas || !edges || !nodes || !detail) return;
 
     const branches = JSON.parse(source.textContent);
     const statuses = {
-        best: "بهترین محفوظ",
-        promising: "امیدوارکننده",
-        failed: "تأیید نشد",
-        control: "کنترل و تشخیص",
-        pending: "آماده یا در انتظار",
-        running: "در حال اجرا",
-        untested: "آزموده‌نشده",
+        best: "بهترین نتیجهٔ ثبت‌شده",
+        promising: "امیدوارکننده و نیازمند آزمون بیشتر",
+        failed: "آزمایش یا نتیجهٔ ناموفق",
+        control: "آزمایش کنترل و مقایسه",
+        pending: "آماده یا منتظر بررسی",
+        running: "اجرای در حال انجام",
+        untested: "پیشنهاد اجرا نشده",
     };
+    const statusDescriptions = Object.fromEntries(Array.from(document.querySelectorAll(".filter-option"))
+        .map((option) => [option.dataset.status, option.querySelector("small").textContent]));
     const filters = Array.from(document.querySelectorAll("[data-filter]"));
     const fa = new Intl.NumberFormat("fa-IR");
     const svg = "http://www.w3.org/2000/svg";
@@ -54,7 +61,9 @@
     const defaultFitCaption = fitCaption.textContent;
     const open = new Set(initialBranch >= 0 ? [initialBranch] : []);
     let selected = initialBranch >= 0 ? {branch: initialBranch} : {};
-    let filter = "all";
+    const selectedStatuses = new Set(Object.keys(statuses));
+    let query = "";
+    let journeySignature = "";
     let scale = 1;
     let size = {width: 1, height: 1};
     let priorWidth = 0;
@@ -170,21 +179,7 @@
         const target = identity ? choices.find(({leaf}) => leaf.id === identity) : choices[activeCursor++ % choices.length];
         if (!target) return;
         treeTouched = true;
-        if (filter !== "all" && target.leaf.status !== filter) {
-            filter = "all";
-            filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === "all")));
-        }
-        open.add(target.branchIndex);
-        selected = {branch: target.branchIndex, leaf: target.leafIndex};
-        render();
-        const key = "leaf:" + target.branchIndex + ":" + target.leafIndex;
-        const targetNode = Array.from(nodes.querySelectorAll("[data-node-key]")).find((element) => element.dataset.nodeKey === key);
-        if (targetNode) {
-            viewport.scrollLeft = targetNode.offsetLeft * scale - (viewport.clientWidth - targetNode.offsetWidth * scale) / 2;
-            viewport.scrollTop = targetNode.offsetTop * scale - (viewport.clientHeight - targetNode.offsetHeight * scale) / 2;
-            viewport.scrollIntoView({block: "nearest"});
-            targetNode.focus({preventScroll: true});
-        }
+        revealLeaf(target.branchIndex, target.leafIndex);
     }
 
     function updateTreeState(state, monitor) {
@@ -263,6 +258,8 @@
             currentStatus.hidden = false;
         }
         if (currentNote) currentNote.textContent = publicText(state.current?.note);
+        const nextStep = publicText(state.current?.note).match(/گام بعد[:：]?\s*(.+)$/);
+        get("journey-next-step").textContent = nextStep ? nextStep[1] : "گام بعدی در گزارش جاری مشخص نشده است.";
         if (updateTimes) updateTimes.textContent = "آخرین تغییر مؤثر: " + treeStamp(state.changed_at)
             + " · آخرین خواندن: " + treeStamp(state.checked_at);
         const steps = (Array.isArray(state.recent_steps) ? state.recent_steps : [])
@@ -299,7 +296,106 @@
     function matching(branch) {
         return branch.leaves
             .map((leaf, index) => ({...leaf, index}))
-            .filter((leaf) => filter === "all" || leaf.status === filter);
+            .filter((leaf) => selectedStatuses.has(leaf.status) && matchesQuery(branch, leaf));
+    }
+
+    function normalizeSearch(value) {
+        return String(value || "").normalize("NFKC").toLocaleLowerCase("fa-IR")
+            .replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[\u200c\u200d]/g, " ")
+            .replace(/\s+/g, " ").trim();
+    }
+
+    function matchesQuery(branch, leaf) {
+        const text = normalizeSearch([branch.title, branch.note, leaf.title, leaf.note,
+            leaf.plan?.why, leaf.plan?.test].join(" "));
+        return query.split(" ").every((word) => text.includes(word));
+    }
+
+    function syncFilterControls() {
+        filters.forEach((input) => { input.checked = selectedStatuses.has(input.dataset.filter); });
+        selectAll.checked = selectedStatuses.size === filters.length;
+        selectAll.indeterminate = selectedStatuses.size > 0 && selectedStatuses.size < filters.length;
+        const counts = Object.fromEntries(Object.keys(statuses).map((status) => [status, 0]));
+        branches.forEach((branch) => branch.leaves.forEach((leaf) => {
+            if (matchesQuery(branch, leaf)) counts[leaf.status]++;
+        }));
+        document.querySelectorAll("[data-count]").forEach((element) => {
+            element.textContent = fa.format(counts[element.dataset.count] || 0);
+        });
+        filterSummary.textContent = selectedStatuses.size === 0 ? "هیچ وضعیتی انتخاب نشده است."
+            : selectedStatuses.size === filters.length ? "همهٔ وضعیت‌ها انتخاب شده‌اند."
+            : fa.format(selectedStatuses.size) + " وضعیت هم‌زمان انتخاب شده است.";
+        if (query) filterSummary.textContent += " شمار کنار هر وضعیت، نتیجه‌های مطابق جست‌وجو را نشان می‌دهد.";
+    }
+
+    function applyFilters() {
+        treeTouched = true;
+        const current = branches[selected.branch];
+        const first = branches.findIndex((branch) => matching(branch).length);
+        if (!current || !matching(current).length) selected = first >= 0 ? {branch: first} : {};
+        else if (!matching(current).some((leaf) => leaf.index === selected.leaf)) selected = {branch: selected.branch};
+        if (selected.branch !== undefined) open.add(selected.branch);
+        if (query) branches.forEach((branch, index) => { if (matching(branch).length) open.add(index); });
+        render();
+    }
+
+    function revealLeaf(branchIndex, leafIndex) {
+        const branch = branches[branchIndex];
+        const leaf = branch?.leaves[leafIndex];
+        if (!leaf) return;
+        treeTouched = true;
+        selectedStatuses.add(leaf.status);
+        if (!matchesQuery(branch, leaf)) { query = ""; search.value = ""; }
+        open.add(branchIndex);
+        selected = {branch: branchIndex, leaf: leafIndex};
+        render();
+        const key = "leaf:" + branchIndex + ":" + leafIndex;
+        const target = Array.from(nodes.querySelectorAll("[data-node-key]")).find((element) => element.dataset.nodeKey === key);
+        if (target) {
+            viewport.scrollLeft = target.offsetLeft * scale - (viewport.clientWidth - target.offsetWidth * scale) / 2;
+            viewport.scrollTop = target.offsetTop * scale - (viewport.clientHeight - target.offsetHeight * scale) / 2;
+            viewport.scrollIntoView({block: "nearest"});
+            target.focus({preventScroll: true});
+        }
+    }
+
+    function showStatuses(values) {
+        selectedStatuses.clear();
+        values.forEach((value) => selectedStatuses.add(value));
+        query = "";
+        search.value = "";
+        branches.forEach((branch, index) => { if (matching(branch).length) open.add(index); });
+        applyFilters();
+        viewport.scrollIntoView({block: "nearest"});
+    }
+
+    function updateJourney() {
+        const entries = branches.flatMap((branch, branchIndex) => branch.leaves
+            .map((leaf, leafIndex) => ({branch, leaf, branchIndex, leafIndex})));
+        const recorded = entries.filter(({leaf}) => ["best", "promising", "failed", "control"].includes(leaf.status));
+        const best = recorded.filter(({leaf}) => leaf.status === "best");
+        const goalResults = recorded.filter(({branch, leaf}) => branch.id === "goal38" && ["K3", "K4"].includes(leaf.progressKey));
+        const past = [...best, ...goalResults].slice(0, 4);
+        const future = entries.filter(({leaf}) => leaf.status === "untested" && leaf.plan);
+        const summarize = ({leaf, branchIndex, leafIndex}) => [branchIndex, leafIndex, leaf.title, leaf.status, leaf.plan?.priority];
+        const signature = JSON.stringify({past: past.map(summarize), future: future.map(summarize), count: recorded.length});
+        if (signature === journeySignature) return;
+        journeySignature = signature;
+        get("journey-past-summary").textContent = fa.format(recorded.length) + " نتیجه و بررسی ثبت‌شده، شامل "
+            + fa.format(best.length) + " مرجع منتخب برای مقایسه.";
+        for (const [containerId, items] of [["journey-past-items", past], ["journey-next-items", future.slice(0, 3)]]) {
+            const container = get(containerId);
+            container.replaceChildren();
+            items.forEach(({leaf, branchIndex, leafIndex}) => {
+                const item = addText(container, "li", "");
+                const button = addText(item, "button", leaf.title, "journey-link");
+                button.type = "button";
+                button.dataset.journeyBranch = String(branchIndex);
+                button.dataset.journeyLeaf = String(leafIndex);
+                addText(button, "span", leaf.status === "untested" ? leaf.plan.priority : statuses[leaf.status]);
+            });
+        }
+        get("show-future").textContent = "دیدن همهٔ " + fa.format(future.length) + " پیشنهاد اجرا نشده";
     }
 
     function desktopLayout(groups) {
@@ -478,6 +574,7 @@
             addText(detail, "p", group.branch.title, "detail-parent");
             const badge = addText(detail, "span", statuses[leaf.status] || "", "detail-status");
             badge.dataset.status = leaf.status;
+            addText(detail, "p", statusDescriptions[leaf.status], "muted");
             addText(detail, "h3", leaf.title, "detail-title");
             addText(detail, "p", leaf.note, "detail-note");
             if (executing.has(leaf.id)) addText(detail, "p", "در حال بررسی: " + leaf.activity.phase, "detail-activity");
@@ -529,6 +626,8 @@
     }
 
     function render(focusKey) {
+        syncFilterControls();
+        updateJourney();
         const width = viewport.clientWidth;
         if (width <= 0) return;
         priorWidth = width;
@@ -584,6 +683,7 @@
             count.textContent = fa.format(shown) + " از " + fa.format(totalLeaves)
                 + " نتیجه · " + fa.format(drawn) + " گره باز";
         }
+        graphEmpty.hidden = shown > 0;
         const eligible = groups.map((group, i) => group.leaves.length ? i : -1).filter((i) => i >= 0);
         const allOpen = eligible.length > 0 && eligible.every((i) => open.has(i));
         if (toggleAll) {
@@ -638,24 +738,32 @@
         target.focus({preventScroll: true});
         target.scrollIntoView({block: "center", inline: "nearest"});
     });
-    filters.forEach((button) => {
-        button.addEventListener("click", () => {
-            treeTouched = true;
-            filter = button.dataset.filter;
-            filters.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-            const current = branches[selected.branch];
-            const first = branches.findIndex((branch) => matching(branch).length);
-            if (!current || !matching(current).length) selected = first >= 0 ? {branch: first} : {};
-            else if (!matching(current).some((leaf) => leaf.index === selected.leaf)) {
-                selected = {branch: selected.branch};
-            }
-            if (selected.branch !== undefined) open.add(selected.branch);
-            render();
-            const branchNode = nodes.querySelector('[data-node-key="branch:' + selected.branch + '"]');
-            if (branchNode) {
-                viewport.scrollTop = branchNode.offsetTop * scale
-                    - (viewport.clientHeight - branchNode.offsetHeight * scale) / 2;
-            }
+    filters.forEach((input) => {
+        input.addEventListener("change", () => {
+            if (input.checked) selectedStatuses.add(input.dataset.filter);
+            else selectedStatuses.delete(input.dataset.filter);
+            applyFilters();
+        });
+    });
+    selectAll.addEventListener("change", () => {
+        selectedStatuses.clear();
+        if (selectAll.checked) Object.keys(statuses).forEach((status) => selectedStatuses.add(status));
+        applyFilters();
+    });
+    resetFilters.addEventListener("click", () => {
+        selectedStatuses.clear();
+        Object.keys(statuses).forEach((status) => selectedStatuses.add(status));
+        query = "";
+        search.value = "";
+        applyFilters();
+    });
+    search.addEventListener("input", () => { query = normalizeSearch(search.value); applyFilters(); });
+    get("show-past").addEventListener("click", () => showStatuses(["best", "promising", "failed", "control"]));
+    get("show-future").addEventListener("click", () => showStatuses(["untested"]));
+    document.querySelectorAll("#journey-past-items, #journey-next-items").forEach((container) => {
+        container.addEventListener("click", (event) => {
+            const button = event.target.closest("[data-journey-leaf]");
+            if (button) revealLeaf(Number(button.dataset.journeyBranch), Number(button.dataset.journeyLeaf));
         });
     });
     if (toggleAll) toggleAll.addEventListener("click", () => {

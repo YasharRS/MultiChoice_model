@@ -29,6 +29,33 @@ h2 { font-size: 1.05rem; }
 .snapshot { border: 1px solid #d3e0ed; border-inline-start: 4px solid #5076a1; background: var(--paper); padding: 8px 13px; border-radius: 8px; font-size: .88rem; }
 .snapshot strong { color: #254c77; display: block; }
 .tree-current { margin-bottom: 14px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); padding: 13px 15px; }
+.journey { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 12px; align-items: start; margin-bottom: 16px; }
+.journey .tree-current { margin-bottom: 0; }
+.journey-card { border: 1px solid var(--line); border-radius: 11px; background: var(--paper); padding: 13px 15px; }
+.journey-card h2 { color: #254c77; margin-bottom: 6px; }
+.journey-card ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.journey-link { width: 100%; background: #f4f8fd; border: 1px solid var(--line); border-radius: 7px; text-align: start; padding: 7px 9px; font-size: .82rem; }
+.journey-link:hover { border-color: var(--blue); }
+.journey-link span { display: block; font-size: .77rem; color: var(--muted); font-weight: 400; }
+.filter-panel { border: 1px solid var(--line); border-radius: 11px; padding: 13px 15px; background: var(--paper); margin-bottom: 12px; }
+.filter-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; }
+.filter-actions { display: flex; gap: 12px; align-items: center; }
+.filter-actions label { font-size: .85rem; cursor: pointer; }
+.filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.filter-option { display: flex; gap: 7px; align-items: start; border: 1px solid var(--line); border-radius: 8px; padding: 8px; cursor: pointer; }
+.filter-option:has(input:checked) { background: var(--fill); border-color: var(--category); }
+.filter-option input { margin-top: 5px; accent-color: var(--category); }
+.filter-option strong { display: block; font-size: .83rem; color: var(--category-ink); }
+.filter-option small { display: block; color: #40546d; font-size: .75rem; line-height: 1.6; margin-top: 2px; }
+.filter-option .filter-count { float: left; padding-inline-start: 5px; font-size: .8rem; color: var(--muted); }
+.tree-search { display: block; margin-top: 10px; font-size: .85rem; }
+.tree-search input { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid #a9bdd3; border-radius: 7px; font: inherit; background: #fff; }
+.tree-guide { margin-block: 12px; font-size: .85rem; }
+.tree-guide summary { cursor: pointer; color: var(--blue); }
+.tree-guide dl { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; margin-top: 8px; }
+.tree-guide dt { font-weight: 700; }
+.tree-guide dd { margin: 0; color: var(--muted); }
+.graph-empty { margin: 10px 12px; color: #62430e; }
 .tree-current h2 { color: #254c77; }
 .tree-current p { margin-top: 5px; }
 .tree-current a { color: var(--blue); }
@@ -116,7 +143,7 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
 #graph-detail h3 { color: #1b3c60; font-size: 1.06rem; line-height: 1.45; }
 #graph-detail p { color: #344a64; font-size: .91rem; }
 #graph-detail ul { padding-inline-start: 20px; color: #344a64; margin-block: 7px; }
-#graph-detail [data-status], .detail-badge {
+#graph-detail [data-status], .detail-badge, .tree-current .detail-status {
   display: inline-block; padding: 1px 8px; font-size: .79rem;
   border-radius: 5px; color: var(--category-ink, #344a64); background: var(--fill, #edf3f9);
 }
@@ -142,10 +169,14 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
 .fit-charts figcaption { margin-top: 7px; }
 .footnote { margin-top: 12px; }
 @media (max-width: 950px) {
+  .journey { grid-template-columns: 1fr 1fr; }
+  .journey .tree-current { grid-column: 1 / -1; grid-row: 1; }
+  .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-area { grid-template-columns: minmax(0, 1fr); }
   .detail { min-height: 110px; }
 }
 @media (max-width: 520px) {
+  .journey, .filter-grid { grid-template-columns: 1fr; }
   main { padding-top: 16px; }
   .intro { align-items: start; margin-bottom: 12px; }
   .snapshot { width: 100%; }
@@ -165,13 +196,20 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
     <div>
       <p class="eyebrow">آزمایش‌های سه و چهارگزینه‌ای</p>
       <h1>درخت پژوهش SNN و ونگ</h1>
-      <p class="muted">یک شاخه را انتخاب کن و روی برگ بزن تا نتیجه را ببینی.</p>
+      <p class="muted">هر برگ یک آزمایش یا بررسی است. با انتخاب آن، نتیجه، دلیل بررسی و شواهدش را ببین.</p>
     </div>
     <div class="snapshot">
       <strong>آخرین شاخه · هدف ۳۸</strong>
       برازش توصیفی رفتار همان شرکت‌کنندگان
     </div>
   </header>
+  <div class="journey" aria-label="گذشته، وضعیت جاری و مسیرهای پیشنهادی پژوهش">
+  <section class="journey-card" aria-labelledby="journey-past-heading">
+    <h2 id="journey-past-heading">راهی که آمده‌ایم</h2>
+    <p id="journey-past-summary" class="muted"></p>
+    <ul id="journey-past-items"></ul>
+    <button type="button" class="tool" id="show-past">دیدن نتایج ثبت‌شده روی درخت</button>
+  </section>
   <section class="tree-current" aria-labelledby="tree-current-heading">
     <h2 id="tree-current-heading">الآن کجاییم</h2>
     <span id="tree-current-status" class="detail-status" hidden></span>
@@ -186,17 +224,44 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
       <ol id="tree-recent-steps" class="tree-step-list"><li>هنوز گامی از گزارش خودکار دریافت نشده است.</li></ol>
     </details>
   </section>
-  <div class="bar">
-    <div class="filters" role="group" aria-label="نمایش براساس نتیجه">
-      <button type="button" class="filter" data-filter="all" aria-pressed="true">همه</button>
-      <button type="button" class="filter" data-filter="best" aria-pressed="false"><i class="dot" aria-hidden="true"></i>بهترین محفوظ</button>
-      <button type="button" class="filter" data-filter="promising" aria-pressed="false"><i class="dot" aria-hidden="true"></i>امیدوارکننده</button>
-      <button type="button" class="filter" data-filter="failed" aria-pressed="false"><i class="dot" aria-hidden="true"></i>تأیید نشد</button>
-      <button type="button" class="filter" data-filter="control" aria-pressed="false"><i class="dot" aria-hidden="true"></i>کنترل و تشخیص</button>
-      <button type="button" class="filter" data-filter="running" aria-pressed="false"><i class="dot" aria-hidden="true"></i>در حال اجرا</button>
-      <button type="button" class="filter" data-filter="pending" aria-pressed="false"><i class="dot" aria-hidden="true"></i>باز یا در انتظار</button>
-      <button type="button" class="filter" data-filter="untested" aria-pressed="false"><i class="dot" aria-hidden="true"></i>آزموده‌نشده</button>
+  <section class="journey-card" aria-labelledby="journey-next-heading">
+    <h2 id="journey-next-heading">مسیرهای پیش رو</h2>
+    <p class="muted">گام بعدی ثبت‌شده</p>
+    <p id="journey-next-step">در انتظار خواندن وضعیت جاری</p>
+    <p class="muted">پیشنهادهای موجود برای آزمون‌های بعدی</p>
+    <ul id="journey-next-items"></ul>
+    <button type="button" class="tool" id="show-future">دیدن پیشنهادهای اجرا نشده</button>
+  </section>
+  </div>
+  <details class="tree-guide">
+    <summary>راهنمای درخت و اصطلاح‌ها</summary>
+    <dl>
+      <dt>شاخه و برگ</dt><dd>شاخه یک موضوع پژوهش را جمع می‌کند و هر برگ یک آزمایش، نتیجه یا پیشنهاد مشخص است.</dd>
+      <dt>SNN</dt><dd>شبکهٔ عصبی اسپایکی که اطلاعات تصویر را به الگوی شلیک نورون‌ها تبدیل می‌کند.</dd>
+      <dt>ونگ</dt><dd>مدار عصبی شبیه‌سازی‌شده برای رقابت گزینه‌ها و شکل‌گیری تصمیم.</dd>
+      <dt>فیت یا برازش</dt><dd>تنظیم پارامترها برای نزدیک‌شدن رفتار مدل به داده‌های انسان.</dd>
+      <dt>مرجع</dt><dd>نتیجهٔ ثبت‌شده‌ای که آزمایش‌های دیگر با آن مقایسه می‌شوند.</dd>
+      <dt>تکرار R</dt><dd>شمار اجرای واقعی شبیه‌سازی برای هر محرک، مانند یک تکرار در R1 و سه تکرار در R3.</dd>
+    </dl>
+  </details>
+  <section class="filter-panel" aria-labelledby="filter-heading">
+    <div class="filter-header">
+      <div><h2 id="filter-heading">چه وضعیت‌هایی را ببینیم؟</h2><p class="muted" id="filter-hint">چند مورد را هم‌زمان انتخاب کن تا نتیجه‌های همهٔ آن‌ها نمایش داده شوند.</p></div>
+      <div class="filter-actions"><label><input id="filter-all" type="checkbox" checked> انتخاب همه</label><button type="button" class="tool" id="reset-filters">بازنشانی فیلتر و جست‌وجو</button></div>
     </div>
+    <div class="filter-grid" role="group" aria-labelledby="filter-heading" aria-describedby="filter-hint">
+      <label class="filter-option" data-status="best"><input type="checkbox" data-filter="best" checked><span><span class="filter-count" data-count="best"></span><strong>بهترین نتیجهٔ ثبت‌شده</strong><small>مرجع منتخب از آزمایش‌های قبلی برای مقایسهٔ نتایج.</small></span></label>
+      <label class="filter-option" data-status="promising"><input type="checkbox" data-filter="promising" checked><span><span class="filter-count" data-count="promising"></span><strong>امیدوارکننده و نیازمند آزمون بیشتر</strong><small>شواهد بهبود دارد و بررسی تکمیلی آن ادامه دارد.</small></span></label>
+      <label class="filter-option" data-status="failed"><input type="checkbox" data-filter="failed" checked><span><span class="filter-count" data-count="failed"></span><strong>آزمایش یا نتیجهٔ ناموفق</strong><small>اجرای آزمایش یا معیار پذیرش این شاخه پاس نشده است.</small></span></label>
+      <label class="filter-option" data-status="control"><input type="checkbox" data-filter="control" checked><span><span class="filter-count" data-count="control"></span><strong>آزمایش کنترل و مقایسه</strong><small>برای اندازه‌گیری اثر یک عامل یا مقایسه با مرجع انجام شده است.</small></span></label>
+      <label class="filter-option" data-status="running"><input type="checkbox" data-filter="running" checked><span><span class="filter-count" data-count="running"></span><strong>اجرای در حال انجام</strong><small>محاسبه یا بررسی این مرحله در حال اجرا گزارش شده است.</small></span></label>
+      <label class="filter-option" data-status="pending"><input type="checkbox" data-filter="pending" checked><span><span class="filter-count" data-count="pending"></span><strong>آماده یا منتظر بررسی</strong><small>در صف، آمادهٔ شروع، یا منتظر ذخیرهٔ خروجی و بررسی علمی است.</small></span></label>
+      <label class="filter-option" data-status="untested"><input type="checkbox" data-filter="untested" checked><span><span class="filter-count" data-count="untested"></span><strong>پیشنهاد اجرا نشده</strong><small>ایده‌ای که هنوز نتیجهٔ اجرایی برایش ثبت نشده است.</small></span></label>
+    </div>
+    <label class="tree-search" for="tree-search">جست‌وجو در عنوان و توضیح آزمایش<input id="tree-search" type="search" placeholder="مثلاً ونگ، سه‌کلاسه یا اطمینان" autocomplete="off"></label>
+    <p id="filter-summary" class="muted" role="status" aria-live="polite"></p>
+  </section>
+  <div class="bar">
     <div class="graph-tools" role="group" aria-label="کنترل نمای درخت">
       <button id="jump-active" type="button" class="tool" disabled>مرحلهٔ فعالی گزارش نشده</button>
       <button id="zoom-out" type="button" class="tool" aria-label="کوچک‌نمایی">−</button>
@@ -212,6 +277,7 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
         <h2 id="graph-heading">نقشهٔ شاخه‌ها</h2>
         <p class="muted" id="graph-count" role="status" aria-live="polite"></p>
       </div>
+      <p id="graph-empty" class="graph-empty" hidden>نتیجه‌ای با این انتخاب پیدا نشد. فیلترها یا عبارت جست‌وجو را تغییر بده.</p>
       <div id="graph-viewport" tabindex="0" aria-label="نمودار درختی آزمایش‌ها" aria-describedby="graph-help">
         <div id="graph-space">
           <div id="graph-canvas">
@@ -1043,7 +1109,7 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   }
 ]
 </script>
-<script src="./tree.js?v=4" defer></script>
+<script src="./tree.js?v=5" defer></script>
 <script src="./live.js?v=parallel-monitor" defer></script>
 </body>
 </html>
