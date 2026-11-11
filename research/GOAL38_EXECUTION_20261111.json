@@ -1,7 +1,7 @@
 {
   "schema": "goal38_full_corpus_prototype_execution_v1",
   "status": "active_unachieved",
-  "updated_at": "2026-11-11T11:25:00.237754+00:00",
+  "updated_at": "2026-11-11T11:31:50.708758+00:00",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v38.json",
     "sha256": "65483e750ad75f3c950d9b8b7446432a82fd866989b9e302aecf4b6c449273d7"
@@ -76,9 +76,10 @@
     {
       "task": "3class",
       "status": "verified",
-      "stage": "حد خوش‌بینانهٔ انتخاب با زمان ثابت در ۱۵ گروه TRAIN تأیید شد",
-      "attempts_complete": 1,
-      "measured_at": "2026-11-11T11:25:00.237754+00:00"
+      "stage": "خوانش تاریخچهٔ نرخ‌ها در سه بخش TRAIN بررسی شد؛ مرجع محفوظ ماند",
+      "attempts_complete": 2,
+      "measured_at": "2026-11-11T11:31:50.708758+00:00",
+      "charged_process_seconds": 2.625
     },
     {
       "task": "4class",
@@ -1148,6 +1149,121 @@
     "held_outcomes_read": false,
     "new_native_paths": 0,
     "new_fits": 0,
-    "decision": "Advance one shared causal pre-dwell readout screen on original inner TRAIN groups. Keep exact decision ticks and omissions. No model selection or held access from the aggregate witness."
+    "decision": "Advance one shared causal pre-dwell readout screen on original inner TRAIN groups. Keep exact decision ticks and omissions. No model selection or held access from the aggregate witness.",
+    "shared_readout_followup": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_pre_dwell_readout_02.json",
+      "sha256": "841520ea491b506e7d1620f0dc3eb7316e5f4ae5f1976a2581dcd7142586c147"
+    }
+  },
+  "K3_pre_dwell_readout_ownTRAIN": {
+    "status": "closed_original_choice_guards_not_passed",
+    "context": "source_0",
+    "original_registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_pre_dwell_readout_registration_01.json",
+      "sha256": "38869645ccefd311b51c5b4f7d18c09766d9f85055f11a3540b9c7893f68b785"
+    },
+    "original_source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_goal38_k3_pre_dwell_readout.py",
+      "sha256": "7ad37cf7456a6fbc79587f21d9a27acd6c3edc495c6664bfb1e84bfd89cf12f7"
+    },
+    "technical_repair_source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\replay_goal38_k3_pre_dwell_readout.py",
+      "sha256": "0e5aa7b9b0dff2d88fda29142d6194c897de7c7f55102a0a59a5f25110aff49c"
+    },
+    "failed_attempt": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_pre_dwell_readout_01.json",
+      "sha256": "ce4339aca762164e1edae8e0fa564513547a9d0a8e4c9f49902856a03d37cb2a"
+    },
+    "technical_repair_proof": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_pre_dwell_readout_repair_execution_01.json",
+      "sha256": "9f8672f7b79f4c386a1b2befd23d95113de54efdead82a8a4969e8bdde8ec34d"
+    },
+    "result": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_pre_dwell_readout_02.json",
+      "sha256": "841520ea491b506e7d1620f0dc3eb7316e5f4ae5f1976a2581dcd7142586c147"
+    },
+    "paths": 420,
+    "human_observations_represented": 8400,
+    "inner_source_validation_paths": [
+      150,
+      135,
+      135
+    ],
+    "all_six_fits_numerically_valid": true,
+    "independent_15_cell_metric_replay": true,
+    "metrics": {
+      "winner_only": {
+        "choice_jsd": 0.025979044979464204,
+        "accuracy_mae": 0.14824254162357706,
+        "max_response_bias": 0.029474082334710428,
+        "fractional_target_Brier": 0.17989019760649844
+      },
+      "pre_dwell": {
+        "choice_jsd": 0.025703888248157426,
+        "accuracy_mae": 0.14579334943910308,
+        "max_response_bias": 0.03291572034202963,
+        "fractional_target_Brier": 0.17930385819419095
+      },
+      "original": {
+        "choice_jsd": 0.025354265899384373,
+        "accuracy_mae": 0.12130952380952359,
+        "max_response_bias": 0.03630952380952381,
+        "fractional_target_Brier": 0.5173095238095238
+      }
+    },
+    "prior_dwell_controls": {
+      "original": {
+        "choice_jsd": 0.025354265899384373,
+        "accuracy_mae": 0.12130952380952359,
+        "max_response_bias": 0.03630952380952381,
+        "fractional_target_Brier": 0.5173095238095238
+      },
+      "uniform_eligible": {
+        "choice_jsd": 0.05334625722961509,
+        "accuracy_mae": 0.2374206349206349,
+        "max_response_bias": 0.0330555555555555,
+        "fractional_target_Brier": 0.21746825396825403
+      },
+      "fitted_eligible": {
+        "choice_jsd": 0.021069401391010913,
+        "accuracy_mae": 0.1259285428879363,
+        "max_response_bias": 0.03712588924146562,
+        "fractional_target_Brier": 0.16509535773443937
+      }
+    },
+    "guards": {
+      "choice_margin": false,
+      "accuracy_margin": false,
+      "choice_improves_all_prior": false,
+      "accuracy_improves_all_prior": false,
+      "pooled_bias_no_worse": true,
+      "easy_MAE_no_worse": false,
+      "cow92_dog_improves": true,
+      "original_ties_and_timeouts_preserved": true
+    },
+    "easy_MAE": {
+      "winner_only": 0.23596873400116025,
+      "pre_dwell": 0.23127597170038997,
+      "original": 0.07172619047619046
+    },
+    "cow92_dog": {
+      "human": 0.2910714285714286,
+      "saved_dwell": 0.21472514323394604,
+      "winner_only": 0.23080205802944245,
+      "pre_dwell": 0.22220948693607856,
+      "original": 0.10714285714285714
+    },
+    "actual_charges": {
+      "initial_registration_process_seconds": 0.015625,
+      "failed_attempt_process_seconds": 1.25,
+      "failed_attempt_wall_seconds": 1.2552323000272736,
+      "repair_registration_process_seconds": 0.0,
+      "successful_repair_process_seconds": 1.359375,
+      "successful_repair_wall_seconds": 1.3703950000926852
+    },
+    "held_outcomes_read": false,
+    "new_native_paths": 0,
+    "model_promoted": false,
+    "decision": "Close this shared two-parameter fixed-clock rule. Keep the aggregate feasibility result and preserved best. Next prioritize a label-free native variability canary with exact replay and nominal controls, after storage forecasting."
   }
 }
