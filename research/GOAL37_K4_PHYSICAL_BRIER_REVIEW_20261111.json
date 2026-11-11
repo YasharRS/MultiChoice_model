@@ -1,0 +1,102 @@
+{
+  "schema": "goal37_k4_physical_brier_review_seal_v1",
+  "status": "verified_one_context_human_arm_improved_visual_weight_failed",
+  "recorded_at": "2026-11-11T04:27:09.784406+00:00",
+  "prior_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K4_SENSORY_COMPOSITION_RESULT_20261111.json",
+    "sha256": "41a7a87f3274b1fa272d8a65521c346cffffc844a5cd53cbcd7b6c1fe3435924"
+  },
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_physical_brier_GN_registration_01.json",
+    "sha256": "de21a94046268598de645ee8eb25fa3e4f0720e87e9d05e7e66314b33318789f"
+  },
+  "result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_physical_brier_GN_01\\comparison.json",
+    "sha256": "0a9a20fbb4727e48763f292432cfd0dfe7ddcac3e48d41b7529fff15bb252f3c"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_physical_brier_GN_independent_01.json",
+    "sha256": "b2063bdf483199622518f37716d78e8d73dec8c61fed07bea3743cfd8a3a63f1"
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\fit_goal37_k4_physical_brier.py",
+    "sha256": "42b04255ba0698189e1cb48002d66fca36706fdd00b1b157f13538bbc84b51bc"
+  },
+  "reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\review_K4_physical_brier_GN_01.py",
+    "sha256": "fbffe936bd338ab9a08f69725039ea229ad95e84f2955af1de8ba13de98d78ab"
+  },
+  "inner_grouped_folds": 3,
+  "accepted_steps": 6,
+  "summary": {
+    "visual_prior": {
+      "choice_jsd": 0.04269549664546357,
+      "accuracy_mae": 0.08720803191993814,
+      "argmax_balanced_accuracy": 0.945,
+      "recall": [
+        0.9214814814814815,
+        0.9377777777777778,
+        0.9496296296296296,
+        0.9711111111111111
+      ],
+      "human_CE": 1.4219167352135589,
+      "human_Brier": 0.11183290908732114,
+      "maximum_step_probability": 0.04189142750443454,
+      "zero_integrated_paths": 0
+    },
+    "by_lambda": {
+      "0.0": {
+        "choice_jsd": 0.040589162056220325,
+        "accuracy_mae": 0.08216222569327421,
+        "argmax_balanced_accuracy": 0.9448148148148149,
+        "recall": [
+          0.9503703703703704,
+          0.9162962962962964,
+          0.9562962962962963,
+          0.9562962962962964
+        ],
+        "human_CE": 0.998668736212828,
+        "human_Brier": 0.09925586748023874,
+        "maximum_step_probability": 0.04598892259469625,
+        "zero_integrated_paths": 0
+      },
+      "0.25": {
+        "choice_jsd": 0.04295357546961303,
+        "accuracy_mae": 0.08096962136443409,
+        "argmax_balanced_accuracy": 0.9400000000000001,
+        "recall": [
+          0.9362962962962964,
+          0.9377777777777777,
+          0.9562962962962963,
+          0.9296296296296297
+        ],
+        "human_CE": 1.1227279274681659,
+        "human_Brier": 0.10360983419592089,
+        "maximum_step_probability": 0.04122153847816548,
+        "zero_integrated_paths": 0
+      }
+    },
+    "guards": {
+      "all_six_steps_accepted": true,
+      "lambda0_passes_original_visual_guards": true,
+      "dual_passes_original_visual_guards": false,
+      "dual_improves_matched_lambda0_choices": false,
+      "dual_validation_CE_nonworse_than_both": false
+    },
+    "dual_supervision_screen_passed": false
+  },
+  "clean_visual_TRAIN_images": 1496,
+  "noisy_human_ownTRAIN_images": 560,
+  "ownTRAIN_observations": 11200,
+  "charge_process_seconds": {
+    "registration": 0.328125,
+    "producer": 1.5625,
+    "review": 1.3125
+  },
+  "next": "Test clean visual Brier as an explicit nonworsening constraint on one human Brier step, since lambda0 worsened clean visual Brier in all three groups and lambda.25 weakened human validation.",
+  "outer_held_read": false,
+  "new_native_paths": 0,
+  "protected_best_retained": true,
+  "human_fit_accepted": false,
+  "goal_complete": false
+}

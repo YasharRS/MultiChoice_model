@@ -238,3 +238,10 @@ python -B -m tools.screen_goal37_k3_input_delay_bound --register NEW_DELAY_PLAN.
 python -B -m tools.screen_goal37_k3_input_delay_bound --plan NEW_DELAY_PLAN.json --plan-sha256 DELAY_PLAN_SHA256 --output NEW_DELAY_RESULT.json
 
 برای هر گزینه بیشترین برتری ممکن در بازهٔ تأخیر صفر تا ۱۰۰ میلی‌ثانیه حساب می‌شود. این کران به هر تصویر و گزینه اجازهٔ تأخیر جداگانه می‌دهد. محاسبه از همان ۴۲۰ ورودی TRAIN و دو پیشوند ۳۰۰ و ۱۰۰۰ میلی‌ثانیه استفاده می‌کند و فقط رتبهٔ ورودی را گزارش می‌دهد.
+
+۲۰. یک گام برازش وزن اتصال چهارکلاسه با خطای بریر
+
+python -B -m tools.fit_goal37_k4_physical_brier register --registration NEW_BRIER_PLAN.json --output NEW_BRIER_RUN
+python -B -m tools.fit_goal37_k4_physical_brier run --registration NEW_BRIER_PLAN.json --registration-sha256 BRIER_PLAN_SHA256
+
+نسبت شواهد غیرمنفی در تابع هزینهٔ TRAIN وارد می‌شود. گام برآوردشده فقط در صورت کاهش خطای واقعیِ TRAIN و معتبر بودن نرخ‌ها پذیرفته می‌شود. سه بخش داخلی، هدف رفتاری و ترکیب آن با برچسب دیداریِ تمیز را جدا بررسی می‌کنند. ورودی حسی برای اجرای بعدی همچنان شواهد خام خواهد بود.
