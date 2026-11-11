@@ -1,6 +1,6 @@
 {
   "schema": "goal38_descriptive_prototype_resumption_v1",
-  "status": "active_paired_native_TRAIN_pilots",
+  "status": "paused_for_user_review_after_current_pilots",
   "recorded_at": "2026-11-11T16:21:37.507739+00:00",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261111_v38.json",
@@ -424,7 +424,7 @@
     }
   },
   "failure_directed_native_pilots": {
-    "status": "all_six_exact_v1_started_worker_bootstrap",
+    "status": "all_six_preserved_and_paired_TRAIN_review_complete",
     "scope": "original source_0 ownTRAIN only, separate task hypotheses with the full circuit",
     "k3": {
       "rehearsal": {
@@ -508,7 +508,7 @@
       "sha256": "0ee773d4a401cea490c857e9f1fd90d5def9e1b21586009c2fe7690b6192b4d0"
     },
     "review": {
-      "status": "prospectively_locked_waiting_for_terminal_preservation",
+      "status": "completed_pause_for_user_review",
       "common_observer_registration": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\failure_directed_paired_ownTRAIN_registration_02.json",
         "sha256": "eacf943f1a24e8b84c614ed139111ad55759b39feb246c393f77fc60f5d9576c"
@@ -526,12 +526,16 @@
         "sha256": "403cbec0b69a74e2b0f73624ff28452c9185796a6bf1a8b13bd13e2ed5797a3f"
       },
       "restriction": "Finish this paired pilot review only. Goal remains paused pending user review.",
-      "new_native_outcomes_scored": false,
+      "new_native_outcomes_scored": true,
       "prior_common_observer_registration": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\failure_directed_paired_ownTRAIN_registration_01.json",
         "sha256": "1f70e16403e4d924cecfc7ae73eadabbadcf862a4b57814f28ed6e51d4828789"
       },
-      "pre_outcome_change": "Isolate observer RuntimeError or FloatingPointError per arm; preserve observed choices and null failed continuous metrics. No endpoints, gates, budgets or data membership changed."
+      "pre_outcome_change": "Isolate observer RuntimeError or FloatingPointError per arm; preserve observed choices and null failed continuous metrics. No endpoints, gates, budgets or data membership changed.",
+      "completion": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\failure_directed_paired_review_01\\review.json",
+        "sha256": "322b6a8d854f2a577563682628d84c408dffbeea0da7f25f3c277045c07ff3ea"
+      }
     }
   }
 }
