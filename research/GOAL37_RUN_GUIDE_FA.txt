@@ -260,3 +260,17 @@ python -B -m tools.fit_goal37_k4_constrained_brier register --registration NEW_C
 python -B -m tools.fit_goal37_k4_constrained_brier run --registration NEW_CONSTRAINED_PLAN.json --registration-sha256 CONSTRAINED_PLAN_SHA256
 
 هر گام ابتدا خطای رفتاری را در تقریب محلی کم می‌کند و باید قید کیفیت دیداری را بگذراند. خطای واقعی رفتار، خطای برچسب‌های تمیز و نرخ‌های ورودی دوباره در مدل غیرخطی محاسبه می‌شوند. در این مرحله سه بخش داخلی source_0 بررسی شدند. قاعده برای بخش‌های دیگر ثابت است.
+
+۲۳. گسترش غربال اتصال چهارکلاسه به پنج بخش منبع
+
+python -B -m tools.extend_goal37_k4_constrained_brier register --registration NEW_EXTENSION_PLAN.json --output NEW_EXTENSION_RUN --source0-review SOURCE0_SEAL.json --source0-review-sha256 SOURCE0_SEAL_SHA256
+python -B -m tools.extend_goal37_k4_constrained_brier run --registration NEW_EXTENSION_PLAN.json --registration-sha256 EXTENSION_PLAN_SHA256
+
+نتیجهٔ تأییدشدهٔ بخش اول دوباره اجرا نمی‌شود. سه گام داخلی برای هر یک از چهار بخش دیگر با همان قاعده ثبت و بررسی می‌شوند. این امتیازها از شواهد اتصال و پاسخ‌های انسانی TRAIN به دست می‌آیند.
+
+۲۴. بازبرازش ثابت اتصال چهارکلاسه در TRAIN هر بخش منبع
+
+python -B -m tools.refit_goal37_k4_constrained_brier register --registration NEW_REFIT_PLAN.json --output NEW_REFIT_RUN
+python -B -m tools.refit_goal37_k4_constrained_brier run --registration NEW_REFIT_PLAN.json --registration-sha256 REFIT_PLAN_SHA256
+
+بازبرازش پس از تأیید مستقل غربال و فقط با وزن مرجع و نیم‌گام ثبت‌شده انجام می‌شود. پنج وزن مستقل به بخش‌های منبع اصلی تعلق دارند. ارزیابی ونگ به بازبینی مستقل بازبرازش و آزمون‌های فنی خود نیاز دارد.

@@ -1,0 +1,77 @@
+{
+  "schema": "goal37_k4_constrained_source_extension_seal_v1",
+  "recorded_at": "2026-11-11T04:46:04.087000+00:00",
+  "status": "independently_verified_five_source_TRAIN_CPU_gate_passed",
+  "initial_source0_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K4_CONSTRAINED_BRIER_REVIEW_20261111.json",
+    "sha256": "f1d90a886c1d2ada8141173319a036a11d08fdb30dacbae45434b26cc3e48ca4"
+  },
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_physical_brier_constrained_source_extension_registration_01.json",
+    "sha256": "8bf03cd28692d948b2bc360c81df767eea73c6dc94288a6112a48f9feea6357e"
+  },
+  "result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_physical_brier_constrained_source_extension_01\\comparison.json",
+    "sha256": "bcbd31170cea845856900598841b8d7fdea2db260f55ae936ad06548e38bd169"
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_physical_brier_constrained_source_extension_independent_01.json",
+    "sha256": "121a2eb561de451d98d8f073d5c0b4f98d663628a27871c8cced351fb4b92df0"
+  },
+  "producer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\extend_goal37_k4_constrained_brier.py",
+    "sha256": "b3c40ee820e589fcf0b0c4904518fc09b7ab2978b6f9c1557d953fe629d884a5"
+  },
+  "independent_reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\review_K4_constrained_source_extension_01.py",
+    "sha256": "983f6e86a506696b5ddcd886cd2643f87df167c5e28e03333749a8afd510ec5b"
+  },
+  "qualified_contexts": [
+    "source_0",
+    "source_1",
+    "source_2",
+    "source_3",
+    "source_4"
+  ],
+  "qualified_source_count": 5,
+  "required_source_count": 3,
+  "replayed_new_inner_attempts": 12,
+  "mean_inner_diagnostics": {
+    "visual_prior": {
+      "choice_jsd": 0.038228145694402825,
+      "accuracy_mae": 0.0809664447211231,
+      "human_CE": 1.349903611456236,
+      "maximum_absolute_response_frequency_error": 0.06607020679490545
+    },
+    "candidate": {
+      "choice_jsd": 0.03620081151212996,
+      "accuracy_mae": 0.07603516898915977,
+      "human_CE": 1.1468614921286113,
+      "maximum_absolute_response_frequency_error": 0.06227381243626856
+    }
+  },
+  "figure": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_constrained_connector_CPU_screen_5_contexts.png",
+    "sha256": "d2a371522946f09c9989832c8df238c646223cfeb228e2093d8e738cca2fe5f8"
+  },
+  "prior_costs": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_physical_brier_constrained_independent_01.json",
+      "sha256": "bafca71c07d39a24b552cf04696e8a2b891ff56dd710cc489381c64f0536194e"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_K3_LINEAR_EVENT_TERMINAL_20261111.json",
+      "sha256": "b4e59ab0dccc89f8476bafd102a20da6ac90b072faede5b86edfed9cf81646d8"
+    }
+  ],
+  "producer_process_seconds": 13.71875,
+  "independent_review_process_seconds": 2.640625,
+  "raw_human_rows_opened": false,
+  "held_human_outcomes_read": false,
+  "final_refit_in_this_stage": false,
+  "new_native_paths": 0,
+  "native_qualified": false,
+  "human_fit_accepted": false,
+  "goal_complete": false,
+  "disposition": "Refit the locked procedure independently in each ownTRAIN context and prepare a paired protected-reference native test."
+}
