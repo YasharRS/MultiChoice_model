@@ -60,6 +60,29 @@ def _tree_status(status):
     return "pending"
 
 
+def _fresh_read(checked_at, stamp):
+    try:
+        checked = datetime.fromisoformat(str(checked_at).replace("Z", "+00:00"))
+        current = stamp if isinstance(stamp, datetime) else datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+        return checked.tzinfo is not None and current.tzinfo is not None and 0 <= (current - checked).total_seconds() <= 90
+    except (ValueError, TypeError, OverflowError):
+        return False
+
+
+def age_activity(tree, stamp, *, unavailable=False):
+    """Expire execution markers independently of stored research achievements."""
+    active = []
+    for branch in tree.get("branches", []):
+        for leaf in branch.get("leaves", []):
+            activity = leaf.get("activity", {})
+            if activity.get("state") == "running":
+                if unavailable or not _fresh_read(activity.get("checked_at"), stamp):
+                    activity["state"] = "unconfirmed"
+                else:
+                    active.append(leaf["id"])
+    tree.setdefault("current", {}).update(active_ids=active, active_count=len(active))
+
+
 def _next(status, backup_complete=False):
     if status == "COMPLETE":
         if backup_complete:
@@ -182,6 +205,7 @@ class ResearchTreeTracker:
         semantic = deepcopy(old)
         order = list(previous.get("order", []))
         changed_jobs, changed_reviews, observed, read_errors = [], [], [], 0
+        observations = {}
         for account in snapshot.get("accounts", []):
             if not isinstance(account, dict):
                 continue
@@ -197,6 +221,7 @@ class ResearchTreeTracker:
                         or type(version) is not int or version < 1):
                     continue
                 identity = ref + "@" + str(version)
+                observations[identity] = dict(status=status, checked_at=row.get("checked_at"))
                 if status in _READ_ERRORS:
                     read_errors += 1
                     if identity in semantic["jobs"]:
@@ -294,6 +319,15 @@ class ResearchTreeTracker:
                       current=dict(title=current_title, status=status,
                                    note=f"بسته‌های کامل: {completed}/{total} · در حال اجرا: {active} · در انتظار: {pending} · نیازمند بررسی خطا: {failed} · {next_step}"),
                       read_errors=read_errors)
+        for leaf in leaves:
+            job = semantic["jobs"][leaf["id"]]
+            observation = observations.get(leaf["id"], {})
+            confirmed = observation.get("status") in _RUNNING
+            leaf["activity"] = dict(state="running" if confirmed else "unconfirmed" if job["status"] in _RUNNING else "inactive",
+                phase=_PHASES.get(job["phase"], job["phase"]) or "اجرای محاسبه",
+                checked_at=observation.get("checked_at"))
+        monitor = snapshot.get("monitor") or {}
+        age_activity(result, stamp, unavailable=bool(snapshot.get("error") or monitor.get("state") in {"error", "stale"}))
         self._state = state
         try:
             self._save(state)

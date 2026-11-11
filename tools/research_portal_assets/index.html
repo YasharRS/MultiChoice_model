@@ -32,6 +32,8 @@ h2 { font-size: 1.05rem; }
 .tree-current h2 { color: #254c77; }
 .tree-current p { margin-top: 5px; }
 .tree-current a { color: var(--blue); }
+.tree-active-locations { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 7px; }
+.tree-active-locations button { text-align: start; color: #07535b; border-color: #087b85; background: #e3f6f7; }
 .tree-current .tree-feed-error { color: #8b3728; background: #fff3e8; border-radius: 6px; padding: 6px 9px; }
 .tree-current .tree-feed-error[hidden] { display: none; }
 .tree-step-list { display: grid; gap: 6px; margin-bottom: 0; padding-inline-start: 24px; font-size: .87rem; }
@@ -92,6 +94,17 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   border-radius: 4px; flex: 0 0 auto; text-align: center; font-weight: 700;
 }
 .node-label { min-width: 0; overflow-wrap: anywhere; flex: 1 1 auto; }
+.node-copy { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 3px; }
+.node-leaf .node-label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; }
+.node-activity { font-size: 10px; font-weight: 400; color: #07535b; line-height: 1.15;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.node-active-dot { width: 8px; height: 8px; border-radius: 50%; background: #087b85; flex: 0 0 auto; }
+.node.is-executing { border: 2px solid #087b85; box-shadow: 0 0 0 3px #087b8526; }
+.node.is-executing[aria-pressed="true"] { outline: 2px solid var(--blue); outline-offset: 3px; }
+#graph-edges .is-executing { stroke: #087b85; stroke-width: 3; stroke-dasharray: 6 4; }
+.node.is-executing .node-active-dot { animation: research-active 1.8s ease-in-out infinite; }
+@keyframes research-active { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .node.is-executing .node-active-dot { animation: none; } }
 .node-count { font-size: .71em; color: #465e78; flex: 0 0 auto; }
 .node-leaf { background: var(--fill); border-color: var(--category); border-inline-start-width: 4px; color: var(--category-ink); font-weight: 700; }
 .detail {
@@ -164,6 +177,7 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
     <span id="tree-current-status" class="detail-status" hidden></span>
     <p id="tree-current-title">در انتظار دریافت وضعیت جاری پژوهش</p>
     <p id="tree-current-note" class="muted">وضعیت اجرا و نتیجهٔ بررسی علمی جداگانه ثبت می‌شوند؛ بهترین‌های محفوظ با پایان یک اجرا تغییر نمی‌کنند.</p>
+    <div id="tree-active-locations" class="tree-active-locations" aria-label="محل مرحله‌های در حال بررسی"></div>
     <p id="tree-update-times" class="muted">آخرین تغییر مؤثر و زمان خواندن پس از اتصال نمایش داده می‌شوند.</p>
     <p id="tree-feed-error" class="tree-feed-error" role="status" aria-live="polite" hidden></p>
     <p><a href="/?view=live">مشاهدهٔ جزئیات اجراهای زنده</a></p>
@@ -184,6 +198,7 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
       <button type="button" class="filter" data-filter="untested" aria-pressed="false"><i class="dot" aria-hidden="true"></i>آزموده‌نشده</button>
     </div>
     <div class="graph-tools" role="group" aria-label="کنترل نمای درخت">
+      <button id="jump-active" type="button" class="tool" disabled>مرحلهٔ فعالی گزارش نشده</button>
       <button id="zoom-out" type="button" class="tool" aria-label="کوچک‌نمایی">−</button>
       <span id="zoom-value" class="zoom muted" aria-live="polite">۱۰۰٪</span>
       <button id="zoom-in" type="button" class="tool" aria-label="بزرگ‌نمایی">+</button>

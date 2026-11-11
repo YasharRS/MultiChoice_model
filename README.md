@@ -98,6 +98,10 @@ review records. The last meaningful change is separate from the last read.
 The bounded journal survives service restarts in
 `../work/kaggle_live_portal/research_tree_state.json`; its times record when a
 change was observed. Runtime completion never changes a protected best result.
+Fresh running/compiling observations also mark the exact node and its ancestor
+path, with the current phase and a jump-to-active control. Parallel jobs have
+separate markers. Failed, missing or older-than-90-second reads remove execution
+markers while preserving research history.
 New research workflows must expose their producing records to this reader; see
 `AGENTS.md` for the ongoing research-update requirement.
 

@@ -28,6 +28,8 @@
     const updateTimes = get("tree-update-times");
     const feedBanner = get("tree-feed-error");
     const recentSteps = get("tree-recent-steps");
+    const activeLocations = get("tree-active-locations");
+    const jumpActive = get("jump-active");
     if (!source || !treePanel || !viewport || !space || !canvas || !edges || !nodes || !detail) return;
 
     const branches = JSON.parse(source.textContent);
@@ -66,6 +68,9 @@
     let lastMonitor = {};
     let feedError = "";
     let stepsSignature = "";
+    let executing = new Set();
+    let executionSignature = "";
+    let activeCursor = 0;
     const treeClock = new Intl.DateTimeFormat("fa-IR", {
         month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Tehran",
     });
@@ -91,12 +96,12 @@
         return Number.isFinite(parsed) ? treeClock.format(parsed) + " تهران" : "هنوز ثبت نشده";
     }
 
-    function updateFeedHealth() {
+    function updateFeedHealth(repaint = true) {
         if (!feedBanner) return;
         if (!lastTreeState) {
             feedBanner.textContent = feedError;
             feedBanner.hidden = !feedError;
-            return;
+            return updateActiveLocations(repaint);
         }
         const checked = Date.parse(lastTreeState.checked_at);
         const age = (Date.now() - checked) / 1000;
@@ -112,6 +117,74 @@
             + "خواندن بخشی از شواهد پژوهش ناموفق بود؛ اطلاعات قبلی تا خواندن موفق بعدی حفظ شده است.";
         feedBanner.textContent = warning;
         feedBanner.hidden = !warning;
+        return updateActiveLocations(repaint);
+    }
+
+    function updateActiveLocations(repaint = true) {
+        const checked = Date.parse(lastTreeState?.checked_at);
+        const age = (Date.now() - checked) / 1000;
+        const healthy = !feedError && !["error", "stale"].includes(lastMonitor.state)
+            && Number.isFinite(age) && age >= 0 && age <= 90;
+        const active = [];
+        if (healthy) branches.forEach((branch, branchIndex) => {
+            branch.leaves.forEach((leaf, leafIndex) => {
+                const activity = leaf.activity;
+                const readAge = (Date.now() - Date.parse(activity?.checked_at)) / 1000;
+                if (activity?.state === "running" && readAge >= 0 && readAge <= 90)
+                    active.push({id: leaf.id, title: leaf.title, phase: activity.phase, branchIndex, leafIndex});
+            });
+        });
+        const signature = JSON.stringify({healthy, active});
+        if (signature === executionSignature) return false;
+        executionSignature = signature;
+        executing = new Set(active.map((entry) => entry.id));
+        if (jumpActive) {
+            jumpActive.disabled = !active.length;
+            jumpActive.textContent = active.length ? "رفتن به مرحلهٔ فعال (" + fa.format(active.length) + ")" : "مرحلهٔ فعالی گزارش نشده";
+        }
+        if (activeLocations) {
+            activeLocations.replaceChildren();
+            for (const entry of active) {
+                const button = addText(activeLocations, "button", "در حال بررسی · " + entry.title + " · " + entry.phase, "tool");
+                button.type = "button";
+                button.dataset.activeId = entry.id;
+            }
+            if (!active.length) addText(activeLocations, "p", healthy
+                ? "اکنون اجرای فعالی با وضعیت تازه گزارش نشده است."
+                : "محل اجرای فعال پس از دریافت وضعیت تازه مشخص می‌شود.", "muted");
+        }
+        if (repaint) {
+            const position = {left: viewport.scrollLeft, top: viewport.scrollTop};
+            render();
+            viewport.scrollLeft = position.left;
+            viewport.scrollTop = position.top;
+        }
+        return true;
+    }
+
+    function revealActive(identity) {
+        updateFeedHealth();
+        const choices = branches.flatMap((branch, branchIndex) => branch.leaves
+            .map((leaf, leafIndex) => ({leaf, branchIndex, leafIndex})).filter(({leaf}) => executing.has(leaf.id)));
+        if (!choices.length) return;
+        const target = identity ? choices.find(({leaf}) => leaf.id === identity) : choices[activeCursor++ % choices.length];
+        if (!target) return;
+        treeTouched = true;
+        if (filter !== "all" && target.leaf.status !== filter) {
+            filter = "all";
+            filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === "all")));
+        }
+        open.add(target.branchIndex);
+        selected = {branch: target.branchIndex, leaf: target.leafIndex};
+        render();
+        const key = "leaf:" + target.branchIndex + ":" + target.leafIndex;
+        const targetNode = Array.from(nodes.querySelectorAll("[data-node-key]")).find((element) => element.dataset.nodeKey === key);
+        if (targetNode) {
+            viewport.scrollLeft = targetNode.offsetLeft * scale - (viewport.clientWidth - targetNode.offsetWidth * scale) / 2;
+            viewport.scrollTop = targetNode.offsetTop * scale - (viewport.clientHeight - targetNode.offsetHeight * scale) / 2;
+            viewport.scrollIntoView({block: "nearest"});
+            targetNode.focus({preventScroll: true});
+        }
     }
 
     function updateTreeState(state, monitor) {
@@ -145,6 +218,10 @@
                     status: Object.hasOwn(statuses, entry.status) && !["best", "promising"].includes(entry.status)
                         ? entry.status : "control",
                     note: publicText(entry.note), url: officialNotebookURL(entry.url),
+                    activity: entry.activity && typeof entry.activity === "object" ? {
+                        state: entry.activity.state, phase: publicText(entry.activity.phase, 200),
+                        checked_at: entry.activity.checked_at,
+                    } : null,
                 };
                 const index = branch.leaves.findIndex((leaf) => leaf.id === next.id);
                 if (index < 0) { branch.leaves.push(next); changed = true; }
@@ -204,8 +281,8 @@
                 if (step.note) addText(item, "p", publicText(step.note));
             }
         }
-        updateFeedHealth();
-        if (changed) {
+        const activityChanged = updateFeedHealth(false);
+        if (changed || activityChanged) {
             const position = {left: viewport.scrollLeft, top: viewport.scrollTop};
             render(nextFocusKey);
             viewport.scrollLeft = position.left;
@@ -230,8 +307,8 @@
         const branchX = 342;
         const leafX = 20;
         const branchHeight = 48;
-        const leafHeight = 48;
-        const leafStep = 58;
+        const leafHeight = 76;
+        const leafStep = 86;
         const margin = 20;
         const multi = groups.filter((group) => group.visible.length).length > 1;
         const heights = groups.map(({visible}) => multi
@@ -270,8 +347,8 @@
             const branch = {x: 12, y, w: width - 44, h: 48};
             y += 58;
             const leaves = visible.map(() => {
-                const leaf = {x: 12, y, w: width - 70, h: 51};
-                y += 59;
+                const leaf = {x: 12, y, w: width - 70, h: 76};
+                y += 84;
                 return leaf;
             });
             if (leaves.length) y += 6;
@@ -297,15 +374,23 @@
         button.setAttribute("aria-pressed", String(Boolean(options.selected)));
         if (kind === "branch") button.setAttribute("aria-expanded", String(Boolean(options.expanded)));
         if (options.selected) button.classList.add("is-selected");
+        if (options.executing) {
+            button.classList.add("is-executing");
+            button.setAttribute("aria-label", title + " · در حال بررسی" + (options.phase ? " · " + options.phase : ""));
+            addText(button, "span", "", "node-active-dot").setAttribute("aria-hidden", "true");
+        }
         Object.assign(button.style, {
             left: box.x + "px",
             top: box.y + "px",
             width: box.w + "px",
             height: box.h + "px",
         });
-        button.title = title;
+        button.title = title + (options.executing ? " · در حال بررسی" + (options.phase ? " · " + options.phase : "") : "");
         if (options.index !== undefined) addText(button, "span", fa.format(options.index), "node-index");
-        addText(button, "span", title, "node-label");
+        const copy = addText(button, "span", "", "node-copy");
+        addText(copy, "span", title, "node-label");
+        if (kind === "leaf" && options.executing)
+            addText(copy, "span", "در حال بررسی · " + (options.phase || "اجرای محاسبه"), "node-activity");
         if (options.count !== undefined) addText(button, "span", fa.format(options.count), "node-count");
         fragment.append(button);
     }
@@ -330,7 +415,8 @@
         }
         const path = document.createElementNS(svg, "path");
         path.setAttribute("d", command);
-        path.setAttribute("class", "edge edge-" + kind + (options.selected ? " is-selected" : ""));
+        path.setAttribute("class", "edge edge-" + kind + (options.selected ? " is-selected" : "")
+            + (options.executing ? " is-executing" : ""));
         path.setAttribute("fill", "none");
         path.setAttribute("stroke", "currentColor");
         path.setAttribute("vector-effect", "non-scaling-stroke");
@@ -394,6 +480,7 @@
             badge.dataset.status = leaf.status;
             addText(detail, "h3", leaf.title, "detail-title");
             addText(detail, "p", leaf.note, "detail-note");
+            if (executing.has(leaf.id)) addText(detail, "p", "در حال بررسی: " + leaf.activity.phase, "detail-activity");
             const notebook = officialNotebookURL(leaf.url);
             if (notebook) {
                 const link = addText(detail, "a", "مشاهدهٔ نوت‌بوک در Kaggle");
@@ -462,26 +549,30 @@
         const edgeFragment = document.createDocumentFragment();
         const activeKey = typeof focusKey === "string" ? focusKey
             : document.activeElement && document.activeElement.dataset.nodeKey;
-        node(nodeFragment, "root", "root", rootTitle, layout.root, {selected: selected.branch === undefined});
+        node(nodeFragment, "root", "root", rootTitle, layout.root, {selected: selected.branch === undefined, executing: executing.size > 0});
         let shown = 0;
         let drawn = 0;
         groups.forEach((group, index) => {
             const positions = layout.groups[index];
             const focused = selected.branch === index;
+            const branchExecuting = group.branch.leaves.some((leaf) => executing.has(leaf.id));
             shown += group.leaves.length;
             drawn += group.visible.length;
-            edge(edgeFragment, layout.root, positions.branch, "root", {narrow: layout.narrow, selected: focused});
+            edge(edgeFragment, layout.root, positions.branch, "root", {narrow: layout.narrow, selected: focused, executing: branchExecuting});
             node(nodeFragment, "branch:" + index, "branch", group.branch.title, positions.branch, {
                 index: index + 1, count: group.leaves.length, selected: focused && selected.leaf === undefined,
                 expanded: open.has(index), empty: group.leaves.length === 0,
+                executing: branchExecuting,
             });
             group.visible.forEach((leaf, i) => {
                 const active = focused && selected.leaf === leaf.index;
                 edge(edgeFragment, positions.branch, positions.leaves[i], "leaf", {
                     narrow: layout.narrow, status: leaf.status, selected: active,
+                    executing: executing.has(leaf.id),
                 });
                 node(nodeFragment, "leaf:" + index + ":" + leaf.index, "leaf", leaf.title, positions.leaves[i], {
                     status: leaf.status, selected: active,
+                    executing: executing.has(leaf.id), phase: leaf.activity?.phase,
                 });
             });
         });
@@ -536,6 +627,11 @@
 
     nodes.addEventListener("click", choose);
     detail.addEventListener("click", choose);
+    jumpActive?.addEventListener("click", () => revealActive());
+    activeLocations?.addEventListener("click", (event) => {
+        const identity = event.target.closest("[data-active-id]")?.dataset.activeId;
+        if (identity) revealActive(identity);
+    });
     fitBack.addEventListener("click", () => {
         const leaf = nodes.querySelector('[data-node-key="leaf:' + selected.branch + ':' + selected.leaf + '"]');
         const target = leaf || viewport;

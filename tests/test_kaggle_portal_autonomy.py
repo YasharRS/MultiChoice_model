@@ -177,3 +177,19 @@ def test_initial_empty_state_is_idle_and_future_cache_is_stale(monkeypatch):
     assert empty["monitor"]["state"] == "idle" and empty["monitor"]["poll_age_seconds"] is None
     _, future = serve(monkeypatch, cached_value(poll_age=-1))
     assert future["monitor"]["state"] == "stale" and gpu(future)["fresh"] is False
+
+
+def test_cached_execution_location_expires_without_losing_research_history(monkeypatch):
+    source = cached_value()
+    source["accounts"][0]["jobs"][0]["phase"] = "native_measurement"
+    source["tree_state"] = dict(revision="unchanged", changed_at=NOW.isoformat(), current={}, branches=[dict(
+        id="current-runs", leaves=[dict(id="yasharrs/automatic-monitor-test@1", status="running",
+            activity=dict(state="running", phase="native_measurement", checked_at=NOW.isoformat()))])])
+    state, first = serve(monkeypatch, source)
+    assert first["tree_state"]["current"]["active_count"] == 1
+    monkeypatch.setattr(portal, "utcnow", lambda: NOW + timedelta(seconds=91))
+    expired = state.snapshot()["tree_state"]
+    assert expired["current"]["active_count"] == 0 and expired["revision"] == "unchanged"
+    assert expired["branches"][0]["leaves"][0]["status"] == "running"
+    assert expired["branches"][0]["leaves"][0]["activity"]["state"] == "unconfirmed"
+    assert state._value["tree_state"]["branches"][0]["leaves"][0]["activity"]["state"] == "running"

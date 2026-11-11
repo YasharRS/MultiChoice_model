@@ -118,7 +118,10 @@ def test_restart_restores_revision_changed_time_last_known_jobs_and_journal(tmp_
     second = tree.ResearchTreeTracker(path).update(value)
     assert second["revision"] == first["revision"] and second["changed_at"] == first["changed_at"]
     assert second["recent_steps"] == first["recent_steps"]
-    assert second["branches"] == first["branches"]
+    assert only_leaf(second)["note"] == only_leaf(first)["note"]
+    assert only_leaf(first)["activity"]["state"] == "running"
+    assert only_leaf(second)["activity"]["state"] == "unconfirmed"
+    assert second["current"]["active_ids"] == []
     assert json.loads(path.read_text(encoding="utf-8"))["checked_at"] == value["updated_at"]
 
 
@@ -132,7 +135,9 @@ def test_read_errors_missing_jobs_and_sparse_progress_do_not_fake_progress(tmp_p
     assert second["read_errors"] == 1 and only_leaf(second)["status"] == "running"
     missing = dict(updated_at="2026-11-11T10:06:15+00:00", accounts=[], error="offline", tree_progress={})
     third = tracker.update(missing)
-    assert third["revision"] == first["revision"] and third["branches"] == first["branches"]
+    assert third["revision"] == first["revision"] and only_leaf(third)["note"] == only_leaf(first)["note"]
+    assert only_leaf(third)["activity"]["state"] == "unconfirmed"
+    assert third["current"]["active_count"] == 0
     sparse = snapshot("RUNNING", phase=None, done=None, total=None, verified=None)
     assert tracker.update(sparse)["revision"] == first["revision"]
 
@@ -232,3 +237,30 @@ def test_digest_matching_malformed_nested_cache_is_discarded_safely(tmp_path):
     path.write_text(json.dumps(cache), encoding="utf-8")
     value = tree.ResearchTreeTracker(path).update(dict(updated_at="later", accounts=[]))
     assert value["recent_steps"] == [] and value["branches"][0]["leaves"] == []
+
+
+@pytest.mark.parametrize("status,age,expected", [("RUNNING", 0, True), ("COMPILING", 90, True),
+    ("RUNNING", 91, False), ("RUNNING", -1, False), ("COMPLETE", 0, False), ("QUEUED", 0, False)])
+def test_active_location_requires_a_recent_exact_running_observation(tmp_path, status, age, expected):
+    from datetime import datetime, timedelta
+    value = snapshot(status, phase="parallel_gpu_validation_and_compile")
+    job = value["accounts"][0]["jobs"][0]
+    job["checked_at"] = (datetime.fromisoformat(value["updated_at"]) - timedelta(seconds=age)).isoformat()
+    result = tree.ResearchTreeTracker(tmp_path / "tree.json").update(value)
+    assert (only_leaf(result)["activity"]["state"] == "running") is expected
+    assert result["current"]["active_count"] == int(expected)
+    assert only_leaf(result)["activity"]["phase"] == "کامپایل و کنترل GPU"
+
+
+def test_parallel_active_locations_follow_each_version_and_clear_after_completion(tmp_path):
+    tracker = tree.ResearchTreeTracker(tmp_path / "tree.json")
+    value = snapshot("RUNNING", phase="measuring")
+    second_job = deepcopy(value["accounts"][0]["jobs"][0])
+    second_job.update(ref="account/other", version=2)
+    value["accounts"][0]["jobs"].append(second_job)
+    first = tracker.update(value)
+    assert first["current"]["active_ids"] == ["account/run@1", "account/other@2"]
+    value["accounts"][0]["jobs"][0]["status"] = "COMPLETE"
+    second = tracker.update(value)
+    assert second["current"]["active_ids"] == ["account/other@2"]
+    assert only_leaf(second)["activity"]["state"] == "inactive"

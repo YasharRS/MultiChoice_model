@@ -854,6 +854,9 @@ class PortalState:
                 gpu.update(age_seconds=age, fresh=bool(gpu.get("fresh") and job.get("status") == "RUNNING"
                     and health not in {"error", "stale"} and not stale and api_current
                     and age is not None and 0 <= age <= 90))
+        if isinstance(value.get("tree_state"), dict):
+            from tools.research_tree_state import age_activity
+            age_activity(value["tree_state"], stamp, unavailable=bool(value["error"] or stale or health in {"error", "stale"}))
         return value
 
     def request_refresh(self):
