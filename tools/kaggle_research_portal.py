@@ -27,6 +27,16 @@ ASSETS = frozenset({
     "3class_best_fit_by_class.svg", "4class_best_fit_by_class.svg",
 })
 PROFILES = {account: "personal" if account == "yasharrshahir" else account for account in ACCOUNTS}
+COMPOSITION_PHASES = {
+    "private_source_upload": "چهارکلاسه · آماده‌سازی ورودی خصوصی",
+    "submitting_once": "چهارکلاسه · ارسال دو پایلوت به کگل",
+    "monitoring_exact_versions": "چهارکلاسه · پیگیری دو نسخهٔ دقیق",
+    "native_bank_verified": "چهارکلاسه · خروجی مدار تأیید شد",
+    "technical_failure_preserved": "چهارکلاسه · خطای اجرا ثبت و حفظ شد",
+    "needs_cause_review": "چهارکلاسه · نیاز به بررسی خطا",
+    "storage_required_before_submission": "چهارکلاسه · فضای دریافت کافی نیست",
+    "observation_watchdog_preserved_remote_work": "چهارکلاسه · بازبینی وضعیت اجرا لازم است",
+}
 
 
 def utcnow():
@@ -95,7 +105,8 @@ def public_snapshot(value, quotas, cli_statuses, now=None):
         logs = row.get("all_lines") or row.get("lines") or []
         job = dict(id=_text(row.get("job"), 160), ref=ref, version=version,
                    status=status, checked_at=_stamp(row.get("checked_at")),
-                   source="Kaggle CLI + exact-version API", url="https://www.kaggle.com/code/" + ref if ref and version else None,
+                   source="Kaggle CLI + exact-version API" if version else "local preparation",
+                   url="https://www.kaggle.com/code/" + ref if ref and version else None,
                    phase=_text(row.get("progress", {}).get("phase")),
                    stage=_text(row.get("stage_line") or row.get("role"), 850),
                    batches=batches, gpu=dict(fresh=fresh, age_seconds=age,
@@ -131,18 +142,25 @@ class SnapshotReader:
 
         execution = dashboard.read_json(self.root / "research/GOAL37_EXECUTION_20261111.json")
         goal37 = execution.get("schema") == "goal37_reproducible_fitting_execution_v1"
-        native = execution.get("native_preparation") if goal37 else None
+        native = (execution.get("sensory_composition_native_preparation")
+                  or execution.get("native_preparation")) if goal37 else None
         keywords = {}
+        composition_state = None
         if native:
             path = Path(native["path"]).resolve()
             if not path.is_relative_to(self.root.parent / "work") or dashboard.read_json(path).get("schema") not in (
-                    "goal37_temporal_offline_preparation_v1", "goal37_recurrence_offline_preparation_v1"):
+                    "goal37_temporal_offline_preparation_v1", "goal37_recurrence_offline_preparation_v1",
+                    "goal37_sensory_composition_offline_preparation_v1"):
                 raise ValueError("Registered Goal37 portal preparation differs")
             from tools.protected_kinetic_api import sha
             prep = dashboard.read_json(path)
             if sha(path) != native["sha256"] or sha(prep["jobs_manifest"]["path"]) != prep["jobs_manifest"]["sha256"]:
                 raise ValueError("Goal37 portal manifest binding changed")
             keywords = dict(jobs_path=prep["jobs_manifest"]["path"], state_path=prep["state"]["path"])
+            if prep["schema"] == "goal37_sensory_composition_offline_preparation_v1":
+                composition_state = Path(prep["state"]["path"]).resolve()
+                if not composition_state.is_relative_to(self.root.parent / "work"):
+                    raise ValueError("Composition deployment escaped project work")
         value = watch_research.dashboard_context(
             watch_research.snapshot(self.round_id, self.root, self.memory, **keywords), self.root)
         if goal37:
@@ -164,6 +182,19 @@ class SnapshotReader:
                     value["portal_local"] = [dict(task="both", status=loop.get("status"),
                         stage=loop.get("stage"), attempts_complete=loop.get("new_native_point_reviews", 0),
                         measured_at=loop.get("updated_at"))]
+            if composition_state:
+                composition = dashboard.read_json(composition_state.with_name("composition_controller.json"))
+                if (composition.get("schema") == "goal37_finite_sensory_composition_execution_v1"
+                        and composition.get("preparation") == native):
+                    value["active_goal_stage"] = COMPOSITION_PHASES.get(
+                        composition.get("status"), value["active_goal_stage"])
+                    saved = dashboard.read_json(composition_state).get("jobs", {})
+                    for row in value.get("rows", []):
+                        attempt = saved.get(row.get("job"), {})
+                        last_error = attempt.get("last_error", {})
+                        if (attempt.get("ref") == row.get("job_spec", {}).get("kernel_slug")
+                                and row.get("version") is None and last_error.get("action") == "submit"):
+                            row.update(status="SUBMISSION_UNCONFIRMED", error=last_error)
         now = utcnow()
         pending_quota = [account for account in ACCOUNTS
                          if (dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) is None

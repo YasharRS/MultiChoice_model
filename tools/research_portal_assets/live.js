@@ -12,8 +12,9 @@
         COMPLETE: "پایان اجرا", ERROR: "خطای اجرا", CANCEL_ACKNOWLEDGED: "لغو تأییدشده",
         PREPARED_NOT_SUBMITTED: "آماده · ارسال نشده", NOT_SUBMITTED: "ارسال نشده",
         IDLE: "کاری در این نما ثبت نشده", READ_ERROR: "دریافت ناموفق", UNKNOWN: "نامشخص",
+        SUBMISSION_UNCONFIRMED: "ارسال نامشخص",
     };
-    const priority = ["RUNNING", "QUEUED", "PENDING", "CANCEL_REQUESTED", "READ_ERROR", "UNKNOWN"];
+    const priority = ["RUNNING", "QUEUED", "PENDING", "CANCEL_REQUESTED", "SUBMISSION_UNCONFIRMED", "READ_ERROR", "UNKNOWN"];
     const phases = {
         matched_TRAIN_pilot_review_ready: "بررسی پایلوت آموزش آماده است",
         monitoring_two_exact_matched_jobs: "پیگیری دو پایلوت دقیق",
@@ -23,6 +24,8 @@
         column_joint_actual_image_R1: "پایلوت اتصال و ورودی ونگ · یک تکرار واقعی",
         goal37_temporal_contrast_actual_image_R1: "کنترل زمان‌بندی شواهد سه‌کلاسه · اجرای واقعی ونگ",
         goal37_recurrence_interaction_full_noisy_native_R1: "برازش رقابت ونگ · اجرای تصاویر نویزی",
+        goal37_composition_paired_k4_images: "چهارکلاسه · تغییر ترکیب ورودی ونگ",
+        goal37_composition_ownTRAIN_paired_K4_R0: "چهارکلاسه · پایلوت جفت‌شدهٔ ورودی",
         fixed_parent_native_anchor: "بازپخش نسخهٔ محفوظ",
         parallel_gpu_validation_and_compile: "آماده‌سازی و کامپایل GPU",
         CPU_screen_complete: "پایان غربال CPU",
@@ -226,7 +229,8 @@
         }
         make("p", "live-version", Number.isInteger(job.version)
             ? "نسخهٔ دقیق " + number.format(job.version) + " · وضعیت از API کگل"
-            : "نسخه‌ای ارسال نشده است.", content);
+            : job.status === "SUBMISSION_UNCONFIRMED" ? "نسخهٔ ارسال‌شده تأیید نشده است."
+                : "نسخه‌ای ارسال نشده است.", content);
         const current = job.phase || job.stage;
         if (current) make("p", "live-phase", phases[current] || current, content);
         if (job.error) make("p", "live-job-error", job.error, content);

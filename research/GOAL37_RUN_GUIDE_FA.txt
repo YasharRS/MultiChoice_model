@@ -186,3 +186,20 @@ python -B -m tools.audit_goal37_k4_readout_reachability --plan research/GOAL37_K
 python -B -m tools.score_goal37_k4_readout_bounds --reachability VERIFIED_REACH_REPORT.json --reachability-sha256 REACH_REPORT_SHA256 --omission VERIFIED_OMISSION_REPORT.json --omission-sha256 OMISSION_REPORT_SHA256 --output NEW_BOUND_REPORT.json
 
 این کران‌ها به مدل‌ها، شرایط و مسیرهای ذخیره‌شده محدودند. در آزمون کران، برای هر مسیر می‌توان بهترین انتخاب قابل‌دسترسی را مستقل از مسیرهای دیگر انتخاب کرد. خروجی این محاسبه یک قاعدهٔ تصمیم علّی نیست و جایگزین پاسخ واقعی ونگ نمی‌شود.
+
+۱۵. نوسان ترکیب ورودی با مجموع ثابت
+
+دو دستور نخست فقط نرخ‌های ذخیره‌شدهٔ TRAIN را بررسی می‌کنند. شدت ۰٫۴۰ برای هر دو مسئله آزموده شد. نسخهٔ ۰٫۱۰ سه‌کلاسه از ضرب همین شدت در کنتراست ثابت ۰٫۲۵ به دست می‌آید. شمارش تغییر رتبهٔ ورودی با تغییر پاسخ واقعی ونگ فرق دارد.
+
+python -B -m tools.screen_goal37_sensory_composition --plan research/GOAL37_SENSORY_COMPOSITION_20261111.json --sha256 PHYSICAL_PLAN_SHA256 --output NEW_PHYSICAL_REPORT.json
+python -B -m tools.screen_goal37_k3_contrast_scaled_composition --plan research/GOAL37_K3_CONTRAST_SCALED_COMPOSITION_20261111.json --sha256 SCALED_PLAN_SHA256 --output NEW_K3_PHYSICAL_REPORT.json
+
+پایلوت چهارکلاسه با ۲۰۰ تصویر TRAIN و دو گروه منبع جدا ثبت می‌شود. baseline از اجرای واقعی همتای t5/a1.5 گرفته می‌شود. خوانش، مدار و دامنهٔ زمانی ثابت‌اند. پس از تأیید مستقل ورودی، کنترلر فقط یک بار ارسال می‌کند و ادامهٔ کار به همان شناسهٔ آماده‌سازی و نسخهٔ دقیق وابسته است. پس از جمع‌آوری همهٔ خروجی‌ها، مقایسهٔ انتخاب با قرارداد قبلی روی همان ۴۰۰۰ مشاهده انجام می‌شود.
+
+python -B -m tools.build_goal37_sensory_composition_jobs --registration research/GOAL37_K4_SENSORY_COMPOSITION_NATIVE_20261111.json --stamp UTC_STAMP
+python -B -m tools.review_goal37_sensory_composition_preparation --preparation NEW_PREPARATION.json
+python -B -m tools.run_goal37_sensory_composition --preparation VERIFIED_PREPARATION.json
+python -B -m tools.run_goal37_sensory_composition --preparation VERIFIED_PREPARATION.json --execute
+python -B -m tools.score_goal37_sensory_composition --bank VERIFIED_NATIVE_BANK.json --registration research/GOAL37_K4_SENSORY_COMPOSITION_CHOICE_20261111.json --output NEW_CHOICE_REPORT.json
+
+ساخت و بازبینی بسته محلی‌اند. بررسی مستقل هش فایل‌های تنظیم ارسال و هم‌ترازی ورودی هر ۲۰۰ تصویر را ثبت می‌کند. اجرای کنترلر از مفسر API با احراز هویت جداگانه انجام می‌شود. پس از قطع محلی، همان دستور اجرا و همان شناسهٔ آماده‌سازی حفظ می‌شود. ابتدا زنده‌بودن کنترلر و فرزند ثبت‌شده بررسی شود. ارسال نامشخص باید با وضعیت رسمی همان شناسه حل شود تا ارسال دوباره اتفاق نیفتد.

@@ -1,0 +1,87 @@
+{
+  "schema": "goal37_k4_sensory_composition_native_registration_v1",
+  "task": "4class",
+  "context": "source_0",
+  "strength": 0.4,
+  "pilot_sources_per_class": 10,
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\HUMAN_FIT_GOAL_20261111_v37.json",
+    "sha256": "e3aac3718f65d6010cb4e1e9257684de50e756d4c15522371fda94e40464d137"
+  },
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "physical_preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\sensory_composition_physical_preflight_01.json",
+    "sha256": "a127f408672efb097199463b447c5e588478838b2c2e76ac323d23529772175a"
+  },
+  "physical_preflight_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\sensory_composition_physical_preflight_review_01.json",
+    "sha256": "668823e4b34f7c3f0aa24aacf2c6ddfc38b556c2f2f74c438749b55680893009"
+  },
+  "prior_costs": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL37_SENSORY_COMPOSITION_PHYSICAL_REVIEW_20261111.json",
+      "sha256": "5440831569e687c76a585f19722e2b904c1117654a8d4087543ae3890f4c9eda"
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\paired_sensory_composition.py",
+      "sha256": "c706ed50ae0e8602f1b3e42f74e002cb9b546d8bd4c5c6eebce25ec8ec0c5ea1"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\paired_sensory_native_input.py",
+      "sha256": "07bfee728f5e2e23c45cef3f1612fcbf36f818f3968917b5ffd3516122b0a5e0"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\paired_sensory_native_plan.py",
+      "sha256": "cd6d34ed082aaa8adfefd9e6b8b311c71b9e425b3156dc22c2a6b729bbca232c"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\behavioral\\research\\paired_sensory_native_gpu.py",
+      "sha256": "037b3baa9d3989ed85ce0695164a9311601aefb4d9d639e96e43d5ccc2693fcd"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\paired_sensory_native_source.py",
+      "sha256": "844b75edd9274d3dd9e465f9ffb8d904de95ee5aaf3b73b1831dac4835ee6982"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\build_goal37_sensory_composition_jobs.py",
+      "sha256": "b185f54ae944d612ffdf68a2a981c88142deb8dc1b7f75d7ae7404bc0ec64211"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\review_goal37_sensory_composition_preparation.py",
+      "sha256": "46c3d8cb69866787fb0b2a42b5043fec50396b6447cf5a40203af54438ebcbab"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\run_goal37_sensory_composition.py",
+      "sha256": "73e145073fbb8b5adb93146aa8575d5132b7c1d8aab2fb7c0a5be06416dae926"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\collect_goal37_sensory_composition.py",
+      "sha256": "66b0528d449bd2b572695cfdd965d8e811dab9dfa85b0a30dc351e8c52f9363f"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\score_goal37_sensory_composition.py",
+      "sha256": "0d6d88ace3dd4062f93a619aaa0d88e755860f554d2d92d0b5ffdb3cb5c7587d"
+    }
+  ],
+  "protected_best": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\CURRENT_BEST_FIT_DISPLAY_20261103.json",
+    "sha256": "215ff0f2c5b4bd55c3d8af85c6059e7a444cd9bb504b4a9463d78a32955f266d"
+  },
+  "input_window_ms": [
+    50,
+    1050
+  ],
+  "simulation_ms": 3000,
+  "design": "Fixed source-hashed signed composition, exact paired original t5/a1.5 R0 slots and seeds. Two disjoint class-balanced ownTRAIN shards, 100 images per account, one new native path per image.",
+  "circuit": "2000 neurons per replica, 20 separate replicas per device, float64 Euler dt=0.1 ms, original recurrent circuit",
+  "control": "Historical CPU-CUDA and fixed native anchors, both-device full and masked exact replay, nominal controls",
+  "calibration": "No observer fit or held outcome selection. Do not promote without original choice gates.",
+  "private_source_only": true,
+  "raw_human_data_uploaded": false,
+  "snn_training": false
+}

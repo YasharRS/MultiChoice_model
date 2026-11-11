@@ -65,7 +65,8 @@ body:has(#live-dashboard:not([hidden])) .portal-nav { max-width: 1120px; }
 .live-status[data-live-status="RUNNING"] { background: #e5f4ed; color: #216244; }
 .live-status[data-live-status="QUEUED"], .live-status[data-live-status="PENDING"], .live-status[data-live-status="CANCEL_REQUESTED"] { background: #fff2d6; color: #755006; }
 .live-status[data-live-status="COMPLETE"] { background: #e9f2ff; color: #255c8b; }
-.live-status[data-live-status="ERROR"], .live-status[data-live-status="READ_ERROR"] { background: #ffefea; color: #963f2a; }
+.live-status[data-live-status="ERROR"], .live-status[data-live-status="READ_ERROR"],
+.live-status[data-live-status="SUBMISSION_UNCONFIRMED"] { background: #ffefea; color: #963f2a; }
 .live-progress-block, .live-gpu-compact { color: #486680; font-size: .74rem; }
 .live-quota-progress, .live-progress { display: block; width: 100%; max-width: 4.8rem; height: 4px; border: 0; border-radius: 4px; overflow: hidden; margin-top: 2px; accent-color: #3279b2; }
 .live-quota-progress::-webkit-progress-bar, .live-progress::-webkit-progress-bar { background: #dae6f1; }
