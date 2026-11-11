@@ -152,8 +152,11 @@ class SnapshotReader:
 
         goal38 = dashboard.read_json(self.root / "research/GOAL38_EXECUTION_20261111.json")
         pointer = dashboard.read_json(self.root / "research/CURRENT_HUMAN_FIT_GOAL.json")
-        if (pointer.get("revision") == 38 and goal38.get("schema") == "goal38_full_corpus_prototype_execution_v1"
-                and pointer.get("goal") == goal38.get("goal") and not goal38.get("active_native_preparation")):
+        active_goal38 = (pointer.get("revision") == 38
+                         and goal38.get("schema") == "goal38_full_corpus_prototype_execution_v1"
+                         and pointer.get("goal") == goal38.get("goal"))
+        active_prototype = goal38.get("active_native_preparation") if active_goal38 else None
+        if active_goal38 and not active_prototype:
             value = dict(active_goal_stage=goal38.get("portal_stage"), updated_at=goal38.get("updated_at"),
                          portal_local=goal38.get("portal_local_rows", []))
             launch = dashboard.read_json(Path(goal38["old_K4_pilot"]["path"]))
@@ -170,16 +173,18 @@ class SnapshotReader:
         execution = dashboard.read_json(self.root / "research/GOAL37_EXECUTION_20261111.json")
         goal37 = execution.get("schema") == "goal37_reproducible_fitting_execution_v1"
         constrained = execution.get("K4_constrained_native_preparation") if goal37 else None
-        native = (constrained or execution.get("sensory_composition_native_preparation")
-                  or execution.get("native_preparation")) if goal37 else None
+        native = active_prototype or ((constrained or execution.get("sensory_composition_native_preparation")
+                                       or execution.get("native_preparation")) if goal37 else None)
         keywords = {}
         composition_state = None
         constrained_state = None
+        prototype_state = None
         if native:
             path = Path(native["path"]).resolve()
             if not path.is_relative_to(self.root.parent / "work") or dashboard.read_json(path).get("schema") not in (
                     "goal37_temporal_offline_preparation_v1", "goal37_recurrence_offline_preparation_v1",
-                    "goal37_sensory_composition_offline_preparation_v1", "goal37_k4_constrained_native_preparation_v1"):
+                    "goal37_sensory_composition_offline_preparation_v1", "goal37_k4_constrained_native_preparation_v1",
+                    "goal38_descriptive_native_preparation_v1"):
                 raise ValueError("Registered Goal37 portal preparation differs")
             from tools.protected_kinetic_api import sha
             prep = dashboard.read_json(path)
@@ -187,11 +192,13 @@ class SnapshotReader:
                 raise ValueError("Goal37 portal manifest binding changed")
             keywords = dict(jobs_path=prep["jobs_manifest"]["path"], state_path=prep["state"]["path"])
             if prep["schema"] in ("goal37_sensory_composition_offline_preparation_v1",
-                                  "goal37_k4_constrained_native_preparation_v1"):
+                                  "goal37_k4_constrained_native_preparation_v1", "goal38_descriptive_native_preparation_v1"):
                 deployment = Path(prep["state"]["path"]).resolve()
                 if not deployment.is_relative_to(self.root.parent / "work"):
                     raise ValueError("Goal37 pilot deployment escaped project work")
-                if prep["schema"] == "goal37_k4_constrained_native_preparation_v1":
+                if prep["schema"] == "goal38_descriptive_native_preparation_v1":
+                    prototype_state = deployment
+                elif prep["schema"] == "goal37_k4_constrained_native_preparation_v1":
                     constrained_state = deployment
                 else:
                     composition_state = deployment
@@ -238,8 +245,29 @@ class SnapshotReader:
                 value["portal_local"] = [dict(task="4class", status="verified",
                     stage="بازبرازش اتصال در پنج بخش TRAIN", attempts_complete=5,
                     measured_at=execution.get("updated_at"))]
+        if active_goal38:
+            value["active_goal_stage"] = goal38.get("portal_stage")
+            value["portal_local"] = goal38.get("portal_local_rows", [])
+            if prototype_state:
+                controller = dashboard.read_json(prototype_state.with_name("descriptive_native_controller.json"))
+                if (controller.get("schema") == "goal38_descriptive_native_controller_v1"
+                        and controller.get("preparation") == active_prototype):
+                    status = controller.get("status")
+                    phases = {
+                        "checking_exact_state": "بررسی وضعیت اجرای ثبت‌شده",
+                        "private_source_upload": "بارگذاری بستهٔ خصوصی",
+                        "submitting_once": "ارسال یک‌باره به Kaggle",
+                        "monitoring_exact_version": "اجرای جفت‌شدهٔ کل داده در ونگ",
+                        "native_artifacts_preserved": "خروجی ونگ ذخیره شد",
+                        "technical_failure_preserved": "خروجی‌های اجرای ناموفق ذخیره شد",
+                        "needs_reconciliation": "بازبینی وضعیت اجرا",
+                        "storage_required_before_submission": "فضای ذخیره‌سازی لازم است",
+                    }
+                    if status in phases:
+                        value["active_goal_stage"] = "Goal ۳۸ · " + phases[status]
         now = utcnow()
-        pending_quota = [account for account in ACCOUNTS
+        quota_accounts = ("yasharrs",) if active_goal38 else ACCOUNTS
+        pending_quota = [account for account in quota_accounts
                          if (dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) is None
                              or dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) > 120)]
         jobs = {row["job_spec"]["kernel_slug"]: row["job_spec"] for row in value.get("rows", [])
