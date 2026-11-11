@@ -553,7 +553,8 @@ def test_goal38_oracle_live_reuses_one_snapshot_and_one_cli_read(tmp_path, monke
 
 
 @pytest.mark.parametrize("task,count", (("3class", 60), ("4class", 80)))
-def test_oracle_tree_switches_only_after_exact_bank_and_score(tmp_path, task, count):
+@pytest.mark.parametrize("mode", ("direct", "adapter", "recovery"))
+def test_oracle_tree_switches_only_after_exact_bank_and_score(tmp_path, task, count, mode):
     from tools.protected_kinetic_api import bind
 
     root, execution, _ = goal38_queue_case(tmp_path)
@@ -567,16 +568,47 @@ def test_oracle_tree_switches_only_after_exact_bank_and_score(tmp_path, task, co
     source_path.write_text("# fixed local postprocessor", encoding="utf8")
     source = bind(source_path)
     oracle["local_postprocess"] = dict(journal_path=str(journal), source=source)
-    portal.write_json(bank, dict(schema=f"verified_goal38_{key}_image_oracle_R0_v1", status="verified",
-                                 preparation=oracle["preparation"], native_data_paths=count))
+    raw_bank = dict(schema=f"verified_goal38_{key}_image_oracle_R0_v1", status="verified",
+                    preparation=oracle["preparation"], native_data_paths=count)
+    if mode != "direct":
+        adapter = source_path.with_name("repair_goal38_oracle_endpoint_metadata.py")
+        adapter.write_text("# fixed adapter", encoding="utf8")
+        oracle["local_postprocess"]["endpoint_adapter"] = bind(adapter)
+        endpoints = {}
+        for name in ("candidate", "protected", "repaired"):
+            path = state.with_name(name+".jsonl")
+            path.write_text("{}\n", encoding="utf8")
+            endpoints[name] = bind(path)
+        raw_bank.update(candidate_endpoint=endpoints["candidate"], protected_endpoint=endpoints["protected"])
+    portal.write_json(bank, raw_bank)
+    journal_record = dict(schema="goal38_image_oracle_postprocess_v1", status="scored_diagnostic", task=task,
+        source=source, preparation=oracle["preparation"], registration=oracle["descriptive_score_registration"],
+        native_bank=bind(bank))
+    scoring_bank = bind(bank)
+    if mode != "direct":
+        provenance = dict(original_bank=bind(bank), source=bind(adapter), task=task,
+            original_candidate_endpoint=endpoints["candidate"], protected_endpoint=endpoints["protected"],
+            repaired_candidate_endpoint=endpoints["repaired"], fields_added=["task"], rows_repaired=count, new_native_paths=0)
+        derived, receipt = (state.with_name(name) for name in ("scoring_bank.json", "repair.json"))
+        portal.write_json(derived, dict(raw_bank, candidate_endpoint=endpoints["repaired"],
+                                        candidate_endpoint_metadata_repair=provenance))
+        scoring_bank = bind(derived)
+        portal.write_json(receipt, dict(provenance, status="repaired_metadata_only", repaired_bank=scoring_bank))
+        journal_record.update(scoring_bank=scoring_bank, endpoint_metadata_repair=bind(receipt))
     portal.write_json(score, dict(schema=f"goal38_{key}_image_oracle_descriptive_score_v1", status="scored_diagnostic",
-        scope=f"same_cohort_target_informed_{key}_R0_diagnostic_only", bank=bind(bank),
+        scope=f"same_cohort_target_informed_{key}_R0_diagnostic_only", bank=scoring_bank,
         registration=oracle["descriptive_score_registration"], original_stimuli=count, original_observations=20*count,
         new_observer_fits=0, candidate_eligible_as_final_model=False, protected_R0={"metrics": {"choice_jsd": .1}},
         candidate={"metrics": {"choice_jsd": .09}}))
-    portal.write_json(journal, dict(schema="goal38_image_oracle_postprocess_v1", status="scored_diagnostic", task=task,
-        source=source, preparation=oracle["preparation"], registration=oracle["descriptive_score_registration"],
-        native_bank=bind(bank), score=bind(score)))
+    journal_record["score"] = bind(score)
+    if mode == "recovery":
+        portal.write_json(journal, dict(journal_record, status="postprocess_failure_preserved"))
+        recovery = state.with_name("score_recovery.json")
+        portal.write_json(recovery, dict(journal_record, schema="goal38_image_oracle_score_recovery_v1",
+                                         original_postprocess=bind(journal)))
+        oracle["local_score_recovery"] = bind(recovery)
+    else:
+        portal.write_json(journal, journal_record)
     assert "0.1000 → 0.0900" in portal._goal38_tree_progress(root, execution, [])[key+"_oracle"]["note"]
     record = portal.dashboard.read_json(bank)
     portal.write_json(bank, dict(record, native_data_paths=count-1))

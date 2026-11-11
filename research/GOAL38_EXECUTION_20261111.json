@@ -29,7 +29,7 @@
   "stages": {
     "full_corpus_shared_connector": "both_independently_verified",
     "full_corpus_native_prototype": "both_verified_scored_original_references_retained",
-    "image_specific_input_control": "K3_verified_native_bank_local_endpoint_schema_repair_pending_K4_exact_v1_dispatched",
+    "image_specific_input_control": "K3_scored_diagnostic_no_promotion_K4_exact_v1_active",
     "existing_K4_pilot": "independently_verified_native_negative_preserved_reference",
     "original_validation": "preserved",
     "full_corpus_reference": "both_independently_verified"
@@ -251,7 +251,11 @@
       },
       "observed_pid": 2240,
       "journal_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k3-20261111t063724z\\image_oracle_postprocess_01.json",
-      "remote_actions": 0
+      "remote_actions": 0,
+      "endpoint_adapter": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\repair_goal38_oracle_endpoint_metadata.py",
+        "sha256": "4b26adc508e9eaaa0d7e3a29eab1a449f41a563cc8823b5205fca472d9edd3bb"
+      }
     },
     "terminal_native_progress": {
       "native_bank": {
@@ -263,7 +267,16 @@
         "sha256": "4f108b2068f7a17b64a99e76d41d0d3516191589bd8b345fcfe3a9e3059750f4"
       },
       "local_scorer_issue": "Missing redundant task field on verified candidate endpoint rows.",
-      "remote_rerun_required": false
+      "remote_rerun_required": false,
+      "score_status": "scored_diagnostic_no_promotion",
+      "scientific_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\K3_image_oracle_review_01.md",
+        "sha256": "e1ca9f3e3b30c3d064fbf5cad927d139aefb4799892a58cbd668607497800195"
+      }
+    },
+    "local_score_recovery": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k3-20261111t063724z\\image_oracle_postprocess_recovery_01.json",
+      "sha256": "e3a679263c054a2555e2da99e0ff052edff7a47da49d084ca03e451ea67f6e78"
     }
   },
   "portal_queue_aware": {
@@ -426,10 +439,16 @@
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\experiment_tree_panel_20261110\\dist\\goal38_k3_class_noise.svg",
       "sha256": "f49655e35dfc72747883d0a07487a63b728042ba424e70456342d2e1123d260e"
     },
-    "active_exact_oracle_ref": "yasharrs/wang-g38-oracle-3c-20261111t063724z",
+    "active_exact_oracle_ref": "yasharrs/wang-g38-oracle-4c-20261111t073553z",
     "active_exact_oracle_version": 1,
     "both_oracle_live_handoff_verified": true,
-    "verified_oracle_scores_follow_local_receipts": true
+    "verified_oracle_scores_follow_local_receipts": true,
+    "backend_pid": 16448,
+    "backend_source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\kaggle_research_portal.py",
+      "sha256": "ce3079474458047a0811fa088114f0b5f9f12c0e78b40aabe65ffa4eb2cdd3e4"
+    },
+    "endpoint_metadata_repair_verified_live": true
   },
   "kagitch_local_roster_check": {
     "version": "1.5.3",
@@ -509,9 +528,14 @@
     "local_postprocess": {
       "source": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\finish_goal38_image_oracle.py",
-        "sha256": "9d7c61c4322577109387be78e6c2e95f1ab4a1c9929609e81c150f1375365492"
+        "sha256": "c2475670606f229a58fbd07455272e0837fe24d000816a34b2c57b24098e1601"
       },
-      "journal_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k4-20261111t073553z\\image_oracle_postprocess_01.json"
+      "endpoint_adapter": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\tools\\repair_goal38_oracle_endpoint_metadata.py",
+        "sha256": "4b26adc508e9eaaa0d7e3a29eab1a449f41a563cc8823b5205fca472d9edd3bb"
+      },
+      "journal_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal38-oracle-k4-20261111t073553z\\image_oracle_postprocess_01.json",
+      "first_verified_pid": 19236
     },
     "dispatch_after_preservation": {
       "observed_pid": 17628,

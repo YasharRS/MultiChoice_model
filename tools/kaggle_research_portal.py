@@ -380,36 +380,83 @@ def _goal38_oracle_scored(root, oracle, task, count):
     if prep_path is None or journal_path != prep_path.with_name("image_oracle_postprocess_01.json"):
         return None
     journal = dashboard.read_json(journal_path)
-    source = registered.get("source")
-    source_path = (Path(root)/"tools/finish_goal38_image_oracle.py").resolve()
-    if (not isinstance(source, dict) or source.get("path") != str(source_path) or journal.get("source") != source
-            or journal.get("schema") != "goal38_image_oracle_postprocess_v1"
-            or journal.get("status") != "scored_diagnostic" or journal.get("task") != task
+    recovery = oracle.get("local_score_recovery")
+    if recovery is not None:
+        previous = journal
+        journal = _bound_work_document(root, recovery)
+        original = journal.get("original_postprocess")
+        if (not isinstance(original, dict) or dashboard.managed(original.get("path"), root) != journal_path
+                or _bound_work_document(root, original) != previous
+                or previous.get("status") != "postprocess_failure_preserved"
+                or any(previous.get(field) != journal.get(field)
+                       for field in ("native_bank", "preparation", "registration", "task"))
+                or journal.get("schema") != "goal38_image_oracle_score_recovery_v1"):
+            return None
+    else:
+        source = registered.get("source")
+        source_path = (Path(root)/"tools/finish_goal38_image_oracle.py").resolve()
+        if (not isinstance(source, dict) or source.get("path") != str(source_path) or journal.get("source") != source
+                or journal.get("schema") != "goal38_image_oracle_postprocess_v1"):
+            return None
+        try:
+            if sha256(source_path.read_bytes()).hexdigest() != source.get("sha256"):
+                return None
+        except OSError:
+            return None
+    if (journal.get("status") != "scored_diagnostic" or journal.get("task") != task
             or journal.get("preparation") != oracle.get("preparation")
             or journal.get("registration") != oracle.get("descriptive_score_registration")):
         return None
-    try:
-        if sha256(source_path.read_bytes()).hexdigest() != source.get("sha256"):
+    original_bank = journal.get("native_bank")
+    scoring_bank = journal.get("scoring_bank", original_bank)
+    bank = _bound_work_document(root, original_bank)
+    if recovery is not None or scoring_bank != original_bank:
+        repair = _bound_work_document(root, journal.get("endpoint_metadata_repair"))
+        adapter = registered.get("endpoint_adapter")
+        adapter_path = (Path(root)/"tools/repair_goal38_oracle_endpoint_metadata.py").resolve()
+        if (not isinstance(adapter, dict) or adapter.get("path") != str(adapter_path)
+                or repair.get("source") != adapter or repair.get("status") != "repaired_metadata_only"
+                or repair.get("task") != task or repair.get("original_bank") != original_bank
+                or repair.get("repaired_bank") != scoring_bank or repair.get("fields_added") != ["task"]
+                or repair.get("rows_repaired") != count or repair.get("new_native_paths") != 0
+                or repair.get("original_candidate_endpoint") != bank.get("candidate_endpoint")
+                or repair.get("protected_endpoint") != bank.get("protected_endpoint")):
             return None
-    except OSError:
-        return None
+        try:
+            if sha256(adapter_path.read_bytes()).hexdigest() != adapter.get("sha256"):
+                return None
+        except OSError:
+            return None
+        derived = _bound_work_document(root, scoring_bank)
+        provenance = derived.pop("candidate_endpoint_metadata_repair", {})
+        if (not bank or not isinstance(provenance, dict)
+                or derived.get("candidate_endpoint") != repair.get("repaired_candidate_endpoint")
+                or _bound_work_payload(root, derived.get("candidate_endpoint")) is None
+                or provenance.get("original_bank") != original_bank
+                or {**derived, "candidate_endpoint": bank.get("candidate_endpoint")} != bank):
+            return None
     score = _bound_work_document(root, journal.get("score"))
     key = "K"+task[0]
-    bank = _bound_work_document(root, score.get("bank"))
     if (score.get("schema") != f"goal38_{key}_image_oracle_descriptive_score_v1"
             or score.get("scope") != f"same_cohort_target_informed_{key}_R0_diagnostic_only"
-            or score.get("status") != "scored_diagnostic" or score.get("bank") != journal.get("native_bank")
+            or score.get("status") != "scored_diagnostic" or score.get("bank") != scoring_bank
             or score.get("registration") != journal.get("registration")
             or score.get("original_stimuli") != count or score.get("original_observations") != count * 20
             or score.get("new_observer_fits") != 0 or score.get("candidate_eligible_as_final_model") is not False
             or bank.get("schema") != f"verified_goal38_{key}_image_oracle_R0_v1" or bank.get("status") != "verified"
             or bank.get("preparation") != oracle.get("preparation") or bank.get("native_data_paths") != count):
         return None
-    before, after = (_number(score.get(arm, {}).get("metrics", {}).get("choice_jsd"))
-                     for arm in ("protected_R0", "candidate"))
     note = f"{count} مسیر تشخیصی با مرجع جفت‌شده تأیید و امتیازدهی شد."
-    if before is not None and after is not None:
-        note += f" خطای توزیع انتخاب {before:.4f} → {after:.4f}."
+    metrics = [score.get(arm, {}).get("metrics", {}) for arm in ("protected_R0", "candidate")]
+    details = []
+    for field, label, scale, digits in (("choice_jsd", "توزیع انتخاب", 1, 4),
+                                        ("accuracy_mae", "دقت (واحد درصد)", 100, 1),
+                                        ("C_mean_mae", "اطمینان", 1, 2)):
+        before, after = (_number(metric.get(field)) for metric in metrics)
+        if before is not None and after is not None:
+            details.append(f"{label} {scale * before:.{digits}f} → {scale * after:.{digits}f}")
+    if details:
+        note += " خطاها: " + "، ".join(details) + "."
     return dict(status="control", note=note)
 
 

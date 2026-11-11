@@ -15,6 +15,7 @@ from tools.queue_goal38_descriptive_native import process_matches
 from tools.run_goal37_temporal import complete_inventory
 from tools import run_goal38_k3_image_oracle as k3
 from tools import run_goal38_k4_image_oracle as k4
+from tools import repair_goal38_oracle_endpoint_metadata as endpoint_adapter
 
 
 ROOT = k3.ROOT
@@ -59,11 +60,14 @@ def configuration(task):
     if task == "4class":
         require(k4.score_authority(context) == registration, "K4 launch and scoring authorities differ")
     work = preparation.parent
+    adapter = lock.get("local_postprocess", {}).get("endpoint_adapter")
+    if adapter is not None:
+        require(checked(adapter) == Path(endpoint_adapter.__file__).resolve(), "Exact local endpoint adapter required")
     return dict(context, task=task, label=label, count=count, key=key, scope=scope, work=work, registration=registration,
                 controller_source=lock["controller"], controller_module=f"tools.run_goal38_k{task[0]}_image_oracle",
                 controller_schema=launcher.SCHEMA, controller=work/"image_oracle_controller.json",
                 collector_module=collector_module, scorer_module=scorer_module, collector=lock["terminal_collector"],
-                scorer=score_lock["source"], journal=work/"image_oracle_postprocess_01.json",
+                scorer=score_lock["source"], endpoint_adapter=adapter, journal=work/"image_oracle_postprocess_01.json",
                 bank=work/"verified_01/comparison.json", score=GOAL_WORK/f"{label}_image_oracle_score_01.json")
 
 
@@ -242,13 +246,21 @@ def execute(task, expected_pid, wait_seconds):
                     and bank["new_human_fits"] == 0 and bank["eligible_as_final_model"] is False,
                     "Require an independently verified complete paired native bank before scoring")
             stamp("scoring_locked_diagnostic", native_bank=bank_proof)
+            scoring_bank = bank_proof
+            if config["endpoint_adapter"] is not None:
+                require(checked(config["endpoint_adapter"]) == Path(endpoint_adapter.__file__).resolve(),
+                        "Registered endpoint adapter changed")
+                repaired = endpoint_adapter.repair(config["bank"], bank_proof["sha256"],
+                                                   config["work"]/"endpoint_metadata_repair_01")
+                scoring_bank = repaired["bank"]
+                stamp("scoring_locked_diagnostic", scoring_bank=scoring_bank, endpoint_metadata_repair=repaired["receipt"])
             registration = config["registration"]
             score, score_proof = child_step(config, state, "scorer", (
                 "score", "--registration", registration["path"], "--registration-sha256", registration["sha256"],
-                "--bank", bank_proof["path"], "--bank-sha256", bank_proof["sha256"], "--output", config["score"]), config["score"])
+                "--bank", scoring_bank["path"], "--bank-sha256", scoring_bank["sha256"], "--output", config["score"]), config["score"])
             require(score["schema"] == f"goal38_{config['label']}_image_oracle_descriptive_score_v1"
                     and score["scope"] == config["scope"] and score["status"] == "scored_diagnostic"
-                    and score["bank"] == bank_proof and score["registration"] == registration
+                    and score["bank"] == scoring_bank and score["registration"] == registration
                     and score["original_stimuli"] == config["count"] and score["original_observations"] == 20*config["count"]
                     and score["new_observer_fits"] == 0 and score["candidate_eligible_as_final_model"] is False
                     and score["held_generalization_established"] is False, "Exact archived native diagnostic score differs")
