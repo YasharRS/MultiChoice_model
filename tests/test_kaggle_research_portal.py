@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 from email.message import Message
 from io import BytesIO
 import json
+from pathlib import Path
 import threading
 from types import SimpleNamespace
 
@@ -460,3 +461,131 @@ def test_tree_progress_projection_blocks_extra_keys_and_arbitrary_figure():
     result = portal.public_snapshot(value, {}, {}, NOW)
     assert result["tree_progress"] == {"K4": {"status": "failed", "note": "No promotion"}}
     assert SECRET not in json.dumps(result)
+
+
+
+def oracle_portal_case(root, execution):
+    from tools.protected_kinetic_api import bind
+
+    run = root.parent / "work" / "oracle-k3"
+    run.mkdir()
+    state = run / "deployment.json"
+    manifest = root / "dist" / "kaggle_parallel_vision" / "oracle.json"
+    manifest.parent.mkdir(parents=True)
+    ref = "yasharrs/wang-oracle"
+    fingerprint = "a" * 64
+    image = "gcr.io/pinned/image"
+    job = dict(job="oracle", run_id="oracle-k3", kernel_slug=ref, account="yasharrs", profile="yasharrs",
+               tasks=["3class"], expected_version_number=1, required_docker_image=image, required_nvcc_version="12.8.93")
+    portal.write_json(manifest, dict(schema="parallel_vision_jobs_v1", run_id="oracle-k3", jobs=[job]))
+    portal.write_json(state, dict(run_id="oracle-k3", jobs={"oracle": dict(
+        ref=ref, version_number=1, status="RUNNING", source_fingerprint=fingerprint)}))
+    prep = run / "preparation.json"
+    portal.write_json(prep, dict(schema=portal.ORACLE_PREPARATION, task="3class", goal=execution["goal"],
+                                 jobs_manifest=bind(manifest), state=bind(state), expected_kernel_ref=ref,
+                                 expected_version=1, notebook_source_fingerprint=fingerprint))
+    proof = run / "package_validation_01.json"
+    portal.write_json(proof, dict(schema="goal38_K3_image_oracle_offline_package_verification_v1",
+                                  status="verified_prepared_not_submitted", preparation=bind(prep), candidate_paths=60))
+    registration = run / "registration.json"
+    portal.write_json(registration, {"scope": "test"})
+    execution["K3_input_oracle_package"] = dict(
+        preparation=bind(prep), independent_package_validation=bind(proof), descriptive_score_registration=bind(registration))
+    controller = run / "image_oracle_controller.json"
+    portal.write_json(controller, dict(
+        schema=portal.ORACLE_CONTROLLER, status="monitoring_exact_version", preparation=bind(prep),
+        package_review=bind(proof), score_registration=bind(registration), submission_intent=True,
+        ref=ref, version=1, exact_status="RUNNING"))
+    server = run / "server_submission_validation_01.json"
+    portal.write_json(server, dict(
+        schema="official_private_GPU_exact_submission_review_v1", status="verified",
+        jobs_manifest_sha256=bind(manifest)["sha256"], jobs=[dict(
+            ref=ref, version=1, source_fingerprint=fingerprint, is_private=True, enable_gpu=True,
+            requested_machine="NvidiaTeslaT4", requested_docker_image=image,
+            docker_image_pinning_type="original", required_nvcc_version="12.8.93")]))
+    portal.write_json(root / "research" / "GOAL38_EXECUTION_20261111.json", execution)
+    return state, manifest, controller, server, job
+
+
+def test_goal38_oracle_live_reuses_one_snapshot_and_one_cli_read(tmp_path, monkeypatch):
+    from tools import kaggle_portal_cli as cli
+
+    root, execution, _ = goal38_queue_case(tmp_path)
+    state, manifest, _, _, job = oracle_portal_case(root, execution)
+    snapshots, cli_reads = [], []
+
+    def snapshot(*args, jobs_path, state_path):
+        snapshots.append((Path(jobs_path), Path(state_path)))
+        return {"rows": [dict(account="yasharrs", job="oracle", version=1, status="RUNNING",
+                              job_spec=job, progress=dict(batches_done=2, batches_total=6)),
+                         dict(account="yasharrs", job="old", version=1, status="COMPLETE",
+                              job_spec=dict(kernel_slug="yasharrs/old")),
+                         dict(account="yasharrs", job="oracle", version=2, status="RUNNING", job_spec=job)]}
+
+    monkeypatch.setattr(portal.watch_research, "snapshot", snapshot)
+    monkeypatch.setattr(portal.watch_research, "dashboard_context", lambda value, root: value)
+    monkeypatch.setattr(portal, "utcnow", lambda: NOW)
+    monkeypatch.setattr(cli, "read_status", lambda value: cli_reads.append(value["kernel_slug"]) or {})
+    monkeypatch.setattr(cli, "read_quota", lambda *args: dict(status="available", checked_at=NOW.isoformat()))
+    result = portal.SnapshotReader(root, "test-round", tmp_path / "status.json")()
+    assert snapshots == [(manifest, state)]
+    assert cli_reads == [job["kernel_slug"]]
+    assert only_job(result)["ref"] == job["kernel_slug"]
+    assert only_job(result)["version"] == 1
+    assert only_job(result)["batches"]["done"] == 2
+    assert result["tree_progress"]["K3_oracle"]["status"] == "running"
+    assert "2 از 6" in result["tree_progress"]["K3_oracle"]["note"]
+
+
+@pytest.mark.parametrize("tamper", ("server", "controller", "manifest", "deployment_version"))
+def test_goal38_oracle_rejects_mismatched_exact_submission(tmp_path, tamper):
+    root, execution, _ = goal38_queue_case(tmp_path)
+    state, manifest, controller, server, _ = oracle_portal_case(root, execution)
+    path = {"server": server, "controller": controller, "manifest": manifest, "deployment_version": state}[tamper]
+    record = portal.dashboard.read_json(path)
+    if tamper == "server":
+        record["jobs"][0]["is_private"] = False
+    elif tamper == "controller":
+        record["version"] = 2
+    elif tamper == "manifest":
+        record["jobs"][0]["expected_version_number"] = 2
+    else:
+        record["jobs"]["oracle"]["version_number"] = 2
+    portal.write_json(path, record)
+    assert portal._goal38_oracle_submission(root, execution) is None
+    assert "K3_oracle" not in portal._goal38_tree_progress(root, execution, [])
+
+
+def test_k3_verified_tree_figure_requires_same_score_and_exact_svg(tmp_path):
+    from tools.protected_kinetic_api import bind
+
+    root, execution, _ = goal38_queue_case(tmp_path)
+    work = root.parent / "work"
+    score, review, figure = (work / name for name in ("score.json", "review.json", "figure.json"))
+    portal.write_json(score, {"example": "scored"})
+    portal.write_json(review, dict(schema="goal38_descriptive_native_score_review_v1", status="verified",
+                                   task="3class", scope="same_cohort_full_corpus_descriptive",
+                                   held_generalization_established=False, native_paths=540,
+                                   human_observations=10800, descriptive_accepted=False, score=bind(score)))
+    svg = work / "class_noise_curves.svg"
+    svg.write_text("<svg/>", encoding="utf-8")
+    figure_data = dict(schema="goal38_descriptive_native_figures_v1", task="3class",
+                       scope="same_cohort_full_corpus_descriptive", score=bind(score),
+                       files={"class_noise_curves.svg": bind(svg)})
+    portal.write_json(figure, figure_data)
+    execution["full_corpus_reviews"] = {"3class": bind(review)}
+    execution["full_corpus_figures"] = {"3class": bind(figure)}
+    progress = portal._goal38_tree_progress(root, execution, [])
+    assert progress["K3"]["status"] == "failed"
+    assert "مرجع حفظ شد" in progress["K3"]["note"]
+    result = portal.public_snapshot({"tree_progress": progress}, {}, {}, NOW)
+    assert result["tree_progress"]["K3"]["fitFigure"] == "./goal38_k3_class_noise.svg"
+    assert "goal38_k3_class_noise.svg" in portal.ASSETS
+
+    portal.write_json(figure, dict(figure_data, score=dict(figure_data["score"], sha256="0" * 64)))
+    execution["full_corpus_figures"]["3class"] = bind(figure)
+    assert "fitFigure" not in portal._goal38_tree_progress(root, execution, [])["K3"]
+    portal.write_json(figure, figure_data)
+    execution["full_corpus_figures"]["3class"] = bind(figure)
+    svg.write_text("<svg id='changed'/>", encoding="utf-8")
+    assert "fitFigure" not in portal._goal38_tree_progress(root, execution, [])["K3"]

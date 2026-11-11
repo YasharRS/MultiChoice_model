@@ -25,12 +25,15 @@ ROOT = Path(__file__).resolve().parents[1]
 ACCOUNTS = dashboard.GOAL36_ACCOUNTS
 ASSETS = frozenset({
     "index.html", "tree.js", "live.js", "live.css",
-    "3class_best_fit_by_class.svg", "4class_best_fit_by_class.svg", "goal38_k4_class_noise.svg",
+    "3class_best_fit_by_class.svg", "4class_best_fit_by_class.svg",
+    "goal38_k3_class_noise.svg", "goal38_k4_class_noise.svg",
 })
 PROFILES = {account: "personal" if account == "yasharrshahir" else account for account in ACCOUNTS}
 TREE_KEYS = ("K4", "K4_controls", "K3", "K3_oracle")
 TREE_STATUSES = {"best", "promising", "failed", "control", "pending", "running", "untested"}
-K4_TREE_FIGURE = "./goal38_k4_class_noise.svg"
+TREE_FIGURES = {"K3": "./goal38_k3_class_noise.svg", "K4": "./goal38_k4_class_noise.svg"}
+ORACLE_PREPARATION = "goal38_K3_image_oracle_notebook_preparation_v1"
+ORACLE_CONTROLLER = "goal38_K3_image_oracle_controller_v1"
 CONSTRAINED_PHASES = {
     "checking_exact_state": "چهارکلاسه · بررسی وضعیت اجرای جفت‌شده",
     "private_source_upload": "چهارکلاسه · بارگذاری بستهٔ خصوصی آزمون اتصال",
@@ -95,8 +98,8 @@ def _public_tree_progress(value):
         if not isinstance(row, dict) or row.get("status") not in TREE_STATUSES:
             continue
         result[key] = dict(status=row["status"], note=_text(row.get("note"), 420))
-        if key == "K4" and row.get("fitFigure") == K4_TREE_FIGURE:
-            result[key]["fitFigure"] = K4_TREE_FIGURE
+        if key in TREE_FIGURES and row.get("fitFigure") == TREE_FIGURES[key]:
+            result[key]["fitFigure"] = TREE_FIGURES[key]
     return result
 
 
@@ -210,32 +213,100 @@ def _goal38_active_preparation(root, execution):
     return active, task
 
 
-def _bound_work_document(root, reference, *, jobs_manifest=False):
+def _bound_work_payload(root, reference, *, jobs_manifest=False):
     if not isinstance(reference, dict):
-        return {}
+        return None
     path = dashboard.managed(reference.get("path"), root)
     try:
         if path is None and jobs_manifest:
             candidate = Path(reference["path"]).resolve()
             if candidate.is_relative_to((Path(root) / "dist/kaggle_parallel_vision").resolve()):
                 path = candidate
-        if path is None:
-            return {}
-        payload = path.read_bytes()
-        if sha256(payload).hexdigest() != reference.get("sha256"):
-            return {}
-        value = json.loads(payload)
-        return value if isinstance(value, dict) else {}
+        if path is not None:
+            payload = path.read_bytes()
+            if sha256(payload).hexdigest() == reference.get("sha256"):
+                return payload
     except (KeyError, OSError, TypeError, ValueError):
+        pass
+    return None
+
+
+def _bound_work_document(root, reference, *, jobs_manifest=False):
+    payload = _bound_work_payload(root, reference, jobs_manifest=jobs_manifest)
+    try:
+        value = json.loads(payload) if payload is not None else None
+        return value if isinstance(value, dict) else {}
+    except ValueError:
         return {}
 
 
-def _goal38_run_progress(root, preparation, rows, *, oracle=False):
+def _goal38_oracle_submission(root, execution):
+    """Admit only the locally reviewed, officially verified v1 to the existing refresh."""
+    oracle = execution.get("K3_input_oracle_package", {})
+    registration = oracle.get("preparation")
+    package = _bound_work_document(root, registration)
+    review = _bound_work_document(root, oracle.get("independent_package_validation"))
+    manifest_binding = package.get("jobs_manifest", {})
+    manifest = _bound_work_document(root, manifest_binding, jobs_manifest=True)
+    jobs = manifest.get("jobs", [])
+    state_path = dashboard.managed(package.get("state", {}).get("path"), root)
+    package_path = dashboard.managed((registration or {}).get("path"), root)
+    if (package.get("schema") != ORACLE_PREPARATION or package.get("task") != "3class"
+            or package.get("goal") != execution.get("goal") or package.get("expected_version") != 1
+            or review.get("schema") != "goal38_K3_image_oracle_offline_package_verification_v1"
+            or review.get("status") != "verified_prepared_not_submitted"
+            or review.get("preparation") != registration or review.get("candidate_paths") != 60
+            or manifest.get("schema") != "parallel_vision_jobs_v1" or not isinstance(jobs, list) or len(jobs) != 1
+            or package_path is None or state_path != package_path.with_name("deployment.json")):
+        return None
+    job, = jobs
+    if not isinstance(job, dict):
+        return None
+    account = "yasharrs"
+    ref = _ref(job.get("kernel_slug"), account)
+    state = dashboard.read_json(state_path)
+    saved = state.get("jobs", {}).get(job.get("job"), {})
+    controller = dashboard.read_json(state_path.with_name("image_oracle_controller.json"))
+    official_path = state_path.with_name("server_submission_validation_01.json")
+    official = dashboard.read_json(official_path)
+    official_jobs = official.get("jobs", [])
+    fingerprint = package.get("notebook_source_fingerprint")
+    if (not ref or ref != package.get("expected_kernel_ref") or job.get("account") != account
+            or job.get("profile") != account or job.get("tasks") != ["3class"]
+            or job.get("expected_version_number") != 1 or not fingerprint
+            or state.get("run_id") != manifest.get("run_id") or job.get("run_id") != manifest.get("run_id")
+            or saved.get("ref") != ref or type(saved.get("version_number")) is not int or saved["version_number"] != 1
+            or saved.get("source_fingerprint") != fingerprint
+            or controller.get("schema") != ORACLE_CONTROLLER or controller.get("preparation") != registration
+            or controller.get("package_review") != oracle.get("independent_package_validation")
+            or controller.get("score_registration") != oracle.get("descriptive_score_registration")
+            or controller.get("submission_intent") is not True or controller.get("ref") != ref
+            or type(controller.get("version")) is not int or controller["version"] != 1
+            or official.get("schema") != "official_private_GPU_exact_submission_review_v1"
+            or official.get("status") != "verified" or official.get("jobs_manifest_sha256") != manifest_binding.get("sha256")
+            or not isinstance(official_jobs, list) or len(official_jobs) != 1):
+        return None
+    proof, = official_jobs
+    if (not isinstance(proof, dict) or proof.get("ref") != ref or type(proof.get("version")) is not int or proof["version"] != 1
+            or proof.get("source_fingerprint") != fingerprint or proof.get("is_private") is not True
+            or proof.get("enable_gpu") is not True or proof.get("requested_machine") != "NvidiaTeslaT4"
+            or proof.get("requested_docker_image") != job.get("required_docker_image")
+            or proof.get("docker_image_pinning_type") != "original"
+            or proof.get("required_nvcc_version") != job.get("required_nvcc_version") or job.get("required_nvcc_version") != "12.8.93"):
+        return None
+    recorded_proof = controller.get("official_server_audit")
+    if recorded_proof and (dashboard.managed(recorded_proof.get("path"), root) != official_path
+                           or _bound_work_document(root, recorded_proof) != official):
+        return None
+    return dict(preparation=registration, ref=ref, controller_status=controller.get("status"))
+
+
+def _goal38_run_progress(root, preparation, rows, *, oracle=False, submission_verified=False):
     package = _bound_work_document(root, preparation)
     manifest = _bound_work_document(root, package.get("jobs_manifest"), jobs_manifest=True)
     state_path = dashboard.managed(package.get("state", {}).get("path"), root)
     jobs = manifest.get("jobs", [])
-    schema = "goal38_K3_image_oracle_notebook_preparation_v1" if oracle else "goal38_descriptive_native_preparation_v1"
+    schema = ORACLE_PREPARATION if oracle else "goal38_descriptive_native_preparation_v1"
     if (package.get("schema") != schema or manifest.get("schema") != "parallel_vision_jobs_v1"
             or state_path is None or len(jobs) != 1):
         return None
@@ -248,7 +319,7 @@ def _goal38_run_progress(root, preparation, rows, *, oracle=False):
     version = saved.get("version_number")
     if version is None and saved.get("status") == "PREPARED_NOT_SUBMITTED":
         return dict(status="pending", note="بسته آماده است؛ نسخه‌ای روی کگل ارسال نشده است.")
-    if type(version) is not int or version != 1:
+    if type(version) is not int or version != 1 or (oracle and not submission_verified):
         return None
     live = next((row for row in rows if row.get("version") == version
                  and row.get("job_spec", {}).get("kernel_slug") == ref), {})
@@ -261,7 +332,7 @@ def _goal38_run_progress(root, preparation, rows, *, oracle=False):
         return dict(status="running", note=note)
     if status == "COMPLETE":
         name = "image_oracle_controller.json" if oracle else "descriptive_native_controller.json"
-        expected = "goal38_K3_image_oracle_controller_v1" if oracle else "goal38_descriptive_native_controller_v1"
+        expected = ORACLE_CONTROLLER if oracle else "goal38_descriptive_native_controller_v1"
         controller = dashboard.read_json(state_path.with_name(name))
         inventory = dashboard.read_json(state_path.parent / "artifact_inventory" / (job["job"] + ".json"))
         terminal = _bound_work_document(root, controller.get("terminal")).get("jobs", {}).get(job["job"], {})
@@ -316,11 +387,18 @@ def _goal38_tree_progress(root, execution, rows):
             note += " معیارهای توصیفی پاس شدند." if accepted else " معیارهای توصیفی کامل پاس نشدند؛ مرجع حفظ شد."
             progress[key] = dict(status="promising" if accepted else "failed", note=note)
             if key == "K4":
-                progress[key]["fitFigure"] = K4_TREE_FIGURE
+                progress[key]["fitFigure"] = TREE_FIGURES[key]
                 controls = {arm: _number(scores.get(arm)) for arm in ("simple", "noise_only")}
                 if all(value is not None for value in controls.values()):
                     progress["K4_controls"] = dict(status="control",
                         note=f"خطای خوانش ساده {controls['simple']:.4f} و کنترل بدون تصویر {controls['noise_only']:.4f}.")
+            else:
+                figure = _bound_work_document(root, execution.get("full_corpus_figures", {}).get(task))
+                if (figure.get("schema") == "goal38_descriptive_native_figures_v1"
+                        and figure.get("task") == task and figure.get("scope") == receipt.get("scope")
+                        and receipt.get("score") and figure.get("score") == receipt["score"]
+                        and _bound_work_payload(root, figure.get("files", {}).get("class_noise_curves.svg"))):
+                    progress[key]["fitFigure"] = TREE_FIGURES[key]
         elif verified and receipt.get("native_paths") == 0 and receipt.get("failure") == "native_control_infeasible":
             progress[key] = dict(status="failed", note="کنترل مدار در بررسی مستقل پاس نشد؛ مسیر تصویری قابل امتیاز ثبت نشد.")
         else:
@@ -333,7 +411,8 @@ def _goal38_tree_progress(root, execution, rows):
     if (proof.get("schema") == "goal38_K3_image_oracle_offline_package_verification_v1"
             and proof.get("status") == "verified_prepared_not_submitted"
             and proof.get("preparation") == package and proof.get("candidate_paths") == 60):
-        state = _goal38_run_progress(root, package, [], oracle=True)
+        submission = _goal38_oracle_submission(root, execution)
+        state = _goal38_run_progress(root, package, rows, oracle=True, submission_verified=submission is not None)
         if state:
             progress["K3_oracle"] = dict(status=state["status"], note="آزمون تشخیصی ۶۰ تصویر. " + state["note"])
     return progress
@@ -359,8 +438,12 @@ class SnapshotReader:
         active_goal38 = (pointer.get("revision") == 38
                          and goal38.get("schema") == "goal38_full_corpus_prototype_execution_v1"
                          and pointer.get("goal") == goal38.get("goal"))
-        active_prototype, prototype_task = (_goal38_active_preparation(self.root, goal38) if active_goal38
-                                            else (None, None))
+        oracle = _goal38_oracle_submission(self.root, goal38) if active_goal38 else None
+        if oracle:
+            active_prototype, prototype_task = oracle["preparation"], None
+        else:
+            active_prototype, prototype_task = (_goal38_active_preparation(self.root, goal38) if active_goal38
+                                                else (None, None))
         if active_goal38 and not active_prototype:
             value = dict(active_goal_stage=goal38.get("portal_stage"), updated_at=goal38.get("updated_at"),
                          portal_local=goal38.get("portal_local_rows", []),
@@ -390,8 +473,8 @@ class SnapshotReader:
             if not path.is_relative_to(self.root.parent / "work") or dashboard.read_json(path).get("schema") not in (
                     "goal37_temporal_offline_preparation_v1", "goal37_recurrence_offline_preparation_v1",
                     "goal37_sensory_composition_offline_preparation_v1", "goal37_k4_constrained_native_preparation_v1",
-                    "goal38_descriptive_native_preparation_v1"):
-                raise ValueError("Registered Goal37 portal preparation differs")
+                    "goal38_descriptive_native_preparation_v1", ORACLE_PREPARATION):
+                raise ValueError("Registered portal preparation differs")
             from tools.protected_kinetic_api import sha
             prep = dashboard.read_json(path)
             if sha(path) != native["sha256"] or sha(prep["jobs_manifest"]["path"]) != prep["jobs_manifest"]["sha256"]:
@@ -458,7 +541,14 @@ class SnapshotReader:
                 row for row in goal38.get("portal_local_rows", [])
                 if not (row.get("task") == prototype_task and row.get("status") == "PREPARED_NOT_SUBMITTED")
             ]
-            if prototype_state:
+            if oracle:
+                value["rows"] = [row for row in value.get("rows", [])
+                                 if type(row.get("version")) is int and row["version"] == 1
+                                 and row.get("job_spec", {}).get("kernel_slug") == oracle["ref"]]
+                value["active_goal_stage"] = "Goal ۳۸ · آزمون تشخیصی ورودی سه‌کلاسه"
+                if oracle["controller_status"] == "native_artifacts_preserved":
+                    value["active_goal_stage"] += " · خروجی ذخیره شد"
+            elif prototype_state:
                 controller = dashboard.read_json(prototype_state.with_name("descriptive_native_controller.json"))
                 if (controller.get("schema") == "goal38_descriptive_native_controller_v1"
                         and controller.get("preparation") == active_prototype):
