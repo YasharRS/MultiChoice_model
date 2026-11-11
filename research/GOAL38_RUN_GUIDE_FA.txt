@@ -46,3 +46,22 @@ python -B -m tools.plot_goal38_full_corpus_choice_reporting --review NEW_REVIEW_
 python -B -m tools.run_goal38_fixture_precision --preparation PREPARATION.json --sha256 PREPARATION_SHA256 --offline-review PORTABLE_REVIEW.json
 
 دستور با پایتون احراز هویت مجزای Kaggle اجرا می‌شود. خروجی نسخهٔ ۱ ثبت‌شده کامل حفظ شد. آزمون تکرار صفر، رانش عددی در رسانایی NMDA و ولتاژ را حتی با ورودی یکسان نشان داد. برچسب نهایی اجرای فنی ERROR حفظ شده است. فایل technical_terminal_review_01.json نتیجهٔ بررسی جداگانهٔ آرایه‌ها را دارد. پرتال این شاخه روی http://127.0.0.1:8768/?view=live است.
+
+۱۵. بازپخش نسخهٔ توصیفی روی تکرارهای آرشیوی
+
+python -B -m tools.replay_goal38_fixed_reporting_repeats register --state STATE.json --output WORK/frozen_reporting_archived_repeats_registration_01.json
+python -B -m tools.replay_goal38_fixed_reporting_repeats run --registration WORK/frozen_reporting_archived_repeats_registration_01.json --sha256 REGISTRATION_SHA256 --output REPEAT_DIR
+
+بستهٔ سه‌کلاسه شامل ۱۵۰ تصویر و سه تکرار واقعی هر تصویر است. بستهٔ چهارکلاسه شامل ۷۲۰ تصویر و ده تکرار است. وزن خوانش و کالیبراسیون نسخهٔ توصیفی از پیش قفل شده‌اند. تکرار اول برای بازپخش امتیاز قبلی و تکرارهای دیگر برای سنجش پایداری خوانش به کار می‌روند. همین افراد و تصاویر در برازش توصیفی حضور داشته‌اند.
+
+۱۶. اعتبارسنجی خوانش در تقسیم‌های اصلی با مرجعِ اتصالِ TRAIN تصویری
+
+python -B -m tools.validate_goal38_reporting_folds register --output FOLD_REGISTRATION.json
+python -B -m tools.validate_goal38_reporting_folds fit --registration FOLD_REGISTRATION.json --sha256 REGISTRATION_SHA256 --task 3class --output K3_TRAIN_DIR
+python -B -m tools.validate_goal38_reporting_folds fit --registration FOLD_REGISTRATION.json --sha256 REGISTRATION_SHA256 --task 4class --output K4_TRAIN_DIR
+python -B -m tools.validate_goal38_reporting_folds evaluate --registration FOLD_REGISTRATION.json --sha256 REGISTRATION_SHA256 --TRAIN-lock TASK_TRAIN_DIR/TRAIN_lock.json --TRAIN-sha256 TRAIN_SHA256 --output TASK_HELD.json
+python -B -m tools.summarize_goal38_reporting_validation --held K3_HELD.json K4_HELD.json --sha256 K3_SHA256 K4_SHA256 --output REVIEW_DIR
+
+برازش فقط تکرار اول و پاسخ‌های بخش آموزش هر تقسیم را می‌بیند. ارزیابی پس از قفل‌کردن وزن‌ها با ده تکرار آرشیوی برای هر تصویر انجام می‌شود. پنج تقسیم منبع تصویر و پنج تقسیم فرد جدا هستند. خطاها نسبت به مرجع و کنترل بدون اطلاعات تصویر و با حدود همان تقسیم گزارش می‌شوند.
+
+دو تلاش سه‌کلاسه به سقف ارزیابی حل‌گر اولیه رسیدند. مسیر بازتولید عددی این دو با همان تابع هدف در tools.repair_goal38_k3_reporting_optimizer و ادامهٔ یک تلاشِ محدود به تعداد تکرار در tools.continue_goal38_k3_reporting_numeric ثبت شده است. وزن‌های معتبر قبلی، گزارش تمام تلاش‌ها و گواهی قفل TRAIN در پروندهٔ اجرای نسخهٔ توصیفی ارجاع داده شده‌اند.

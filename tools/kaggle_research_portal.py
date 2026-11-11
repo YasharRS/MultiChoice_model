@@ -598,6 +598,20 @@ class SnapshotReader:
             snap["portal_local"].append(dict(task=task, status="verified",
                 stage=f"نسخهٔ توصیفی · خطای دقت {score:.2f} واحد درصد · پنج معیار در محدوده",
                 measured_at=verified.get("recorded_at")))
+        if record.get("original_fold_review"):
+            review = _bound_work_document(self.root, record["original_fold_review"])
+            if review.get("status") != "independently_recounted_original_held_folds" or review.get("metrics_replayed") != 300:
+                raise ValueError("Exact original-fold review required")
+            snap["active_goal_stage"] = "هدف ۳۸ · مقایسه روی تصویر و فرد کنارگذاشته‌شده"
+            for task in ("3class", "4class"):
+                source = review["tasks"][task]["by_grouping"]["source"]
+                prior = 100 * source["native_winner"]["mean_errors"]["accuracy_mae"]
+                candidate = source["trajectory_and_noise"]
+                current = 100 * candidate["mean_errors"]["accuracy_mae"]
+                count = candidate["folds_within_endpoint_limits"]["choice_jsd"]
+                snap["portal_local"].append(dict(task=task, status="verified",
+                    stage=f"تصاویر کنارگذاشته‌شده · خطای دقت از {prior:.2f} به {current:.2f} واحد درصد · توزیع انتخاب {count}/5 بخش در محدوده",
+                    measured_at=review.get("recorded_at")))
         now = utcnow()
         q_age = dashboard.age(self.quotas.get("yasharrs", {}).get("checked_at"), now)
         if q_age is None or q_age > 120:
