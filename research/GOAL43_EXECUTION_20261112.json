@@ -386,7 +386,7 @@
   "goal_complete": false,
   "new_gpu_submissions": 3,
   "new_native_paths": 0,
-  "updated_at": "2026-11-12T08:03:38.503340+00:00",
+  "updated_at": "2026-11-12T08:05:50.344997+00:00",
   "K3_CLIP_leader_reliability": {
     "report": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k3_clip_leader_reliability_01.json",
@@ -664,5 +664,100 @@
     },
     "teaching_map_status": "closed_pooled_source_groups_and_easy_guards_failed",
     "no_new_remote_work": true
+  },
+  "K4_legacy_reference_full_trace": {
+    "status": "closed_no_grouped_wrong_rival_gain",
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k4_reference_full_trace_01.json",
+      "sha256": "856eebc2c87a56c9f4625dab866f1811f587a84ad215882f0824ede4ec88efc6"
+    },
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k4_reference_full_trace_registration_01.json",
+      "sha256": "91bb5f9fc709fb697d793e15e730fa50cce6d5ea015b89de52974ac284989fa2"
+    },
+    "pretarget": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k4_reference_full_trace_01_pretarget.json",
+      "sha256": "c64226c8bd6030e8e3d8c2f8cb909e9a62cb84b08b0447bbe7e58793f009da08"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal43_k4_reference_full_trace.py",
+      "sha256": "3efb6c3a85428050c3aed3d5f1ae12e53d94acedac4050f143196f65d8e863d3"
+    },
+    "forward_identity": {
+      "checkpoint_sha256": "62d5b9ba66ed2aeee618247a32ed1d31f5d2fa3d7eb3e0b3a2e897d987178be7",
+      "parameter_sha256": "e10b1dcb690c85eff0574346b9341fc3ffa36e67669652036ebbb96226986549",
+      "thresholds": [
+        10,
+        60,
+        2
+      ],
+      "preprocessing": {
+        "profile": "v31_reference",
+        "timesteps": 30,
+        "grayscale": true,
+        "intensity_scale": 255,
+        "dog_kernel": 7,
+        "dog_sigmas": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "dog_threshold": 50,
+        "dog_padding": 6,
+        "local_normalization": 8,
+        "image_padding_value": 0,
+        "spike_padding_value": 0,
+        "encoder_commit": "aa302c77cb61de6ec64e40927313137a9855ec6a",
+        "sparse_policy": "one_positive_entry_per_leading_bin",
+        "time_units": "ordered_latency_bins_not_ms"
+      },
+      "environment": {
+        "python": "3.13.15",
+        "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+        "torch": "2.11.0+cu128",
+        "torchvision": "0.26.0+cu128",
+        "numpy": "2.1.3",
+        "Pillow": "13.0.0",
+        "scikit-learn": "1.7.2",
+        "SpykeTorch-miladmozafari": "0.0.1",
+        "spyketorch_commit": "aa302c77cb61de6ec64e40927313137a9855ec6a"
+      }
+    },
+    "training_stimuli": 560,
+    "training_sources": 112,
+    "aggregate_training_choices": 11200,
+    "shuffles": 499,
+    "wrong_alternative_Brier": {
+      "W0": 0.20101281930487394,
+      "spike": 0.21721942538636577,
+      "potential": 0.21330381110807028,
+      "class_noise": 0.18918110223098628
+    },
+    "focal_Brier": {
+      "W0": {
+        "cup_to_pear": 0.05392414718537148,
+        "pear_to_cup": 0.03321511058872892
+      },
+      "spike": {
+        "cup_to_pear": 0.0678651258249462,
+        "pear_to_cup": 0.05355157364137373
+      },
+      "potential": {
+        "cup_to_pear": 0.06773895768805721,
+        "pear_to_cup": 0.05232082243822014
+      }
+    },
+    "guards_passed": 0,
+    "guards_total": 12,
+    "process_seconds": 3.359375,
+    "wall_seconds": 3.401076000001922,
+    "held_outcomes_opened": false,
+    "new_native_paths": 0,
+    "promoted": false
   }
 }
