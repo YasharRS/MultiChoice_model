@@ -1,6 +1,6 @@
 {
   "schema": "human_fit_goal43_execution_v1",
-  "status": "active_corrected_K3_exact_v1_after_preserved_transport_failure",
+  "status": "active_K3_native_anchors_and_K4_late_cue_preparation",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v43.json",
     "sha256": "ce1265133849afbd32a63aa740ce074e57f04d94a2732df29aa0e13137d16c3a"
@@ -72,7 +72,7 @@
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\paired_recurrence_full_review_01\\native\\comparison.json",
       "sha256": "c21e01c61b749e017e1d839d48893fd3daca22bbf063cc8f87e5dbdd8aefac5b"
     },
-    "K3": "corrected_exact_private_v1_RUNNING_pending_actual_cuda_gates",
+    "K3": "corrected_exact_private_v1_running_archived_ON_anchors_and_nominal_controls",
     "K4_train_review": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\paired_recurrence_full_review_01\\ownTRAIN_repeat_variability_01.json",
       "sha256": "fb0b6b8e0f43457158814326278cec1302da1f7f7c7089faaf7a6bff250221d3"
@@ -380,13 +380,17 @@
       "human_outcomes_opened": false,
       "held_outcomes_opened": false,
       "targeted_tests_passed": 8
+    },
+    "K3_exact_control_live_receipt": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal43-k3-t11-recurrence-20261112t074415z\\paired_control_progress_observation_01.json",
+      "sha256": "dfa3ac7397a05b87b6c3a7e9519afa4dd92dfe20c3a5da2150977b54a0d8f133"
     }
   },
   "accepted_tasks": [],
   "goal_complete": false,
   "new_gpu_submissions": 3,
   "new_native_paths": 0,
-  "updated_at": "2026-11-12T08:05:50.344997+00:00",
+  "updated_at": "2026-11-12T08:12:50.830241+00:00",
   "K3_CLIP_leader_reliability": {
     "report": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k3_clip_leader_reliability_01.json",
@@ -759,5 +763,35 @@
     "held_outcomes_opened": false,
     "new_native_paths": 0,
     "promoted": false
+  },
+  "K4_exact_W0_disjoint_late_cue": {
+    "status": "scoring_registered_before_exact_extraction",
+    "scoring_registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k4_exact_W0_late_cue_scoring_registration_01.json",
+      "sha256": "f4b73b1c552164ba279754506fde6f8b2be9fcfa9e541ff2418d6e654efb3cd3"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\score_goal43_k4_late_potential.py",
+      "sha256": "536d49e2f77a98979e7712b6e0ccd09728cf7f990bf9094937c2aa39d2afc0c7"
+    },
+    "frozen_identity": "W0",
+    "context": "source_0_ownTRAIN",
+    "images_target": 560,
+    "late_bin_edges_ticks": [
+      3167,
+      3500,
+      3833
+    ],
+    "controls": [
+      "W0",
+      "W0_plus_exact_early_voltage",
+      "W0_plus_early_voltage_plus_matched_late_spikes",
+      "class_noise"
+    ],
+    "rationale": "Archived first events in both reciprocal high-noise cells during earliest two full bins disjoint from the previous early window; many existing native choices remain uncommitted at onset.",
+    "late_features_or_targets_opened": false,
+    "held_outcomes_opened": false,
+    "native_qualified": false,
+    "submitted": false
   }
 }
