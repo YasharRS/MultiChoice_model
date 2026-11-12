@@ -1,6 +1,6 @@
 {
   "schema": "goal40_execution_v1",
-  "status": "active_K4_reciprocal_CPU_verified_K3_guarded_screens_closed",
+  "status": "active_K4_reciprocal_exact_v1_in_progress_K3_unchanged",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v40.json",
     "sha256": "8846e79249228ae5b5a5b61f485128e2880ff09544fac123db8ad7b2b52d44bc"
@@ -12,7 +12,7 @@
   "held_outcomes_read": false,
   "model_promoted": false,
   "new_native_paths": 0,
-  "new_gpu_submissions": 0,
+  "new_gpu_submissions": 3,
   "goal_complete": false,
   "k3": {
     "report": {
@@ -86,10 +86,30 @@
       },
       "local_CPU_checks": 11,
       "image_paths_measured": 0,
-      "status": "verified_CPU_fixture_CUDA_and_paired_ownTRAIN_pending"
+      "status": "running_exact_v1_CUDA_validation_pending",
+      "active_preparation": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-reciprocal-nmda-20261112t024136z\\preparation.json",
+        "sha256": "3d6684a0a374179f86d560a15d89f4d88f08f697c7bb60ac5ae703f32c502ca8"
+      },
+      "official_submission": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-reciprocal-nmda-20261112t024136z\\server_submission_validation_01.json",
+        "sha256": "d85218feec4446d0c989f6c73a82d651528ed1fb5ac3b4553d697e77cee75efd"
+      },
+      "controller_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-reciprocal-nmda-20261112t024136z\\parallel_native_pilot_controller.json",
+      "first_offline_packaging_failure": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-reciprocal-nmda-20261112t024109z\\offline_packaging_failure_01.json",
+        "sha256": "6f77518b8f65f03d05784b4e3731a0bc5f02fa5998fdb08593e97d7ae240d740"
+      },
+      "finalizer_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-reciprocal-nmda-20261112t024136z\\local_finalization_01.json",
+      "offline_archive_preflight": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_reciprocal_cuda_adapter_archive_checks_01.json",
+        "sha256": "74a9c7ba4457c4928dbb039b8dbf62a78514b928224f2f2b21ff920226e77ccf"
+      },
+      "protected_baseline_reproduced_paths": 1680,
+      "protected_baseline_reproduced_batches": 108
     }
   },
-  "recorded_at": "2026-11-12T02:34:12.771512+00:00",
+  "recorded_at": "2026-11-12T02:46:59.459107+00:00",
   "prior_repo_pointer": {
     "schema": "current_pooled_human_fit_goal_pointer_v1",
     "revision": 38,
@@ -106,6 +126,7 @@
   "app_goal_remains_active_prior_wording": true,
   "validation": {
     "existing_tests_passed": 66,
-    "note": "Default Windows pytest temporary directory was inaccessible. Tests passed using a fresh project-work temporary directory."
+    "note": "Default Windows pytest temporary directory was inaccessible. Tests passed using a fresh project-work temporary directory.",
+    "paired_scoring_tests_passed": 10
   }
 }
