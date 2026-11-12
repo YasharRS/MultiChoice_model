@@ -1,6 +1,6 @@
 {
   "schema": "goal40_execution_v1",
-  "status": "active_K4_control_failure_reviewed_and_preserved_K3_K4_mechanism_preflights",
+  "status": "active_K3_K4_outcome_blind_operating_controls",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v40.json",
     "sha256": "8846e79249228ae5b5a5b61f485128e2880ff09544fac123db8ad7b2b52d44bc"
@@ -51,7 +51,7 @@
       "disposition": "Close this 0–100/100–200 ms paired t11 trajectory contrast. Wrong-option shift loss gains .000193, one source fold reverses, whole-source permutation p=.124. Exact t11 retained. No held access or new run."
     },
     "equal_area_gaba": {
-      "status": "verified_exact_t11_CPU_transport_direction_pending",
+      "status": "closed_local_weak_drive_no_direction_qualified",
       "proof": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k3_equal_area_gaba_cpu_01.json",
         "sha256": "063252da576f3e5f3eef95855bbc17778e1c88e6c2c43900205a7016fd79a96d"
@@ -68,7 +68,48 @@
       "new_remote_jobs": 0,
       "direction_selected": false,
       "rationale": "Exact same-time ownTRAIN native rival readiness shows available alternatives, while prior t11 tuning and class-column perturbations do not recover them robustly. This tests inhibitory persistence at constant single-pulse area around exact t11 rather than another unnormalized GABA amplitude or input gain scan.",
-      "next": "Qualify both bracket settings on matched weak competing-drive controls with exact t11 raw replay and CPU–CUDA parity. The saved inhibitory raster spans only physical slot zero and cannot qualify a direction across the 420 ownTRAIN images."
+      "next": "Retain t11. Close the tested equal-area ±10% bracket after both signs add a timeout to the same weak preferred slot, reduce strong preferred controls, and produce no additional rival choice. No CUDA or human image qualification.",
+      "weak_control_registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k3_weak_drive_gaba_registration_01.json",
+        "sha256": "e46fbe9a6d99052a3b7b4019ae8539bdd7fe45639c4285217ea6927fc8965d4b"
+      },
+      "weak_control_status": "complete_independent_raw_readout_replay",
+      "weak_control_report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k3_weak_drive_gaba_cpu_01.json",
+        "sha256": "281eb83c33bf5452e8f3bb136bd17737bc7423a0d08fc6a9f8f73115b8c1eaeb"
+      },
+      "weak_control_raw_counts": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k3_weak_drive_gaba_cpu_01_raw_counts.npz",
+        "sha256": "a43c7f15bacbf55c5a70f10f83d2f12815870b7b33c835fe0f89968abb85f800"
+      },
+      "weak_control_findings": {
+        "order": [
+          "protected_t11",
+          "shorter_GABA_decay",
+          "longer_GABA_decay"
+        ],
+        "weak_preferred": [
+          4,
+          3,
+          3
+        ],
+        "weak_rival": [
+          1,
+          1,
+          1
+        ],
+        "weak_timeout": [
+          1,
+          2,
+          2
+        ],
+        "strong_preferred": [
+          3,
+          2,
+          2
+        ],
+        "local_control_seeds": 1
+      }
     }
   },
   "k4": {
@@ -198,7 +239,7 @@
       "finding": "All three exact v1 notebooks reproduce the same preferred-drive failure at .25 on shared physical seed and slots. Focal correct controls drop 6/8 to 0/8, with peaks below the fixed 20 Hz readout. All blank controls still pass. The candidate is scientifically ineligible and is not a technical retry."
     },
     "self_preserving_NMDA_reservoir": {
-      "status": "algebra_only_verified_full_physical_control_pending",
+      "status": "full_CPU_fixture_verified_local_operating_controls_restarted",
       "proof": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_nmda_reservoir_algebra_01.json",
         "sha256": "a3b6daad97376c4b3c170109796c6952eb90e72671a7b969a0a245e0723f8ae3"
@@ -211,10 +252,46 @@
       "new_remote_jobs": 0,
       "candidate_promoted": false,
       "rationale": "Preserve all selective self weights while testing reciprocal transfer funded by balanced couplings to the nonselective reservoir. This isolates the diagnosed self-recruitment failure without altering the original decision threshold. Dense/population balance is verified but does not predict favorable winner changes.",
-      "next": "Qualify the full graph with exact W0 zero replay, dense and two-GPU parity, unchanged blank and all preferred controls, then outcome-blind weak pair drive before any ownTRAIN images."
+      "next": "Read and verify the full paired operating controls when the existing worker ends. Require unchanged blank and preferred controls and useful weak pair response before private CUDA parity and ownTRAIN image planning.",
+      "graph": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\decision\\goal40_nmda_reservoir.py",
+        "sha256": "9fd74e668b173a3c491a956e162165760f9bbbd84a1105f8d18fffb23f5f651d"
+      },
+      "cpu_fixture": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_nmda_reservoir_cpu_01\\report.json",
+        "sha256": "c5034bb6ba43e5a4eee8a0736aea0084731efc781b06daaeaaba51538c1b1fae"
+      },
+      "cpu_fixture_registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_nmda_reservoir_cpu_registration_01.json",
+        "sha256": "8b426ab3edd20392f2df8eb83e446bda62aa0bf562f9a1920974c5d8421a06d9"
+      },
+      "operating_registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_nmda_reservoir_operating_registration_01.json",
+        "sha256": "78fd1f630c5232f13577dc6bfdaab9231389d4fa3604d8bc353961cd2d0a3072"
+      },
+      "operating_pid": 15356,
+      "operating_progress": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_nmda_reservoir_operating_cpu_03\\progress.jsonl",
+      "cuda_adapter": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\decision\\goal40_nmda_reservoir_cuda.py",
+        "sha256": "936abf4fa22256d21e0b62b1ec01878d4dd3c94df312570fbe459fe3f9b81e5e"
+      },
+      "cuda_offline_fixture": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_nmda_reservoir_cuda_cold_preflight_01.json",
+        "sha256": "f27949a080ce4020e95ebdde8388603c9760a74df126ce4fb8ec849be08306c1"
+      },
+      "operating_stdout": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_nmda_reservoir_operating_cpu_03.stdout.log",
+      "operating_stderr": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_nmda_reservoir_operating_cpu_03.stderr.log",
+      "operating_technical_interruption": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_nmda_reservoir_operating_technical_interruption_01.json",
+        "sha256": "26da9aa3fde6aa24567251a033c5260f1a5c6b502fc3fddbdf2bbc3cc9984273"
+      },
+      "operating_failed_direct_invocation": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_nmda_reservoir_operating_cpu_02.stderr.log",
+        "sha256": "0296ef8a4e515d8e5ed14d44a718d5094454a74388be55b499f3e1a8cd039d86"
+      }
     }
   },
-  "recorded_at": "2026-11-12T03:09:16.529622+00:00",
+  "recorded_at": "2026-11-12T03:22:49.091668+00:00",
   "prior_repo_pointer": {
     "schema": "current_pooled_human_fit_goal_pointer_v1",
     "revision": 38,
@@ -232,6 +309,7 @@
   "validation": {
     "existing_tests_passed": 66,
     "note": "Default Windows pytest temporary directory was inaccessible. Tests passed using a fresh project-work temporary directory.",
-    "paired_scoring_tests_passed": 10
+    "paired_scoring_tests_passed": 10,
+    "reservoir_scoped_regression_tests_passed": 11
   }
 }
