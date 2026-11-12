@@ -1,6 +1,6 @@
 {
   "schema": "human_fit_goal42_execution_v1",
-  "status": "active_temporal_capacity_test_shared_weights_in_progress",
+  "status": "active_shared_temporal_capacity_closed_under_easy_guards",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v42.json",
     "sha256": "97f8d87e345951d4a7b1876d3538753b366aa9360c01341e0c1c05f2facd4971"
@@ -1047,7 +1047,7 @@
   "held_outcomes_read": false,
   "accepted_tasks": [],
   "goal_complete": false,
-  "recorded_at": "2026-11-12T06:36:54.700632+00:00",
+  "recorded_at": "2026-11-12T06:42:14.741415+00:00",
   "temporal_sensory_rank_feasibility": {
     "report": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\temporal_rank_feasibility_01.json",
@@ -1131,6 +1131,137 @@
       }
     },
     "cpu_seconds": 5.953125,
-    "next": "Measure how much of this rank support survives one common temporal vector and protected easy-leader constraints."
+    "next": "Any further temporal correction needs an independently supported early, label-blind, stimulus-varying signal or a physically distinct measured Wang sensitivity before training or dispatch. The uniform input clocks, fixed symmetric mixing and shared temporal-rank variants are already covered at their stated scopes.",
+    "shared_weight_capacity": {
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\shared_temporal_weights_01.json",
+        "sha256": "c3606d0ad3c939c91e93e6514e147fd9a34ba08e7b280fc6c93cdbb1dd7143c9"
+      },
+      "input_freeze": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\shared_temporal_weights_01_pretarget.json",
+        "sha256": "a5bfd66bfaf2cfc340808e30842992e2476ef803c97362997cd3765dd8abc74d"
+      },
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\shared_temporal_weights_registration_01.json",
+        "sha256": "0f0daf01167ef5259a1c6f93bd5919169f3f5ca1221e3403036ebf7430ee3c28"
+      },
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal42_shared_temporal_weights.py",
+        "sha256": "0c149d19d484b2ebe922ebf0afd9b0d3b5eb7f61e5bbb34458b96e4f21a37722"
+      },
+      "verified_witnesses": {
+        "3class": {
+          "250": {
+            "all_original_easy_unique": {
+              "maximum": 1,
+              "focal_counts": {
+                "cow_to_dog": 1
+              },
+              "illustrative_human_targets": {
+                "cow_to_dog": 9
+              },
+              "active_bins": 8,
+              "effective_duration_ms": 153.13957453884913
+            },
+            "original_correct_easy_unique": {
+              "maximum": 1,
+              "focal_counts": {
+                "cow_to_dog": 1
+              },
+              "illustrative_human_targets": {
+                "cow_to_dog": 9
+              },
+              "active_bins": 6,
+              "effective_duration_ms": 154.14055531573135
+            }
+          },
+          "1000": {
+            "all_original_easy_unique": {
+              "maximum": 3,
+              "focal_counts": {
+                "cow_to_dog": 3
+              },
+              "illustrative_human_targets": {
+                "cow_to_dog": 9
+              },
+              "active_bins": 6,
+              "effective_duration_ms": 115.98599646626225
+            },
+            "original_correct_easy_unique": {
+              "maximum": 3,
+              "focal_counts": {
+                "cow_to_dog": 3
+              },
+              "illustrative_human_targets": {
+                "cow_to_dog": 9
+              },
+              "active_bins": 4,
+              "effective_duration_ms": 108.48670730566197
+            }
+          }
+        },
+        "4class": {
+          "250": {
+            "all_original_easy_unique": {
+              "maximum": 3,
+              "focal_counts": {
+                "cup_to_pear": 3,
+                "pear_to_cup": 0
+              },
+              "illustrative_human_targets": {
+                "cup_to_pear": 4,
+                "pear_to_cup": 5
+              },
+              "active_bins": 7,
+              "effective_duration_ms": 134.532485231455
+            },
+            "original_correct_easy_unique": {
+              "maximum": 3,
+              "focal_counts": {
+                "cup_to_pear": 3,
+                "pear_to_cup": 0
+              },
+              "illustrative_human_targets": {
+                "cup_to_pear": 4,
+                "pear_to_cup": 5
+              },
+              "active_bins": 7,
+              "effective_duration_ms": 166.10847163972494
+            }
+          },
+          "1000": {
+            "all_original_easy_unique": {
+              "maximum": 1,
+              "focal_counts": {
+                "cup_to_pear": 0,
+                "pear_to_cup": 1
+              },
+              "illustrative_human_targets": {
+                "cup_to_pear": 4,
+                "pear_to_cup": 5
+              },
+              "active_bins": 7,
+              "effective_duration_ms": 92.00902070418473
+            },
+            "original_correct_easy_unique": {
+              "maximum": 1,
+              "focal_counts": {
+                "cup_to_pear": 0,
+                "pear_to_cup": 1
+              },
+              "illustrative_human_targets": {
+                "cup_to_pear": 4,
+                "pear_to_cup": 5
+              },
+              "active_bins": 6,
+              "effective_duration_ms": 112.30660460549736
+            }
+          }
+        }
+      },
+      "cpu_seconds": 5.78125,
+      "native_qualification": false,
+      "disposition": "Class-common nonnegative temporal pooling cannot supply the focal deterministic ranks under either recorded easy-leader guard. This bound is scoped to integrated rank with per-image easy preservation and does not exclude a stimulus-dependent causal correction, weaker aggregate protections or Wang dynamics."
+    }
   }
 }
