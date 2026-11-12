@@ -1,6 +1,6 @@
 {
   "schema": "human_fit_goal42_execution_v1",
-  "status": "active_exact_K3_lower_layer_assay_closed_no_protection_pass",
+  "status": "active_conv2_and_exact_archived_Conv3_diagnostics_closed",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v42.json",
     "sha256": "97f8d87e345951d4a7b1876d3538753b366aa9360c01341e0c1c05f2facd4971"
@@ -28,7 +28,7 @@
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_context_coverage_registry_02\\registry.json",
       "sha256": "db67c596a6f80d1059585091fa13edde44ca8f0013ddcacd2a2734cc64f6921d"
     },
-    "stage": "Conv2_increment_fails_original_ownTRAIN_protections",
+    "stage": "Conv2_and_two_archived_Conv3_cases_below_qualification",
     "fresh_verified_paths_from_prior_revision": 70,
     "full_task_R10": false,
     "dual_contender_trigger": {
@@ -340,11 +340,133 @@
       "new_native_paths": 0,
       "held_outcomes_opened": false,
       "dispatch_qualified": false
+    },
+    "archived_Conv3_cases": {
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k3_archived_conv3_cases_01.json",
+        "sha256": "9e4b2b24e48792b38305ae0e887b7fe2bb30f6e5e6acd5b5f9c4f156341a1a2e"
+      },
+      "pretarget": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k3_archived_conv3_cases_01_pretarget.json",
+        "sha256": "70e2d8b41543f62583eb68fe42a2809ab5fcd664c38232652d58c83662b4d2b7"
+      },
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k3_archived_conv3_cases_registration_01.json",
+        "sha256": "a13b6e5fd36f8b9f403a1d93c8867ffe0d302a7518b346c8cc4964bed4755b84"
+      },
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal42_k3_archived_conv3_cases.py",
+        "sha256": "48d40a49139a848f3a0f37767adeaedf231fb5766394cd39a14a474342381c46"
+      },
+      "scope": "Same SHA-verified JPEGs, three grouped ownTRAIN folds. Checkpoint and channel-threshold identity are scoped per case.",
+      "contrasts": {
+        "original": {
+          "observed_paired_gain": -0.008270568365485568,
+          "null_q95": 0.006905515245551867,
+          "unadjusted_paired_tail": 0.884,
+          "holm_adjusted_paired_tail": 1.0,
+          "gates": {
+            "primary_holm_tail_at_most_05": false,
+            "pooled_and_all_folds_rivals_improve": false,
+            "pooled_difficulty_nonworse": false,
+            "easy_difficulty_and_rivals_nonworse": false,
+            "cow92_rival_brier_and_dog_error_improve": false
+          },
+          "supports_separate_registered_pilot": false
+        },
+        "physical_initial": {
+          "observed_paired_gain": -0.0017799229652353552,
+          "null_q95": 0.0025096936008242817,
+          "unadjusted_paired_tail": 0.874,
+          "holm_adjusted_paired_tail": 1.0,
+          "gates": {
+            "primary_holm_tail_at_most_05": false,
+            "pooled_and_all_folds_rivals_improve": false,
+            "pooled_difficulty_nonworse": false,
+            "easy_difficulty_and_rivals_nonworse": false,
+            "cow92_rival_brier_and_dog_error_improve": false
+          },
+          "supports_separate_registered_pilot": false
+        }
+      },
+      "pooled": {
+        "original": {
+          "difficulty": 0.03112074544792039,
+          "wrong_alternative": 0.08980410685023439,
+          "images": 420,
+          "observed_wrong_mass": 178.44999999999993
+        },
+        "physical_initial": {
+          "difficulty": 0.029676442000737543,
+          "wrong_alternative": 0.08331346144998417,
+          "images": 420,
+          "observed_wrong_mass": 178.44999999999993
+        },
+        "trained": {
+          "difficulty": 0.029890507724393844,
+          "wrong_alternative": 0.08153353848474881,
+          "images": 420,
+          "observed_wrong_mass": 178.44999999999993
+        },
+        "class_noise": {
+          "difficulty": 0.029315046571106153,
+          "wrong_alternative": 0.0833139833553744,
+          "images": 420,
+          "observed_wrong_mass": 178.44999999999993
+        }
+      },
+      "focal": {
+        "original": {
+          "difficulty": 0.027096583001519427,
+          "wrong_alternative": 0.08905424906418548,
+          "images": 28,
+          "observed_wrong_mass": 16.099999999999998,
+          "human_dog_conditional_share": 0.5062111801242238,
+          "predicted_dog_conditional_share": 0.5318324609451043,
+          "dog_signed_error": 0.025621280820880443,
+          "dog_absolute_error": 0.025621280820880443
+        },
+        "physical_initial": {
+          "difficulty": 0.02389332418212109,
+          "wrong_alternative": 0.07044673039855709,
+          "images": 28,
+          "observed_wrong_mass": 16.099999999999998,
+          "human_dog_conditional_share": 0.5062111801242238,
+          "predicted_dog_conditional_share": 0.5284690879923903,
+          "dog_signed_error": 0.022257907868166504,
+          "dog_absolute_error": 0.022257907868166504
+        },
+        "trained": {
+          "difficulty": 0.027591043940900496,
+          "wrong_alternative": 0.06627891278806222,
+          "images": 28,
+          "observed_wrong_mass": 16.099999999999998,
+          "human_dog_conditional_share": 0.5062111801242238,
+          "predicted_dog_conditional_share": 0.5134844821786677,
+          "dog_signed_error": 0.007273302054443875,
+          "dog_absolute_error": 0.007273302054443875
+        },
+        "class_noise": {
+          "difficulty": 0.015688997102893704,
+          "wrong_alternative": 0.058648567065021376,
+          "images": 28,
+          "observed_wrong_mass": 16.099999999999998,
+          "human_dog_conditional_share": 0.5062111801242238,
+          "predicted_dog_conditional_share": 0.505800290592785,
+          "dog_signed_error": -0.00041088953143886275,
+          "dog_absolute_error": 0.00041088953143886275
+        }
+      },
+      "added_process_seconds": 3.78125,
+      "dispatched": false,
+      "new_native_paths": 0,
+      "held_outcomes_opened": false,
+      "protected_t11_retained": true
     }
   },
   "k4": {
     "protected": "W0",
-    "stage": "fixed_prestimulus_control_failed_bidirectional_effect",
+    "stage": "physical_initial_Conv3_fails_pooled_and_grouped_gates",
     "early_spatial_negative": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_early_spatial_cue_02.json",
       "sha256": "0e06883971302f59a2e07fdf0dcb2284401d5e884df7f15afbc145c13b3652df"
@@ -584,6 +706,126 @@
         }
       },
       "new_native_dispatch": false
+    },
+    "physical_initial_Conv3_case": {
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k4_physical_initial_rival_signal_01.json",
+        "sha256": "fb418f49d06ccb2a0e58d3438c60bc58994343635f5fc19075e19250dd490a38"
+      },
+      "pretarget": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k4_physical_initial_rival_signal_01_pretarget.json",
+        "sha256": "64749b7e9dce97085d87c47a14ec2a803a266568a89cebbccda0e0c9613890e1"
+      },
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k4_physical_initial_rival_signal_registration_01.json",
+        "sha256": "4125ebc4441e4099726db532bb1977d0949f1275e81f1b04ce5b883543f1c10f"
+      },
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal42_k4_physical_initial_rival_signal.py",
+        "sha256": "fc31d57377946d14df91c9115a7b4e4ab33ea86acc54c978911bf97d1c39a37d"
+      },
+      "scope": "Matched JPEGs, three grouped ownTRAIN folds and 499 grouped permutations. Physical_initial has original weights and W0 channel thresholds.",
+      "pooled_Brier": {
+        "trained": {
+          "difficulty": 0.02123421438138508,
+          "wrong_alternative": 0.20101281930487394
+        },
+        "original": {
+          "difficulty": 0.021460924457185265,
+          "wrong_alternative": 0.20081166761180486
+        },
+        "physical_initial": {
+          "difficulty": 0.021309268488255137,
+          "wrong_alternative": 0.2009123595302249
+        }
+      },
+      "comparison": {
+        "difficulty": {
+          "pooled_gain_vs_Conv3": -7.505410687005595e-05,
+          "pooled_gain_vs_class_noise": 0.003481463061623457,
+          "three_group_gains_vs_Conv3": [
+            -0.00018641135800767086,
+            8.52060037743246e-05,
+            -0.00011158393847263658
+          ],
+          "three_group_gains_vs_class_noise": [
+            -0.0017353957106256584,
+            0.0032237063790565056,
+            0.009535729491133873
+          ],
+          "shuffle_tail_vs_class_noise": 0.002
+        },
+        "wrong_alternative": {
+          "pooled_gain_vs_Conv3": 0.00010045977464903655,
+          "pooled_gain_vs_class_noise": -0.011731257299238608,
+          "three_group_gains_vs_Conv3": [
+            0.0021620588434502486,
+            -0.0003178464170957851,
+            -0.002143202651794892
+          ],
+          "three_group_gains_vs_class_noise": [
+            -0.03448349524975467,
+            0.010150747263348973,
+            -0.0037048808740016495
+          ],
+          "shuffle_tail_vs_class_noise": 0.002
+        }
+      },
+      "focal": {
+        "trained": {
+          "cup_to_pear": {
+            "images": 28,
+            "wrong_trials": 192,
+            "class_noise": 0.06065092054182888,
+            "probe": 0.05392414718537148
+          },
+          "pear_to_cup": {
+            "images": 28,
+            "wrong_trials": 218,
+            "class_noise": 0.03816412602280209,
+            "probe": 0.03321511058872892
+          }
+        },
+        "original": {
+          "cup_to_pear": {
+            "images": 28,
+            "wrong_trials": 192,
+            "class_noise": 0.06065092054182888,
+            "probe": 0.053649803212674256
+          },
+          "pear_to_cup": {
+            "images": 28,
+            "wrong_trials": 218,
+            "class_noise": 0.03816412602280209,
+            "probe": 0.03204542849545046
+          }
+        },
+        "physical_initial": {
+          "cup_to_pear": {
+            "images": 28,
+            "wrong_trials": 192,
+            "class_noise": 0.06065092054182888,
+            "probe": 0.053599272604261394
+          },
+          "pear_to_cup": {
+            "images": 28,
+            "wrong_trials": 218,
+            "class_noise": 0.03816412602280209,
+            "probe": 0.032047266335313226
+          }
+        }
+      },
+      "gates": {
+        "pooled_wrong_Brier_positive_vs_both": false,
+        "all_group_wrong_Brier_positive_vs_both": false,
+        "conditional_shuffle_tail_at_most_05": true,
+        "pooled_difficulty_Brier_nonworse_vs_both": false,
+        "both_focal_directions_improve_vs_W0_and_class_noise": true
+      },
+      "process_seconds": 7.765625,
+      "protected_W0_retained": true,
+      "qualified": false,
+      "native_dispatch": false
     }
   },
   "original_fold_noimage_bank": {
@@ -603,5 +845,5 @@
   "held_outcomes_read": false,
   "accepted_tasks": [],
   "goal_complete": false,
-  "recorded_at": "2026-11-12T06:21:25.654498+00:00"
+  "recorded_at": "2026-11-12T06:26:50.223168+00:00"
 }
