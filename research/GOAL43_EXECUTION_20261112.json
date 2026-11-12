@@ -1,6 +1,6 @@
 {
   "schema": "human_fit_goal43_execution_v1",
-  "status": "active_no_promoted_K3_or_K4_after_exact_visual_and_recurrence_tests",
+  "status": "active_original_fit_unachieved_after_runner_transfer_capacity_screen",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v43.json",
     "sha256": "ce1265133849afbd32a63aa740ce074e57f04d94a2732df29aa0e13137d16c3a"
@@ -590,7 +590,7 @@
   "goal_complete": false,
   "new_gpu_submissions": 3,
   "new_native_paths": 0,
-  "updated_at": "2026-11-12T08:50:52.783900+00:00",
+  "updated_at": "2026-11-12T08:56:39.580862+00:00",
   "K3_CLIP_leader_reliability": {
     "report": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k3_clip_leader_reliability_01.json",
@@ -1351,5 +1351,80 @@
     },
     "human_outcomes_opened_local_ownTRAIN_only": true,
     "new_native_wang_paths": 0
+  },
+  "binwise_runner_transfer": {
+    "status": "closed_optimistic_direct_dose_rank_below_focal_reference",
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\binwise_runner_transfer_01.json",
+      "sha256": "dc618d3e8d6d1488e58be7953a2d27daa626e0571c29105ef5362a32d9a37c09"
+    },
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\binwise_runner_transfer_registration_02.json",
+      "sha256": "19aa0fe0471213eb4ae763cfe2ad703385df65b2e50b1eb52ebdc59bfd707fca"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal43_binwise_runner_transfer.py",
+      "sha256": "403ea5e8bd15ccc6dd5e85de57df00dbd8cfe8c4a0a62a566eba721703b4037f"
+    },
+    "focal_capacity": {
+      "3class": {
+        "250": {
+          "cow_to_dog": {
+            "one_sided": 3,
+            "fair_signed": 3
+          }
+        },
+        "1000": {
+          "cow_to_dog": {
+            "one_sided": 3,
+            "fair_signed": 4
+          }
+        }
+      },
+      "4class": {
+        "250": {
+          "cup_to_pear": {
+            "one_sided": 3,
+            "fair_signed": 3
+          },
+          "pear_to_cup": {
+            "one_sided": 0,
+            "fair_signed": 0
+          }
+        },
+        "1000": {
+          "cup_to_pear": {
+            "one_sided": 0,
+            "fair_signed": 0
+          },
+          "pear_to_cup": {
+            "one_sided": 0,
+            "fair_signed": 0
+          }
+        }
+      }
+    },
+    "original_rate_scope": {
+      "3class": 420,
+      "4class": 560
+    },
+    "process_seconds": 0.078125,
+    "failed_local_registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\binwise_runner_transfer_registration_01.json",
+      "sha256": "c4f6564cc58265ac64279632e2a6d6e2435035817353b30fb6b68b8e04dbb9e8"
+    },
+    "failed_local_source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\binwise_runner_transfer_attempt01_source.py",
+      "sha256": "b034672a338800a9f884e71529146068f71e876ce771e0d697b9ceae25268393"
+    },
+    "failed_local_log": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\binwise_runner_transfer_attempt01.log",
+      "sha256": "f3c54a85a903c0c6f34617bcaeb8358cda434dbb4041db2fbedde33c7a3a890d"
+    },
+    "nature_of_failure": "Missing threadpoolctl import stopped before physical arrays were opened. No design change.",
+    "scope": "One-sided half-gap and symmetric equal-sign binwise leader/positive runner transfer only. Per-image/bin/rival relaxed upper bounds including ties, no easy guards.",
+    "held_outcomes_opened": false,
+    "native_paths": 0,
+    "promoted": false
   }
 }
