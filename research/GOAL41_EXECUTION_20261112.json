@@ -1,6 +1,6 @@
 {
   "schema": "goal41_execution_v1",
-  "status": "active_both_initial_diagnostics_reviewed_K4_focal_followup_preparing",
+  "status": "active_targeted_audits_reviewed_no_candidate_qualified",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v41.json",
     "sha256": "de0b0c3741c338c82f74a02cdcc6e139b994466e82e0db9c8f735fefc7c445f3"
@@ -104,7 +104,9 @@
     "accuracy_floor": 0.10666666666666667,
     "original_accuracy_margin": 0.08929166666666662,
     "process_seconds": 2.015625,
-    "disposition": "Within the fixed empirical R3 support and guards, leader-only mass release cannot pass accuracy even under an optimistic per-image bound. Keep t11 and require genuinely changed native option support in the next pilot."
+    "disposition": "Within the fixed empirical R3 support and guards, leader-only mass release cannot pass accuracy even under an optimistic per-image bound. Keep t11 and require genuinely changed native option support in the next pilot.",
+    "next": "Only exact t11 R3 exists on the ten focal source_0 Cow92 images. Distinguish finite-repeat sparsity from model error before another perturbation. A prospective small confirmation can add seven disjoint exact native streams per image with an excluded technical R0 anchor, unchanged identity and early readout, and a separate ownTRAIN focal uncertainty comparison. Not submitted.",
+    "accuracy_floor_independent_check": "8/75 via the per-cell reachable correct-fraction intervals, even with nonaccuracy guards relaxed"
   },
   "k4": {
     "status": "early_Conv2_activity_closed_negative",
@@ -135,7 +137,103 @@
     "qualification_passed": false,
     "process_seconds": 0.75,
     "disposition": "Do not dispatch this cue. Negative in all three inner source groups. Retain W0.",
-    "next": "Independently test stimulus-specific reciprocal Cup/Pear wrong-choice consistency across participant halves at 92 percent noise, using the original split and shrinkage and complementary sources. This is a local TRAIN-only diagnostic before any new directional connector."
+    "next": "Retain W0. Do not fit a shared reciprocal rule from this assay. Any candidate must demonstrate genuine human-aligned wrong-option support on independent TRAIN source groups before native dispatch.",
+    "focal_reciprocal_reliability": {
+      "status": "terminal_both_directions_below_qualification",
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_reciprocal_human_reliability_registration_01.json",
+        "sha256": "e9c71e465334f78416dadddb8714bc0a09a58b95e4dc95d26fd696437c91182d"
+      },
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_reciprocal_human_reliability_01.json",
+        "sha256": "8308b470afc3da1092d8272e373a14e7bb49694cedd218a92f580e057adb0f99"
+      },
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal41_k4_reciprocal_human_reliability.py",
+        "sha256": "8c925c1c1811b9d7480ad1d1c3b037688f39e32eab97ea0e04d7351c045e370b"
+      },
+      "focal_images": 56,
+      "focal_human_rows": 1120,
+      "protected_counts": {
+        "cup_to_pear": {
+          "images": 28,
+          "human_reciprocal_choices": 65,
+          "human_reciprocal_choices_by_group": [
+            32,
+            17,
+            16
+          ],
+          "human_wrong_total": 192,
+          "protected_R10_paths": 280,
+          "protected_R10_reciprocal": 0,
+          "paired_candidate_reciprocal": 0
+        },
+        "pear_to_cup": {
+          "images": 28,
+          "human_reciprocal_choices": 98,
+          "human_reciprocal_choices_by_group": [
+            36,
+            29,
+            33
+          ],
+          "human_wrong_total": 218,
+          "protected_R10_paths": 280,
+          "protected_R10_reciprocal": 0,
+          "paired_candidate_reciprocal": 0
+        }
+      },
+      "metrics": {
+        "pooled": {
+          "class_noise_Brier": 0.16691934619586696,
+          "same_image_Brier": 0.15759756236151176,
+          "gain": 0.009321783834355227,
+          "fold_gains": [
+            0.020217999337759664,
+            -0.012204352992162664,
+            0.013620922222379534
+          ],
+          "positive_half_directions": 32,
+          "half_directions": 40,
+          "null_q95": -0.0010844899644817955,
+          "permutation_tail": 0.004,
+          "supports_pooled": false
+        },
+        "cup_to_pear": {
+          "class_noise_Brier": 0.18597383986776975,
+          "same_image_Brier": 0.1601638842737221,
+          "gain": 0.02580995559404766,
+          "fold_gains": [
+            0.0481113797298967,
+            -0.009092581857913333,
+            0.028270629651816804
+          ],
+          "positive_half_directions": 38,
+          "half_directions": 40,
+          "null_q95": 0.00901201565476674,
+          "permutation_tail": 0.004,
+          "Holm_tail_across_directions": 0.008,
+          "supports_direction": false
+        },
+        "pear_to_cup": {
+          "class_noise_Brier": 0.14967176259942802,
+          "same_image_Brier": 0.15520092359837223,
+          "gain": -0.005529160998944198,
+          "fold_gains": [
+            -0.0049530297081599225,
+            -0.015625249372484058,
+            0.0019568124454589896
+          ],
+          "positive_half_directions": 19,
+          "half_directions": 40,
+          "null_q95": 0.0015833063044503241,
+          "permutation_tail": 0.112,
+          "Holm_tail_across_directions": 0.112,
+          "supports_direction": false
+        }
+      },
+      "process_seconds": 0.671875,
+      "qualifying_directions": []
+    }
   },
   "new_native_paths": 0,
   "new_gpu_submissions": 0,
@@ -143,7 +241,7 @@
   "model_promoted": false,
   "goal_complete": false,
   "app_goal_remains_active_prior_wording": true,
-  "recorded_at": "2026-11-12T04:38:41.874541+00:00",
+  "recorded_at": "2026-11-12T04:41:50.897666+00:00",
   "validation": {
     "scoped_existing_tests": 53,
     "scoped_test_log": {
