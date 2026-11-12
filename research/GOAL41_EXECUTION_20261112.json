@@ -1,6 +1,6 @@
 {
   "schema": "goal41_execution_v1",
-  "status": "active_K3_seed_batches_and_K4_static_head_closed",
+  "status": "terminal_evidence_sealed_for_revision_42",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v41.json",
     "sha256": "de0b0c3741c338c82f74a02cdcc6e139b994466e82e0db9c8f735fefc7c445f3"
@@ -169,11 +169,11 @@
       "worker_elapsed_seconds": 8.081893266999998
     },
     "exact_t11_repeat_path_repair": {
-      "status": "submitted_exact_private_v1",
+      "status": "verified_terminal_focal_R10_subset",
       "run_id": "goal41-k3-t11-focal-r10-20261112t045559z",
       "ref": "yasharrs/wang-g41-k3-t11-r10-20261112t045559z",
       "version": 1,
-      "official_observed_status": "RUNNING",
+      "official_observed_status": "COMPLETE",
       "jobs": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\dist\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\jobs_manifest.json",
         "sha256": "e00588e43484f77e90f7d787fc3f29b5e7ece4f88da00ad8f998b0dff260f098"
@@ -207,13 +207,14 @@
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\exact_repeat_controller.json",
         "pid": 3128,
         "exec_session": 79380,
-        "log": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\exact_repeat_controller_01.log"
+        "log": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\exact_repeat_controller_01.log",
+        "status": "terminal_preserved"
       },
       "focal_images": 10,
       "archived_scientific_paths": 30,
       "planned_fresh_paths": 70,
-      "verified_fresh_paths": 0,
-      "runtime_cuda_verified": false,
+      "verified_fresh_paths": 70,
+      "runtime_cuda_verified": true,
       "held_outcomes_read": false,
       "human_fit_accepted": false,
       "local_finalizer": {
@@ -232,7 +233,8 @@
           "sha256": "7608929f72c2aba6bb83ac25b86d07fb0a95b0ce298f83849beae14d25a75e93"
         },
         "expected_repair_proof": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_focal_repeat_scoring_repair_01.json",
-        "reason": "Reproduced stray unary plus on the second context manager. One-byte in-memory correction preserves original scorer and preregistration; full remote computation and collector are unaffected."
+        "reason": "Reproduced stray unary plus on the second context manager. One-byte in-memory correction preserves original scorer and preregistration; full remote computation and collector are unaffected.",
+        "status": "terminal_verified"
       },
       "active_exact_observation": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\active_exact_worker_observation_01.json",
@@ -268,10 +270,53 @@
       "producer_completed_seed_batches_latest": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\active_completed_seed_batches_02.json",
         "sha256": "704e366794a9930aced3f84d70001e28b05b6ad382fea972d4c0ca8a0b8d68f2"
+      },
+      "terminal_deployment": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\terminal_deployment_01.json",
+        "sha256": "16977b840351c84dbff57211dbd93ac3ae56797446bbbdd112e1538943897038"
+      },
+      "inventory": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\artifact_inventory\\wang-g41-k3-t11-r10.json",
+        "sha256": "b099b53a977eec20db663386c736827eedbc3c7b1fda41991be8b8e4d1339d94"
+      },
+      "actual_pci_devices": [
+        "0000:00:04.0",
+        "0000:00:05.0"
+      ],
+      "controller_terminal": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\exact_repeat_controller.json",
+        "sha256": "9b44e349d02642a09f3570416ea47e657873efae8a6b6b07d53955b8e1bb9e8f"
+      },
+      "verified_artifacts": 531,
+      "verified_artifact_bytes": 14747708,
+      "account_quota_observation": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\terminal_account_quota_observation_01.json",
+        "sha256": "3410da60eb655e752d678322089a282be16fd114db5c94755a26b9856f2d0ff9"
+      },
+      "worker_elapsed_seconds": 2740.8583,
+      "collector_process_seconds": 2.90625,
+      "primary_finalizer_log": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\independent_focal_finalizer_02.log",
+        "sha256": "35d17b8077c706495b961658dd2a59f816199aeb62a552df2abf6f5d2a61f014"
+      },
+      "verified_focal_bank": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_focal_repeat_native_bank_01.json",
+        "sha256": "b58fc3c9f51a4ecb8b8ff3da192e4a44334be148ef52bfd11bb743b51722e0bc"
+      },
+      "retained_worker_logs": {
+        "source": "kaggle_exact_version_log_stream",
+        "captured_at": "2026-11-12T05:44:20.923151+00:00",
+        "status": "captured",
+        "max_events": 10000,
+        "local_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\artifact_backups\\wang-g41-k3-t11-r10\\82283d9caccc\\v1\\live-kernel.log",
+        "manifest_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\artifact_backups\\wang-g41-k3-t11-r10\\82283d9caccc\\v1\\live-log.json",
+        "events": 573,
+        "bytes": 205988,
+        "sha256": "2c9574323411cca4c028380d87b7ce41445686c47d5d1ed45dae4420bc65c1d7"
       }
     },
     "focal_contender_assay": {
-      "status": "prospectively_locked_waiting_verified_native_bank",
+      "status": "verified_archived_and_fresh_focal_diagnostic",
       "registration": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_focal_contender_availability_registration_01.json",
         "sha256": "8b749b6a87e2c28c5b3f4664d1aa0506424b40c2937bef156a061d51174a90c0"
@@ -282,7 +327,7 @@
       },
       "legacy_paths_verified": 30,
       "legacy_unique_decisions_replayed": 30,
-      "next": "After independently verified full focal bank, replay same-tick and strictly earlier contender eligibility, early/full sensory rank and source-by-seed uncertainty. Preserve archived and fresh paths separately.",
+      "next": "Carry verified focal diagnostics into revision 42. New native work depends on predecision opportunity and protected conditions.",
       "archived_only_preflight": {
         "result": {
           "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_focal_contender_archived_preflight_01.json",
@@ -310,8 +355,67 @@
         "exec_session": 3449,
         "primary_local_finalizer_pid": 5644,
         "log": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\independent_contender_finalizer_01.log",
-        "gate": "Requires exact independently verified bank and sealed focal ownTRAIN score; no duplicate remote submission."
-      }
+        "gate": "Requires exact independently verified bank and sealed focal ownTRAIN score; no duplicate remote submission.",
+        "status": "terminal_verified"
+      },
+      "fresh_paths": 70,
+      "archived_paths": 30,
+      "focal_images": 10,
+      "contender_report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_focal_contender_availability_01.json",
+        "sha256": "665161f60679187f5cdc161993fe8fc3bbddb2211fe567f1df4e87078d97573e"
+      },
+      "choice_report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_focal_repeat_diagnostic_01.json",
+        "sha256": "04ed937c643603f001c7fc31b118447304bc3fcd9bcd67dc3746ea5ac0c8e4c7"
+      },
+      "plotting_source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\plot_goal41_k3_focal_repeat.py",
+        "sha256": "2fe747e47644a20fcafcd381a70664905a10ad72f7d92963048d5f1b9f99a4a9"
+      },
+      "figure": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_focal_repeat_diagnostic_01.png",
+        "sha256": "91e8429c379125bde8bc7aa83a291d98ce03b28b904ff4619cf50a13748e9134"
+      },
+      "technical_scoring_repair": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_focal_repeat_scoring_repair_01.json",
+        "sha256": "e8b5ac645a3cb7c272bcd1e0b6b2601c876e27a9ebaa05c7fd05c58f86267263"
+      },
+      "human_counts_cow_dog_horse": [
+        95,
+        56,
+        49
+      ],
+      "archived_counts_cow_dog_horse": [
+        14,
+        2,
+        14
+      ],
+      "fresh_counts_cow_dog_horse": [
+        22,
+        2,
+        46
+      ],
+      "pooled_counts_cow_dog_horse": [
+        36,
+        4,
+        60
+      ],
+      "fresh_dog_same_tick_eligible": 35,
+      "fresh_dog_strictly_earlier_eligible": 5,
+      "crossed_fresh_dog_minus_human": {
+        "estimate": -0.2514285714285714,
+        "lower": -0.33999999999999997,
+        "upper": -0.14641071428571453
+      },
+      "score_process_seconds": 2.359375,
+      "contender_process_seconds": 2.796875,
+      "full_task_R10": false,
+      "model_promoted": false
+    },
+    "original_context_readiness_registry": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_context_coverage_registry_02\\registry.json",
+      "sha256": "db67c596a6f80d1059585091fa13edde44ca8f0013ddcacd2a2734cc64f6921d"
     }
   },
   "k4": {
@@ -1029,13 +1133,13 @@
       "disposition": "The fixed first-300ms spatial concentration cue from the same exact visual head is below all prospective gates. Stop this family until independently supported cue evidence."
     }
   },
-  "new_native_paths": 0,
+  "new_native_paths": 70,
   "new_gpu_submissions": 2,
   "held_outcomes_read": false,
   "model_promoted": false,
   "goal_complete": false,
   "app_goal_remains_active_prior_wording": true,
-  "recorded_at": "2026-11-12T05:47:36.891897+00:00",
+  "recorded_at": "2026-11-12T05:55:42.449215+00:00",
   "validation": {
     "scoped_existing_tests": 53,
     "scoped_test_log": {
