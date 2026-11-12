@@ -1,0 +1,45 @@
+{
+  "schema": "goal40_K4_reciprocal_NMDA_native_pilot_registration_v1",
+  "status": "locked_before_CUDA_or_behavioral_candidate_measurement",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v40.json",
+    "sha256": "8846e79249228ae5b5a5b61f485128e2880ff09544fac123db8ad7b2b52d44bc"
+  },
+  "engineering_fixture": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_reciprocal_nmda_cpu_02\\report.json",
+    "sha256": "c00ed7e540484f55d17cd42ec3f8b883ed20fb9b40784787096879d6555fcb00"
+  },
+  "failed_local_runtime_fixture": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_reciprocal_nmda_cpu_01\\report.json",
+    "sha256": "d52000239b55522b28ec02ae29591f3623315b4dc4256a42fdcfd2cf5e03de95"
+  },
+  "local_runtime_repair": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_reciprocal_nmda_cpu_runtime_repair_01.json",
+    "sha256": "f46bfd596fc7284aac3fb8e757f94b08bbc57e1dc0e7e9d5e5b487e4997b65ec"
+  },
+  "justification": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_archived_option_support_01.json",
+    "sha256": "c286288fda260f1371f6b5cf82767b8aa8c79e9d44225d93ef0d5c16cd5c9e8b"
+  },
+  "candidate": {
+    "classes": [
+      "cup",
+      "pear"
+    ],
+    "vision_indices": [
+      2,
+      3
+    ],
+    "reciprocal_NMDA_fraction": 0.25,
+    "fraction_policy": "First measured physical point at the already verified fixture amplitude. No behavioral fit, dose search, or ground-truth label input."
+  },
+  "model": "Exact protected K4 W0 SNN, evidence schedule, readout and 2000-neuron Wang parent. Change only the reciprocal NMDA link in the registered pair. Preserve incoming/outgoing weight sum, individual NMDA states, AMPA/GABA, Euler, .1-ms clock, float64, delay and refractory.",
+  "pairing": "Original source_0 ownTRAIN 560 images from 112 sources, all five noises, three actual repeat streams 0/1/2 from the cached protected W0 R10 bank. One candidate per original image and exact physical seed/slot; cache reference only after a zero-arm raw spike/count replay matches. Never count technical replays as independent data.",
+  "runtime": "Prepare private source/checkpoint capsules. Verify actual CUDA environment, exact two-device dispatch/independence, deterministic CPU-to-CUDA parity for zero/nonzero reciprocal fixture and both runtime argument values, plus archived W0 zero replay. Before scientific image runs use matched blank and preferred-drive controls, including both focal options and unrelated options. Reuse compiled binaries where valid, with distinct reference/candidate argument checks. All successful/failed costs and artifacts retained.",
+  "TRAIN_acceptance": "Use exact original causal policy and report all 20 class/noise cells, full choice JSD and accuracy MAE vs paired W0 and no-image, max response bias, ties and omissions. Require improvement on both choice endpoints and no increase in bias/rejects. Show actual emergence of both originally missing reciprocal 92% choices with directional movement toward human frequencies. Calibrate the same DT/RT/numeric confidence observers on ownTRAIN for each arm and test each endpoint independently. A pass permits further validation, never selection from held scores.",
+  "no_raw_human_data_uploaded": true,
+  "held_outcomes_allowed": false,
+  "candidate_native_runs": 0,
+  "new_gpu_submissions": 0,
+  "recorded_at": "2026-11-12T02:33:48.377775+00:00"
+}
