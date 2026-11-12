@@ -37,6 +37,18 @@
       },
       "qualification_passed": false,
       "disposition": "Close this fixed 10% t11 correction. Incremental rival Brier and pooled bias improve, but choice JSD, accuracy and easy cell protection regress and class/noise rival baseline remains better."
+    },
+    "predecision_rival_release": {
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k3_predecision_rival_release_01.json",
+        "sha256": "6e9cb5555b485ae52688e2d0654b21254af5ff37eebe3b37c8fa28a774a83a6b"
+      },
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k3_predecision_rival_release_registration_02.json",
+        "sha256": "e2ae6d0e864f07e56919415c3bb7801c77602fe10f6726c3bc3c7d0394cbe0da"
+      },
+      "qualification_passed": false,
+      "disposition": "Close this 0–100/100–200 ms paired t11 trajectory contrast. Wrong-option shift loss gains .000193, one source fold reverses, whole-source permutation p=.124. Exact t11 retained. No held access or new run."
     }
   },
   "k4": {
@@ -106,10 +118,34 @@
         "sha256": "74a9c7ba4457c4928dbb039b8dbf62a78514b928224f2f2b21ff920226e77ccf"
       },
       "protected_baseline_reproduced_paths": 1680,
-      "protected_baseline_reproduced_batches": 108
+      "protected_baseline_reproduced_batches": 108,
+      "verified_portal": {
+        "url": "http://127.0.0.1:8767/?view=live",
+        "observed_at": "2026-11-12T02:50:28.755512+00:00",
+        "jobs": [
+          {
+            "ref": "yasharrshahir/wang-g40-rnmda-4c-r0-20261112t024136z",
+            "version": 1,
+            "status": "RUNNING",
+            "phase": "parallel_gpu_validation_and_compile"
+          },
+          {
+            "ref": "ibrainbytes/wang-g40-rnmda-4c-r1-20261112t024136z",
+            "version": 1,
+            "status": "RUNNING",
+            "phase": "parallel_gpu_validation_and_compile"
+          },
+          {
+            "ref": "barekati77/wang-g40-rnmda-4c-r2-20261112t024136z",
+            "version": 1,
+            "status": "RUNNING",
+            "phase": "parallel_gpu_validation_and_compile"
+          }
+        ]
+      }
     }
   },
-  "recorded_at": "2026-11-12T02:46:59.459107+00:00",
+  "recorded_at": "2026-11-12T02:50:43.873481+00:00",
   "prior_repo_pointer": {
     "schema": "current_pooled_human_fit_goal_pointer_v1",
     "revision": 38,
