@@ -24,8 +24,11 @@ def verify_on(archived, paired):
             and not archived["human_outcomes_opened"] and not archived["held_outcomes_opened"]
             and not paired["human_targets_opened"] and not paired["held_outcomes_opened"],
             "Expected target-free archived ON and paired native banks")
-    require(archived["original_inventory"] == paired["original_inventory"]
-            and archived["scoring_registration"] == paired["scoring_registration"],
+    archived_lock = read(checked(archived["registration"]))
+    require(archived_lock["status"] == "locked_before_protected_ON_decode"
+            and not archived_lock["human_outcomes_allowed"] and not archived_lock["held_outcomes_allowed"]
+            and archived["original_inventory"] == archived_lock["original_inventory"] == paired["original_inventory"]
+            and archived_lock["scoring_registration"] == paired["scoring_registration"],
             "Original archive or scoring registration identity differs")
     nominal = paired["nominal"]
     require(len(nominal) == 2 and {item["device"] for item in nominal} == {0, 1}
