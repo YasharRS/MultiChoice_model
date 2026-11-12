@@ -233,6 +233,63 @@
       },
       "process_seconds": 0.671875,
       "qualifying_directions": []
+    },
+    "original_conv3_archive_probe": {
+      "status": "terminal_below_qualification",
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_original_conv3_rival_signal_01.json",
+        "sha256": "4bb6ca88745b1076657c9c85e78dd280cff2db1821c41baac75d2f1d64aeb537"
+      },
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal41_k4_original_conv3_rival_signal.py",
+        "sha256": "4cd4a405c3e027b6d3573914e4e50fb9899f4a9b822e27c5bff3378d15c8b844"
+      },
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_original_conv3_rival_signal_registration_01.json",
+        "sha256": "fc3cc86cb39d33da9797340f3190a8313543f938af706a0da6bb288a80ee7ea2"
+      },
+      "images": 560,
+      "original_human_rows": 11200,
+      "comparison": {
+        "difficulty": {
+          "pooled_gain_vs_Conv3": -0.0002267100758001836,
+          "pooled_gain_vs_class_noise": 0.003329807092693332,
+          "three_group_gains_vs_Conv3": [
+            -0.0006037936244091408,
+            5.079539868714164e-05,
+            -8.523382961088052e-05
+          ],
+          "three_group_gains_vs_class_noise": [
+            -0.0021527779770271283,
+            0.0031892957739693226,
+            0.009562079599995629
+          ],
+          "shuffle_tail_vs_class_noise": 0.002
+        },
+        "wrong_alternative": {
+          "pooled_gain_vs_Conv3": 0.00020115169306908487,
+          "pooled_gain_vs_class_noise": -0.011630565380818579,
+          "three_group_gains_vs_Conv3": [
+            0.00229943130174301,
+            -0.00027319739673061817,
+            -0.0020353231573151634
+          ],
+          "three_group_gains_vs_class_noise": [
+            -0.03434612279146191,
+            0.01019539628371414,
+            -0.003597001379521921
+          ],
+          "shuffle_tail_vs_class_noise": 0.002
+        }
+      },
+      "gates": {
+        "pooled_wrong_Brier_positive_vs_both": false,
+        "all_group_wrong_Brier_positive_vs_both": false,
+        "conditional_shuffle_tail_at_most_05": true,
+        "pooled_difficulty_Brier_nonworse_vs_both": false
+      },
+      "process_seconds": 4.6875,
+      "interpretation": "Exact stimulus-matched raw spatial Conv3 archive comparison. Original 62d5 and trained W0 295e differ in checkpoint and channel thresholds. Wrong-alternative score remains worse than class/noise in aggregate and two source groups. Difficulty is worse than W0. Preserve W0."
     }
   },
   "new_native_paths": 0,
@@ -241,7 +298,7 @@
   "model_promoted": false,
   "goal_complete": false,
   "app_goal_remains_active_prior_wording": true,
-  "recorded_at": "2026-11-12T04:41:50.897666+00:00",
+  "recorded_at": "2026-11-12T04:47:27.897582+00:00",
   "validation": {
     "scoped_existing_tests": 53,
     "scoped_test_log": {
