@@ -4,7 +4,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v39.json",
     "sha256": "c54f5f5367bf7c0506c0f634cd1da80952008b5e42c55fb893e74d89459c80b2"
   },
-  "status": "active_semantic_probe_and_intrinsic_archive_complete",
+  "status": "superseded_by_goal40_scientific_acceptance_pending",
   "references": {
     "image_choice_localization_01": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\image_choice_localization_01.json",
@@ -53,6 +53,10 @@
     "k3_t11_intrinsic_archive_01": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k3_t11_intrinsic_archive_01.json",
       "sha256": "4587415752f56531cbb24047d0e087fd59ed80bdda789933e9a5c1ea36525f88"
+    },
+    "class_blind_prototypes_02": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\class_blind_prototypes_02.json",
+      "sha256": "29f2c305f501e04d5e3fe83eadd7b600c1f7783e086d2dc14f53cc86bb1325df"
     }
   },
   "ownTRAIN_images": {
@@ -162,5 +166,45 @@
     "new_uploads": 0,
     "candidate_promoted": false,
     "recorded_at": "2026-11-12T02:10:18.709262+00:00"
-  }
+  },
+  "class_blind_prototype": {
+    "prior_result_preserved": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\class_blind_prototypes_01.json",
+      "sha256": "74ebc60c0cdfc8d6b2012105b8741c4a64d5d16111daae7efe16aa925ad404dc"
+    },
+    "tested": "Same source_0 ownTRAIN group procedure in both tasks, 980 images and 19,600 human responses. Train-only class centroids plus a single positive temperature, class and noise unavailable during prediction.",
+    "control_repair": "Original class/noise conditioned control is unchanged for the image-level difficulty/rival diagnostic. Behavioral comparison now correctly adds a true no-image noise-only control. The old lock/source/result are preserved and temperatures and both Brier results replay exactly.",
+    "findings": {
+      "3class": "CLIP prototype descriptive JSD .008530 versus protected native .025354 and accuracy MAE .085317 versus .121310. Its wrong-option Brier .084503 is worse than the class/noise diagnostic .083314. Conv3 RFF prototype is worse on JSD and accuracy than protected; it does not qualify.",
+      "4class": "CLIP prototype descriptive JSD .041326 versus protected native .059783, while accuracy MAE .141692 versus .102768. Wrong-option Brier .232679 versus class/noise .189181. Conv3 RFF prototype did not qualify."
+    },
+    "next_mechanisms": "K3 directional subject variation and K4 recorded previous-stimulus effects, with fresh outcome-independent locks and no outer held access. Neither probability probe is a native fit.",
+    "candidate_promoted": false,
+    "held_outcomes_read": false,
+    "new_native_paths": 0,
+    "recorded_at": "2026-11-12T02:15:47.753157+00:00"
+  },
+  "behavioral_mechanism_audits": {
+    "k3_participant_rivals": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k3_participant_rivals_01.json",
+      "sha256": "1cd46353d8550bffec6624b494780e09ab59dc0b2ab6208a59b11edd90c802d5"
+    },
+    "k3_class_blind_participant_rivals": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k3_class_blind_participant_rivals_01.json",
+      "sha256": "4aecbde5f3aabfbc04f7819823708886d78a81c417e1cf1cc6bb1eecc2b5f827"
+    },
+    "k4_aggregate_support": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k4_aggregate_support_01.json",
+      "sha256": "27b7741e40aed100a472e0677980e7112ac79bcbc9454614c94828d25d4381b8"
+    },
+    "k4_frozen_sensory_history": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k4_frozen_sensory_history_01.json",
+      "sha256": "5242d9ad96c547cb3d3cbc4fd37d292590b6d17c7ee2fba502a9176d5448788b"
+    }
+  },
+  "transition_to_goal40": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v40.json",
+    "sha256": "8846e79249228ae5b5a5b61f485128e2880ff09544fac123db8ad7b2b52d44bc"
+  },
+  "behavioral_audit_scope": "Local source_0 ownTRAIN only. No new native data, held scoring, upload, or model promotion."
 }
