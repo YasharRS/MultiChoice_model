@@ -1,6 +1,6 @@
 {
   "schema": "goal41_execution_v1",
-  "status": "active_ownTRAIN_targeted_capacity_and_reliability",
+  "status": "active_both_initial_diagnostics_reviewed_K4_focal_followup_preparing",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v41.json",
     "sha256": "de0b0c3741c338c82f74a02cdcc6e139b994466e82e0db9c8f735fefc7c445f3"
@@ -80,12 +80,62 @@
     "accepted": false
   },
   "k3": {
-    "status": "leader_mass_capacity_audit_preparing",
-    "scope": "Exact protected archived t11 paired R3, 150 ownTRAIN stimuli."
+    "status": "leader_mass_only_closed_below_acceptance",
+    "scope": "Exact protected archived t11 paired R3, 150 ownTRAIN stimuli.",
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_leader_mass_capacity_registration_01.json",
+      "sha256": "bcf2c47f9e3bb0e02387eaf6a9a10433502e6f67bfc78117005b7f721606918c"
+    },
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_leader_mass_capacity_01.json",
+      "sha256": "70d1f9a57599a2b1d846fbedd4cc12fd2d269aed0d6471fbd59a7a39752297a9"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal41_k3_leader_mass_capacity.py",
+      "sha256": "d9a2a52353b9d43147a7b46cb2d61394912761500bee47506cc2a82ad817904d"
+    },
+    "images": 150,
+    "archived_native_paths": 450,
+    "original_choices": 3000,
+    "cow92_dog_reference": 0.06666666666666667,
+    "cow92_dog_partial_optimistic": 0.14166666666666664,
+    "cow92_dog_support_ceiling": 0.15,
+    "cow92_dog_human": 0.28,
+    "accuracy_floor": 0.10666666666666667,
+    "original_accuracy_margin": 0.08929166666666662,
+    "process_seconds": 2.015625,
+    "disposition": "Within the fixed empirical R3 support and guards, leader-only mass release cannot pass accuracy even under an optimistic per-image bound. Keep t11 and require genuinely changed native option support in the next pilot."
   },
   "k4": {
-    "status": "early_label_blind_reliability_audit_preparing",
-    "scope": "Exact W0/Conv2 560 source_0 ownTRAIN images."
+    "status": "early_Conv2_activity_closed_negative",
+    "scope": "Exact W0/Conv2 560 source_0 ownTRAIN images.",
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_conv2_early_leader_reliability_registration_01.json",
+      "sha256": "f948c4764925b784d29c74f9380a6ad8a58cd97024296a841cc47266e8a90299"
+    },
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_conv2_early_leader_reliability_01.json",
+      "sha256": "14cb83a032c1f256d6e31b93cebc5029d55bd639aed3f1a430f0194f3828c870"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal41_k4_conv2_early_leader_reliability.py",
+      "sha256": "876d6fa92b5e6f51f15e1db134692dfcb37d2a0fe11d39542f5287a2276b737d"
+    },
+    "images": 560,
+    "original_choices": 11200,
+    "pooled_brier": {
+      "protected_W0_two_cues": 0.11812717186673112,
+      "protected_W0_two_cues_plus_Conv2_activity": 0.11878490863527834
+    },
+    "pooled_gain": -0.0006577367685472032,
+    "source_block_interval": [
+      -0.001549482625678621,
+      0.00024000686859416986
+    ],
+    "qualification_passed": false,
+    "process_seconds": 0.75,
+    "disposition": "Do not dispatch this cue. Negative in all three inner source groups. Retain W0.",
+    "next": "Independently test stimulus-specific reciprocal Cup/Pear wrong-choice consistency across participant halves at 92 percent noise, using the original split and shrinkage and complementary sources. This is a local TRAIN-only diagnostic before any new directional connector."
   },
   "new_native_paths": 0,
   "new_gpu_submissions": 0,
@@ -93,5 +143,12 @@
   "model_promoted": false,
   "goal_complete": false,
   "app_goal_remains_active_prior_wording": true,
-  "recorded_at": "2026-11-12T04:34:12.811538+00:00"
+  "recorded_at": "2026-11-12T04:38:41.874541+00:00",
+  "validation": {
+    "scoped_existing_tests": 53,
+    "scoped_test_log": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-extract-20261112t042436z\\pytest_scoped_final_01.log",
+      "sha256": "c06b1f21864624815e06f585ff601870d0ee37da102ca448e3e6416ac9c98bf0"
+    }
+  }
 }
