@@ -1,6 +1,6 @@
 {
   "schema": "goal40_execution_v1",
-  "status": "active_K4_exact_CUDA_anchor_verified_full_Conv2_preparation",
+  "status": "closed_revision40_superseded_by_revision41",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v40.json",
     "sha256": "8846e79249228ae5b5a5b61f485128e2880ff09544fac123db8ad7b2b52d44bc"
@@ -12,7 +12,7 @@
   "held_outcomes_read": false,
   "model_promoted": false,
   "new_native_paths": 0,
-  "new_gpu_submissions": 5,
+  "new_gpu_submissions": 6,
   "goal_complete": false,
   "k3": {
     "report": {
@@ -671,7 +671,7 @@
       "interpretation": "Wrong alternative identity accounts for .035908 of .059783 base-2 JSD (60.06%) on 20 exact W0 ownTRAIN cells. Correct frequency and omission components are .022709 and .001166. These are descriptive, not causal contributions or an intervention floor."
     }
   },
-  "recorded_at": "2026-11-12T04:22:04.024807+00:00",
+  "recorded_at": "2026-11-12T04:34:12.811538+00:00",
   "prior_repo_pointer": {
     "schema": "current_pooled_human_fit_goal_pointer_v1",
     "revision": 38,
@@ -818,5 +818,71 @@
         "sha256": "2959d1d0c36fe088847874483494127dcda0a912bafbfed11003002ad11b367e"
       }
     }
+  },
+  "k4_full_exact_conv2_ownTRAIN": {
+    "status": "closed_as_rival_connector; retain exact Conv2 bank for separate difficulty diagnostic",
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\GOAL40_K4_CONV2_LAYER_ASSAY_20261112.json",
+      "sha256": "2959d1d0c36fe088847874483494127dcda0a912bafbfed11003002ad11b367e"
+    },
+    "bank_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-extract-20261112t042436z\\independent_terminal_review_01.json",
+      "sha256": "6804468cbfb1190665933b544247866d0fc4d79054c9dbfe58a98fc03d93770a"
+    },
+    "assay": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k4_conv2_layer_signal_01.json",
+      "sha256": "9bb648087ced6eed84415a76b750bc18991264e96d313111cedeb8e104c8606e"
+    },
+    "cold_build": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-extract-20261112t042436z\\cold_source_preflight.json",
+      "sha256": "4af11344c4551b424636d5d05415d41a0a12df5b87d70294b40830c9b7695170"
+    },
+    "terminal_deployment": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-extract-20261112t042436z\\terminal_deployment_01.json",
+      "sha256": "adb75c3faae019f2ed7ee117da816e2493bcda4e0b4c261d8cff757d05ebfa09"
+    },
+    "original_failed_local_attempt": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-extract-20261112t042436z\\assay_preoutcome_failure_01.json",
+      "sha256": "b6747cf01ddc12090e113fce09bc619faa8196e6279a1f3934fb9ed867bcf806"
+    },
+    "failed_local_source_snapshot": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-extract-20261112t042436z\\assay_preoutcome_source_01.py.txt",
+      "sha256": "93616fc094cd83d978dd6c89f5662b5ace2bb701a416598457f472acb4288ec4"
+    },
+    "monitor_log": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-extract-20261112t042436z\\exact_extraction_monitor_01.log",
+      "sha256": "e11763030e9de5d5fcc04bb169ce936e15c0461dea3cdac6abdf00caf5e9400c"
+    },
+    "portal_manifest": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal40-k4-lower-layer-extract-20261112t042436z\\jobs_manifest.json",
+      "sha256": "67621f9d20e79dc20eaaddd4e4badb2e2c896eec985bd9b06f5facdc7f2d7768"
+    },
+    "exact_images": 560,
+    "sources": 112,
+    "original_ownTRAIN_choices": 11200,
+    "published_files": 29,
+    "published_bytes": 14834215,
+    "actual_worker_elapsed_seconds": 135.456934913,
+    "local_success_process_seconds": 3.34375,
+    "quota_usage": "Worker elapsed is not account quota charge",
+    "wrong_alternative_brier": {
+      "protected_raw_Conv3": 0.20101281930487394,
+      "protected_raw_Conv2": 0.20709506512575507
+    },
+    "difficulty_brier": {
+      "protected_raw_Conv3": 0.02123421438138508,
+      "protected_raw_Conv2": 0.018755006942826467
+    },
+    "wrong_alternative_baseline": 0.18918110223098628,
+    "difficulty_baseline": 0.024790731549878594,
+    "gates": {
+      "pooled_wrong_Brier_positive_vs_both": false,
+      "all_group_wrong_Brier_positive_vs_both": false,
+      "conditional_shuffle_tail_at_most_05": true,
+      "pooled_difficulty_Brier_nonworse_vs_both": true
+    },
+    "held_outcomes_read": false,
+    "new_Wang_paths": 0,
+    "accepted": false
   }
 }
