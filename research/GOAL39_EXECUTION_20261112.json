@@ -1,0 +1,43 @@
+{
+  "schema": "goal39_execution_v1",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v39.json",
+    "sha256": "c54f5f5367bf7c0506c0f634cd1da80952008b5e42c55fb893e74d89459c80b2"
+  },
+  "status": "active_image_localization_complete",
+  "references": {
+    "image_choice_localization_01": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\image_choice_localization_01.json",
+      "sha256": "4a4559c00dca368190b6cb34f3cf6180bc7604449d4df006f8d6c8b3c19a95e1"
+    },
+    "human_image_signal_01": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\human_image_signal_01.json",
+      "sha256": "a536c1046234d5325c2326793a619b77cf057b94a2423fe89f6875111e54224a"
+    },
+    "raw_regional_signal_01": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\raw_regional_signal_01.json",
+      "sha256": "ff9b62a314a5fed4fd48b97222e3cf9e718b59419ca8849f927d98678cc9509a"
+    }
+  },
+  "ownTRAIN_images": {
+    "3class": 420,
+    "4class": 560
+  },
+  "ownTRAIN_human_rows": {
+    "3class": 8400,
+    "4class": 11200
+  },
+  "prior_goal_and_acceptance_preserved": true,
+  "new_gpu_submissions": 0,
+  "held_outcomes_read": false,
+  "findings": {
+    "3class": "Difficulty detectable in visual RFF. Raw regional wrong-alternative gain .0017804 with Holm p=.008, positive in two of three inner source folds. Human split-half wrong-alternative gain .0001588, positive in 22 of 40 directions. Human-trained t11 downstream alignments are descriptive. The small raw gain does not yet qualify a native run.",
+    "4class": "Difficulty relative Brier gain 29.16% at Conv3 RFF and 11.85% at exact Hz. R10 Wang response-share gain 1.86% has adjusted p=.06. Split-half wrong-alternative gain .0168725 with 40 of 40 directions positive. Neither tested visual representation nor sensory/Wang probe improved wrong-alternative Brier over the class/noise control."
+  },
+  "next_decision": {
+    "3class": "Prospectively check whether regional features add wrong-alternative signal beyond frozen RFF under grouped validation before a shared class-wise connector perturbation.",
+    "4class": "Treat difficulty and rival identity as separate targets. Test whether a small shared diagnostic with alternative regional feature geometry can recover the reproducible wrong-alternative signal. A fixed-connector Wang change for difficulty requires matched evidence and cannot license selection errors or bias regressions."
+  },
+  "interpretation": "Same-cohort ownTRAIN diagnostics on the protected case-specific inputs. Statistical evidence is specific to these representations and probes. No causal information loss, held fit or final identity established.",
+  "recorded_at": "2026-11-12T01:48:14.983073+00:00"
+}
