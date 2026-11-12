@@ -4,7 +4,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v39.json",
     "sha256": "c54f5f5367bf7c0506c0f634cd1da80952008b5e42c55fb893e74d89459c80b2"
   },
-  "status": "active_archived_sensitivity_and_pixel_checks_complete",
+  "status": "active_semantic_probe_and_intrinsic_archive_complete",
   "references": {
     "image_choice_localization_01": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\image_choice_localization_01.json",
@@ -45,6 +45,14 @@
     "k4_w0_r10_choice_support_01": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k4_w0_r10_choice_support_01.json",
       "sha256": "62486817bdfbd90af3ad9177e1ea6191cc4159f579dd7aefcf12f29293fdf577"
+    },
+    "frozen_clip_choice_01": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\frozen_clip_choice_01.json",
+      "sha256": "73eabc7cfd4f2c26f742acc333b110551b3e68f2ea63040219d13c2bbdd94d50"
+    },
+    "k3_t11_intrinsic_archive_01": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k3_t11_intrinsic_archive_01.json",
+      "sha256": "4587415752f56531cbb24047d0e087fd59ed80bdda789933e9a5c1ea36525f88"
     }
   },
   "ownTRAIN_images": {
@@ -123,5 +131,36 @@
     "candidate_promoted": false,
     "goal_complete": false,
     "recorded_at": "2026-11-12T02:03:18.485899+00:00"
+  },
+  "semantic_and_intrinsic": {
+    "semantic_weights": {
+      "path": "C:\\Users\\YRS\\.cache\\huggingface\\hub\\models--timm--vit_base_patch32_clip_224.openai\\snapshots\\a6f597a30f7b82c51704746581f9a4e41421e878\\open_clip_model.safetensors",
+      "sha256": "e6d1bd7789aa45192b3bf90570a789b478bae1b74ebcce7eddd908e83a2b7c31"
+    },
+    "public_checkpoint": "https://huggingface.co/timm/vit_base_patch32_clip_224.openai/tree/a6f597a30f7b82c51704746581f9a4e41421e878",
+    "encoder_smoke": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\clip_vision_offline_smoke_01.json",
+      "sha256": "beb2c7e33fb0b6ab9792af35bf562d657547889c334663f9a42462b12198691f"
+    },
+    "k3_images": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k3_presented_images_01\\manifest.json",
+      "sha256": "caeedc99b5378e8d398840e38d6479074eed69355f55f3d28692aef4d27f5100"
+    },
+    "findings": {
+      "3class": "CLIP difficulty Brier .024462 versus class/noise .029315 and Conv3-RFF .028142, improvement in all three inner source folds. Wrong-option Brier .081771 versus .083314 class/noise; positive in two folds and worse in high-noise cow and dog. Exact t11 fixed-connector intrinsic archive contains six joint points. Three with image paths changed 13, 11 and 5 of 420 choices; all are already closed by original TRAIN/transfer evidence.",
+      "4class": "CLIP difficulty Brier .013057 versus class/noise .024791 and Conv3-RFF .017561; positive in all three folds. Wrong-option Brier .201129 versus .189181 class/noise, worse in all three folds. Even the richer frozen visual representation did not close the wrong-alternative deficit."
+    },
+    "scope": "OwnTRAIN exact source_0, 980 verified original JPEGs and 19,600 human observations. Public CLIP pretraining overlap with image sources is unknown. CLIP is diagnostic only and never used as native input. Previously published K3 held disposition is cited without opening held rows or rescoring.",
+    "next_decision": "Difficulty is informative but cannot alone qualify the original native choice endpoint. Check a single low-dimensional class-blind alternative representation with frozen visual prototypes and the original guarded source splits before deciding whether new SNN work is justified; preserve tested negative native coordinates and avoid relaunching them.",
+    "portal": {
+      "url": "http://127.0.0.1:8767/?view=live",
+      "refreshed_at": "2026-11-12T02:09:54.803074+00:00",
+      "listed_active_refs": []
+    },
+    "held_outcomes_read": false,
+    "new_native_paths": 0,
+    "new_uploads": 0,
+    "candidate_promoted": false,
+    "recorded_at": "2026-11-12T02:10:18.709262+00:00"
   }
 }
