@@ -1,6 +1,6 @@
 {
   "schema": "human_fit_goal43_execution_v1",
-  "status": "active_target_free_S1_encoding_diagnostic",
+  "status": "active_original_fit_unachieved_after_S1_and_SG_archive_diagnostics",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v43.json",
     "sha256": "ce1265133849afbd32a63aa740ce074e57f04d94a2732df29aa0e13137d16c3a"
@@ -590,7 +590,7 @@
   "goal_complete": false,
   "new_gpu_submissions": 3,
   "new_native_paths": 0,
-  "updated_at": "2026-11-12T09:07:38.952088+00:00",
+  "updated_at": "2026-11-12T09:10:48.813989+00:00",
   "K3_CLIP_leader_reliability": {
     "report": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k3_clip_leader_reliability_01.json",
@@ -1428,7 +1428,7 @@
     "promoted": false
   },
   "S1_amplitude": {
-    "status": "original_JPEGs_target_free_local_extraction_underway",
+    "status": "closed_no_qualified_amplitude_cue_in_either_task",
     "extraction_registration": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\s1_amplitude_feature_registration_01.json",
       "sha256": "a043d948cbb2d5353344acdc10dc07ab52c103041847af25b5bc6665b11ed8fe"
@@ -1467,6 +1467,85 @@
     "human_outcomes_opened": false,
     "held_outcomes_opened": false,
     "remote_submissions": 0,
+    "promoted": false,
+    "feature_bank": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\s1_amplitude_feature_bank_01\\features_manifest.json",
+      "sha256": "fef13aea796164e3f78039c92d8bcdc2c6ff5346b2f478a2f08a5a5cad15cbdd"
+    },
+    "extraction_process_seconds": 286.5625,
+    "extraction_wall_seconds": 290.63365200000044,
+    "result_refs": {
+      "3class": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k3_S1_amplitude_score_01.json",
+        "sha256": "a60c083a0f787b7fddc8797d884f0511dc1298965356a8ccfce31a27ebb23845"
+      },
+      "4class": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k4_S1_amplitude_01.json",
+        "sha256": "9ac5dc7ae3f68cf341745860cbb1b291161bb3eb4c9510047ace6035428a01b9"
+      }
+    },
+    "result_cpu_seconds": {
+      "3class": 2.5,
+      "4class": 2.828125
+    },
+    "result_scope": "Source_0 only, original 420/560 exact JPEGs and 8400/11200 original aggregate responses. Use case-specific prelocked block weights with identical source-group/ridge and matched-count logic.",
+    "wrong_alternative_Brier": {
+      "3class": {
+        "protected_raw": 0.0815335384847488,
+        "with_amplitude": 0.088446,
+        "with_count": 0.089223
+      },
+      "4class": {
+        "protected_raw": 0.20101281930487394,
+        "with_amplitude": 0.20441983,
+        "with_count": 0.20466438
+      }
+    },
+    "human_outcomes_opened_local_ownTRAIN_only": true,
+    "native_runs": 0
+  },
+  "K3_archived_SG_cue": {
+    "status": "closed_existing_visual_TRAIN_SG_cache_failed_all_choice_guards",
+    "score": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k3_sg_archive_rival_01.json",
+      "sha256": "5a5741fa4409848d46498c10243b9978eee32c5ab5435592ea1ec7164ba0bd3d"
+    },
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k3_sg_archive_rival_registration_01.json",
+      "sha256": "2a3732bc29663451edf67abc9defef3c2d62e3539b810ff709b7d3f4e8a3195b"
+    },
+    "pretarget": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\k3_sg_archive_rival_01_pretarget.json",
+      "sha256": "2cbec09ddb248c0e634d9372b56eda17b1f5f217f5eda5660fab236fe885be64"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal43_k3_sg_archive.py",
+      "sha256": "5f58640382ae4560e8b1e51b5b8d9255de066a8e86ed704b2bfe5fc621033b8e"
+    },
+    "ownTRAIN_images": 420,
+    "ownTRAIN_observations": 8400,
+    "wrong_alternative_Brier": {
+      "sg": 0.09393853620846233,
+      "raw_Conv3": 0.08153353848474881,
+      "t11_sensory_Hz": 0.08186213880997104,
+      "class_noise": 0.0833139833553744
+    },
+    "cow92_Brier": {
+      "sg": 0.08711896047429252,
+      "raw_Conv3": 0.06627891278806222,
+      "t11_sensory_Hz": 0.061671294057421264,
+      "class_noise": 0.058648567065021376
+    },
+    "protections": {
+      "paired_shuffle_tail_at_most_05": false,
+      "pooled_and_all_folds_rivals_improve": false,
+      "pooled_difficulty_nonworse": false,
+      "easy_difficulty_and_rivals_nonworse": false,
+      "cow92_rival_brier_and_dog_error_improve": false
+    },
+    "process_seconds": 3.265625,
+    "new_native_paths": 0,
+    "held_outcomes_opened": false,
     "promoted": false
   }
 }
