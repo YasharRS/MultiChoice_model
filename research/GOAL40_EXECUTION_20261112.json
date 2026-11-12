@@ -1,6 +1,6 @@
 {
   "schema": "goal40_execution_v1",
-  "status": "active_K3_K4_protected_reference_failure_directed_diagnostics",
+  "status": "active_K4_exact_CUDA_anchor_verified_full_Conv2_preparation",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v40.json",
     "sha256": "8846e79249228ae5b5a5b61f485128e2880ff09544fac123db8ad7b2b52d44bc"
@@ -12,7 +12,7 @@
   "held_outcomes_read": false,
   "model_promoted": false,
   "new_native_paths": 0,
-  "new_gpu_submissions": 3,
+  "new_gpu_submissions": 5,
   "goal_complete": false,
   "k3": {
     "report": {
@@ -235,6 +235,14 @@
       },
       "process_seconds": 0.609375,
       "interpretation": "Focal aggregate cow92 dog shortfall persists. On 28 TRAIN sources and 560 original responses, same-image opposite-half conditional Brier .121773 is worse than complementary-source class/noise .114182. This rules out prioritizing this tested per-image response cue on current support, not the presence of every possible image-level signal."
+    },
+    "archived_native_shortlist": {
+      "status": "no_new_native_point_supported",
+      "exact_intrinsic_archive": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\recurrence_wave01_paired_effects_01.json",
+        "sha256": "4c376bfbb5e90b45ab708d00b11464821e3ce83a513a3d24073780c00f7a21c3"
+      },
+      "disposition": "Trial 1 marginally lowers aggregate choice and accuracy error, with zero changes on the 28 focal cow92 images. The only measured changed focal choice is from dog to horse at trial 2. Retain t11 and use these data to avoid repeating a previously unsupported direction."
     }
   },
   "k4": {
@@ -663,7 +671,7 @@
       "interpretation": "Wrong alternative identity accounts for .035908 of .059783 base-2 JSD (60.06%) on 20 exact W0 ownTRAIN cells. Correct frequency and omission components are .022709 and .001166. These are descriptive, not causal contributions or an intervention floor."
     }
   },
-  "recorded_at": "2026-11-12T04:06:08.260313+00:00",
+  "recorded_at": "2026-11-12T04:22:04.024807+00:00",
   "prior_repo_pointer": {
     "schema": "current_pooled_human_fit_goal_pointer_v1",
     "revision": 38,
@@ -717,6 +725,98 @@
         708
       ]
     },
-    "disposition": "Do not combine the observed CPU earlier layers with protected archived GPU Conv3 for a matched layer attribution. Verify the original T4 software/device route on the same bound images before scaling."
+    "disposition": "Do not combine the observed CPU earlier layers with protected archived GPU Conv3 for a matched layer attribution. Verify the original T4 software/device route on the same bound images before scaling.",
+    "K4_GPU_canary": {
+      "status": "verified_exact_5_image_K4_CUDA_parity",
+      "first_attempt": {
+        "ref": "yasharrshahir/vision-g40-k4-conv2-canary-20261112t041142z",
+        "version": 1,
+        "technical_failure": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041142z\\technical_failure_review_01.json",
+          "sha256": "ddebce625b8b81bbcea959ceef2676bbadad3d0660c20cafd93d90e1ea99518d"
+        },
+        "terminal_review": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041142z\\independent_terminal_review_01.json",
+          "sha256": "b4867f751d2667a24c5955fd105c0b19be9a3531f1d72de3d49d5d049bb8e458"
+        },
+        "original_builder": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041142z\\first_builder_snapshot.py",
+          "sha256": "b123e618aa35393ca46b0431cbef00bdc3dcf24b661072922b30572b9b4ab8db"
+        },
+        "actual_gpu": "Tesla T4",
+        "actual_torch": "2.11.0+cu128",
+        "forwards": 0,
+        "preserved_report_files": 1,
+        "worker_elapsed_seconds": 74.939
+      },
+      "corrected_attempt": {
+        "ref": "yasharrshahir/vision-g40-k4-conv2-canary-20261112t041632z",
+        "version": 1,
+        "observed_exact_status": "COMPLETE",
+        "observed_at": "2026-11-12T04:19:16.657067+00:00",
+        "cold": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\cold_source_preflight.json",
+          "sha256": "33a5e14c475fd3c2e22f00c2016d1cee6d95f79fdc2c959a28f3250629f2536b"
+        },
+        "repair": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\path_repair_validation_01.json",
+          "sha256": "1a2d9971297ceb8decb79928c04014d7c2a39d8cfacfcb7b5b2701db11cb48c2"
+        },
+        "official": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\server_submission_validation_01.json",
+          "sha256": "de82a6db077400847530e5b99ccae1f509ccbb5e1ff8e84741fd9b3c56eb7303"
+        },
+        "docker": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\server_docker_pin_validation_01.json",
+          "sha256": "dce59fec8b0e64e7b817f0ef71a39a64d88a0314810cd8923e5c9e95be17d915"
+        },
+        "manifest": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\dist\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\jobs_manifest.json",
+          "sha256": "dc4b83eb3d94f711a7a29566bed24edad50e8183f1db54865521c02643c572b5"
+        },
+        "deployment": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\deployment.json",
+        "portal_manifest": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\jobs_manifest.json",
+          "sha256": "dc4b83eb3d94f711a7a29566bed24edad50e8183f1db54865521c02643c572b5"
+        },
+        "monitor": {
+          "pid": 14328,
+          "exec_session": 23248,
+          "log": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\exact_canary_monitor_01.log",
+          "status": "terminal_backup_complete",
+          "final_log": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\exact_canary_monitor_01.log",
+            "sha256": "130145dc4caab9b189d3982d742297dfe2d7793ca4d6bcd0e604bf11939117cf"
+          }
+        },
+        "terminal_deployment": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\deployment.json",
+          "sha256": "6f3ef26b7d02a75ee2df0c0ad661c72ec682e250349df5c2ed30eb86720750f0"
+        },
+        "artifact_inventory": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\artifact_inventory\\vision-g40-k4-conv2-canary.json",
+          "sha256": "d9d4e543a2e30f6abd922089153e392046e75e0f3f801638cc50e94df9fa866c"
+        },
+        "reviewer_source": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\review_goal40_k4_lower_layer_cuda_canary.py",
+          "sha256": "6cca45097ecbdb27f2539474314ad3673afd53db16d2d0473175e4660fbe9860"
+        }
+      },
+      "human_outcomes_read": false,
+      "scientific_image_Wang_paths": 0,
+      "new_uploads_of_datasets": 0,
+      "next": "Prepare one exact ownTRAIN 560-image Conv2 feature extraction with per-row frozen Conv3 equality. Score the prospectively fixed grouped layer probe locally only after all extraction identities are independently verified.",
+      "terminal_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal40-k4-lower-layer-cuda-canary-20261112t041632z\\independent_terminal_review_01.json",
+        "sha256": "8493f2876163adf3fbd25ad5060a2de3cf1200dd41d33c714398cf4371df6f81"
+      },
+      "exact_rows": 5,
+      "archived_conv3_anchor_verified": true,
+      "published_files_rehashed": 6,
+      "planned_full_LAYER_assay": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\GOAL40_K4_CONV2_LAYER_ASSAY_20261112.json",
+        "sha256": "2959d1d0c36fe088847874483494127dcda0a912bafbfed11003002ad11b367e"
+      }
+    }
   }
 }
