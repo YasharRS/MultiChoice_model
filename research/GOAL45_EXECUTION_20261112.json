@@ -1,6 +1,6 @@
 {
   "schema": "human_fit_goal45_execution_v1",
-  "status": "active_unachieved_after_direct_SNN_and_K4_native_pulse_and_intrinsic_review",
+  "status": "active_unachieved_after_early_layer_and_sensory_depression",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v45.json",
     "sha256": "f33c02f6d672fd1dae4fc66512dc4a7b6bf91d3aa5cb919dff3004596613e7eb"
@@ -146,8 +146,8 @@
   "goal_complete": false,
   "app_goal_status": "existing long-running objective remains active; project revision 45",
   "next_priority": {
-    "K3": "Keep t11. Existing causal Conv3 summaries, RFF and connector Hz have no reliable direct difficulty gain. Use the frozen CLIP score as a positive control only. Prioritize a separately trained visual-only spiking representation or protected training criterion with prospective source-stable difficulty evidence, before trying another connector correction. Compare with matched original noise-only/class-noise controls and preserve easy image behavior. Do not reuse known failed probes or adopt CLIP as Wang input.",
-    "K4": "Keep W0. The locked 50 ms pulse failed both weak directions and induced an equal-control decision; archive review found zero focal reciprocals in 12 control-eligible intrinsic points and no pass across choice guards. Do not expand those two parameter families. Any new input or competition intervention must demonstrate a sustained rival population effect with paired opposite and easy/blank operating controls before a native ownTRAIN image run. Separate circuit physiology from representation limits and retain original choices, report endpoints, source/person folds and final R10 acceptance."
+    "K3": "Protect t11. Preregister one bounded visual-TRAIN-only layer-2 STDP adaptation, or reuse an exactly eligible archived counterpart. Bind the prior checkpoint, original visual source-group splits, frozen Conv1, downstream construction and source-stable difficulty and easy guards before evaluating. S1 count has signal against noise-only across all three groups, while the matched frozen Conv2 and Conv3 screens lose pooled. First verify prospective source-stable visual improvement; only then assess the original ownTRAIN behavior and consider the same native circuit. Keep the CLIP score an external positive control.",
+    "K4": "Protect W0. Close the tested external release-depression point alongside the negative pulse and intrinsic archive. For a different intervention, require sustained rival drive in both Cup/Pear directions with easy, blank and equal protection before a native ownTRAIN image run. Seek a distinct source-stable pre-connector wrong-option signal rather than extrapolating the previous CLIP correctness gain, which worsened wrong-option identity. Keep the original choice, report, fold and R10 requirements."
   },
   "recorded_at": "2026-11-12T10:46:43.414420+00:00",
   "K4_matched_archive_inventory": {
@@ -205,7 +205,7 @@
     "raw_human_rows_read": false,
     "outer_held_outcomes_read": false
   },
-  "updated_at": "2026-11-12T11:27:45.005826+00:00",
+  "updated_at": "2026-11-12T11:43:03.404263+00:00",
   "K3_raw_visual_difficulty": {
     "report": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_raw_Conv3_centroid_difficulty_01.json",
@@ -480,7 +480,7 @@
     "any_original_margin_pair_feasible": false
   },
   "portal_verification": {
-    "snapshot_at": "2026-11-12T11:27:31.396766+00:00",
+    "snapshot_at": "2026-11-12T11:43:01.483269+00:00",
     "url": "http://127.0.0.1:8767/?view=live",
     "monitor_state": "healthy",
     "exact_version_successes": 2,
@@ -1458,6 +1458,467 @@
   "verification": {
     "scoped_regression_tests_passed": 28,
     "numerical_comparator_parity_grouped_synthetic_vectors": 8,
-    "test_environment": "One pytest dashboard setup initially hit access denied on the default Windows temp root. Re-ran with a fresh project-scoped temporary directory; all four modules passed."
+    "test_environment": "One pytest dashboard setup initially hit access denied on the default Windows temp root. Re-ran with a fresh project-scoped temporary directory; all four modules passed.",
+    "layer_and_depression": {
+      "scoped_regression_tests_passed": 28,
+      "independent_numerical_ODE_parity_cases": 20,
+      "conv2_repair": "Verified original float32 bytes and promoted before the Gram calculation. First attempt stopped before scoring."
+    }
+  },
+  "K3_Conv2_image_only_difficulty": {
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_Conv2_image_only_difficulty_02.json",
+      "sha256": "69269f94f35fabfe71bcff99cebbdb97a7cc1647d19ebd37cb459d10a43d67b1"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal45_k3_conv2_image_difficulty.py",
+      "sha256": "acaabd9c2f7c335f22ed72cc763e7e061684ca5b07990abe16ac90c242820c7b"
+    },
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_Conv2_image_only_difficulty_registration_02.json",
+      "sha256": "462990a6821a5cb66ec7f97d72265bfcc7ec13f798a34974aae467d8587d6582"
+    },
+    "pretarget": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_Conv2_image_only_difficulty_pretarget_02.json",
+      "sha256": "09e17ac82288b0cf4be56b497b9c881ee8b5a4242ac9e78be4b4be1893a362b9"
+    },
+    "images": 420,
+    "ownTRAIN_choices": 8400,
+    "result": {
+      "scores": {
+        "pooled": {
+          "image_only": 0.031748446758111934,
+          "noise_only": 0.028934899552596063,
+          "class_noise": 0.02931504657110614
+        },
+        "easy_68": {
+          "image_only": 0.03488668046804289,
+          "noise_only": 0.031231448131103186,
+          "class_noise": 0.03468430609906838
+        },
+        "easy_74": {
+          "image_only": 0.032558744980152675,
+          "noise_only": 0.03120503229049449,
+          "class_noise": 0.03178698044656804
+        },
+        "high": {
+          "image_only": 0.026655716316584182,
+          "noise_only": 0.02361617083509078,
+          "class_noise": 0.023120266146197218
+        },
+        "source_group_0": {
+          "image_only": 0.024402428651226618,
+          "noise_only": 0.02647918381344308,
+          "class_noise": 0.03398240740740744
+        },
+        "source_group_1": {
+          "image_only": 0.03827344223036521,
+          "noise_only": 0.03189495913272461,
+          "class_noise": 0.027456499435723827
+        },
+        "source_group_2": {
+          "image_only": 0.03338569362684234,
+          "noise_only": 0.028703413015970743,
+          "class_noise": 0.025987637221709277
+        }
+      },
+      "guards": {
+        "pooled": false,
+        "easy_68": false,
+        "easy_74": false,
+        "source_group_0": true,
+        "source_group_1": false,
+        "source_group_2": false
+      },
+      "source_shuffle_tail": 0.026,
+      "pooled_gain": -0.0028135472055158713,
+      "normal_equations": [
+        {
+          "group": 0,
+          "training_images": 270,
+          "assessed_images": 150,
+          "active_coordinates": 10800,
+          "normal_residual": 2.463307335887066e-16
+        },
+        {
+          "group": 1,
+          "training_images": 285,
+          "assessed_images": 135,
+          "active_coordinates": 10800,
+          "normal_residual": 5.238864897449957e-16
+        },
+        {
+          "group": 2,
+          "training_images": 285,
+          "assessed_images": 135,
+          "active_coordinates": 10800,
+          "normal_residual": 2.914335439641036e-16
+        }
+      ]
+    },
+    "first_attempt": {
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_Conv2_image_only_difficulty_registration_01.json",
+        "sha256": "491cd38104d4fbc2aa20a99218c0a47b6adefab2285caadba0b9588906878ff6"
+      },
+      "feature_proof": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_Conv2_image_only_difficulty_pretarget_01.json",
+        "sha256": "3477945ddb3cdc8788cea25b8e85380e915fc92a9ddddae0810230e500d1afa8"
+      },
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_Conv2_image_only_difficulty_attempt_01.py.source",
+        "sha256": "0344457f9ab95f2ec5581cbeed52c2d981d399d6caace1edd1f2ef7fd99a8916"
+      },
+      "error": "Float32 Gram matrix failed the frozen 1e-10 normal-equation check before any score. Replay the same bit-exact float32 cache, then promote to float64 as in the comparator."
+    },
+    "actual_process_seconds": 0.828125,
+    "supports_earlier_layer_hypothesis": false
+  },
+  "K3_S1_image_only_difficulty": {
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_S1_image_only_difficulty_01.json",
+      "sha256": "02789c938bed7ed64e8ef5d41bceb3275dc223c113ef1b9790e7e96f71d070c6"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal45_k3_s1_image_difficulty.py",
+      "sha256": "ff3521630abdabb86d25d31ffae2579f4eebbc8f76f54d23be25d0c1b2acd545"
+    },
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_S1_image_only_difficulty_registration_01.json",
+      "sha256": "8b9fbbf216a032675ff47f5b9220583a9694a85f31e3c4d08733898e9d701d52"
+    },
+    "pretarget": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_S1_image_only_difficulty_pretarget_01.json",
+      "sha256": "b57b773bdd1e27ed8209f4681460b5c349b82834a6a59336c1d07dbab3457443"
+    },
+    "images": 420,
+    "ownTRAIN_choices": 8400,
+    "results": {
+      "amplitude": {
+        "scores": {
+          "pooled": {
+            "image_only": 0.02842553233532865,
+            "noise_only": 0.028934899552596063,
+            "class_noise": 0.02931504657110614
+          },
+          "easy_68": {
+            "image_only": 0.030157362357572028,
+            "noise_only": 0.031231448131103186,
+            "class_noise": 0.03468430609906838
+          },
+          "easy_74": {
+            "image_only": 0.029704269485408143,
+            "noise_only": 0.03120503229049449,
+            "class_noise": 0.03178698044656804
+          },
+          "high": {
+            "image_only": 0.02495986677875573,
+            "noise_only": 0.02361617083509078,
+            "class_noise": 0.023120266146197218
+          },
+          "source_group_0": {
+            "image_only": 0.02442507060646515,
+            "noise_only": 0.02647918381344308,
+            "class_noise": 0.03398240740740744
+          },
+          "source_group_1": {
+            "image_only": 0.03376341799794418,
+            "noise_only": 0.03189495913272461,
+            "class_noise": 0.027456499435723827
+          },
+          "source_group_2": {
+            "image_only": 0.027532604149228222,
+            "noise_only": 0.028703413015970743,
+            "class_noise": 0.025987637221709277
+          }
+        },
+        "guards": {
+          "pooled": true,
+          "easy_68": true,
+          "easy_74": true,
+          "source_group_0": true,
+          "source_group_1": false,
+          "source_group_2": false
+        },
+        "source_shuffle_tail": 0.008,
+        "pooled_gain": 0.0005093672172674125,
+        "normal_equations": [
+          {
+            "group": 0,
+            "training_images": 270,
+            "assessed_images": 150,
+            "active_coordinates": 54,
+            "normal_residual": 2.6575963651964685e-15
+          },
+          {
+            "group": 1,
+            "training_images": 285,
+            "assessed_images": 135,
+            "active_coordinates": 54,
+            "normal_residual": 6.300515664747763e-15
+          },
+          {
+            "group": 2,
+            "training_images": 285,
+            "assessed_images": 135,
+            "active_coordinates": 54,
+            "normal_residual": 2.5118795932144167e-15
+          }
+        ],
+        "holm_p": 0.012,
+        "source_stable_gain": false
+      },
+      "count": {
+        "scores": {
+          "pooled": {
+            "image_only": 0.027589051503274918,
+            "noise_only": 0.028934899552596063,
+            "class_noise": 0.02931504657110614
+          },
+          "easy_68": {
+            "image_only": 0.030711564630293866,
+            "noise_only": 0.031231448131103186,
+            "class_noise": 0.03468430609906838
+          },
+          "easy_74": {
+            "image_only": 0.028807425044913838,
+            "noise_only": 0.03120503229049449,
+            "class_noise": 0.03178698044656804
+          },
+          "high": {
+            "image_only": 0.023193576030397574,
+            "noise_only": 0.02361617083509078,
+            "class_noise": 0.023120266146197218
+          },
+          "source_group_0": {
+            "image_only": 0.02456977191233604,
+            "noise_only": 0.02647918381344308,
+            "class_noise": 0.03398240740740744
+          },
+          "source_group_1": {
+            "image_only": 0.03149158310973157,
+            "noise_only": 0.03189495913272461,
+            "class_noise": 0.027456499435723827
+          },
+          "source_group_2": {
+            "image_only": 0.027041274997861502,
+            "noise_only": 0.028703413015970743,
+            "class_noise": 0.025987637221709277
+          }
+        },
+        "guards": {
+          "pooled": true,
+          "easy_68": true,
+          "easy_74": true,
+          "source_group_0": true,
+          "source_group_1": false,
+          "source_group_2": false
+        },
+        "source_shuffle_tail": 0.006,
+        "pooled_gain": 0.0013458480493211446,
+        "normal_equations": [
+          {
+            "group": 0,
+            "training_images": 270,
+            "assessed_images": 150,
+            "active_coordinates": 54,
+            "normal_residual": 5.842548667089886e-15
+          },
+          {
+            "group": 1,
+            "training_images": 285,
+            "assessed_images": 135,
+            "active_coordinates": 54,
+            "normal_residual": 7.13318293321663e-15
+          },
+          {
+            "group": 2,
+            "training_images": 285,
+            "assessed_images": 135,
+            "active_coordinates": 54,
+            "normal_residual": 3.3601593729670753e-15
+          }
+        ],
+        "holm_p": 0.012,
+        "source_stable_gain": false
+      }
+    },
+    "actual_process_seconds": 0.1875,
+    "evidence": "Early S1 count generalizes against noise-only to all three source groups. Neither early measure passes the stricter stability guard against class/noise. The frozen Conv2 and Conv3 probes lose pooled. This suggests investigating retention across the upstream visual layers, without proving that the later representations lack all relevant information."
+  },
+  "K4_sensory_depression_physical": {
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K4_sensory_depression_physical_01.json",
+      "sha256": "1e2207e3005e342fdf311b0b49ed46b436ea9001c296ae416fc028858be7b072"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal45_k4_sensory_depression.py",
+      "sha256": "2820f38bd26e64182d0371076b03f8bbecbc6e7846c44f76bce3efd2cd020594"
+    },
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K4_sensory_depression_physical_registration_01.json",
+      "sha256": "f31f3b7fa4f5f625c82581b9cba0f152d36efe916e1df6fcec890965fcdea96b"
+    },
+    "physical_refs": {
+      "protocol": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+        "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+      },
+      "jobs": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\jobs_manifest.json",
+        "sha256": "b299fcf57e347c100d36c15f80c196f08e54544875152b960bfb02de430b70e7"
+      },
+      "deployment": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\deployment.json",
+        "sha256": "3457517ab6addb7b8e8d36896aaf52901afe64a4aaa6f926a8ec5dab0acafc86"
+      },
+      "endpoint": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\4class_endpoints.jsonl",
+        "sha256": "43478151524cdf44b4913fec496b5bb1a8878fed657c1f96920b8a168e522a7c"
+      },
+      "bank": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\comparison.json",
+        "sha256": "e08f53671b6da50d35f3cd13a8c4c7414d39027f2892463b06214bfc8999e8fe"
+      },
+      "earlier_registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\goal37_k4_rival_availability_02\\registration.json",
+        "sha256": "1c16d48fb00b3a32b40a99b83e31ca932245dbdc75d1b35ab8c45754a2c360d9"
+      },
+      "published_human_aggregate": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_reciprocal_human_reliability_01.json",
+        "sha256": "8308b470afc3da1092d8272e373a14e7bb49694cedd218a92f580e057adb0f99"
+      },
+      "visual_inspection": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v37\\K4_dual_input_inspection_01.json",
+        "sha256": "2190149ca805dbb2958f77b649f0c3c1b355093f41405498aead7a19695e00f8"
+      }
+    },
+    "images": 560,
+    "use": 0.55,
+    "recovery_seconds": 0.45,
+    "global_gain": 7.737544773757213,
+    "windows": {
+      "first250": {
+        "easy_correct_sensory_leaders_before": 199,
+        "lost_correct_easy_leaders": 4,
+        "total_release_ratio_active_quantiles": [
+          0.7549787137070209,
+          1.176271516318524,
+          2.181392882298602
+        ],
+        "reciprocal": {
+          "cup_to_pear": {
+            "rival_leader_before": 2,
+            "rival_leader_after": 3,
+            "median_rival_minus_true_dose_before": -17.104606581167666,
+            "median_rival_minus_true_dose_after": -9.793115881561803
+          },
+          "pear_to_cup": {
+            "rival_leader_before": 0,
+            "rival_leader_after": 0,
+            "median_rival_minus_true_dose_before": -17.307074979922046,
+            "median_rival_minus_true_dose_after": -15.033906216407992
+          }
+        }
+      },
+      "full1000": {
+        "easy_correct_sensory_leaders_before": 218,
+        "lost_correct_easy_leaders": 3,
+        "total_release_ratio_active_quantiles": [
+          0.23635670926160576,
+          0.3959082687186265,
+          0.7278072644592066
+        ],
+        "reciprocal": {
+          "cup_to_pear": {
+            "rival_leader_before": 0,
+            "rival_leader_after": 0,
+            "median_rival_minus_true_dose_before": -172.65718657520898,
+            "median_rival_minus_true_dose_after": -32.58486424563483
+          },
+          "pear_to_cup": {
+            "rival_leader_before": 0,
+            "rival_leader_after": 0,
+            "median_rival_minus_true_dose_before": -152.58415219030002,
+            "median_rival_minus_true_dose_after": -38.07286721934757
+          }
+        }
+      },
+      "final250": {
+        "easy_correct_sensory_leaders_before": 216,
+        "lost_correct_easy_leaders": 25,
+        "total_release_ratio_active_quantiles": [
+          0.10380427637875007,
+          0.17848035112760074,
+          0.4428140561328985
+        ],
+        "reciprocal": {
+          "cup_to_pear": {
+            "rival_leader_before": 0,
+            "rival_leader_after": 0,
+            "median_rival_minus_true_dose_before": -50.334640590637804,
+            "median_rival_minus_true_dose_after": -7.678076684007902
+          },
+          "pear_to_cup": {
+            "rival_leader_before": 0,
+            "rival_leader_after": 0,
+            "median_rival_minus_true_dose_before": -52.640370490928404,
+            "median_rival_minus_true_dose_after": -7.690848323722101
+          }
+        }
+      }
+    },
+    "sustained": {
+      "cup_to_pear": {
+        "images": 28,
+        "sustained_rival_leader_before": 4,
+        "sustained_rival_leader_after": 4,
+        "pointwise_true_dominance_images": 11,
+        "newly_supporting": 1,
+        "lost_support": 1
+      },
+      "pear_to_cup": {
+        "images": 28,
+        "sustained_rival_leader_before": 3,
+        "sustained_rival_leader_after": 6,
+        "pointwise_true_dominance_images": 19,
+        "newly_supporting": 3,
+        "lost_support": 0
+      }
+    },
+    "protections": {
+      "nominal_preferred_rank": true,
+      "each_reciprocal_sustained_gain": false,
+      "no_easy_sensory_leader_losses": false
+    },
+    "operating_dose": [
+      [
+        40.98758266503759,
+        39.5628877233432,
+        39.5628877233432,
+        39.5628877233432
+      ],
+      [
+        39.5628877233432,
+        40.98758266503759,
+        39.5628877233432,
+        39.5628877233432
+      ],
+      [
+        39.5628877233432,
+        39.5628877233432,
+        40.98758266503759,
+        39.5628877233432
+      ],
+      [
+        39.5628877233432,
+        39.5628877233432,
+        39.5628877233432,
+        40.98758266503759
+      ]
+    ],
+    "supports_separate_native_control": false,
+    "actual_process_seconds": 0.3125,
+    "evidence": "A single literature-anchored strong depression point failed joint reciprocal drive and easy input-rank protection. This is a schedule and expected release check, before native circuit output."
   }
 }
