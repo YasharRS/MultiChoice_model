@@ -1,6 +1,6 @@
 {
   "schema": "human_fit_goal44_execution_v1",
-  "status": "active_unachieved_after_fixed_physical_guard_and_K3_opponent_cue_screens",
+  "status": "active_unachieved_after_verified_fixed_gate_t5_and_K3_cue_rejections",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v44.json",
     "sha256": "89bcb21c0112e9f4dd80790c3240160cf85efa71df39f14da339d6399fa5d756"
@@ -71,7 +71,7 @@
     "interpretation": "Archived R1 t6 plus an observed deadline response recovers the W0-relative omission guard. Cow92 receives Car and Pear. A response remains late and distinct from human DT/RT. No fitted observer for this rule. Absolute residuals need ordinary decision changes; keep W0 protected.",
     "design_scope": "Adaptive ownTRAIN diagnostic. Original omission trajectories motivated the deadline replay before the shared rule was frozen. The historical joint score is from the original rule and not a new fallback DT/RT/C score."
   },
-  "updated_at": "2026-11-12T10:31:46.598124+00:00",
+  "updated_at": "2026-11-12T10:36:24.222884+00:00",
   "K3_nuisance_projection": {
     "status": "physical_rival_gain_with_failed_easy_and_visual_group_guards",
     "registration": {
@@ -206,7 +206,7 @@
   "new_remote_jobs": 2,
   "new_native_paths": 156,
   "next_priority": {
-    "4class": "Retain W0. Same-total t6 with a 50% per-bin W0 leader floor retains useful alternative dose in three sources but fails the full-window physical recovery of both omission cases and the two originally correct easy responses. Preserve the native rejection. First use already measured weaker-transfer archives under the exact original 78-image gate before considering any separate new physical proposal.",
+    "4class": "Retain W0. The weaker exact t5 a1 transfer on the same 78 images removes t6's new omissions in the two paired archives but still loses one easy correct response and worsens source group 0 choice JSD. Do not dispatch t5 or the failed local leader cap. A future mechanism needs to preserve an informative signal across the response window, not just maintain total drive or per-bin rank.",
     "3class": "Retain t11. The current second-bin signed opponent cue has no easy-preserving focal capacity and fails source group 2. Close that fixed cue family. Future input routing needs independent evidence about which images have useful archived direction; no unrestricted label- or outcome-driven routing.",
     "common": "Continue the original active goal. Preserve all 25,200 original observations, held locks, original DT/RT/numeric confidence and one final actual R10 identity per task. Do not calibrate time or confidence for a choice-rejected candidate."
   },
@@ -2159,5 +2159,147 @@
         "sha256": "653840674bd81bf3a31b1222f4bed5229dc5b6200846defa2c34c4a47b136c3a"
       }
     }
+  },
+  "K4_t5_weak_transfer_same_gate": {
+    "status": "no_new_omissions_but_easy_and_group_guards_failed",
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v44\\K4_t5_fixed_78_gate_01.json",
+      "sha256": "bfa1fe1c6ff55d6856c21dd3469c28fe361fb9a8c744042b07af7c02acae0b3b"
+    },
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v44\\K4_t5_fixed_78_gate_registration_02.json",
+      "sha256": "509b0a06e98f6fa3a67e0c73762931984d91a9db1c324ad7dd1974c7e3277e51"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal44_k4_t5_fixed_gate.py",
+      "sha256": "800925a79c92a833b9e839f129b637fe3ef87d6ed5f1b96af54d6df385f86da9"
+    },
+    "technical_repair": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v44\\K4_t5_fixed_78_gate_technical_repair_01.json",
+      "sha256": "e93a6f8f67069613de7630f85b045e0cb8df279218c21911f6020ccfac3234c7"
+    },
+    "selected_images": 78,
+    "archived_paths": 156,
+    "compared_endpoints_per_arm": 1120,
+    "raw_batches_replayed": 68,
+    "per_repeat": {
+      "1": {
+        "reference": {
+          "choice_jsd": 0.061732578083276354,
+          "accuracy_mae": 0.10223214285714291,
+          "max_response_bias": 0.05669642857142857,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "candidate": {
+          "choice_jsd": 0.06111802714091481,
+          "accuracy_mae": 0.10044642857142863,
+          "max_response_bias": 0.05491071428571429,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "loss_of_easy_correct": 0,
+        "all_choice_guards": true
+      },
+      "2": {
+        "reference": {
+          "choice_jsd": 0.0646354054344634,
+          "accuracy_mae": 0.10276785714285719,
+          "max_response_bias": 0.065625,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "candidate": {
+          "choice_jsd": 0.06361654484879302,
+          "accuracy_mae": 0.10098214285714291,
+          "max_response_bias": 0.06383928571428572,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "loss_of_easy_correct": 1,
+        "all_choice_guards": false
+      }
+    },
+    "pooled": {
+      "reference": {
+        "choice_jsd": 0.062702894992032,
+        "accuracy_mae": 0.10187500000000001,
+        "max_response_bias": 0.061160714285714304,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "candidate": {
+        "choice_jsd": 0.06221573471095889,
+        "accuracy_mae": 0.10008928571428573,
+        "max_response_bias": 0.059375000000000025,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "loss_of_easy_correct": 1,
+      "all_choice_guards": false
+    },
+    "pooled_group": {
+      "0": {
+        "reference": {
+          "choice_jsd": 0.090222415571542,
+          "accuracy_mae": 0.10725,
+          "max_response_bias": 0.09025000000000002,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "candidate": {
+          "choice_jsd": 0.09058136003382336,
+          "accuracy_mae": 0.10475000000000001,
+          "max_response_bias": 0.08775000000000002,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "loss_of_easy_correct": 1,
+        "all_choice_guards": false
+      },
+      "1": {
+        "reference": {
+          "choice_jsd": 0.06955448542717547,
+          "accuracy_mae": 0.10277777777777777,
+          "max_response_bias": 0.03805555555555553,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "candidate": {
+          "choice_jsd": 0.06955448542717547,
+          "accuracy_mae": 0.10277777777777777,
+          "max_response_bias": 0.03805555555555553,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "loss_of_easy_correct": 0,
+        "all_choice_guards": true
+      },
+      "2": {
+        "reference": {
+          "choice_jsd": 0.08498651844191624,
+          "accuracy_mae": 0.12944444444444447,
+          "max_response_bias": 0.05194444444444446,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "candidate": {
+          "choice_jsd": 0.08378907040530878,
+          "accuracy_mae": 0.1266666666666667,
+          "max_response_bias": 0.049166666666666664,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "loss_of_easy_correct": 0,
+        "all_choice_guards": true
+      }
+    },
+    "changed_per_repeat": {
+      "1": 1,
+      "2": 1
+    },
+    "process_seconds": 14.34375,
+    "wall_seconds": 17.57664520000253,
+    "scope": "Measured weak t5 a1 transfer on the same locked t6 gate with its own gain and temporal tilt. The contrast-floor candidate has no native paths."
   }
 }
