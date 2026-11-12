@@ -260,6 +260,10 @@ from behavioral.research import goal41_k3_t11_focal_r10_gpu as worker
 from behavioral.research import joint_intrinsic_image_gpu as parent
 from decision import synaptic_precision_graph as graph
 assert all(Path(m.__file__).resolve().is_relative_to(root) for m in (worker, parent, graph))
+with worker.worker_scratch(0) as scratch:
+    trial = Path(scratch) / "write_probe"
+    trial.write_bytes(b"writable temporary directory")
+    assert trial.read_bytes() == b"writable temporary directory"
 job = json.loads(job_path.read_text(encoding="utf-8"))
 capsule = worker.Frozen(job, root/"focal_inputs")
 with np.load(root/job["baseline_anchor"]["relative_path"], allow_pickle=False) as old:

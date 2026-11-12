@@ -9,7 +9,7 @@ import re
 import shutil
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, gettempdir
 from time import monotonic, sleep
 import traceback
 
@@ -147,6 +147,10 @@ def seed_proof(build, output, cfg, pci):
                 binary_sha256=sha(binary), binary_bytes=binary.stat().st_size)
 
 
+def worker_scratch(index):
+    return TemporaryDirectory(prefix=f"g41-b{index}-")
+
+
 def child(payload):
     from decision.inputs import RateSchedule
     from decision.standalone_argument_readback import run_verified_argument_transport
@@ -168,7 +172,7 @@ def child(payload):
                                  timeout=30).stdout.strip()
             require(pci == payload["physical_pci"], "Fresh seed ran on a different physical device")
         result["physical_pci"] = pci
-        with TemporaryDirectory(dir="/kaggle/temp", prefix=f"g41-b{index}-") as scratch:
+        with worker_scratch(index) as scratch:
             temp = Path(scratch)
             if index == 0:
                 gate = folder / "gpu_validation"
@@ -261,7 +265,7 @@ def run_stage(job, inputs, output, deadline, validation_dir):
         write(path, dict(index=index, gpu=gpu, job=job, root=str(root), folder=str(folder), source=str(source),
                          validation_dir=str(validation_dir), work_deadline=work_deadline, physical_pci=pci))
         log = (root / f"{name}.log").open("w")
-        environment = worker_environment(gpu, Path("/kaggle/temp") / name)
+        environment = worker_environment(gpu, Path(gettempdir()) / f"g41-{os.getpid()}-{name}")
         process = subprocess.Popen([sys.executable, "-u", "-m", __name__, "--payload", str(path)],
                                    env=environment, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         active[gpu] = (process, log, folder, monotonic(), index)

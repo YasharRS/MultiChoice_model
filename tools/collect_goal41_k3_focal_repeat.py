@@ -39,6 +39,7 @@ PREFIX = "human_outputs/"
 OLD_REF = "aahm18766/wang-g33ax-3c-t11-20261104t233000z"
 OLD_BATCH = 5
 OLD_ACTIVITY_SHA256 = "d9da3c7bde398c9e4e1e7d441324a3430158d2d1df0502addbe4f6bf2bf39914"
+OLD_CPU_INDEX_SHA256 = "a60c47d17259beb0c9ab1a8c2c4016af5a31f1c117c83a1966162060313c7d14"
 GAIN = 596.4574827747628
 SEED_PATTERN = r"\brandom_number_buffer\.set_seed\s*\(\s*(\d+)ULL\s*\)"
 BIN_BOUNDARIES = (np.rint(np.linspace(50., 1050., 31)/.1)*.1).tolist()
@@ -87,7 +88,9 @@ def verify_archive_members(inv, job, original_inventory):
         expected = json.loads(archive.read("source_manifest.json"))
         require(len(contents) == len(set(contents))
                 and set(contents) == set(expected["files"]) | {"source_manifest.json"}
-                and inv.json(prefix + "source_manifest.json") == expected,
+                and inv.json(prefix + "source_manifest.json") == expected
+                and all(expected.get(key) is False for key in ("contains_human_data", "human_outcomes_included",
+                                                               "human_response_targets_included", "contains_vision_weights")),
                 "Source ZIP and its published manifest disagree")
         for name, digest in expected["files"].items():
             if name.startswith("wheelhouse/"):
@@ -183,13 +186,13 @@ def cpu_cuda_fixture(inv, prefix, device_folder, job, child):
     gate_path = gate_prefix+"report.json"
     gate = inv.json(gate_path)
     require(sha(inv.get(original_path)) == ref["manifest_sha256"] == index["original_report"]["sha256"]
-            and sha(inv.get(index_path)) == job["CPU_portable_index_sha256"]
+            and sha(inv.get(index_path)) == OLD_CPU_INDEX_SHA256
             and original["source_hashes"] == index["source_hashes"] == gate["source_hashes"]
             and gate["schema"] == "protected_kinetic_full_neuron_gpu_v30"
             and gate["passed"] is True and gate["full_neurons_per_replica"] == 2000 and gate["batch_size"] == 2
             and gate["runtime_parameter_replacement"] is True
             and gate["CPU_reference_sha256"] == ref["manifest_sha256"]
-            and gate["portable_index_sha256"] == job["CPU_portable_index_sha256"]
+            and gate["portable_index_sha256"] == OLD_CPU_INDEX_SHA256
             and sha(inv.get(gate_path)) == child["gate_sha256"], "The exact per-device CPU/CUDA reference did not pass")
     task = index["tasks"]["3"]
     fixture = task["fixture"]
@@ -308,6 +311,26 @@ def collect(preparation, preparation_sha256, terminal, official, registration, r
     prefix, graph = verify_archive_members(inv, job, original_inv)
     plan = job["native_plan"]
     items = {row["index"]: row for row in focal}
+    offline_plan = read(checked(prep["registration"]))
+    cold = read(checked(prep["cold_source_preflight"]))
+    require(cold["registration"] == prep["registration"] and cold["jobs_manifest"] == prep["jobs_manifest"]
+            and cold["status"] == "verified_offline_before_submission" and cold["exact_original_schedules"] is True
+            and cold["source_target_rows_included"] is False and cold["new_native_image_paths"] == 70
+            and offline_plan["schema"] == "goal41_K3_t11_focal_repeat_registration_v1"
+            and offline_plan["status"] == "registered_before_fresh_native_paths"
+            and offline_plan["fresh_seeds"] == {str(k): seed for k, seed in EXPECTED_SEEDS.items()}
+            and offline_plan["technical_anchor_is_not_scientific"] is True
+            and offline_plan["raw_human_uploaded"] is False and offline_plan["targets_opened"] is False
+            and offline_plan["held_outcomes_allowed"] is False
+            and offline_plan["old_anchor"] == job["baseline_anchor"] and offline_plan["fixed_setting"] == anchor_meta["setting"],
+            "Offline scientific and exact technical path registration differs")
+    registered = {(row["index"], row["repeat"]): row for row in offline_plan["fresh_paths"]}
+    old_slots = {row["index"]: {r["slot"] for r in row["archived_native"]} for row in offline_plan["stimuli"]}
+    require(len(registered) == len(offline_plan["fresh_paths"]) == 70
+            and set(registered) == {(i, repeat) for i in items for repeat in FRESH_REPEATS}
+            and len(old_slots) == len(offline_plan["stimuli"]) == 10
+            and set(old_slots) == set(items) and all(len(s) == 3 for s in old_slots.values()),
+            "Offline archived and fresh stream counts differ")
     result, report = inv.json(PREFIX+"result.json"), inv.json(PREFIX+"report.json")
     dispatch = {"0": [1, 3, 5, 7], "1": [2, 4, 6]}
     require(runtime is not None and plan == inv.json(PREFIX+"native_plan.json")
@@ -354,7 +377,8 @@ def collect(preparation, preparation_sha256, terminal, official, registration, r
             and sensory["input_evidence"].dtype == np.float64
             and np.array_equal(sensory["input_evidence"][0], anchor["input_evidence"]),
             "Unexpected raw human artifact or malformed sensory arrays")
-    rows, builds, used_slots = [], [], {index: set() for index in items}
+    rows, builds = [], []
+    used_slots = {index: old_slots[index].copy() for index in items}
     for batch, child in zip(plan["batches"][1:], result["batches"][1:], strict=True):
         b, gpu, phase = child["index"], child["gpu"], child["phase"]
         repeat = b+2
@@ -375,7 +399,8 @@ def collect(preparation, preparation_sha256, terminal, official, registration, r
                 continue
             index = item["index"]
             require(index in items and index not in seen and slot not in used_slots[index]
-                    and item == dict(index=index, repeat=repeat, expected_slot=slot, split="test_noisy"),
+                    and item == dict(index=index, repeat=repeat, expected_slot=slot, split="test_noisy")
+                    and registered[index, repeat] == dict(index=index, repeat=repeat, slot=slot, seed=seed, batch=b),
                     "Native scientific repeat input, membership or rotated slot differs")
             seen.add(index)
             used_slots[index].add(slot)
