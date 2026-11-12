@@ -1,6 +1,6 @@
 {
   "schema": "human_fit_goal45_execution_v1",
-  "status": "active_unachieved_with_external_difficulty_control_and_mean_pulse_feasibility",
+  "status": "active_unachieved_after_direct_SNN_and_K4_native_pulse_and_intrinsic_review",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v45.json",
     "sha256": "f33c02f6d672fd1dae4fc66512dc4a7b6bf91d3aa5cb919dff3004596613e7eb"
@@ -146,8 +146,8 @@
   "goal_complete": false,
   "app_goal_status": "existing long-running objective remains active; project revision 45",
   "next_priority": {
-    "K3": "Keep t11. Freeze the positive CLIP control only as a visual benchmark, not a bridge. Compare one equally scoped image-only scalar learned from the existing causal frozen SNN events with the original noise-only and class/noise controls. Require easy and source stability before any limited connector correction.",
-    "K4": "Keep W0. Mean pulse availability is now feasible in a narrow class-shared mean-transfer interval. First use an independent paired native operating control to determine whether the 50 ms drive can alter a W0 decision in both directions while preserving blanks, equal and strong preferred drives. Before any image candidate, lock a causal label-blind pulse generator and check it against the physical bound. Do not promote an oracle, change the original readout or spend GPU time on an unverified transfer."
+    "K3": "Keep t11. Existing causal Conv3 summaries, RFF and connector Hz have no reliable direct difficulty gain. Use the frozen CLIP score as a positive control only. Prioritize a separately trained visual-only spiking representation or protected training criterion with prospective source-stable difficulty evidence, before trying another connector correction. Compare with matched original noise-only/class-noise controls and preserve easy image behavior. Do not reuse known failed probes or adopt CLIP as Wang input.",
+    "K4": "Keep W0. The locked 50 ms pulse failed both weak directions and induced an equal-control decision; archive review found zero focal reciprocals in 12 control-eligible intrinsic points and no pass across choice guards. Do not expand those two parameter families. Any new input or competition intervention must demonstrate a sustained rival population effect with paired opposite and easy/blank operating controls before a native ownTRAIN image run. Separate circuit physiology from representation limits and retain original choices, report endpoints, source/person folds and final R10 acceptance."
   },
   "recorded_at": "2026-11-12T10:46:43.414420+00:00",
   "K4_matched_archive_inventory": {
@@ -205,7 +205,7 @@
     "raw_human_rows_read": false,
     "outer_held_outcomes_read": false
   },
-  "updated_at": "2026-11-12T11:12:17.958999+00:00",
+  "updated_at": "2026-11-12T11:27:45.005826+00:00",
   "K3_raw_visual_difficulty": {
     "report": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_raw_Conv3_centroid_difficulty_01.json",
@@ -480,14 +480,14 @@
     "any_original_margin_pair_feasible": false
   },
   "portal_verification": {
-    "snapshot_at": "2026-11-12T11:12:01.239271+00:00",
+    "snapshot_at": "2026-11-12T11:27:31.396766+00:00",
     "url": "http://127.0.0.1:8767/?view=live",
     "monitor_state": "healthy",
     "exact_version_successes": 2,
     "tracked_rows": 2,
     "tracked_live": 0,
     "tracked_terminal": 2,
-    "scope": "Existing project-tracked exact-version jobs. No new GPU submission."
+    "scope": "Exact-version snapshot of project-tracked Kaggle jobs. The 20 synthetic native controls ran on local CPU."
   },
   "K3_centroid_source_shift": {
     "report": {
@@ -1103,5 +1103,361 @@
     "promoted": false,
     "scope": "Optimistic mean requirement for a sensory pulse under an image-aware allocation of possible pulse starts. Mean-adjustment rule itself is class-shared. A pulse generator, control eligibility and actual Wang response are unverified.",
     "independent_scope_review": "Independent read-only review confirmed the LP and numerical scope. The pulse can use the four-option fixed total; Car/Cow invariance applies to deterministic mean rates only. Holding Car/Cow fixed in each stochastic draw would require a separate pair-total bound. The easy rank cap is a supremum that can yield a tie at equality. The reported minimum is strictly interior by .0006124275. Easy rank checks describe the mean input, not each stochastic realization or the native choice."
+  },
+  "K3_image_only_SNN_difficulty": {
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_SNN_image_only_difficulty_01.json",
+      "sha256": "6deb5b996fe8c9e83606950fca33a0cd67e3f6b4791de387753819a2ff9e5607"
+    },
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_SNN_image_only_difficulty_registration_01.json",
+      "sha256": "f997170df0a0c75eb2029cf7ec9685eb092ec1436bb8518461da659186f0c9e4"
+    },
+    "pretarget": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K3_SNN_image_only_difficulty_pretarget_01.json",
+      "sha256": "5494b8c05c95fa688718820fe355e78d136d616c33f43a6ffdc41ff5b655bd3d"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal45_k3_image_only_snn_difficulty.py",
+      "sha256": "922d949089fe3b35f549ff50c8bacdc0892dc073cdfbc7bdf289cfee16373219"
+    },
+    "stages": {
+      "raw_Conv3": {
+        "scores": {
+          "pooled": {
+            "image_only": 0.03174389129675759,
+            "noise_only": 0.028934899552596063,
+            "class_noise": 0.02931504657110614
+          },
+          "easy_68": {
+            "image_only": 0.0351249375904709,
+            "noise_only": 0.031231448131103186,
+            "class_noise": 0.03468430609906838
+          },
+          "easy_74": {
+            "image_only": 0.03136351279783865,
+            "noise_only": 0.03120503229049449,
+            "class_noise": 0.03178698044656804
+          },
+          "high": {
+            "image_only": 0.02777859050255984,
+            "noise_only": 0.02361617083509078,
+            "class_noise": 0.023120266146197218
+          },
+          "source_group_0": {
+            "image_only": 0.02446484496038913,
+            "noise_only": 0.02647918381344308,
+            "class_noise": 0.03398240740740744
+          },
+          "source_group_1": {
+            "image_only": 0.037880599262653324,
+            "noise_only": 0.03189495913272461,
+            "class_noise": 0.027456499435723827
+          },
+          "source_group_2": {
+            "image_only": 0.03369501259349338,
+            "noise_only": 0.028703413015970743,
+            "class_noise": 0.025987637221709277
+          }
+        },
+        "guards": {
+          "pooled": false,
+          "easy_68": false,
+          "easy_74": false,
+          "source_group_0": true,
+          "source_group_1": false,
+          "source_group_2": false
+        },
+        "source_shuffle_tail": 0.02,
+        "pooled_gain": -0.0028089917441615243,
+        "normal_equations": [
+          {
+            "group": 0,
+            "training_images": 270,
+            "assessed_images": 150,
+            "active_coordinates": 10737,
+            "normal_residual": 5.429684479807406e-16
+          },
+          {
+            "group": 1,
+            "training_images": 285,
+            "assessed_images": 135,
+            "active_coordinates": 10727,
+            "normal_residual": 4.718447854656915e-16
+          },
+          {
+            "group": 2,
+            "training_images": 285,
+            "assessed_images": 135,
+            "active_coordinates": 10737,
+            "normal_residual": 4.527628272299467e-16
+          }
+        ],
+        "holm_p": 0.04,
+        "qualifies_for_connector_proposal": false
+      },
+      "frozen_RFF": {
+        "scores": {
+          "pooled": {
+            "image_only": 0.03332673961783065,
+            "noise_only": 0.028934899552596063,
+            "class_noise": 0.02931504657110614
+          },
+          "easy_68": {
+            "image_only": 0.03702117885692839,
+            "noise_only": 0.031231448131103186,
+            "class_noise": 0.03468430609906838
+          },
+          "easy_74": {
+            "image_only": 0.035251934297591714,
+            "noise_only": 0.03120503229049449,
+            "class_noise": 0.03178698044656804
+          },
+          "high": {
+            "image_only": 0.027217663983173386,
+            "noise_only": 0.02361617083509078,
+            "class_noise": 0.023120266146197218
+          },
+          "source_group_0": {
+            "image_only": 0.025534452749227235,
+            "noise_only": 0.02647918381344308,
+            "class_noise": 0.03398240740740744
+          },
+          "source_group_1": {
+            "image_only": 0.040149025405331454,
+            "noise_only": 0.03189495913272461,
+            "class_noise": 0.027456499435723827
+          },
+          "source_group_2": {
+            "image_only": 0.03516255035100031,
+            "noise_only": 0.028703413015970743,
+            "class_noise": 0.025987637221709277
+          }
+        },
+        "guards": {
+          "pooled": false,
+          "easy_68": false,
+          "easy_74": false,
+          "source_group_0": true,
+          "source_group_1": false,
+          "source_group_2": false
+        },
+        "source_shuffle_tail": 0.064,
+        "pooled_gain": -0.004391840065234586,
+        "normal_equations": [
+          {
+            "group": 0,
+            "training_images": 270,
+            "assessed_images": 150,
+            "active_coordinates": 768,
+            "normal_residual": 4.3021142204224816e-16
+          },
+          {
+            "group": 1,
+            "training_images": 285,
+            "assessed_images": 135,
+            "active_coordinates": 768,
+            "normal_residual": 1.9480944635219544e-15
+          },
+          {
+            "group": 2,
+            "training_images": 285,
+            "assessed_images": 135,
+            "active_coordinates": 768,
+            "normal_residual": 6.522560269672795e-16
+          }
+        ],
+        "holm_p": 0.064,
+        "qualifies_for_connector_proposal": false
+      },
+      "t11_Hz_descriptive": {
+        "scores": {
+          "pooled": {
+            "image_only": 0.031566957006414806,
+            "noise_only": 0.028934899552596063,
+            "class_noise": 0.02931504657110614
+          },
+          "easy_68": {
+            "image_only": 0.032573713821872526,
+            "noise_only": 0.031231448131103186,
+            "class_noise": 0.03468430609906838
+          },
+          "easy_74": {
+            "image_only": 0.02991182873053943,
+            "noise_only": 0.03120503229049449,
+            "class_noise": 0.03178698044656804
+          },
+          "high": {
+            "image_only": 0.029199558370329292,
+            "noise_only": 0.02361617083509078,
+            "class_noise": 0.023120266146197218
+          },
+          "source_group_0": {
+            "image_only": 0.031075087658587453,
+            "noise_only": 0.02647918381344308,
+            "class_noise": 0.03398240740740744
+          },
+          "source_group_1": {
+            "image_only": 0.03144526756192453,
+            "noise_only": 0.03189495913272461,
+            "class_noise": 0.027456499435723827
+          },
+          "source_group_2": {
+            "image_only": 0.032235167948491086,
+            "noise_only": 0.028703413015970743,
+            "class_noise": 0.025987637221709277
+          }
+        },
+        "guards": {
+          "pooled": false,
+          "easy_68": false,
+          "easy_74": true,
+          "source_group_0": false,
+          "source_group_1": false,
+          "source_group_2": false
+        },
+        "source_shuffle_tail": 0.002,
+        "pooled_gain": -0.002632057453818743,
+        "normal_equations": [
+          {
+            "group": 0,
+            "training_images": 270,
+            "assessed_images": 150,
+            "active_coordinates": 9,
+            "normal_residual": 2.806088694740083e-14
+          },
+          {
+            "group": 1,
+            "training_images": 285,
+            "assessed_images": 135,
+            "active_coordinates": 9,
+            "normal_residual": 6.193656698627592e-14
+          },
+          {
+            "group": 2,
+            "training_images": 285,
+            "assessed_images": 135,
+            "active_coordinates": 9,
+            "normal_residual": 5.284661597215745e-14
+          }
+        ]
+      }
+    },
+    "actual_process_seconds": 1.921875,
+    "fit_accepted": false,
+    "evidence": "The same whole-source matched global difficulty probe detects a visual signal with external CLIP, but the raw Conv3 and RFF hypotheses, and the descriptive t11 sensory stage, all lose to noise-only. The raw permutation p value does not imply an absolute loss improvement."
+  },
+  "K4_short_pulse_native_control": {
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K4_short_sensory_pulse_CPU_01\\report.json",
+      "sha256": "26321e91caa18c2dd9e53e8602e029c6edbf2a218b17f3dfbac4e033e393e07a"
+    },
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K4_short_sensory_pulse_CPU_registration_01.json",
+      "sha256": "a27478752f8931d95ae09a6abb64e3f9c45fa779df3ef3cf992fe41244e8fabb"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\validate_goal45_k4_short_sensory_pulse.py",
+      "sha256": "85df3424d33edbe32159ca8921129a1a65cdd8556da2493ab31ded6ec8760d11"
+    },
+    "checkpoint": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K4_short_sensory_pulse_CPU_01\\synthetic_native_counts.npz",
+      "sha256": "5b0f967d2683ad803bba60493d5ab98cc16f2dd53a8d486757b4937cfdb23b23"
+    },
+    "progress": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K4_short_sensory_pulse_CPU_01\\progress.jsonl",
+      "sha256": "c4d15ecf3f939d8081fe0a48972676bc8db91e4fb7d4cc797e98f2b6f474bb40"
+    },
+    "gates": {
+      "weak_both_directions": false,
+      "strong_protection": true,
+      "equal_protection": false,
+      "blank_preserved": true
+    },
+    "weak_directions": {
+      "2": {
+        "slots": 4,
+        "new_pulse_option_choices": 0,
+        "unique_opposite_to_pulse": 0,
+        "omission_to_pulse": 0,
+        "rejects_nonworse": false,
+        "sham_rejects": [
+          0,
+          3
+        ],
+        "pulse_rejects": [
+          0,
+          4
+        ]
+      },
+      "3": {
+        "slots": 4,
+        "new_pulse_option_choices": 0,
+        "unique_opposite_to_pulse": 0,
+        "omission_to_pulse": 0,
+        "rejects_nonworse": true,
+        "sham_rejects": [
+          0,
+          3
+        ],
+        "pulse_rejects": [
+          0,
+          3
+        ]
+      }
+    },
+    "synthetic_replicas": 20,
+    "native_image_paths": 0,
+    "paired_streams_and_prefix_exact": true,
+    "actual_process_seconds": 143.59375,
+    "wall_seconds": 145.76600000000326,
+    "technical_attempt_before_registration": "The NumPy/Brian2 runtime lacks SciPy. Reused the existing pure native-control JSON/hash helpers. No original registration, simulation or outcome read occurred before that repair."
+  },
+  "K4_intrinsic_focal_archive": {
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K4_full_intrinsic_rival_archive_01.json",
+      "sha256": "477a3c0761576445100862ce4210d050f8270d8a13fcceb7ffe7b07858fce90b"
+    },
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K4_full_intrinsic_rival_archive_registration_01.json",
+      "sha256": "8137f92a7bbf08dad0e87714d25ade57b25c3ec9474a1afaf8e8be01c18d5b25"
+    },
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal45_k4_intrinsic_rival_archive.py",
+      "sha256": "64ed076e238c8a3e8da3fdb89c4c71058bc6fcb3905dd167b38fea56bb09c4b5"
+    },
+    "summary": {
+      "eligible": 12,
+      "measured": 15,
+      "W0_metrics": {
+        "choice_jsd": 0.061395804627693604,
+        "accuracy_mae": 0.10401785714285719,
+        "max_response_bias": 0.049553571428571426,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0017857142857142857
+      },
+      "noimage_metrics": {
+        "choice_jsd": 0.29295196976624016,
+        "accuracy_mae": 0.5797321428571433,
+        "max_response_bias": 5.648259637780484e-16,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "max_eligible_reciprocal": {
+        "cup_to_pear": 0,
+        "pear_to_cup": 0
+      },
+      "eligible_points_with_both_reciprocals": 0,
+      "eligible_points_passing_all_recorded_choice_protections": 0
+    },
+    "actual_process_seconds": 0.828125,
+    "archive_paths_per_arm": 560,
+    "new_native_paths": 0,
+    "technical_attempt_before_registration": "The t6 summary references a matched derived W0 center; corrected archive selection to the independently verified original W0 R10 endpoint receipt. This was before any target or endpoint scoring."
+  },
+  "verification": {
+    "scoped_regression_tests_passed": 28,
+    "numerical_comparator_parity_grouped_synthetic_vectors": 8,
+    "test_environment": "One pytest dashboard setup initially hit access denied on the default Windows temp root. Re-ran with a fresh project-scoped temporary directory; all four modules passed."
   }
 }
