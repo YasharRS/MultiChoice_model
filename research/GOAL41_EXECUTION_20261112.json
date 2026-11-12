@@ -1,6 +1,6 @@
 {
   "schema": "goal41_execution_v1",
-  "status": "active_exact_t11_fresh_seed_stage_and_contender_lock",
+  "status": "active_K3_fresh_seed_batches_and_K4_focal_native_localization",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v41.json",
     "sha256": "de0b0c3741c338c82f74a02cdcc6e139b994466e82e0db9c8f735fefc7c445f3"
@@ -260,6 +260,10 @@
       "active_fresh_seed_stage": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\active_fresh_seed_stage_observation_01.json",
         "sha256": "3024bb1434ebf0b5a12babe1dd0f49e73c6ad9193e1c14d53446d4288f4e0170"
+      },
+      "producer_completed_seed_batches": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\active_completed_seed_batches_01.json",
+        "sha256": "14a7f6bf7db5421141dbe6a9a1a611f58e757936527ab3451ca3d5a72b387a29"
       }
     },
     "focal_contender_assay": {
@@ -274,7 +278,29 @@
       },
       "legacy_paths_verified": 30,
       "legacy_unique_decisions_replayed": 30,
-      "next": "After independently verified full focal bank, replay same-tick and strictly earlier contender eligibility, early/full sensory rank and source-by-seed uncertainty. Preserve archived and fresh paths separately."
+      "next": "After independently verified full focal bank, replay same-tick and strictly earlier contender eligibility, early/full sensory rank and source-by-seed uncertainty. Preserve archived and fresh paths separately.",
+      "archived_only_preflight": {
+        "result": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k3_focal_contender_archived_preflight_01.json",
+          "sha256": "699617189e619b94ea164b8baa866bad418f0d2c198499e434513efcbac09eec"
+        },
+        "stats": {
+          "choices": {
+            "horse": 14,
+            "cow": 14,
+            "dog": 2
+          },
+          "unique_decisions": 30,
+          "dog_same_tick_eligible": 20,
+          "dog_precommit_eligible": 6,
+          "early_dog_input_rank_images": {
+            "2": 5,
+            "3": 5
+          }
+        },
+        "process_seconds": 2.0625,
+        "interpretation": "Archived seed/three slots only. Fresh seeds required for persistence; availability does not alter the locked winner."
+      }
     }
   },
   "k4": {
@@ -641,6 +667,197 @@
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_pool_common_input_bound_underflow_repair_01.json",
         "sha256": "728ad75886d25245482e291ae17ffbde71fc5c23fe79296638f7cb41393c8a28"
       }
+    },
+    "focal_native_rival_support": {
+      "status": "verified_ARCHIVED_R10_focal_replay",
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_focal_native_rivals_01.json",
+        "sha256": "dcecdd20c6563c67ef29857c1512b633a801c7dd38435ec22722bdab6af40341"
+      },
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_focal_native_rivals_registration_01.json",
+        "sha256": "a8b3fad19348701995455051ea321e8b64c6d197770fe6c829f42909dd3f2060"
+      },
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal41_k4_focal_native_rivals.py",
+        "sha256": "b99643101668c97f5c204df13b2cf788f0ebc3c844ffd94978531c6688bcf842"
+      },
+      "focal_images": 56,
+      "focal_actual_paths": 560,
+      "raw_artifacts_rehashed": 960,
+      "rehashed_batches": 320,
+      "summary": {
+        "cup_to_pear": {
+          "images": 28,
+          "paths": 280,
+          "ties": 0,
+          "timeouts": 1,
+          "reciprocal_choices": 0,
+          "true_class_choices": 260,
+          "readiness": {
+            "at_commit_threshold_dwell": {
+              "ready_paths": 0,
+              "defined_unique_paths": 279,
+              "images_with_support": 0,
+              "share_of_all_paths": 0.0,
+              "share_of_unique": 0.0,
+              "source_bootstrap_unique_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prior_threshold_dwell": {
+              "ready_paths": 0,
+              "defined_unique_paths": 279,
+              "images_with_support": 0,
+              "share_of_all_paths": 0.0,
+              "share_of_unique": 0.0,
+              "source_bootstrap_unique_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "ever_above_threshold_by_commit": {
+              "ready_paths": 0,
+              "defined_unique_paths": 279,
+              "images_with_support": 0,
+              "share_of_all_paths": 0.0,
+              "share_of_unique": 0.0,
+              "source_bootstrap_unique_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "ever_prior_unique_above_threshold": {
+              "ready_paths": 0,
+              "defined_unique_paths": 279,
+              "images_with_support": 0,
+              "share_of_all_paths": 0.0,
+              "share_of_unique": 0.0,
+              "source_bootstrap_unique_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "support_classes": {
+            "never_above_threshold": 279,
+            "no_unique_commit": 1
+          },
+          "sensory": {
+            "sensory_first_300ms": {
+              "rival_silent_images": 7,
+              "true_dominates_every_bin_images": 3,
+              "rival_ranks": {
+                "3": 12,
+                "4": 10,
+                "1": 1,
+                "2": 5
+              },
+              "median_rival_hz": 4.069854473597233,
+              "median_true_hz": 101.24072741421242
+            },
+            "sensory_full_1000ms": {
+              "rival_silent_images": 5,
+              "true_dominates_every_bin_images": 3,
+              "rival_ranks": {
+                "4": 12,
+                "2": 5,
+                "3": 11
+              },
+              "median_rival_hz": 1.4133777212418326,
+              "median_true_hz": 175.54365439592556
+            }
+          },
+          "published_human_reciprocal_choices": 65,
+          "published_human_observations": 560
+        },
+        "pear_to_cup": {
+          "images": 28,
+          "paths": 280,
+          "ties": 0,
+          "timeouts": 0,
+          "reciprocal_choices": 0,
+          "true_class_choices": 248,
+          "readiness": {
+            "at_commit_threshold_dwell": {
+              "ready_paths": 0,
+              "defined_unique_paths": 280,
+              "images_with_support": 0,
+              "share_of_all_paths": 0.0,
+              "share_of_unique": 0.0,
+              "source_bootstrap_unique_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "prior_threshold_dwell": {
+              "ready_paths": 0,
+              "defined_unique_paths": 280,
+              "images_with_support": 0,
+              "share_of_all_paths": 0.0,
+              "share_of_unique": 0.0,
+              "source_bootstrap_unique_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "ever_above_threshold_by_commit": {
+              "ready_paths": 0,
+              "defined_unique_paths": 280,
+              "images_with_support": 0,
+              "share_of_all_paths": 0.0,
+              "share_of_unique": 0.0,
+              "source_bootstrap_unique_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "ever_prior_unique_above_threshold": {
+              "ready_paths": 0,
+              "defined_unique_paths": 280,
+              "images_with_support": 0,
+              "share_of_all_paths": 0.0,
+              "share_of_unique": 0.0,
+              "source_bootstrap_unique_95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "support_classes": {
+            "never_above_threshold": 280
+          },
+          "sensory": {
+            "sensory_first_300ms": {
+              "rival_silent_images": 11,
+              "true_dominates_every_bin_images": 1,
+              "rival_ranks": {
+                "3": 9,
+                "4": 14,
+                "2": 5
+              },
+              "median_rival_hz": 1.4112241085224855,
+              "median_true_hz": 78.12572282902694
+            },
+            "sensory_full_1000ms": {
+              "rival_silent_images": 10,
+              "true_dominates_every_bin_images": 1,
+              "rival_ranks": {
+                "3": 7,
+                "4": 17,
+                "2": 4
+              },
+              "median_rival_hz": 0.4233672325567456,
+              "median_true_hz": 154.20716060521147
+            }
+          },
+          "published_human_reciprocal_choices": 98,
+          "published_human_observations": 560
+        }
+      },
+      "process_seconds": 12.0,
+      "disposition": "No reciprocal pool reached 20 Hz in the 559 defined commits. Altering how existing threshold-ready contenders are selected cannot recover this focal failure on the archived paths. A future correction needs support for changing sensory or recurrent trajectories; no candidate qualified by this diagnostic alone."
     }
   },
   "new_native_paths": 0,
@@ -649,7 +866,7 @@
   "model_promoted": false,
   "goal_complete": false,
   "app_goal_remains_active_prior_wording": true,
-  "recorded_at": "2026-11-12T05:17:41.936306+00:00",
+  "recorded_at": "2026-11-12T05:25:30.538001+00:00",
   "validation": {
     "scoped_existing_tests": 53,
     "scoped_test_log": {
