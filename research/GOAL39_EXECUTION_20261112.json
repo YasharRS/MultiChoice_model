@@ -4,7 +4,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v39.json",
     "sha256": "c54f5f5367bf7c0506c0f634cd1da80952008b5e42c55fb893e74d89459c80b2"
   },
-  "status": "active_followup_diagnostics_complete",
+  "status": "active_archived_sensitivity_and_pixel_checks_complete",
   "references": {
     "image_choice_localization_01": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\image_choice_localization_01.json",
@@ -33,6 +33,18 @@
     "k4_w0_population_state_01": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k4_w0_population_state_01.json",
       "sha256": "bdb1bcf7cce2a8ad9a95c710845191a1404083387f9ceb435dadac4a018244df"
+    },
+    "k3_t11_column_sensitivity_01": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k3_t11_column_sensitivity_01.json",
+      "sha256": "6ac29e0ff2ed9e9e38c6bae65c9227a01b41379fa4b95ac7c2929ad1f407a94e"
+    },
+    "k4_presented_pixel_01": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k4_presented_pixel_01.json",
+      "sha256": "ff2a7a04528a79864290673b95bea335f88d731494dd6effa64c158fe17523e1"
+    },
+    "k4_w0_r10_choice_support_01": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k4_w0_r10_choice_support_01.json",
+      "sha256": "62486817bdfbd90af3ad9177e1ea6191cc4159f579dd7aefcf12f29293fdf577"
     }
   },
   "ownTRAIN_images": {
@@ -73,5 +85,43 @@
       "4class": "Test whether exact presented image features carry the repeatable human wrong-choice pattern before expanding SNN or using native compute. Native population findings do not uniquely attribute the difficulty gap to the decision rule."
     },
     "recorded_at": "2026-11-12T01:55:13.884679+00:00"
+  },
+  "source0_archive_diagnostics": {
+    "K3_native_sensitivity": "2,250 exact raw t11 archived native paths independently replayed, 150 ownTRAIN images and 3,000 observed human choices. Every fixed-t11 class-column direction increased choice JSD and max bias. The best isolated conditional wrong-option effect had an adjusted source interval crossing zero and did not protect difficulty. No intrinsic Wang sensitivity is implied.",
+    "K3_provenance_repairs": [
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k3_t11_column_sensitivity_registration_01.json",
+        "sha256": "6814d41752a0d68c9b8ba5323461fae53281fd138be54d4b445523fea337f756"
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k3_t11_column_sensitivity_registration_02.json",
+        "sha256": "ac81cef64df41c7233f87679c2693130aed0be3bb55b96783b7a86bfb47d7fca"
+      }
+    ],
+    "K4_exact_pixels": "560 original presented SHA-verified images and 11,200 human choices. The preregistered HOG/coarse luminance probe improved difficulty Brier by 31.86% over class/noise. Wrong-option Brier .203167 was worse than .189181 class/noise in all three inner folds.",
+    "K4_native_choice_support": "5,600 exact W0 paths. 1,796 of 1,907 human wrong choices did not appear among the ten actual repeats of the same image. The optimistic empirical-support-only mean per-image JSD was .144427 versus .149704 observed. This is not a probability estimate for options not observed, a protocol-01 acceptance metric, or a feasible shared model.",
+    "K4_jpeg_archive": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k4_presented_images_01\\manifest.json",
+      "sha256": "5604a5ca9a4c2f456e2c8dc640bea79c929701881f5efdd7ad6ec64e45c56162"
+    },
+    "K4_support_figure": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v39\\k4_observed_choice_support.png",
+      "sha256": "3ad11650c060cb458e47c81aa9ffefddf87848fbb1cdc4adcbd19638e477a75e"
+    },
+    "K4_support_figure_source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\plot_goal39_k4_choice_support.py",
+      "sha256": "bad092f25d86b926bdaf6b6dae9e5c628653c00d079d8d62abd1a4a6c7d607b6"
+    },
+    "portal": {
+      "url": "http://127.0.0.1:8767/?view=live",
+      "refreshed_at": "2026-11-12T02:02:54.744820+00:00",
+      "listed_active_refs": []
+    },
+    "routing": "Close the previously evaluated fixed class-column arms. The tested pixel descriptor does not support an SNN redesign by itself. Prioritize an outcome-blind shape representation or a source-limited mechanism whose output can actually introduce supported competitor choices. Register a single bounded native test only when evidence justifies it, preserving the full behavioral guard set.",
+    "held_outcomes_read": false,
+    "new_native_paths": 0,
+    "candidate_promoted": false,
+    "goal_complete": false,
+    "recorded_at": "2026-11-12T02:03:18.485899+00:00"
   }
 }
