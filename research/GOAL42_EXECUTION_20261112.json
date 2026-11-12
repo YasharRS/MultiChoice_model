@@ -1,6 +1,6 @@
 {
   "schema": "human_fit_goal42_execution_v1",
-  "status": "active_local_qualification",
+  "status": "active_controls_reviewed_neither_candidate_promoted",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v42.json",
     "sha256": "97f8d87e345951d4a7b1876d3538753b366aa9360c01341e0c1c05f2facd4971"
@@ -161,11 +161,20 @@
         "process_seconds": 0.03125,
         "disposition": "Keep t11. Increased image correctness from full-dose argmax worsens both behavioral choice criteria."
       }
+    },
+    "next_evidence_candidate": {
+      "status": "exact_Conv2_cache_unavailable_CPU_canary_mismatched",
+      "CPU_canary": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\lower_layer_forward_01\\report.json",
+        "sha256": "be94902f72464975ce6dc23c0980e484505a0fb184159142c64e983eec03b5ba"
+      },
+      "mismatched_images": 5,
+      "next_gate": "Before using lower-layer features, reproduce the original frozen K3 GPU Conv3 global and regional outputs on the same five canary images with exact checkpoint, thresholds, runtime and JPEGs. Extend to the 420 source_0 TRAIN images only after exact parity, then test incremental wrong-option direction versus class/noise and t11 with grouped sources and easy-condition protection. No behavioral SNN retraining or dispatch registered here."
     }
   },
   "k4": {
     "protected": "W0",
-    "stage": "participant_wrong_option_stability_qualified_synthetic_CPU_control",
+    "stage": "fixed_prestimulus_control_failed_bidirectional_effect",
     "early_spatial_negative": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_early_spatial_cue_02.json",
       "sha256": "0e06883971302f59a2e07fdf0dcb2284401d5e884df7f15afbc145c13b3652df"
@@ -296,6 +305,56 @@
       "process_seconds": 0.53125,
       "qualifies_synthetic_control_only": true,
       "gpu_qualified": false
+    },
+    "prestimulus_pool_bias_control": {
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k4_prestimulus_pool_bias_02\\report.json",
+        "sha256": "d140767983abe98492d0ccf64a2fe827148604902736391cbd776e7b67885c78"
+      },
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k4_prestimulus_pool_bias_registration_02.json",
+        "sha256": "f4741732323bd3268c1a2a67a28f295fb13b226e33ec778bebb3aa58dd47f668"
+      },
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\validate_goal42_k4_prestimulus_pool_bias.py",
+        "sha256": "013087c9bb9c45901c610750f503e4583d333752353300df4079e23a3b10168a"
+      },
+      "repair": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k4_prestimulus_pool_bias_technical_repair_01.json",
+        "sha256": "c701aba9910034ac8a2812f655cdcfbd2859499a93d23bb4bb7def96cf75ec56"
+      },
+      "native_checkpoint": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k4_prestimulus_pool_bias_02\\synthetic_native_counts.npz",
+        "sha256": "12ffef773d81bfea3821ee05c239e5ae16a49a783020ce6fb4328bb65b2d091a"
+      },
+      "progress_log": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k4_prestimulus_pool_bias_02\\progress.jsonl",
+        "sha256": "a15aff80b115f6e7cc1b82d24c5780a78052f3a5d3d1bcd787693ab59eddf0b5"
+      },
+      "unchanged_synthetic_choices": 20,
+      "redistribution_Hz": 12,
+      "duration_ms": 50,
+      "weak_directional_early_gap_change_Hz": [
+        0.16408333333333333,
+        -0.0005
+      ],
+      "gates": {
+        "no_blank_decisions": true,
+        "equal_controls_preserved": true,
+        "strong_controls_preserved": true,
+        "weak_rejections_nonworse": true,
+        "weak_early_signed_gap_positive_both_swaps": false
+      },
+      "raw_human_or_held_access": false,
+      "dispatch_qualified": false,
+      "valid_process_seconds": 146.09375,
+      "valid_wall_seconds": 157.89099999999962,
+      "total_attempt_process_seconds": 148.828125,
+      "disposition": "Keep W0. Fixed pre-stimulus redistribution preserves control behavior but does not cause the registered bidirectional early effect. Do not escalate the amplitude from this test.",
+      "independent_arithmetic_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v42\\k4_prestimulus_pool_bias_independent_review_01.json",
+        "sha256": "4fe933a2a4a7c70205e93dfcc1bde067878ab740e2b518c5873a4d9a583cddd4"
+      }
     }
   },
   "original_fold_noimage_bank": {
@@ -315,5 +374,5 @@
   "held_outcomes_read": false,
   "accepted_tasks": [],
   "goal_complete": false,
-  "recorded_at": "2026-11-12T06:05:13.962747+00:00"
+  "recorded_at": "2026-11-12T06:09:22.691932+00:00"
 }
