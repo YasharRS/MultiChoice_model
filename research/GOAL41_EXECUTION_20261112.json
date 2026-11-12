@@ -1,6 +1,6 @@
 {
   "schema": "goal41_execution_v1",
-  "status": "active_K3_fresh_seed_batches_and_K4_focal_native_localization",
+  "status": "active_K3_seed_batches_and_K4_static_head_closed",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261112_v41.json",
     "sha256": "de0b0c3741c338c82f74a02cdcc6e139b994466e82e0db9c8f735fefc7c445f3"
@@ -264,6 +264,10 @@
       "producer_completed_seed_batches": {
         "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\active_completed_seed_batches_01.json",
         "sha256": "14a7f6bf7db5421141dbe6a9a1a611f58e757936527ab3451ca3d5a72b387a29"
+      },
+      "producer_completed_seed_batches_latest": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal41-k3-t11-focal-r10-20261112t045559z\\active_completed_seed_batches_02.json",
+        "sha256": "704e366794a9930aced3f84d70001e28b05b6ad382fea972d4c0ca8a0b8d68f2"
       }
     },
     "focal_contender_assay": {
@@ -857,7 +861,93 @@
         }
       },
       "process_seconds": 12.0,
-      "disposition": "No reciprocal pool reached 20 Hz in the 559 defined commits. Altering how existing threshold-ready contenders are selected cannot recover this focal failure on the archived paths. A future correction needs support for changing sensory or recurrent trajectories; no candidate qualified by this diagnostic alone."
+      "disposition": "No reciprocal pool reached 20 Hz in the 559 defined commits. Altering how existing threshold-ready contenders are selected cannot recover this focal failure on the archived paths. A future correction needs support for changing sensory or recurrent trajectories; no candidate qualified by this diagnostic alone.",
+      "figure": {
+        "artifact": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_focal_native_rivals_01.png",
+          "sha256": "7eea88ddff2d5af8047235951a295d7c8e7916ab69c580e52da818b664b569ae"
+        },
+        "source": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\plot_goal41_k4_focal_native_rivals.py",
+          "sha256": "34a7855094e2af6c54a746d9a69ec46941bd3c391d04781de6a67a9671627416"
+        },
+        "scope": "OwnTRAIN 92 percent Cup/Pear only, verified per-image input rates and at-commit rival rates; one timeout retained in choices."
+      }
+    },
+    "static_visual_only_head_probe": {
+      "status": "terminal_below_qualification",
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_static_visual_head_01.json",
+        "sha256": "aff355ec6e5761b54573fb73b9bc2941a32f69437191c8351328bbc6bcabb66f"
+      },
+      "registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_static_visual_head_registration_01.json",
+        "sha256": "1ffc74bf70312ccc1f72ce9e42f35092eb243e77974a258e13613c397e07ffe2"
+      },
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_goal41_k4_static_visual_head.py",
+        "sha256": "bee3665aae61e02b07d8c0fe6ac69860246e5cfd1aa6d4df50c2b0bfa8a2a563"
+      },
+      "head": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_static_visual_head_01_head.npz",
+        "sha256": "08f09c402666eb4681519185aa749e01f15ed17183827163fd7beca3258d6c46"
+      },
+      "before_human_outcome_lock": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v41\\k4_static_visual_head_01_pretarget.json",
+        "sha256": "677a9ab29f49b0bacea6fe140a0d6e7d9feaa90193e7be160fc2437677aa5ec9"
+      },
+      "training_visual_rows": 8976,
+      "training_visual_sources": 1496,
+      "ownTRAIN_images": 560,
+      "ownTRAIN_observations": 11200,
+      "exact_W0_reproduced": true,
+      "base_wrong_alternative_brier": 0.22700802167304873,
+      "candidate_wrong_alternative_brier": 0.23897870258118398,
+      "class_noise_wrong_alternative_brier": 0.18918110223098628,
+      "grouped_gain_vs_class_noise": [
+        -0.04540502869649961,
+        -0.0407842299730349,
+        -0.06417848913767739
+      ],
+      "highest_noise_reciprocal": {
+        "W0_Hz": {
+          "cup_to_pear": {
+            "images": 28,
+            "wrong_trials": 192,
+            "class_noise": 0.06065092054182888,
+            "probe": 0.06234309456235949
+          },
+          "pear_to_cup": {
+            "images": 28,
+            "wrong_trials": 218,
+            "class_noise": 0.03816412602280209,
+            "probe": 0.08169270373513525
+          }
+        },
+        "W0_Hz_plus_static_visual_scores": {
+          "cup_to_pear": {
+            "images": 28,
+            "wrong_trials": 192,
+            "class_noise": 0.06065092054182888,
+            "probe": 0.05594571254113332
+          },
+          "pear_to_cup": {
+            "images": 28,
+            "wrong_trials": 218,
+            "class_noise": 0.03816412602280209,
+            "probe": 0.06548412876509326
+          }
+        }
+      },
+      "gates": {
+        "pooled_wrong_gain_vs_both": false,
+        "all_groups_wrong_gain_vs_both": false,
+        "permutation_tail_at_most_05": false,
+        "pooled_difficulty_nonworse_vs_both": false,
+        "both_reciprocal_focal_cells_improve_vs_both": false
+      },
+      "process_seconds": 41.3125,
+      "disposition": "Locked static visual-label score group fails all gates. One focal direction improved; the grouped and pooled endpoints and opposite direction did not qualify. No causal prefix or native promotion."
     }
   },
   "new_native_paths": 0,
@@ -866,7 +956,7 @@
   "model_promoted": false,
   "goal_complete": false,
   "app_goal_remains_active_prior_wording": true,
-  "recorded_at": "2026-11-12T05:25:30.538001+00:00",
+  "recorded_at": "2026-11-12T05:34:54.411049+00:00",
   "validation": {
     "scoped_existing_tests": 53,
     "scoped_test_log": {
