@@ -6,9 +6,10 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.special import rel_entr
 
 from behavioral.research.goal32_native_objective import bind, bound, choice_gate
-from behavioral.research.pooled_observation import make_target
+from behavioral.research.pooled_observation import endpoint_valid, make_target
 from behavioral.research.population_gain_fit import metrics, objective
 from tools.kaggle_parallel_vision import now, state_lock, write_json
 from tools.replay_wang_choice_only_objective import endpoints as archived_endpoints
@@ -21,6 +22,7 @@ REFERENCE = ROOT.parent / "work/pooled_human_fit_20261111_v38/full_corpus_choice
 REFERENCE_SHA = "ff1a4e1405fbae4e15f704724769cc0a33764fdedcb53805470cff5bd8f02fcb"
 TOL = 1e-12
 FOCAL = {"3class": [(0, 1)], "4class": [(2, 3), (3, 2)]}
+SOURCE_BOOTSTRAP_DRAWS = 2000
 
 
 def require(ok, message):
@@ -100,6 +102,75 @@ def compare(target, reference, candidate, no_image, margins, nominal, focal, cla
         response_order=[*classes,"tie","timeout"])
 
 
+def paired_source_intervals(target, samples, reference, candidate, margins, focal, *, draws=SOURCE_BOOTSTRAP_DRAWS):
+    """Keep a source's five masks and the two measured arms paired in every draw."""
+    k = target.k
+    noises = sorted({noise for noise, _ in target.groups})
+    people = sorted({row["subject_id"] for row in target.rows})
+    people_index = {person: i for i, person in enumerate(people)}
+    stimuli = {(r["source_id"], r["noise_level"]): i for i, r in samples.items()}
+    require(len(stimuli) == len(samples), "Source/noise metadata must identify one stimulus")
+    eye = np.eye(k + 2)
+    human_by_image = {i: np.zeros((len(people), k + 2)) for i in samples}
+    for row in target.rows:
+        if endpoint_valid(row, "choice"):
+            i = stimuli[row["source_id"], row["noise_level"]]
+            human_by_image[i][people_index[row["subject_id"]], row["choice_vision"]] = 1.
+
+    rng = np.random.default_rng(0)
+    resampled = {key: np.zeros((draws, len(noises), k, k + 2)) for key in ("human", "reference", "candidate")}
+    replay = np.zeros((len(noises), k, k + 2))
+
+    def human_distribution(responses):
+        totals = responses.sum(axis=-1, keepdims=True)
+        weights = totals > 0
+        people_with_valid_choices = weights.sum(axis=-2)
+        require(np.all(people_with_valid_choices > 0), "An entire bootstrap condition has no human choices")
+        return np.divide(responses, totals, out=np.zeros_like(responses), where=weights).sum(axis=-2) / people_with_valid_choices
+
+    def choice_column(row):
+        return row["choice"] if row["choice"] >= 0 else k + int(row["timeout"])
+
+    for label in range(k):
+        sources = sorted({row["source_id"] for row in samples.values() if row["label"] == label})
+        source_draw = rng.integers(len(sources), size=(draws, len(sources)))
+        for level, noise in enumerate(noises):
+            image = [stimuli[source, noise] for source in sources]
+            human = np.stack([human_by_image[i] for i in image])
+            replay[level, label] = human_distribution(human.sum(axis=0))
+            resampled["human"][:, level, label] = human_distribution(human[source_draw].sum(axis=1))
+            for name, arm in (("reference", reference), ("candidate", candidate)):
+                responses = eye[[choice_column(arm[i]) for i in image]]
+                resampled[name][:, level, label] = responses[source_draw].mean(axis=1)
+
+    np.testing.assert_allclose(replay.reshape(target.matrix.shape), target.matrix, atol=TOL, rtol=0.)
+    human = resampled["human"]
+    correct = human[:, :, np.arange(k), np.arange(k)]
+    loss, jsd, accuracy = {}, {}, {}
+    for name in ("reference", "candidate"):
+        model = resampled[name]
+        midpoint = .5 * (human + model)
+        jsd[name] = (.5 * (rel_entr(human, midpoint) + rel_entr(model, midpoint)).sum(axis=-1)).mean(axis=(1, 2)) / np.log(2.)
+        accuracy[name] = np.abs(model[:, :, np.arange(k), np.arange(k)] - correct).mean(axis=(1, 2))
+        loss[name] = .5 * (jsd[name] / margins["choice_jsd"] + accuracy[name] / margins["accuracy"])
+
+    def interval(values):
+        return np.quantile(values, (.025, .975)).tolist()
+
+    hardest = noises.index(.92)
+    focal_error_intervals = []
+    for label, rival in focal:
+        observed, before, after = (resampled[name][:, hardest, label, rival]
+                                   for name in ("human", "reference", "candidate"))
+        focal_error_intervals.append(dict(label=label, answer=rival,
+                                          candidate_minus_reference=interval(np.abs(after - observed) - np.abs(before - observed))))
+    return dict(draws=draws, seed=0, scope="Paired by source within true class; all five noises; conditional on the same people and recorded neural draws",
+                choice_loss_candidate_minus_reference=interval(loss["candidate"] - loss["reference"]),
+                choice_jsd_candidate_minus_reference=interval(jsd["candidate"] - jsd["reference"]),
+                accuracy_mae_candidate_minus_reference=interval(accuracy["candidate"] - accuracy["reference"]),
+                highest_noise_focal_absolute_error=focal_error_intervals, changes_promotion_gate=False)
+
+
 def score(panel_path, digest, bank_path, bank_digest, output):
     panel_ref, bank_ref = bind(panel_path), bind(bank_path)
     require(panel_ref["sha256"] == digest and bank_ref["sha256"] == bank_digest, "Use locked input digests")
@@ -157,6 +228,7 @@ def score(panel_path, digest, bank_path, bank_digest, output):
     require(groups == other_groups == target.groups, "Stimulus groups differ")
     result = compare(target, matrix_a, matrix_b, control["matrix"], fold["human_human_margins"],
                      bank["readout_eligible"], FOCAL[task], protocol["tasks"][task]["classes"])
+    uncertainty = paired_source_intervals(target, samples, reference, candidate, fold["human_human_margins"], FOCAL[task])
     output = output.resolve()
     require(output.is_relative_to(OUT.resolve()), "Save the fresh score in Goal47 work")
     with state_lock(output):
@@ -166,7 +238,8 @@ def score(panel_path, digest, bank_path, bank_digest, output):
             human_observations=len(observed), held_scoring=False, confirmation_scoring=False, actual_repeats_per_image=1,
             changed_native_choices=sum(any(reference[i][field] != candidate[i][field]
                                        for field in ("choice","tie","timeout")) for i in indices),
-            status="measured_native_screen", new_behavioral_fits=0, fit_accepted=False, recorded_at=now(), **result))
+            status="measured_native_screen", new_behavioral_fits=0, fit_accepted=False, recorded_at=now(),
+            paired_source_uncertainty_95=uncertainty, **result))
     print(bind(output))
 
 
