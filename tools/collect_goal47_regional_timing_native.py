@@ -149,7 +149,10 @@ def collect_completed(inv, job, task, prep, source):
     verify_batch, parallel = replay_verifiers()
     data, workers, parallel_proof = parallel(inv, job, cfg, capsule, source, report)
     plan = job["native_plan"]
-    baseline = checked_reference(plan, contract.load_archive(checked(prep["portable_rates"])), prep["input_review"])
+    baseline = checked_reference(
+        plan, contract.load_archive(checked(prep["portable_rates"])), prep["input_review"],
+        decode=lambda raw: prior.decode(raw, cfg.n_choices, job["decision_readout"])[1],
+    )
     candidates = {}
     controls = {}
     for entry in data["batches"]:

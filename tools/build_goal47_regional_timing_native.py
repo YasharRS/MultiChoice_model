@@ -133,7 +133,7 @@ def make_plan(old, rates, phase, program):
     return plan
 
 
-def checked_reference(plan, rates, old_review):
+def checked_reference(plan, rates, old_review, *, decode=None):
     from tools.score_goal38_descriptive_native import endpoints
 
     task = plan["task"]
@@ -151,6 +151,7 @@ def checked_reference(plan, rates, old_review):
         ref, old_index = batch["protected_ref"], batch["protected_batch"]
         spec = specs[ref, old_index]
         raw = contract.load_archive(checked(spec["activity"]))
+        decoded = decode(raw) if decode is not None else None
         for slot, item in enumerate(batch["items"]):
             if item is None:
                 continue
@@ -163,6 +164,15 @@ def checked_reference(plan, rates, old_review):
                                                                   "split", "repeat", "expected_slot"))
                     and np.array_equal(raw["input_evidence"][slot] * float(raw["gain_hz"]), lookup[index]),
                     "Registered R0 stimulus, physical rate or original seed/slot differs")
+            if decoded is not None:
+                latency = float(decoded["neural_latency_ms"][slot])
+                gap = float(decoded["confidence_rate_gap_hz"][slot])
+                require(expected["choice"] == int(decoded["choice"][slot])
+                        and expected["tie"] == bool(decoded["tie"][slot])
+                        and expected["timeout"] == bool(decoded["timeout"][slot])
+                        and expected["L_s"] == (latency / 1000. if np.isfinite(latency) else None)
+                        and expected["gap_hz"] == (gap if np.isfinite(gap) else None),
+                        "Archived reference endpoint disagrees with its original native activity")
             results[index] = expected
     require(results.keys() == lookup.keys(), "Full exact reference panel is required")
     return results
@@ -319,7 +329,8 @@ def build(panel_path, receipt_path, task, phase, stamp):
                     rate_package=bind(receipt_path), portable_rates=bind(rates_file), protected_plan=old["plan"],
                     jobs_manifest=bind(jobs), state=bind(state), initial_state=bind(state), notebook=bind(nb),
                     source_bundle=bundle, kernel_metadata={key: bind(metadata_file)}, native_paths_planned=count,
-                    control_and_replay_batches=4, prior_costs=[bind(ROOT/"research/GOAL38_NATIVE_READINESS_20261111.json")],
+                    control_and_replay_batches=4, prior_costs=[bind(ROOT/"research/GOAL38_NATIVE_READINESS_20261111.json"),
+                                                               bind(ROOT/"research/GOAL46_EXECUTION_20261113.json")],
                     remaining_forecast_bytes_including_512MiB_save_reserve=RESERVE+2*OUTPUT_ALLOWANCE,
                     new_remote_submissions=0, human_data_uploaded=False, goal_complete=False)
         write_json(proof, prep)
