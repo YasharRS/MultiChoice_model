@@ -1,7 +1,7 @@
 {
   "schema": "goal47_direct_choice_execution_v1",
   "revision": 47,
-  "status": "regional_extraction_technical_failure_preserved",
+  "status": "corrected_regional_extraction_running",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261113_v47.json",
     "sha256": "fbabea8ab1299f2f11450e316b968027ed0cd0810b396ec563263ec744dadbeb"
@@ -10,17 +10,17 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\GOAL46_EXECUTION_20261113.json",
     "sha256": "1dce9e0a3157fa289866e8fd42b3d5bd7618f02d16cdd5233aba1f9850aa6564"
   },
-  "stage": "verify_extraction_failure_and_prepare_cause_directed_repair",
+  "stage": "extract_and_verify_paired_Conv3_features",
   "protected_identities": {
     "3class": "t11",
     "4class": "W0"
   },
-  "new_gpu_submissions": 4,
+  "new_gpu_submissions": 8,
   "new_native_paths": 0,
   "new_behavioral_fits": 0,
   "held_outcomes_read": false,
   "scientific_success": false,
-  "updated_at": "2026-11-13T11:20:06.949525+00:00",
+  "updated_at": "2026-11-13T11:25:04.233019+00:00",
   "panel": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\panel_01.json",
     "sha256": "a6828243207d3991c420175e964047a3f38eda06ebd35ba660cca280debb254a"
@@ -101,7 +101,7 @@
   "native_screen_preparation_sources": [
     {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\build_goal47_regional_timing_native.py",
-      "sha256": "392a3d3b5f92833c1d9aec8fe9802329fdf02bd7be18b9457e935a2ba1d45ec9"
+      "sha256": "c3fabccb43c673f7812d056e967645856ad08f8f57df62aff0d016a3078172f4"
     },
     {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\run_goal47_regional_timing_native.py",
@@ -115,5 +115,43 @@
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\behavioral\\research\\goal47_regional_timing_native.py",
       "sha256": "71d38ff4c480db620d25a45634475662f924fbc3d9bb44c60f3f2ef3a40b2bf9"
     }
-  ]
+  ],
+  "regional_extraction_corrected": {
+    "run_id": "goal47-regional-s1-20261113t112414z",
+    "state_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-regional-s1-20261113t112414z\\deployment.json",
+    "preflight": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-regional-s1-20261113t112414z\\cold_preflight.json",
+      "sha256": "a49357a2674059f18a275b445b9ba0e69c8cbc315d1c3133807c800fb87b9f27"
+    },
+    "jobs_manifest": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\dist\\kaggle_parallel_vision\\goal47-regional-s1-20261113t112414z\\jobs_manifest.json",
+      "sha256": "042a3db117a53915d8c252aef6ae07f5ed22829057505945117e4b18af40defd"
+    },
+    "preserved_failure": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-regional-s1-20261113t111025z\\failed_guard_preservation.json",
+      "sha256": "7cafe22eda94f78421ac98cec2a45bbb437494de0262fa0e8343f25523c5bbc9"
+    },
+    "jobs": {
+      "vision-g47-3c-s1": {
+        "ref": "yasharrs/vision-g47-3c-s1-20261113t112414z",
+        "version": 1,
+        "status_at_registration": "RUNNING"
+      },
+      "vision-g47-3c-s2": {
+        "ref": "yshahir/vision-g47-3c-s2-20261113t112414z",
+        "version": 1,
+        "status_at_registration": "RUNNING"
+      },
+      "vision-g47-4c-s1": {
+        "ref": "yasharrshahir/vision-g47-4c-s1-20261113t112414z",
+        "version": 1,
+        "status_at_registration": "RUNNING"
+      },
+      "vision-g47-4c-s2": {
+        "ref": "ibrainbytes/vision-g47-4c-s2-20261113t112414z",
+        "version": 1,
+        "status_at_registration": "RUNNING"
+      }
+    }
+  }
 }
