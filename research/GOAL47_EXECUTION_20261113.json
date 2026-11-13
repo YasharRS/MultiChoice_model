@@ -1,7 +1,7 @@
 {
   "schema": "goal47_direct_choice_execution_v1",
   "revision": 47,
-  "status": "corrected_regional_extraction_running",
+  "status": "paired_full_Wang_screen_running",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261113_v47.json",
     "sha256": "fbabea8ab1299f2f11450e316b968027ed0cd0810b396ec563263ec744dadbeb"
@@ -10,17 +10,17 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\GOAL46_EXECUTION_20261113.json",
     "sha256": "1dce9e0a3157fa289866e8fd42b3d5bd7618f02d16cdd5233aba1f9850aa6564"
   },
-  "stage": "extract_and_verify_paired_Conv3_features",
+  "stage": "monitor_and_verify_paired_direct_Wang_screen",
   "protected_identities": {
     "3class": "t11",
     "4class": "W0"
   },
-  "new_gpu_submissions": 8,
+  "new_gpu_submissions": 10,
   "new_native_paths": 0,
   "new_behavioral_fits": 0,
   "held_outcomes_read": false,
   "scientific_success": false,
-  "updated_at": "2026-11-13T11:25:04.233019+00:00",
+  "updated_at": "2026-11-13T11:29:23.950843+00:00",
   "panel": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\panel_01.json",
     "sha256": "a6828243207d3991c420175e964047a3f38eda06ebd35ba660cca280debb254a"
@@ -152,6 +152,81 @@
         "version": 1,
         "status_at_registration": "RUNNING"
       }
+    },
+    "terminal_state": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-regional-s1-20261113t112414z\\deployment.json",
+      "sha256": "1d2a7b0b4769cabb17752e61fd31b223df957b44dafdcdcdb68ff2251468492e"
+    },
+    "verified": {
+      "3class": {
+        "features": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\features_3class.json",
+          "sha256": "56a0a25655110f3912b432fa1266517a3fc083b034f1197278a952949d15b37c"
+        },
+        "rates": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\rates_3class.json",
+          "sha256": "51aa8f6f9405671b39a0c21db892c04ea3ea1c212c4dc1af28192ea7274f1676"
+        },
+        "images": 180,
+        "changed_before_reference_decision": 89
+      },
+      "4class": {
+        "features": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\features_4class.json",
+          "sha256": "0fce11ca8bf6a7eb328937bb554fd0d040253392003c48b8ab7cbd88f0c33620"
+        },
+        "rates": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\rates_4class.json",
+          "sha256": "c77f80bd407d56a66b0bef9e9a3cef079a8969a8b2f7e55e10e6cd2f93aea601"
+        },
+        "images": 240,
+        "changed_before_reference_decision": 119
+      }
+    },
+    "published_files_preserved": 48,
+    "independent_extraction_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\GOAL47_REGIONAL_S1_EXTRACTION_REVIEW_20261113.json",
+      "sha256": "b81a1276021ed0a4c4189bda66167afc0ad31ebace61d31f823c80dd5d28554e"
+    }
+  },
+  "native_screen": {
+    "3class": {
+      "preparation": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-native-3class-screen-20261113t112732z\\preparation.json",
+        "sha256": "6abea15d7ae369c594124b4b9d6ff00169ddbca4c08047b13774c3d9d85d8d61"
+      },
+      "controller_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-native-3class-screen-20261113t112732z\\goal47_native_controller.json",
+      "controller_pid": 9804,
+      "exec_session": 27258,
+      "deployment_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-native-3class-screen-20261113t112732z\\deployment.json",
+      "official_submission": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-native-3class-screen-20261113t112732z\\server_submission_validation_01.json",
+        "sha256": "065422fc428fc9c0146b05ce6b2fdddd914ce9e22f468d3bd300156fb20f9af4"
+      },
+      "ref": "yasharrs/wang-g47-3c-screen-20261113t112732z",
+      "version": 1,
+      "status_at_registration": "RUNNING",
+      "planned_native_image_paths": 90,
+      "actual_paths_verified": null
+    },
+    "4class": {
+      "preparation": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-native-4class-screen-20261113t112650z\\preparation.json",
+        "sha256": "1eae7d2aabf49df002f3ba553b645b056fdb567c87c6dab6b9da864bce3febde"
+      },
+      "controller_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-native-4class-screen-20261113t112650z\\goal47_native_controller.json",
+      "controller_pid": 3572,
+      "exec_session": 39952,
+      "deployment_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-native-4class-screen-20261113t112650z\\deployment.json",
+      "official_submission": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-native-4class-screen-20261113t112650z\\server_submission_validation_01.json",
+        "sha256": "5f59ad229b2cba4ffbdbe6de937396ee56198e0065fb27f4e51054c4b700f1c7"
+      },
+      "ref": "yasharrshahir/wang-g47-4c-screen-20261113t112650z",
+      "version": 1,
+      "status_at_registration": "RUNNING",
+      "planned_native_image_paths": 120,
+      "actual_paths_verified": null
     }
   }
 }
