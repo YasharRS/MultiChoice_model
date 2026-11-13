@@ -1,0 +1,160 @@
+{
+  "status": "verified_archive_choice_objective_replay",
+  "replay": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\choice_objective_replay_01.json",
+    "sha256": "cd8221e0c627bd4788ffedfd2a837d6eda332c706bbf3e81da27d823216d19a4"
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\replay_wang_choice_only_objective.py",
+    "sha256": "c8e32c178ae6af4732a0709546dd7b8f433e97d1b4dc4ff8e68367c7d9e639a4"
+  },
+  "historical_inputs": {
+    "measurements": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\partial_native_feedback_04\\native_data.json",
+      "sha256": "12c42dc4ffe34d540574ac388bbd9982b158d47b433503c58aa3369f1e4eb8d3"
+    },
+    "reference": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\full_corpus_choice_reporting_registration_03.json",
+      "sha256": "ff1a4e1405fbae4e15f704724769cc0a33764fdedcb53805470cff5bd8f02fcb"
+    },
+    "protocol": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+      "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+    }
+  },
+  "objective": "0.5*(choice JSD/original JSD margin + accuracy MAE/original accuracy margin)",
+  "scope": "Original five choice metrics versus current reference plus archived nominal controls. No new easy-condition or held-out assessment.",
+  "context": "source_0",
+  "archived_measured_settings": 30,
+  "native_repeats_per_image": 1,
+  "task_results": {
+    "3class": {
+      "train_images": 420,
+      "train_observations": 8400,
+      "reference_choice_metrics": {
+        "choice_jsd": 0.025354265899384693,
+        "accuracy_mae": 0.12130952380951926,
+        "max_response_bias": 0.036309523809527636,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.004761904761904762
+      },
+      "reference_choice_loss": 1.4950085806964273,
+      "nominally_eligible_points": 11,
+      "lower_loss_and_all_gates": [],
+      "smallest_choice_loss_among_nominally_eligible": {
+        "job": "wang-g33ax-3c-t11",
+        "parameters": {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.64713821411132,
+          "background_scale": 0.9996754301786422,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 19.486701097488403,
+          "nmda_conductance_scale": 0.9953058230876922,
+          "inhibitory_tau_ms": 10.026269855499267,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.886333732604981,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        "measurement": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\Ax_ownTRAIN_objectives\\3class\\wang-g33ax-3c-t11\\result.json",
+          "sha256": "9f1f0f51ffe4d8e0a0d195acd11fbba4de1e468d11d4cedf3b2656a6d9eaf7d9"
+        },
+        "metrics": {
+          "choice_jsd": 0.025354265899384693,
+          "accuracy_mae": 0.12130952380951926,
+          "max_response_bias": 0.036309523809527636,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.004761904761904762
+        },
+        "choice_loss": 1.4950085806964273,
+        "gates": {
+          "guards": {
+            "choice_jsd": true,
+            "accuracy_mae": true,
+            "max_response_bias": true,
+            "tie_fraction": true,
+            "timeout_fraction": true
+          },
+          "controls_eligible": true,
+          "eligible": true
+        },
+        "changed_choices": 0
+      },
+      "original_human_margins": {
+        "choice_jsd": 0.01554102469316175,
+        "accuracy": 0.08929166666666662
+      }
+    },
+    "4class": {
+      "train_images": 560,
+      "train_observations": 11200,
+      "reference_choice_metrics": {
+        "choice_jsd": 0.061395804627693375,
+        "accuracy_mae": 0.10401785714285787,
+        "max_response_bias": 0.04955357142857186,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0017857142857142852
+      },
+      "reference_choice_loss": 2.1828701632076566,
+      "nominally_eligible_points": 12,
+      "lower_loss_and_all_gates": [],
+      "smallest_choice_loss_among_nominally_eligible": {
+        "job": "wang-g32-4c-p1",
+        "parameters": {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 102.24374698996544,
+          "background_scale": 0.9971195637360215,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 19.824278515577316,
+          "nmda_conductance_scale": 1.0207055682390929,
+          "inhibitory_tau_ms": 9.91331210255623,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.019424813985824,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        "measurement": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v33\\initial_objectives\\4class\\p1\\result.json",
+          "sha256": "f0a9933dc5253447ea5a92d04a1c385cad53b3baa8c9e76af4531a747e80bf04"
+        },
+        "metrics": {
+          "choice_jsd": 0.06101701956550083,
+          "accuracy_mae": 0.10223214285714359,
+          "max_response_bias": 0.05133928571428614,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        },
+        "choice_loss": 2.161782699953868,
+        "gates": {
+          "guards": {
+            "choice_jsd": true,
+            "accuracy_mae": true,
+            "max_response_bias": false,
+            "tie_fraction": true,
+            "timeout_fraction": true
+          },
+          "controls_eligible": true,
+          "eligible": false
+        },
+        "changed_choices": 2
+      },
+      "original_human_margins": {
+        "choice_jsd": 0.02060268567679652,
+        "accuracy": 0.07506249999999996
+      }
+    }
+  },
+  "held_human_outcomes_used": false,
+  "new_candidates_proposed": 0,
+  "new_native_runs": 0,
+  "tests_passed": 9,
+  "fit_accepted": false,
+  "recorded_at": "2026-11-13T10:39:09.829664+00:00"
+}
