@@ -1,7 +1,7 @@
 {
   "schema": "goal47_direct_choice_execution_v1",
   "revision": 47,
-  "status": "defined_first_comparison_pending",
+  "status": "regional_extraction_technical_failure_preserved",
   "goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261113_v47.json",
     "sha256": "fbabea8ab1299f2f11450e316b968027ed0cd0810b396ec563263ec744dadbeb"
@@ -10,15 +10,92 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\GOAL46_EXECUTION_20261113.json",
     "sha256": "1dce9e0a3157fa289866e8fd42b3d5bd7618f02d16cdd5233aba1f9850aa6564"
   },
-  "stage": "freeze_balanced_TRAIN_source_panel_and_generate_rate_comparison",
+  "stage": "verify_extraction_failure_and_prepare_cause_directed_repair",
   "protected_identities": {
     "3class": "t11",
     "4class": "W0"
   },
-  "new_gpu_submissions": 0,
+  "new_gpu_submissions": 4,
   "new_native_paths": 0,
   "new_behavioral_fits": 0,
   "held_outcomes_read": false,
   "scientific_success": false,
-  "updated_at": "2026-11-13T11:04:08.604700+00:00"
+  "updated_at": "2026-11-13T11:17:56.453287+00:00",
+  "panel": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\panel_01.json",
+    "sha256": "a6828243207d3991c420175e964047a3f38eda06ebd35ba660cca280debb254a"
+  },
+  "reference_rate_preflight": {
+    "3class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\rate_reference_preflight_3class_v2.json",
+      "sha256": "8d9aa5df308a52317790adc0757b9eec5b27b7f1b358ce6f92f1ff8a4b8e7510"
+    },
+    "4class": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\rate_reference_preflight_4class_v2.json",
+      "sha256": "dd7c265d188d88ea01d5c7169fb14d4868d83cdc4ee3eb85e8c795e6a1e4c5e4"
+    }
+  },
+  "regional_extraction_first_attempt": {
+    "jobs_manifest": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\dist\\kaggle_parallel_vision\\goal47-regional-s1-20261113t111025z\\jobs_manifest.json",
+      "sha256": "70347cc0c1b989186dd8776db6d002859c1883a0a4586d1ffad8676fe0414f2d"
+    },
+    "state": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-regional-s1-20261113t111025z\\deployment.json",
+      "sha256": "cc710d3efda814b7b91d4f5d26ecee9a4d76b7e3ffedfe3627e6f8cfd6ca785c"
+    },
+    "preflight": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-regional-s1-20261113t111025z\\cold_preflight.json",
+      "sha256": "23df284e9fd346708f1caf50bff6a65d367f1bac9f4696e10223f0e11cb6eb1f"
+    },
+    "jobs": {
+      "vision-g47-3c-s1": {
+        "ref": "yasharrs/vision-g47-3c-s1-20261113t111025z",
+        "version": 1,
+        "status": "ERROR",
+        "inventory": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-regional-s1-20261113t111025z\\artifact_inventory\\vision-g47-3c-s1.json",
+          "sha256": "0d5e4c4498a19f651e70696114036bbbd355e8ca6d0b7a9f054243e064f04472"
+        },
+        "published_files_preserved": 3
+      },
+      "vision-g47-3c-s2": {
+        "ref": "yshahir/vision-g47-3c-s2-20261113t111025z",
+        "version": 1,
+        "status": "ERROR",
+        "inventory": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-regional-s1-20261113t111025z\\artifact_inventory\\vision-g47-3c-s2.json",
+          "sha256": "e73f3042fd864ef36605cf3d6442e6298fb5efca561ddbc26f6076a7c8533b23"
+        },
+        "published_files_preserved": 3
+      },
+      "vision-g47-4c-s1": {
+        "ref": "yasharrshahir/vision-g47-4c-s1-20261113t111025z",
+        "version": 1,
+        "status": "ERROR",
+        "inventory": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-regional-s1-20261113t111025z\\artifact_inventory\\vision-g47-4c-s1.json",
+          "sha256": "1afbaa8ab1d5d4ec54070363221f71e3e7f5d07b3feef94dcd2c30153660e391"
+        },
+        "published_files_preserved": 3
+      },
+      "vision-g47-4c-s2": {
+        "ref": "ibrainbytes/vision-g47-4c-s2-20261113t111025z",
+        "version": 1,
+        "status": "ERROR",
+        "inventory": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal47-regional-s1-20261113t111025z\\artifact_inventory\\vision-g47-4c-s2.json",
+          "sha256": "b3f1c2222c581da8e6bd12c38e8678b0603b85594fd201f5a0ded56624d71333"
+        },
+        "published_files_preserved": 3
+      }
+    },
+    "reason": "Worker required downstream final Conv3 equality for a transformation registered to preserve final S1 support and bin budgets. Cause and scope of downstream differences under investigation.",
+    "valid_paired_features": 0,
+    "new_native_paths": 0
+  },
+  "screen_scoring_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\score_goal47_direct_choices.py",
+    "sha256": "42041207888e1d0dcaa65286808e983ba3702e7276ae514f004cba120a88e713"
+  }
 }
