@@ -1,0 +1,154 @@
+{
+  "schema": "human_fit_goal_revision_v47",
+  "revision": 47,
+  "status": "active",
+  "objective": "Fit direct choices from the full SNN-to-Wang circuit to human choice distributions in both tasks, then confirm DT, RT and numerical confidence with matched observation models.",
+  "prior_goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261113_v46.json",
+    "sha256": "1b84904a745fde51f8fda77d5ea88a0976a5d06e6f586f2230f63b24e1c7b330"
+  },
+  "prior_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\GOAL46_EXECUTION_20261113.json",
+    "sha256": "1dce9e0a3157fa289866e8fd42b3d5bd7618f02d16cdd5233aba1f9850aa6564"
+  },
+  "original_protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "readable_definition": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261113_v47_FA.txt",
+    "sha256": "b8b4cad14610a70e0287847b1be80e15057e10864276a0d256afc4286c6edc33"
+  },
+  "evidence": {
+    "raw_reference": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\T11_W0_DIRECT_WANG_CHOICE_REVIEW_20261113.json",
+      "sha256": "8b9b4a920196155906d90a9820aa75de5aeda95edf406cd7eeaf681b05475d44"
+    },
+    "choice_objective_replay": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\DIRECT_WANG_CHOICE_OBJECTIVE_REPLAY_20261113.json",
+      "sha256": "0f911277cefb56e13e8a5dac4d6545f76946ba76e34bc1ab69ee11123f622643"
+    },
+    "regional_timing_technical_preflight": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\regional_latency_mechanism_preflight_01.json",
+      "sha256": "0adff5d7c731eb8ce3ad0495cb137c29f8b2ed391d80c248d30657c82247557d"
+    },
+    "regional_encoder": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\vision\\regional_latency.py",
+      "sha256": "1121616680a4d38642e9e4decd29488cb8b4c2536d49f9162b06972e4be09d73"
+    }
+  },
+  "protected_identities": {
+    "3class": "t11",
+    "4class": "W0"
+  },
+  "original_human_observations": 25200,
+  "participants_per_task": 20,
+  "stimuli": {
+    "3class": 540,
+    "4class": 720
+  },
+  "first_comparison": {
+    "scope": "Balanced original source_0 TRAIN; prespecified disjoint source subsets for screening and internal confirmation; all five noise levels per source.",
+    "frozen": [
+      "SNN weights",
+      "Conv3 regional 3x3 and 30-bin geometry",
+      "RFF basis",
+      "task-specific reference connection weights",
+      "reference gain and contrast",
+      "reference TRAIN q95",
+      "physical input clock",
+      "Wang 2000-neuron recurrent circuit",
+      "reference decision rule"
+    ],
+    "changed": "Use the registered regional S1 ordering to recompute a second physical rate schedule. Mix reference and changed Hz with a single per-task parameter shared by all images and options.",
+    "rate_formula": "(1-lambda)*reference_Hz + lambda*regional_timing_Hz",
+    "first_comparison_lambda": [
+      0,
+      0.5
+    ],
+    "screen_sources_per_class_range": [
+      6,
+      8
+    ],
+    "screen_native_repeats": 1,
+    "confirm_native_repeats": 3,
+    "maximum_promoted_candidates_per_task": 2,
+    "focal": {
+      "3class": [
+        "cow_to_dog_92",
+        "classwise_difficulty"
+      ],
+      "4class": [
+        "cup_to_pear_92",
+        "pear_to_cup_92"
+      ]
+    },
+    "scope_of_existing_evidence": "Mechanism checked on a small visual-only sample. Behavioral benefit unmeasured."
+  },
+  "optimization": {
+    "method": "Ax/BoTorch batched constrained noisy Bayesian optimization",
+    "primary_loss": "0.5 * (choice JSD / original TRAIN JSD margin + accuracy MAE / original TRAIN accuracy margin)",
+    "measurements": "Only direct circuit choices, ties and timeouts, pooled by true stimulus class and noise. Images, seeds, physical slots and repeats matched for comparisons. Count one outcome per actual run.",
+    "guards": [
+      "Separate choice JSD and accuracy MAE non-regression",
+      "Easy-condition behavioral error",
+      "Response bias",
+      "Tie and timeout fractions",
+      "Nominal blank and preferred controls",
+      "Task-specific focal wrong-choice directions"
+    ],
+    "candidates": "Initially one timing-mix parameter per task, then at most one verified sensitive input knob. Only add parameters once the initial actual circuit comparison supports the mechanism.",
+    "source_holdout": "Held outcomes cannot choose the connector, parameter, or stage. R1 screens and R3 confirmation must retain separate fidelity and provenance in the optimization history.",
+    "matched_reference": "Reuse verified physical reference data only when stimuli, seed, slot and repeats match."
+  },
+  "interim_milestone": {
+    "window": "today or tomorrow",
+    "relative_choice_loss_reduction": 0.05,
+    "condition": "Internal confirmation with 3 actual matched repeats and all choice controls. If evidence is negative or insufficient, report the measured bottleneck and maintain the overall fit as unachieved."
+  },
+  "next_if_rejected": {
+    "evidence_in_representation_but_lost_at_input": "One regularized low-rank class-shared connector change with Wang fixed.",
+    "evidence_present_at_input": "One measured circuit sensitivity that affects the missing rival choices with controls.",
+    "weak_early_visual_evidence": "One targeted vision change supported by a grouped TRAIN diagnostic.",
+    "selection_rule": "One failure-directed follow-up; do not recycle unchanged negative mechanisms."
+  },
+  "execution_policy": {
+    "maximum_private_accounts": 6,
+    "queues": {
+      "3class": 3,
+      "4class": 3
+    },
+    "dispatch": "Independent qualified work only, subject to GPU availability and quota; reuse hash-matched caches.",
+    "human_rows_uploaded": false,
+    "preserve_provenance_costs_and_results": true
+  },
+  "acceptance": {
+    "required_tasks": [
+      "3class",
+      "4class"
+    ],
+    "choice_measures": [
+      "choice_jsd",
+      "accuracy"
+    ],
+    "calibrated_measures": [
+      "DT",
+      "RT",
+      "C"
+    ],
+    "original_human_human_margins_unchanged": true,
+    "source_folds": 5,
+    "subject_folds": 5,
+    "final_identity_per_task": true,
+    "actual_final_repeats_per_image": 10,
+    "required_controls": [
+      "protected reference",
+      "no-image",
+      "matched simple readout"
+    ],
+    "same_cohort_internal_validation": true,
+    "scoring_holdout_after_lock": true,
+    "scientific_success": false
+  },
+  "recorded_at": "2026-11-13T11:04:08.604700+00:00"
+}
