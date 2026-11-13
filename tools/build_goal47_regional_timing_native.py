@@ -88,13 +88,20 @@ def rates_payload(task, phase, panel_path, receipt_path):
     receipt = read(receipt_path)
     require(panel["schema"] == "goal47_regional_timing_train_panel_v1" and panel["status"] == "locked_before_candidate_features"
             and checked(panel["goal"]) == GOAL and receipt["task"] == task and receipt["status"] == "rate_package_verified"
+            and receipt["schema"] == "goal47_verified_regional_timing_rates_v1"
             and receipt["panel"] == bind(panel_path)
+            and receipt["raw_human_records_included"] is False and receipt["human_response_targets_included"] is False
+            and receipt["zero_blank_rate_verified"] is True and receipt["fixed_clock_verified"] is True
+            and receipt["timing_change_summary"]["screen"]["changed_before_original_decision"] > 0
             and receipt["physical_rate_mix"] == "candidate_hz = 0.5 * reference_hz + 0.5 * regional_hz"
             and receipt["identity"]["checkpoint_sha256"] == contract.PROTECTED[task]["checkpoint"]
             and receipt["identity"]["mapping_sha256"] == contract.PROTECTED[task]["mapping"],
             "Verified rates and exact preregistered panel required")
     expected = np.sort(np.asarray(panel["tasks"][task][phase + "_indices"], dtype=np.int64))
     payload = contract.load_archive(checked(receipt["rates"]))
+    blank = [payload[name] for name in ("blank_reference_hz", "blank_candidate_hz")]
+    require(all(array.dtype == np.float64 and array.shape == (30,int(task[0])) and not array.any() for array in blank),
+            "Both stimulus representations must keep a blank image at zero additional sensory Hz")
     indices = payload["index"]
     require(indices.ndim == 1 and indices.dtype == np.int64 and len(set(indices)) == len(indices)
             and set(expected).issubset(indices) and np.array_equal(expected, np.sort(expected))
@@ -105,7 +112,8 @@ def rates_payload(task, phase, panel_path, receipt_path):
     rates = {name: payload[name][rows] for name in keys}
     require(all(a.shape == (len(rows), 30, int(task[0])) and a.dtype == np.float64
                 and np.isfinite(a).all() and np.all((a >= 0.) & (a <= 10000.)) for a in rates.values())
-            and np.array_equal(rates["candidate_hz"], .5 * rates["reference_hz"] + .5 * rates["regional_hz"]),
+            and np.array_equal(rates["candidate_hz"], .5 * rates["reference_hz"] + .5 * rates["regional_hz"])
+            and np.any(rates["candidate_hz"] != rates["reference_hz"]),
             "Candidate is not the exact preregistered 0.5 mixture or rates exceed the source domain")
     return dict(index=expected, tick_edges=contract.TICKS, **rates)
 
