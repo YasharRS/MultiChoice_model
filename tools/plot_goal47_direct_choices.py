@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib.ticker import PercentFormatter
+from matplotlib.ticker import MultipleLocator, PercentFormatter
 import numpy as np
 
 from tools.score_goal47_direct_choices import OUT, bind, bound, require
@@ -33,7 +33,8 @@ def plot(references, output):
             "Use a fresh Goal47 work figure")
     fig, axes = plt.subplots(len(tasks), 2, squeeze=False, figsize=(10.7, 1.8 + 2.8*len(tasks)),
                              layout="constrained", gridspec_kw={"width_ratios": [1.48, 1]})
-    fig.suptitle("Direct Wang choices | Regional timing screen", fontsize=16, fontweight="semibold")
+    fig.suptitle("Direct Wang choices | Regional timing screen\n"
+                 "One paired neural repeat per image on source_0 TRAIN", fontsize=14.5, fontweight="semibold")
     for (task, report), (curve, bars) in zip(sorted(tasks.items()), axes, strict=True):
         by_group = report["group_responses"]
         levels = sorted({row["noise"] for row in by_group})
@@ -59,7 +60,8 @@ def plot(references, output):
         bound_pct = max(row[arm] for row in report["focal"] for arm in ARMS) * 100
         bars.set(title="Focal wrong choices at 92% noise", yticks=np.arange(len(labels)), yticklabels=labels,
                  xlabel="Response share", xlim=(0, max(40, bound_pct + 14)), ylim=(-.54, len(labels)-.46))
-        bars.xaxis.set_major_formatter(PercentFormatter())
+        bars.xaxis.set_major_locator(MultipleLocator(10 if bound_pct < 55 else 20))
+        bars.xaxis.set_major_formatter(PercentFormatter(decimals=0))
         bars.invert_yaxis()
         for axis, grid in ((curve, "y"), (bars, "x")):
             axis.spines[["top", "right"]].set_visible(False)
@@ -68,7 +70,6 @@ def plot(references, output):
     fig.legend(handles=[Line2D([0], [0], color=color, marker=marker, label=label, lw=2)
                         for color, marker, label in zip(COLORS, MARKERS, LABELS, strict=True)],
                loc="outside lower center", ncol=3, frameon=False)
-    fig.supxlabel("One paired neural repeat per image · Screen sources within source_0 TRAIN", fontsize=9)
     with output.open("xb") as stream:
         fig.savefig(stream, dpi=165, format="png")
     plt.close(fig)

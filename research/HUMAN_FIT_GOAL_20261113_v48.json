@@ -1,0 +1,206 @@
+{
+  "schema": "human_fit_goal_revision_v48",
+  "revision": 48,
+  "status": "proposed_next_revision_existing_goal_active",
+  "objective": "Fit the actual categorical choices of the complete three- and four-choice SNN-to-Wang models to the original human data. First test uncertainty-dependent spatial sampling of Conv3 first-event contributions, then confirm DT, RT and numerical confidence with matched ownTRAIN observation layers.",
+  "prior_goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261113_v47.json",
+    "sha256": "fbabea8ab1299f2f11450e316b968027ed0cd0810b396ec563263ec744dadbeb"
+  },
+  "prior_execution": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\GOAL47_EXECUTION_20261113.json",
+    "sha256": "2a0db18e57ab5fa721c285a44099c6b3d2d378a3370535d27b70b6bd35ce81a8"
+  },
+  "readable_definition": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261113_v48_FA.txt",
+    "sha256": "6a328cdf03ad776c5c9526780c2b5da0a4e0648bfbfa30c0e3f6e08ad9f773af"
+  },
+  "original_protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+    "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518"
+  },
+  "protected_identities": {
+    "3class": "t11",
+    "4class": "W0"
+  },
+  "original_human_observations": 25200,
+  "participants_per_task": 20,
+  "stimuli": {
+    "3class": 540,
+    "4class": 720
+  },
+  "evidence": {
+    "whole_corpus_reference": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\T11_W0_DIRECT_WANG_CHOICE_REVIEW_20261113.json",
+      "sha256": "8b9b4a920196155906d90a9820aa75de5aeda95edf406cd7eeaf681b05475d44"
+    },
+    "regional_timing_native_screen": {
+      "3class": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\screen_score_3class_01.json",
+        "sha256": "b94dc154a0aeae47be12b4852b873925ad00a1624d699a99953a97956d8101d9"
+      },
+      "4class": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\screen_score_4class_01.json",
+        "sha256": "37b9b7b7de12d5e373dece273f538d96ea5764d4ade9cd96cb4f752496c43063"
+      }
+    },
+    "grouped_frozen_first_event_probe": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\grouped_spike_signal_probe_01.json",
+      "sha256": "81a0e25f20855ac1bd1fad4250bc17819212d5f6333aaf5f1ad7506fdfaea4d1"
+    },
+    "exploratory_spatial_attenuation": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\spatial_attenuation_physical_exploration_01.json",
+      "sha256": "d470e6f1bb07b12e4833dcfa0eec3a99cc9d2144b234900d0eb677d6b00e4604"
+    },
+    "archived_paired_recurrence": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\paired_recurrence_full_review_01\\interpretation_01.json",
+      "sha256": "9eae45fe6bc49e4a4f6f614e6cb74c98c1a10e3b54a3d59cbb0f0a923b9059fe"
+    },
+    "paired_repeat_disagreement": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261111_v38\\paired_recurrence_full_review_01\\ownTRAIN_repeat_variability_01.json",
+      "sha256": "fb0b6b8e0f43457158814326278cec1302da1f7f7c7089faaf7a6bff250221d3"
+    },
+    "K3_unstable_image_level_wrong_rival_target": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v40\\k3_cow92_human_reliability_01.json",
+      "sha256": "31ee19277dfb5b68c0923ecdc05eb815049f0483924a7125fdaa4428af4164db"
+    },
+    "K4_external_image_rival_control": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K4_visual_rival_affinity_01.json",
+      "sha256": "ad859047697492f2983b924e1b2d031c2bf378f8fdfc19c64429d3edf076e5b6"
+    },
+    "K4_failed_transfer_to_frozen_spikes": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K4_affinity_residual_transfer_01.json",
+      "sha256": "6c3ae0f2f7c5121ba431311f67e1d9ec99c4e18595745b43817e5ee49b072d5d"
+    }
+  },
+  "priorities": [
+    {
+      "stage": "cached_spatial_sampling_and_guard",
+      "hypothesis": "Changing the relative contribution of spatial tiles can induce image-dependent rival evidence before commitment. A causal ambiguity gate should protect easy stimuli; neither claim is yet established for native behavior.",
+      "mechanism": "Keep the archived SNN, 30 ordered bins, 3x3 tiles, 256 RFF coordinates and frozen class-shared connector. Sample one of six horizontal/vertical three-tile attenuation patterns, shared across bins and channels for that repeat. Gate the mix in physical Hz with reference prefix top-two ambiguity and a shared task coefficient.",
+      "ambiguity_formula": "G[t]=(Dmax[t]-Dsecond[t])/sum(D[t]); D[t] is the physical reference Hz integral through the current bin; A[t]=max(0,1-G[t]/tau). A=0 when the prefix total is zero. Candidate Hz=reference Hz+lambda*A[t]*(masked Hz-reference Hz).",
+      "free_parameters": [
+        "lambda",
+        "tau"
+      ],
+      "matched_controls": [
+        "original rates",
+        "exact conditional mean Hz over all six masks with the same gate",
+        "uniform first-event weight control"
+      ],
+      "first_check": "Freeze scopes, parameter bounds, deterministic seed policy and easy-input guard before grouped comparison on complementary ownTRAIN sources.",
+      "inputs_excluded": [
+        "true class",
+        "nominal noise percentage",
+        "source identity as a predictor",
+        "human outcomes",
+        "future neural activity"
+      ],
+      "cautions": "This is a testable encoding hypothesis. The exploratory unguarded variant also changed easy-input leaders; source diagnostics are not real Wang decisions."
+    },
+    {
+      "stage": "paired_native_choice_then_constrained_BO",
+      "decision_source": "One categorical outcome per full 2000-neuron circuit run with the original readout; preserve ties and timeouts.",
+      "ownTRAIN": true,
+      "initial_frozen": [
+        "SNN",
+        "connector",
+        "Wang recurrence",
+        "gain",
+        "clock",
+        "native readout"
+      ],
+      "pairs": "Same stimulus, exact reference stream/physical slot; independent mask seed, shared mask draws across candidates.",
+      "objectives": "0.5 * (choice JSD / original TRAIN JSD margin + accuracy MAE / original TRAIN accuracy margin)",
+      "native_guards": [
+        "Separate choice JSD and accuracy MAE non-regression",
+        "Easy-condition behavioral error",
+        "Response bias",
+        "Tie and timeout fractions",
+        "Nominal blank and preferred controls",
+        "Task-specific focal wrong-choice directions",
+        "Separate hardest-noise accuracy error guard",
+        "K3 Cow to Dog and K4 both Cup/Pear directions"
+      ],
+      "bo": "Ax with constrained, noisy batched BoTorch, using only scored actual full-circuit data with matching provenance and fidelity. Start with only lambda and tau, with no optical or choice probability proxy entered as a measured result.",
+      "internal_confirmation": "Three actual paired repeats on disjoint ownTRAIN source groups, both focal directions for K4. Promote a single winner per task only with at least 5% relative loss gain, non-regression guards and paired uncertainty reported."
+    },
+    {
+      "stage": "single_failure_directed_change",
+      "if_in_Conv3_not_Hz": "One regularized low-rank class-shared connector adjustment with the reference circuit and fixed TRAIN scale.",
+      "if_in_Hz_not_choice": "Measure one paired intrinsic effect with fixed sensory schedules, then fit a small sensitive Wang block such as recurrent NMDA or inhibitory strength/time using actual outcomes.",
+      "if_weak_Conv3": "Evaluate the staged local-support S1 contrast candidate only if the visual diagnosis justifies it; use targeted R-STDP only with layer-specific evidence.",
+      "do_not_replay_rejected_parameter_grids": true
+    },
+    {
+      "stage": "matched_DT_RT_confidence_and_Wang_attribution",
+      "families": [
+        "mean DT",
+        "mean RT",
+        "numerical confidence 0-100"
+      ],
+      "observation_policy": "Matched flexibility and ownTRAIN calibration. Readout does not alter categorical decisions. No invented outcomes for nondecisions.",
+      "controls": [
+        "protected reference",
+        "no image",
+        "matched simple reader",
+        "same-input recurrence off"
+      ],
+      "main_metrics_by": [
+        "stimulus class",
+        "noise level"
+      ]
+    },
+    {
+      "stage": "lock_final_identity_and_confirm",
+      "protocol": "Original five source and five subject contexts; use all original stimuli and human observations with original human-human limits.",
+      "minimum_actual_repeats": 10,
+      "model_fit_accepted": false
+    }
+  ],
+  "execution_policy": {
+    "maximum_private_accounts": 6,
+    "default_slots": {
+      "3class": 3,
+      "4class": 3
+    },
+    "reuse_exact_archives": true,
+    "parallel_tasks_independent": true,
+    "raw_human_data_uploaded": false,
+    "credentials_isolated": true,
+    "preserve_artifacts_hashes_failures_costs": true,
+    "reason_verified_technical_retries_only": true,
+    "local_fitting_workers": 2,
+    "fixed_threads_per_local_worker": 1
+  },
+  "acceptance": {
+    "required_tasks": [
+      "3class",
+      "4class"
+    ],
+    "choice_measures": [
+      "choice_jsd",
+      "accuracy"
+    ],
+    "calibrated_measures": [
+      "DT",
+      "RT",
+      "C"
+    ],
+    "original_human_human_margins_unchanged": true,
+    "source_folds": 5,
+    "subject_folds": 5,
+    "final_identity_per_task": true,
+    "actual_final_repeats_per_image": 10,
+    "required_controls": [
+      "protected reference",
+      "no-image",
+      "matched simple readout",
+      "same-input recurrence off for attribution"
+    ],
+    "same_cohort_internal_validation": true,
+    "scoring_holdout_after_lock": true,
+    "scientific_success": false
+  },
+  "recorded_at": "2026-11-13T12:48:07.158552+00:00"
+}
