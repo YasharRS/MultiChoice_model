@@ -113,7 +113,8 @@ def score(panel_path, digest, bank_path, bank_digest, output):
     indices = set(part["screen_indices"])
     samples = {row["index"]: row for row in fixture["rows"] if row["index"] in indices}
     require(bank["schema"] == "goal47_regional_timing_native_bank_v1" and bank["status"] == "verified"
-            and bank["panel"] == panel_ref and type(bank["readout_eligible"]) is bool
+            and bank["phase"] == "screen" and bank["panel"] == panel_ref and bank["mixing_fraction"] == .5
+            and bank["readout_eligible"] is True
             and bank["native_repetitions_per_image"] == 1 and bank["native_data_paths"] == len(samples) == len(indices),
             "A complete independently verified native screen is required")
     reference = load_rows(bank["reference_endpoint"], samples, k)
@@ -128,6 +129,7 @@ def score(panel_path, digest, bank_path, bank_digest, output):
         require(a["physical_native_path"] == old["physical_native_path"]
                 and all(a[key] == old[key] for key in ("choice", "tie", "timeout"))
                 and a["seed"] == b["seed"] and a["slot"] == b["slot"]
+                and b["paired_baseline_native_path"] == a["physical_native_path"]
                 and a["physical_native_path"] != b["physical_native_path"],
                 "Reference output or paired stimulus stream differs")
     original = protocol["dataset"]
