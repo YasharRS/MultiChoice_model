@@ -1,0 +1,222 @@
+{
+  "schema": "goal46_early_spatial_execution_v1",
+  "revision": 46,
+  "status": "completed_negative_spatial_screen",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261113_v46.json",
+    "sha256": "1b84904a745fde51f8fda77d5ea88a0976a5d06e6f586f2230f63b24e1c7b330"
+  },
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v46\\spatial_registration_01.json",
+    "sha256": "20ac9a5e24ead2e6e2e29691f188775462f6b91dac524b5552dd239f078db86e"
+  },
+  "run_id": "goal46-conv3-spatial-20261113t003208z",
+  "output_directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v46",
+  "proposed_parallel_jobs": 6,
+  "stages": [
+    "extraction",
+    "grouped_behavioral_screen",
+    "conditional_native_comparison"
+  ],
+  "updated_at": "2026-11-13T00:47:45.975270+00:00",
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\dist\\kaggle_parallel_vision\\goal46-conv3-spatial-20261113t003208z\\jobs_manifest.json",
+    "sha256": "bb9a715ebcfc312b0836c3ed70ec61bfc117352154c4c857698fec7c3badd0f0"
+  },
+  "deployment": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal46-conv3-spatial-20261113t003208z\\deployment.json",
+  "validated_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal46-conv3-spatial-20261113t003208z\\dispatch_validation_01.json",
+    "sha256": "f6ec7e4ad97a2737b83882159f49174aed092a1e448e8017c9d9b0f2da62f8d9"
+  },
+  "exact_gpu_jobs_completed": 6,
+  "terminal_extraction": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v46\\terminal_extraction_deployment_01.json",
+    "sha256": "fa2e8c3981ea2eaede986d6a4d40b620d8ee562269c0c5be8ce75138d89f9ab0"
+  },
+  "scorer_preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v46\\scorer_preflight_01.json",
+    "sha256": "e23bf3b30f80a5ff1effece5583f3a3f0e4bbe71340536fb4dec80bb26c09656"
+  },
+  "local_repaired_submit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal46-conv3-spatial-20261113t003208z\\local_submit_repair_01.json",
+    "sha256": "fb1317eec86e0553d2aff266c9bd3dadd53b1bb4c167c83ae084541ed33f8873"
+  },
+  "specific_goal_finished": true,
+  "scientific_success": false,
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v46\\independent_spatial_comparison_01.json",
+    "sha256": "ed6e215eef8b71aa71d809cd6c653fc9f4138c9f3c869b504745fc9d32759a34"
+  },
+  "task_results": {
+    "3class": {
+      "images": 420,
+      "observations": 8400,
+      "pooled_Brier": {
+        "noise_only": 0.028934899552596042,
+        "class_noise": 0.029315046571106153,
+        "coarse": 0.03330440046116756,
+        "incumbent_early_Hz": 0.03297748311103095,
+        "two_scale": 0.03191418123814475
+      },
+      "by_source_group": {
+        "source_group_0": {
+          "noise_only": 0.02647918381344309,
+          "class_noise": 0.03398240740740744,
+          "coarse": 0.025415879748572567,
+          "incumbent_early_Hz": 0.03145280586931396,
+          "two_scale": 0.0245488991372057
+        },
+        "source_group_1": {
+          "noise_only": 0.031894959132724617,
+          "class_noise": 0.02745649943572383,
+          "coarse": 0.04010768656773054,
+          "incumbent_early_Hz": 0.03383078601632058,
+          "two_scale": 0.03917607456868086
+        },
+        "source_group_2": {
+          "noise_only": 0.028703413015970746,
+          "class_noise": 0.025987637221709263,
+          "coarse": 0.035266137368599,
+          "incumbent_early_Hz": 0.033818266029871286,
+          "two_scale": 0.03283593468642979
+        }
+      },
+      "easy_correct_frequency_Brier": {
+        "easy_68": {
+          "noise_only": 0.031231448131103172,
+          "class_noise": 0.03468430609906836,
+          "coarse": 0.04028361938332302,
+          "incumbent_early_Hz": 0.0362872473458001,
+          "two_scale": 0.03604179602382381
+        },
+        "easy_74": {
+          "noise_only": 0.031205032290494497,
+          "class_noise": 0.03178698044656804,
+          "coarse": 0.03420669420368829,
+          "incumbent_early_Hz": 0.03278287429661202,
+          "two_scale": 0.03364072819378935
+        }
+      },
+      "focal_wrong_option_Brier": {},
+      "gates": {
+        "pooled": false,
+        "easy_68": true,
+        "easy_74": false,
+        "source_group_0": true,
+        "source_group_1": false,
+        "source_group_2": false
+      },
+      "holm_adjusted_p": 0.012,
+      "qualified_for_native": false,
+      "review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v46\\screen_3class_01.json",
+        "sha256": "1198517fe47262300963b3fb9e553047e65937d46f5f1c63ec551ca87aef9cd1"
+      }
+    },
+    "4class": {
+      "images": 560,
+      "observations": 11200,
+      "pooled_Brier": {
+        "noise_only": 0.23376448765767702,
+        "class_noise": 0.18918110223098625,
+        "coarse": 0.37905134538175866,
+        "incumbent_early_Hz": 0.36407242176149074,
+        "two_scale": 0.385040757952147
+      },
+      "by_source_group": {
+        "source_group_0": {
+          "noise_only": 0.20787331205976523,
+          "class_noise": 0.18861882535672575,
+          "coarse": 0.29185037340540004,
+          "incumbent_early_Hz": 0.29581002481761137,
+          "two_scale": 0.3165236293682678
+        },
+        "source_group_1": {
+          "noise_only": 0.22290188715887688,
+          "class_noise": 0.19624006744982003,
+          "coarse": 0.37300824542000516,
+          "incumbent_early_Hz": 0.3537648532576587,
+          "two_scale": 0.3672289347517441
+        },
+        "source_group_2": {
+          "noise_only": 0.2775631434743084,
+          "class_noise": 0.18306148148358115,
+          "coarse": 0.49696058203103166,
+          "incumbent_early_Hz": 0.4617793907186884,
+          "two_scale": 0.4903488012993993
+        }
+      },
+      "easy_correct_frequency_Brier": {
+        "easy_68": {
+          "noise_only": 0.4741482083677609,
+          "class_noise": 0.013088334643260199,
+          "coarse": 0.1834788514332091,
+          "incumbent_early_Hz": 0.15908982492186688,
+          "two_scale": 0.1765298289901772
+        },
+        "easy_74": {
+          "noise_only": 0.4369786534497642,
+          "class_noise": 0.019910279170147586,
+          "coarse": 0.16643428819943182,
+          "incumbent_early_Hz": 0.1409657397837472,
+          "two_scale": 0.1618625263437457
+        }
+      },
+      "focal_wrong_option_Brier": {
+        "cup_to_pear_92": {
+          "noise_only": 0.05678296890773123,
+          "class_noise": 0.060650920541828884,
+          "coarse": 0.1017040394446221,
+          "incumbent_early_Hz": 0.10968280205344054,
+          "two_scale": 0.10504547410627137
+        },
+        "pear_to_cup_92": {
+          "noise_only": 0.045149318895605646,
+          "class_noise": 0.03816412602280208,
+          "coarse": 0.07063271603876296,
+          "incumbent_early_Hz": 0.07647993710473885,
+          "two_scale": 0.0730328787652178
+        }
+      },
+      "gates": {
+        "pooled": false,
+        "easy_68": false,
+        "easy_74": false,
+        "source_group_0": false,
+        "source_group_1": false,
+        "source_group_2": false,
+        "cup_to_pear_92": false,
+        "pear_to_cup_92": false
+      },
+      "holm_adjusted_p": 0.096,
+      "qualified_for_native": false,
+      "review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v46\\screen_4class_01.json",
+        "sha256": "c90fcf0fa5f867a918aca8bed1c98681c7c7bb82cc91d76ea484138e5b4bab93"
+      }
+    }
+  },
+  "new_connector_native_runs": 0,
+  "eligible_for_native_comparison": [],
+  "actual_GPU": {
+    "exact_v1_jobs": 6,
+    "devices_used": 12,
+    "measured_worker_overlap_peak": 3,
+    "worker_wall_seconds_sum": 259.0129336650001,
+    "account_quota_observations": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal46-conv3-spatial-20261113t003208z\\account_quota_observations_01.json",
+      "sha256": "7b400cce4bfff2e35d7e4687add27c6d48b4ad8271f10108f62de0974ea55c45"
+    }
+  },
+  "preserved": {
+    "published_files": 84,
+    "published_bytes": 10593429,
+    "both_log_types_per_notebook": true
+  },
+  "tests": {
+    "synthetic_scoring_checks": 5,
+    "frozen_shard_preflight": true,
+    "existing_readout_and_archive_regressions_passed": 17
+  },
+  "app_goal_completion_requested_after_delivery": true
+}
