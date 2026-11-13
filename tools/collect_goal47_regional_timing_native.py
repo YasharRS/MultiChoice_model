@@ -15,6 +15,8 @@ import numpy as np
 from behavioral.research import goal47_regional_timing_native as contract
 from behavioral.research.control_eligibility import preferred_response
 from decision.config import WangConfig
+from decision.protected_kinetic_validation import load_index
+from decision.synaptic_precision_validation import source_hashes
 from tools import collect_goal38_descriptive_native as prior
 from tools.build_goal47_regional_timing_native import (
     ARCHIVE_ROOT, LOCAL_SOURCE, ROOT, SOURCE_SCHEMA, WORKER, checked, checked_reference, render_worker,
@@ -110,17 +112,45 @@ def source_proof(prep, job, inv, temp):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 with archive.open(name) as source, dest.open("xb") as target:
                     shutil.copyfileobj(source, target)
-        contract.require(all(sha(ROOT/name) == members[name] for name in {*LOCAL_SOURCE, *prior.REPLAY_FILES})
-                and sha256(render_worker()).hexdigest() == members[WORKER], "Numerical worker/collector source differs")
+        index_name = job["synaptic_CPU_reference"]["relative_directory"] + "/index.json"
+        cpu_sources = {"decision/"+name: digest for name,digest in json.loads(archive.read(index_name))["source_hashes"].items()}
+        contract.require(all(members[name] == digest for name,digest in cpu_sources.items()),
+                         "Submitted physical source differs from the exact original CPU validation")
+        prior_sources = set(prior.REPLAY_FILES) | set(cpu_sources)
+        checkout_newlines = {}
+        for name in sorted(set(LOCAL_SOURCE) | prior_sources):
+            local = (ROOT/name).read_bytes()
+            digest = members[name]
+            if sha256(local).hexdigest() == digest:
+                continue
+            historical = ROOT.parent/"Multichoice_model"/name
+            archived = archive.read(name)
+            contract.require(name in prior_sources and historical.is_file() and sha(historical) == digest
+                    and local.replace(b"\r\n", b"\n") == archived.replace(b"\r\n", b"\n"),
+                    "Numerical worker/collector source differs beyond Python checkout newlines: "+name)
+            checkout_newlines[name] = dict(exact_historical_source=bind(historical), local_source=bind(ROOT/name))
+        contract.require(sha256(render_worker()).hexdigest() == members[WORKER], "Generated worker source differs")
     return dict(published_source_files_rehashed=sum(not n.startswith("wheelhouse/") for n in members),
                 bundle=prep["source_bundle"], manifest_sha256=job["source_manifest_sha256"],
-                generated_worker_sha256=members[WORKER])
+                generated_worker_sha256=members[WORKER], python_checkout_newline_equivalence=checkout_newlines,
+                exact_CPU_fixture_source_hashes={Path(name).name:digest for name,digest in cpu_sources.items()})
 
 
-def replay_verifiers():
-    """Reuse audited two-device and raw transport checks with Goal47's input contract."""
+def replay_verifiers(proof):
+    """Use the validated original bytes for the fixture's source-hash binding."""
     contract.require(sha(prior.__file__) == PRIOR_COLLECTOR_SHA, "Independently reviewed replay checks changed")
-    scope = dict(vars(prior), contract=contract)
+    original_hashes = proof["exact_CPU_fixture_source_hashes"]
+    local_hashes = source_hashes()
+    equivalences = proof["python_checkout_newline_equivalence"]
+    contract.require(local_hashes.keys() == original_hashes.keys()
+                     and all(local_hashes[name] == digest
+                             or (equivalences["decision/"+name]["local_source"]["sha256"] == local_hashes[name]
+                                 and equivalences["decision/"+name]["exact_historical_source"]["sha256"] == digest)
+                             for name,digest in original_hashes.items()),
+                     "The collector must use the checked CPU source")
+    fixture_scope = dict(load_index.__globals__, source_hashes=lambda: original_hashes)
+    exact_fixture = FunctionType(load_index.__code__, fixture_scope, "load_index")
+    scope = dict(vars(prior), contract=contract, load_index=exact_fixture)
     scope["verify_batch"] = FunctionType(prior.verify_batch.__code__, scope, "verify_batch")
     return scope["verify_batch"], FunctionType(prior.parallel.__code__, scope, "parallel")
 
@@ -130,7 +160,7 @@ def normalized_row(row):
                 true_class=row["label"])
 
 
-def collect_completed(inv, job, task, prep, source):
+def collect_completed(inv, job, task, prep, source, proof):
     cfg = WangConfig(job["n_choices"], batch_size=20, seed=contract.SEED, stim_on_ms=50., stim_off_ms=1050.)
     report = inv.json(OUTPUT+"report.json")
     published = {name[len(OUTPUT):] for name in inv.verified if name.startswith(OUTPUT)}-{"report.json"}
@@ -146,7 +176,7 @@ def collect_completed(inv, job, task, prep, source):
         inv.bound(OUTPUT+str(safe_member(name)), ref)
     contract.preflight_job(job, source)
     capsule = contract.load_capsule(job, source)
-    verify_batch, parallel = replay_verifiers()
+    verify_batch, parallel = replay_verifiers(proof)
     data, workers, parallel_proof = parallel(inv, job, cfg, capsule, source, report)
     plan = job["native_plan"]
     baseline = checked_reference(
@@ -220,7 +250,7 @@ def collect(preparation, digest, terminal, server, output):
         with TemporaryDirectory(prefix="goal47_native_verify_", dir=work) as tmp:
             source = Path(tmp).resolve()
             result["source_proof"] = source_proof(prep, job, inv, source)
-            body, candidates, reference = collect_completed(inv, job, task, prep, source)
+            body, candidates, reference = collect_completed(inv, job, task, prep, source, result["source_proof"])
             result.update(status="verified", **body)
     with state_lock(output):
         output.mkdir()
