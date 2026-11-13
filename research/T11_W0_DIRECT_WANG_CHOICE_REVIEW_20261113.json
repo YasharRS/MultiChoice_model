@@ -1,0 +1,308 @@
+{
+  "status": "direct_Wang_choices_are_the_fit_target",
+  "recorded_at": "2026-11-13T10:21:04.205992+00:00",
+  "reference": {
+    "comparison": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\raw_choice_review\\comparison.json",
+      "sha256": "2457bdad0ef506bbb76924edec7021e80fc38b972f68b7da3b383c4b3c05a924"
+    },
+    "figure": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\raw_choice_review\\raw_wang_vs_humans.png",
+      "sha256": "7a42780ee381e2813f78149c3cd21d3981226e5ffb47762f76eb4f878bc87efc"
+    },
+    "curves": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\raw_choice_review\\raw_choice_curves.csv",
+      "sha256": "c72323ed90f1e970b00fa3de134d37b7bd5a9d02c09ad8d2b33a7d86f7beac4a"
+    },
+    "tasks": {
+      "3class": {
+        "model": "t11",
+        "images": 540,
+        "repeats": 1,
+        "class_noise_accuracy_mae": 0.11768518518518876,
+        "class_noise_choice_jsd": 0.02369569286301693,
+        "native_paths": 540,
+        "human_observations": 10800,
+        "ties": 0,
+        "timeouts": 2,
+        "at_92": {
+          "human": 0.43055555555554986,
+          "wang": 0.5925925925925927
+        },
+        "focal": [
+          {
+            "task": "3class",
+            "stimulus": "Cow",
+            "answer": "Dog",
+            "noise": 0.92,
+            "human": 0.29305555555555174,
+            "native": 0.08333333333333333,
+            "native_choices": 3,
+            "native_paths": 36
+          }
+        ]
+      },
+      "4class": {
+        "model": "W0",
+        "images": 720,
+        "repeats": 10,
+        "class_noise_accuracy_mae": 0.09638888888888483,
+        "class_noise_choice_jsd": 0.05297215451034835,
+        "native_paths": 7200,
+        "human_observations": 14400,
+        "ties": 0,
+        "timeouts": 9,
+        "at_92": {
+          "human": 0.6475694444444542,
+          "wang": 0.8520833333333333
+        },
+        "focal": [
+          {
+            "task": "4class",
+            "stimulus": "Cup",
+            "answer": "Pear",
+            "noise": 0.92,
+            "human": 0.10694444444444576,
+            "native": 0.0,
+            "native_choices": 0,
+            "native_paths": 360
+          },
+          {
+            "task": "4class",
+            "stimulus": "Pear",
+            "answer": "Cup",
+            "noise": 0.92,
+            "human": 0.16111111111111293,
+            "native": 0.0,
+            "native_choices": 0,
+            "native_paths": 360
+          }
+        ]
+      }
+    }
+  },
+  "membrane_tau_control": {
+    "intervention": "Selective E membrane time constants shifted by +/-1.5 ms within a pair. Same physical sensory schedules and same exogenous stream totals.",
+    "task_results": {
+      "3class": {
+        "report": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\3class\\report.json",
+          "sha256": "1ad5b253088a5e39d465b7ae28b85cefd798a1cbc3edd4de433a54a0a5f4b0fe"
+        },
+        "registration": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\3class\\registration.json",
+          "sha256": "cb68d73247f6cd0e8b639b95ef748d75dfdde5b47dd126f62ead2a49d2dfe4a2"
+        },
+        "original_arrays": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\3class\\original.npz",
+          "sha256": "6752fb19dee6a26a437522d623e02d6eba3951af7768c249159cc68ebc27be2b"
+        },
+        "changed_arrays": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\3class\\varied.npz",
+          "sha256": "c13e3383bb7d13f04747815854fbe2947c25316e556eebbf71be02b8887d3b19"
+        },
+        "weak_reversals": {
+          "0": 2,
+          "1": 2
+        },
+        "guards": {
+          "weak_reversal_both_directions": true,
+          "weak_rejects_nonworse": true,
+          "strong_correct_preserved": false,
+          "blank_quiet": false,
+          "equal_eligibility_preserved": false
+        },
+        "counts": {
+          "blank": {
+            "trials": 4,
+            "raw_changes": 2,
+            "baseline_unique": 0,
+            "candidate_unique": 2
+          },
+          "equal": {
+            "trials": 4,
+            "raw_changes": 1,
+            "baseline_unique": 2,
+            "candidate_unique": 3
+          },
+          "weak": {
+            "trials": 6,
+            "raw_changes": 5,
+            "baseline_unique": 5,
+            "candidate_unique": 6
+          },
+          "strong": {
+            "trials": 6,
+            "raw_changes": 6,
+            "baseline_unique": 6,
+            "candidate_unique": 6,
+            "baseline_preferred": 6,
+            "candidate_preferred": 0
+          }
+        },
+        "cpu_process_seconds": 309.125
+      },
+      "4class": {
+        "report": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\4class\\report.json",
+          "sha256": "88e82c2dbd3431f5242290be22745c384fc5b36738507b2f5012f6babf8d64da"
+        },
+        "registration": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\4class\\registration.json",
+          "sha256": "195a9443917badfd2b50e3c428e0ad1b8e4852d8bc960d3c4582696d08b9baa5"
+        },
+        "original_arrays": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\4class\\original.npz",
+          "sha256": "a16b5c5045e0c8ef5fc26efcf6bfab30ceb33e797bab5df6af699593453c491f"
+        },
+        "changed_arrays": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\4class\\varied.npz",
+          "sha256": "ceeb547dd9faece16726cdb064dddf18b8d51e0d10b492cbfaa3c2dfbc850ebb"
+        },
+        "weak_reversals": {
+          "2": 0,
+          "3": 1
+        },
+        "guards": {
+          "weak_reversal_both_directions": false,
+          "weak_rejects_nonworse": true,
+          "strong_correct_preserved": false,
+          "blank_quiet": false,
+          "equal_eligibility_preserved": false
+        },
+        "counts": {
+          "blank": {
+            "trials": 4,
+            "raw_changes": 2,
+            "baseline_unique": 0,
+            "candidate_unique": 2
+          },
+          "equal": {
+            "trials": 4,
+            "raw_changes": 2,
+            "baseline_unique": 0,
+            "candidate_unique": 2
+          },
+          "weak": {
+            "trials": 6,
+            "raw_changes": 6,
+            "baseline_unique": 1,
+            "candidate_unique": 6
+          },
+          "strong": {
+            "trials": 6,
+            "raw_changes": 6,
+            "baseline_unique": 5,
+            "candidate_unique": 6,
+            "baseline_preferred": 5,
+            "candidate_preferred": 0
+          }
+        },
+        "cpu_process_seconds": 311.28125
+      }
+    },
+    "independent_spike_count_and_first_decision_replays": 80,
+    "status": "rejected_at_nominal_controls"
+  },
+  "input_ambiguity_footprint": {
+    "report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_native_01\\ambiguity_gate_footprint.json",
+      "sha256": "b7c8ea65d1f62f902b3fff24e6c3c81e7dc3b603bab7ceb3d838943d7425c15d"
+    },
+    "summary": {
+      "3class": {
+        "archived_endpoints": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\goal33-Ax-native-20261104t233000z\\verified_native_01\\wang-g33ax-3c-t11_endpoints.jsonl",
+          "sha256": "bd1a5fbe0b9d77ca490781701b73b1bdef5a01834224890d36a79bf24c58e9ca"
+        },
+        "images": 420,
+        "by_noise": {
+          "0.68": {
+            "images": 84,
+            "any_ambiguous": 84,
+            "at_least_50_ms": 84
+          },
+          "0.74": {
+            "images": 84,
+            "any_ambiguous": 84,
+            "at_least_50_ms": 84
+          },
+          "0.8": {
+            "images": 84,
+            "any_ambiguous": 84,
+            "at_least_50_ms": 84
+          },
+          "0.86": {
+            "images": 84,
+            "any_ambiguous": 84,
+            "at_least_50_ms": 84
+          },
+          "0.92": {
+            "images": 84,
+            "any_ambiguous": 84,
+            "at_least_50_ms": 83
+          }
+        },
+        "focal": {
+          "cow_to_dog": {
+            "images": 28,
+            "any_ambiguous": 10,
+            "at_least_50_ms": 6
+          }
+        }
+      },
+      "4class": {
+        "archived_endpoints": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\verified_01\\4class_endpoints.jsonl",
+          "sha256": "43478151524cdf44b4913fec496b5bb1a8878fed657c1f96920b8a168e522a7c"
+        },
+        "images": 560,
+        "by_noise": {
+          "0.68": {
+            "images": 112,
+            "any_ambiguous": 44,
+            "at_least_50_ms": 17
+          },
+          "0.74": {
+            "images": 112,
+            "any_ambiguous": 51,
+            "at_least_50_ms": 17
+          },
+          "0.8": {
+            "images": 112,
+            "any_ambiguous": 51,
+            "at_least_50_ms": 10
+          },
+          "0.86": {
+            "images": 112,
+            "any_ambiguous": 60,
+            "at_least_50_ms": 25
+          },
+          "0.92": {
+            "images": 112,
+            "any_ambiguous": 69,
+            "at_least_50_ms": 34
+          }
+        },
+        "focal": {
+          "cup_to_pear": {
+            "images": 28,
+            "any_ambiguous": 5,
+            "at_least_50_ms": 1
+          },
+          "pear_to_cup": {
+            "images": 28,
+            "any_ambiguous": 0,
+            "at_least_50_ms": 0
+          }
+        }
+      }
+    },
+    "disposition": "The tested input gate is active on nearly all three-choice easy stimuli and never activates for the targeted four-choice Pear-to-Cup pair before the archived decision. No gated native pilot selected."
+  },
+  "acceptance": "One output category per actual full Wang simulation. Score class/noise choice distributions, accuracy, bias and omissions on matched stimuli with real repeats. Preserve easy and blank control behavior. Treat human time and confidence as separate report outcomes. Keep descriptive calibrated choice curves out of model selection.",
+  "new_native_image_paths": 0,
+  "new_gpu_submissions": 0,
+  "behavior_fit_achieved": false,
+  "existing_native_readout_regression_tests_passed": 33
+}
