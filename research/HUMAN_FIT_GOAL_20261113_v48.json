@@ -2,7 +2,7 @@
   "schema": "human_fit_goal_revision_v48",
   "revision": 48,
   "status": "proposed_next_revision_existing_goal_active",
-  "objective": "Fit the actual categorical choices of the complete three- and four-choice SNN-to-Wang models to the original human data. First test uncertainty-dependent spatial sampling of Conv3 first-event contributions, then confirm DT, RT and numerical confidence with matched ownTRAIN observation layers.",
+  "objective": "Fit the actual categorical choices of full three- and four-choice SNN-to-Wang models to humans, then confirm DT, RT and numerical confidence. Diagnose K3 rival recruitment with a matched inhibitory timing control and K4 early sensory rival evidence with a fixed S1 preprocessing pilot before optimizing native behavior.",
   "prior_goal": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261113_v47.json",
     "sha256": "fbabea8ab1299f2f11450e316b968027ed0cd0810b396ec563263ec744dadbeb"
@@ -13,7 +13,7 @@
   },
   "readable_definition": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\HUMAN_FIT_GOAL_20261113_v48_FA.txt",
-    "sha256": "6a328cdf03ad776c5c9526780c2b5da0a4e0648bfbfa30c0e3f6e08ad9f773af"
+    "sha256": "5674312f7bdd35895525a9f7c0fd0f2399afc977aba13ac25cb4d228a2764a31"
   },
   "original_protocol": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
@@ -71,45 +71,62 @@
     "K4_failed_transfer_to_frozen_spikes": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v45\\K4_affinity_residual_transfer_01.json",
       "sha256": "6c3ae0f2f7c5121ba431311f67e1d9ec99c4e18595745b43817e5ee49b072d5d"
+    },
+    "gated_spatial_exploration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\spatial_reference_gap_gate_exploration_01.json",
+      "sha256": "d971afb5c8231cadc13f4aa164a704995180d84e9a2103b0c64c019b1d563c08"
+    },
+    "exact_S1_pixel_control": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\local_support_pixel_audit_01.json",
+      "sha256": "9a0dd5da8fc18405838e75f70f02c8201469419d51daf17032d480577e14af36"
+    },
+    "K3_exact_readout_scope": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261112_v43\\t11_native_recurrence_choice_scope_review_01.json",
+      "sha256": "4d1a1cf0db225b40a78172eec99ce57493deb239d43164630776d4b4d95fb437"
+    },
+    "previous_GABA_control": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\GOAL40_EXECUTION_20261112.json",
+      "sha256": "75534f30720f17ec2ee41d8555ee682ba12409ec1d51621671bcac77355106c4"
     }
   },
   "priorities": [
     {
-      "stage": "cached_spatial_sampling_and_guard",
-      "hypothesis": "Changing the relative contribution of spatial tiles can induce image-dependent rival evidence before commitment. A causal ambiguity gate should protect easy stimuli; neither claim is yet established for native behavior.",
-      "mechanism": "Keep the archived SNN, 30 ordered bins, 3x3 tiles, 256 RFF coordinates and frozen class-shared connector. Sample one of six horizontal/vertical three-tile attenuation patterns, shared across bins and channels for that repeat. Gate the mix in physical Hz with reference prefix top-two ambiguity and a shared task coefficient.",
-      "ambiguity_formula": "G[t]=(Dmax[t]-Dsecond[t])/sum(D[t]); D[t] is the physical reference Hz integral through the current bin; A[t]=max(0,1-G[t]/tau). A=0 when the prefix total is zero. Candidate Hz=reference Hz+lambda*A[t]*(masked Hz-reference Hz).",
-      "free_parameters": [
-        "lambda",
-        "tau"
-      ],
-      "matched_controls": [
-        "original rates",
-        "exact conditional mean Hz over all six masks with the same gate",
-        "uniform first-event weight control"
-      ],
-      "first_check": "Freeze scopes, parameter bounds, deterministic seed policy and easy-input guard before grouped comparison on complementary ownTRAIN sources.",
-      "inputs_excluded": [
-        "true class",
-        "nominal noise percentage",
-        "source identity as a predictor",
-        "human outcomes",
-        "future neural activity"
-      ],
-      "cautions": "This is a testable encoding hypothesis. The exploratory unguarded variant also changed easy-input leaders; source diagnostics are not real Wang decisions."
+      "stage": "parallel_targeted_feasibility",
+      "tasks": {
+        "3class": {
+          "branch": "3class",
+          "priority": "competition_under_weak_input",
+          "references": [
+            "t11"
+          ],
+          "design": "Same archived connector, reference rate schedules and full Wang readout. Use existing matched blank, equal, strong, weak and rival-preferred controls. For the first small nominal comparison, vary GABA delay around the current value with and without the already implemented single-pulse area-preserving decay adjustment; keep sensory input and excitatory delay fixed. If a different targeted inhibitory perturbation is needed, register its units and matched timing/strength controls before any run. Retain both absolute and relative recurrent inhibition measurements.",
+          "scope": "Before launching any image-bearing pilot, check an actual improvement in predecision rival recruitment and preservation of blank, equality symmetry, strong preferred choices and unique-response rate. Same exact control streams. Only test one registered timing hypothesis, not a repeat of the previously rejected +/-10% equal-area GABA bracket.",
+          "behavioral_scoring": "Preserve all class and noise cells. Assess overall choices and accuracy, and the aggregate Cow to Dog choice at 92% noise. Do not train image-specific weights or routes against the unstable per-image rival target.",
+          "next_if_failed": "Use one justified alternative pathway based on the archived stimulus evidence and measured circuit response; no broader blind GABA grid."
+        },
+        "4class": {
+          "branch": "4class",
+          "priority": "available_early_rival_evidence",
+          "references": [
+            "W0"
+          ],
+          "design": "Use the one fixed 5x5, threshold-12, four-pixel local contrast-support candidate already staged. Recompute 30-bin first-event Conv3 only after exact preflight. Same JPEG, checkpoint, SNN thresholds, reference connector, causal RFF, TRAIN scale, Hz gain, Wang and decision rule. Run an exact unchanged companion for validation. Preliminary replay on 120 real JPEGs describes pixels before DoG only; it cannot qualify native paths.",
+          "measurements": [
+            "predecision rival relative and absolute Hz in both Cup/Pear directions",
+            "silent images, total rate and first event timing",
+            "easy conditions",
+            "grouped ownTRAIN relative to reference and no-image diagnostic controls"
+          ],
+          "dispatch_rule": "Do not run candidate Wang paths until early directional signal and normal activity improve or hold as appropriate. Use existing deterministic reference and a total-drive control where matched without per-image normalization.",
+          "next_if_failed": "If a reproducible rival cue is present in Conv3 and lost by the connector, test one class-shared regularized low-rank correction. If cue fails across grouped sources and disjoint human halves, diagnose the source layer for a targeted visual experiment using STDP/R-STDP. Keep original visual weights as the protected reference."
+        }
+      }
     },
     {
       "stage": "paired_native_choice_then_constrained_BO",
       "decision_source": "One categorical outcome per full 2000-neuron circuit run with the original readout; preserve ties and timeouts.",
       "ownTRAIN": true,
-      "initial_frozen": [
-        "SNN",
-        "connector",
-        "Wang recurrence",
-        "gain",
-        "clock",
-        "native readout"
-      ],
+      "initial_frozen": "Keep unrelated parameters and both protected comparators fixed during each single-block pilot.",
       "pairs": "Same stimulus, exact reference stream/physical slot; independent mask seed, shared mask draws across candidates.",
       "objectives": "0.5 * (choice JSD / original TRAIN JSD margin + accuracy MAE / original TRAIN accuracy margin)",
       "native_guards": [
@@ -122,15 +139,8 @@
         "Separate hardest-noise accuracy error guard",
         "K3 Cow to Dog and K4 both Cup/Pear directions"
       ],
-      "bo": "Ax with constrained, noisy batched BoTorch, using only scored actual full-circuit data with matching provenance and fidelity. Start with only lambda and tau, with no optical or choice probability proxy entered as a measured result.",
+      "bo": "After actual choice sensitivity, optimize only the supported low-dimensional input or inhibitory/recurrence block with Ax and constrained noisy BoTorch. Matched seeds/slots and data scope. No proxy observations and no mixed fidelities.",
       "internal_confirmation": "Three actual paired repeats on disjoint ownTRAIN source groups, both focal directions for K4. Promote a single winner per task only with at least 5% relative loss gain, non-regression guards and paired uncertainty reported."
-    },
-    {
-      "stage": "single_failure_directed_change",
-      "if_in_Conv3_not_Hz": "One regularized low-rank class-shared connector adjustment with the reference circuit and fixed TRAIN scale.",
-      "if_in_Hz_not_choice": "Measure one paired intrinsic effect with fixed sensory schedules, then fit a small sensitive Wang block such as recurrent NMDA or inhibitory strength/time using actual outcomes.",
-      "if_weak_Conv3": "Evaluate the staged local-support S1 contrast candidate only if the visual diagnosis justifies it; use targeted R-STDP only with layer-specific evidence.",
-      "do_not_replay_rejected_parameter_grids": true
     },
     {
       "stage": "matched_DT_RT_confidence_and_Wang_attribution",
@@ -202,5 +212,14 @@
     "scoring_holdout_after_lock": true,
     "scientific_success": false
   },
-  "recorded_at": "2026-11-13T12:48:07.158552+00:00"
+  "recorded_at": "2026-11-13T12:48:07.158552+00:00",
+  "prior_spatial_branch": {
+    "status": "closed_for_tested_masks_and_margin_gate",
+    "interpretation": "36 fixed combinations on one archived TRAIN screen. Physical rival and easy-leader criteria both not met. Physical strict leadership is neither necessary nor sufficient for a native choice. No whole-model impossibility implied.",
+    "evidence": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\spatial_reference_gap_gate_exploration_01.json",
+      "sha256": "d971afb5c8231cadc13f4aa164a704995180d84e9a2103b0c64c019b1d563c08"
+    }
+  },
+  "updated_at": "2026-11-13T13:06:07.712272+00:00"
 }
