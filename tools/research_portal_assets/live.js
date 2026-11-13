@@ -43,6 +43,7 @@
         goal37_recurrence_interaction_full_noisy_native_R1: "برازش رقابت ونگ · اجرای تصاویر نویزی",
         goal37_composition_paired_k4_images: "چهارکلاسه · تغییر ترکیب ورودی ونگ",
         goal37_composition_ownTRAIN_paired_K4_R0: "چهارکلاسه · پایلوت جفت‌شدهٔ ورودی",
+        goal47_regional_timing_paired_R0: "زمان‌بندی ناحیه‌ای · انتخاب مستقیم ونگ",
         fixed_parent_native_anchor: "بازپخش نسخهٔ محفوظ",
         parallel_gpu_validation_and_compile: "آماده‌سازی و کامپایل GPU",
         paired_native_anchors_and_controls: "بازپخش مرجع و اجرای کنترل‌ها",

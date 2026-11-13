@@ -569,6 +569,48 @@ class SnapshotReader:
             if quota.get("checked_at"):
                 self.quotas[account] = quota
 
+    def _goal47_snapshot(self, pointer, read_status, read_quota):
+        execution = dashboard.read_json(self.root / "research/GOAL47_EXECUTION_20261113.json")
+        if (execution.get("schema") != "goal47_direct_choice_execution_v1"
+                or pointer.get("goal") != execution.get("goal")):
+            raise ValueError("Goal47 registration differs")
+        entries, local = [], []
+        for task, row in execution.get("native_screen", {}).items():
+            prep = _bound_work_document(self.root, row.get("preparation"))
+            official = _bound_work_document(self.root, row.get("official_submission"))
+            jobs_ref = prep.get("jobs_manifest", {})
+            manifest = _bound_work_document(self.root, jobs_ref, jobs_manifest=True)
+            state_path = dashboard.managed(row.get("deployment_path"), self.root)
+            if (prep.get("schema") != "goal47_regional_timing_native_preparation_v1"
+                    or prep.get("task") != task or prep.get("goal") != pointer.get("goal")
+                    or prep.get("panel") != execution.get("panel") or state_path is None
+                    or dashboard.managed(prep.get("state", {}).get("path"), self.root) != state_path
+                    or official.get("status") != "verified" or official.get("jobs_manifest_sha256") != jobs_ref.get("sha256")
+                    or len(manifest.get("jobs", [])) != 1 or len(official.get("jobs", [])) != 1):
+                raise ValueError("Goal47 exact prepared and official notebook receipts required")
+            entry, = watch_research.explicit_entries(jobs_ref["path"], state_path, watch_research.research_round_id(manifest))
+            proof, = official["jobs"]
+            job, saved = entry["job"], entry["saved"]
+            if (job.get("tasks") != [task] or saved.get("version_number") != 1 or row.get("version") != 1
+                    or proof.get("version") != 1 or not proof.get("is_private") or not proof.get("enable_gpu")
+                    or proof.get("source_fingerprint") != saved.get("source_fingerprint")
+                    or proof.get("ref") != job.get("kernel_slug") or proof.get("ref") != row.get("ref")):
+                raise ValueError("Goal47 exact notebook reference, fingerprint or version differs")
+            entries.append(entry)
+            label = "سه‌کلاسه" if task == "3class" else "چهارکلاسه"
+            score = _bound_work_document(self.root, row.get("screen_score"))
+            reduction = _number(score.get("choice_loss_relative_reduction"))
+            if score.get("status") == "measured_native_screen" and score.get("task") == task and reduction is not None:
+                stage = f"{label} · کاهش نسبی خطای انتخاب {100*reduction:+.1f}٪ · یک تکرار واقعی"
+                local.append(dict(task=task, status="verified", stage=stage, measured_at=score.get("recorded_at")))
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            rows = list(pool.map(watch_research.poll_entry, entries))
+        now = utcnow()
+        rows = [watch_research.enrich(row, entry, now) for row, entry in zip(rows, entries, strict=True)]
+        value = dict(rows=rows, portal_local=local, updated_at=now,
+                     active_goal_stage="هدف ۴۷ · پایلوت انتخاب مستقیم ونگ")
+        return self._with_cli(value, read_status, read_quota, ACCOUNTS)
+
     def _descriptive_restart(self, record, read_status, read_quota):
         package_ref = record.get("active_native_preparation")
         prep = _bound_work_document(self.root, package_ref)
@@ -644,12 +686,14 @@ class SnapshotReader:
     def __call__(self):
         from tools.kaggle_portal_cli import read_status, read_quota
 
+        pointer = dashboard.read_json(self.root / "research/CURRENT_HUMAN_FIT_GOAL.json")
+        if pointer.get("revision") == 47:
+            return self._goal47_snapshot(pointer, read_status, read_quota)
         restart = dashboard.read_json(self.root / "research/GOAL38_DESCRIPTIVE_READOUT_RESUMPTION_20261111.json")
         if restart.get("schema") == "goal38_descriptive_prototype_resumption_v1":
             return self._descriptive_restart(restart, read_status, read_quota)
 
         goal38 = dashboard.read_json(self.root / "research/GOAL38_EXECUTION_20261111.json")
-        pointer = dashboard.read_json(self.root / "research/CURRENT_HUMAN_FIT_GOAL.json")
         active_goal38 = (pointer.get("revision") == 38
                          and goal38.get("schema") == "goal38_full_corpus_prototype_execution_v1"
                          and pointer.get("goal") == goal38.get("goal"))
@@ -786,8 +830,10 @@ class SnapshotReader:
                     }
                     if status in phases:
                         value["active_goal_stage"] = "Goal ۳۸ · " + phases[status]
+        return self._with_cli(value, read_status, read_quota, ("yasharrs",) if active_goal38 else ACCOUNTS)
+
+    def _with_cli(self, value, read_status, read_quota, quota_accounts):
         now = utcnow()
-        quota_accounts = ("yasharrs",) if active_goal38 else ACCOUNTS
         pending_quota = [account for account in quota_accounts
                          if (dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) is None
                              or dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) > 120)]
