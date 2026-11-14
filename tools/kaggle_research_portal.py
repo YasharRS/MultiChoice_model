@@ -20,7 +20,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from tools.kaggle_operator_handoff import OperatorReceipts, ReceiptCheckBusy, ReceiptNotFound
 from tools.kaggle_portal_oauth import CALLBACK, STATE_LIFETIME, OAuthError, PortalOAuth
-from tools.kaggle_parallel_vision import safe_message, state_lock, write_json
+from tools.kaggle_parallel_vision import TERMINAL, safe_message, state_lock, write_json
 from tools import research_dashboard as dashboard
 from tools import watch_research
 from tools.watch_kaggle_vision import SnapshotMemory
@@ -38,6 +38,9 @@ PROFILES = {account: "personal" if account == "yasharrshahir" else account for a
 TREE_KEYS = ("K4", "K4_controls", "K3", "K3_oracle", "K3_direction_radial", "K4_oracle")
 TREE_STATUSES = {"best", "promising", "failed", "control", "pending", "running", "untested"}
 TREE_FIGURES = {"K3": "./goal38_k3_class_noise.svg", "K4": "./goal38_k4_class_noise.svg"}
+GOAL47_CLI_REFRESH_SECONDS = 120
+GOAL47_LIVE_LOG_AGE_SECONDS = 60
+CLI_QUOTA_RETRY_SECONDS = 300
 ORACLE_PREPARATION = "goal38_K3_image_oracle_notebook_preparation_v1"
 ORACLE_CONTROLLER = "goal38_K3_image_oracle_controller_v1"
 ORACLE_PREPARATIONS = {"3class": ORACLE_PREPARATION, "4class": "goal38_K4_image_oracle_notebook_preparation_v1"}
@@ -563,11 +566,45 @@ class SnapshotReader:
         self.round_id = round_id
         self.cache = Path(cache)
         self.memory = SnapshotMemory()
+        self.goal47_cli_statuses = {}
+        self.goal47_live_logs = {}
         self.quotas = dashboard.read_json(self.root.parent / "work/dashboard_live_20261031/account_gpu_quotas.json")
         cli_quotas = dashboard.read_json(self.cache.parent / "portal_cli_quotas.json")
         for account, quota in cli_quotas.items():
             if quota.get("checked_at"):
                 self.quotas[account] = quota
+
+    def _goal47_row(self, entry):
+        job, saved = entry["job"], entry["saved"]
+        version = saved.get("version_number")
+        ref = job["kernel_slug"]
+        if type(version) is not int or version != 1 or saved.get("ref") != ref or not saved.get("checked_at"):
+            return watch_research.poll_entry(entry)
+        status = saved.get("status", "UNKNOWN")
+        failure = entry.get("observation_error") or saved.get("last_error", {})
+        if status not in TERMINAL and failure:
+            status = "READ_ERROR"
+            failure = dict(failure, message=(
+                f"آخرین وضعیت تأییدشده {saved.get('status', 'UNKNOWN')} · " + safe_message(failure.get("message", ""))))
+        elif status in TERMINAL:
+            failure = {}
+        return dict(job=job["job"], account=job["account"], version=version, status=status,
+                    checked_at=saved["checked_at"], url="https://www.kaggle.com/code/" + ref,
+                    deployment=saved, error=failure,
+                    source_label="Saved exact-version Kaggle observation")
+
+    def _goal47_logs(self, entry, row, now):
+        age = dashboard.age(row.get("checked_at"), now)
+        if row["status"] != "RUNNING" or age is None or age > 90:
+            return row
+        identity = (entry["job"]["kernel_slug"], row["version"])
+        captured_at, logs = self.goal47_live_logs.get(identity, (None, {}))
+        elapsed = dashboard.age(captured_at, now)
+        if elapsed is None or elapsed >= GOAL47_LIVE_LOG_AGE_SECONDS:
+            live = watch_research.poll_entry(entry)
+            logs = {name: live[name] for name in ("all_lines", "lines") if name in live}
+            self.goal47_live_logs[identity] = now.isoformat(), logs
+        return row | logs
 
     def _goal47_snapshot(self, pointer, read_status, read_quota):
         execution = dashboard.read_json(self.root / "research/GOAL47_EXECUTION_20261113.json")
@@ -603,13 +640,42 @@ class SnapshotReader:
             if score.get("status") == "measured_native_screen" and score.get("task") == task and reduction is not None:
                 stage = f"{label} · کاهش نسبی خطای انتخاب {100*reduction:+.1f}٪ · یک تکرار واقعی"
                 local.append(dict(task=task, status="verified", stage=stage, measured_at=score.get("recorded_at")))
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            rows = list(pool.map(watch_research.poll_entry, entries))
+        support = execution.get("k3_local_support_followup", {}).get("submitted_shard", {})
+        if support:
+            support_manifest = _bound_work_document(self.root, support["manifest"], jobs_manifest=True)
+            support_proof = _bound_work_document(self.root, support["official"])
+            state = dashboard.managed(support["state"], self.root)
+            if (state and support_proof.get("status") == "verified"
+                    and support_proof.get("jobs_manifest_sha256") == support["manifest"]["sha256"]
+                    and len(support_proof.get("jobs", [])) == len(support_manifest.get("jobs", [])) == 1):
+                entry, = watch_research.explicit_entries(support["manifest"]["path"], state,
+                                                         watch_research.research_round_id(support_manifest))
+                proof, = support_proof["jobs"]
+                if (entry["job"]["tasks"] == ["3class"]
+                        and entry["saved"].get("version_number") == proof.get("version") == support.get("version") == 1
+                        and entry["saved"].get("ref") == proof.get("ref") == support.get("ref")
+                        and proof.get("source_fingerprint") == entry["saved"].get("source_fingerprint")
+                        and proof.get("is_private") and proof.get("enable_gpu")):
+                    observer_path = dashboard.managed(support.get("observer"), self.root)
+                    if observer_path is not None and observer_path.parent == state.parent:
+                        observer = dashboard.read_json(observer_path)
+                        identity = observer.get("identity", {})
+                        last_seen = dashboard.timestamp(entry["saved"].get("checked_at"))
+                        tried_at = dashboard.timestamp(observer.get("at"))
+                        if (observer.get("stage") == "observation_retry_pending"
+                                and identity.get("manifest") == support["manifest"]
+                                and identity.get("ref") == proof["ref"] and identity.get("version") == 1
+                                and last_seen is not None and tried_at is not None and tried_at > last_seen):
+                            entry["observation_error"] = observer.get("error")
+                    entries.append(entry)
         now = utcnow()
+        rows = [self._goal47_row(entry) for entry in entries]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            rows = list(pool.map(self._goal47_logs, entries, rows, [now]*len(rows)))
         rows = [watch_research.enrich(row, entry, now) for row, entry in zip(rows, entries, strict=True)]
         value = dict(rows=rows, portal_local=local, updated_at=now,
                      active_goal_stage="هدف ۴۷ · پایلوت انتخاب مستقیم ونگ")
-        return self._with_cli(value, read_status, read_quota, ACCOUNTS)
+        return self._with_cli(value, read_status, read_quota, ACCOUNTS, status_cache=self.goal47_cli_statuses)
 
     def _descriptive_restart(self, record, read_status, read_quota):
         package_ref = record.get("active_native_preparation")
@@ -832,23 +898,39 @@ class SnapshotReader:
                         value["active_goal_stage"] = "Goal ۳۸ · " + phases[status]
         return self._with_cli(value, read_status, read_quota, ("yasharrs",) if active_goal38 else ACCOUNTS)
 
-    def _with_cli(self, value, read_status, read_quota, quota_accounts):
+    def _with_cli(self, value, read_status, read_quota, quota_accounts, *, status_cache=None):
         now = utcnow()
-        pending_quota = [account for account in quota_accounts
-                         if (dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) is None
-                             or dashboard.age(self.quotas.get(account, {}).get("checked_at"), now) > 120)]
+        pending_quota = []
+        for account in quota_accounts:
+            receipt = self.quotas.get(account, {})
+            observed = dashboard.age(receipt.get("checked_at"), now)
+            attempted = dashboard.age(receipt.get("last_attempt_at"), now)
+            if (observed is None or observed > 120) and (attempted is None or attempted > CLI_QUOTA_RETRY_SECONDS):
+                pending_quota.append(account)
         jobs = {row["job_spec"]["kernel_slug"]: row["job_spec"] for row in value.get("rows", [])
                 if type(row.get("version")) is int and row["version"] > 0
+                and row.get("status") not in TERMINAL
                 and row.get("account") in ACCOUNTS and _ref(row.get("job_spec", {}).get("kernel_slug"), row["account"])}
         cli_statuses = {}
-        with ThreadPoolExecutor(max_workers=6) as pool:
-            statuses = {ref: pool.submit(read_status, job) for ref, job in jobs.items()}
+        pending_status = {}
+        for ref, job in jobs.items():
+            receipt = status_cache.get(ref) if status_cache is not None else None
+            elapsed = dashboard.age(receipt.get("checked_at"), now) if receipt else None
+            if elapsed is not None and 0 <= elapsed < GOAL47_CLI_REFRESH_SECONDS:
+                cli_statuses[ref] = receipt
+            else:
+                pending_status[ref] = job
+        with ThreadPoolExecutor(max_workers=2 if status_cache is not None else 6) as pool:
+            statuses = {ref: pool.submit(read_status, job) for ref, job in pending_status.items()}
             quota_calls = {account: pool.submit(read_quota, account, PROFILES[account]) for account in pending_quota}
             for ref, future in statuses.items():
                 try:
-                    cli_statuses[ref] = future.result()
+                    receipt = future.result()
                 except Exception as exc:
-                    cli_statuses[ref] = dict(status="READ_ERROR", error=_text(exc))
+                    receipt = dict(status="READ_ERROR", error=_text(exc))
+                cli_statuses[ref] = receipt | dict(checked_at=receipt.get("checked_at") or now.isoformat())
+                if status_cache is not None:
+                    status_cache[ref] = cli_statuses[ref]
             for account, future in quota_calls.items():
                 try:
                     current = future.result()
@@ -857,7 +939,8 @@ class SnapshotReader:
                 if current.get("status") == "available":
                     self.quotas[account] = current
                 else:
-                    self.quotas[account] = dict(self.quotas.get(account, {}), status="unavailable", error=current.get("error"))
+                    self.quotas[account] = dict(self.quotas.get(account, {}), status="unavailable",
+                                                error=current.get("error"), last_attempt_at=now.isoformat())
         write_json(self.cache.parent / "portal_cli_quotas.json", self.quotas)
         return public_snapshot(value, self.quotas, cli_statuses)
 

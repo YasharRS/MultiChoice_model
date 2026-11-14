@@ -148,6 +148,68 @@ def test_prepared_notebooks_do_not_trigger_cli_status_reads(tmp_path, monkeypatc
     assert job["gpu"]["fresh"] is False
 
 
+def test_goal47_preserves_terminal_state_and_backs_off_cli_calls(tmp_path, monkeypatch):
+    monkeypatch.setattr(portal, "utcnow", lambda: NOW)
+    terminal = snapshot_input("COMPLETE")["rows"][0]
+    live = snapshot_input("QUEUED")["rows"][0]
+    live["job_spec"]["kernel_slug"] = "yasharrs/wang-live"
+    reader = portal.SnapshotReader(tmp_path, "test-round", tmp_path / "status.json")
+    calls = []
+    quotas = []
+
+    def status(job):
+        calls.append(job["kernel_slug"])
+        return dict(status="unavailable", error="429 Too Many Requests")
+
+    def quota(account, profile):
+        quotas.append(account)
+        return dict(status="unavailable", error="429 Too Many Requests")
+
+    entry = dict(job=terminal["job_spec"] | {"job": terminal["job"]},
+                 saved=dict(ref=terminal["job_spec"]["kernel_slug"], version_number=1,
+                            status="COMPLETE", checked_at=NOW.isoformat()))
+    monkeypatch.setattr(portal.watch_research, "poll_entry", lambda entry: pytest.fail("Exact status already recorded"))
+    assert reader._goal47_row(entry)["status"] == "COMPLETE"
+    entry["saved"].update(status="QUEUED", last_error=dict(message="429 Too Many Requests"))
+    pending = reader._goal47_row(entry)
+    assert pending["status"] == "READ_ERROR" and "QUEUED" in pending["error"]["message"]
+    assert pending["checked_at"] == NOW.isoformat()
+
+    options = dict(status_cache=reader.goal47_cli_statuses)
+    base = dict(rows=[terminal, live])
+    for _ in range(2):
+        reader._with_cli(base, status, quota, ("yasharrs",), **options)
+    assert calls == ["yasharrs/wang-live"]
+    assert quotas == ["yasharrs"]
+
+    monkeypatch.setattr(portal, "utcnow", lambda: NOW + timedelta(seconds=121))
+    reader._with_cli(base, status, quota, ("yasharrs",), **options)
+    assert calls == ["yasharrs/wang-live"] * 2
+    assert quotas == ["yasharrs"]
+
+
+def test_goal47_reads_fresh_running_logs_once_and_keeps_saved_exact_status(tmp_path, monkeypatch):
+    reader = portal.SnapshotReader(tmp_path, "test-round", tmp_path / "status.json")
+    job = {"kernel_slug": "yasharrs/wang-live"}
+    entry = {"job": job}
+    row = {"status": "RUNNING", "version": 1, "checked_at": NOW.isoformat()}
+    reads = []
+
+    def poll(entry):
+        reads.append(entry["job"]["kernel_slug"])
+        return {"status": "READ_ERROR", "all_lines": ["observed worker event"]}
+
+    monkeypatch.setattr(portal.watch_research, "poll_entry", poll)
+    assert reader._goal47_logs(entry, row | {"status": "COMPLETE"}, NOW)["status"] == "COMPLETE"
+    assert reader._goal47_logs(entry, row, NOW + timedelta(seconds=91)) == row
+    for i in (0, 30):
+        value = reader._goal47_logs(entry, row, NOW + timedelta(seconds=i))
+        assert value["status"] == "RUNNING" and value["all_lines"] == ["observed worker event"]
+    assert reads == [job["kernel_slug"]]
+    reader._goal47_logs(entry, row, NOW + timedelta(seconds=61))
+    assert reads == [job["kernel_slug"]] * 2
+
+
 def goal38_queue_case(tmp_path):
     from tools.protected_kinetic_api import bind
 
