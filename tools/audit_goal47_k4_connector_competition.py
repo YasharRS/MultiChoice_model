@@ -150,7 +150,8 @@ def main():
         from tools import review_goal47_k4_connector_pilot as scoring
 
         choice_review = pre.read(OUT / "k4_choice_distribution_score_01.json")
-        execution = pre.checked(choice_review["execution"]).resolve()
+        pre.checked(choice_review["execution"])
+        execution = Path(choice_review["execution"]["path"]).resolve(strict=True)
         row, _ = scoring.verify_deployment(execution)
         controller = pre.read(row["controller"])
         pre.require(controller["stage"] in {"scored", "requires_review"} and controller["exact_status"] == "COMPLETE"
