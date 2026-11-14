@@ -20,7 +20,7 @@
   "new_behavioral_fits": 0,
   "held_outcomes_read": false,
   "scientific_success": false,
-  "updated_at": "2026-11-14T10:43:55.893956+00:00",
+  "updated_at": "2026-11-14T11:09:57.633652+00:00",
   "panel": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\panel_01.json",
     "sha256": "a6828243207d3991c420175e964047a3f38eda06ebd35ba660cca280debb254a"
@@ -796,6 +796,21 @@
     "choice_handoff_negative_control": {
       "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v48\\k4_choice_release_negative_control_replay_01.json",
       "sha256": "be943b7d8b19bbe9bc774fdcd33ab539cd022b2869479fe8b9a00fb25d756f07"
+    },
+    "legacy_second_auto_confirmation": {
+      "status": "stopped_before_confirmation",
+      "prior_follower_pid": 17860,
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_wang_joint_fit_20261113_01\\k4_choice_distribution_legacy_follower_last_snapshot_01.json",
+        "sha256": "0913970ae58db815513fb918cb5907e6699076870a085fe36a27617d43935490"
+      },
+      "expected_choice_reviewer_pid": 17184,
+      "expected_native_controller_pid": 6748,
+      "previous_status": "auto_follow_all_five_endpoint_deltas",
+      "reason": "Only the registered native choice review qualifies the disjoint confirmation. The second legacy local follower could launch it using a different outcome rule.",
+      "no_remote_job_stopped": true,
+      "no_confirmation_record_detected": true,
+      "recorded_at": "2026-11-14T11:09:57.633652+00:00"
     }
   },
   "k3_spike_adaptation_followup": {
@@ -862,5 +877,121 @@
     ],
     "original_paths_preserved": true,
     "active_run_not_mutated": true
+  },
+  "k3_fast_EE_AMPA_contrast": {
+    "status": "closed_after_verified_nominal_controls",
+    "source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\validate_goal47_k3_ampa_contrast.py",
+      "sha256": "677205057f490df5935f074dbafc6535cd1d8fdc2be891bcffd79ad7af774625"
+    },
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v48\\k3_ampa_contrast_registration_01.json",
+      "sha256": "21199ea3eadb28d677387c5eee65d79303d84b1de9d6b94729b67102d2db6eda"
+    },
+    "nominal_report": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v48\\k3_ampa_contrast_review_01.json",
+      "sha256": "62c9dec6eb1bbf6ac085763990d108283880b7817fac19a12327fb7e18aeb9d6"
+    },
+    "independent_replay": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v48\\k3_ampa_contrast_independent_replay_01.json",
+      "sha256": "e2f3fce877b65befd4712f77ea6f209352c625e97c1af7d2013c10d4c091dfe0"
+    },
+    "log": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v48\\k3_ampa_contrast_nominal_01.log",
+      "sha256": "0eabd46125e815ad189d235fdaf1e2e884c838ee56c704669f4b20183acb8a76"
+    },
+    "independent_reviewer": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\review_goal47_k3_ampa_contrast.py",
+      "sha256": "c334dc8b601af2b739e3bd0a03b528b3f26ac6b3637154459b0b61be4aa357fc"
+    },
+    "actual_nominal_paths_checked": 44,
+    "new_synthetic_native_paths": 22,
+    "new_native_image_paths": 0,
+    "center_fast_weights": {
+      "within": 1.6,
+      "across": 0.8941176470588235
+    },
+    "candidate_fast_weights": {
+      "within": 1.54,
+      "across": 0.9047058823529411
+    },
+    "remaining_fast_E_to_E_selectivity_contrast": 0.9,
+    "center_and_candidate": {
+      "2026110201": {
+        "center": {
+          "weak_favored": 4,
+          "weak_rival": 1,
+          "weak_other": 0,
+          "weak_timeouts": 1,
+          "weak_ties": 0,
+          "strong_correct": 3
+        },
+        "candidate": {
+          "weak_favored": 3,
+          "weak_rival": 0,
+          "weak_other": 0,
+          "weak_timeouts": 3,
+          "weak_ties": 0,
+          "strong_correct": 2
+        }
+      },
+      "2026111301": {
+        "center": {
+          "weak_favored": 3,
+          "weak_rival": 1,
+          "weak_other": 0,
+          "weak_timeouts": 2,
+          "weak_ties": 0,
+          "strong_correct": 2
+        },
+        "candidate": {
+          "weak_favored": 3,
+          "weak_rival": 0,
+          "weak_other": 0,
+          "weak_timeouts": 3,
+          "weak_ties": 0,
+          "strong_correct": 3
+        }
+      }
+    },
+    "gates": {
+      "2026110201": {
+        "weak_rival_net_change": -1,
+        "weak_earlier_rival_slots": 0,
+        "gates": {
+          "no_blank_response": true,
+          "equal_outcome_preserved": false,
+          "strong_preferences_preserved": false,
+          "weak_rejections_nonworse": false,
+          "additional_weak_rival": false,
+          "earlier_weak_rival_readiness": false
+        }
+      },
+      "2026111301": {
+        "weak_rival_net_change": -1,
+        "weak_earlier_rival_slots": 0,
+        "gates": {
+          "no_blank_response": true,
+          "equal_outcome_preserved": true,
+          "strong_preferences_preserved": true,
+          "weak_rejections_nonworse": false,
+          "additional_weak_rival": false,
+          "earlier_weak_rival_readiness": false
+        }
+      }
+    },
+    "qualified_for_paired_image_pilot": false,
+    "process_seconds": 183.65625,
+    "wall_seconds": 186.83547699998599,
+    "review_cpu_seconds": 0.28125,
+    "regression_tests_passed": {
+      "wang": 34,
+      "vision": 1
+    },
+    "initial_regression_invocation": "Mixed command in the Wang runtime stopped during test collection because the unchanged vision test imports Torch. Separate runs in the matching Wang and Vision environments passed.",
+    "human_outcomes_read": false,
+    "held_outcomes_read": false,
+    "scientific_success": false,
+    "disposition": "This one uniform fast E-to-E contrast reduction removes both reference weak-rival choices, adds one or two omissions, and leaves the original t11 identity in place. No gain or preparation for actual image stimuli."
   }
 }
