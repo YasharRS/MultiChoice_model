@@ -57,7 +57,7 @@ def register(root, state_path):
             and execution["cold"] == cold_ref and execution["exact_prepared_full_manifest"] == cold["jobs"]
             and len(jobs) == 2
             and manifest["registration"] == cold["registration"]
-            and len({job["account"] for job in jobs}) == 2 and sum(job["images"] for job in jobs) == 90
+            and len({job["kernel_slug"] for job in jobs}) == 2 and sum(job["images"] for job in jobs) == 90
             and all(state["jobs"][job["job"]]["status"] == "COMPLETE" and
                     state["jobs"][job["job"]]["backup_complete"] for job in jobs)
             and not manifest["raw_human_upload"], "Need both complete and preserved exact K3 extraction shards")
