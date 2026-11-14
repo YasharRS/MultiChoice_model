@@ -10,7 +10,7 @@
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\GOAL46_EXECUTION_20261113.json",
     "sha256": "1dce9e0a3157fa289866e8fd42b3d5bd7618f02d16cdd5233aba1f9850aa6564"
   },
-  "stage": "visible_pixel_pair_probe_closed_exact_notebooks_observed",
+  "stage": "k4_exact_fit9f83d448_closed_k3_extraction_observed",
   "protected_identities": {
     "3class": "t11",
     "4class": "W0"
@@ -20,7 +20,7 @@
   "new_behavioral_fits": 0,
   "held_outcomes_read": false,
   "scientific_success": false,
-  "updated_at": "2026-11-14T15:25:16.423699+00:00",
+  "updated_at": "2026-11-14T15:43:00.606036+00:00",
   "panel": {
     "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v47\\panel_01.json",
     "sha256": "a6828243207d3991c420175e964047a3f38eda06ebd35ba660cca280debb254a"
@@ -2314,6 +2314,433 @@
       "R3_release": false,
       "model_promoted": false,
       "recorded_at": "2026-11-14T15:07:38.880786+00:00"
+    },
+    "fit9f83d448_personal": {
+      "status": "verified_terminal_no_R3",
+      "report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v48\\k4_joint_fit9f83d448_personal_verified_01.json",
+        "sha256": "b58559510676a141220c70ab1fd2e054eb705d2d9173eba25d3c667393608a5b"
+      },
+      "reviewer": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261113_v48\\fit9f83d448_personal_review_01.py",
+        "sha256": "c0665259ecabe64a395054ecd1650d39c2cb1408ba9c74d54083daf87944ab20"
+      },
+      "ref": "yasharrshahir/wang-jc3-4c-fit9f83d448-20261114t145942z",
+      "version": 1,
+      "published_files": 759,
+      "published_bytes": 29669338,
+      "original_screen_paths_replayed": 120,
+      "changed_categorical_outcomes": 2,
+      "changes": [
+        {
+          "index": 149,
+          "label": 0,
+          "noise": 0.92,
+          "reference": {
+            "choice": -1,
+            "tie": false,
+            "timeout": true
+          },
+          "candidate": {
+            "choice": 3,
+            "tie": false,
+            "timeout": false
+          },
+          "paired_seed": 2026110201,
+          "paired_slot": 3
+        },
+        {
+          "index": 289,
+          "label": 1,
+          "noise": 0.92,
+          "reference": {
+            "choice": 1,
+            "tie": false,
+            "timeout": false
+          },
+          "candidate": {
+            "choice": -1,
+            "tie": false,
+            "timeout": true
+          },
+          "paired_seed": 2026110201,
+          "paired_slot": 9
+        }
+      ],
+      "losses": {
+        "reference": 3.484014934805935,
+        "candidate": 3.4092830623258576,
+        "no_image": 10.868468951513524
+      },
+      "relative_reduction": 0.021449928854636233,
+      "guards": {
+        "choice_jsd": true,
+        "accuracy_mae": true,
+        "max_response_bias": false,
+        "tie_fraction": true,
+        "timeout_fraction": true,
+        "nominal_controls": true,
+        "easy_accuracy_error": true,
+        "focal_directions": false
+      },
+      "metrics": {
+        "reference": {
+          "choice_jsd": 0.10707799357594285,
+          "accuracy_mae": 0.1329166666666673,
+          "max_response_bias": 0.05833333333333314,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.008333333333333333
+        },
+        "candidate": {
+          "choice_jsd": 0.10628592024818229,
+          "accuracy_mae": 0.12458333333333396,
+          "max_response_bias": 0.06333333333333363,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.008333333333333333
+        },
+        "no_image": {
+          "choice_jsd": 0.2915036271400395,
+          "accuracy_mae": 0.5695833333333288,
+          "max_response_bias": 0.007760416666670806,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        }
+      },
+      "paired_loss_interval": [
+        -0.16362680452123438,
+        0.21446512276819088
+      ],
+      "both_focal_directions": [
+        {
+          "stimulus": "cup",
+          "answer": "pear",
+          "noise": 0.92,
+          "human": 0.11666666666666649,
+          "reference": 0.0,
+          "candidate": 0.0,
+          "reference_error": 0.11666666666666649,
+          "candidate_error": 0.11666666666666649,
+          "improved": false
+        },
+        {
+          "stimulus": "pear",
+          "answer": "cup",
+          "noise": 0.92,
+          "human": 0.20833333333333293,
+          "reference": 0.0,
+          "candidate": 0.0,
+          "reference_error": 0.20833333333333293,
+          "candidate_error": 0.20833333333333293,
+          "improved": false
+        }
+      ],
+      "continuous": {
+        "complete": true,
+        "arm_mae": {
+          "reference": {
+            "DT": {
+              "mae": 0.06784179087123723,
+              "defined_conditions": 20
+            },
+            "RT": {
+              "mae": 0.09702367949680404,
+              "defined_conditions": 20
+            },
+            "C": {
+              "mae": 6.092458366779249,
+              "defined_conditions": 20
+            }
+          },
+          "candidate": {
+            "DT": {
+              "mae": 0.08291238298729649,
+              "defined_conditions": 20
+            },
+            "RT": {
+              "mae": 0.11317898758659932,
+              "defined_conditions": 20
+            },
+            "C": {
+              "mae": 7.132149035865775,
+              "defined_conditions": 20
+            }
+          }
+        },
+        "only_noise_mae": {
+          "DT": 0.05476676192887418,
+          "RT": 0.08645064420057147,
+          "C": 4.8594376507809045
+        },
+        "original_margins": {
+          "DT": 0.14454913946823436,
+          "RT": 0.2758656762320607,
+          "C": 10.432085939412417
+        },
+        "same_observer_both_arms": true,
+        "calibration_scope": "source_0 discovery only"
+      },
+      "prior_remote_cost": {
+        "submit_to_terminal_observation_s": 1955.609249,
+        "local_calls": [
+          {
+            "tool": "backup_vision_outputs",
+            "log": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_wang_joint_fit_20261113_01\\wave_k4_joint_full_fit9f83d448_release\\wang-jc3-4c-fit9f83d448\\068-backup_vision_outputs.log",
+            "started_at": "2026-11-14T15:36:44.205765+00:00",
+            "code": 0,
+            "elapsed_seconds": 267.57672979999916
+          },
+          {
+            "tool": "collect_joint_conv3_wang_native",
+            "log": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_wang_joint_fit_20261113_01\\wave_k4_joint_full_fit9f83d448_release\\wang-jc3-4c-fit9f83d448\\069-collect_joint_conv3_wang_native.log",
+            "started_at": "2026-11-14T15:41:11.801459+00:00",
+            "code": 0,
+            "elapsed_seconds": 21.41860999999335
+          },
+          {
+            "tool": "score_joint_conv3_wang",
+            "log": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\conv3_wang_joint_fit_20261113_01\\wave_k4_joint_full_fit9f83d448_release\\wang-jc3-4c-fit9f83d448\\070-score_joint_conv3_wang.log",
+            "started_at": "2026-11-14T15:41:33.227345+00:00",
+            "code": 0,
+            "elapsed_seconds": 2.4291864999977406
+          }
+        ],
+        "worker_wall_seconds": 1896.5261374870001,
+        "collector_cpu_seconds": 19.796875,
+        "collector_wall_seconds": 20.01600000000326
+      },
+      "independent_cpu_process_seconds": 3.109375,
+      "independently_replayed_focal_paths": 12,
+      "focal_trajectory_summary": {
+        "cup_to_pear": {
+          "human_rival_responses": 14,
+          "human_trials": 120,
+          "reference": {
+            "images": 6,
+            "rival_choices": 0,
+            "unique_choices": 6,
+            "input_first_250ms": {
+              "images": 6,
+              "median_rival_hz": 0.7131157446646491,
+              "median_target_hz": 95.79590262476515,
+              "rank_histogram": {
+                "1": 0,
+                "2": 1,
+                "3": 4,
+                "4": 1
+              },
+              "silent": 2,
+              "strict_lead": 0
+            },
+            "input_through_reference_commitment": {
+              "images": 6,
+              "median_rival_hz": 0.633062938280096,
+              "median_target_hz": 109.98475935159703,
+              "rank_histogram": {
+                "1": 0,
+                "2": 1,
+                "3": 4,
+                "4": 1
+              },
+              "silent": 2,
+              "strict_lead": 0
+            },
+            "input_through_own_commitment": {
+              "images": 6,
+              "median_rival_hz": 0.633062938280096,
+              "median_target_hz": 109.98475935159703,
+              "rank_histogram": {
+                "1": 0,
+                "2": 1,
+                "3": 4,
+                "4": 1
+              },
+              "silent": 2,
+              "strict_lead": 0
+            },
+            "neural": {
+              "rival_hz_at_commitment": 1.375,
+              "winner_hz_at_commitment": 53.70833333333333,
+              "rival_peak_hz_after_gate": 2.166666666666667,
+              "rival_ever_above_threshold": 0,
+              "rival_complete_dwell": 0,
+              "rival_dwell_strictly_before_commitment": 0,
+              "rival_dwell_at_commitment": 0,
+              "rival_ever_strict_lead_above_threshold": 0
+            }
+          },
+          "candidate": {
+            "images": 6,
+            "rival_choices": 0,
+            "unique_choices": 6,
+            "input_first_250ms": {
+              "images": 6,
+              "median_rival_hz": 16.50097370670369,
+              "median_target_hz": 70.33297181097035,
+              "rank_histogram": {
+                "1": 0,
+                "2": 0,
+                "3": 3,
+                "4": 3
+              },
+              "silent": 0,
+              "strict_lead": 0
+            },
+            "input_through_reference_commitment": {
+              "images": 6,
+              "median_rival_hz": 16.15205216757207,
+              "median_target_hz": 80.29012382640421,
+              "rank_histogram": {
+                "1": 0,
+                "2": 0,
+                "3": 2,
+                "4": 4
+              },
+              "silent": 0,
+              "strict_lead": 0
+            },
+            "input_through_own_commitment": {
+              "images": 6,
+              "median_rival_hz": 17.203746973534177,
+              "median_target_hz": 90.45739846189015,
+              "rank_histogram": {
+                "1": 0,
+                "2": 0,
+                "3": 2,
+                "4": 4
+              },
+              "silent": 0,
+              "strict_lead": 0
+            },
+            "neural": {
+              "rival_hz_at_commitment": 1.4166666666666667,
+              "winner_hz_at_commitment": 50.58333333333333,
+              "rival_peak_hz_after_gate": 2.5,
+              "rival_ever_above_threshold": 0,
+              "rival_complete_dwell": 0,
+              "rival_dwell_strictly_before_commitment": 0,
+              "rival_dwell_at_commitment": 0,
+              "rival_ever_strict_lead_above_threshold": 0
+            }
+          }
+        },
+        "pear_to_cup": {
+          "human_rival_responses": 25,
+          "human_trials": 120,
+          "reference": {
+            "images": 6,
+            "rival_choices": 0,
+            "unique_choices": 6,
+            "input_first_250ms": {
+              "images": 6,
+              "median_rival_hz": 2.804488296001407,
+              "median_target_hz": 63.90248242741843,
+              "rank_histogram": {
+                "1": 0,
+                "2": 2,
+                "3": 2,
+                "4": 2
+              },
+              "silent": 3,
+              "strict_lead": 0
+            },
+            "input_through_reference_commitment": {
+              "images": 6,
+              "median_rival_hz": 1.8373219968562677,
+              "median_target_hz": 87.94622845342397,
+              "rank_histogram": {
+                "1": 0,
+                "2": 2,
+                "3": 2,
+                "4": 2
+              },
+              "silent": 3,
+              "strict_lead": 0
+            },
+            "input_through_own_commitment": {
+              "images": 6,
+              "median_rival_hz": 1.8373219968562677,
+              "median_target_hz": 87.94622845342397,
+              "rank_histogram": {
+                "1": 0,
+                "2": 2,
+                "3": 2,
+                "4": 2
+              },
+              "silent": 3,
+              "strict_lead": 0
+            },
+            "neural": {
+              "rival_hz_at_commitment": 1.2916666666666667,
+              "winner_hz_at_commitment": 40.54166666666667,
+              "rival_peak_hz_after_gate": 1.8333333333333335,
+              "rival_ever_above_threshold": 0,
+              "rival_complete_dwell": 0,
+              "rival_dwell_strictly_before_commitment": 0,
+              "rival_dwell_at_commitment": 0,
+              "rival_ever_strict_lead_above_threshold": 0
+            }
+          },
+          "candidate": {
+            "images": 6,
+            "rival_choices": 0,
+            "unique_choices": 6,
+            "input_first_250ms": {
+              "images": 6,
+              "median_rival_hz": 12.118901296968183,
+              "median_target_hz": 47.81271944859695,
+              "rank_histogram": {
+                "1": 0,
+                "2": 2,
+                "3": 1,
+                "4": 3
+              },
+              "silent": 0,
+              "strict_lead": 0
+            },
+            "input_through_reference_commitment": {
+              "images": 6,
+              "median_rival_hz": 13.097712926196937,
+              "median_target_hz": 64.93581365126107,
+              "rank_histogram": {
+                "1": 0,
+                "2": 2,
+                "3": 1,
+                "4": 3
+              },
+              "silent": 0,
+              "strict_lead": 0
+            },
+            "input_through_own_commitment": {
+              "images": 6,
+              "median_rival_hz": 13.388640467507814,
+              "median_target_hz": 70.18339599144764,
+              "rank_histogram": {
+                "1": 0,
+                "2": 2,
+                "3": 1,
+                "4": 3
+              },
+              "silent": 0,
+              "strict_lead": 0
+            },
+            "neural": {
+              "rival_hz_at_commitment": 1.25,
+              "winner_hz_at_commitment": 44.29166666666667,
+              "rival_peak_hz_after_gate": 2.125,
+              "rival_ever_above_threshold": 0,
+              "rival_complete_dwell": 0,
+              "rival_dwell_strictly_before_commitment": 0,
+              "rival_dwell_at_commitment": 0,
+              "rival_ever_strict_lead_above_threshold": 0
+            }
+          }
+        }
+      },
+      "interpretation": "Small native screen gain came from two changes at .92, with one omission still present. The declared rival inputs remained subdominant and neither competing pool crossed 20 Hz before commitment. Maximum response bias and all three matched continuous errors increased. Input and eleven circuit terms vary together.",
+      "held_outcomes_read": false,
+      "model_promoted": false,
+      "R3_release": false,
+      "recorded_at": "2026-11-14T15:43:00.606036+00:00"
     }
   },
   "same_image_rival_priority": {
