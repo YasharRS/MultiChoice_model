@@ -32,8 +32,11 @@ def hash_file(path):
 def check_published(job, state, root):
     status = state["jobs"][job["job"]]
     official = status["official_submission"]
+    private = official.get("is_private", official.get("private"))
+    if "private" in official and "is_private" in official:
+        require(official["private"] is official["is_private"], "Conflicting official privacy receipts")
     require(status["status"] == "COMPLETE" and status["version_number"] == 1 and status["backup_complete"]
-            and official["ref"] == job["kernel_slug"] and official["version"] == 1 and official["private"]
+            and official["ref"] == job["kernel_slug"] and official["version"] == 1 and private is True
             and official["source_fingerprint"] == job["planned_source_fingerprint"], "Require exact complete and preserved v1")
     inv_path = root / "artifact_inventory" / (job["job"] + ".json")
     inventory = read(inv_path)
