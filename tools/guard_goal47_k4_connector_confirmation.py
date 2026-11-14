@@ -4,7 +4,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
+from scipy.special import rel_entr
 
+from behavioral.research.pooled_observation import endpoint_valid
 from tools import review_goal47_joint_choice_screen as original
 from tools import review_goal47_k4_connector_pilot as pilot
 from tools.compare_goal38_sensory_reporting import save_new
@@ -15,6 +17,70 @@ PREFLIGHT = pilot.OUT / "k4_choice_distribution_preflight_01.json"
 SCREEN = pilot.OUT / "k4_choice_distribution_score_01.json"
 CONFIRMATION_AUDIT = pilot.rates.OUT / "confirmation_stream_audit_01.json"
 R3 = (0, 1, 2)
+
+
+def paired_R3_intervals(target, samples, reference, candidate, margins, focal,
+                        *, draws=original.direct.SOURCE_BOOTSTRAP_DRAWS):
+    """Resample original sources with all five noises and three measured pairs intact."""
+    expected = {(i, rep) for i in samples for rep in R3}
+    original.require(reference.keys() == candidate.keys() == expected, "Incomplete matched R3 image bank")
+    k = target.k
+    levels = sorted({noise for noise, _ in target.groups})
+    human = {}
+    for row in target.rows:
+        if endpoint_valid(row, "choice"):
+            human[row["source_id"], row["noise_level"], row["subject_id"]] = int(row["choice_vision"])
+    people = sorted({row["subject_id"] for row in target.rows})
+    indices = {(r["source_id"], r["noise_level"]): i for i, r in samples.items()}
+    rng = np.random.default_rng(0)
+    cells = {key: np.empty((draws, len(levels), k, k+2)) for key in ("human", "reference", "candidate")}
+    eye = np.eye(k+2)
+    replay = np.empty((len(levels), k, k+2))
+
+    def human_distribution(votes):
+        totals = votes.sum(axis=-1, keepdims=True)
+        present = (totals > 0).sum(axis=-2)
+        original.require(np.all(present > 0), "A resampled human condition is empty")
+        return np.divide(votes, totals, out=np.zeros_like(votes), where=totals > 0).sum(axis=-2) / present
+
+    def column(row):
+        return row["choice"] if row["choice"] >= 0 else k + int(row["timeout"])
+
+    for label in range(k):
+        ids = sorted({row["source_id"] for row in samples.values() if row["label"] == label})
+        source_draw = rng.integers(len(ids), size=(draws, len(ids)))
+        for level, noise in enumerate(levels):
+            votes = np.zeros((len(ids), len(people), k+2))
+            for i, source in enumerate(ids):
+                for j, person in enumerate(people):
+                    response = human.get((source, noise, person))
+                    if response is not None:
+                        votes[i, j, response] = 1.
+            replay[level, label] = human_distribution(votes.sum(axis=0))
+            cells["human"][:, level, label] = human_distribution(votes[source_draw].sum(axis=1))
+            for name, rows in (("reference", reference), ("candidate", candidate)):
+                c = [[column(rows[indices[source, noise], rep]) for rep in R3] for source in ids]
+                responses = eye[c].mean(axis=1)
+                cells[name][:, level, label] = responses[source_draw].mean(axis=1)
+    np.testing.assert_allclose(replay.reshape(target.matrix.shape), target.matrix, atol=1e-12, rtol=0.)
+    h, before, after = (cells[name] for name in ("human", "reference", "candidate"))
+    losses = []
+    diagonal = np.arange(k)
+    for arm in (before, after):
+        midpoint = .5 * (h+arm)
+        jsd = (.5 * (rel_entr(h, midpoint) + rel_entr(arm, midpoint)).sum(axis=-1)).mean(axis=(1, 2)) / np.log(2.)
+        accuracy = abs(h[:, :, diagonal, diagonal] - arm[:, :, diagonal, diagonal]).mean(axis=(1, 2))
+        losses.append(np.stack((.5*(jsd/margins["choice_jsd"] + accuracy/margins["accuracy"]), jsd, accuracy)))
+    loss, jsd, accuracy = np.quantile(losses[1]-losses[0], (.025, .975), axis=-1).T.tolist()
+    hard = levels.index(.92)
+    errors = [dict(label=label, answer=rival, candidate_minus_reference=
+              np.quantile(abs(after[:, hard, label, rival] - h[:, hard, label, rival]) -
+                          abs(before[:, hard, label, rival] - h[:, hard, label, rival]), (.025, .975)).tolist())
+              for label, rival in focal]
+    return dict(draws=draws, seed=0, scope="Paired source blocks, conditional on the cohort and recorded three neural streams",
+                actual_repeats_per_stimulus=len(R3), choice_loss_candidate_minus_reference=loss,
+                choice_jsd_candidate_minus_reference=jsd, accuracy_mae_candidate_minus_reference=accuracy,
+                highest_noise_focal_absolute_error=errors, changes_promotion_gate=False)
 
 
 def screen_release():
@@ -99,13 +165,15 @@ def score(registered_execution):
                                                [group[0] for group in target.groups])
     ref,candidate = (original.joint.make_native(list(arm.values()),4).matrix for arm in (a,b))
     result = original.direct.compare(target,ref,candidate,control["matrix"],fold["human_human_margins"],
-                                     True,original.direct.FOCAL["4class"],classes)
+                                     bank["readout_eligible"],original.direct.FOCAL["4class"],classes)
+    intervals = paired_R3_intervals(target, samples, a, b, fold["human_human_margins"], original.direct.FOCAL["4class"])
     if outcome["joint_score"]:
         official = original.read(original.checked(outcome["joint_score"]))
         for arm, loss in result["losses"].items():
             np.testing.assert_allclose(loss,official["native_choice"]["losses"][arm],atol=1e-12,rtol=0.)
     return outcome | dict(status="measured_disjoint_R3",native_paths=len(b),execution=journal_ref,
-                          measured_choice=result, threshold_relative_improvement=.05,
+                          measured_choice=result, paired_source_uncertainty_95=intervals,
+                          threshold_relative_improvement=.05,
                           r3_success=result["choice_loss_relative_reduction"]>=.05
                           and result["screen_qualified"] and result["beats_no_image"],
                           new_model_accepted=False)
