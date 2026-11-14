@@ -1,25 +1,27 @@
 """Verify the fixed-W0 choice-distribution connector and score its actual screen."""
 from argparse import ArgumentParser
 from pathlib import Path
+import time
 
 import numpy as np
 
 from tools import prepare_goal47_regional_rates as rates
 from tools import review_goal47_joint_choice_screen as review
 from tools.compare_goal38_sensory_reporting import save_new
-from tools.kaggle_parallel_vision import now
+from tools.kaggle_parallel_vision import now, state_lock
 
 
 WORK = rates.WORK
 RUNS = WORK / "conv3_wang_joint_fit_20261113_01"
 CONNECTOR = RUNS / "k4_choice_distribution_01/4class_connector.json"
 EXECUTION = RUNS / "execution_k4_choice_distribution.json"
+BACKUP_EXECUTION = RUNS / "execution_k4_choice_distribution_second_queue.json"
 OUT = WORK / "pooled_human_fit_20261113_v48"
 CONNECTOR_SHA = "467e2afa136209cc7d4419345fc404c0253dc6c389bf8d6c84f6c3c105006fc2"
 DISCOVERY_SALT = "joint-conv3-v1|4class|"
 
 
-def verify_input():
+def verify_input(execution=EXECUTION):
     from hashlib import sha256
 
     connector_ref = dict(path=str(CONNECTOR), sha256=CONNECTOR_SHA)
@@ -63,7 +65,7 @@ def verify_input():
                    and all(x["converged"] for x in [*selected["folds"], connector["all_discovery_fit"]]),
                    "Converged source-group validation with both focal directions is required")
 
-    journal = review.read(EXECUTION)
+    journal = review.read(execution)
     row, = [entry for wave in journal["waves"] for entry in wave["jobs"]]
     prep = review.read(review.checked(row["preparation"]))
     job, = review.read(review.checked(row["manifest"]))["jobs"]
@@ -122,21 +124,75 @@ def verify_input():
                      focal_250ms=focal, previous_easy_leaders_lost=easy, date=now())
 
 
+def choice_review(row, proof):
+    result = review.score(row, proof["panel"])
+    return dict(status=result["status"], preparation=row["preparation"], review=result,
+                criterion="Original Goal47 choice-only screen and 5% disjoint R3 criterion. "
+                          "DT, RT and confidence remain separate.", date=now())
+
+
+def verify_deployment(execution):
+    review.require(execution in {EXECUTION, BACKUP_EXECUTION},
+                   "Use one of the two registered copies of the same pilot")
+    row, proof = verify_input(execution)
+    if execution != EXECUTION:
+        original, frozen = verify_input()
+        first = review.read(review.checked(original["preparation"]))
+        second = review.read(review.checked(row["preparation"]))
+        jobs = [review.read(review.checked(arm["manifest"]))["jobs"][0] for arm in (original, row)]
+        review.require(jobs[0]["native_plan"] == jobs[1]["native_plan"]
+                       and all(first[k]["sha256"] == second[k]["sha256"] for k in ("portable_rates", "rate_package"))
+                       and all(proof[k] == frozen[k] for k in
+                               ("panel", "connector", "focal_250ms", "previous_easy_leaders_lost")),
+                       "The alternate submission must have the same rates, controls, seeds and slots")
+    return row, proof
+
+
+def await_verified_output(row, *, max_wait=8 * 3600, interval=15):
+    """Follow only the existing controller's local handoff for this exact submission."""
+    deadline = time.monotonic() + max_wait
+    while True:
+        controller = review.read(row["controller"])
+        review.require(controller["preparation"] == row["preparation"], "Wrong active controller")
+        stage = controller["stage"]
+        if stage in {"scored", "remote_failed_preserved"}:
+            return
+        if stage == "requires_review":
+            bank = controller.get("bank")
+            if bank and controller.get("exact_status") == "COMPLETE":
+                # A failure in the continuous-outcome scorer must not hide
+                # the independently verified categorical choices.
+                review.require(review.read(review.checked(bank))["preparation"] == row["preparation"],
+                               "The available native bank belongs to another run")
+                return
+            raise RuntimeError("Controller needs local review before native choices can be scored")
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("Observation window expired; inspect the same exact existing controller")
+        time.sleep(min(interval, remaining))
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("preflight","score"))
+    parser.add_argument("stage", choices=("preflight", "score", "follow"))
+    parser.add_argument("--execution", type=Path, default=EXECUTION)
     args = parser.parse_args()
-    row, proof = verify_input()
+    execution = args.execution.resolve()
+    row, proof = verify_deployment(execution)
     if args.stage == "preflight":
-        payload = proof
-    else:
-        result = review.score(row, proof["panel"])
-        payload = dict(status=result["status"], preparation=row["preparation"], review=result,
-                       criterion="Original Goal47 choice-only screen and 5% disjoint R3 criterion. "
-                                 "DT, RT and confidence remain separate.",
-                       date=now())
-    target = OUT / f"k4_choice_distribution_{args.stage}_01.json"
-    print(save_new(target,payload))
+        print(save_new(OUT / "k4_choice_distribution_preflight_01.json", proof))
+        return
+    target = OUT / "k4_choice_distribution_score_01.json"
+    with state_lock(OUT / "k4_native_choice_review_active"):
+        if target.is_file():
+            receipt = review.read(target)
+            review.require(receipt["preparation"] == row["preparation"], "Existing score belongs to another pilot")
+            print(review.bind(target), flush=True)
+            return
+        if args.stage == "follow":
+            print("Waiting for the existing local controller to preserve the exact notebook outputs.", flush=True)
+            await_verified_output(row)
+        print(save_new(target, choice_review(row, proof) | {"execution": review.bind(execution)}), flush=True)
 
 
 if __name__ == "__main__":

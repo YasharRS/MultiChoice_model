@@ -20,7 +20,6 @@ OUT = WORK / "pooled_human_fit_20261113_v48"
 PANEL = dict(path=str(pre.OUT / "panel_01.json"), sha256=pre.PANEL_SHA256)
 LOCK = dict(path=str(OUT / "k4_isolated_interventions_review_01.json"),
             sha256="96184c07c477d2eac11abf18a458f97fb2ac6e356af6fe97cebf14922e03e622")
-EXECUTION = WORK / "conv3_wang_joint_fit_20261113_01/execution_k4_choice_distribution.json"
 POLICY = dict(rule="gated_sustained_same_winner", threshold_hz=20., margin_hz=0., dwell_ms=50.,
               gate_fraction=0.)
 FOCAL = {2: 3, 3: 2}
@@ -148,10 +147,15 @@ def main():
     if args.run == "control":
         bank = pre.read(pre.checked(LOCK))["comparison_by_job"]["wang-jc3-4c-w0"]["bank"]
     else:
-        row, = [j for wave in pre.read(EXECUTION)["waves"] for j in wave["jobs"]]
+        from tools import review_goal47_k4_connector_pilot as scoring
+
+        choice_review = pre.read(OUT / "k4_choice_distribution_score_01.json")
+        execution = pre.checked(choice_review["execution"]).resolve()
+        row, _ = scoring.verify_deployment(execution)
         controller = pre.read(row["controller"])
-        pre.require(controller["stage"] == "scored" and controller["exact_status"] == "COMPLETE"
-                    and pre.read(pre.checked(controller["bank"]))["preparation"] == row["preparation"],
+        pre.require(controller["stage"] in {"scored", "requires_review"} and controller["exact_status"] == "COMPLETE"
+                    and pre.read(pre.checked(controller["bank"]))["preparation"] == row["preparation"]
+                    and choice_review["review"]["bank"] == controller["bank"],
                     "Await the verified exact-v1 candidate bank")
         bank = controller["bank"]
     print(save_new(OUT / f"k4_connector_competition_{args.run}_01.json", audit(bank)))

@@ -84,11 +84,19 @@ def paired_R3_intervals(target, samples, reference, candidate, margins, focal,
 
 
 def screen_release():
-    row, proof = pilot.verify_input()
-    frozen = original.read(PREFLIGHT)
-    original.require(all(v == frozen[k] for k,v in proof.items() if k != "date"),
-                     "Fixed input preflight changed")
     result = original.read(SCREEN)
+    execution = original.checked(result["execution"]) if "execution" in result else pilot.EXECUTION
+    row, proof = pilot.verify_deployment(execution)
+    frozen = original.read(PREFLIGHT)
+    # The reviewer can gain a local handoff mode. Require the original
+    # source identity and all reproduced physical checks.
+    original.require(proof["source"]["path"] == frozen["source"]["path"]
+                     and all(v == frozen[k] for k,v in proof.items() if k not in {"date", "source", "preparation"}),
+                     "Fixed input preflight changed")
+    first = original.read(original.checked(frozen["preparation"]))
+    second = original.read(original.checked(row["preparation"]))
+    original.require(first["portable_rates"]["sha256"] == second["portable_rates"]["sha256"],
+                     "The selected deployment changes the fixed input program")
     choice = result["review"]["measured_choice"]
     original.require(result["preparation"] == row["preparation"]
                      and result["review"]["controller"] == original.bind(row["controller"])
