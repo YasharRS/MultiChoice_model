@@ -6,7 +6,7 @@ from pathlib import Path
 
 from audit_selective_wang_final_results import audit, require
 from run_selective_wang_protocol import (
-    FINAL_SEEDS, ROLE_MANIFEST, TASKS, digest, inputs, intrinsic, load_task, make_spec, overall,
+    FINAL_SEEDS, ROLE_MANIFEST, TASKS, digest, inputs, intrinsic, load_task, make_spec, measured, overall,
     rank_specs, report, round_one_gate, runtime,
 )
 from behavioral.research.selective_wang_native_jobs import _collect_bank, _read_request
@@ -63,15 +63,45 @@ def replay_bank(legacy, run, task, data, protocol, limits, bank, label):
     return scores, paths
 
 
-def confirmed_winner(legacy, run, task, data, protocol, limits, banks, stage):
-    ledgers = sorted((run / task / "intrinsic" / stage).glob("*/search.json"))
-    require(len(ledgers) <= 2, f"Too many full fits in {task}/{stage}")
+def ranked_nominees(banks):
+    ranked, scores = [], {}
+    for bank in banks:
+        scores.update(bank["scores"])
+        acceptable = rank_specs(bank["specs"], bank["scores"], distinct_members=True)
+        ranked = rank_specs(ranked + acceptable, scores, distinct_members=True)
+    return ranked[:2]
+
+
+def confirmed_winner(legacy, run, task, data, protocol, limits, banks, stage, nominees):
+    ledgers = {path.parent.name: path for path in (run / task / "intrinsic" / stage).glob("*/search.json")}
+    require(set(ledgers) == {spec["id"] for spec in nominees}, f"Full fits differ from the shortlist for {task}/{stage}")
     outcomes = []
-    for ledger in ledgers:
+    for proposal in nominees:
+        ledger = ledgers[proposal["id"]]
         state = legacy.common.read(ledger)
-        require(state["complete"], f"Unfinished intrinsic search in {ledger}")
-        label = f"confirm-{stage}-{state['proposal']['id']}"
-        bank = banks[label]
+        require(state["complete"] and state["proposal"] == proposal, f"Unfinished or incorrect full fit in {ledger}")
+        fit_label = f"fit-{stage}-{proposal['id']}"
+
+        def spec_for(row):
+            return make_spec(proposal["members"], proposal["input"], row["unit"], stage)
+
+        point_ids = [spec_for(row)["id"] for row in state["points"]]
+        observed = {}
+        for bank in banks.get(fit_label, []):
+            require(set(observed).isdisjoint(bank["scores"]), f"A circuit was evaluated twice in {ledger}")
+            observed.update({key: measured(score) for key, score in bank["scores"].items()})
+        require(len(point_ids) == len(observed) and set(point_ids) == set(observed),
+                f"Ledger trials differ from full native evaluations in {ledger}")
+        for row, key in zip(state["points"], point_ids, strict=True):
+            require(row["key"] == intrinsic.digest(row["unit"]) and row["measurement"] == observed[key]
+                    and row["status"] == ("measured" if observed[key] is not None else "infeasible"),
+                    f"Trial measurement differs from certified scores in {ledger}")
+        measured_points = (row for row in state["points"] if row["measurement"] is not None)
+        finalists = sorted(measured_points, key=lambda row: (*intrinsic.objective_key(row["measurement"]), row["key"]))
+        label = f"confirm-{stage}-{proposal['id']}"
+        bank, = banks[label]
+        require(bank["specs"] == [spec_for(row) for row in finalists[:3]],
+                f"Final seeds did not replay the top measured settings in {ledger}")
         scores, _ = replay_bank(legacy, run, task, data, protocol, limits, bank, label)
         ranked = rank_specs(bank["specs"], scores)
         winner = dict(spec=ranked[0], score=scores[ranked[0]["id"]]) if ranked else None
@@ -103,6 +133,23 @@ def expected_final_specs(visual, guided):
     return named
 
 
+def verify_paired_support(contrast, before, after):
+    score = contrast["score"]
+    prior, current = (score["arms"][name] for name in (before, after))
+    complete = all(not report_data["missing_cells"] for arm in (prior, current)
+                   for report_data in arm["reports"].values())
+    objective_delta = current["objective"] - prior["objective"] if complete else None
+    require(contrast["matched_report_support"] is True and contrast["shared_report_support_complete"] is complete
+            and contrast["status"] == ("complete" if complete else "insufficient_shared_report_support")
+            and contrast["objective_delta"] == objective_delta, f"Incorrect paired support for {after} versus {before}")
+    for endpoint in report.OBJECTIVES:
+        a, b = prior["errors"][endpoint], current["errors"][endpoint]
+        observable = complete or endpoint in ("choice_jsd", "accuracy_mae")
+        expected = b - a if observable and a is not None and b is not None else None
+        require(contrast["raw_error_deltas"][endpoint] == expected,
+                f"Incorrect pairwise {endpoint} delta for {after} versus {before}")
+
+
 def verify_final(legacy, run, task, data, certified):
     folder = run / task
     comparison = legacy.common.read(folder / "comparison.json")
@@ -111,6 +158,7 @@ def verify_final(legacy, run, task, data, certified):
     require(data.identity == protocol["data"] and comparison["source"] == protocol
             and comparison["roles"] == protocol["roles"] == ROLE_MANIFEST
             and comparison["final_comparison_native_seeds"] == protocol["full_seeds"] == list(FINAL_SEEDS)
+            and comparison["schema"] == "selective_conv3_wang_final_task_v1"
             and comparison["task"] == task and comparison["evaluation"] == "descriptive"
             and comparison["independent_generalization"] is False, f"Invalid final provenance for {task}")
     ids = list(range(len(data.rows)))
@@ -118,28 +166,30 @@ def verify_final(legacy, run, task, data, certified):
             f"Human normalization or behavioral guard limits differ for {task}")
     banks = {}
     for entry in certified:
-        if entry["task"] != task or not (entry["label"].startswith("confirm-") or entry["label"] == "final-comparison"):
-            continue
-        require(entry["label"] not in banks, f"Multiple completed native banks for {task}/{entry['label']}")
-        banks[entry["label"]] = legacy.common.read(folder / "banks" / f"{entry['bank']}.json")
-    visual = confirmed_winner(legacy, run, task, data, protocol, limits, banks, "round-one")
+        if entry["task"] == task:
+            banks.setdefault(entry["label"], []).append(legacy.common.read(folder / "banks" / f"{entry['bank']}.json"))
+    visual_smokes = [bank for label in ("visual-initial", "visual-refinement") for bank in banks[label]]
+    require(len(visual_smokes) == 2, f"Unexpected visual smoke sequence for {task}")
+    visual_nominees = ranked_nominees(visual_smokes)
+    visual = confirmed_winner(legacy, run, task, data, protocol, limits, banks, "round-one", visual_nominees)
     gate = round_one_gate(visual)
     require(gate == legacy.common.read(folder / "round_one_gate.json"), f"Invalid round-one route for {task}")
-    guided_banks = {entry["label"] for entry in certified
-                    if entry["task"] == task and entry["label"].startswith("guided-size-")}
+    guided_banks = {label for label in banks if label.startswith("guided-size-")}
+    guided = None
     if gate["sufficient"]:
         require(not guided_banks and not (folder / "intrinsic" / "round-two").exists(),
                 f"Unexpected guided fitting after passing round one for {task}")
     else:
         largest = max(protocol["visual_train"]["eligible"])
-        sizes = (1 << power for power in range(4, max(4, (largest - 1).bit_length()) + 1))
-        require(guided_banks == {f"guided-size-{size}" for size in sizes},
+        sizes = [1 << power for power in range(4, max(4, (largest - 1).bit_length()) + 1)]
+        guided_labels = [f"guided-size-{size}" for size in sizes]
+        require(guided_banks == set(guided_labels) and all(len(banks[label]) == 1 for label in guided_labels),
                 f"Guided banks do not cover all eligible power-of-two expansions for {task}")
-    guided = None if gate["sufficient"] else confirmed_winner(legacy, run, task, data, protocol, limits, banks,
-                                                              "round-two")
+        guided = confirmed_winner(legacy, run, task, data, protocol, limits, banks, "round-two",
+                                  ranked_nominees([banks[label][0] for label in guided_labels]))
     require(comparison["selection"] == {"round_one": visual, "round_two": guided},
             f"Final selection differs from the confirmed fits for {task}")
-    bank = banks["final-comparison"]
+    bank, = banks["final-comparison"]
     specs = expected_final_specs(visual, guided)
     require(list(specs.values()) == bank["specs"], f"Final native bank has unexpected design arms for {task}")
     scores, paths = replay_bank(legacy, run, task, data, protocol, limits, bank, "final-comparison")
@@ -150,6 +200,7 @@ def verify_final(legacy, run, task, data, certified):
             and comparison["round_one_gate"] == dict(gate, replay_sufficient=replay),
             f"Final report confuses the routing gate and final replay for {task}")
     historical = "t11" if task == "3class" else "W0"
+    require(set(comparison["settings"]) == set(specs), f"Final settings do not cover the native arms for {task}")
     for name, spec in specs.items():
         strength, gain, sigma = spec["input"]
         fixed = spec.get("historical_circuit") or spec.get("historical_input")
@@ -175,6 +226,7 @@ def verify_final(legacy, run, task, data, certified):
         if before in named_paths and after in named_paths:
             actual[name] = report.compare_paired(task, data.rows, data.human, named_paths, before, after,
                                                  protocol["observer_images"], ids, limits)
+            verify_paired_support(actual[name], before, after)
     require(actual == comparison["comparisons"], f"Final paired contrasts differ from native replay for {task}")
     return dict(task=task, verified_arms=len(scores), verified_paired_contrasts=len(actual), round_one_gate=gate,
                 evaluation="descriptive", comparison_sha256=legacy.common.digest(folder / "comparison.json"))
