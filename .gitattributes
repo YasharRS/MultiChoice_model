@@ -1635,3 +1635,13 @@ research/HUMAN_FIT_GOAL_20261113_v47* -text whitespace=blank-at-eol,-blank-at-eo
 tools/*goal48*.py -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 research/GOAL48*.json -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
 research/HUMAN_FIT_GOAL_20261113_v48* -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve the source bytes used by the selective Conv3-to-Wang receipts.
+behavioral/research/selective_conv3_pools.py -text
+behavioral/research/selective_wang_*.py -text
+tools/audit_selective_wang_final_results.py -text
+tools/fit_selective_conv3_wang.py -text
+tools/run_selective_wang_protocol.py -text
+tools/selective_train_first_events.py -text
+tools/selective_wang_smoke_qualification.py -text
+tools/watch_selective_train_first_events.py -text
