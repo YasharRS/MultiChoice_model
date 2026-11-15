@@ -2,6 +2,17 @@
 
 Private Kaggle notebook: https://www.kaggle.com/code/yasharrs/snn-to-wang-weights-pca-and-neural-decisions
 
+The canonical notebook in this branch matches the verified Kaggle version 5.
+The final section uses individual R-STDP Conv3 sites ranked on visual TRAIN and compares
+the original 3,600-site class pool with all 90,000 sites. It sweeps powers of two
+and reports how well first-spike counts separate the target class from its
+hardest rival on visual TEST. Run the section to regenerate the nine-page PDF
+and the interactive first-spike explorer from the saved aggregate data.
+The [size sweep record](../research/CONV3_RSTDP_SIZE_SWEEP_20261115.json) pins
+the checkpoints, notebook revision, and ordered sites at each observed peak.
+Sizes that peak on these TEST views are exploratory. Performance on new images
+can be assessed after choosing sizes on a separate validation split.
+
 This read-only notebook explains the protected reviewed model identities using
 saved outputs. It performs no training, fitting, new SNN extraction, or Wang simulation.
 It includes exact Conv1–3 weights and channel inspection; clean-TRAIN-fitted image
@@ -31,7 +42,7 @@ Its source archive SHA256 is
 `66c54fd6083215574946f8fc2372fe325d4ca61dc3c5a388ea191090a39c7b45`.
 Kaggle expands the ZIP; every extracted payload is checked against its inventory.
 
-Builder: `tools/build_snn_wang_explorer.py`; readable cells:
+Original capsule and base notebook builder: `tools/build_snn_wang_explorer.py`; readable base cells:
 `tools/snn_wang_explorer_notebook.py`; independent dense evidence replay and complete
 local execution: `tools/verify_snn_wang_explorer.py`; isolated private publisher:
 `tools/publish_snn_wang_explorer.py`.
