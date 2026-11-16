@@ -33,14 +33,19 @@ def logical(path):
     return Path(value)
 
 
-def candidates(workspace,minimum_bytes,include_frozen_inputs=False):
+def candidates(workspace,minimum_bytes,include_frozen_inputs=False,inventory_paths=()):
     groups=defaultdict(set);inventories=[]
-    for inventory_io in _io_path(workspace).glob('**/artifact_inventory/*.json'):
+    selected=tuple(logical(path) for path in inventory_paths)
+    if len(set(selected))!=len(selected) or any(p.parent.name!='artifact_inventory'
+            or not p.is_relative_to(workspace) or p.suffix!='.json' for p in selected):
+        raise ValueError('Use distinct exact inventory files inside the explicit workspace')
+    for inventory_io in selected or _io_path(workspace).glob('**/artifact_inventory/*.json'):
         try:
             inventory=logical(inventory_io)
             data=json.loads(_io_path(inventory).read_text(encoding='utf-8-sig'))
             if (data.get('schema')!='vision_artifact_inventory_v1' or data.get('status')!='backed_up'
-                    or not data.get('backup_complete') or data.get('session_status') not in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED')):continue
+                    or not data.get('backup_complete') or data.get('session_status') not in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED')
+                    or (selected and data.get('listing_stale') is not False)):continue
             allowed=logical(inventory.parent.parent/'artifact_backups')
             if not allowed.is_relative_to(workspace):continue
             inventories.append(dict(path=str(inventory.resolve()),sha256=digest(inventory)))
@@ -68,6 +73,8 @@ def candidates(workspace,minimum_bytes,include_frozen_inputs=False):
                             or any(c not in '0123456789abcdef' for c in value)):continue
                     groups[value,size].add(p)
         except (OSError,ValueError,KeyError,TypeError):continue
+    if selected and len(inventories)!=len(selected):
+        raise ValueError('All explicitly selected inventories must be complete exact backups')
     return groups,inventories
 
 
@@ -97,12 +104,14 @@ def include_array_caches(workspace,roots,groups,minimum_bytes):
     return records
 
 
-def consolidate(workspace,output,*,apply=False,minimum_bytes=1024*1024,target_free_bytes=3*1024**3,array_cache_roots=(),include_frozen_inputs=False):
+def consolidate(workspace,output,*,apply=False,minimum_bytes=1024*1024,target_free_bytes=3*1024**3,
+                array_cache_roots=(),include_frozen_inputs=False,inventory_paths=()):
     workspace,output=logical(workspace),logical(output)
     if not _io_path(workspace).is_dir() or not output.is_relative_to(workspace):raise ValueError('Explicit workspace and an in-workspace receipt required')
     if _io_path(output).exists():raise FileExistsError('Keep each storage-preservation receipt')
     if minimum_bytes<1:raise ValueError('Positive minimum size required')
-    before=shutil.disk_usage(_io_path(workspace)).free;groups,inventories=candidates(workspace,minimum_bytes,include_frozen_inputs)
+    before=shutil.disk_usage(_io_path(workspace)).free
+    groups,inventories=candidates(workspace,minimum_bytes,include_frozen_inputs,inventory_paths)
     caches=include_array_caches(workspace,array_cache_roots,groups,minimum_bytes)
     records=[];potential=0;changed=0;verified={}
     ordered=sorted(groups.items(),key=lambda row:row[0][1]*(len(row[1])-1),reverse=True)
@@ -152,5 +161,6 @@ if __name__=='__main__':
     p.add_argument('--apply',action='store_true');p.add_argument('--minimum-bytes',type=int,default=1024*1024);p.add_argument('--target-free-bytes',type=int,default=3*1024**3)
     p.add_argument('--array-cache-root',type=Path,action='append',default=[],help='Explicit old, quiescent linear-probe input cache; never a working model')
     p.add_argument('--include-frozen-inputs',action='store_true',help='Opt in to SHA-verified, immutable input checkpoints in terminal backup inventories')
-    a=p.parse_args();r=consolidate(a.workspace,a.output,apply=a.apply,minimum_bytes=a.minimum_bytes,target_free_bytes=a.target_free_bytes,array_cache_roots=a.array_cache_root,include_frozen_inputs=a.include_frozen_inputs)
+    p.add_argument('--inventory',type=Path,action='append',default=[],help='Limit to explicitly named completed exact-version inventories')
+    a=p.parse_args();r=consolidate(a.workspace,a.output,apply=a.apply,minimum_bytes=a.minimum_bytes,target_free_bytes=a.target_free_bytes,array_cache_roots=a.array_cache_root,include_frozen_inputs=a.include_frozen_inputs,inventory_paths=a.inventory)
     print(json.dumps({n:r[n] for n in ('mode','replaced_logical_files','proposed_logical_duplicate_bytes','free_bytes_before','free_bytes_after','logical_paths_removed','unique_payloads_removed')}))

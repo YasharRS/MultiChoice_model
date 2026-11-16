@@ -10,7 +10,8 @@ def inventory(work,job,payload,recorded=None,outside=None):
     file=outside or folder/'data.bin';_io_path(file).write_bytes(payload)
     inv=root/'artifact_inventory/job.json';_io_path(inv.parent).mkdir()
     sha=hashlib.sha256(payload if recorded is None else recorded).hexdigest()
-    _io_path(inv).write_text(json.dumps(dict(schema='vision_artifact_inventory_v1',status='backed_up',backup_complete=True,session_status='COMPLETE',
+    _io_path(inv).write_text(json.dumps(dict(schema='vision_artifact_inventory_v1',status='backed_up',backup_complete=True,
+        session_status='COMPLETE',listing_stale=False,
         files=[dict(local_path=str(file),backup_status='verified',downloaded_bytes=len(payload),sha256=sha)])))
     return file
 
@@ -30,6 +31,18 @@ def test_changed_or_outside_bytes_are_never_consolidated(tmp_path):
     r=consolidate(work,work/'receipt.json',apply=True,minimum_bytes=1,target_free_bytes=10**20)
     assert r['replaced_logical_files']==0 and bad.read_bytes()==b'bad_ data'
     assert not os.path.samefile(a,outside)
+
+
+def test_explicit_inventory_scope_leaves_unlisted_backups_untouched(tmp_path):
+    work=tmp_path/'work';work.mkdir();a=inventory(work,'a',b'identical');b=inventory(work,'b',b'identical')
+    other=inventory(work,'unlisted',b'identical')
+    chosen=[work/job/'artifact_inventory/job.json' for job in ('a','b')]
+    report=consolidate(work,work/'receipt.json',apply=True,minimum_bytes=1,target_free_bytes=10**20,
+                       inventory_paths=chosen)
+    assert report['replaced_logical_files']==1 and os.path.samefile(a,b)
+    assert not os.path.samefile(a,other)
+    with pytest.raises(ValueError,match='complete exact backups'):
+        consolidate(work,work/'missing.json',inventory_paths=[work/'c/artifact_inventory/job.json'])
 
 
 def test_deep_windows_backup_paths_keep_both_payloads(tmp_path):
