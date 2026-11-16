@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import math
+from pathlib import Path
 
 
 STAGE = "هدف ۵۰ · برازش پارامترهای ونگ با BoTorch"
@@ -52,13 +53,104 @@ def backup_progress(folder, task, pin, work, now):
     return downloaded, total, data.get('backup_complete') is True and downloaded == total
 
 
+def matches_path(value, path):
+    if not isinstance(value, str):
+        return False
+    try:
+        return Path(value).resolve() == path.resolve()
+    except (OSError, ValueError, RuntimeError):
+        return False
+
+
+def bound_receipt(receipt, path, work, *, byte_limit=1024 * 1024):
+    if not isinstance(receipt, dict) or not matches_path(receipt.get("path"), path):
+        return {}
+    content, _, actual = snapshot(path, work, byte_limit=byte_limit)
+    return content if actual and receipt.get("sha256") == actual else {}
+
+
+def active_finalizers(active, manifest_path, digest, work):
+    if active is None:
+        return []
+    matches = []
+    for path in (work / RUN).glob("hosted_review_*/status.json"):
+        report, stamp, _ = snapshot(path, work)
+        inputs = report.get("inputs", {})
+        handoff = inputs.get("handoff", {}) if isinstance(inputs, dict) else {}
+        if (report.get("schema") == "continuous_wang_hosted_snapshot_finalizer_v1"
+                and isinstance(handoff, dict) and handoff.get("sha256") == digest
+                and matches_path(handoff.get("path"), manifest_path)
+                and matches_path(inputs.get("child_watch"), active)
+                and isinstance(report.get("tasks"), dict)):
+            matches.append((path.parent, stamp, report))
+    return sorted(matches, key=lambda row: row[1], reverse=True)
+
+
+def finalizer_task(matches, active, task, pin, manifest, work):
+    if not matches or not pin:
+        return None
+    pin_path = active / task / "exact_saved_run.json"
+    exact, _, pin_digest = snapshot(pin_path, work)
+    if not pin_digest or exact != pin:
+        return None
+    phase = None
+    for folder, stamp, report in matches:
+        inputs = report["inputs"]
+        if (type(inputs.get("version")) is not int or inputs["version"] != pin["version"]
+                or inputs["handoff"] != pin["handoff"]):
+            continue
+        row = report["tasks"].get(task)
+        if not isinstance(row, dict):
+            continue
+        if row.get("status") == "replaying_native_evidence":
+            phase = phase or ("replaying", stamp, [])
+        elif row.get("status") == "requires_review":
+            phase = phase or ("requires_review", stamp, [])
+        if row.get("status") != "independently_verified":
+            continue
+        proof = bound_receipt(row.get("independent"), folder / task / "review.json", work,
+                              byte_limit=16 * 1024 * 1024)
+        extension = bound_receipt(row.get("continuation"), folder / task / "save_extension.json", work)
+        targets = [entry for entry in manifest["tasks"] if isinstance(entry, dict) and entry.get("task") == task]
+        capsule = targets[0].get("input_capsule") if len(targets) == 1 else None
+        objective = manifest.get("objective")
+        child = extension.get("child_exact", {})
+        if (proof.get("schema") != "continuous_wang_hosted_independent_review_v1"
+                or proof.get("task") != task or proof.get("kaggle_ref") != pin["ref"]
+                or type(proof.get("kaggle_version")) is not int or proof["kaggle_version"] != pin["version"]
+                or proof.get("whole_version_preserved") is not True
+                or not isinstance(capsule, dict) or not capsule.get("sha256") or proof.get("input_capsule") != capsule
+                or proof.get("package_sha256") != capsule["sha256"] or not isinstance(objective, dict)
+                or not objective.get("sha256") or proof.get("local_objective_registration") != objective
+                or proof.get("objective") != objective["sha256"]
+                or extension.get("schema") != "continuous_wang_save_snapshot_extension_v1"
+                or extension.get("status") != "verified_append_only_optimizer_and_native_evidence"
+                or extension.get("task") != task or extension.get("ref") != pin["ref"]
+                or type(extension.get("child_version")) is not int or extension["child_version"] != pin["version"]
+                or extension.get("child_review") != row.get("independent")
+                or not isinstance(child, dict) or child.get("sha256") != pin_digest
+                or not matches_path(child.get("path"), pin_path)):
+            continue
+        records = proof.get("measured_reports")
+        if not isinstance(records, list):
+            continue
+        costs = [entry["J"] for entry in records if isinstance(entry, dict) and entry.get("repeat_ids") == [0]
+                 and entry.get("status") == "scored" and entry.get("complete_coverage") is True
+                 and entry.get("actual_native_objective") is True and type(entry.get("J")) in (int, float)
+                 and math.isfinite(entry["J"])]
+        return "verified", stamp, costs
+    return phase
+
+
 def hosted_rows(root, work, now):
     registration, _, _ = snapshot(root / "research" / "CONTINUOUS_WANG_HOSTED_HANDOFF_20261116.json", root)
     if registration.get("schema") != "continuous_wang_hosted_handoff_registration_v1":
         return []
     handoff = registration.get("handoff", {})
-    manifest, prepared_at, actual = snapshot(work / handoff.get("path_relative_to_work", ""), work)
-    if not actual or actual != handoff.get("sha256") or not manifest.get("tasks"):
+    manifest_path = work / handoff.get("path_relative_to_work", "")
+    manifest, prepared_at, actual = snapshot(manifest_path, work)
+    if (not actual or actual != handoff.get("sha256") or not isinstance(manifest.get("tasks"), list)
+            or not manifest["tasks"]):
         return []
     watcher, observed_at, active_folder = {}, None, None
     for folder in sorted((work / RUN).glob("hosted_watch_[0-9][0-9]"), reverse=True):
@@ -71,6 +163,7 @@ def hosted_rows(root, work, now):
             active_folder = folder
             break
     observations = watcher.get("tasks", {})
+    finalizers = active_finalizers(active_folder, manifest_path, actual, work)
     reviewed_tasks = {}
     for path in (root / "research").glob("CONTINUOUS_WANG_HOSTED_V*_REVIEW_*.json"):
         review, _, _ = snapshot(path, root)
@@ -116,9 +209,22 @@ def hosted_rows(root, work, now):
             downloaded, total, complete = backup
             backup_label = "پشتیبان کامل" if complete else "دریافت فایل‌ها"
             phase += f" · نسخهٔ {pin['version']} {backup_label} {downloaded}/{total}"
+        audit = finalizer_task(finalizers, active_folder, task, pin, manifest, work)
+        if audit and audit[0] == "replaying":
+            phase = f"نسخهٔ {pin['version']} · بازپخش شواهد برای بازبینی مستقل"
+            if backup is not None and backup[2]:
+                phase += f" · پشتیبان کامل {backup[0]}/{backup[1]}"
+        elif audit and audit[0] == "requires_review":
+            phase = f"نسخهٔ {pin['version']} · تأیید مستقل به بررسی نیاز دارد"
         previous = reviewed_tasks.get(task, {})
         tracked_ref = pin.get('ref') or observation.get("ref") or observation.get("requested_ref")
-        if tracked_ref and previous.get("ref") == tracked_ref:
+        if audit and audit[0] == "verified":
+            phase = f"نسخهٔ {pin['version']} بازبینی مستقل شد"
+            if backup is not None and backup[2]:
+                phase += f" · پشتیبان کامل {backup[0]}/{backup[1]}"
+            if audit[2]:
+                phase += f" · بهترین هزینهٔ تک‌تکراری {min(audit[2]):.4f}"
+        elif tracked_ref and previous.get("ref") == tracked_ref:
             is_current_review = state == "COMPLETE" and previous.get("version") == observation.get("version")
             if is_current_review:
                 phase = (f"نسخهٔ {previous['version']} بازبینی مستقل شد"
@@ -130,12 +236,13 @@ def hosted_rows(root, work, now):
                     phase += f" · بهترین هزینهٔ تک‌تکراری {min(costs):.4f}"
                 else:
                     phase += f" · نسخهٔ {previous['version']} بازبینی شد، بهترین هزینهٔ تک‌تکراری {min(costs):.4f}"
-        stamp = observed_at or prepared_at
-        if stamp and observed_at and (now - stamp).total_seconds() > 180:
+        stamp = audit[1] if audit else observed_at or prepared_at
+        if stamp and (audit or observed_at) and (now - stamp).total_seconds() > 180:
             phase += " · آخرین وضعیت ذخیره‌شده"
         rows.append(dict(task=task, title=title + " · " + account, stage=phase,
-                         status="running" if state == "RUNNING" and fresh_observation else "pending",
-                         measured_at=stamp.isoformat() if stamp else None, attempts_complete=len(measured)))
+                         status="running" if not audit and state == "RUNNING" and fresh_observation else "pending",
+                         measured_at=stamp.isoformat() if stamp else None,
+                         attempts_complete=len(audit[2]) if audit and audit[0] == "verified" else len(measured)))
     return rows
 
 

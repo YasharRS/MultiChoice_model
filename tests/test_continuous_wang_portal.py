@@ -2,6 +2,8 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 
+import pytest
+
 from tools.continuous_wang_portal import local_fit_rows
 
 
@@ -114,3 +116,103 @@ def test_hosted_ready_card_changes_only_with_bound_exact_observation(tmp_path):
     t11, _ = local_fit_rows(root, datetime.now(timezone.utc))
     assert 'نسخهٔ 3 بازبینی مستقل شد' in t11['stage'] and '1.0900' in t11['stage']
     assert 'نسخهٔ 2 بازبینی شد' not in t11['stage']
+
+
+def write_receipt(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    content = json.dumps(value).encode()
+    path.write_bytes(content)
+    return dict(path=str(path.resolve()), sha256=sha256(content).hexdigest())
+
+
+@pytest.fixture
+def hosted_finalizer(tmp_path):
+    root, work = tmp_path / "repo", tmp_path / "work"
+    run = work / "continuous_wang_20261116_v50"
+    watcher = run / "hosted_watch_05"
+    folder = run / "hosted_review_v4_01"
+    capsule = {"path": str(work / "source.bin"), "sha256": "a" * 64}
+    objective = {"path": str(work / "objective.json"), "sha256": "b" * 64}
+    handoff = write_receipt(run / "handoff.json", dict(
+        objective=objective, tasks=[dict(task="3class", input_capsule=capsule), dict(task="4class")]))
+    write_receipt(root / "research" / "CONTINUOUS_WANG_HOSTED_HANDOFF_20261116.json",
+        dict(schema="continuous_wang_hosted_handoff_registration_v1",
+             handoff=dict(path_relative_to_work=str((run / "handoff.json").relative_to(work)),
+                          sha256=handoff["sha256"])))
+    ref, task = "yasharrs/t11-private", "3class"
+    pin = write_receipt(watcher / task / "exact_saved_run.json",
+        dict(task=task, ref=ref, version=4, owner="yasharrs", private_gpu=True, handoff=handoff))
+    write_receipt(watcher / "status.json", dict(schema="continuous_wang_hosted_watch_v1", handoff=handoff,
+        tasks={task: dict(ref=ref, owner="yasharrs", version=4, status="COMPLETE")}))
+    proof = dict(schema="continuous_wang_hosted_independent_review_v1", task=task, kaggle_ref=ref, kaggle_version=4,
+                 input_capsule=capsule, package_sha256=capsule["sha256"],
+                 local_objective_registration=objective, objective=objective["sha256"],
+                 whole_version_preserved=True,
+                 measured_reports=[
+                     dict(repeat_ids=[0], J=1.105, status="scored", actual_native_objective=True, complete_coverage=True),
+                     dict(repeat_ids=[0], J=.5, status="native_control_ineligible", actual_native_objective=False,
+                          complete_coverage=False),
+                     dict(repeat_ids=[0, 1, 2], J=.6, status="scored", actual_native_objective=True, complete_coverage=True),
+                 ])
+    independent = write_receipt(folder / task / "review.json", proof)
+    extension = write_receipt(folder / task / "save_extension.json", dict(
+        schema="continuous_wang_save_snapshot_extension_v1", status="verified_append_only_optimizer_and_native_evidence",
+        task=task, ref=ref, child_version=4, child_review=independent, child_exact=pin))
+    status = dict(schema="continuous_wang_hosted_snapshot_finalizer_v1",
+                  inputs=dict(handoff=handoff, child_watch=str(watcher), version=4),
+                  tasks={task: dict(status="independently_verified", independent=independent, continuation=extension)})
+    return root, folder / "status.json", status, proof
+
+
+def test_active_hosted_finalizer_replays_and_verifies_exact_task(hosted_finalizer):
+    root, path, status, _ = hosted_finalizer
+    task = status["tasks"]["3class"]
+    verified = dict(task)
+    task["status"] = "replaying_native_evidence"
+    write_receipt(path, status)
+    t11, w0 = local_fit_rows(root, datetime.now(timezone.utc))
+    assert "نسخهٔ 4 · بازپخش شواهد برای بازبینی مستقل" in t11["stage"]
+    assert "بازپخش شواهد" not in w0["stage"]
+    assert t11["status"] == "pending"
+    task["status"] = "requires_review"
+    write_receipt(path, status)
+    t11, _ = local_fit_rows(root, datetime.now(timezone.utc))
+    assert "تأیید مستقل به بررسی نیاز دارد" in t11["stage"]
+    assert "بازپخش شواهد" not in t11["stage"]
+    status["tasks"]["3class"] = verified
+    write_receipt(path, status)
+    t11, w0 = local_fit_rows(root, datetime.now(timezone.utc))
+    assert "نسخهٔ 4 بازبینی مستقل شد" in t11["stage"]
+    assert "بهترین هزینهٔ تک‌تکراری 1.1050" in t11["stage"]
+    assert "بازبینی مستقل شد" not in w0["stage"]
+    assert t11["status"] == "pending" and t11["attempts_complete"] == 1
+
+
+@pytest.mark.parametrize("mismatch", ["receipt_digest", "pin_digest", "handoff", "child_watch", "version", "review_ref"])
+def test_hosted_finalizer_ignores_unbound_or_foreign_evidence(hosted_finalizer, mismatch):
+    root, path, status, proof = hosted_finalizer
+    task = status["tasks"]["3class"]
+    if mismatch == "receipt_digest":
+        task["independent"]["sha256"] = "0" * 64
+    elif mismatch == "pin_digest":
+        attached = path.parent / "3class" / "save_extension.json"
+        extension = json.loads(attached.read_bytes())
+        extension["child_exact"]["sha256"] = "0" * 64
+        task["continuation"] = write_receipt(attached, extension)
+    elif mismatch == "handoff":
+        status["inputs"]["handoff"]["sha256"] = "0" * 64
+    elif mismatch == "child_watch":
+        status["inputs"]["child_watch"] = str(root / "hosted_watch_05")
+    elif mismatch == "version":
+        status["inputs"]["version"] = 3
+    else:
+        proof["kaggle_ref"] = "other/foreign"
+        task["independent"] = write_receipt(path.parent / "3class" / "review.json", proof)
+        attached = path.parent / "3class" / "save_extension.json"
+        extension = json.loads(attached.read_bytes())
+        extension["child_review"] = task["independent"]
+        task["continuation"] = write_receipt(attached, extension)
+    write_receipt(path, status)
+    t11, _ = local_fit_rows(root, datetime.now(timezone.utc))
+    assert "بازبینی مستقل شد" not in t11["stage"]
+    assert "1.1050" not in t11["stage"]
