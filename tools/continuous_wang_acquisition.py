@@ -95,7 +95,7 @@ def acquisition(train_x, train_y, pool, pending, seed, diagnostics):
     return np.log(np.maximum(values, np.finfo(float).tiny)), "expected_normalized_violation_improvement"
 
 
-def propose(history_path, task, accounts, output, *, iteration, trust_half_width=None):
+def propose(history_path, task, accounts, output, *, iteration, trust_half_width=None, nominal_anchor=None):
     """Use a verified snapshot of completed and pending work to issue exact R1 requests."""
     history = bind(history_path)
     document = checked(history)
@@ -178,12 +178,35 @@ def propose(history_path, task, accounts, output, *, iteration, trust_half_width
     blocked = np.asarray([current, *(x for x in in_slice if x is not None), *pending, *reserved, *nominal_slice])
     seed = 20261116 + 1000 * int(task[0]) + iteration
     region = current
-    if trust_half_width is not None and measured:
+    anchor_proof = None
+    if nominal_anchor is not None:
+        anchor_rows = [row for row in state.get("nominal_observations", [])
+                       if row["parameters"] == nominal_anchor and row["passed"] is True]
+        region = point(nominal_anchor)
+        require(len(anchor_rows) == 1 and region is not None and trust_half_width is not None
+                and 0 < trust_half_width < 1, "A bounded local search requires a verified native-control pass")
+        anchor_proof = anchor_rows[0]["receipt"]
+        checked(anchor_proof)
+    elif trust_half_width is not None and measured:
         violations = np.maximum(np.asarray(outcomes)[:, 1:], 0).max(axis=1)
         eligible = [i for i, x in enumerate(in_slice) if x is not None]
         if eligible:
             region = in_slice[min(eligible, key=lambda i: violations[i])]
     pool = proposal_pool(len(bounds), seed, region, blocked, False, trust_half_width)
+    support = None
+    if anchor_proof is not None:
+        local_nominal = [(x, row["passed"]) for row in state["nominal_observations"]
+                         if (x := point(row["parameters"])) is not None]
+        known = np.asarray([x for x, _ in local_nominal])
+        passed = np.asarray([result for _, result in local_nominal], dtype=bool)
+        require(passed.any() and (~passed).any(), "A local feasibility comparison needs both control outcomes")
+        distances = np.linalg.norm(pool[:, None, :] - known[None, :, :], axis=-1)
+        near_pass = distances[:, passed].min(axis=1)
+        near_failure = distances[:, ~passed].min(axis=1)
+        keep = near_pass < near_failure
+        support = dict(anchor=nominal_anchor, anchor_receipt=anchor_proof,
+                       pool_size=len(pool), retained=len(pool[keep]), selected_distances=[])
+        pool = pool[keep]
     diagnostics, requests, methods = [], [], []
     nominal_X, passes = np.asarray(list(nominal), dtype=float), list(nominal.values())
     for slot, account in enumerate(accounts, start=1):
@@ -208,6 +231,10 @@ def propose(history_path, task, accounts, output, *, iteration, trust_half_width
             distance = np.min(np.linalg.norm(pool[:, None, :] - np.asarray(pending)[None, :, :], axis=-1), axis=1)
             values += np.log(-np.expm1(-.5 * (distance / .15) ** 2))
         selected = pool[int(np.argmax(values + np.log(np.clip(nominal_p, 1e-12, 1))))]
+        if support is not None:
+            d = np.linalg.norm(known - selected, axis=1)
+            support["selected_distances"].append(dict(anchor=float(np.linalg.norm(region - selected)),
+                nearest_pass=float(d[passed].min()), nearest_failure=float(d[~passed].min())))
         update = {key: float(low + x * (high - low)) for (key, (low, high)), x in zip(bounds.items(), selected)}
         parameters = replace(circuit(center), **update).to_dict()
         digest = hashlib.sha256(json.dumps(parameters, sort_keys=True).encode()).hexdigest()[:12]
@@ -226,5 +253,6 @@ def propose(history_path, task, accounts, output, *, iteration, trust_half_width
         seeded_nominal_passes=sum(passes), seeded_nominal_failures=len(passes) - sum(passes),
         actual_pending_count=len(pending_parameters), hosted_snapshot_R1_reservations=len(hosted_reservations),
         bounds=bounds, trust_half_width=trust_half_width,
+        nominal_local_support=support,
         fitted_surrogate_covariates=list(EXPANDED),
         pending_not_measurements=True)))

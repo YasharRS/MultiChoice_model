@@ -1,0 +1,77 @@
+{
+  "schema": "continuous_wang_post_v2_diagnostics_v1",
+  "t11": {
+    "audit": {
+      "path_relative_to_work": "continuous_wang_20261116_v50/post_v2_feedback_01/t11_nominal_geometry_01.json",
+      "sha256": "d824b6bfe05184249e7cb78ed77db497e5e325295cd1727c491dc5d3fe9b31ad"
+    },
+    "scopes": {
+      "native_control_attempts": 33,
+      "both_passed": 2,
+      "background_failed": 22,
+      "preferred_response_failed": 9,
+      "both_failed": 0
+    },
+    "earlier_evidence_only_nearest_label": {
+      "passes_kept": 1,
+      "passes_excluded": 1,
+      "failures_kept": 1,
+      "failures_excluded": 30
+    },
+    "three_repeat_anchor": {
+      "J": 1.173171810146284,
+      "matched_reference_J": 1.21994685936215,
+      "history_binding_sha256": "354142ce1a4683f541cb0da71cf382b41af9644168797afab2e7d68fdaae88de",
+      "worst_endpoint_margin_excess": 2.062512348552677
+    },
+    "untested_offline_proposals": {
+      "behavioral_center_local": {
+        "receipt": {
+          "path_relative_to_work": "continuous_wang_20261116_v50/post_v2_feedback_01/offline_proposal_3class.json",
+          "sha256": "d48670b2dfaac4fe8c6674c9383eefd3921f53d661aeee2e5b00a7a4ad61b764"
+        },
+        "prior_probability": 0.5720094479277122,
+        "nearest_passing_distance": 0.1976819666872521,
+        "nearest_failure_distance": 0.48067169764001333,
+        "trial_evaluated": false
+      },
+      "three_repeat_nominal_anchor_local": {
+        "receipt": {
+          "path_relative_to_work": "continuous_wang_20261116_v50/post_v2_feedback_01/offline_t11_nominal_anchored_proposal_01.json",
+          "sha256": "a356f5cee5813b45676c4a86b40e82550a9632988b135f8095f7206436ef2695"
+        },
+        "prior_probability": 0.41278162685659936,
+        "nearest_passing_distance": 0.25525143667276895,
+        "nearest_failure_distance": 0.29068948385792465,
+        "trial_evaluated": false
+      }
+    }
+  },
+  "W0": {
+    "audit": {
+      "path_relative_to_work": "continuous_wang_20261116_v50/w0_positive_temporal_mixing_01/report.json",
+      "sha256": "2d7aece0be91e3ee572dbf728a7f7d4be75395288f298ddfcf0af4b9fd66873f"
+    },
+    "method_registration": {
+      "path_relative_to_work": "continuous_wang_20261116_v50/w0_positive_temporal_mixing_01/registration.json",
+      "sha256": "9f2cb2288d40c62e4fdb42e462a439ee9b6b8cbc7e02031d31d6745ac0a99761"
+    },
+    "certificate_nodes": {
+      "path_relative_to_work": "continuous_wang_20261116_v50/w0_positive_temporal_mixing_01/certificates.npz",
+      "sha256": "3f8699736d341a71d2107dc050a7bc76fb7edcdb13a3152fd3f3eab5943ddad3"
+    },
+    "exact_ownTRAIN_images": 560,
+    "actual_same_image_R10_paths": 5600,
+    "original_human_wrong_choices_missing_from_native_R10": 1796,
+    "human_missing_choice_trials_by_strict_input_lead_certificate": {
+      "strict_lead_possible": 792,
+      "no_strict_lead_certified": 978,
+      "near_zero_unresolved": 26
+    },
+    "bound_scope": "choice-common nonnegative linear temporal mixing of the fixed 30 bins; oracle weights per image and rival",
+    "nonlinear_circuit_impossibility_established": false
+  },
+  "new_native_trials": 0,
+  "remote_submissions": 0,
+  "project_acceptance_reached": false
+}

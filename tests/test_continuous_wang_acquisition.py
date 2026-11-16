@@ -1,6 +1,12 @@
-import numpy as np
+from dataclasses import replace
 
+import numpy as np
+import pytest
+
+from decision.synaptic_precision import SynapticCircuit
+from tools import continuous_wang_acquisition as optimizer
 from tools.continuous_wang_acquisition import expected_violation_gain, measured_outputs, nominal_probabilities
+from tools.propose_final_wang_fit import INITIAL, SCHEMA, checked, coordinates, save
 
 
 def test_prioritizes_restoring_constraints_over_lower_joint_cost():
@@ -25,3 +31,29 @@ def test_finite_measurement_preserves_separate_margin_ratios():
     measured = measured_outputs(record)
     np.testing.assert_allclose(measured[:5], [-1.3, 3., .1, -.6, -.2])
     assert measured[7] > 0 and measured[-1] < 0
+
+
+def test_bounded_nominal_proposal_stays_on_the_observed_pass_side(tmp_path, monkeypatch):
+    center = SynapticCircuit()
+    anchor = replace(center, w_plus=1.75).to_dict()
+    failed = replace(center, w_plus=1.55).to_dict()
+    near_pass = replace(center, w_plus=1.81).to_dict()
+    near_failure = replace(center, w_plus=1.58).to_dict()
+    objective = save(tmp_path/'objective.json', {})
+    evidence = save(tmp_path/'control.json', {})
+    state = dict(incumbent_parameters=center.to_dict(), measurements=[], pending=[], nominal_observations=[
+        dict(parameters=anchor, passed=True, receipt=evidence),
+        dict(parameters=failed, passed=False, receipt=evidence),
+    ])
+    history = save(tmp_path/'history.json', dict(schema=SCHEMA, objective_registration=objective,
+                   tasks={'3class': state}))
+    pool = np.array([coordinates(p, center.to_dict(), INITIAL) for p in (near_failure, near_pass)])
+    monkeypatch.setattr(optimizer, 'proposal_pool', lambda *args: pool)
+    result = checked(optimizer.propose(history['path'], '3class', ['yasharrs'], tmp_path/'proposal.json',
+                     iteration=0, trust_half_width=.4, nominal_anchor=anchor))
+    np.testing.assert_allclose([result['requests'][0]['parameters'][p] for p in INITIAL],
+                               [near_pass[p] for p in INITIAL], rtol=0, atol=1e-12)
+    assert result['provenance']['nominal_local_support']['retained'] == 1
+    with pytest.raises(ValueError, match='verified native-control pass'):
+        optimizer.propose(history['path'], '3class', ['yasharrs'], tmp_path/'invalid.json',
+                          iteration=0, trust_half_width=.4, nominal_anchor=failed)
