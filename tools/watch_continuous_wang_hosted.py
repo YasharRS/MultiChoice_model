@@ -23,6 +23,7 @@ HANDOFF = 'continuous_wang_independent_notebooks_handoff_v1'
 OWNERS = {'3class': 'yasharrs', '4class': 'hmohammadi03'}
 REF = re.compile(r'([A-Za-z0-9_-]+)/([A-Za-z0-9_-]+)')
 GPU = re.compile(r'(\d+),\s*(?:Tesla T4|NVIDIA T4),\s*(\d+),\s*(\d+)')
+BELOW_MIN_VERSION = object()
 INVENTORY_KEYS = ('session_status', 'status', 'available_files', 'downloaded_files', 'downloaded_bytes',
                   'backup_complete', 'listing_stale')
 
@@ -70,11 +71,14 @@ def validate_handoff(path):
     return receipt, expected
 
 
-def parse_ref(value, owner, version=None):
+def parse_ref(value, owner, version=None, *, min_version=None):
     if version is not None:
         require(type(version) is int and version > 0, 'The saved version must be a positive ordinal')
+    if min_version is not None:
+        require(type(min_version) is int and min_version > 0 and version is None,
+                'A minimum saved version must be positive and cannot also select an exact ordinal')
     if value is None:
-        require(version is None, 'A saved version needs an exact notebook ref')
+        require(version is None and min_version is None, 'A saved version needs an explicit notebook ref')
         return None
     session = None
     if '://' in value:
@@ -95,7 +99,19 @@ def parse_ref(value, owner, version=None):
     match = REF.fullmatch(value)
     require(match is not None and match[1].casefold() == owner.casefold(),
             f'Only the assigned owner {owner} may supply this task')
-    return dict(ref=owner + '/' + match[2], version=version, session_link_id=session)
+    result = dict(ref=owner + '/' + match[2], version=version, session_link_id=session)
+    if min_version is not None:
+        require(session is None, 'A minimum version needs the notebook ref, without a session ID')
+        result['min_version'] = min_version
+    return result
+
+
+def matches_selection(ref, version, selection):
+    if selection is None:
+        return True
+    return (ref == selection['ref'] and selection['version'] in (None, version)
+            and (selection.get('min_version') is None or
+                 (type(version) is int and version >= selection['min_version'])))
 
 
 def parse_time(value):
@@ -114,12 +130,12 @@ def expected_job(task, ref):
 
 
 def exact_source(client, task, selection, fingerprint):
-    from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
-
     ref, version = selection['ref'], selection['version']
     if version is None:
         response = get_existing(client, expected_job(task, ref))
     else:
+        from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
+
         request = ApiGetKernelRequest()
         request.user_name, request.kernel_slug = ref.split('/')
         request.version_label = f'v{version}'
@@ -128,12 +144,15 @@ def exact_source(client, task, selection, fingerprint):
         return None
     meta = response.metadata
     normalize_kernel_ref(meta.ref, ref)
+    current = meta.current_version_number
+    minimum = selection.get('min_version')
+    if type(current) is int and minimum is not None and current < minimum:
+        return BELOW_MIN_VERSION
     if (meta.is_private is not True or meta.enable_gpu is not True or meta.enable_tpu is True
             or meta.machine_shape != 'NvidiaTeslaT4'
             or notebook_fingerprint(response.blob.source) != fingerprint):
         return None
-    current = meta.current_version_number
-    if type(current) is not int or current < 1 or version not in (None, current):
+    if type(current) is not int or current < 1 or not matches_selection(ref, current, selection):
         return None
     if selection['session_link_id'] and version is None and current != 1:
         raise ValueError('A link to a session on a notebook with several saved versions needs an explicit version')
@@ -178,6 +197,8 @@ def find_saved(task, item, selected, handoff_time):
     with account_client(dict(account=owner, profile=owner), timeout=(5, 12)) as client:
         for selection in candidates:
             match = exact_source(client, task, selection, fingerprint)
+            if match is BELOW_MIN_VERSION:
+                return None, 'awaiting_new_saved_version'
             if match is not None:
                 matches.append(match)
         if len(matches) == 1:
@@ -239,14 +260,16 @@ def observe_task(task, item, handoff, output, selected=None):
         exact = read(pinned)
         require(exact['handoff'] == handoff and exact['task'] == task and exact['owner'] == OWNERS[task],
                 'Saved observation belongs to another notebook/task')
-        require(selected is None or (exact['ref'] == selected['ref']
-                and selected['version'] in (None, exact['version'])),
-                'Saved observer already points at a different exact version')
+        require(matches_selection(exact['ref'], exact['version'], selected),
+                'Saved observer already points at a different exact version. Use a fresh watch folder.')
     else:
         stamp = datetime.fromtimestamp(Path(handoff['path']).stat().st_mtime, timezone.utc)
         match, status = find_saved(task, item, selected, stamp)
         if match is None:
-            return dict(status=status, discovery_checked_at=now().isoformat())
+            empty = dict(status=status, discovery_checked_at=now().isoformat())
+            if status == 'awaiting_new_saved_version':
+                empty.update(requested_ref=selected['ref'], requested_min_version=selected['min_version'])
+            return empty
         exact = dict(match, handoff=handoff, task=task, owner=OWNERS[task], checked_at=now().isoformat())
         write_json(pinned, exact)
     ref, version = exact['ref'], exact['version']
@@ -285,7 +308,10 @@ def tick(handoff, items, output, selected):
         deferred = bool(retry_at and now() < retry_at)
         discovery_recent = bool(not prior.get('ref') and selected.get(task) is None and discovery_checked
                                 and 0 <= (now() - discovery_checked).total_seconds() < 120)
-        if (prior and complete(prior)) or deferred or discovery_recent:
+        finished = bool(prior and complete(prior))
+        require(not finished or matches_selection(prior['ref'], prior['version'], selected.get(task)),
+                'Saved observer already points at a different exact version. Use a fresh watch folder.')
+        if finished or deferred or discovery_recent:
             value = prior
         else:
             try:
@@ -309,11 +335,14 @@ def main(argv=None):
     p.add_argument('--output', required=True, type=Path)
     for name in ('t11', 'w0'):
         p.add_argument('--' + name + '-ref', help='Exact saved Kaggle owner/notebook reference or HTTPS link')
-        p.add_argument('--' + name + '-version', type=int)
+        versions = p.add_mutually_exclusive_group()
+        versions.add_argument('--' + name + '-version', type=int)
+        versions.add_argument('--' + name + '-min-version', type=int,
+                              help='Wait for this saved ordinal or newer on the explicit notebook ref')
     p.add_argument('--watch', action='store_true')
     args = p.parse_args(argv)
-    chosen = {'3class': parse_ref(args.t11_ref, OWNERS['3class'], args.t11_version),
-              '4class': parse_ref(args.w0_ref, OWNERS['4class'], args.w0_version)}
+    chosen = {'3class': parse_ref(args.t11_ref, OWNERS['3class'], args.t11_version, min_version=args.t11_min_version),
+              '4class': parse_ref(args.w0_ref, OWNERS['4class'], args.w0_version, min_version=args.w0_min_version)}
     handoff, items = validate_handoff(args.handoff)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)

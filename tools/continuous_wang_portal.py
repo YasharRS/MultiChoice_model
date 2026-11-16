@@ -34,10 +34,13 @@ def hosted_rows(root, work, now):
     manifest, prepared_at, actual = snapshot(work / handoff.get("path_relative_to_work", ""), work)
     if not actual or actual != handoff.get("sha256") or not manifest.get("tasks"):
         return []
-    watcher, observed_at, _ = snapshot(work / RUN / "hosted_watch_01" / "status.json", work)
-    if (watcher.get("schema") != "continuous_wang_hosted_watch_v1"
-            or watcher.get("handoff", {}).get("sha256") != actual):
-        watcher, observed_at = {}, None
+    watcher, observed_at = {}, None
+    for folder in sorted((work / RUN).glob("hosted_watch_[0-9][0-9]"), reverse=True):
+        observed, stamp, _ = snapshot(folder / "status.json", work)
+        if (observed.get("schema") == "continuous_wang_hosted_watch_v1"
+                and observed.get("handoff", {}).get("sha256") == actual):
+            watcher, observed_at = observed, stamp
+            break
     observations = watcher.get("tasks", {})
     account_fields = {"3class": "t11_account", "4class": "W0_account"}
     fresh_observation = observed_at is not None and -2 <= (now - observed_at).total_seconds() <= 180
@@ -47,6 +50,8 @@ def hosted_rows(root, work, now):
         account = registration.get("execution", {}).get(account_fields[task], "")
         state = observation.get("status")
         phase = "بسته آمادهٔ اجرا · منتظر نسخهٔ خصوصی ذخیره‌شده"
+        if state == "awaiting_new_saved_version":
+            phase = "نسخهٔ قبلی محفوظ است · منتظر ذخیرهٔ نسخهٔ اجرایی بعدی"
         measured = []
         if type(observation.get("version")) is int and observation["version"] > 0:
             if state == "QUEUED":

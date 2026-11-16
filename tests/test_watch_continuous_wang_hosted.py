@@ -92,3 +92,35 @@ def test_resume_pins_identity_and_preserves_queued_snapshot(tmp_path, monkeypatc
     assert calls == ['discover', ('yasharrs/example', 1), ('yasharrs/example', 1)]
     with pytest.raises(ValueError, match='different exact version'):
         watch.observe_task('3class', {}, watch.bind(bundle), tmp_path, watch.parse_ref('yasharrs/example', 'yasharrs', 2))
+
+def test_minimum_version_waits_then_verifies_new_exact_saved_version(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    with pytest.raises(ValueError, match='explicit notebook ref'):
+        watch.parse_ref(None, 'yasharrs', min_version=2)
+    selection = watch.parse_ref('yasharrs/example', 'yasharrs', min_version=2)
+    notebook = tmp_path / 'original.ipynb'
+    notebook.write_text('{"cells":[]}', encoding='utf-8')
+    item = dict(notebook=watch.bind(notebook))
+    meta = SimpleNamespace(ref=selection['ref'], current_version_number=1, is_private=True, enable_gpu=True,
+                           enable_tpu=False, machine_shape='NvidiaTeslaT4', dataset_data_sources=['yasharrs/frozen'],
+                           kernel_data_sources=[], competition_data_sources=[], model_data_sources=[])
+    response = SimpleNamespace(metadata=meta, blob=SimpleNamespace(source=notebook.read_text(encoding='utf-8')))
+    verified = []
+    monkeypatch.setattr(watch, 'account_client', lambda *_args, **_kwargs: nullcontext())
+    monkeypatch.setattr(watch, 'get_existing', lambda *_args: response)
+    monkeypatch.setattr(watch, 'verify_payload', lambda _client, candidate, _item:
+                        verified.append(candidate['version']) or {'private': True})
+
+    assert watch.find_saved('3class', item, selection, watch.now()) == (None, 'awaiting_new_saved_version')
+    assert verified == []
+    meta.current_version_number = 3
+    meta.is_private = False
+    assert watch.find_saved('3class', item, selection, watch.now()) == (
+        None, 'exact_private_saved_source_not_found')
+    assert verified == []
+    meta.is_private = True
+    match, status = watch.find_saved('3class', item, selection, watch.now())
+    assert status == 'exact_private_saved_source_verified'
+    assert match['version'] == 3 and match['input_readback'] == {'private': True}
+    assert verified == [3]

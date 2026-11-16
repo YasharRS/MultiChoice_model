@@ -50,3 +50,11 @@ def test_hosted_ready_card_changes_only_with_bound_exact_observation(tmp_path):
     _, w0 = local_fit_rows(root, datetime.now(timezone.utc))
     assert w0["status"] == "running" and "منتظر نمونهٔ GPU" in w0["stage"]
     assert "هزینهٔ موقت 1.2500" in w0["stage"]
+
+    retry = status.parent.parent / "hosted_watch_02" / "status.json"
+    retry.parent.mkdir()
+    retry.write_text(json.dumps({"schema": "continuous_wang_hosted_watch_v1", "handoff": {"sha256": digest},
+                                 "tasks": {"3class": {"version": None, "status": "awaiting_new_saved_version"}}}),
+                     encoding="utf-8")
+    t11, _ = local_fit_rows(root, datetime.now(timezone.utc))
+    assert "منتظر ذخیرهٔ نسخهٔ اجرایی بعدی" in t11["stage"]
