@@ -1,7 +1,7 @@
 """Verify that a recovered Wang version retained the exact native and optimizer history."""
 
 from argparse import ArgumentParser
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from tools import continuous_wang_hosted_loop as loop
 from tools import prepare_continuous_wang_hosted_resume as resume
@@ -51,6 +51,75 @@ def inventory(reference, task, ref, version):
     store = WindowsArtifactInventory(path, watch.expected_job(task, ref), dict(version_number=version), path.parent.parent)
     require(not store.unavailable and bind(path) == reference, 'The complete exact-version inventory changed')
     return store
+
+
+def snapshot_artifacts(store):
+    """Keep sealed science, excluding working logs that an editor can append to."""
+    names = {'wang_fit/source_identity.json'}
+    for name in store.files:
+        if name.startswith('wang_fit/optimization/evaluations/'):
+            names.add(name)
+        if not name.startswith('wang_fit/native/'):
+            continue
+        proof_path = PurePosixPath(name)
+        if proof_path.name == 'complete.json' and name.startswith('wang_fit/native/trials/'):
+            names.add(name)
+        if proof_path.name != 'verified.json':
+            continue
+        proof = read(store.verified[name])
+        activity = PurePosixPath(proof['activity'])
+        require(not activity.is_absolute() and '..' not in activity.parts,
+                'A sealed activity path escaped its original batch')
+        activity = proof_path.parent / activity
+        raw = activity.as_posix()
+        arguments = (activity.parent / 'runtime_arguments.json').as_posix()
+        require(store.files[raw]['sha256'] == proof['activity_sha256']
+                and store.files[arguments]['sha256'] == proof['argument_receipt_sha256'],
+                'Batch checkpoint and native file hashes disagree')
+        names.update((name, raw, arguments))
+    return {name: store.files[name] for name in names}
+
+
+def audit_snapshot(saved_parent, parent_review, saved_child, child_review, output):
+    """Compare two independently audited saves of the same unmodified notebook."""
+    receipts = [bind(path) for path in (saved_parent, parent_review, saved_child, child_review)]
+    older, first, newer, second = (checked(ref) for ref in receipts)
+    task, ref = older['task'], older['ref']
+    handoff, items = watch.validate_handoff(older['handoff']['path'])
+    capsule = items[task]['input_capsule']
+    fingerprint = watch.notebook_fingerprint(Path(items[task]['notebook']['path']).read_text(encoding='utf-8'))
+    objective = checked(handoff)['objective']
+    for pinned, result in ((older, first), (newer, second)):
+        dataset = pinned['input_readback']
+        require(pinned['task'] == result['task'] == task and pinned['ref'] == result['kaggle_ref'] == ref
+                and pinned['handoff'] == handoff and pinned['owner'] == watch.owner_for(task, ref)
+                and pinned['source_fingerprint'] == fingerprint and pinned['private_gpu'] is True
+                and pinned.get('resume_preparation') is None and pinned['dataset'] == dataset['dataset']
+                and dataset['is_private'] is True and dataset['version'] == 1 and dataset['files'] == 1
+                and dataset['payload']['sha256'] == capsule['sha256']
+                and result['schema'] == review.SCHEMA and result['whole_version_preserved'] is True
+                and result['input_capsule'] == capsule and result['local_objective_registration'] == objective
+                and type(pinned['version']) is int and pinned['version'] == result['kaggle_version'],
+                'A snapshot does not bind the exact original private notebook and independent replay')
+    require(newer['version'] > older['version'] > 0 and newer['dataset'] == older['dataset'],
+            'Compare two ordered saves of the same exact original input')
+    stores = [inventory(result['inventory'], task, ref, result['kaggle_version']) for result in (first, second)]
+    previous, current = (read(store.verified['wang_fit/optimization/checkpoint.json']) for store in stores)
+    checkpoint_prefix(previous, current)
+    old_files, current_files = (snapshot_artifacts(store) for store in stores)
+    unchanged, additional = preserved_prefix(old_files, current_files)
+    require(all(bind(receipt['path']) == receipt for receipt in (*receipts, first['inventory'], second['inventory'])),
+            'A reviewed snapshot changed during the append-only audit')
+    return save(output, dict(schema='continuous_wang_save_snapshot_extension_v1',
+                status='verified_append_only_optimizer_and_native_evidence', source=bind(__file__), task=task, ref=ref,
+                parent_version=older['version'], child_version=newer['version'], parent_exact=receipts[0],
+                parent_review=receipts[1], child_exact=receipts[2], child_review=receipts[3],
+                previously_sealed_artifacts_retained=unchanged, newly_sealed_artifacts=additional,
+                newly_resolved_R1=sum(bool(w['records']) for w in current['waves']) -
+                                  sum(bool(w['records']) for w in previous['waves']),
+                newly_resolved_R3=len(current['R3'])-len(previous['R3']),
+                newly_resolved_R10=len(current['R10_attempts'])-len(previous['R10_attempts']),
+                final_disposition=second['verified_disposition'], new_remote_submissions=0))
 
 
 def audit(preparation, saved_child, child_review, output):
@@ -104,10 +173,20 @@ def audit(preparation, saved_child, child_review, output):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    for key in ('preparation', 'saved-child', 'child-review', 'output'):
+    parent = parser.add_mutually_exclusive_group(required=True)
+    parent.add_argument('--preparation', type=Path)
+    parent.add_argument('--saved-parent', type=Path)
+    parser.add_argument('--parent-review', type=Path)
+    for key in ('saved-child', 'child-review', 'output'):
         parser.add_argument('--'+key, type=Path, required=True)
     arg = parser.parse_args()
-    print(audit(arg.preparation, arg.saved_child, arg.child_review, arg.output))
+    if arg.preparation:
+        require(arg.parent_review is None, 'A prepared recovery already binds its parent review')
+        result = audit(arg.preparation, arg.saved_child, arg.child_review, arg.output)
+    else:
+        require(arg.parent_review is not None, 'Supply the independent review of the earlier saved version')
+        result = audit_snapshot(arg.saved_parent, arg.parent_review, arg.saved_child, arg.child_review, arg.output)
+    print(result)
 
 
 if __name__ == '__main__':

@@ -1,4 +1,6 @@
 from copy import deepcopy
+import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -42,3 +44,25 @@ def test_preservation_covers_partial_activity_and_all_evaluations_but_allows_new
     current.pop(case)
     with pytest.raises(ValueError, match='lost or rewrote a previously saved artifact'):
         audit.preserved_prefix(previous, current)
+
+
+def test_editor_save_compares_sealed_batches_but_allows_the_worker_log_to_grow(tmp_path):
+    base = 'wang_fit/native/trials/same-repeat/batch-0/'
+    key = base+'verified.json'
+    raw = base+'attempt-a/activity.npz'
+    args = base+'attempt-a/runtime_arguments.json'
+    log = 'wang_fit/native/sessions/readout/worker.log'
+    source = 'wang_fit/source_identity.json'
+    file = tmp_path/'verified.json'
+    file.write_text(json.dumps(dict(activity='attempt-a/activity.npz', activity_sha256='raw',
+                          argument_receipt_sha256='args')), encoding='utf-8')
+    original = {name: {'sha256': label} for name, label in ((source, 'source'), (key, 'proof'), (raw, 'raw'),
+                                                           (args, 'args'), (log, 'old-log'))}
+    updated = dict(original, **{log: {'sha256': 'longer-log'}})
+    sealed = audit.snapshot_artifacts(SimpleNamespace(files=original, verified={key: file}))
+    later = audit.snapshot_artifacts(SimpleNamespace(files=updated, verified={key: file}))
+    assert set(sealed) == {source, key, raw, args}
+    assert audit.preserved_prefix(sealed, later) == (4, 0)
+    updated[raw] = {'sha256': 'new'}
+    with pytest.raises(ValueError, match='native file hashes disagree'):
+        audit.snapshot_artifacts(SimpleNamespace(files=updated, verified={key: file}))
