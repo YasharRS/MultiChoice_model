@@ -28,7 +28,9 @@ def rows_for(archive, parameters, plan, reference, input_hz, receipt, tiers):
         require(measured["identity"] == compiled_trial and measured["repeat"] == repeat
                 and measured["eligible"] is True, "Missing audited native measurement")
         endpoints = {row["index"]: row for row in measured["rows"]}
-        require(len(endpoints) == len(measured["rows"]) == 540, "Complete t11 coverage required")
+        planned_images = sum(map(len, group["batches"]))
+        require(len(endpoints) == len(measured["rows"]) == planned_images,
+                "Complete planned image coverage required")
         for batch, items in enumerate(group["batches"]):
             for slot, item in enumerate(items):
                 key = item["index"], repeat
