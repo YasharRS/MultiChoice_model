@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 
 from tools.continuous_wang_portal import local_fit_rows
@@ -22,3 +23,30 @@ def test_distinguishes_archive_pending_and_measured_current_runs(tmp_path):
     assert t11["attempts_complete"] == 0 and "14 آرشیوی" in t11["stage"] and "3 در صف GPU" in t11["stage"]
     assert w0["attempts_complete"] == 1 and "15 آرشیوی" in w0["stage"] and "1.2300" in w0["stage"]
     assert t11["status"] == w0["status"] == "pending"
+
+
+def test_hosted_ready_card_changes_only_with_bound_exact_observation(tmp_path):
+    root, work = tmp_path / "repo", tmp_path / "work"
+    (root / "research").mkdir(parents=True)
+    work.mkdir()
+    manifest = work / "handshake.json"
+    manifest.write_text(json.dumps({"tasks": [{"task": "3class"}, {"task": "4class"}]}), encoding="utf-8")
+    digest = sha256(manifest.read_bytes()).hexdigest()
+    (root / "research" / "CONTINUOUS_WANG_HOSTED_HANDOFF_20261116.json").write_text(json.dumps({
+        "schema": "continuous_wang_hosted_handoff_registration_v1",
+        "execution": {"t11_account": "yasharrs", "W0_account": "hmohammadi03"},
+        "handoff": {"path_relative_to_work": manifest.name, "sha256": digest},
+    }), encoding="utf-8")
+    t11, w0 = local_fit_rows(root, datetime.now(timezone.utc))
+    assert t11["status"] == w0["status"] == "pending"
+    assert "hmohammadi03" in w0["title"]
+
+    status = work / "continuous_wang_20261116_v50" / "hosted_watch_01" / "status.json"
+    status.parent.mkdir(parents=True)
+    status.write_text(json.dumps({"schema": "continuous_wang_hosted_watch_v1", "handoff": {"sha256": digest},
+                                  "tasks": {"4class": {"version": 1, "status": "RUNNING",
+                                                       "gpu_samples": [], "provisional_scores": [{"J": 1.25}]}}}),
+                      encoding="utf-8")
+    _, w0 = local_fit_rows(root, datetime.now(timezone.utc))
+    assert w0["status"] == "running" and "منتظر نمونهٔ GPU" in w0["stage"]
+    assert "هزینهٔ موقت 1.2500" in w0["stage"]

@@ -1,0 +1,336 @@
+"""Observe and preserve the two exact, independently launched Wang notebooks."""
+
+import argparse
+from datetime import datetime, timedelta, timezone
+from hashlib import file_digest
+import json
+import math
+from pathlib import Path
+import re
+import time
+from urllib.parse import parse_qs, urlsplit
+
+from tools.kaggle_parallel_vision import (
+    TERMINAL, account_client, error_info, get_existing, normalize_kernel_ref, notebook_fingerprint,
+    safe_message, state_lock, write_json,
+)
+from tools.kaggle_portal_cli import read_recent_runs
+from tools.private_artifact_archive import download, remote_inventory, sdk_types
+
+
+SCHEMA = 'continuous_wang_hosted_watch_v1'
+HANDOFF = 'continuous_wang_independent_notebooks_handoff_v1'
+OWNERS = {'3class': 'yasharrs', '4class': 'hmohammadi03'}
+REF = re.compile(r'([A-Za-z0-9_-]+)/([A-Za-z0-9_-]+)')
+GPU = re.compile(r'(\d+),\s*(?:Tesla T4|NVIDIA T4),\s*(\d+),\s*(\d+)')
+INVENTORY_KEYS = ('session_status', 'status', 'available_files', 'downloaded_files', 'downloaded_bytes',
+                  'backup_complete', 'listing_stale')
+
+
+def one(job, saved, output):
+    from tools.backup_vision_outputs import one as backup
+
+    return backup(job, saved, output)
+
+
+def now():
+    return datetime.now(timezone.utc)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def bind(path):
+    path = Path(path).resolve(strict=True)
+    with path.open('rb') as stream:
+        return dict(path=str(path), sha256=file_digest(stream, 'sha256').hexdigest())
+
+
+def validate_handoff(path):
+    receipt = bind(path)
+    data = read(receipt['path'])
+    expected = {row['task']: row for row in data['tasks']}
+    require(data['schema'] == HANDOFF and len(data['tasks']) == 2 and set(expected) == set(OWNERS),
+            'Use the sealed two-notebook handoff')
+    root = Path(receipt['path']).parent
+    for row in expected.values():
+        require(row['raw_human_records_included'] is False and row['image_level_human_outcomes_included'] is False
+                and row['aggregate_class_noise_human_targets_included'] is True,
+                'Only aggregate-only packed behavioral inputs are allowed')
+        for field in ('notebook', 'input_capsule'):
+            ref = row[field]
+            require(Path(ref['path']).resolve().parent == root and bind(ref['path']) == ref,
+                    'The local notebook or paired payload differs from the sealed handoff')
+    return receipt, expected
+
+
+def parse_ref(value, owner, version=None):
+    if version is not None:
+        require(type(version) is int and version > 0, 'The saved version must be a positive ordinal')
+    if value is None:
+        require(version is None, 'A saved version needs an exact notebook ref')
+        return None
+    session = None
+    if '://' in value:
+        url = urlsplit(value)
+        require(url.scheme == 'https' and url.netloc.lower() in ('kaggle.com', 'www.kaggle.com') and not url.fragment,
+                'Use an official Kaggle notebook or run link')
+        match = re.fullmatch(r'/code/([A-Za-z0-9_-]+/[A-Za-z0-9_-]+)(?:/edit(?:/run/([1-9][0-9]*))?|/output)?/?',
+                             url.path)
+        require(match is not None, 'Use a saved Kaggle notebook or run link')
+        value, path_id = match.groups()
+        query = parse_qs(url.query, keep_blank_values=True, strict_parsing=True)
+        require(set(query) <= {'scriptVersionId'} and len(query.get('scriptVersionId', [])) <= 1,
+                'Run link contains ambiguous session identifiers')
+        query_id = query.get('scriptVersionId', [None])[0]
+        require(not query_id or re.fullmatch(r'[1-9][0-9]*', query_id), 'Unexpected Kaggle session identifier')
+        require(not (path_id and query_id and path_id != query_id), 'Run and view identify different sessions')
+        session = path_id or query_id
+    match = REF.fullmatch(value)
+    require(match is not None and match[1].casefold() == owner.casefold(),
+            f'Only the assigned owner {owner} may supply this task')
+    return dict(ref=owner + '/' + match[2], version=version, session_link_id=session)
+
+
+def parse_time(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        stamp = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        return stamp if stamp.tzinfo is not None else None
+    except ValueError:
+        return None
+
+
+def expected_job(task, ref):
+    owner = OWNERS[task]
+    return dict(job=f'hosted-{task}', task=task, account=owner, profile=owner, kernel_slug=ref)
+
+
+def exact_source(client, task, selection, fingerprint):
+    from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
+
+    ref, version = selection['ref'], selection['version']
+    if version is None:
+        response = get_existing(client, expected_job(task, ref))
+    else:
+        request = ApiGetKernelRequest()
+        request.user_name, request.kernel_slug = ref.split('/')
+        request.version_label = f'v{version}'
+        response = client.kernels.kernels_api_client.get_kernel(request)
+    if response is None:
+        return None
+    meta = response.metadata
+    normalize_kernel_ref(meta.ref, ref)
+    if (meta.is_private is not True or meta.enable_gpu is not True or meta.enable_tpu is True
+            or meta.machine_shape != 'NvidiaTeslaT4'
+            or notebook_fingerprint(response.blob.source) != fingerprint):
+        return None
+    current = meta.current_version_number
+    if type(current) is not int or current < 1 or version not in (None, current):
+        return None
+    if selection['session_link_id'] and version is None and current != 1:
+        raise ValueError('A link to a session on a notebook with several saved versions needs an explicit version')
+    datasets = list(meta.dataset_data_sources or ())
+    require(len(datasets) == 1 and not meta.kernel_data_sources and not meta.competition_data_sources
+            and not meta.model_data_sources, 'The exact hosted notebook must attach only its private frozen input')
+    ref_parts = re.fullmatch(r'([A-Za-z0-9_-]+/[A-Za-z0-9_-]+)(?:/(?:versions/)?1)?', datasets[0])
+    require(ref_parts is not None, 'Unexpected dataset version in the matching source')
+    return dict(ref=ref, version=current, dataset=ref_parts[1], source_fingerprint=fingerprint,
+                private_gpu=True, supplied_session_link_id=selection['session_link_id'])
+
+
+def verify_payload(client, candidate, item):
+    from requests import get
+
+    source = Path(item['input_capsule']['path'])
+    file = dict(remote_name=source.name, bytes=source.stat().st_size, sha256=item['input_capsule']['sha256'])
+    api, dataset, types = client.datasets.dataset_api_client, {'dataset': candidate['dataset']}, sdk_types()
+    inventory = remote_inventory(api, dataset, [file], types)
+    payload = download(api, dataset, file, types, get)
+    require(remote_inventory(api, dataset, [file], types) == inventory,
+            'Private input metadata changed during readback')
+    return dict(inventory, payload=payload)
+
+
+def find_saved(task, item, selected, handoff_time):
+    fingerprint = notebook_fingerprint(Path(item['notebook']['path']).read_text(encoding='utf-8'))
+    owner = OWNERS[task]
+    if selected is not None:
+        candidates = [selected]
+    else:
+        listing = read_recent_runs(owner, owner)
+        if listing['status'] != 'available':
+            return None, 'recent_owned_notebooks_unavailable'
+        candidates = [parse_ref(row['ref'], owner) for row in listing['runs']
+                      if (at := parse_time(row['last_run_at'])) is not None and at >= handoff_time]
+        if len(candidates) > 8:
+            return None, 'several_recent_runs_require_exact_saved_link'
+    if not candidates:
+        return None, 'awaiting_saved_link'
+    matches = []
+    with account_client(dict(account=owner, profile=owner), timeout=(5, 12)) as client:
+        for selection in candidates:
+            match = exact_source(client, task, selection, fingerprint)
+            if match is not None:
+                matches.append(match)
+        if len(matches) == 1:
+            match, = matches
+            match['input_readback'] = verify_payload(client, match, item)
+            return match, 'exact_private_saved_source_verified'
+    return None, ('several_matching_runs_require_exact_saved_link' if matches else 'exact_private_saved_source_not_found')
+
+
+def read_log_signals(inventory, root, task, ref, version):
+    entry = inventory.get('live_log_backup', {})
+    path = Path(entry.get('manifest_path') or root).resolve()
+    if not path.is_file() or not path.is_relative_to(root):
+        return [], []
+    result = read(path)
+    if (result.get('schema') != 'vision_live_log_backup_v1' or result.get('source') != 'kaggle_exact_version_log_stream'
+            or result.get('ref') != ref or result.get('version_number') != version
+            or len(result['events']) != entry.get('events')):
+        return [], []
+    samples, scores = [], []
+    for event in result['events']:
+        stamp = next((stamp for key in ('timestamp', 'created_at', 'time')
+                      if (stamp := parse_time(event.get(key))) is not None), None)
+        for line in event['data'].splitlines():
+            if line.startswith('GPU progress:'):
+                devices = [dict(index=int(idx), name='Tesla T4', utilization_percent=int(util),
+                                memory_used_bytes=int(memory) * 2**20)
+                           for idx, util, memory in GPU.findall(line)]
+                if (len(devices) == 2 and {d['index'] for d in devices} == {0, 1}
+                        and all(d['utilization_percent'] <= 100 for d in devices)):
+                    samples.append(dict(measured_at=stamp.isoformat() if stamp else None, devices=devices))
+            if not line.startswith('{'):
+                continue
+            try:
+                value = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(value, dict) or value.get('task') != task:
+                continue
+            tier, cost, parameters, state = (value.get(k) for k in ('repeat_ids', 'J', 'parameters', 'status'))
+            if (not isinstance(tier, list) or not tier or any(type(n) is not int for n in tier)
+                    or tier not in ([0], list(range(3)), list(range(10))) or not isinstance(parameters, dict)
+                    or not isinstance(state, str) or 'J' not in value or not parameters
+                    or not all(re.fullmatch(r'[a-z][a-z0-9_]{0,48}', key) and type(number) in (int, float)
+                               and math.isfinite(number) for key, number in parameters.items())):
+                continue
+            if cost is not None and (type(cost) not in (int, float) or not math.isfinite(cost) or cost < 0):
+                continue
+            item = dict(repeat_ids=tier, J=cost, parameters=parameters, status=safe_message(state, 100))
+            if item not in scores:
+                scores.append(item)
+    return samples[-10:], scores[-40:]
+
+
+def observe_task(task, item, handoff, output, selected=None):
+    output.mkdir(exist_ok=True)
+    pinned = output / 'exact_saved_run.json'
+    if pinned.is_file():
+        exact = read(pinned)
+        require(exact['handoff'] == handoff and exact['task'] == task and exact['owner'] == OWNERS[task],
+                'Saved observation belongs to another notebook/task')
+        require(selected is None or (exact['ref'] == selected['ref']
+                and selected['version'] in (None, exact['version'])),
+                'Saved observer already points at a different exact version')
+    else:
+        stamp = datetime.fromtimestamp(Path(handoff['path']).stat().st_mtime, timezone.utc)
+        match, status = find_saved(task, item, selected, stamp)
+        if match is None:
+            return dict(status=status, discovery_checked_at=now().isoformat())
+        exact = dict(match, handoff=handoff, task=task, owner=OWNERS[task], checked_at=now().isoformat())
+        write_json(pinned, exact)
+    ref, version = exact['ref'], exact['version']
+    observed = one(expected_job(task, ref), dict(ref=ref, version_number=version), output)
+    require(observed['ref'] == ref and observed['version_number'] == version, 'Inventory identity differs')
+    gpu, scores = read_log_signals(observed, output, task, ref, version)
+    stamp = parse_time(gpu[-1]['measured_at']) if gpu else None
+    status = 'READ_ERROR' if observed['status'] == 'read_error' else observed['session_status']
+    return dict(task=task, owner=OWNERS[task], profile=OWNERS[task], status=status, ref=ref, version=version,
+                checked_at=observed['checked_at'], exact_saved_run=bind(pinned),
+                gpu_samples=gpu, gpu_fresh=bool(status == 'RUNNING' and stamp and
+                    0 <= (now() - stamp).total_seconds() <= 90), provisional_scores=scores,
+                artifact_inventory={key: observed[key] for key in INVENTORY_KEYS if key in observed},
+                observation_error=observed.get('error'), scientific_acceptance_verified=False,
+                retry_not_before=(now() + timedelta(seconds=(observed.get('error') or {}).get('retry_after_seconds', 180))).isoformat()
+                if (observed.get('error') or {}).get('http') == 429 else None)
+
+
+def complete(row):
+    inv = row.get('artifact_inventory', {})
+    return (row['status'] in TERMINAL and inv.get('backup_complete') is True
+            or row['status'] == 'CANCEL_ACKNOWLEDGED' and inv.get('status') == 'no_outputs'
+            and inv.get('listing_stale') is False)
+
+
+def tick(handoff, items, output, selected):
+    path = output / 'status.json'
+    old = read(path) if path.is_file() else {}
+    require(not old or old.get('schema') == SCHEMA and old['handoff'] == handoff,
+            'Use a fresh watch folder for a different notebook handoff')
+    status = dict(schema=SCHEMA, handoff=handoff, checked_at=now().isoformat(), tasks={})
+    for task in OWNERS:
+        prior = old.get('tasks', {}).get(task, {})
+        retry_at = parse_time(prior.get('retry_not_before'))
+        discovery_checked = parse_time(prior.get('discovery_checked_at'))
+        deferred = bool(retry_at and now() < retry_at)
+        discovery_recent = bool(not prior.get('ref') and selected.get(task) is None and discovery_checked
+                                and 0 <= (now() - discovery_checked).total_seconds() < 120)
+        if (prior and complete(prior)) or deferred or discovery_recent:
+            value = prior
+        else:
+            try:
+                value = observe_task(task, items[task], handoff, output / task, selected.get(task))
+            except Exception as error:
+                detail = error_info(error)
+                delay = detail.get('retry_after_seconds', 180) if detail['http'] == 429 else None
+                value = dict(prior, status='observation_blocked', checked_at=now().isoformat(), gpu_fresh=False,
+                             observation_error=detail, retry_not_before=(now() + timedelta(seconds=delay)).isoformat()
+                             if delay is not None else None)
+        row = dict(task=task, owner=OWNERS[task], profile=OWNERS[task], ref=None, version=None,
+                   gpu_samples=[], gpu_fresh=False, provisional_scores=[], checked_at=status['checked_at'])
+        status['tasks'][task] = row | value
+    write_json(path, status)
+    return status
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--handoff', required=True, type=Path)
+    p.add_argument('--output', required=True, type=Path)
+    for name in ('t11', 'w0'):
+        p.add_argument('--' + name + '-ref', help='Exact saved Kaggle owner/notebook reference or HTTPS link')
+        p.add_argument('--' + name + '-version', type=int)
+    p.add_argument('--watch', action='store_true')
+    args = p.parse_args(argv)
+    chosen = {'3class': parse_ref(args.t11_ref, OWNERS['3class'], args.t11_version),
+              '4class': parse_ref(args.w0_ref, OWNERS['4class'], args.w0_version)}
+    handoff, items = validate_handoff(args.handoff)
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    with state_lock(Path(handoff['path']).parent / 'hosted_observer'), state_lock(output / 'status.json'):
+        prior = None
+        while True:
+            snapshot = tick(handoff, items, output, chosen)
+            rows = snapshot['tasks']
+            visible = [(r['status'], r['ref'], r['version'], r.get('artifact_inventory'), r['gpu_samples'],
+                        r['provisional_scores']) for r in rows.values()]
+            if prior != visible:
+                print(json.dumps(snapshot), flush=True)
+            if not args.watch or all(complete(row) for row in rows.values()):
+                return
+            prior = visible
+            time.sleep(45)
+
+
+if __name__ == '__main__':
+    main()

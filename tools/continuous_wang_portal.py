@@ -1,30 +1,85 @@
 """Display the current paired Wang search from its local controller snapshot."""
 
 from datetime import datetime, timezone
+from hashlib import sha256
 import json
 import math
 
 
 STAGE = "هدف ۵۰ · برازش پارامترهای ونگ با BoTorch"
 TASKS = {"3class": "t11 سه‌کلاسه", "4class": "W0 چهارکلاسه"}
+RUN = "continuous_wang_20261116_v50"
+
+
+def snapshot(path, scope):
+    try:
+        if not path.resolve().is_relative_to(scope):
+            return {}, None, None
+        with path.open("rb") as stream:
+            content = stream.read(1024 * 1024 + 1)
+        if len(content) > 1024 * 1024:
+            return {}, None, None
+        status = json.loads(content)
+        stamp = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
+    except (OSError, ValueError):
+        return {}, None, None
+    return (status, stamp, sha256(content).hexdigest()) if isinstance(status, dict) else ({}, None, None)
+
+
+def hosted_rows(root, work, now):
+    registration, _, _ = snapshot(root / "research" / "CONTINUOUS_WANG_HOSTED_HANDOFF_20261116.json", root)
+    if registration.get("schema") != "continuous_wang_hosted_handoff_registration_v1":
+        return []
+    handoff = registration.get("handoff", {})
+    manifest, prepared_at, actual = snapshot(work / handoff.get("path_relative_to_work", ""), work)
+    if not actual or actual != handoff.get("sha256") or not manifest.get("tasks"):
+        return []
+    watcher, observed_at, _ = snapshot(work / RUN / "hosted_watch_01" / "status.json", work)
+    if (watcher.get("schema") != "continuous_wang_hosted_watch_v1"
+            or watcher.get("handoff", {}).get("sha256") != actual):
+        watcher, observed_at = {}, None
+    observations = watcher.get("tasks", {})
+    account_fields = {"3class": "t11_account", "4class": "W0_account"}
+    fresh_observation = observed_at is not None and -2 <= (now - observed_at).total_seconds() <= 180
+    rows = []
+    for task, title in TASKS.items():
+        observation = observations.get(task, {})
+        account = registration.get("execution", {}).get(account_fields[task], "")
+        state = observation.get("status")
+        phase = "بسته آمادهٔ اجرا · منتظر نسخهٔ خصوصی ذخیره‌شده"
+        measured = []
+        if type(observation.get("version")) is int and observation["version"] > 0:
+            if state == "QUEUED":
+                phase = "نسخهٔ خصوصی تأیید شد · در صف GPU"
+            elif state == "RUNNING":
+                phase = "کگل اجرای نسخه را گزارش می‌کند · منتظر نمونهٔ GPU"
+                if observation.get("gpu_samples"):
+                    phase = ("نمونهٔ تازهٔ GPU در لاگ ثبت شد" if observation.get("gpu_fresh") is True
+                             else "نمونهٔ قبلی GPU در لاگ ثبت شده")
+            elif state == "COMPLETE":
+                phase = "نسخه پایان یافت · منتظر بازبینی محلی خروجی"
+            elif state:
+                phase = f"وضعیت نسخهٔ خصوصی در کگل {state}"
+            measured = [row["J"] for row in observation.get("provisional_scores", [])
+                        if type(row.get("J")) in (int, float) and math.isfinite(row["J"])]
+            if measured:
+                phase += f" · آخرین هزینهٔ موقت {measured[-1]:.4f}"
+        stamp = observed_at or prepared_at
+        if stamp and observed_at and (now - stamp).total_seconds() > 180:
+            phase += " · آخرین وضعیت ذخیره‌شده"
+        rows.append(dict(task=task, title=title + " · " + account, stage=phase,
+                         status="running" if state == "RUNNING" and fresh_observation else "pending",
+                         measured_at=stamp.isoformat() if stamp else None, attempts_complete=len(measured)))
+    return rows
 
 
 def local_fit_rows(root, now):
     root = root.resolve()
     work = (root.parent / "work").resolve()
-    path = work / "continuous_wang_20261116_v50" / "controller" / "status.json"
-    if not path.resolve().is_relative_to(work):
-        return []
-    try:
-        with path.open("rb") as stream:
-            content = stream.read(1024 * 1024 + 1)
-        if len(content) > 1024 * 1024:
-            return []
-        status = json.loads(content)
-        stamp = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
-    except (OSError, ValueError):
-        return []
-    if not isinstance(status, dict) or status.get("schema") != "continuous_wang_controller_v1":
+    if rows := hosted_rows(root, work, now):
+        return rows
+    status, stamp, _ = snapshot(work / RUN / "controller" / "status.json", work)
+    if status.get("schema") != "continuous_wang_controller_v1":
         return []
     tasks = status.get("tasks")
     if not isinstance(tasks, dict):
