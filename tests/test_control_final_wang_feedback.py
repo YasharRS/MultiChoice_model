@@ -1,4 +1,5 @@
 from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
 from tools import run_final_wang_candidates as launcher
@@ -81,3 +82,43 @@ def test_busy_account_does_not_interrupt_another_shard(monkeypatch, capsys):
     assert launcher.run(shards) is False
     assert completed == ['free']
     assert 'account_dispatch_unavailable' in capsys.readouterr().out
+
+
+def test_status_429_defers_only_the_exact_status_call(monkeypatch):
+    at = datetime.now(timezone.utc)
+    error = dict(action='status', http=429, at=at.isoformat(), retry_after_seconds=90)
+    controller = launcher.CandidateController.__new__(launcher.CandidateController)
+    controller.shard = SimpleNamespace(saved=lambda: {'last_error': error})
+    controller.record = {'status': 'official_private_v1_verified'}
+    controller.stamp = lambda status, **fields: controller.record.update(status=status, **fields)
+    calls = []
+    monkeypatch.setattr(launcher.ExactController, 'action', lambda self, action: calls.append(action) or 0)
+    assert controller.action('status') == 75
+    assert controller.record['status_retry_after_at'] == (at+timedelta(seconds=90)).isoformat()
+    assert not calls
+    assert controller.action('download') == 0
+    error['at'] = (at-timedelta(seconds=120)).isoformat()
+    assert controller.action('status') == 0
+    assert controller.record['status_retry_after_at'] is None
+    assert calls == ['download', 'status']
+
+
+def test_monitor_only_uses_audited_version_without_submission(monkeypatch):
+    actions = []
+    controller = SimpleNamespace(
+        record={'submission_intent': True, 'official_server_audit': {'sha256': 'existing'}},
+        exact_saved=lambda: actions.append('identity'),
+        audit=lambda: actions.append('audit'),
+        monitor=lambda lock: actions.append('monitor') or True,
+    )
+
+    @contextmanager
+    def state_lock(path):
+        assert path.name == 'final_wang_account_private_gpu'
+        yield
+
+    monkeypatch.setattr(launcher, 'state_lock', state_lock)
+    monkeypatch.setattr(launcher, 'CandidateController', lambda shard: controller)
+    shard = SimpleNamespace(job={'account': 'private_gpu'}, saved=lambda: {'version_number': 1})
+    assert launcher.monitor_existing(shard) is True
+    assert actions == ['identity', 'audit', 'monitor']

@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from shutil import disk_usage
 from threading import Lock
@@ -35,6 +36,36 @@ class CandidateController(ExactController):
     def __init__(self, shard):
         super().__init__(shard)
         self.record['planned_new_native_paths'] = shard.job['new_native_image_paths']
+
+    def action(self, name):
+        if name == 'status':
+            deadline = status_retry_deadline(self.shard.saved())
+            if deadline is not None and datetime.now(timezone.utc) < deadline:
+                resume_at = deadline.isoformat()
+                if self.record.get('status_retry_after_at') != resume_at:
+                    self.stamp(self.record.get('status', 'monitoring_exact_version'),
+                               status_retry_after_at=resume_at)
+                return 75
+            if self.record.get('status_retry_after_at') is not None:
+                self.stamp(self.record.get('status', 'monitoring_exact_version'),
+                           status_retry_after_at=None)
+        return super().action(name)
+
+
+def status_retry_deadline(saved):
+    error = saved.get('last_error') or {}
+    seconds = error.get('retry_after_seconds')
+    timestamp = error.get('at')
+    if (error.get('action') != 'status' or error.get('http') != 429 or type(seconds) is not int
+            or seconds <= 0 or not isinstance(timestamp, str)):
+        return None
+    try:
+        since = datetime.fromisoformat(timestamp)
+        if since.tzinfo is not None:
+            return since + timedelta(seconds=seconds)
+    except (ValueError, OverflowError):
+        pass
+    return None
 
 
 def load_shard(path):
@@ -195,6 +226,21 @@ def run(shards):
         return all(list(pool.map(one,shards)))
 
 
+def monitor_existing(shard):
+    with state_lock(RUNS/f"final_wang_account_{shard.job['account']}"):
+        controller = CandidateController(shard)
+        require(controller.record['submission_intent'] is True and shard.saved()['version_number'] == 1
+                and controller.record.get('official_server_audit'),
+                'Monitor-only recovery requires an existing audited exact submission')
+        controller.exact_saved()
+        if controller.record.get('status') in ('native_artifacts_preserved', 'technical_failure_preserved'):
+            checked(controller.record['terminal'])
+            checked(controller.record['inventory'])
+            return controller.record['status'] == 'native_artifacts_preserved'
+        controller.audit()
+        return controller.monitor(Lock())
+
+
 if __name__ == '__main__':
     if sys.argv[1:2] == ['feedback']:
         from tools.control_final_wang_feedback import main as feedback
@@ -203,12 +249,18 @@ if __name__ == '__main__':
         raise SystemExit(0)
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--preparation',action='append',required=True,type=Path)
-    parser.add_argument('--run',action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--run',action='store_true')
+    mode.add_argument('--monitor-existing',action='store_true',
+                      help='Poll and preserve one previously submitted, independently audited exact version')
     args = parser.parse_args()
     shards = [load_shard(p) for p in args.preparation]
     require(1<=len(shards)<=6 and len({s.job['account'] for s in shards}) == len(shards),
             'Assign at most one independent notebook per account')
     if args.run:
         raise SystemExit(0 if run(shards) else 2)
+    if args.monitor_existing:
+        require(len(shards) == 1, 'Monitor only one existing exact run at a time')
+        raise SystemExit(0 if monitor_existing(shards[0]) else 2)
     print(json.dumps(dict(ready=all(s.saved()['version_number'] is None for s in shards),
                           references=[s.job['kernel_slug'] for s in shards], storage=forecast_storage(shards))))
