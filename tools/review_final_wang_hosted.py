@@ -24,6 +24,7 @@ from decision.inputs import RateSchedule
 from decision.readout import causal_rates
 from tools.final_wang_kaggle_entry import scoring_record
 from tools.final_wang_kaggle_gpu import checked_batch, coverage, digest, endpoint
+from tools.final_wang_kaggle_loop import GUARD_TOLERANCE, R3, R10, SCHEMA, digest as lock_digest
 
 
 def audit_transport(transport, readback, evidence, gain, k, seed):
@@ -223,6 +224,61 @@ def compare_score(produced, replayed):
             require(close(a, b), f"Independent metric check failed for {arm}/{key}")
 
 
+def audit_selection(root, state, paired, locked, reference):
+    """Rebuild the hosted lock and disposition from independently scored repeats."""
+    require(state["schema"] == SCHEMA, "Unknown hosted optimizer checkpoint")
+    confirmed = []
+    for row, score in zip(state["R3"], paired, strict=True):
+        require(tuple(score["repeat_ids"]) == R3 and row["parameters"] == score["parameters"],
+                "R3 selection must bind the replayed candidate")
+        wins = sum(delta is not None and delta < -GUARD_TOLERANCE
+                   for delta in score.get("per_repeat_J_delta", ()))
+        eligible = wins >= 2 and selection_eligible(score)
+        require(row["improved_pairs"] == wins and row["eligible_to_lock"] is eligible,
+                "Independent R3 lock eligibility differs")
+        if eligible:
+            confirmed.append(score)
+
+    winner = min(confirmed, default=None, key=lambda score: (
+        not all(score["endpoints_within_pooled_human_margins"].values()),
+        score["J"], lock_digest(score["parameters"])))
+    expected = dict(kind="paired_R3_candidate" if winner else "frozen_reference",
+                    parameters=(winner or reference)["parameters"])
+    final = state.get("final")
+    if state["selection"] is not None or final is not None:
+        require(state["selection"] == expected, "Independent R3 identity selection differs")
+    if final is None:
+        return dict(verified_selection=state["selection"], verified_disposition=None)
+
+    require(final["selection"] == expected and locked["parameters"] == expected["parameters"]
+            and tuple(locked["repeat_ids"]) == R10, "Final report must bind the locked R10 identity")
+    compare_score(final["reference_R10_report"], reference)
+    recommended = "locked_candidate" if winner and selection_eligible(locked) else "frozen_reference"
+    margin_gain = all(locked.get("endpoints_within_pooled_human_margins", {}).values())
+    accepted = ((recommended == "locked_candidate" if winner else locked["joint_better_than"]["no_image"])
+                and margin_gain)
+    status = "accepted" if accepted else "best_measured_thresholds_not_met"
+    require(final["recommended"] == recommended and final["status"] == status and final["accepted"] is accepted,
+            "Independent R10 recommendation or acceptance differs")
+    saved = root / "final_result.json"
+    if saved.is_file():
+        release = read(saved)
+        require(all(release.get(key) == value for key, value in final.items()),
+                "Released report differs from the audited final checkpoint")
+        reported = locked if recommended == "locked_candidate" else reference
+        require(release["selected_wang_parameters"] == locked["parameters"]
+                and release["recommended_wang_parameters"] == reported["parameters"],
+                "Released parameter identity differs")
+        compare_score(release["recommended_R10_report"], reported)
+    return dict(verified_selection=expected, verified_disposition=dict(status=status, accepted=accepted,
+                                                                         recommended=recommended))
+
+
+def selection_eligible(score):
+    return (score["complete_coverage"] and score["actual_native_objective"] and score["native_controls_eligible"]
+            and all(score["matched_reference_choice_guards"].values()) and all(score["joint_better_than"].values()))
+
+
 def audit(package, expected_sha256, root):
     require(sha(package) == expected_sha256, "Unexpected frozen user notebook input package")
     identity = read(root / "source_identity.json")
@@ -244,8 +300,9 @@ def audit(package, expected_sha256, root):
         state = read(root / "optimization" / "checkpoint.json")
         require(state["incarnation"] == expected_sha256, "Optimizer history changed package identity")
 
-        reports = [r["score"] for wave in state["waves"] for r in wave["records"]]
-        reports += [r["score"] for r in state["R3"]]
+        screened = [r["score"] for wave in state["waves"] for r in wave["records"]]
+        paired = [r["score"] for r in state["R3"]]
+        reports = screened + paired
         if state.get("final"):
             reports.append(state["final"]["locked_R10_report"])
         cache = {}
@@ -274,6 +331,10 @@ def audit(package, expected_sha256, root):
             compare_score(record, independent)
             measured += bool(not reference and independent["actual_native_objective"])
             audited.append(independent)
+        final_score = audited[-1] if state.get("final") else None
+        reference_score = scoring_record(target, center, R10, None, reference=True)
+        disposition = audit_selection(root, state, audited[len(screened):len(screened) + len(paired)],
+                                      final_score, reference_score)
 
     release = root / "release_sha256.json"
     artifacts = 0
@@ -283,7 +344,7 @@ def audit(package, expected_sha256, root):
             require(path.is_relative_to(root) and sha(path) == expected, "Published figure or result changed")
             artifacts += 1
     return dict(identity, verified_new_measurements=measured, verified_dual_replay_seeds=sorted(seeds), measured_reports=audited,
-                verified_release_files=artifacts)
+                verified_release_files=artifacts, **disposition)
 
 
 def audit_inventory(package, expected_sha256, path, ref, version):

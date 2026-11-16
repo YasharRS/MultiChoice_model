@@ -13,7 +13,8 @@ from decision.config import WangConfig
 from decision.inputs import RateSchedule
 from decision.readout import causal_rates
 from tools.final_wang_kaggle_gpu import digest, endpoint
-from tools.review_final_wang_hosted import audit_assignment, audit_batch, compare_score
+from tools.final_wang_kaggle_loop import SCHEMA
+from tools.review_final_wang_hosted import audit_assignment, audit_batch, audit_selection, compare_score
 
 
 def test_hosted_audit_replays_counts_and_rejects_tampered_evidence_and_score(tmp_path):
@@ -132,3 +133,42 @@ def test_completed_data_requires_matching_results_on_both_saved_workers(tmp_path
     write(session / "gpu1" / "result-00003.json", dict(ok=True, records=[]))
     with pytest.raises(ValueError, match="data commands and results on both"):
         audit_assignment([session], root, trial, parameters, batches)
+
+
+def test_hosted_audit_rejects_wrong_winner_and_final_acceptance(tmp_path):
+    reference = dict(parameters={"w_plus": 1.7}, repeat_ids=list(range(10)),
+                     joint_better_than={"reference": False, "no_image": True},
+                     endpoints_within_pooled_human_margins={"choice_jsd": False})
+    # Both candidates reduce pooled and paired error, but only one passes all
+    # behavioral margins. The hosted protocol ranks it first.
+    low_loss = dict(parameters={"w_plus": 1.6}, repeat_ids=[0, 1, 2],
+                    J=1.0, per_repeat_J_delta=[-.1, -.2, .1],
+                    complete_coverage=True, actual_native_objective=True, native_controls_eligible=True,
+                    matched_reference_choice_guards={"choice_jsd": True},
+                    joint_better_than={"reference": True, "no_image": True},
+                    endpoints_within_pooled_human_margins={"choice_jsd": False})
+    winner = dict(low_loss, parameters={"w_plus": 1.8}, J=1.1,
+                  endpoints_within_pooled_human_margins={"choice_jsd": True})
+    selection = dict(kind="paired_R3_candidate", parameters=winner["parameters"])
+    state = dict(schema=SCHEMA, selection=selection, R3=[
+        dict(parameters=score["parameters"], improved_pairs=2, eligible_to_lock=True)
+        for score in (low_loss, winner)
+    ])
+    final = dict(selection=selection, reference_R10_report=reference,
+                 status="accepted", accepted=True, recommended="locked_candidate")
+    state["final"] = final
+    locked = dict(winner, repeat_ids=list(range(10)))
+    paired = [low_loss, winner]
+    proof = audit_selection(tmp_path, state, paired, locked, reference)
+    assert proof["verified_disposition"]["accepted"] is True
+
+    state["R3"][1]["eligible_to_lock"] = False
+    with pytest.raises(ValueError, match="lock eligibility"):
+        audit_selection(tmp_path, state, paired, locked, reference)
+    state["R3"][1]["eligible_to_lock"] = True
+
+    with pytest.raises(ValueError, match="locked R10 identity"):
+        audit_selection(tmp_path, state, paired, dict(locked, parameters=reference["parameters"]), reference)
+    final["accepted"] = False
+    with pytest.raises(ValueError, match="recommendation or acceptance"):
+        audit_selection(tmp_path, state, paired, locked, reference)
