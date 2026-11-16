@@ -11,6 +11,23 @@ from tools.watch_kaggle_vision import (
 )
 
 
+def test_long_hosted_wang_score_survives_redacted_log_capture():
+    from tools.watch_kaggle_vision import WANG_CIRCUIT_FIELDS, _safe_events, hosted_wang_cost
+
+    cost = dict(task='3class', status='scored', parameters={key: 1.2345678912345 for key in WANG_CIRCUIT_FIELDS},
+                repeat_ids=[0, 1, 2], J=1.173171810146284)
+    line = json.dumps(cost)
+    assert len(line) > 260
+    data = dict(data=line, stream_name='stdout', time='2026-11-16T20:00:00Z')
+    lines, ended = parse_sse_line('data: '+json.dumps(data))
+    assert not ended and hosted_wang_cost(lines[0]) == cost
+    assert hosted_wang_cost(_safe_events(data)[0]['data']) == cost
+    assert hosted_wang_cost(_safe_events(cost)[0]['data']) == cost
+    assert hosted_wang_cost(dict(cost, parameters={'api_key': 123456})) is None
+    assert hosted_wang_cost(dict(cost, J=None)) is None
+    assert hosted_wang_cost(dict(cost, status='native_control_ineligible', J=None)) is not None
+
+
 def test_sse_stdout_stderr_ansi_and_sentinel():
     event = {"stream_name": "stderr", "data": "\x1b[32mExtracting\x1b[0m\r100/1122\n"}
     lines, ended = parse_sse_line(("data: " + json.dumps(event)).encode())

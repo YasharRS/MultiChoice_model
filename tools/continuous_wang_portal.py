@@ -11,19 +11,45 @@ TASKS = {"3class": "t11 سه‌کلاسه", "4class": "W0 چهارکلاسه"}
 RUN = "continuous_wang_20261116_v50"
 
 
-def snapshot(path, scope):
+def snapshot(path, scope, *, byte_limit=1024 * 1024):
     try:
         if not path.resolve().is_relative_to(scope):
             return {}, None, None
         with path.open("rb") as stream:
-            content = stream.read(1024 * 1024 + 1)
-        if len(content) > 1024 * 1024:
+            content = stream.read(byte_limit + 1)
+        if len(content) > byte_limit:
             return {}, None, None
         status = json.loads(content)
         stamp = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
     except (OSError, ValueError):
         return {}, None, None
     return (status, stamp, sha256(content).hexdigest()) if isinstance(status, dict) else ({}, None, None)
+
+
+def pinned_run(folder, task, digest, work, observation):
+    pin, _, _ = snapshot(folder / task / 'exact_saved_run.json', work)
+    ref, owner = pin.get('ref'), pin.get('owner')
+    expected = observation.get('requested_ref') or observation.get('ref')
+    if (pin.get('task') == task and pin.get('handoff', {}).get('sha256') == digest
+            and type(pin.get('version')) is int and pin['version'] > 0 and pin.get('private_gpu') is True
+            and isinstance(ref, str) and '/' in ref and ref.split('/')[0] == owner
+            and (expected is None or ref == expected) and owner == observation.get('owner', owner)):
+        return pin
+    return {}
+
+
+def backup_progress(folder, task, pin, work, now):
+    path = folder / task / 'artifact_inventory' / f'hosted-{task}.json'
+    data, stamp, _ = snapshot(path, work, byte_limit=16 * 1024 * 1024)
+    if (data.get('schema') != 'vision_artifact_inventory_v1' or data.get('job') != f'hosted-{task}'
+            or data.get('ref') != pin['ref'] or data.get('account') != pin['owner']
+            or data.get('version_number') != pin['version'] or data.get('listing_stale') is not False
+            or stamp is None or not -2 <= (now-stamp).total_seconds() <= 180):
+        return None
+    downloaded, total = data.get('downloaded_files'), data.get('available_files')
+    if type(downloaded) is not int or type(total) is not int or not 0 <= downloaded <= total or total == 0:
+        return None
+    return downloaded, total, data.get('backup_complete') is True and downloaded == total
 
 
 def hosted_rows(root, work, now):
@@ -34,12 +60,15 @@ def hosted_rows(root, work, now):
     manifest, prepared_at, actual = snapshot(work / handoff.get("path_relative_to_work", ""), work)
     if not actual or actual != handoff.get("sha256") or not manifest.get("tasks"):
         return []
-    watcher, observed_at = {}, None
+    watcher, observed_at, active_folder = {}, None, None
     for folder in sorted((work / RUN).glob("hosted_watch_[0-9][0-9]"), reverse=True):
         observed, stamp, _ = snapshot(folder / "status.json", work)
         if (observed.get("schema") == "continuous_wang_hosted_watch_v1"
                 and observed.get("handoff", {}).get("sha256") == actual):
-            watcher, observed_at = observed, stamp
+            watcher, observed_at, active_folder = observed, stamp, folder
+            break
+        if not observed and any(pinned_run(folder, task, actual, work, {}) for task in TASKS):
+            active_folder = folder
             break
     observations = watcher.get("tasks", {})
     review, _, _ = snapshot(root / "research" / "CONTINUOUS_WANG_HOSTED_V2_REVIEW_20261117.json", root)
@@ -50,7 +79,9 @@ def hosted_rows(root, work, now):
     rows = []
     for task, title in TASKS.items():
         observation = observations.get(task, {})
-        account = observation.get("owner") or registration.get("execution", {}).get(account_fields[task], "")
+        pin = pinned_run(active_folder, task, actual, work, observation) if active_folder else {}
+        account = (pin.get('owner') or observation.get("owner")
+                   or registration.get("execution", {}).get(account_fields[task], ""))
         state = observation.get("status")
         phase = "بسته آمادهٔ اجرا · منتظر نسخهٔ خصوصی ذخیره‌شده"
         if state == "awaiting_new_saved_version":
@@ -72,8 +103,14 @@ def hosted_rows(root, work, now):
                         if type(row.get("J")) in (int, float) and math.isfinite(row["J"])]
             if measured:
                 phase += f" · آخرین هزینهٔ موقت {measured[-1]:.4f}"
+        if pin and observation.get('version') != pin['version']:
+            phase = "نسخهٔ خصوصی جدید شناسایی شد"
+        if pin and (backup := backup_progress(active_folder, task, pin, work, now)) is not None:
+            downloaded, total, complete = backup
+            backup_label = "پشتیبان کامل" if complete else "دریافت فایل‌ها"
+            phase += f" · نسخهٔ {pin['version']} {backup_label} {downloaded}/{total}"
         previous = reviewed_tasks.get(task, {})
-        tracked_ref = observation.get("ref") or observation.get("requested_ref")
+        tracked_ref = pin.get('ref') or observation.get("ref") or observation.get("requested_ref")
         if tracked_ref and previous.get("ref") == tracked_ref:
             scores = previous.get("attempts", {}).get("R1", {}).get("costs", [])
             costs = [s["J"] for s in scores if type(s.get("J")) in (int, float) and math.isfinite(s["J"])]

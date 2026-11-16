@@ -4,7 +4,6 @@ import argparse
 from datetime import datetime, timedelta, timezone
 from hashlib import file_digest
 import json
-import math
 from pathlib import Path
 import re
 import time
@@ -12,10 +11,11 @@ from urllib.parse import parse_qs, urlsplit
 
 from tools.kaggle_parallel_vision import (
     TERMINAL, account_client, error_info, get_existing, normalize_kernel_ref, notebook_fingerprint,
-    safe_message, state_lock, write_json,
+    state_lock, write_json,
 )
 from tools.kaggle_portal_cli import read_recent_runs
 from tools.private_artifact_archive import download, remote_inventory, sdk_types
+from tools.watch_kaggle_vision import hosted_wang_cost
 
 
 SCHEMA = 'continuous_wang_hosted_watch_v1'
@@ -316,26 +316,11 @@ def read_log_signals(inventory, root, task, ref, version):
                 if (len(devices) == 2 and {d['index'] for d in devices} == {0, 1}
                         and all(d['utilization_percent'] <= 100 for d in devices)):
                     samples.append(dict(measured_at=stamp.isoformat() if stamp else None, devices=devices))
-            if not line.startswith('{'):
-                continue
-            try:
-                value = json.loads(line)
-            except ValueError:
-                continue
-            if not isinstance(value, dict) or value.get('task') != task:
-                continue
-            tier, cost, parameters, state = (value.get(k) for k in ('repeat_ids', 'J', 'parameters', 'status'))
-            if (not isinstance(tier, list) or not tier or any(type(n) is not int for n in tier)
-                    or tier not in ([0], list(range(3)), list(range(10))) or not isinstance(parameters, dict)
-                    or not isinstance(state, str) or 'J' not in value or not parameters
-                    or not all(re.fullmatch(r'[a-z][a-z0-9_]{0,48}', key) and type(number) in (int, float)
-                               and math.isfinite(number) for key, number in parameters.items())):
-                continue
-            if cost is not None and (type(cost) not in (int, float) or not math.isfinite(cost) or cost < 0):
-                continue
-            item = dict(repeat_ids=tier, J=cost, parameters=parameters, status=safe_message(state, 100))
-            if item not in scores:
-                scores.append(item)
+            value = hosted_wang_cost(line)
+            if value is not None and value['task'] == task:
+                item = {key: v for key, v in value.items() if key != 'task'}
+                if item not in scores:
+                    scores.append(item)
     return samples[-10:], scores[-40:]
 
 

@@ -78,6 +78,38 @@ def latest_submitted(root=ROOT):
     return jobs_path, state_path
 
 
+WANG_CIRCUIT_FIELDS = frozenset({
+    'w_plus', 'w_minus', 'inhibition_scale', 'tau_nmda_ms', 'background_scale', 'selective_recurrence_scale',
+    'excitatory_tau_ms', 'nmda_conductance_scale', 'inhibitory_tau_ms', 'ampa_decay_ms', 'gaba_decay_ms',
+    'sensory_event_scale', 'effective_w_plus', 'effective_w_minus',
+})
+
+
+def hosted_wang_cost(value):
+    """Recognize only the bounded numeric record emitted by the hosted fitter."""
+    if isinstance(value, str):
+        if not value.startswith('{') or len(value) > 2048:
+            return None
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return None
+    if not isinstance(value, dict) or value.keys() != {'task', 'parameters', 'repeat_ids', 'J', 'status'}:
+        return None
+    parameters, repeats, cost = value['parameters'], value['repeat_ids'], value['J']
+    if (value['task'] not in ('3class', '4class')
+            or value['status'] not in ('scored', 'native_control_ineligible', 'invalid_additive_DT_or_missing_endpoint')
+            or not isinstance(repeats, list) or any(type(n) is not int for n in repeats)
+            or repeats not in ([0], list(range(3)), list(range(10)))
+            or not isinstance(parameters, dict) or not parameters or parameters.keys() - WANG_CIRCUIT_FIELDS
+            or not all(type(number) in (int, float) and abs(number) <= sys.float_info.max
+                       for number in parameters.values())
+            or (cost is not None and (type(cost) not in (int, float) or not 0 <= cost <= sys.float_info.max))
+            or (value['status'] == 'scored') != (cost is not None)):
+        return None
+    return value
+
+
 def _event_lines(event):
     if isinstance(event, list):
         for item in event:
@@ -87,6 +119,8 @@ def _event_lines(event):
     if isinstance(event, dict):
         stream = event.get("stream_name") or event.get("name") or "stdout"
         text = event.get("data", event.get("text", event.get("message", "")))
+        if hosted_wang_cost(event) is not None:
+            text = json.dumps(event)
         if isinstance(text, list):
             text = "".join(str(s) for s in text)
     else:
@@ -98,6 +132,9 @@ def _event_lines(event):
         line = line.strip()
         if line:
             prefix = "[stderr] " if stream == "stderr" else ""
+            if (cost := hosted_wang_cost(line)) is not None:
+                yield prefix + json.dumps(cost, separators=(',', ':'), allow_nan=False)
+                continue
             structured = line.startswith(("VISION_GPU ", "VISION_TRAIN ", "VISION_CACHE ", "RESEARCH_AUDIT ", "WANG_GPU ", "WANG_PROGRESS ", "WANG_STAGE ", "WANG_FINISHED "))
             # Paired learning reports include both arms' class/noise counters
             # and prior TRAIN diagnostics. Cutting those at2KiB breaks JSON and
@@ -135,7 +172,10 @@ def _safe_events(payload):
     """Keep useful event ordering and timestamps, never raw credential-bearing text."""
     if isinstance(payload, list):
         return [event for item in payload for event in _safe_events(item)]
-    source = payload if isinstance(payload, dict) else {"data": str(payload)}
+    if (cost := hosted_wang_cost(payload)) is not None:
+        source = {"data": json.dumps(cost)}
+    else:
+        source = payload if isinstance(payload, dict) else {"data": str(payload)}
     stream = source.get("stream_name") or source.get("name") or "stdout"
     text_source = dict(source, stream_name="stdout", name="stdout")
     event = {"stream_name": stream, "data": "\n".join(_event_lines(text_source))}
