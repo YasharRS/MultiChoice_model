@@ -1,0 +1,469 @@
+{
+  "schema": "W0_v3_paired_R3_focal_recruitment_registration_v1",
+  "scope": "Fixed-input mechanism audit on all 72 cup/pear images at 92% noise and three exact matched v3 streams. Only measured circuit settings are characterized.",
+  "report": {
+    "path_relative_to_work": "continuous_wang_20261116_v50/w0_v3_focal_recruitment_01.json",
+    "sha256": "c8c42a5a3242ed173dc56965864e5a9827df96ea02e3c75bd6e15ec4e94cf6f9"
+  },
+  "source_sha256": "c118064724c54d53f449d15217bdeed96253fa11539a36a3d8b8cd8bb9aa7a08",
+  "images": 72,
+  "repeats": [
+    0,
+    1,
+    2
+  ],
+  "paired_paths_per_candidate": 216,
+  "readout": {
+    "rule": "gated_sustained_same_winner",
+    "threshold_hz": 20.0,
+    "margin_hz": 0.0,
+    "dwell_ms": 50.0,
+    "gate_fraction": 0.0
+  },
+  "candidates": {
+    "99cb87fa546009491aa77fcb67081a4ecf7fa28f3042eee60a5abb2008ea1aa9": {
+      "J_R3": 1.300201692773895,
+      "reference_J_R3": 1.273893527255632,
+      "paired_J_deltas": [
+        0.03364209605443924,
+        0.005463697678809165,
+        0.016899663738683346
+      ],
+      "choice_guard_deltas": {
+        "choice_jsd": 0.0014304878116803421,
+        "accuracy_mae": -0.005555555555555633,
+        "max_response_bias": 0.005555555555555612,
+        "tie_fraction": 0.0,
+        "timeout_fraction": -0.0004629629629629626
+      },
+      "pooled": {
+        "own_commit": {
+          "reference": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.1979166666666665,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "candidate": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.208719135802469,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "matched_peak_change_hz": 0.010802469135802488
+        },
+        "reference_commit": {
+          "reference": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.1979166666666665,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "candidate": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.2141203703703702,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "matched_peak_change_hz": 0.016203703703703724
+        },
+        "earliest_commit": {
+          "reference": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.1875,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "candidate": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.208719135802469,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "matched_peak_change_hz": 0.02121913580246915
+        },
+        "rival_choices": {
+          "reference": 0,
+          "candidate": 0
+        }
+      },
+      "by_direction": {
+        "cup_to_pear": {
+          "own_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.492283950617284,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.5902777777777777,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": 0.09799382716049382
+          },
+          "reference_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.492283950617284,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.5979938271604937,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": 0.10570987654320987
+          },
+          "earliest_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.4822530864197536,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.5902777777777777,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": 0.1080246913580247
+          },
+          "rival_choices": {
+            "reference": 0,
+            "candidate": 0
+          }
+        },
+        "pear_to_cup": {
+          "own_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.9035493827160495,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.8271604938271604,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": -0.07638888888888887
+          },
+          "reference_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.9035493827160495,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.8302469135802466,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": -0.07330246913580245
+          },
+          "earliest_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.892746913580247,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.8271604938271604,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": -0.06558641975308639
+          },
+          "rival_choices": {
+            "reference": 0,
+            "candidate": 0
+          }
+        }
+      },
+      "maximum_rival_peak_hz": {
+        "own_commit": {
+          "reference": 11.666666666666666,
+          "candidate": 15.5
+        },
+        "reference_commit": {
+          "reference": 11.666666666666666,
+          "candidate": 15.5
+        },
+        "earliest_commit": {
+          "reference": 11.666666666666666,
+          "candidate": 15.5
+        }
+      }
+    },
+    "7fd84f88dbeb9026f90fa1f363c9d6111710ff18287923554798d43c4bb8c7f1": {
+      "J_R3": 1.2862248337686275,
+      "reference_J_R3": 1.273893527255632,
+      "paired_J_deltas": [
+        0.011940186774105577,
+        0.005844100329632784,
+        0.020123405652975768
+      ],
+      "choice_guard_deltas": {
+        "choice_jsd": -0.000671878854442802,
+        "accuracy_mae": 0.0013888888888888146,
+        "max_response_bias": -0.001851851851851806,
+        "tie_fraction": 0.0,
+        "timeout_fraction": -0.0004629629629629626
+      },
+      "pooled": {
+        "own_commit": {
+          "reference": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.1979166666666665,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "candidate": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.0308641975308643,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "matched_peak_change_hz": -0.16705246913580243
+        },
+        "reference_commit": {
+          "reference": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.1979166666666665,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "candidate": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.0270061728395063,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "matched_peak_change_hz": -0.17091049382716048
+        },
+        "earliest_commit": {
+          "reference": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.1979166666666665,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "candidate": {
+            "defined_paths": 216,
+            "undefined_paths": 0,
+            "average_peak_hz": 2.0270061728395063,
+            "above_20hz": 0,
+            "above_20hz_50ms": 0,
+            "leading_above_20hz_50ms": 0
+          },
+          "matched_peak_change_hz": -0.17091049382716048
+        },
+        "rival_choices": {
+          "reference": 0,
+          "candidate": 0
+        }
+      },
+      "by_direction": {
+        "cup_to_pear": {
+          "own_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.492283950617284,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.2916666666666665,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": -0.20061728395061731
+          },
+          "reference_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.492283950617284,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.2847222222222223,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": -0.20756172839506173
+          },
+          "earliest_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.492283950617284,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 2.2847222222222223,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": -0.20756172839506173
+          },
+          "rival_choices": {
+            "reference": 0,
+            "candidate": 0
+          }
+        },
+        "pear_to_cup": {
+          "own_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.9035493827160495,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.770061728395062,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": -0.13348765432098764
+          },
+          "reference_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.9035493827160495,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.7692901234567902,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": -0.13425925925925924
+          },
+          "earliest_commit": {
+            "reference": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.9035493827160495,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "candidate": {
+              "defined_paths": 108,
+              "undefined_paths": 0,
+              "average_peak_hz": 1.7692901234567902,
+              "above_20hz": 0,
+              "above_20hz_50ms": 0,
+              "leading_above_20hz_50ms": 0
+            },
+            "matched_peak_change_hz": -0.13425925925925924
+          },
+          "rival_choices": {
+            "reference": 0,
+            "candidate": 0
+          }
+        }
+      },
+      "maximum_rival_peak_hz": {
+        "own_commit": {
+          "reference": 11.666666666666666,
+          "candidate": 10.916666666666666
+        },
+        "reference_commit": {
+          "reference": 11.666666666666666,
+          "candidate": 10.916666666666666
+        },
+        "earliest_commit": {
+          "reference": 11.666666666666666,
+          "candidate": 10.916666666666666
+        }
+      }
+    }
+  },
+  "no_new_simulations": true,
+  "no_new_fits": true
+}
