@@ -1,0 +1,90 @@
+from copy import deepcopy
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from behavioral.pilot.common import sha, write
+from behavioral.research.case_locked_readout import apply_policy
+from behavioral.research.final_wang_native import incumbent
+from decision.readout import causal_rates
+from tools.final_wang_kaggle_gpu import digest, endpoint
+from tools.review_final_wang_hosted import audit_batch, compare_score
+
+
+def test_hosted_audit_replays_counts_and_rejects_tampered_evidence_and_score(tmp_path):
+    batch = tmp_path / "batch-0000"
+    attempt = batch / "attempt-fixture"
+    attempt.mkdir(parents=True)
+    activity = attempt / "activity.npz"
+    receipt = attempt / "runtime_arguments.json"
+    readback = attempt / "runtime_arguments.readback.npz"
+
+    policy = dict(rule="gated_sustained_same_winner", threshold_hz=20., margin_hz=0.,
+                  dwell_ms=50., gate_fraction=0.)
+    job = dict(n_choices=3, decision_readout=policy)
+    seed = 2026110201
+    parameters = incumbent("3class").to_dict()
+    items = [dict(index=i, repeat=0, label=i % 3, noise_level=0.1, source_id=f"stimulus-{i}")
+             for i in range(20)]
+    capsule = SimpleNamespace(
+        evidence=np.arange(20 * 30 * 3, dtype=np.float64).reshape(20, 30, 3) / 1800.,
+        gain=10.,
+    )
+    counts = np.zeros((20, 3, 30000), dtype=np.uint8)
+    for item in items:
+        counts[item["index"], item["label"], 500:3000] = 1
+    times = np.arange(30000, dtype=np.float64) * 0.1
+    chosen = apply_policy(causal_rates(counts), times, policy, window_ms=1000.)
+    assert chosen["choice"].tolist() == [item["label"] for item in items]
+    rows = [endpoint(item, chosen, slot, seed) for slot, item in enumerate(items)]
+
+    np.savez_compressed(readback, fit_tau_gaba=np.array([parameters["gaba_decay_ms"] * 0.001]))
+    write(receipt, dict(
+        status="device_run_completed_readback_verified",
+        parameter_readback=[dict(variable="fit_tau_gaba", passed=True, elements=1)],
+        readback_payload=dict(file_name=readback.name, sha256=sha(readback)),
+    ))
+    proof = dict(
+        key=digest(dict(mode="data", values=items, parameters=parameters, seed=seed, slots=list(range(20)))),
+        activity=activity.relative_to(batch).as_posix(),
+        argument_receipt_sha256=sha(receipt), native_start=1., native_end=3., rows=rows,
+    )
+
+    def publish(evidence, *, update_hash):
+        np.savez_compressed(activity, pool_counts=counts, time_ms=times, input_evidence=evidence,
+                            gain_hz=capsule.gain, **chosen)
+        if update_hash:
+            write(batch / "verified.json", dict(proof, activity_sha256=sha(activity)))
+
+    publish(capsule.evidence, update_hash=True)
+    assert audit_batch(batch, "data", items, seed, parameters, capsule, job) == rows
+
+    modified = capsule.evidence.copy()
+    modified[0, 0, 0] += 1.
+    publish(modified, update_hash=False)
+    with pytest.raises(ValueError, match="CUDA batch artifact changed"):
+        audit_batch(batch, "data", items, seed, parameters, capsule, job)
+    publish(modified, update_hash=True)
+    with pytest.raises(ValueError, match="Frozen sensory schedule changed"):
+        audit_batch(batch, "data", items, seed, parameters, capsule, job)
+
+    replayed = dict(
+        task="3class", parameters=parameters, repeat_ids=[0], status="scored",
+        complete_coverage=True, actual_native_objective=True, native_controls_eligible=True,
+        matched_reference_choice_guards={"accuracy": True},
+        endpoints_within_pooled_human_margins={"accuracy": True},
+        joint_better_than={"reference": True, "no_image": True},
+        J=0.5, reference_J=0.55, no_image_J=0.8,
+        arms={"candidate": {"metrics": {"accuracy_mae": 0.01}}},
+    )
+    produced = deepcopy(replayed)
+    produced["J"] += 5e-13
+    compare_score(produced, replayed)
+    produced["J"] += 1e-7
+    with pytest.raises(ValueError, match="Independent cost check failed for J"):
+        compare_score(produced, replayed)
+    produced = deepcopy(replayed)
+    produced["matched_reference_choice_guards"]["accuracy"] = False
+    with pytest.raises(ValueError, match="matched_reference_choice_guards"):
+        compare_score(produced, replayed)
