@@ -2,8 +2,8 @@
 
 Private Kaggle notebook: https://www.kaggle.com/code/yasharrs/snn-to-wang-weights-pca-and-neural-decisions
 
-The canonical notebook in this branch matches the verified Kaggle version 5.
-The final section uses individual R-STDP Conv3 sites ranked on visual TRAIN and compares
+The canonical notebook in this branch matches the source of private Kaggle version 10.
+The size-sweep section uses individual R-STDP Conv3 sites ranked on visual TRAIN and compares
 the original 3,600-site class pool with all 90,000 sites. It sweeps powers of two
 and reports how well first-spike counts separate the target class from its
 hardest rival on visual TEST. Run the section to regenerate the nine-page PDF
@@ -12,6 +12,14 @@ The [size sweep record](../research/CONV3_RSTDP_SIZE_SWEEP_20261115.json) pins
 the checkpoints, notebook revision, and ordered sites at each observed peak.
 Sizes that peak on these TEST views are exploratory. Performance on new images
 can be assessed after choosing sizes on a separate validation split.
+
+The R-STDP v5 section plots the sensory Poisson input rates in hertz for the
+preliminary R-STDP configurations `v506` (three choices) and `v519` (four choices).
+It saves the two 30-bin figures and a figure of mean input rates by noise level.
+
+The final section plots the frozen T11 and W0 input rates against the 30 stored
+step numbers. It marks the step where the correct channel takes a sustained lead
+and saves separate PNG and vector PDF figures for both models.
 
 This read-only notebook explains the protected reviewed model identities using
 saved outputs. It performs no training, fitting, new SNN extraction, or Wang simulation.
