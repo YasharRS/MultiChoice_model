@@ -143,7 +143,7 @@ def verify_science(inv, folder, batch, job, cfg, capsule, temp):
     name = f"argument_receipts/batches__batch_{batch['index']:04d}.json"
     require(receipt["relative_path"] == name and sha(inv.get(OUTPUT+name)) == receipt["sha256"],
             "Actual runtime argument receipt differs")
-    verify_receipt(inv, OUTPUT+name, [params]*20, schedule)
+    verify_receipt(inv, OUTPUT+name, [params.to_dict()]*len(slots), schedule)
     raw = engine.load_archive(inv.get(folder+"activity.npz"))
     require(set(raw) == {"pool_counts", "time_ms", "input_evidence", "gain_hz"}
             and np.array_equal(raw["input_evidence"], e) and np.array_equal(raw["gain_hz"], np.asarray(gain)),
