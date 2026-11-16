@@ -1,6 +1,8 @@
 """Independent audit guards for the continuous hosted checkpoint."""
 
 from dataclasses import replace
+from hashlib import sha256
+import json
 
 import pytest
 
@@ -64,3 +66,28 @@ def test_rejected_r10_can_precede_the_next_circuit_but_cannot_be_labeled_accepte
 def test_local_target_comparison_does_not_treat_bool_as_a_number():
     assert review.compare_values({'observations': [10. + 1e-13]}, {'observations': [10.]})
     assert not review.compare_values({'verified': [True]}, {'verified': [1]})
+
+
+def test_audit_accepts_exact_resumed_version_with_same_artifact_hash_guards(tmp_path, monkeypatch):
+    ref = 'hmohammadi03/wang-resumable'
+    job = 'hosted-4class'
+    directory = tmp_path / 'artifact_backups' / job / sha256(ref.encode()).hexdigest()[:12] / 'v2'
+    local = directory / 'source_identity.json'
+    local.parent.mkdir(parents=True)
+    local.write_bytes(b'{}')
+    inventory = tmp_path / 'artifact_inventory' / (job + '.json')
+    inventory.parent.mkdir()
+    inventory.write_text(json.dumps(dict(
+        schema='vision_artifact_inventory_v1', job=job, account='hmohammadi03', ref=ref,
+        version_number=2, backup_complete=True, local_directory=str(directory),
+        files=[dict(name='wang_fit/source_identity.json', backup_status='verified', local_path=str(local),
+                    downloaded_bytes=2, sha256=sha256(b'{}').hexdigest())])), encoding='utf-8')
+
+    def read_preserved_result(_package, _hash, root, **_kwargs):
+        return dict(artifact=(root / 'source_identity.json').read_text())
+
+    monkeypatch.setattr(review, 'audit', read_preserved_result)
+    result = review.audit_inventory(None, None, inventory, ref, 2, registration=None)
+    assert result['artifact'] == '{}' and result['whole_version_preserved'] and result['kaggle_version'] == 2
+    with pytest.raises(ValueError, match='Inventory identity mismatch: version_number'):
+        review.audit_inventory(None, None, inventory, ref, 1, registration=None)

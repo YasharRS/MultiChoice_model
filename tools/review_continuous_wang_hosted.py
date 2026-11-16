@@ -288,7 +288,9 @@ def audit_inventory(package, expected_sha256, path, ref, version, *, registratio
     source = bind(path)
     job_name = read(path)['job']
     require(re.fullmatch(r'[A-Za-z0-9_-]{1,64}', job_name) and path.parent.name == 'artifact_inventory'
-            and path.name == job_name + '.json' and version == 1, 'Use an exact version-1 backup inventory')
+            and path.name == job_name + '.json' and type(version) is int and version > 0
+            and re.fullmatch(r'[A-Za-z0-9_-]+/[A-Za-z0-9_-]+', ref),
+            'Use an exact saved notebook version and its backup inventory')
     job = dict(job=job_name, account=ref.split('/')[0], kernel_slug=ref)
     inventory = WindowsArtifactInventory(path, job, dict(version_number=version), path.parent.parent)
     with TemporaryDirectory(dir=path.parent.parent, prefix='review_') as temp:
