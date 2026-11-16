@@ -33,6 +33,28 @@ def compare_values(a, b):
     return type(a) is type(b) and a == b
 
 
+def verify_specification(state, inputs):
+    """Verify the worker digest while keeping the independent scorer unchanged."""
+    if state['specification'] == search.prior.digest(inputs):
+        return 'exact_local_recomputation'
+    baseline = inputs['baseline_R10']
+    r1 = [record for wave in state['waves'] for record in wave['records']]
+    scores = [row['score'] for row in (*r1, *state['R3'], *state['R10_attempts'])
+              if row['score'].get('actual_native_objective') is True]
+    arms = [score['arms']['no_image'] for score in scores]
+    require(arms and all(arm == arms[0] and score['no_image_J'] == arm['objective']['J']
+                         for score, arm in zip(scores, arms, strict=True)),
+            'Checkpoint search inputs changed')
+    # The constant no-image arm can differ by one floating-point bit across
+    # platforms. Use the unanimous worker value only for the exact hash check.
+    worker = dict(baseline, arms=dict(baseline['arms'], no_image=arms[0]),
+                  no_image_J=arms[0]['objective']['J'])
+    require(compare_values(worker, baseline)
+            and state['specification'] == search.prior.digest(dict(inputs, baseline_R10=worker)),
+            'Checkpoint search inputs changed')
+    return 'exact_worker_digest_with_equivalent_no_image_arm'
+
+
 def verify_order(state, center, protocol, guide, baseline, rebuild):
     """Walk the committed action sequence; R3/R10 must follow their own measured starter."""
     nominal = protocol['nominal_observations']
@@ -159,6 +181,7 @@ def verify_release(root, state, measured, baseline, expected_sha256):
 
 def audit(package, expected_sha256, root, *, registration, t11_reference=None):
     package, root = Path(package).resolve(strict=True), Path(root).resolve(strict=True)
+    review_source = bind(__file__)
     package_ref = bind(package)
     require(package_ref['sha256'] == expected_sha256, 'Unexpected private notebook input capsule')
     identity = read(root/'source_identity.json')
@@ -194,11 +217,11 @@ def audit(package, expected_sha256, root, *, registration, t11_reference=None):
         require(state['schema'] == search.SCHEMA and state['task'] == task
                 and state['incarnation'] == expected_sha256, 'The hosted checkpoint belongs to another task or capsule')
         protocol = dict(study['search'], initial_measurements=packaged['warm_start_measurements'])
-        specification = search.prior.digest(dict(task=task, incarnation=expected_sha256, center=center,
+        inputs = dict(task=task, incarnation=expected_sha256, center=center,
             initial=protocol['initial_measurements'], baseline_R10=packaged_baseline,
-            guide=packaged['repeat_variability_guide'], **study['search']))
-        require(state['specification'] == specification, 'Checkpoint search inputs changed')
+            guide=packaged['repeat_variability_guide'], **study['search'])
         search.verify_checkpoint(state, root/'optimization', task)
+        specification_proof = verify_specification(state, inputs)
 
         replayed_repeats, seed_sessions = {}, {}
 
@@ -243,8 +266,10 @@ def audit(package, expected_sha256, root, *, registration, t11_reference=None):
         release = verify_release(root, state, measured, baseline, expected_sha256)
 
     require(bind(package) == package_ref, 'The original input changed during independent replay')
-    return dict(identity, schema=SCHEMA, source=bind(__file__), input_capsule=package_ref,
+    require(bind(__file__) == review_source, 'The reviewer changed during independent replay')
+    return dict(identity, schema=SCHEMA, source=review_source, input_capsule=package_ref,
                 local_objective_registration=registration_ref, measured_reports=measured,
+                checkpoint_specification_validation=specification_proof,
                 verified_new_measurements=sum(len(r['repeat_ids']) == 1 and r['actual_native_objective'] for r in measured),
                 verified_dual_replay_seeds=sorted(seed_sessions), pending=pending,
                 independently_verified_pending_repeats=pending_repeats,
@@ -293,7 +318,14 @@ def audit_inventory(package, expected_sha256, path, ref, version, *, registratio
             'Use an exact saved notebook version and its backup inventory')
     job = dict(job=job_name, account=ref.split('/')[0], kernel_slug=ref)
     inventory = WindowsArtifactInventory(path, job, dict(version_number=version), path.parent.parent)
-    with TemporaryDirectory(dir=path.parent.parent, prefix='review_') as temp:
+    scratch = path.parent.parent
+    if os.name == 'nt':
+        # Keep the hard-link projection on the same volume and short enough
+        # for the native readers and cleanup to open nested activity paths.
+        system_temp = Path(gettempdir()).resolve()
+        if system_temp.drive.casefold() == scratch.drive.casefold():
+            scratch = min((scratch, system_temp), key=lambda directory: len(str(directory)))
+    with TemporaryDirectory(dir=scratch, prefix='wang_review_') as temp:
         root = Path(temp)/'wang_fit'
         for name, local in inventory.verified.items():
             if name.startswith('wang_fit/'):

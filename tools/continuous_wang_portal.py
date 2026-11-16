@@ -42,6 +42,9 @@ def hosted_rows(root, work, now):
             watcher, observed_at = observed, stamp
             break
     observations = watcher.get("tasks", {})
+    review, _, _ = snapshot(root / "research" / "CONTINUOUS_WANG_HOSTED_V2_REVIEW_20261117.json", root)
+    reviewed_tasks = (review.get("tasks", {}) if review.get("schema") ==
+                      "continuous_wang_hosted_v2_saved_snapshot_review_v1" else {})
     account_fields = {"3class": "t11_account", "4class": "W0_account"}
     fresh_observation = observed_at is not None and -2 <= (now - observed_at).total_seconds() <= 180
     rows = []
@@ -62,13 +65,20 @@ def hosted_rows(root, work, now):
                     phase = ("نمونهٔ تازهٔ GPU در لاگ ثبت شد" if observation.get("gpu_fresh") is True
                              else "نمونهٔ قبلی GPU در لاگ ثبت شده")
             elif state == "COMPLETE":
-                phase = "نسخه پایان یافت · منتظر بازبینی محلی خروجی"
+                phase = f"نسخهٔ {observation['version']} ذخیره شد · بازبینی خروجی نسخه"
             elif state:
                 phase = f"وضعیت نسخهٔ خصوصی در کگل {state}"
             measured = [row["J"] for row in observation.get("provisional_scores", [])
                         if type(row.get("J")) in (int, float) and math.isfinite(row["J"])]
             if measured:
                 phase += f" · آخرین هزینهٔ موقت {measured[-1]:.4f}"
+        previous = reviewed_tasks.get(task, {})
+        tracked_ref = observation.get("ref") or observation.get("requested_ref")
+        if tracked_ref and previous.get("ref") == tracked_ref:
+            scores = previous.get("attempts", {}).get("R1", {}).get("costs", [])
+            costs = [s["J"] for s in scores if type(s.get("J")) in (int, float) and math.isfinite(s["J"])]
+            if costs and type(previous.get("version")) is int:
+                phase += f" · نسخهٔ {previous['version']} بازبینی شد، بهترین هزینهٔ تک‌تکراری {min(costs):.4f}"
         stamp = observed_at or prepared_at
         if stamp and observed_at and (now - stamp).total_seconds() > 180:
             phase += " · آخرین وضعیت ذخیره‌شده"

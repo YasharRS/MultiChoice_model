@@ -54,8 +54,10 @@ def test_hosted_ready_card_changes_only_with_bound_exact_observation(tmp_path):
 
     retry = status.parent.parent / "hosted_watch_02" / "status.json"
     retry.parent.mkdir()
+    ref = "yasharrs/t11-private"
     retry.write_text(json.dumps({"schema": "continuous_wang_hosted_watch_v1", "handoff": {"sha256": digest},
-                                 "tasks": {"3class": {"version": None, "status": "awaiting_new_saved_version"}}}),
+                                 "tasks": {"3class": {"version": None, "status": "awaiting_new_saved_version",
+                                                      "requested_ref": ref}}}),
                      encoding="utf-8")
     t11, _ = local_fit_rows(root, datetime.now(timezone.utc))
     assert "منتظر ذخیرهٔ نسخهٔ اجرایی بعدی" in t11["stage"]
@@ -71,3 +73,14 @@ def test_hosted_ready_card_changes_only_with_bound_exact_observation(tmp_path):
     assert "3 امتیاز تأییدشده، 0 رد" in t11["stage"]
     assert "1 امتیاز تأییدشده، 2 رد" in w0["stage"]
     assert t11["attempts_complete"] == w0["attempts_complete"] == 0
+
+    (root / "research" / "CONTINUOUS_WANG_HOSTED_V2_REVIEW_20261117.json").write_text(json.dumps({
+        "schema": "continuous_wang_hosted_v2_saved_snapshot_review_v1", "tasks": {
+            "3class": dict(ref=ref, version=2, attempts={"R1": {"costs": [{"J": 1.23}, {"J": 1.101344}]}}),
+            "4class": dict(ref="yshahir/different", version=2, attempts={"R1": {"costs": [{"J": 1.25}]}}),
+        },
+    }), encoding="utf-8")
+    t11, w0 = local_fit_rows(root, datetime.now(timezone.utc))
+    assert "نسخهٔ 2 بازبینی شد، بهترین هزینهٔ تک‌تکراری 1.1013" in t11["stage"]
+    assert "بازبینی شد" not in w0["stage"]
+    assert t11["attempts_complete"] == 0

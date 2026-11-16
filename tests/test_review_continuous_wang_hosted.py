@@ -68,6 +68,24 @@ def test_local_target_comparison_does_not_treat_bool_as_a_number():
     assert not review.compare_values({'verified': [True]}, {'verified': [1]})
 
 
+def test_checkpoint_digest_can_reconcile_only_equivalent_worker_no_image_arm():
+    def arm(jsd):
+        return dict(metrics=dict(choice_jsd=jsd), objective=dict(J=2.))
+
+    local = dict(baseline_R10=dict(arms=dict(no_image=arm(.29753993326119366)), no_image_J=2.))
+    worker_arm = arm(.2975399332611936)
+    worker = dict(baseline_R10=dict(arms=dict(no_image=worker_arm), no_image_J=2.))
+    score = dict(actual_native_objective=True, arms=dict(no_image=worker_arm), no_image_J=2.)
+    state = dict(waves=[dict(records=[dict(score=score)])], R3=[], R10_attempts=[],
+                 specification=review.search.prior.digest(worker))
+    assert review.verify_specification(state, local) == 'exact_worker_digest_with_equivalent_no_image_arm'
+    assert review.verify_specification(state, worker) == 'exact_local_recomputation'
+    altered = dict(score, arms=dict(no_image=arm(.30)))
+    state['R3'] = [dict(score=altered)]
+    with pytest.raises(ValueError, match='Checkpoint search inputs changed'):
+        review.verify_specification(state, local)
+
+
 def test_audit_accepts_exact_resumed_version_with_same_artifact_hash_guards(tmp_path, monkeypatch):
     ref = 'hmohammadi03/wang-resumable'
     job = 'hosted-4class'
