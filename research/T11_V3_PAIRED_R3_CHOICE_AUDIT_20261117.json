@@ -1,0 +1,201 @@
+{
+  "schema": "t11_v3_paired_R3_choice_audit_registration_v1",
+  "scope": "Retrospective choice attribution for the three new eligible v3 t11 circuits; descriptive same-cohort data.",
+  "native_artifact": {
+    "path_relative_to_work": "continuous_wang_20261116_v50/t11_saved_v3_r3_choice_audit_01.json",
+    "sha256": "145fb42aae46bd0dcb9b3d8826b17f0a4b0939969d18351264332cf684d9b4ba"
+  },
+  "source_sha256": "778a1cd54de8692ba2ee5f547ba2f5830ddacc6b9580619060856a5ed754bbae",
+  "objective_sha256": "42a05859658ef5b5d9dc13048e08b05ca2aab703ea0904f6364730986f1a15da",
+  "best_of_three_by_observed_J": "f15c41a6968269cb0c2a67e3739a44540616324c3e9c02ae4e7b03fbbc452c56",
+  "candidates": [
+    {
+      "identity": "d1f009eec9e5f6dd071eb2c591f071f041e873b4257fa1c2d812ac7bdaafd343",
+      "J": 1.1911701101866075,
+      "matched_reference_J": 1.21994685936215,
+      "normalized_objective_change": {
+        "choice": -0.052806459101593095,
+        "DT": -0.0007844286923943122,
+        "confidence": -0.032739359732640305
+      },
+      "nominal_choice_guard_delta": {
+        "choice_jsd": -0.00041604599421870767,
+        "accuracy_mae": -0.004629629629629081,
+        "max_response_bias": -0.0043209876543209985,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0006172839506172838
+      },
+      "original_guards_failed": [
+        "timeout_fraction"
+      ],
+      "native_paired_paths": 1620,
+      "cow_92": {
+        "answer_order": [
+          "cow",
+          "dog",
+          "horse",
+          "tie",
+          "timeout"
+        ],
+        "human_probabilities": [
+          0.41666666666666086,
+          0.29305555555555174,
+          0.290277777777774,
+          0.0,
+          0.0
+        ],
+        "reference_counts": [
+          54,
+          7,
+          47,
+          0,
+          0
+        ],
+        "candidate_counts": [
+          49,
+          8,
+          51,
+          0,
+          0
+        ],
+        "horse_to_dog_by_repeat": [
+          0,
+          1,
+          0
+        ],
+        "dog_to_horse_by_repeat": [
+          1,
+          0,
+          0
+        ]
+      },
+      "horse_92_jsd_cell_change": -0.013255823640976605
+    },
+    {
+      "identity": "4250637ce4436a80827d86e796c86f4ce084a00bd923f12a9ad27d24aad11e01",
+      "J": 1.2077471398915518,
+      "matched_reference_J": 1.21994685936215,
+      "normalized_objective_change": {
+        "choice": -0.22382672680017457,
+        "DT": -0.004935379953435182,
+        "confidence": 0.19216294834181447
+      },
+      "nominal_choice_guard_delta": {
+        "choice_jsd": -0.0030935226260777257,
+        "accuracy_mae": -0.00697530864197464,
+        "max_response_bias": 0.007407407407407404,
+        "tie_fraction": 0.0,
+        "timeout_fraction": -0.0012345679012345679
+      },
+      "original_guards_failed": [
+        "max_response_bias"
+      ],
+      "native_paired_paths": 1620,
+      "cow_92": {
+        "answer_order": [
+          "cow",
+          "dog",
+          "horse",
+          "tie",
+          "timeout"
+        ],
+        "human_probabilities": [
+          0.41666666666666086,
+          0.29305555555555174,
+          0.290277777777774,
+          0.0,
+          0.0
+        ],
+        "reference_counts": [
+          54,
+          7,
+          47,
+          0,
+          0
+        ],
+        "candidate_counts": [
+          49,
+          9,
+          50,
+          0,
+          0
+        ],
+        "horse_to_dog_by_repeat": [
+          0,
+          2,
+          0
+        ],
+        "dog_to_horse_by_repeat": [
+          0,
+          0,
+          0
+        ]
+      },
+      "horse_92_jsd_cell_change": -0.04431487181247905
+    },
+    {
+      "identity": "f15c41a6968269cb0c2a67e3739a44540616324c3e9c02ae4e7b03fbbc452c56",
+      "J": 1.1769216930691697,
+      "matched_reference_J": 1.21994685936215,
+      "normalized_objective_change": {
+        "choice": -0.24823324440031547,
+        "DT": -0.00193266962800831,
+        "confidence": 0.12109041514938279
+      },
+      "nominal_choice_guard_delta": {
+        "choice_jsd": -0.0034004783252852937,
+        "accuracy_mae": -0.00802469135802468,
+        "max_response_bias": 0.001234567901234565,
+        "tie_fraction": 0.0,
+        "timeout_fraction": -0.0012345679012345679
+      },
+      "original_guards_failed": [
+        "max_response_bias"
+      ],
+      "native_paired_paths": 1620,
+      "cow_92": {
+        "answer_order": [
+          "cow",
+          "dog",
+          "horse",
+          "tie",
+          "timeout"
+        ],
+        "human_probabilities": [
+          0.41666666666666086,
+          0.29305555555555174,
+          0.290277777777774,
+          0.0,
+          0.0
+        ],
+        "reference_counts": [
+          54,
+          7,
+          47,
+          0,
+          0
+        ],
+        "candidate_counts": [
+          54,
+          7,
+          47,
+          0,
+          0
+        ],
+        "horse_to_dog_by_repeat": [
+          0,
+          1,
+          0
+        ],
+        "dog_to_horse_by_repeat": [
+          1,
+          0,
+          0
+        ]
+      },
+      "horse_92_jsd_cell_change": -0.051539912817927254
+    }
+  ],
+  "new_fit": false,
+  "new_remote_submissions": 0
+}
