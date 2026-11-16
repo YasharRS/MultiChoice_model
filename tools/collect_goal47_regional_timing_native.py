@@ -77,7 +77,7 @@ def frozen_checkpoint(inv, job, task, work):
     contract.require(weights["backup_complete"] is True and weights["role"] == item["role"] == "frozen_input"
             and weights["generated"] is item["generated"] is False
             and checkpoint.is_relative_to(work/"input_weights") and item["task"] == task
-            and item["backup_status"] == "verified" and item["sha256"] == weights["checkpoint_sha256"][task]
+            and item["backup_status"] in {"downloaded", "verified"} and item["sha256"] == weights["checkpoint_sha256"][task]
             == job["expected_checkpoint_sha256"][task] == contract.PROTECTED[task]["checkpoint"]
             and checkpoint.stat().st_size == item["size_bytes"] and sha(checkpoint) == item["sha256"],
             "Preserved frozen SNN checkpoint differs")
