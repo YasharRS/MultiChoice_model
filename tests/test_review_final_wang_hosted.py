@@ -1,6 +1,7 @@
 from copy import deepcopy
 import hashlib
 from types import SimpleNamespace
+from zipfile import ZipFile
 
 import numpy as np
 import pytest
@@ -14,6 +15,7 @@ from decision.inputs import RateSchedule
 from decision.readout import causal_rates
 from tools.final_wang_kaggle_gpu import digest, endpoint
 from tools.final_wang_kaggle_loop import SCHEMA
+from tools import review_final_wang_hosted as review
 from tools.review_final_wang_hosted import audit_assignment, audit_batch, audit_selection, compare_score
 
 
@@ -172,3 +174,25 @@ def test_hosted_audit_rejects_wrong_winner_and_final_acceptance(tmp_path):
     final["accepted"] = False
     with pytest.raises(ValueError, match="recommendation or acceptance"):
         audit_selection(tmp_path, state, paired, locked, reference)
+
+
+def test_editor_zip_audit_keeps_snapshot_and_rejects_windows_aliases(tmp_path, monkeypatch):
+    archive = tmp_path / "W0_wang_fit_outputs.zip"
+    with ZipFile(archive, "w") as zipped:
+        zipped.writestr("wang_fit/source_identity.json", "{}")
+        zipped.writestr("wang_fit/optimization/checkpoint.json", "{}")
+
+    def audited(package, expected_sha256, root):
+        assert (root / "source_identity.json").read_text() == "{}"
+        assert (root / "optimization" / "checkpoint.json").read_text() == "{}"
+        return {"verified_example": True}
+
+    monkeypatch.setattr(review, "audit", audited)
+    receipt = review.audit_zip(tmp_path / "package.bin", "fixture", archive)
+    assert receipt["verified_example"] and receipt["snapshot_files"] == 2
+    assert receipt["snapshot_archive_sha256"] == sha(archive)
+
+    with ZipFile(archive, "a") as zipped:
+        zipped.writestr("wang_fit/Optimization/other.json", "{}")
+    with pytest.raises(ValueError, match="Ambiguous snapshot paths"):
+        review.audit_zip(tmp_path / "package.bin", "fixture", archive)

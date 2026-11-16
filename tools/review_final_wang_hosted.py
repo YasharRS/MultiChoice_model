@@ -5,9 +5,10 @@ from collections import Counter
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
-from tempfile import TemporaryDirectory
+from shutil import copyfileobj, disk_usage
+from tempfile import TemporaryDirectory, gettempdir
 from zipfile import ZipFile
 
 import numpy as np
@@ -267,7 +268,8 @@ def audit_selection(root, state, paired, locked, reference):
                 "Released report differs from the audited final checkpoint")
         reported = locked if recommended == "locked_candidate" else reference
         require(release["selected_wang_parameters"] == locked["parameters"]
-                and release["recommended_wang_parameters"] == reported["parameters"],
+                and release["recommended_wang_parameters"] == reported["parameters"]
+                and read(root / "optimized_wang_parameters.json") == reported["parameters"],
                 "Released parameter identity differs")
         compare_score(release["recommended_R10_report"], reported)
     return dict(verified_selection=expected, verified_disposition=dict(status=status, accepted=accepted,
@@ -347,6 +349,41 @@ def audit(package, expected_sha256, root):
                 verified_release_files=artifacts, **disposition)
 
 
+def audit_zip(package, expected_sha256, path):
+    """Verify a downloaded editor snapshot while keeping the original ZIP intact."""
+    from tools.backup_zip_transport import validate_archive
+
+    archive_sha256 = sha(path)
+    free = disk_usage(gettempdir()).free
+    with ZipFile(path) as archive:
+        files = validate_archive(archive, free, free)
+        paths = {PurePosixPath(name) for name in files}
+        directories = {parent for p in paths for parent in p.parents if parent.parts}
+        distinct = paths | directories
+        names = {p.as_posix().casefold() for p in distinct}
+        require(len(paths) == len(files) and not paths & directories and len(names) == len(distinct),
+                "Ambiguous snapshot paths")
+        require(all(p.parts and p.parts[0] == "wang_fit" and p.as_posix() in files
+                    and all(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*", part)
+                            and not part.endswith(".")
+                            and not re.fullmatch(r"(?i)(con|prn|aux|nul|com[0-9]|lpt[0-9])", part.split(".")[0])
+                            for part in p.parts) for p in paths),
+                "Snapshot must contain a single safe wang_fit tree")
+        require({"wang_fit/source_identity.json", "wang_fit/optimization/checkpoint.json"} <= files.keys(),
+                "Snapshot is missing its source identity or optimizer checkpoint")
+        with TemporaryDirectory(prefix="wang_fit_") as temp:
+            stage = Path(temp).resolve()
+            for p in sorted(paths):
+                destination = stage.joinpath(*p.parts)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                with archive.open(files[p.as_posix()]) as stream, destination.open("xb") as out:
+                    copyfileobj(stream, out)
+            verified = audit(package, expected_sha256, stage / "wang_fit")
+    require(archive_sha256 == sha(path), "Snapshot ZIP changed during verification")
+    return dict(verified, recovery_transport="interactive_editor_zip", snapshot_archive_sha256=archive_sha256,
+                snapshot_files=len(files))
+
+
 def audit_inventory(package, expected_sha256, path, ref, version):
     """Create a temporary hardlink view of the verified, flattened backup."""
     from tools.vision_artifacts import _io_path
@@ -376,6 +413,7 @@ if __name__ == "__main__":
     p.add_argument("--expected-sha256", required=True)
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--results", type=Path)
+    source.add_argument("--results-zip", type=Path)
     source.add_argument("--inventory", type=Path)
     p.add_argument("--ref")
     p.add_argument("--version", type=int)
@@ -386,6 +424,8 @@ if __name__ == "__main__":
         require(args.ref and args.version, "Supply the audited Kaggle owner/slug and version")
         value = audit_inventory(package, args.expected_sha256, args.inventory.resolve(strict=True),
                                 args.ref, args.version)
+    elif args.results_zip:
+        value = audit_zip(package, args.expected_sha256, args.results_zip.resolve(strict=True))
     else:
         value = audit(package, args.expected_sha256, args.results.resolve(strict=True))
     with args.report.open("x", encoding="utf-8") as stream:
