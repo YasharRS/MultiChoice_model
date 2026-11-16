@@ -1,4 +1,5 @@
 from copy import deepcopy
+import hashlib
 from types import SimpleNamespace
 
 import numpy as np
@@ -7,6 +8,9 @@ import pytest
 from behavioral.pilot.common import sha, write
 from behavioral.research.case_locked_readout import apply_policy
 from behavioral.research.final_wang_native import incumbent
+from bridge.schedule import construct_schedule
+from decision.config import WangConfig
+from decision.inputs import RateSchedule
 from decision.readout import causal_rates
 from tools.final_wang_kaggle_gpu import digest, endpoint
 from tools.review_final_wang_hosted import audit_batch, compare_score
@@ -39,9 +43,21 @@ def test_hosted_audit_replays_counts_and_rejects_tampered_evidence_and_score(tmp
     assert chosen["choice"].tolist() == [item["label"] for item in items]
     rows = [endpoint(item, chosen, slot, seed) for slot, item in enumerate(items)]
 
-    np.savez_compressed(readback, fit_tau_gaba=np.array([parameters["gaba_decay_ms"] * 0.001]))
+    gaba = np.array([parameters["gaba_decay_ms"] * 0.001])
+    np.savez_compressed(readback, fit_tau_gaba=gaba)
+    schedule = RateSchedule(construct_schedule(capsule.evidence, capsule.gain, offset_ms=1050.)).packed(
+        WangConfig(3, batch_size=20, seed=seed, stim_on_ms=50., stim_off_ms=1050.))
+
+    def spec(name, kind, array):
+        raw = array.tobytes(order="C")
+        return dict(variable=name, kind=kind, shape=list(array.shape), dtype=str(array.dtype),
+                    filename=name + ".bin", bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
+                    exact_official_serialized_bytes=True)
+
     write(receipt, dict(
         status="device_run_completed_readback_verified",
+        arrays=[spec("fit_tau_gaba", "VariableView", gaba),
+                spec("wang_stimulus_rates.values", "TimedArray", schedule)],
         parameter_readback=[dict(variable="fit_tau_gaba", passed=True, elements=1)],
         readback_payload=dict(file_name=readback.name, sha256=sha(readback)),
     ))
@@ -87,4 +103,9 @@ def test_hosted_audit_replays_counts_and_rejects_tampered_evidence_and_score(tmp
     produced = deepcopy(replayed)
     produced["matched_reference_choice_guards"]["accuracy"] = False
     with pytest.raises(ValueError, match="matched_reference_choice_guards"):
+        compare_score(produced, replayed)
+    replayed["per_repeat_J_delta"] = [-.04, -.02, .01]
+    produced = deepcopy(replayed)
+    produced["per_repeat_J_delta"][-1] = -.01
+    with pytest.raises(ValueError, match="paired repeat differences"):
         compare_score(produced, replayed)

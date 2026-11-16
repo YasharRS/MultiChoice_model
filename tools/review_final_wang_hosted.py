@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from collections import Counter
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,9 +18,47 @@ from behavioral.research.case_parallel_gpu import validate_counts
 from behavioral.research.control_eligibility import preferred_response
 from behavioral.research.final_wang_native import incumbent, load_archive, load_capsule, require
 from behavioral.research.intrinsic_plan import control_evidence
+from bridge.schedule import construct_schedule
+from decision.config import WangConfig
+from decision.inputs import RateSchedule
 from decision.readout import causal_rates
 from tools.final_wang_kaggle_entry import scoring_record
 from tools.final_wang_kaggle_gpu import checked_batch, coverage, digest, endpoint
+
+
+def audit_transport(transport, readback, evidence, gain, k, seed):
+    variables = load_archive(readback)
+    checks = transport["parameter_readback"]
+    specs = transport["arrays"]
+    names = [spec["variable"] for spec in specs if spec["kind"] == "VariableView"]
+    require(len(set(names)) == len(names) == len(variables) == len(checks)
+            and set(names) == set(variables) == {check["variable"] for check in checks},
+            "Applied and submitted circuit variables differ")
+    require(all(check["elements"] == variables[check["variable"]].size for check in checks),
+            "Applied circuit array size differs")
+
+    cfg = WangConfig(k, batch_size=20, seed=seed, stim_on_ms=50., stim_off_ms=1050.)
+    schedule = RateSchedule(construct_schedule(evidence, gain, offset_ms=1050.)).packed(cfg)
+    timed = [spec for spec in specs if spec["kind"] == "TimedArray"]
+    require(len(timed) == 1 and timed[0]["variable"] == "wang_stimulus_rates.values",
+            "Expected exactly one frozen sensory rate argument")
+    for spec in specs:
+        name = spec["variable"]
+        if spec["kind"] == "TimedArray":
+            actual = schedule
+        else:
+            require(spec["kind"] == "VariableView", "Unknown native argument type")
+            actual = variables[name]
+        require(np.isfinite(actual).all(), "Nonfinite applied circuit or sensory argument")
+        if "filename" not in spec:
+            require(spec["kind"] == "VariableView" and np.all(actual == float(spec["scalar_value"])),
+                    f"Applied scalar differs from command: {name}")
+            continue
+        payload = actual.tobytes(order="C")
+        require(spec["shape"] == list(actual.shape) and spec["dtype"] == str(actual.dtype)
+                and spec["bytes"] == len(payload) and spec["exact_official_serialized_bytes"] is True
+                and spec["sha256"] == hashlib.sha256(payload).hexdigest(),
+                f"Applied array differs from command: {name}")
 
 
 def audit_batch(path, mode, items, seed, parameters, capsule, job):
@@ -45,6 +84,7 @@ def audit_batch(path, mode, items, seed, parameters, capsule, job):
                          else capsule.evidence[item["index"]] for item in items])
     require(float(saved["gain_hz"]) == capsule.gain and np.array_equal(saved["input_evidence"], evidence),
             "Frozen sensory schedule changed")
+    audit_transport(transport, readback, evidence, capsule.gain, k, seed)
     rates = causal_rates(saved["pool_counts"], dt_ms=.1, pool_size=240, window_ms=50.)
     chosen = apply_policy(rates, saved["time_ms"], job["decision_readout"], window_ms=1000.)
     require(all(np.array_equal(saved[key], values, equal_nan=True) for key, values in chosen.items()),
@@ -87,17 +127,26 @@ def audit_repeat(root, plan, parameters, repeat, capsule, job):
 def compare_score(produced, replayed):
     for key in ("task", "parameters", "repeat_ids", "status", "complete_coverage",
                 "actual_native_objective", "native_controls_eligible", "matched_reference_choice_guards",
-                "endpoints_within_pooled_human_margins", "joint_better_than"):
+                "endpoints_within_pooled_human_margins", "joint_better_than", "registration_sha256",
+                "repeats", "native_paths", "original_observations", "margins", "confidence_map_unchanged",
+                "observer_refits", "RT_scored"):
         require(produced.get(key) == replayed.get(key), f"Independent score check failed for {key}")
+
+    def close(a, b):
+        return (a is None and b is None) or (a is not None and b is not None and np.isclose(a, b, rtol=0, atol=1e-12))
+
     for key in ("J", "reference_J", "no_image_J"):
-        a, b = produced.get(key), replayed.get(key)
-        require((a is None and b is None) or (a is not None and b is not None
-                and np.isclose(a, b, rtol=0, atol=1e-12)), f"Independent cost check failed for {key}")
+        require(close(produced.get(key), replayed.get(key)), f"Independent cost check failed for {key}")
+    guards, rebuilt = produced.get("guard_deltas", {}), replayed.get("guard_deltas", {})
+    require(guards.keys() == rebuilt.keys() and all(close(guards[k], v) for k, v in rebuilt.items()),
+            "Independent numeric choice safeguards differ")
+    paired, rebuilt = produced.get("per_repeat_J_delta", []), replayed.get("per_repeat_J_delta", [])
+    require(len(paired) == len(rebuilt) and all(close(a, b) for a, b in zip(paired, rebuilt, strict=True)),
+            "Independent paired repeat differences differ")
     for arm, value in replayed.get("arms", {}).items():
         for key, b in value["metrics"].items():
             a = produced["arms"][arm]["metrics"][key]
-            require((a is None and b is None) or (a is not None and b is not None
-                    and np.isclose(a, b, rtol=0, atol=1e-12)), f"Independent metric check failed for {arm}/{key}")
+            require(close(a, b), f"Independent metric check failed for {arm}/{key}")
 
 
 def audit(package, expected_sha256, root):
