@@ -122,3 +122,13 @@ def test_monitor_only_uses_audited_version_without_submission(monkeypatch):
     shard = SimpleNamespace(job={'account': 'private_gpu'}, saved=lambda: {'version_number': 1})
     assert launcher.monitor_existing(shard) is True
     assert actions == ['identity', 'audit', 'monitor']
+
+
+def test_paired_rejection_prevents_repeating_the_same_circuit():
+    entry = measurement('R1', -.1)
+    physical = entry[1]['candidate_setting']['circuit']
+    review = {'sha256': 'R3'}
+    [record] = rank_for_R3([entry],dict.fromkeys(OUTCOMES,.02),verified_rejections=[(physical,review)])
+    assert record['status'] == 'paired_R3_ineligible'
+    assert record['archived_R3_review'] == review
+    assert not record['promote_to_R3']

@@ -110,7 +110,7 @@ def summarize(score):
     return {'J':a-b, **deltas}
 
 
-def rank_for_R3(observed, guide):
+def rank_for_R3(observed, guide, *, verified_rejections=()):
     """Decide whether a complete R1 result deserves a matched repeat extension."""
     if guide is not None:
         require(set(guide) == set(OUTCOMES) and all(math.isfinite(x) and x >= 0 for x in guide.values()),
@@ -128,9 +128,13 @@ def rank_for_R3(observed, guide):
         status = ('measured_R1_improvement' if feasible else 'R1_deterioration_exceeds_reference_guide'
                   if exceeds_guide else 'unresolved_near_R1_boundary' if guide is not None
                   else 'unresolved_no_task_specific_repeat_guide' if promising else 'no_R1_improvement_to_confirm')
+        physical = measurement_circuit(score)
+        rejection = next((ref for parameters, ref in verified_rejections if parameters == physical), None)
         ranking = (not feasible, delta['J'], sum(delta[k] > GUARD_TOLERANCE for k in CHOICE_GUARDS),receipt['sha256'])
-        measured.append((ranking,dict(score=receipt,parameters=measurement_circuit(score),deltas=delta,
-                          status=status,excluded_from_R3_shortlist=excluded)))
+        record = dict(score=receipt,parameters=physical,deltas=delta,status=status,excluded_from_R3_shortlist=excluded)
+        if rejection is not None:
+            record.update(status='paired_R3_ineligible', excluded_from_R3_shortlist=True, archived_R3_review=rejection)
+        measured.append((ranking,record))
     review = [r for _,r in sorted(measured,key=lambda p:p[0])]
     selected = [r for r in review if not r['excluded_from_R3_shortlist']][:2]
     for record in review:
@@ -174,7 +178,27 @@ def unavailable_point(bank, task):
     return circuit(matching[0]['parameters']).to_dict()
 
 
-def receive(history_path, task, inputs, terminal_banks, variability, output, wave, accounts, *, archive_replay=False):
+def verified_paired_rejections(receipts, objective, task):
+    records = []
+    for ref in receipts:
+        proof = checked(ref)
+        score = proof['pooled_score']
+        bank = checked(proof['bank'])
+        physical = measurement_circuit(score)
+        require(proof['status'] == 'R3_reviewed_paired_full_corpus' and proof['eligible_to_lock'] is False
+                and score['task'] == task and score['registration'] == objective and score['repeats'] == 3
+                and score['complete_coverage'] is True and score['actual_native_objective'] is True
+                and bank['status'] == 'verified' and bank['native_controls_eligible'] is True
+                and bank['repeats_per_image'] == 3 and bank['task'] == task
+                and bank['physical_parameters'] == physical,
+                'A completed paired rejection must bind the same objective and physical circuit')
+        require(not any(parameters == physical for parameters, _ in records), 'Duplicate paired R3 review')
+        records.append((physical, ref))
+    return records
+
+
+def receive(history_path, task, inputs, terminal_banks, variability, output, wave, accounts, *,
+            archive_replay=False, paired_rejections=()):
     from tools import score_final_wang_additive_dt as scorer
 
     history_ref = bind(history_path)
@@ -191,6 +215,14 @@ def receive(history_path, task, inputs, terminal_banks, variability, output, wav
     require(inputs or terminal_banks,'A new native candidate result is required')
     output.mkdir(parents=False,exist_ok=False)
     state = history['tasks'][task]
+    rejected = state.get('paired_R3_rejections', []).copy()
+    for path in paired_rejections:
+        ref = bind(path)
+        if ref not in rejected:
+            rejected.append(ref)
+    verified_rejections = verified_paired_rejections(rejected, objective, task)
+    if rejected:
+        state['paired_R3_rejections'] = rejected
     returned = list(inputs)
     unusable = []
     released = False
@@ -236,7 +268,8 @@ def receive(history_path, task, inputs, terminal_banks, variability, output, wav
         observed[receipt['sha256']] = receipt
         new.append(receipt)
     state['screened_R1_scores'] = list(observed.values())
-    promotion = rank_for_R3([(r,checked(r)) for r in observed.values()],guide)
+    promotion = rank_for_R3([(r,checked(r)) for r in observed.values()],guide,
+                            verified_rejections=verified_rejections)
     updated = save(output/'updated_history.json',history)
     next_request = None
     reserved = updated
@@ -300,6 +333,7 @@ def main(argv=None):
     step.add_argument('--score',type=Path,action='append',default=[])
     step.add_argument('--bank',type=Path,action='append',default=[])
     step.add_argument('--archive-replay',action='store_true')
+    step.add_argument('--paired-rejection',type=Path,action='append',default=[])
     step.add_argument('--variability',type=Path,required=True)
     step.add_argument('--output',type=Path,required=True)
     step.add_argument('--wave',type=int,choices=(1,2,3),default=1)
@@ -317,7 +351,7 @@ def main(argv=None):
         out = review_R3(args.registration,args.bank,args.output)
     else:
         out = receive(args.history,args.task,args.score,args.bank,args.variability,args.output,args.wave,args.account,
-                      archive_replay=args.archive_replay)
+                      archive_replay=args.archive_replay,paired_rejections=args.paired_rejection)
     print(json.dumps(out))
 
 
