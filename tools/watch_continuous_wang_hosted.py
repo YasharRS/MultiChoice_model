@@ -20,6 +20,7 @@ from tools.private_artifact_archive import download, remote_inventory, sdk_types
 
 SCHEMA = 'continuous_wang_hosted_watch_v1'
 HANDOFF = 'continuous_wang_independent_notebooks_handoff_v1'
+RESUME_PREPARATION = 'continuous_wang_hosted_resume_preparation_v1'
 OWNERS = {'3class': 'yasharrs', '4class': 'hmohammadi03'}
 W0_YSHAHIR_REF = 'yshahir/notebook7535f4c07b'
 REF = re.compile(r'([A-Za-z0-9_-]+)/([A-Za-z0-9_-]+)')
@@ -129,6 +130,60 @@ def matches_selection(ref, version, selection):
                  (type(version) is int and version >= selection['min_version'])))
 
 
+def resume_selection(task, item, handoff, selection, path):
+    """Bind the prepared source without loading numerical dependencies in the API process."""
+    if path is None:
+        return selection
+    require(selection is not None and type(selection['version']) is int and selection['version'] > 0,
+            'Prepared resume monitoring requires an explicit notebook ref and exact saved version')
+    receipt = bind(path)
+    prepared = read(receipt['path'])
+    parent = prepared['required_checkpoint_attachment']
+    dataset = prepared['required_input_dataset']
+    ref, version = selection['ref'], selection['version']
+    owner = owner_for(task, ref)
+    require(prepared['schema'] == RESUME_PREPARATION and prepared['status'] == 'prepared_offline'
+            and prepared['task'] == task and prepared['handoff'] == handoff
+            and prepared['target_owner'] == parent['owner'] == owner == owner_for(task, parent['ref'])
+            and REF.fullmatch(parent['ref']) and parent['ref'].split('/')[0] == ref.split('/')[0] == owner
+            and parent['is_private'] is True and type(parent['version']) is int and parent['version'] > 0
+            and (ref != parent['ref'] or version > parent['version'])
+            and prepared['original_notebook'] == item['notebook'] and prepared['input_capsule'] == item['input_capsule']
+            and dataset['is_private'] is True and dataset['version'] == 1 and REF.fullmatch(dataset['ref']),
+            'Prepared resume does not match the exact task, owner, newer saved identity or private input')
+    custody = []
+    for role in ('exact_run', 'source_review', 'source_inventory'):
+        source = prepared[role]
+        require(bind(source['path']) == source, 'Prepared resume checkpoint custody changed')
+        custody.append(read(source['path']))
+    exact, review, inventory = custody
+    require(exact['handoff'] == handoff and exact['task'] == review['task'] == task
+            and exact['ref'] == review['kaggle_ref'] == inventory['ref'] == parent['ref']
+            and exact['version'] == review['kaggle_version'] == inventory['version_number'] == parent['version']
+            and exact['owner'] == inventory['account'] == owner and exact['dataset'] == dataset['ref']
+            and exact['private_gpu'] is True and review['input_capsule'] == item['input_capsule']
+            and review['inventory'] == prepared['source_inventory'] and review['whole_version_preserved'] is True
+            and review['verified_disposition'] is None and review['final_release_complete'] is False
+            and inventory['backup_complete'] is True and inventory['listing_stale'] is False
+            and inventory['session_status'] in ('COMPLETE', 'CANCELLED', 'CANCEL_ACKNOWLEDGED'),
+            'Prepared resume lacks matching exact private checkpoint custody')
+    slug = parent['ref'].split('/')[1]
+    mount = prepared['resume_from']
+    require(mount in (f'/kaggle/input/{slug}/wang_fit', f'/kaggle/input/notebooks/{parent["ref"]}/wang_fit'),
+            'Prepared resume mount does not address the exact parent notebook')
+    original = Path(item['notebook']['path']).read_bytes()
+    notebook = Path(prepared['notebook']['path'])
+    empty, replacement = (json.dumps(line)[1:-1].encode() for line in
+                          ('RESUME_FROM = ""', f'RESUME_FROM = "{mount}"'))
+    require(original.count(empty) == 1 and bind(notebook) == prepared['notebook']
+            and notebook.read_bytes() == original.replace(empty, replacement, 1)
+            and notebook_fingerprint(notebook.read_text(encoding='utf-8')) == prepared['notebook_fingerprint']
+            and bind(path) == receipt,
+            'Prepared resume source differs from the exact single-line notebook change')
+    return dict(selection, resume_preparation=receipt, resume_fingerprint=prepared['notebook_fingerprint'],
+                required_parent=parent, required_dataset=dataset['ref'])
+
+
 def parse_time(value):
     if not isinstance(value, str):
         return None
@@ -173,12 +228,25 @@ def exact_source(client, task, selection, fingerprint):
     if selection['session_link_id'] and version is None and current != 1:
         raise ValueError('A link to a session on a notebook with several saved versions needs an explicit version')
     datasets = list(meta.dataset_data_sources or ())
-    require(len(datasets) == 1 and not meta.kernel_data_sources and not meta.competition_data_sources
-            and not meta.model_data_sources, 'The exact hosted notebook must attach only its private frozen input')
+    parent = selection.get('required_parent')
+    require(len(datasets) == 1 and (parent or not meta.kernel_data_sources)
+            and not meta.competition_data_sources and not meta.model_data_sources,
+            'The exact hosted notebook must attach only its registered private sources')
     ref_parts = re.fullmatch(r'([A-Za-z0-9_-]+/[A-Za-z0-9_-]+)(?:/(?:versions/)?1)?', datasets[0])
     require(ref_parts is not None, 'Unexpected dataset version in the matching source')
-    return dict(ref=ref, version=current, dataset=ref_parts[1], source_fingerprint=fingerprint,
-                private_gpu=True, supplied_session_link_id=selection['session_link_id'])
+    match = dict(ref=ref, version=current, dataset=ref_parts[1], source_fingerprint=fingerprint,
+                 private_gpu=True, supplied_session_link_id=selection['session_link_id'])
+    if parent:
+        attached = list(meta.kernel_data_sources or ())
+        require(match['dataset'] == selection['required_dataset'] and len(attached) == 1,
+                'Prepared resume must attach only the same private input and the one exact parent notebook')
+        checkpoint = re.fullmatch(fr'{re.escape(parent["ref"])}(?:/(?:versions/)?v?([1-9][0-9]*))?', attached[0])
+        require(checkpoint is not None and (checkpoint[1] is None or int(checkpoint[1]) == parent['version']),
+                'Prepared resume attached a different parent notebook or saved version')
+        match.update(resume_preparation=selection['resume_preparation'], resume_lineage_verified=False,
+                     parent_kernel_attachment=dict(ref=parent['ref'],
+                                                   version=int(checkpoint[1]) if checkpoint[1] else None))
+    return match
 
 
 def verify_payload(client, candidate, item):
@@ -195,7 +263,9 @@ def verify_payload(client, candidate, item):
 
 
 def find_saved(task, item, selected, handoff_time):
-    fingerprint = notebook_fingerprint(Path(item['notebook']['path']).read_text(encoding='utf-8'))
+    fingerprint = (selected or {}).get('resume_fingerprint')
+    if fingerprint is None:
+        fingerprint = notebook_fingerprint(Path(item['notebook']['path']).read_text(encoding='utf-8'))
     owner = owner_for(task, selected['ref'] if selected else None)
     if selected is not None:
         candidates = [selected]
@@ -271,14 +341,16 @@ def read_log_signals(inventory, root, task, ref, version):
 
 def observe_task(task, item, handoff, output, selected=None):
     owner = owner_for(task, selected['ref'] if selected else None)
+    preparation = (selected or {}).get('resume_preparation')
     output.mkdir(exist_ok=True)
     pinned = output / 'exact_saved_run.json'
     if pinned.is_file():
         exact = read(pinned)
         require(exact['handoff'] == handoff and exact['task'] == task and exact['owner'] == owner,
                 'Saved observation belongs to another notebook/task')
-        require(matches_selection(exact['ref'], exact['version'], selected),
-                'Saved observer already points at a different exact version. Use a fresh watch folder.')
+        require(matches_selection(exact['ref'], exact['version'], selected)
+                and exact.get('resume_preparation') == preparation,
+                'Saved observer already points at a different exact version or resume. Use a fresh watch folder.')
     else:
         stamp = datetime.fromtimestamp(Path(handoff['path']).stat().st_mtime, timezone.utc)
         match, status = find_saved(task, item, selected, stamp)
@@ -295,6 +367,8 @@ def observe_task(task, item, handoff, output, selected=None):
     gpu, scores = read_log_signals(observed, output, task, ref, version)
     stamp = parse_time(gpu[-1]['measured_at']) if gpu else None
     status = 'READ_ERROR' if observed['status'] == 'read_error' else observed['session_status']
+    resume_fields = ({key: exact[key] for key in ('resume_preparation', 'parent_kernel_attachment', 'resume_lineage_verified')}
+                     if preparation else {})
     return dict(task=task, owner=owner, profile=owner, status=status, ref=ref, version=version,
                 checked_at=observed['checked_at'], exact_saved_run=bind(pinned),
                 gpu_samples=gpu, gpu_fresh=bool(status == 'RUNNING' and stamp and
@@ -302,7 +376,7 @@ def observe_task(task, item, handoff, output, selected=None):
                 artifact_inventory={key: observed[key] for key in INVENTORY_KEYS if key in observed},
                 observation_error=observed.get('error'), scientific_acceptance_verified=False,
                 retry_not_before=(now() + timedelta(seconds=(observed.get('error') or {}).get('retry_after_seconds', 180))).isoformat()
-                if (observed.get('error') or {}).get('http') == 429 else None)
+                if (observed.get('error') or {}).get('http') == 429 else None, **resume_fields)
 
 
 def complete(row):
@@ -328,8 +402,9 @@ def tick(handoff, items, output, selected):
         discovery_recent = bool(not prior.get('ref') and selection is None and discovery_checked
                                 and 0 <= (now() - discovery_checked).total_seconds() < 120)
         finished = bool(prior and complete(prior))
-        require(not finished or (prior['owner'] == owner and matches_selection(prior['ref'], prior['version'], selection)),
-                'Saved observer already points at a different exact version. Use a fresh watch folder.')
+        require(not finished or (prior['owner'] == owner and matches_selection(prior['ref'], prior['version'], selection)
+                and prior.get('resume_preparation') == (selection or {}).get('resume_preparation')),
+                'Saved observer already points at a different exact version or resume. Use a fresh watch folder.')
         if finished or deferred or discovery_recent:
             value = prior
         else:
@@ -354,6 +429,7 @@ def main(argv=None):
     p.add_argument('--output', required=True, type=Path)
     for name in ('t11', 'w0'):
         p.add_argument('--' + name + '-ref', help='Exact saved Kaggle owner/notebook reference or HTTPS link')
+        p.add_argument('--' + name + '-resume', type=Path, help='Exact local prepared resume receipt')
         versions = p.add_mutually_exclusive_group()
         versions.add_argument('--' + name + '-version', type=int)
         versions.add_argument('--' + name + '-min-version', type=int,
@@ -366,6 +442,8 @@ def main(argv=None):
               '4class': w0_selection(args.w0_ref, args.w0_version, args.w0_min_version,
                                      use_yshahir=args.w0_yshahir)}
     handoff, items = validate_handoff(args.handoff)
+    for task, path in (('3class', args.t11_resume), ('4class', args.w0_resume)):
+        chosen[task] = resume_selection(task, items[task], handoff, chosen[task], path)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     with state_lock(Path(handoff['path']).parent / 'hosted_observer'), state_lock(output / 'status.json'):
