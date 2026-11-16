@@ -18,6 +18,7 @@ from tools.run_final_wang_candidates import bind, checked, load_shard
 
 
 ROOT = Path(__file__).resolve().parents[1]
+CUDA_SETUP = ROOT / "tools/final_wang_kaggle_cuda.py"
 MODULES = (
     "tools/final_wang_kaggle_entry.py", "tools/final_wang_kaggle_gpu.py",
     "tools/final_wang_kaggle_loop.py", "tools/final_wang_kaggle_objective.py",
@@ -154,6 +155,33 @@ except Exception as error:
 '''
 
 
+def with_cuda_setup(source):
+    start = 'nvcc = subprocess.run(["nvcc", "--version"]'
+    end = 'for key in ("OMP_NUM_THREADS"'
+    before, marker, remaining = source.partition(start)
+    if not marker or end not in remaining:
+        raise ValueError("Expected the original CUDA environment check")
+    _, control, suffix = remaining.partition(end)
+    return (before + CUDA_SETUP.read_text(encoding="utf-8")
+            + '\nprepare_kaggle_cuda(ROOT, Path("/kaggle/temp"))\n\n' + control + suffix)
+
+
+def patch_cuda_notebook(original, output):
+    notebook = nb.read(original, as_version=4)
+    boot, = (cell for cell in notebook.cells if cell.cell_type == "code" and "PAYLOAD_SHA256 =" in cell.source)
+    boot.source = with_cuda_setup(boot.source)
+    boot.outputs = []
+    boot.execution_count = None
+    notebook.cells[0].source += (
+        "\n\nIf this Kaggle image defaults to CUDA 13, the notebook prepares NVIDIA's "
+        "pinned CUDA 12.8.93 toolkit in session scratch and probes both T4 GPUs."
+    )
+    compile(boot.source, str(output), "exec")
+    nb.validate(notebook)
+    with Path(output).open("x", encoding="utf-8") as stream:
+        nb.write(notebook, stream)
+
+
 def build(task, preparation, registration, history, output, t11=None, reservations=()):
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
@@ -213,7 +241,7 @@ previous output. Exact GPU environment: `nvcc 12.8.93`.
 """),
                nb.v4.new_code_cell(f"PAYLOAD = {payload.name!r}\nPAYLOAD_SHA256 = {payload_sha!r}\n"
                                    'RESUME_FROM = ""  # Optional path to an attached previous wang_fit folder\n'
-                                   + BOOT)],
+                                   + with_cuda_setup(BOOT))],
         metadata=dict(kernelspec=dict(name="python3", display_name="Python 3", language="python")),
     )
     nb.validate(notebook)
@@ -225,8 +253,8 @@ previous output. Exact GPU environment: `nvcc 12.8.93`.
 
 ۱. فایل {payload.name} را در Kaggle به‌عنوان تنها فایل یک Dataset خصوصی بارگذاری کنید.
 ۲. فایل {ipynb.name} را در Kaggle وارد کنید، نوت‌بوک را خصوصی نگه دارید و Dataset را با Add Input وصل کنید.
-۳. در Settings گزینهٔ GPU T4 ×2 و Internet On را انتخاب کنید. محیط باید nvcc 12.8.93 داشته باشد.
-   تصویر ثبت‌شده: {job['required_docker_image']}
+۳. در Settings گزینهٔ GPU T4 ×2 و Internet On را انتخاب کنید. نوت‌بوک nvcc 12.8.93
+   را انتخاب می‌کند یا ابزارهای رسمی NVIDIA را در فضای موقت نشست نصب و هر دو GPU را بررسی می‌کند.
 ۴. Save Version → Save & Run All را بزنید. پیوند نسخهٔ اجراشده را برای پیگیری بفرستید.
 
 فایل ورودی شامل برنامه‌های عصبی، خلاصه‌های رفتاری کلاس × نویز، مقیاس و کالیبراسیون ثابت است.
