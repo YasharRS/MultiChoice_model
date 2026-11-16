@@ -16,7 +16,7 @@ from behavioral.pilot.common import read, sha
 from behavioral.research.case_locked_readout import apply_policy
 from behavioral.research.case_parallel_gpu import validate_counts
 from behavioral.research.control_eligibility import preferred_response
-from behavioral.research.final_wang_native import incumbent, load_archive, load_capsule, require
+from behavioral.research.final_wang_native import incumbent, load_archive, load_capsule, require, verify_anchor
 from behavioral.research.intrinsic_plan import control_evidence
 from bridge.schedule import construct_schedule
 from decision.config import WangConfig
@@ -61,11 +61,11 @@ def audit_transport(transport, readback, evidence, gain, k, seed):
                 f"Applied array differs from command: {name}")
 
 
-def audit_batch(path, mode, items, seed, parameters, capsule, job):
+def audit_batch(path, mode, items, seed, parameters, capsule, job, *, anchor=None, code=None, slots=None):
     proof = checked_batch(path)
-    slots = list(range(20))
+    selected_slots = list(range(20)) if slots is None else slots
     require(proof["key"] == digest(dict(mode=mode, values=items, parameters=parameters,
-                                       seed=seed, slots=slots))
+                                       seed=seed, slots=selected_slots))
             and proof["native_end"] > proof["native_start"], "Native argument identity or duration differs")
     activity = path / proof["activity"]
     receipt = activity.with_name("runtime_arguments.json")
@@ -80,8 +80,11 @@ def audit_batch(path, mode, items, seed, parameters, capsule, job):
     k = job["n_choices"]
     saved = load_archive(activity)
     validate_counts(saved, k)
-    evidence = np.stack([control_evidence(item, k, capsule.gain) if mode == "control"
-                         else capsule.evidence[item["index"]] for item in items])
+    evidence = np.zeros((20, 30, k), dtype=np.float64)
+    for slot in selected_slots:
+        item = items[slot]
+        evidence[slot] = (control_evidence(item, k, capsule.gain) if mode == "control"
+                          else capsule.evidence[item["index"]])
     require(float(saved["gain_hz"]) == capsule.gain and np.array_equal(saved["input_evidence"], evidence),
             "Frozen sensory schedule changed")
     audit_transport(transport, readback, evidence, capsule.gain, k, seed)
@@ -89,6 +92,12 @@ def audit_batch(path, mode, items, seed, parameters, capsule, job):
     chosen = apply_policy(rates, saved["time_ms"], job["decision_readout"], window_ms=1000.)
     require(all(np.array_equal(saved[key], values, equal_nan=True) for key, values in chosen.items()),
             "Saved decisions differ from the replayed locked readout")
+    if mode == "anchor":
+        rasters = load_archive(activity.with_name("replay_raster.npz"))
+        result = verify_anchor(dict(saved, **rasters), chosen,
+                               dict(job, protected_anchor=anchor), code, slots)
+        require(result == read(activity.with_name("anchor_proof.json")), "Archived replay receipt differs")
+        return proof
     if mode == "data":
         row = [endpoint(item, chosen, slot, seed) for slot, item in enumerate(items)]
         require(proof["rows"] == row, "Saved trial endpoint rows differ")
@@ -100,7 +109,74 @@ def audit_batch(path, mode, items, seed, parameters, capsule, job):
     return gate
 
 
-def audit_repeat(root, plan, parameters, repeat, capsule, job):
+def audit_seed_replay(root, seed, anchor, code, capsule, job):
+    approvals = list((root / "native" / "sessions").glob(f"*/{seed}/replay/approved.json"))
+    require(approvals, "Missing two-device protected native replay")
+    center = incumbent(job["tasks"][0]).to_dict()
+    k = job["n_choices"]
+    config = WangConfig(k, batch_size=20, seed=seed, stim_on_ms=50., stim_off_ms=1050.).to_dict()
+    for approved in approvals:
+        pair = read(approved)
+        physical = pair["physical_devices"]
+        require(pair["seed"] == seed and len(physical) == len(set(physical)) == 2,
+                "Hosted replay did not identify two distinct physical devices")
+        replay = approved.parent
+        full = []
+        gate = []
+        for device, pci in enumerate(physical):
+            worker = replay.parent / f"gpu{device}"
+            setup = read(worker / "setup.json")
+            receipt = read(worker / "ready.json")
+            generated = worker / "generated_main.cu"
+            seed_calls = re.findall(rb"random_number_buffer\.set_seed\(\s*(\d+)ULL\s*\)\s*;",
+                                    generated.read_bytes())
+            compiled = receipt["seed_receipt"]
+            require(setup["seed"] == seed and setup["anchor"] == anchor and type(setup["run_kinetic_gate"]) is bool
+                    and receipt["pci"] == pci and receipt["config"] == config and compiled["seed"] == seed
+                    and compiled["source_sha256"] == sha(generated)
+                    and re.fullmatch(r"[0-9a-f]{64}", compiled["binary_sha256"])
+                    and seed_calls == [str(seed).encode()], "Actual generated CUDA seed or device differs")
+            gate.append(setup["run_kinetic_gate"])
+            if gate[-1]:
+                require(read(worker / "kinetic_gate.json")["passed"] is True, "Protected CPU/CUDA gate failed")
+            fixture = anchor["fixture"]
+            arguments = dict(anchor=fixture, code=code)
+            full.append(audit_batch(replay / f"full-{device}", "anchor", anchor["items"], seed,
+                                    center, capsule, job, **arguments))
+            audit_batch(replay / f"masked-{device}", "anchor", anchor["items"], seed,
+                        center, capsule, job, slots=fixture["retained_slots"], **arguments)
+        require(max(row["native_start"] for row in full) < min(row["native_end"] for row in full),
+                "Exact protected replays did not overlap on the two devices")
+        require(gate[0] == gate[1], "Hosted device gate dispatch differs")
+    return [approved.parent.parent for approved in approvals]
+
+
+def audit_assignment(sessions, root, trial, parameters, batches):
+    expected = []
+    for gpu in range(2):
+        records = []
+        for i in range(gpu, len(batches), 2):
+            local = trial / f"batch-{i:04d}"
+            remote = "/kaggle/working/wang_fit/" + local.relative_to(root).as_posix()
+            records.append((dict(items=batches[i], path=remote, slots=list(range(20))), read(local / "verified.json")))
+        expected.append(records)
+    for session in sessions:
+        for first in (session / "gpu0").glob("command-*.json"):
+            for gpu, records in enumerate(expected):
+                worker = session / f"gpu{gpu}"
+                command = worker / first.name
+                if not command.is_file() or read(command) != dict(
+                        mode="data", parameters=parameters, batches=[entry for entry, _ in records]):
+                    break
+                result = worker / first.name.replace("command-", "result-", 1)
+                if not result.is_file() or read(result) != dict(ok=True, records=[value for _, value in records]):
+                    break
+            else:
+                return
+    raise ValueError("Missing matching data commands and results on both independently verified GPUs")
+
+
+def audit_repeat(root, plan, parameters, repeat, capsule, job, sessions):
     identity = digest(parameters)
     path = root / "native" / "trials" / identity / f"repeat-{repeat:02d}"
     proof = read(path / "complete.json")
@@ -113,14 +189,12 @@ def audit_repeat(root, plan, parameters, repeat, capsule, job):
     require(proof["eligible"] == eligible and proof["controls"] == gates, "Saved nominal controls differ")
     if not eligible:
         return None
+    audit_assignment(sessions, root, path, parameters, pair["batches"])
     rebuild = [audit_batch(path / f"batch-{idx:04d}", "data", batch, seed, parameters, capsule, job)
                for idx, batch in enumerate(pair["batches"])]
     rows = [row for group in (*rebuild[::2], *rebuild[1::2]) for row in group]
     require(proof["rows"] == rows and Counter(r["index"] for r in rows) == dict.fromkeys(range(len(rows)), 1),
             "Incomplete presented corpus or different neural endpoints")
-    approvals = list((root / "native" / "sessions").glob(f"*/{seed}/replay/approved.json"))
-    require(any(read(file)["seed"] == seed and len(set(read(file)["physical_devices"])) == 2
-                for file in approvals), "Missing two-device protected native replay")
     return rows
 
 
@@ -161,7 +235,8 @@ def audit(package, expected_sha256, root):
             archive.extractall(code)
         job = read(code / "base_job.json")
         target = read(code / "objective_summary.json")
-        plan = read(code / "paired_plan.json")["repeats"]
+        paired_plan = read(code / "paired_plan.json")
+        plan = paired_plan["repeats"]
         capsule = load_capsule(job, code)
         require(identity["objective"] == target["registration_sha256"] and identity["task"] == target["task"],
                 "Objective or task checksums differ")
@@ -175,6 +250,7 @@ def audit(package, expected_sha256, root):
             reports.append(state["final"]["locked_R10_report"])
         cache = {}
         audited = []
+        seeds = {}
         measured = 0
         center = incumbent(target["task"]).to_dict()
         for record in reports:
@@ -183,9 +259,13 @@ def audit(package, expected_sha256, root):
             neural = []
             if not reference:
                 for repeat in tier:
+                    seed = plan[repeat]["seed"]
+                    if seed not in seeds:
+                        seeds[seed] = audit_seed_replay(root, seed, paired_plan["anchors"][str(seed)],
+                                                        code, capsule, job)
                     key = digest(parameters), repeat
                     if key not in cache:
-                        cache[key] = audit_repeat(root, plan, parameters, repeat, capsule, job)
+                        cache[key] = audit_repeat(root, plan, parameters, repeat, capsule, job, seeds[seed])
                     if cache[key] is None:
                         neural = None
                         break
@@ -202,7 +282,7 @@ def audit(package, expected_sha256, root):
             path = (root / name).resolve()
             require(path.is_relative_to(root) and sha(path) == expected, "Published figure or result changed")
             artifacts += 1
-    return dict(identity, verified_new_measurements=measured, measured_reports=audited,
+    return dict(identity, verified_new_measurements=measured, verified_dual_replay_seeds=sorted(seeds), measured_reports=audited,
                 verified_release_files=artifacts)
 
 

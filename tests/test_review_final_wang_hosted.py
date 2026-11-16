@@ -13,7 +13,7 @@ from decision.config import WangConfig
 from decision.inputs import RateSchedule
 from decision.readout import causal_rates
 from tools.final_wang_kaggle_gpu import digest, endpoint
-from tools.review_final_wang_hosted import audit_batch, compare_score
+from tools.review_final_wang_hosted import audit_assignment, audit_batch, compare_score
 
 
 def test_hosted_audit_replays_counts_and_rejects_tampered_evidence_and_score(tmp_path):
@@ -109,3 +109,26 @@ def test_hosted_audit_replays_counts_and_rejects_tampered_evidence_and_score(tmp
     produced["per_repeat_J_delta"][-1] = -.01
     with pytest.raises(ValueError, match="paired repeat differences"):
         compare_score(produced, replayed)
+
+
+def test_completed_data_requires_matching_results_on_both_saved_workers(tmp_path):
+    root = tmp_path / "wang_fit"
+    session = root / "native" / "sessions" / "fresh" / "2026110201"
+    trial = root / "native" / "trials" / "circuit" / "repeat-00"
+    parameters = {"w_plus": 1.6}
+    batches = [[{"index": i} for i in range(20)], [{"index": i} for i in range(20, 40)]]
+    for gpu, items in enumerate(batches):
+        batch = trial / f"batch-{gpu:04d}"
+        worker = session / f"gpu{gpu}"
+        proof = {"activity_sha256": str(gpu) * 64}
+        write(batch / "verified.json", proof)
+        write(worker / "command-00003.json", dict(
+            mode="data", parameters=parameters, batches=[dict(
+                items=items, path="/kaggle/working/wang_fit/" + batch.relative_to(root).as_posix(),
+                slots=list(range(20)))]))
+        write(worker / "result-00003.json", dict(ok=True, records=[proof]))
+    audit_assignment([session], root, trial, parameters, batches)
+
+    write(session / "gpu1" / "result-00003.json", dict(ok=True, records=[]))
+    with pytest.raises(ValueError, match="data commands and results on both"):
+        audit_assignment([session], root, trial, parameters, batches)
