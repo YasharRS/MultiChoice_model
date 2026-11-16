@@ -1,0 +1,69 @@
+{
+  "schema": "final_paired_wang_full_corpus_goal_v1",
+  "revision": 49,
+  "status_at_registration": "active",
+  "scope": "Descriptive full-data reconstruction of the same participants and presented noisy stimuli",
+  "tasks": {
+    "3class": {
+      "fixed_input": "t11",
+      "participants": 20,
+      "images": 540,
+      "observations": 10800,
+      "additive_DT_seconds": 0.35448139750083624
+    },
+    "4class": {
+      "fixed_input": "W0",
+      "participants": 20,
+      "images": 720,
+      "observations": 14400,
+      "additive_DT_seconds": 0.24281183621831187
+    }
+  },
+  "objective": {
+    "choice_distribution": "Jensen–Shannon divergence of all native outcomes, including ties and timeouts",
+    "accuracy": "Absolute error in correct response fraction",
+    "DT": "Absolute error of mean additive reports on unique native decisions",
+    "confidence": "Absolute error of mean fixed winner–rival gap reports on unique native decisions",
+    "weights": {"choice_jsd": 0.16666666666666666, "accuracy_mae": 0.16666666666666666, "DT": 0.3333333333333333, "confidence": 0.3333333333333333},
+    "condition_weights": "Equal class by noise",
+    "normalization": "Locked 200-resample human–human full-cohort margins",
+    "RT_scored": false,
+    "observer_refits_per_candidate": 0
+  },
+  "initial_circuit_bounds": {
+    "w_plus": [1.4, 1.9],
+    "inhibition_scale": [0.75, 1.25],
+    "nmda_conductance_scale": [0.85, 1.15],
+    "tau_nmda_ms": [80.0, 120.0]
+  },
+  "search": {
+    "initial_measured_archive_settings_per_task": 11,
+    "method": "Separate constrained BoTorch qLogNEI searches using measured costs and pending circuits",
+    "frozen": ["SNN", "Conv3 connector", "image-specific sensory streams and rates", "sensory window", "native decision readout"],
+    "R1": "Exact full-corpus GPU simulation with physical streams paired to the reference. Verify one live feedback cycle per task, then use available isolated accounts.",
+    "R3": "Reuse verified repeat zero and add two matched repeats for promising or unresolved near-boundary settings. Report paired differences and the pooled outcome.",
+    "expanded_parameters": "Consider the excitatory and inhibitory membrane times, GABA decay and background only with repeatable benefit and residual behavioral error.",
+    "failure_review": "After two rounds without repeatable gain, diagnose loss of rival evidence at the input and inside the native circuit.",
+    "human_data_location": "Local only"
+  },
+  "confirmation": {
+    "repeats": 10,
+    "rule": "Lock one setting per task and compare the same verified repeats against its frozen reference.",
+    "acceptance": "All four endpoint errors inside their registered human–human margins, separate choice safeguards satisfied, total cost below the no-image control.",
+    "deliverables": "Pooled and per-class psychometric, DT and confidence plots, response matrices and indecision, separate human and neural error bars, frozen provenance and best verified result."
+  },
+  "artifacts_relative_to_work": {
+    "observer_registration": {
+      "path": "final_wang_full_corpus_20261116/additive_DT_C_registration_02.json",
+      "sha256": "42a05859658ef5b5d9dc13048e08b05ca2aab703ea0904f6364730986f1a15da"
+    },
+    "initial_history": {
+      "path": "final_wang_full_corpus_20261116/additive_DT_C_archive_scores_01/search_inputs.json",
+      "sha256": "5da05bb52cc434d08e534ae1284898192c2e60ac67053ce6ce6ceee8e34afa1d"
+    },
+    "initial_dispatch": {
+      "path": "final_wang_full_corpus_20261116/initial_gpu_wave_20261116t123548z/dispatch_index.json",
+      "sha256": "4ac2e71b4e1e142642cf0b644a05161a14607c67e7995fa04876fbdbf0cce8ad"
+    }
+  }
+}
