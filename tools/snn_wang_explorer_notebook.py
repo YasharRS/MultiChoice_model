@@ -1,5 +1,7 @@
 """Readable notebook cells for the sealed SNN→Wang visual explorer."""
 from __future__ import annotations
+import json
+from pathlib import Path
 import textwrap
 
 
@@ -433,7 +435,78 @@ def cells():
         fig.tight_layout();finish(fig,task+'_activity_and_input_balance')
     """)
     md(r"""
-    ## 7 · Inspect one image in more detail
+    ## 7 · Conv3 channel combinations across noise / فعالیت و برتری ترکیب‌های Conv3
+    Each line follows one true image class and its 16 channels selected on visual
+    TRAIN. Solid lines are TEST views; dashed lines are in-sample TRAIN. Each TEST
+    point averages 36 views per class; each TRAIN point averages 374. The TEST
+    views are different views of objects represented in TRAIN.
+
+    - **Activity** counts first-spike events over all 30 bins, averaged per selected channel.
+    - **Raw advantage** subtracts the highest activity among the other class groups
+      for each image, then averages. Shared channels are counted in every group they belong to.
+    - **Weighted advantage** uses the same comparison with the frozen signed decoder
+      scores, including all 3 × 3 regions and both time windows. Zero is a tie; a
+      negative value favors the rival. These scores have no physical units.
+
+    This diagnostic uses visual category labels and cached Conv3 activity.
+    It does not simulate Wang or fit human choices.
+    """)
+    summary_path = Path(__file__).resolve().parents[1] / 'notebooks' / 'conv3_noise_activity.json'
+    summary = json.loads(summary_path.read_text(encoding='utf-8'))
+    code('conv3_noise_activity = ' + repr(summary) + '\n\n' + textwrap.dedent(r"""
+    from matplotlib.lines import Line2D
+
+    def plot_conv3_channel_combinations(summary):
+        metrics = (
+            ('activity', 'Selected-channel activity', 'First events per channel'),
+            ('raw_margin', 'Raw activity advantage', 'Events per channel vs. strongest rival'),
+            ('score_margin', 'Weighted score advantage', 'Score vs. strongest rival'),
+        )
+        levels = summary['noise_levels']
+        x = np.arange(len(levels))
+        fig, axes = plt.subplots(2, 3, figsize=(14.2, 8), sharex=True)
+        colors = {'Car': '#3569a7', 'Cow': '#b05a15', 'Dog': '#7650a1',
+                  'Horse': '#31713e', 'Cup': '#087984', 'Pear': '#a83462'}
+        for row, task in enumerate(('3class', '4class')):
+            record = summary['tasks'][task]
+            assert record['checkpoint_sha256'] == META['tasks'][task]['checkpoint_sha256']
+            classes = record['classes']
+            for column, (field, title, units) in enumerate(metrics):
+                ax = axes[row, column]
+                for label in classes:
+                    color = colors[label.title()]
+                    for split in ('train', 'test'):
+                        y = record['values'][split][label][field]
+                        ax.plot(x, y, color=color, lw=2.2 if split == 'test' else 1.35,
+                                ls='-' if split == 'test' else '--',
+                                alpha=1 if split == 'test' else .6,
+                                marker='o' if split == 'test' else None, ms=4)
+                if field != 'activity':
+                    ax.axhline(0, color='#606a75', lw=.85, zorder=0)
+                ax.set(ylabel=units, xlim=(-.25, len(levels)-.75))
+                ax.grid(axis='y', alpha=.23)
+                if row == 0:
+                    ax.set_title(title, fontweight='semibold', pad=10)
+                else:
+                    ax.set_xticks(x, [str(level) for level in levels])
+                    ax.set_xlabel('Gray-pixel noise level (%)')
+            axes[row, 0].text(-.22, .5, f'{len(classes)} classes', transform=axes[row, 0].transAxes,
+                              ha='center', va='center', rotation=90, fontweight='bold')
+        class_handles = [Line2D([0], [0], color=color, lw=2, marker='o', ms=4, label=label)
+                         for label, color in colors.items()]
+        split_handles = [Line2D([0], [0], color='#303744', lw=2, label='Test'),
+                         Line2D([0], [0], color='#303744', lw=1.4, ls='--', label='Train')]
+        fig.suptitle('Activity and class separation in selected Conv3 channels',
+                     x=.50, y=.973, fontsize=17, fontweight='bold')
+        fig.legend(handles=class_handles + split_handles, loc='upper center',
+                   bbox_to_anchor=(.5, .925), ncol=8, frameon=False)
+        fig.subplots_adjust(left=.10, right=.98, bottom=.10, top=.83, wspace=.32, hspace=.25)
+        finish(fig, 'conv3_channel_activity_by_noise')
+
+    plot_conv3_channel_combinations(conv3_noise_activity)
+    """).strip())
+    md(r"""
+    ## 8 · Inspect one image in more detail
     Edit `task`, `index`, `output_channel`, `input_channel` and rerun the relevant cell.
     Indices below refer to the exported original TEST rows. The signed input gap here
     is descriptive and is not calibrated human confidence.

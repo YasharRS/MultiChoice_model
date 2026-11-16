@@ -189,12 +189,16 @@ def read_inventory(account, profile):
         if not fields or len(set(fields)) != len(fields) or not {"ref", "title", "lastRunTime"} <= set(fields):
             raise ValueError("Official CLI inventory CSV columns are unavailable")
         kernels, seen = [], set()
-        for row in reader:
-            if len(kernels) >= result["limit"]:
+        for row_number, row in enumerate(reader, start=1):
+            if row_number > result["limit"]:
                 raise ValueError("Official CLI inventory exceeds the requested row limit")
             if None in row or any(value is None for value in row.values()):
                 raise ValueError("Official CLI inventory CSV row is malformed")
             ref = row["ref"].strip()
+            stamp = row["lastRunTime"].strip()
+            # Kaggle uses this placeholder when it omits a private notebook's reference.
+            if not ref and row["title"] == "[Private Notebook]" and stamp == "2010-04-01 00:00:00":
+                continue
             if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", ref):
                 raise ValueError("Official CLI inventory notebook reference is malformed")
             if ref.split("/", 1)[0].lower() != account.lower():
@@ -202,7 +206,6 @@ def read_inventory(account, profile):
             if ref.lower() in seen:
                 raise ValueError("Official CLI inventory contains a duplicate notebook")
             seen.add(ref.lower())
-            stamp = row["lastRunTime"].strip()
             if stamp in {"", "None"}:
                 stamp = None
             else:

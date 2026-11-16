@@ -69,6 +69,16 @@ def test_inventory_handles_cli_notices_quoted_multiline_titles_and_no_exact_vers
     assert all("status" not in row for row in result["kernels"])
 
 
+def test_inventory_skips_kaggle_private_placeholder_without_losing_owned_notebooks(monkeypatch):
+    result = read(monkeypatch, inventory_csv([
+        ["account/first", "First", "account", STAMP, 0],
+        ["", "[Private Notebook]", "", "2010-04-01 00:00:00", 0],
+        ["account/second", "Second", "account", STAMP, 0],
+    ]))
+    assert result["status"] == "available"
+    assert [row["ref"] for row in result["kernels"]] == ["account/first", "account/second"]
+
+
 @pytest.mark.parametrize("output", ["Not found\n", "Warning: no notebooks\nNot found\n", inventory_csv([])])
 def test_empty_inventory_is_a_successful_read(monkeypatch, output):
     result = read(monkeypatch, output)
@@ -77,6 +87,7 @@ def test_empty_inventory_is_a_successful_read(monkeypatch, output):
 
 @pytest.mark.parametrize("rows", [
     [["another/run", "Wrong account", "another", STAMP, 0]],
+    [["", "[Private Notebook]", "", STAMP, 0]],
     [["account/../../outside", "Invalid ref", "account", STAMP, 0]],
     [["https://www.kaggle.com/code/account/run", "URL ref", "account", STAMP, 0]],
     [["account/run", "Wrong date", "account", "not a date", 0]],

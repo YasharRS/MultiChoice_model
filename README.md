@@ -78,6 +78,13 @@ repository, so no manual copy into runtime folders is required.
 The service follows registered accounts independently of the current research
 goal's manually recorded plan.
 
+The **Kaggle Live Dashboard** desktop shortcut uses the terminal viewer. You
+can also run `tools/start_kaggle_dashboard.ps1 -Live` in PowerShell. It watches
+recent notebooks and known project runs using the official Kaggle CLI with each
+registered Kagitch profile. Pass `-Once -Plain` for a single text snapshot.
+With the notebook owner's profile active, `kagitch kernel logs owner/notebook -f`
+streams its logs in a separate terminal tab.
+
 Exact-version SDK status/logs are polled every 15 seconds. Independent official
 CLI workers cross-check latest-version status every 30 seconds, discover recent
 owned notebooks every 60 seconds and read account quota every 120 seconds.
