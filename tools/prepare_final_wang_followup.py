@@ -69,6 +69,10 @@ def run_when_verified(first_status, accounts, run_root, output, api_python, nume
                 sleep(20)
             feedback = checked(status['feedback'])
             require(bool(feedback['newly_received_real_costs']), 'First live execution has no valid measured cost')
+            if not accounts:
+                owners = (checked(checked(receipt)['bank'])['ref'].split('/',1)[0]
+                          for receipt in feedback['newly_received_real_costs'])
+                accounts = list(dict.fromkeys(owners))[:3]
             dispatch = prepare_followup(Path(status['feedback']['path']), accounts, run_root, output/'prepared')
             plan = checked(dispatch)
             commands = [arg for job in plan['preparations'] for arg in ('--preparation', job['preparation']['path'])]
@@ -107,7 +111,10 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--feedback', type=Path)
     source.add_argument('--wait-for-first', type=Path)
-    parser.add_argument('--account', action='append', required=True)
+    allocation = parser.add_mutually_exclusive_group(required=True)
+    allocation.add_argument('--account', action='append')
+    allocation.add_argument('--use-returned-accounts', action='store_true',
+                            help='Use only the owners of the verified native results')
     parser.add_argument('--run-root', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--api-python', type=Path)
@@ -120,6 +127,7 @@ def main():
         run_when_verified(args.wait_for_first, args.account, args.run_root, args.output,
                           args.api_python, args.numerical, args.variability)
     else:
+        require(args.account is not None, 'Offline preparation needs an explicit account allocation')
         print(json.dumps(prepare_followup(args.feedback, args.account, args.run_root, args.output)))
 
 

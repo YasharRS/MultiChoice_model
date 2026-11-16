@@ -10,7 +10,7 @@ import json
 import sys
 
 from tools.column_joint_source import verify_notebook_job
-from tools.kaggle_parallel_vision import account_client, prepare_job, safe_message, state_lock, status_request
+from tools.kaggle_parallel_vision import account_client, prepare_job, registered_profiles, safe_message, state_lock, status_request
 from tools.kaggle_account_quota import account_profiles
 from tools.run_goal37_temporal import complete_inventory
 from tools.run_t11_confidence_r10 import (
@@ -143,7 +143,11 @@ def active_refs(account, exclude):
 
 def require_available(shard):
     account, profile = shard.job['account'], shard.job['profile']
-    require(account_profiles().get(account) == profile, 'Unregistered isolated compute account')
+    configured = account_profiles().get(account) == profile
+    if account == profile == 'hmohammadi03' and not configured:
+        backup = registered_profiles().get(profile, {})
+        configured = backup.get('name') == profile and backup.get('role') == 'backup'
+    require(configured, 'Unregistered isolated compute account')
     outstanding = active_refs(account,shard.job['kernel_slug'])
     if not outstanding:
         return

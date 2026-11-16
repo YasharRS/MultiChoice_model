@@ -27,7 +27,8 @@ CHOICE_GUARDS = ('choice_jsd', 'accuracy_mae', 'max_response_bias', 'tie_fractio
 GUARD_TOLERANCE = 1e-12
 TASKS = ('3class', '4class')
 ACCOUNTS = {'yasharrs': 'yasharrs', 'yshahir': 'yshahir', 'aahm18766': 'aahm18766',
-            'yasharrshahir': 'personal', 'ibrainbytes': 'ibrainbytes', 'barekati77': 'barekati77'}
+            'yasharrshahir': 'personal', 'ibrainbytes': 'ibrainbytes', 'barekati77': 'barekati77',
+            'hmohammadi03': 'hmohammadi03', 'thisisyrs': 'thisisyrs'}
 SCHEMA = 'final_wang_search_inputs_v1'
 
 

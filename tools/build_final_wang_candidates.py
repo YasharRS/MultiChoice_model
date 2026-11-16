@@ -38,6 +38,7 @@ SCHEMA = "final_wang_candidates_preparation_v1"
 ACCOUNTS = {
     "yasharrs": "yasharrs", "yshahir": "yshahir", "aahm18766": "aahm18766",
     "yasharrshahir": "personal", "ibrainbytes": "ibrainbytes", "barekati77": "barekati77",
+    "hmohammadi03": "hmohammadi03", "thisisyrs": "thisisyrs",
 }
 FLAGS = ("contains_human_data", "human_outcomes_included", "contains_vision_weights", "human_response_targets_included")
 RESERVE = 512 * 2**20
