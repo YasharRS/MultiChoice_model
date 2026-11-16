@@ -148,7 +148,9 @@ def propose(history_path, task, accounts, output, *, iteration, trust_half_width
         if x is None:
             continue
         require(not any(np.array_equal(x, previous) for previous in measured), "Duplicate measured circuit")
-        require(nominal.setdefault(tuple(x), True), "Behavioral score contradicts the nominal control")
+        # Earlier behavioral archives did not all retain the registered nominal probe.
+        # Treat those control outcomes as unknown while keeping their real costs.
+        require(nominal.get(tuple(x), True), "Behavioral score contradicts the nominal control")
         measured.append(x)
         in_slice.append(point(row["parameters"]))
         outcomes.append(measured_outputs(record))
