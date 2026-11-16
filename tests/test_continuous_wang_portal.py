@@ -59,3 +59,15 @@ def test_hosted_ready_card_changes_only_with_bound_exact_observation(tmp_path):
                      encoding="utf-8")
     t11, _ = local_fit_rows(root, datetime.now(timezone.utc))
     assert "منتظر ذخیرهٔ نسخهٔ اجرایی بعدی" in t11["stage"]
+
+    legacy = retry.parent.parent / "controller" / "status.json"
+    legacy.parent.mkdir()
+    legacy.write_text(json.dumps({"schema": "continuous_wang_controller_v1", "tasks": {
+        "3class": {"jobs": [dict(status="R1_cost_received")] * 3},
+        "4class": {"jobs": [dict(status="R1_cost_received"), dict(status="native_controls_infeasible"),
+                            dict(status="native_controls_infeasible")]},
+    }}), encoding="utf-8")
+    t11, w0 = local_fit_rows(root, datetime.now(timezone.utc))
+    assert "3 امتیاز تأییدشده، 0 رد" in t11["stage"]
+    assert "1 امتیاز تأییدشده، 2 رد" in w0["stage"]
+    assert t11["attempts_complete"] == w0["attempts_complete"] == 0

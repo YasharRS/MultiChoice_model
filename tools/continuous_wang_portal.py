@@ -81,12 +81,20 @@ def hosted_rows(root, work, now):
 def local_fit_rows(root, now):
     root = root.resolve()
     work = (root.parent / "work").resolve()
-    if rows := hosted_rows(root, work, now):
-        return rows
     status, stamp, _ = snapshot(work / RUN / "controller" / "status.json", work)
-    if status.get("schema") != "continuous_wang_controller_v1":
-        return []
-    tasks = status.get("tasks")
+    tasks = status.get("tasks") if status.get("schema") == "continuous_wang_controller_v1" else None
+    if rows := hosted_rows(root, work, now):
+        if isinstance(tasks, dict):
+            for row in rows:
+                legacy = tasks.get(row["task"], {})
+                if not isinstance(legacy, dict) or not isinstance(legacy.get("jobs"), list):
+                    continue
+                jobs = [job for job in legacy["jobs"] if isinstance(job, dict)]
+                verified = sum(job.get("status") == "R1_cost_received" for job in jobs)
+                rejected = sum(job.get("status") == "native_controls_infeasible" for job in jobs)
+                if verified or rejected:
+                    row["stage"] += f" · دور قبلی: {verified} امتیاز تأییدشده، {rejected} رد در کنترل پاسخ‌دهی"
+        return rows
     if not isinstance(tasks, dict):
         return []
     fresh = 0 <= (now - stamp).total_seconds() <= 180
