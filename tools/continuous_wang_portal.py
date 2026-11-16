@@ -71,9 +71,15 @@ def hosted_rows(root, work, now):
             active_folder = folder
             break
     observations = watcher.get("tasks", {})
-    review, _, _ = snapshot(root / "research" / "CONTINUOUS_WANG_HOSTED_V2_REVIEW_20261117.json", root)
-    reviewed_tasks = (review.get("tasks", {}) if review.get("schema") ==
-                      "continuous_wang_hosted_v2_saved_snapshot_review_v1" else {})
+    reviewed_tasks = {}
+    for path in (root / "research").glob("CONTINUOUS_WANG_HOSTED_V*_REVIEW_*.json"):
+        review, _, _ = snapshot(path, root)
+        if review.get("schema") not in ("continuous_wang_hosted_v2_saved_snapshot_review_v1",
+                                       "continuous_wang_hosted_saved_snapshot_review_v1"):
+            continue
+        for task, row in review.get("tasks", {}).items():
+            if type(row.get("version")) is int and row["version"] > reviewed_tasks.get(task, {}).get("version", 0):
+                reviewed_tasks[task] = row
     account_fields = {"3class": "t11_account", "4class": "W0_account"}
     fresh_observation = observed_at is not None and -2 <= (now - observed_at).total_seconds() <= 180
     rows = []
@@ -105,17 +111,25 @@ def hosted_rows(root, work, now):
                 phase += f" · آخرین هزینهٔ موقت {measured[-1]:.4f}"
         if pin and observation.get('version') != pin['version']:
             phase = "نسخهٔ خصوصی جدید شناسایی شد"
-        if pin and (backup := backup_progress(active_folder, task, pin, work, now)) is not None:
+        backup = backup_progress(active_folder, task, pin, work, now) if pin else None
+        if backup is not None:
             downloaded, total, complete = backup
             backup_label = "پشتیبان کامل" if complete else "دریافت فایل‌ها"
             phase += f" · نسخهٔ {pin['version']} {backup_label} {downloaded}/{total}"
         previous = reviewed_tasks.get(task, {})
         tracked_ref = pin.get('ref') or observation.get("ref") or observation.get("requested_ref")
         if tracked_ref and previous.get("ref") == tracked_ref:
+            is_current_review = state == "COMPLETE" and previous.get("version") == observation.get("version")
+            if is_current_review:
+                phase = (f"نسخهٔ {previous['version']} بازبینی مستقل شد"
+                         + (f" · پشتیبان کامل {backup[0]}/{backup[1]}" if backup is not None and backup[2] else ""))
             scores = previous.get("attempts", {}).get("R1", {}).get("costs", [])
             costs = [s["J"] for s in scores if type(s.get("J")) in (int, float) and math.isfinite(s["J"])]
             if costs and type(previous.get("version")) is int:
-                phase += f" · نسخهٔ {previous['version']} بازبینی شد، بهترین هزینهٔ تک‌تکراری {min(costs):.4f}"
+                if is_current_review:
+                    phase += f" · بهترین هزینهٔ تک‌تکراری {min(costs):.4f}"
+                else:
+                    phase += f" · نسخهٔ {previous['version']} بازبینی شد، بهترین هزینهٔ تک‌تکراری {min(costs):.4f}"
         stamp = observed_at or prepared_at
         if stamp and observed_at and (now - stamp).total_seconds() > 180:
             phase += " · آخرین وضعیت ذخیره‌شده"

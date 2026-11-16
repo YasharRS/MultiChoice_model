@@ -101,3 +101,16 @@ def test_hosted_ready_card_changes_only_with_bound_exact_observation(tmp_path):
     target.write_text(json.dumps(dict(data, version_number=2)), encoding='utf-8')
     t11, _ = local_fit_rows(root, datetime.now(timezone.utc))
     assert '175/1226' not in t11['stage']
+
+    (root / 'research' / 'CONTINUOUS_WANG_HOSTED_V3_REVIEW_20261117.json').write_text(json.dumps({
+        'schema': 'continuous_wang_hosted_saved_snapshot_review_v1', 'tasks': {
+            '3class': dict(ref=ref, version=3, attempts={'R1': {'costs': [{'J': 1.09}]}}),
+        },
+    }), encoding='utf-8')
+    (newest.parent / 'status.json').write_text(json.dumps({
+        'schema': 'continuous_wang_hosted_watch_v1', 'handoff': {'sha256': digest},
+        'tasks': {'3class': dict(ref=ref, owner='yasharrs', version=3, status='COMPLETE')},
+    }), encoding='utf-8')
+    t11, _ = local_fit_rows(root, datetime.now(timezone.utc))
+    assert 'نسخهٔ 3 بازبینی مستقل شد' in t11['stage'] and '1.0900' in t11['stage']
+    assert 'نسخهٔ 2 بازبینی شد' not in t11['stage']
