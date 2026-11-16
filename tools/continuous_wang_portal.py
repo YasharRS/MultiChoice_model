@@ -47,7 +47,7 @@ def hosted_rows(root, work, now):
     rows = []
     for task, title in TASKS.items():
         observation = observations.get(task, {})
-        account = registration.get("execution", {}).get(account_fields[task], "")
+        account = observation.get("owner") or registration.get("execution", {}).get(account_fields[task], "")
         state = observation.get("status")
         phase = "بسته آمادهٔ اجرا · منتظر نسخهٔ خصوصی ذخیره‌شده"
         if state == "awaiting_new_saved_version":

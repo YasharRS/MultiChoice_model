@@ -124,3 +124,60 @@ def test_minimum_version_waits_then_verifies_new_exact_saved_version(tmp_path, m
     assert status == 'exact_private_saved_source_verified'
     assert match['version'] == 3 and match['input_readback'] == {'private': True}
     assert verified == [3]
+
+def test_w0_alternate_is_limited_to_the_explicit_operator_notebook():
+    with pytest.raises(ValueError, match='assigned owner'):
+        watch.w0_selection(watch.W0_YSHAHIR_REF, None, 2)
+    with pytest.raises(ValueError, match='alternate owner'):
+        watch.w0_selection(None, None, None, use_yshahir=True)
+    with pytest.raises(ValueError, match='alternate owner'):
+        watch.w0_selection('yshahir/unrelated', None, 2, use_yshahir=True)
+    selected = watch.w0_selection(watch.W0_YSHAHIR_REF, None, 2, use_yshahir=True)
+    assert selected['min_version'] == 2
+    assert watch.owner_for('4class', selected['ref']) == 'yshahir'
+    assert watch.owner_for('4class') == 'hmohammadi03'
+    assert watch.owner_for('3class', selected['ref']) == 'yasharrs'
+
+
+def test_w0_alternate_custody_and_backup_use_same_isolated_owner(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    ref = watch.W0_YSHAHIR_REF
+    selected = watch.w0_selection(ref, None, 2, use_yshahir=True)
+    notebook = tmp_path / 'W0.ipynb'
+    notebook.write_text('{"cells":[]}', encoding='utf-8')
+    handoff = tmp_path / 'handoff.json'
+    handoff.write_text('{}', encoding='utf-8')
+    item = dict(notebook=watch.bind(notebook))
+    meta = SimpleNamespace(ref=ref, current_version_number=2, is_private=True, enable_gpu=True,
+                           enable_tpu=False, machine_shape='NvidiaTeslaT4', dataset_data_sources=['yshahir/frozen'],
+                           kernel_data_sources=[], competition_data_sources=[], model_data_sources=[])
+    response = SimpleNamespace(metadata=meta, blob=SimpleNamespace(source=notebook.read_text(encoding='utf-8')))
+    calls = []
+
+    def client(job, **kw):
+        calls.append((job['account'], job['profile']))
+        return nullcontext()
+
+    def get(_client, job):
+        calls.append((job['account'], job['profile'], job['kernel_slug']))
+        return response
+
+    def verify(_client, candidate, _item):
+        calls.append(candidate['dataset'])
+        return dict(version=1, is_private=True)
+
+    def backup(job, saved, _root):
+        calls.append((job['account'], job['profile'], saved['version_number']))
+        return dict(ref=ref, version_number=2, status='awaiting_publication', session_status='QUEUED',
+                    checked_at='2026-11-16T18:00:00Z')
+
+    monkeypatch.setattr(watch, 'account_client', client)
+    monkeypatch.setattr(watch, 'get_existing', get)
+    monkeypatch.setattr(watch, 'verify_payload', verify)
+    monkeypatch.setattr(watch, 'one', backup)
+    row = watch.observe_task('4class', item, watch.bind(handoff), tmp_path, selected)
+    assert row['owner'] == row['profile'] == 'yshahir'
+    assert row['ref'] == ref and row['version'] == 2 and row['status'] == 'QUEUED'
+    assert calls == [('yshahir', 'yshahir'), ('yshahir', 'yshahir', ref), 'yshahir/frozen',
+                     ('yshahir', 'yshahir', 2)]

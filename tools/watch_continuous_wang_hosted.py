@@ -21,6 +21,7 @@ from tools.private_artifact_archive import download, remote_inventory, sdk_types
 SCHEMA = 'continuous_wang_hosted_watch_v1'
 HANDOFF = 'continuous_wang_independent_notebooks_handoff_v1'
 OWNERS = {'3class': 'yasharrs', '4class': 'hmohammadi03'}
+W0_YSHAHIR_REF = 'yshahir/notebook7535f4c07b'
 REF = re.compile(r'([A-Za-z0-9_-]+)/([A-Za-z0-9_-]+)')
 GPU = re.compile(r'(\d+),\s*(?:Tesla T4|NVIDIA T4),\s*(\d+),\s*(\d+)')
 BELOW_MIN_VERSION = object()
@@ -106,6 +107,20 @@ def parse_ref(value, owner, version=None, *, min_version=None):
     return result
 
 
+def w0_selection(value, version, min_version, *, use_yshahir=False):
+    owner = 'yshahir' if use_yshahir else OWNERS['4class']
+    selected = parse_ref(value, owner, version, min_version=min_version)
+    if use_yshahir:
+        require(selected is not None and selected['ref'].casefold() == W0_YSHAHIR_REF,
+                'The alternate owner is limited to the specific saved W0 notebook')
+        selected['ref'] = W0_YSHAHIR_REF
+    return selected
+
+
+def owner_for(task, ref=None):
+    return 'yshahir' if task == '4class' and ref == W0_YSHAHIR_REF else OWNERS[task]
+
+
 def matches_selection(ref, version, selection):
     if selection is None:
         return True
@@ -125,7 +140,8 @@ def parse_time(value):
 
 
 def expected_job(task, ref):
-    owner = OWNERS[task]
+    owner = owner_for(task, ref)
+    require(ref.split('/')[0] == owner, 'The notebook belongs to another isolated account')
     return dict(job=f'hosted-{task}', task=task, account=owner, profile=owner, kernel_slug=ref)
 
 
@@ -180,7 +196,7 @@ def verify_payload(client, candidate, item):
 
 def find_saved(task, item, selected, handoff_time):
     fingerprint = notebook_fingerprint(Path(item['notebook']['path']).read_text(encoding='utf-8'))
-    owner = OWNERS[task]
+    owner = owner_for(task, selected['ref'] if selected else None)
     if selected is not None:
         candidates = [selected]
     else:
@@ -254,11 +270,12 @@ def read_log_signals(inventory, root, task, ref, version):
 
 
 def observe_task(task, item, handoff, output, selected=None):
+    owner = owner_for(task, selected['ref'] if selected else None)
     output.mkdir(exist_ok=True)
     pinned = output / 'exact_saved_run.json'
     if pinned.is_file():
         exact = read(pinned)
-        require(exact['handoff'] == handoff and exact['task'] == task and exact['owner'] == OWNERS[task],
+        require(exact['handoff'] == handoff and exact['task'] == task and exact['owner'] == owner,
                 'Saved observation belongs to another notebook/task')
         require(matches_selection(exact['ref'], exact['version'], selected),
                 'Saved observer already points at a different exact version. Use a fresh watch folder.')
@@ -270,7 +287,7 @@ def observe_task(task, item, handoff, output, selected=None):
             if status == 'awaiting_new_saved_version':
                 empty.update(requested_ref=selected['ref'], requested_min_version=selected['min_version'])
             return empty
-        exact = dict(match, handoff=handoff, task=task, owner=OWNERS[task], checked_at=now().isoformat())
+        exact = dict(match, handoff=handoff, task=task, owner=owner, checked_at=now().isoformat())
         write_json(pinned, exact)
     ref, version = exact['ref'], exact['version']
     observed = one(expected_job(task, ref), dict(ref=ref, version_number=version), output)
@@ -278,7 +295,7 @@ def observe_task(task, item, handoff, output, selected=None):
     gpu, scores = read_log_signals(observed, output, task, ref, version)
     stamp = parse_time(gpu[-1]['measured_at']) if gpu else None
     status = 'READ_ERROR' if observed['status'] == 'read_error' else observed['session_status']
-    return dict(task=task, owner=OWNERS[task], profile=OWNERS[task], status=status, ref=ref, version=version,
+    return dict(task=task, owner=owner, profile=owner, status=status, ref=ref, version=version,
                 checked_at=observed['checked_at'], exact_saved_run=bind(pinned),
                 gpu_samples=gpu, gpu_fresh=bool(status == 'RUNNING' and stamp and
                     0 <= (now() - stamp).total_seconds() <= 90), provisional_scores=scores,
@@ -302,27 +319,29 @@ def tick(handoff, items, output, selected):
             'Use a fresh watch folder for a different notebook handoff')
     status = dict(schema=SCHEMA, handoff=handoff, checked_at=now().isoformat(), tasks={})
     for task in OWNERS:
+        selection = selected.get(task)
+        owner = owner_for(task, selection['ref'] if selection else None)
         prior = old.get('tasks', {}).get(task, {})
         retry_at = parse_time(prior.get('retry_not_before'))
         discovery_checked = parse_time(prior.get('discovery_checked_at'))
-        deferred = bool(retry_at and now() < retry_at)
-        discovery_recent = bool(not prior.get('ref') and selected.get(task) is None and discovery_checked
+        deferred = bool(prior.get('owner') == owner and retry_at and now() < retry_at)
+        discovery_recent = bool(not prior.get('ref') and selection is None and discovery_checked
                                 and 0 <= (now() - discovery_checked).total_seconds() < 120)
         finished = bool(prior and complete(prior))
-        require(not finished or matches_selection(prior['ref'], prior['version'], selected.get(task)),
+        require(not finished or (prior['owner'] == owner and matches_selection(prior['ref'], prior['version'], selection)),
                 'Saved observer already points at a different exact version. Use a fresh watch folder.')
         if finished or deferred or discovery_recent:
             value = prior
         else:
             try:
-                value = observe_task(task, items[task], handoff, output / task, selected.get(task))
+                value = observe_task(task, items[task], handoff, output / task, selection)
             except Exception as error:
                 detail = error_info(error)
                 delay = detail.get('retry_after_seconds', 180) if detail['http'] == 429 else None
                 value = dict(prior, status='observation_blocked', checked_at=now().isoformat(), gpu_fresh=False,
                              observation_error=detail, retry_not_before=(now() + timedelta(seconds=delay)).isoformat()
                              if delay is not None else None)
-        row = dict(task=task, owner=OWNERS[task], profile=OWNERS[task], ref=None, version=None,
+        row = dict(task=task, owner=owner, profile=owner, ref=None, version=None,
                    gpu_samples=[], gpu_fresh=False, provisional_scores=[], checked_at=status['checked_at'])
         status['tasks'][task] = row | value
     write_json(path, status)
@@ -339,10 +358,13 @@ def main(argv=None):
         versions.add_argument('--' + name + '-version', type=int)
         versions.add_argument('--' + name + '-min-version', type=int,
                               help='Wait for this saved ordinal or newer on the explicit notebook ref')
+    p.add_argument('--w0-yshahir', action='store_true',
+                   help='Observe the operator-started exact W0 notebook on its alternate account')
     p.add_argument('--watch', action='store_true')
     args = p.parse_args(argv)
     chosen = {'3class': parse_ref(args.t11_ref, OWNERS['3class'], args.t11_version, min_version=args.t11_min_version),
-              '4class': parse_ref(args.w0_ref, OWNERS['4class'], args.w0_version, min_version=args.w0_min_version)}
+              '4class': w0_selection(args.w0_ref, args.w0_version, args.w0_min_version,
+                                     use_yshahir=args.w0_yshahir)}
     handoff, items = validate_handoff(args.handoff)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)

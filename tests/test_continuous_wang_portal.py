@@ -44,10 +44,11 @@ def test_hosted_ready_card_changes_only_with_bound_exact_observation(tmp_path):
     status = work / "continuous_wang_20261116_v50" / "hosted_watch_01" / "status.json"
     status.parent.mkdir(parents=True)
     status.write_text(json.dumps({"schema": "continuous_wang_hosted_watch_v1", "handoff": {"sha256": digest},
-                                  "tasks": {"4class": {"version": 1, "status": "RUNNING",
+                                  "tasks": {"4class": {"owner": "yshahir", "version": 1, "status": "RUNNING",
                                                        "gpu_samples": [], "provisional_scores": [{"J": 1.25}]}}}),
                       encoding="utf-8")
     _, w0 = local_fit_rows(root, datetime.now(timezone.utc))
+    assert w0["title"] == "W0 چهارکلاسه · yshahir"
     assert w0["status"] == "running" and "منتظر نمونهٔ GPU" in w0["stage"]
     assert "هزینهٔ موقت 1.2500" in w0["stage"]
 
