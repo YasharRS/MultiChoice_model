@@ -87,10 +87,14 @@ def coordinates(parameters, center, bounds):
     return unit if np.isfinite(unit).all() and ((unit >= 0) & (unit <= 1)).all() else None
 
 
-def proposal_pool(dim, seed, center, nearest, local):
+def proposal_pool(dim, seed, center, nearest, local, trust_half_width=None):
     from scipy.stats import qmc
     unit = qmc.Sobol(d=dim, scramble=True, seed=seed).random_base2(m=11)
-    if local:
+    if trust_half_width is not None:
+        low = np.maximum(center-trust_half_width, 0.)
+        high = np.minimum(center+trust_half_width, 1.)
+        unit = low + unit*(high-low)
+    elif local:
         unit = np.clip(center + (unit-.5)*.60, 0., 1.)
     return unit[np.min(np.linalg.norm(unit[:,None,:] - nearest[None,:,:], axis=-1), axis=1) >= .07]
 
@@ -110,14 +114,14 @@ def gaussian_process(X, Y):
     return train, model
 
 
-def candidates(X, Y, banned, center, model_center, count, seed, expanded, pending_inputs=()):
+def candidates(X, Y, banned, center, model_center, count, seed, expanded, pending_inputs=(), trust_half_width=None):
     def embed(points):
         inputs = np.broadcast_to(model_center, (len(points), len(model_center))).copy()
         inputs[:, :len(center)] = points
         return inputs
 
     eligible_gp = len(X) >= 4 and np.linalg.matrix_rank(X-X.mean(axis=0)) >= 3
-    pool = proposal_pool(len(center), seed, center, banned, expanded or not eligible_gp)
+    pool = proposal_pool(len(center), seed, center, banned, expanded or not eligible_gp, trust_half_width)
     require(len(pool) >= count, 'Insufficient distinct points in the registered parameter range')
     selected, warnings = [], []
     if eligible_gp:
@@ -153,7 +157,7 @@ def candidates(X, Y, banned, center, model_center, count, seed, expanded, pendin
         except (ArithmeticError, RuntimeError, ValueError) as exc:
             warnings.append(f'{type(exc).__name__}: GP acquisition failed; preserved Sobol exploration')
             selected = []
-            pool = proposal_pool(len(center), seed, center, banned, True)
+            pool = proposal_pool(len(center), seed, center, banned, True, trust_half_width)
     for _ in range(count):
         support = np.vstack([banned,*selected]) if selected else banned
         distance = np.min(np.linalg.norm(pool[:,None,:]-support[None,:,:],axis=-1),axis=1)
@@ -163,12 +167,14 @@ def candidates(X, Y, banned, center, model_center, count, seed, expanded, pendin
     return selected, 'Sobol_maximin_initialization', warnings
 
 
-def find_requests(spec_path, task, wave, accounts, output):
+def find_requests(spec_path, task, wave, accounts, output, *, trust_half_width=None):
     spec_ref = bind(spec_path)
     spec = checked(spec_ref)
     require(spec['schema'] == SCHEMA and task in TASKS and wave in (1,2,3)
             and 1 <= len(accounts) <= 3 and len(accounts) == len(set(accounts))
             and set(accounts) <= set(ACCOUNTS), 'Unexpected search stage or account assignment')
+    require(trust_half_width is None or (wave < 3 and .10 <= trust_half_width <= .50),
+            'A bounded initial parameter neighborhood is required')
     checked(spec['objective_registration'])
     task_data = spec['tasks'][task]
     center = task_data['incumbent_parameters'] if wave < 3 else task_data['expanded_parameters']
@@ -216,7 +222,8 @@ def find_requests(spec_path, task, wave, accounts, output):
             'A cost already received cannot remain pending')
     seed = 20261116 + 10*int(task[0]) + wave
     points, method, warnings = candidates(np.array(train),np.array(scores),np.array(reserved), current, model_center,
-                                          len(accounts),seed,wave==3,pending_inputs=pending)
+                                          len(accounts),seed,wave==3,pending_inputs=pending,
+                                          trust_half_width=trust_half_width)
     rows = []
     for slot, (point,account) in enumerate(zip(points,accounts,strict=True),1):
         update = {key: float(low + x*(high-low)) for x,(key,(low,high)) in zip(point,bounds.items(),strict=True)}
@@ -230,6 +237,7 @@ def find_requests(spec_path, task, wave, accounts, output):
                                              task=task,wave=wave,method=method,diagnostics=warnings,
                                              bounds=bounds, fitted_surrogate_covariates=list(EXPANDED),
                                              outside_slice_observations_model_all_eight_coordinates=True,
+                                             trust_half_width=trust_half_width,
                                              seed=seed,pending_count=len(pending),pending_not_measurements=True)))
 
 
@@ -240,5 +248,7 @@ if __name__ == '__main__':
     parser.add_argument('--wave',type=int,choices=(1,2,3),required=True)
     parser.add_argument('--account',action='append',required=True)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--trust-half-width',type=float)
     args = parser.parse_args()
-    print(json.dumps(find_requests(args.inputs,args.task,args.wave,args.account,args.output)))
+    print(json.dumps(find_requests(args.inputs,args.task,args.wave,args.account,args.output,
+                                   trust_half_width=args.trust_half_width)))
