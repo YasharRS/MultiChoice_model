@@ -156,9 +156,24 @@ def propose(history_path, task, accounts, output, *, iteration, trust_half_width
         outcomes.append(measured_outputs(record))
         receipts.append(row["score"])
 
-    pending = [x for p in state.get("pending", []) if (x := point(p)) is not None]
-    pending_full = [x for p in state.get("pending", []) if (x := point(p, EXPANDED)) is not None]
-    reserved = [x for p in state.get("reservations", []) if (x := point(p)) is not None]
+    hosted_versions = {}
+    for snapshot in state.get("hosted_snapshot_feedback", []):
+        ref = snapshot["ref"]
+        if ref not in hosted_versions or snapshot["version"] > hosted_versions[ref]["version"]:
+            hosted_versions[ref] = snapshot
+    hosted_reservations = []
+    for snapshot in hosted_versions.values():
+        proof = checked(snapshot["review"])
+        require(proof["task"] == task and proof["local_objective_registration"] == objective
+                and proof["kaggle_ref"] == snapshot["ref"] and proof["kaggle_version"] == snapshot["version"]
+                and proof["pending"] == snapshot["pending_snapshot"], "Pending hosted evidence changed")
+        waiting = proof["pending"]
+        if waiting and waiting["repeat_ids"] == [0]:
+            hosted_reservations.append(waiting["parameters"])
+    pending_parameters = state.get("pending", [])
+    pending = [x for p in pending_parameters if (x := point(p)) is not None]
+    pending_full = [x for p in pending_parameters if (x := point(p, EXPANDED)) is not None]
+    reserved = [x for p in (*state.get("reservations", []), *hosted_reservations) if (x := point(p)) is not None]
     nominal_slice = [x for row in state.get("nominal_observations", []) if (x := point(row["parameters"])) is not None]
     blocked = np.asarray([current, *(x for x in in_slice if x is not None), *pending, *reserved, *nominal_slice])
     seed = 20261116 + 1000 * int(task[0]) + iteration
@@ -209,6 +224,7 @@ def propose(history_path, task, accounts, output, *, iteration, trust_half_width
         inputs=history, source=bind(__file__), objective=objective, task=task, iteration=iteration,
         method=methods[0], slot_methods=methods, training_measurements=receipts, diagnostics=diagnostics,
         seeded_nominal_passes=sum(passes), seeded_nominal_failures=len(passes) - sum(passes),
-        actual_pending_count=len(state.get("pending", [])), bounds=bounds, trust_half_width=trust_half_width,
+        actual_pending_count=len(pending_parameters), hosted_snapshot_R1_reservations=len(hosted_reservations),
+        bounds=bounds, trust_half_width=trust_half_width,
         fitted_surrogate_covariates=list(EXPANDED),
         pending_not_measurements=True)))

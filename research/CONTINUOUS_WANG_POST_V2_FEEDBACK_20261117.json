@@ -1,0 +1,79 @@
+{
+  "schema": "continuous_wang_post_v2_offline_feedback_v1",
+  "merge_receipt": {
+    "path_relative_to_work": "continuous_wang_20261116_v50/post_v2_feedback_01/merge.json",
+    "sha256": "1fefa69646f5f7d5f89a17d032bc6629414c9454764856d71c9585a6d8b94c05"
+  },
+  "updated_history_sha256": "d8f719d8c97f8b5f0ef7fa20d4c47e2a419a8859b386afe17d501be892e3a405",
+  "tasks": {
+    "3class": {
+      "same_objective_real_R1_count": 19,
+      "nominal_passes": 8,
+      "nominal_failures": 36,
+      "newly_scored_R1": 2,
+      "newly_failed_R1_native_controls": 31,
+      "viable_new_R3": 1,
+      "new_R3_pairs_better_than_reference": 0,
+      "offline_optimizer_proposal": {
+        "path_relative_to_work": "continuous_wang_20261116_v50/post_v2_feedback_01/offline_proposal_3class.json",
+        "sha256": "d48670b2dfaac4fe8c6674c9383eefd3921f53d661aeee2e5b00a7a4ad61b764",
+        "method": "expected_normalized_violation_improvement",
+        "trust_half_width": 0.22,
+        "hosted_snapshot_R1_reservations": 1,
+        "actual_pending_count": 0
+      }
+    },
+    "4class": {
+      "same_objective_real_R1_count": 19,
+      "nominal_passes": 8,
+      "nominal_failures": 7,
+      "newly_scored_R1": 3,
+      "newly_failed_R1_native_controls": 1,
+      "viable_new_R3": 2,
+      "new_R3_pairs_better_than_reference": 0,
+      "offline_optimizer_proposal": {
+        "path_relative_to_work": "continuous_wang_20261116_v50/post_v2_feedback_01/offline_proposal_4class.json",
+        "sha256": "ee2d725b5166ef84d247d535148ab585d6aa6347c0a44798e6bbfd0ebfff6e1e",
+        "method": "expected_normalized_violation_improvement",
+        "trust_half_width": null,
+        "hosted_snapshot_R1_reservations": 0,
+        "actual_pending_count": 0
+      },
+      "pear_to_cup_at_92_percent_noise": {
+        "trials": [
+          {
+            "native_paths": 36,
+            "model_choice_fraction": 0.0
+          },
+          {
+            "native_paths": 36,
+            "model_choice_fraction": 0.0
+          },
+          {
+            "native_paths": 36,
+            "model_choice_fraction": 0.0
+          },
+          {
+            "native_paths": 108,
+            "model_choice_fraction": 0.0
+          },
+          {
+            "native_paths": 108,
+            "model_choice_fraction": 0.0
+          }
+        ],
+        "pooled_human_choice_fraction": 0.16111111111111293,
+        "earlier_rival_input": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\final_wang_full_corpus_20261116\\hosted_pair_rival_comparison_01.json",
+          "sha256": "4c00a5d8c4df5b97079cf5e50536d2f6c4e7f54dd73df84c71cab9fc41fa9207"
+        },
+        "earlier_early_cup_input_hz": 3.2000486947914784,
+        "earlier_margin_from_input_leader_hz": -69.90735104671494,
+        "earlier_cup_population_reads_threshold_fraction": 0.0
+      }
+    }
+  },
+  "archived_notebook_runs_modified": false,
+  "remote_submissions": 0,
+  "fixed_input_bottleneck_established": false
+}
