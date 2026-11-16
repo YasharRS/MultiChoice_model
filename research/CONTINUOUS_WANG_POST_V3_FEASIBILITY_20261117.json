@@ -1,0 +1,100 @@
+{
+  "schema": "continuous_wang_post_v3_feasibility_followup_v1",
+  "status": "prepared_offline",
+  "tasks": {
+    "3class": {
+      "preparation": {
+        "path_relative_to_work": "continuous_wang_20261116_v50/post_v3_feasibility_followup_01/3class/preparation.json",
+        "sha256": "94bf581901b7b22b93205343982d71f3ce767965a3883bf1a0a6c39ab78a1e1d"
+      },
+      "number_of_actual_R1_costs": 22,
+      "verified_nominal_passes": 11,
+      "verified_nominal_failures": 55,
+      "R3_anchor": {
+        "J": 1.173171810146284,
+        "paired_reference_J": 1.21994685936215,
+        "paired_wins": 2,
+        "failed_choice_guards": [
+          "max_response_bias"
+        ],
+        "worst_human_margin_violation": 2.062512348552677
+      },
+      "normalized_radius_per_axis": 0.15,
+      "proposal_neighborhood": {
+        "anchor": 0.23783061335635375,
+        "nearest_pass": 0.23783061335635375,
+        "nearest_failure": 0.2406518941395381
+      },
+      "hypothetical_parameters": {
+        "w_plus": 1.8672418151516466,
+        "inhibition_scale": 0.9190565951634199,
+        "tau_nmda_ms": 84.24019907849994,
+        "background_scale": 0.9996754301786422,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 19.486701097488403,
+        "nmda_conductance_scale": 0.9838653865549712,
+        "inhibitory_tau_ms": 10.026269855499267,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 4.886333732604981,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8469573267379448,
+        "effective_w_plus": 1.8672418151516466,
+        "effective_w_minus": 0.8469573267379448
+      },
+      "proposal_reference": {
+        "path_relative_to_work": "continuous_wang_20261116_v50/post_v3_feasibility_followup_01/3class/proposal.json",
+        "sha256": "8e537203f9538ee0704e0a157bcd0a47e45cb61d86130dd3a31f6889b74d09fe"
+      },
+      "no_new_fit_measured": true
+    },
+    "4class": {
+      "preparation": {
+        "path_relative_to_work": "continuous_wang_20261116_v50/post_v3_feasibility_followup_01/4class/preparation.json",
+        "sha256": "dcc2e2222b3163241247a20d6e4fd9c565b1d0e65899fa9a6a842420f075e23f"
+      },
+      "number_of_actual_R1_costs": 21,
+      "verified_nominal_passes": 10,
+      "verified_nominal_failures": 50,
+      "R3_anchor": {
+        "J": 1.2631502897953848,
+        "paired_reference_J": 1.273893527255632,
+        "paired_wins": 2,
+        "failed_choice_guards": [
+          "timeout_fraction"
+        ],
+        "worst_human_margin_violation": 3.1666653216027907
+      },
+      "normalized_radius_per_axis": 0.15,
+      "proposal_neighborhood": {
+        "anchor": 0.08546145082173337,
+        "nearest_pass": 0.08546145082173337,
+        "nearest_failure": 0.10610568396031236
+      },
+      "hypothetical_parameters": {
+        "w_plus": 1.5902578900568187,
+        "inhibition_scale": 1.0366020665038378,
+        "tau_nmda_ms": 99.9051010236144,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "nmda_conductance_scale": 0.9794542601983994,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8958368429311496,
+        "effective_w_plus": 1.5902578900568187,
+        "effective_w_minus": 0.8958368429311496
+      },
+      "proposal_reference": {
+        "path_relative_to_work": "continuous_wang_20261116_v50/post_v3_feasibility_followup_01/4class/proposal.json",
+        "sha256": "9c072fd7a53036046db525e4d498499a668e90fe6b9b8e9177ba88fd511e0d3a"
+      },
+      "no_new_fit_measured": true
+    }
+  },
+  "new_native_runs": 0,
+  "remote_submissions": 0,
+  "expanded_parameter_block": false,
+  "decision": "Use a single local nominal-control trial per task only when its actual pending run identity is reconciled. The original four axes are still the only supported follow-up. Distance to verified controls is a proposal filter, not a predicted pass or evidence of a fit."
+}
