@@ -9,13 +9,16 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
+from math import ceil
 import os
 from pathlib import Path, PurePosixPath
 import re
 import sys
 import tempfile
+import time
 from urllib.parse import urlsplit
 
 
@@ -95,10 +98,29 @@ def safe_message(message, max_length=700):
     return message[:max_length]
 
 
+def retry_after_seconds(value, observed_at=None):
+    if not isinstance(value, str):
+        return None
+    value = value.strip()
+    if value.isascii() and value.isdecimal() and len(value) <= 9:
+        return int(value)
+    try:
+        retry_at = parsedate_to_datetime(value)
+        if retry_at.tzinfo is None:
+            retry_at = retry_at.replace(tzinfo=timezone.utc)
+        return max(0, ceil((retry_at - (observed_at or datetime.now(timezone.utc))).total_seconds()))
+    except (ValueError, OverflowError):
+        return None
+
+
 def error_info(exc):
     response = getattr(exc, "response", None)
     result = {"type": type(exc).__name__, "http": getattr(response, "status_code", None), "message": safe_message(exc)}
     if response is not None:
+        if result["http"] == 429:
+            delay = retry_after_seconds(getattr(response, "headers", {}).get("Retry-After"))
+            if delay is not None:
+                result["retry_after_seconds"] = delay
         try:
             payload = response.json()
             detail = payload.get("error", payload) if isinstance(payload, dict) else payload
@@ -347,7 +369,15 @@ def submit_one(job, previous, state_path):
         if previous.get("version_number"):
             raise RuntimeError("Previously submitted version disappeared; refusing a duplicate submission")
         if intent_path.exists():
-            raise RuntimeError("A prior submission intent exists but no version is visible; reconcile instead of resubmitting")
+            intent = json.loads(intent_path.read_text(encoding="utf-8"))
+            error = previous.get("last_error", {})
+            rejection = str(error.get("message", ""))
+            exact_capacity = re.fullmatch(r"Maximum batch GPU session count of [0-9]+ reached\.", rejection)
+            if not (error.get("action") == "submit" and exact_capacity and intent.get("phase") == "save_attempted"
+                    and intent.get("source_fingerprint") == fingerprint):
+                raise RuntimeError("A prior submission intent exists but no version is visible; reconcile instead of resubmitting")
+            history = intent_path.parent / f"{job['job']}-capacity-{time.time_ns()}.json"
+            write_json(history, dict(intent, explicit_rejection=rejection, verified_no_version_at=now()))
         for accelerator in accelerators:
             request = ApiSaveKernelRequest()
             request.slug, request.new_title, request.text = metadata["id"], metadata["title"], source

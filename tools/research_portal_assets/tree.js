@@ -4,6 +4,8 @@
     const get = (id) => document.getElementById(id);
     const source = get("tree-data");
     const treePanel = get("research-tree-panel");
+    const overviewButton = get("view-overview");
+    const historyButton = get("view-history");
     const viewport = get("graph-viewport");
     const space = get("graph-space");
     const canvas = get("graph-canvas");
@@ -24,7 +26,8 @@
     const toggleAll = get("toggle-all");
     if (!source || !treePanel || !viewport || !space || !canvas || !edges || !nodes || !detail) return;
 
-    const branches = JSON.parse(source.textContent);
+    const overview = JSON.parse(get("tree-overview-data").textContent);
+    const history = JSON.parse(source.textContent);
     const statuses = {
         best: "بهترین محفوظ",
         promising: "امیدوارکننده",
@@ -38,15 +41,15 @@
     const fa = new Intl.NumberFormat("fa-IR");
     const svg = "http://www.w3.org/2000/svg";
     const rootTitle = "مدل بینایی، ونگ و برازش رفتار انسان";
-    const latestBranch = branches.findIndex((branch) => branch.id === "goal38");
-    const initialBranch = latestBranch >= 0 ? latestBranch : Math.min(6, branches.length - 1);
-    const progressLeaves = branches[latestBranch]?.leaves.filter((leaf) => leaf.progressKey) ?? [];
+    const progressLeaves = [...overview, ...history]
+        .flatMap((branch) => branch.leaves.filter((leaf) => leaf.progressKey));
     const progressFigures = new Map(progressLeaves.filter((leaf) => leaf.fitFigure)
         .map((leaf) => [leaf.progressKey, leaf.fitFigure]));
     const defaultFitCaption = fitCaption.textContent;
-    const totalLeaves = branches.reduce((total, branch) => total + branch.leaves.length, 0);
-    const open = new Set(initialBranch >= 0 ? [initialBranch] : []);
-    let selected = initialBranch >= 0 ? {branch: initialBranch} : {};
+    let branches = overview;
+    const initialBranch = overview.findIndex((branch) => branch.id === "human-comparison");
+    const open = new Set([initialBranch]);
+    let selected = {branch: initialBranch};
     let filter = "all";
     let scale = 1;
     let size = {width: 1, height: 1};
@@ -141,7 +144,6 @@
             height: box.h + "px",
         });
         button.title = title;
-        if (options.index !== undefined) addText(button, "span", fa.format(options.index), "node-index");
         addText(button, "span", title, "node-label");
         if (options.count !== undefined) addText(button, "span", fa.format(options.count), "node-count");
         fragment.append(button);
@@ -201,6 +203,21 @@
         viewport.scrollTop = 0;
     }
 
+    function addSummary(entry) {
+        if (!entry.test) return;
+        const summary = document.createElement("dl");
+        summary.className = "detail-summary";
+        for (const [label, text] of [
+            ["آزمون", entry.test],
+            ["نتیجه", entry.result],
+            ["مانده", entry.remaining],
+        ]) {
+            addText(summary, "dt", label);
+            addText(summary, "dd", text);
+        }
+        detail.append(summary);
+    }
+
     function detailFor(groups) {
         detail.replaceChildren();
         const group = groups[selected.branch];
@@ -229,7 +246,8 @@
             const badge = addText(detail, "span", statuses[leaf.status] || "", "detail-status");
             badge.dataset.status = leaf.status;
             addText(detail, "h3", leaf.title, "detail-title");
-            addText(detail, "p", leaf.note, "detail-note");
+            addSummary(leaf);
+            if (leaf.note) addText(detail, "p", leaf.note, "detail-note");
             if (leaf.plan) {
                 const list = document.createElement("dl");
                 list.className = "detail-plan";
@@ -252,6 +270,7 @@
             return;
         }
         addText(detail, "h3", group.branch.title, "detail-title");
+        addSummary(group.branch);
         if (group.branch.note) addText(detail, "p", group.branch.note, "detail-note");
         if (!group.leaves.length) {
             addText(detail, "p", "برای فیلتر فعلی نتیجه‌ای در این شاخه نیست.", "detail-note");
@@ -293,14 +312,18 @@
         node(nodeFragment, "root", "root", rootTitle, layout.root, {selected: selected.branch === undefined});
         let shown = 0;
         let drawn = 0;
+        let total = 0;
         groups.forEach((group, index) => {
             const positions = layout.groups[index];
             const focused = selected.branch === index;
             shown += group.leaves.length;
             drawn += group.visible.length;
+            total += group.branch.leaves.length;
             edge(edgeFragment, layout.root, positions.branch, "root", {narrow: layout.narrow, selected: focused});
             node(nodeFragment, "branch:" + index, "branch", group.branch.title, positions.branch, {
-                index: index + 1, count: group.leaves.length, selected: focused && selected.leaf === undefined,
+                status: group.leaves.length && group.leaves.every((leaf) => leaf.status === "untested")
+                    ? "untested" : undefined,
+                count: group.leaves.length, selected: focused && selected.leaf === undefined,
                 expanded: open.has(index), empty: group.leaves.length === 0,
             });
             group.visible.forEach((leaf, i) => {
@@ -317,8 +340,8 @@
         nodes.replaceChildren(nodeFragment);
         detailFor(groups);
         if (count) {
-            count.textContent = fa.format(shown) + " از " + fa.format(totalLeaves)
-                + " نتیجه · " + fa.format(drawn) + " گره باز";
+            count.textContent = fa.format(shown) + " از " + fa.format(total)
+                + " روش و اجرا · " + fa.format(drawn) + " گره باز";
         }
         const eligible = groups.map((group, i) => group.leaves.length ? i : -1).filter((i) => i >= 0);
         const allOpen = eligible.length > 0 && eligible.every((i) => open.has(i));
@@ -357,9 +380,31 @@
         if (type === "leaf" && !fitCharts.hidden) {
             fitCharts.focus({preventScroll: true});
             fitCharts.scrollIntoView({block: "start"});
+        } else if (type === "leaf" && window.matchMedia("(max-width: 950px)").matches) {
+            detail.focus({preventScroll: true});
+            detail.scrollIntoView({block: "start"});
         }
     }
 
+    function switchScope(next) {
+        if (branches === next) return;
+        branches = next;
+        overviewButton.setAttribute("aria-pressed", String(next === overview));
+        historyButton.setAttribute("aria-pressed", String(next === history));
+        const preferred = next === overview ? initialBranch : 0;
+        const first = matching(branches[preferred]).length ? preferred
+            : branches.findIndex((branch) => matching(branch).length);
+        open.clear();
+        if (first >= 0) open.add(first);
+        selected = first >= 0 ? {branch: first} : {};
+        scaleChosen = false;
+        render();
+        viewport.scrollTop = 0;
+        viewport.scrollLeft = 0;
+    }
+
+    overviewButton.addEventListener("click", () => switchScope(overview));
+    historyButton.addEventListener("click", () => switchScope(history));
     nodes.addEventListener("click", choose);
     detail.addEventListener("click", choose);
     fitBack.addEventListener("click", () => {

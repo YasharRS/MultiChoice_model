@@ -95,6 +95,48 @@ def test_terminal_empty_listing_is_never_complete_backup(tmp_path):
     assert not result["backup_complete"]
 
 
+@pytest.mark.parametrize("case", ["complete", "failed", "unpublished", "wrong_plan", "different_archive"])
+def test_rate_limited_joint_publication_needs_exact_final_report_and_archive(tmp_path, case):
+    job = dict(JOB, native_execution="two_gpu_joint_conv3_wang_v1", native_plan={"plan_sha256": "plan"},
+               circuit_variant="fit", new_native_image_paths=120, notebook_sha256="notebook")
+    saved = dict(DEPLOYMENT, version_number=1, last_error={"http": 429})
+    report = dict(job={key: value for key, value in job.items() if key != "notebook_sha256"},
+                  native_execution=job["native_execution"], circuit_variant="fit", status="complete",
+                  worker_exit_code=0, gpu_preflight={"status": "passed"}, cpu_fallback=False,
+                  scientific_status="native_paths_complete",
+                  result=dict(status="complete", full_neurons_per_replica=2000, actual_native_image_paths=120,
+                              scientific_nominal_ineligible=False,
+                              native_plan_sha256="other" if case == "wrong_plan" else "plan"),
+                  artifacts={"result.json": {}, "parallel_execution.json": {}})
+    if case == "failed":
+        report.update(status="failed", artifacts={"result.json": {}, "failure.txt": {}})
+        report["result"].update(status="failed", error="GPU failed")
+    data = json.dumps(report).encode()
+    files = [("human_outputs/report.json", data)] + [("human_outputs/" + name, b"{}") for name in report["artifacts"]]
+    api = Api(files[:1] if case == "unpublished" else files)
+    reads = []
+
+    def get(url, **kwargs):
+        item = int(url[-1])
+        body = files[item][1]
+        if case == "different_archive" and item == 0 and 0 in reads:
+            body += b" "
+        reads.append(item)
+        return Response([body], headers={"Content-Length": str(len(body))})
+
+    result = artifacts.inventory_job(job, saved, tmp_path, client=client(api), http_get=get,
+                                     download=True, disk_usage=FREE, joint_publication=True)
+    assert api.requests == [("outputs", "v1")]
+    assert result["backup_complete"] == (case in {"complete", "failed"})
+    if case in {"complete", "failed"}:
+        assert result["session_status"] == result["completion_evidence"]["status"] == (
+            "COMPLETE" if case == "complete" else "ERROR")
+        assert result["completion_evidence"]["sha256"] == hashlib.sha256(data).hexdigest()
+    else:
+        assert result["status"] == {"unpublished": "awaiting_publication", "wrong_plan": "read_error",
+                                    "different_archive": "partial"}[case]
+
+
 def test_all_file_groups_are_backed_up_as_bytes_and_verified_on_repeat(tmp_path):
     files = [("nested/readout.joblib", b"not a valid pickle"), ("cache/potentials.npy", b"feature"),
              ("predictions.npz", b"predictions"), ("reports/report.json", b"{}"),

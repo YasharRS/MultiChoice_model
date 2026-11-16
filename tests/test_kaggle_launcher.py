@@ -82,6 +82,21 @@ def test_timeout_records_intent_before_save_and_never_blindly_retries(submission
     assert submission.api.save_kernel.call_count == 1
 
 
+def test_explicit_gpu_session_limit_can_resume_after_version_reconciliation(submission):
+    rejection = "Maximum batch GPU session count of 2 reached."
+    submission.api.save_kernel.side_effect = [RuntimeError(rejection), SimpleNamespace(
+        error="", invalid_dataset_sources=[], version_number=1, kernel_id=123, ref="owner/slug",
+    )]
+    with pytest.raises(RuntimeError, match=rejection):
+        launcher.submit_one(submission.job, {}, submission.state)
+    result = launcher.submit_one(submission.job, {"last_error": {"action": "submit", "message": rejection}},
+                                 submission.state)
+    receipt, = submission.intent.parent.glob("job-capacity-*.json")
+    assert json.loads(receipt.read_text())["explicit_rejection"] == rejection
+    assert result["version_number"] == 1
+    assert submission.api.save_kernel.call_count == 2
+
+
 def test_explicit_gpu_capacity_rejection_allows_one_t4_attempt(submission):
     response = SimpleNamespace(error="", invalid_dataset_sources=[], version_number=1, kernel_id=123, ref="/code/owner/slug")
     submission.api.save_kernel.side_effect = [RuntimeError("GPU P100 capacity is not available"), response]

@@ -94,29 +94,25 @@ OAuth client for the research portal with PKCE S256 and the exact callback
 and `kernels.execute:*` for private notebooks. See the
 [Kaggle OAuth documentation](https://www.kaggle.com/docs/api).
 
-On the Windows workstation, relaunch the local handoff service with the
+On the Windows workstation, start the research portal with the
 registered public ID. From the repository, using the Python environment with the
 Kaggle SDK and Windows keyring installed, run:
 
 ```powershell
-python -m tools.kaggle_research_portal --handoff-only --port 8769 `
-  --directory '..\work\experiment_tree_panel_20261110\operator_handoff_public_02' `
-  --cache '..\work\experiment_tree_panel_20261110\operator_handoff_runtime_02\service.json' `
+python -m tools.kaggle_research_portal --port 8769 `
+  --directory '.\tools\research_portal_assets' `
+  --cache '..\work\portal_oauth\status.json' `
   --oauth-client-id '<registered-public-client-id>'
 ```
 
-Each owner opens [the portal on that workstation](http://localhost:8769/operator-handoff.html),
-selects their account, and consents while signed in to Kaggle as that owner.
-The callback must return to the browser that started the connection. Refresh
-grants are stored in Windows Credential Manager. If owners need to authorize
-from their own remote devices, ask Kaggle about registering an organization
-client with an HTTPS callback.
+The OAuth API uses the browser session that started the connection and returns
+to the live runs page after the callback. Refresh grants are stored in Windows
+Credential Manager. If owners need to authorize from remote devices, ask Kaggle
+about registering an organization client with an HTTPS callback.
 
-Once all six cards show a connection, start the single GPU smoke round. The
-portal sends one private synthetic notebook per account. Use **Check smoke
-status** to refresh the exact versions and retrieve CUDA proof from their
-outputs. The portal records each submission intent before contacting Kaggle and
-checks ambiguous submissions by their exact reference.
+The smoke endpoint starts one private synthetic notebook per account after all
+six owners authorize it. The portal records each submission intent before
+contacting Kaggle and checks ambiguous submissions by their exact reference.
 
 The matched connector/input pilot uses `tools/build_coupling_readout_bank.py`,
 `tools/fit_coupling_humans.py`, `tools/review_coupling_humans.py` and

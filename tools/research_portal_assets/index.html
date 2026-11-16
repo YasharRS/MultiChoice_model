@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>درخت پژوهش · SNN و ونگ</title>
-<link rel="stylesheet" href="./live.css?v=handoff">
+<title>مسیر آزمایش‌ها · SNN و ونگ</title>
+<link rel="stylesheet" href="./live.css?v=direct">
 <style>
 :root {
   color-scheme: light;
@@ -22,14 +22,12 @@ main { max-width: 1500px; margin: auto; padding: 30px clamp(12px, 3vw, 42px) 26p
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: clamp(1.6rem, 4vw, 2.35rem); line-height: 1.28; letter-spacing: -.025em; }
 h2 { font-size: 1.05rem; }
-.eyebrow, .muted, .footnote { color: var(--muted); font-size: .85rem; }
-.eyebrow { margin-bottom: 4px; }
-.intro { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
-.intro p { margin-top: 4px; }
-.snapshot { border: 1px solid #d3e0ed; border-inline-start: 4px solid #5076a1; background: var(--paper); padding: 8px 13px; border-radius: 8px; font-size: .88rem; }
-.snapshot strong { color: #254c77; display: block; }
+.muted, .footnote { color: var(--muted); font-size: .85rem; }
 .bar { display: flex; justify-content: space-between; align-items: center; gap: 9px 14px; flex-wrap: wrap; margin-bottom: 10px; }
 .filters, .graph-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#graph-filter-heading { font-size: .83rem; font-weight: 700; margin-inline-end: 4px; }
+.graph-scopes { justify-content: flex-start; margin-bottom: 12px; }
+.graph-scopes .tool { padding-inline: 13px; font-weight: 700; }
 button { font: inherit; color: var(--ink); cursor: pointer; }
 .tool, .filter {
   padding: 3px 9px; border: 1px solid #c7d6e6; border-radius: 7px; background: var(--paper);
@@ -78,18 +76,19 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
 .node.is-empty { opacity: .56; }
 .node-root { background: #153d65; color: white; border-color: #153d65; font-weight: 700; justify-content: center; text-align: center; }
 .node-branch { font-weight: 700; }
-.node-index {
-  color: #234d76; background: #e5eff9; min-width: 23px; padding: 2px 3px;
-  border-radius: 4px; flex: 0 0 auto; text-align: center; font-weight: 700;
-}
 .node-label { min-width: 0; overflow-wrap: anywhere; flex: 1 1 auto; }
 .node-count { font-size: .71em; color: #465e78; flex: 0 0 auto; }
 .node-leaf { background: var(--fill); border-color: var(--category); border-inline-start-width: 4px; color: var(--category-ink); font-weight: 700; }
+.node[data-status=untested], #graph-detail .detail-leaf[data-status=untested] {
+  color: #59536c; background: #f4f2f8; border: 1px dashed #9e94b1;
+}
+#graph-edges .edge[data-status=untested]:not(.is-selected) { stroke: #a69ab5; stroke-dasharray: 4 5; }
 .detail {
   min-height: 210px; border: 1px solid var(--line); background: var(--paper);
   border-radius: 11px; padding: 14px;
 }
 .detail > * + *, #graph-detail > * + * { margin-top: 8px; }
+#graph-detail { scroll-margin-top: 12px; }
 .detail h2 { color: #294763; }
 #graph-detail h3 { color: #1b3c60; font-size: 1.06rem; line-height: 1.45; }
 #graph-detail p { color: #344a64; font-size: .91rem; }
@@ -100,8 +99,12 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
 }
 #graph-detail .detail-leaves { list-style: none; padding: 0; display: grid; gap: 5px; }
 #graph-detail .detail-leaf {
-  width: 100%; padding: 5px 8px; border-color: var(--category); text-align: start;
+  width: 100%; padding: 5px 8px; border: 1px solid var(--category); text-align: start;
 }
+.detail-summary { display: grid; grid-template-columns: max-content 1fr; gap: 6px 9px; margin: 0; font-size: .87rem; }
+.detail-summary dt { font-weight: 700; color: #24486d; }
+.detail-summary dd { margin: 0; color: #344a64; unicode-bidi: plaintext; }
+.detail-back { display: none; color: var(--blue); }
 .detail-plan { display: grid; gap: 7px; margin-bottom: 0; }
 .detail-plan dt { font-size: .83rem; font-weight: 700; color: #24486d; }
 .detail-plan dd { margin: 0; color: #344a64; font-size: .87rem; }
@@ -119,14 +122,15 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
 .fit-chart-scroll img { display: block; width: 100%; min-width: 780px; height: auto; }
 .fit-charts figcaption { margin-top: 7px; }
 .footnote { margin-top: 12px; }
+.research-overview { margin-block-end: 16px; }
+.research-overview > p { margin-top: 6px; }
 @media (max-width: 950px) {
   .work-area { grid-template-columns: minmax(0, 1fr); }
   .detail { min-height: 110px; }
+  .detail-back { display: inline-block; }
 }
 @media (max-width: 520px) {
   main { padding-top: 16px; }
-  .intro { align-items: start; margin-bottom: 12px; }
-  .snapshot { width: 100%; }
   .bar { gap: 7px; }
   #graph-viewport { height: 64vh; min-height: 400px; }
 }
@@ -135,24 +139,22 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
 <body>
 <nav class="portal-nav" aria-label="بخش‌های پرتال">
   <button type="button" data-portal-view="live" aria-pressed="false">اجراهای زنده</button>
-  <button type="button" data-portal-view="tree" aria-pressed="true">درخت آزمایش‌ها و بهترین فیت</button>
-  <a href="./operator-handoff.html">تحویل به همکاران</a>
+  <button type="button" data-portal-view="tree" aria-pressed="true">مسیر آزمایش‌ها</button>
 </nav>
 <section id="live-dashboard" hidden></section>
 <main id="research-tree-panel">
-  <header class="intro">
-    <div>
-      <p class="eyebrow">آزمایش‌های سه و چهارگزینه‌ای</p>
-      <h1>درخت پژوهش SNN و ونگ</h1>
-      <p class="muted">یک شاخه را انتخاب کن و روی برگ بزن تا نتیجه را ببینی.</p>
-    </div>
-    <div class="snapshot">
-      <strong>آخرین شاخه · هدف ۳۸</strong>
-      برازش توصیفی رفتار همان شرکت‌کنندگان
-    </div>
+  <header class="research-overview" aria-labelledby="research-path-heading">
+    <h1 id="research-path-heading">مسیر برازش SNN و ونگ</h1>
+    <p>مرجع سه‌کلاسه <bdi>t11</bdi> و چهارکلاسه <bdi>W0</bdi> است. نتیجهٔ برازش کامل به رفتار انسان هنوز تأیید نشده.</p>
   </header>
+  <section id="research-archive" class="research-archive" aria-labelledby="graph-heading">
+  <div class="bar graph-scopes" role="group" aria-label="محدودهٔ نقشه">
+    <button type="button" class="tool" id="view-overview" aria-pressed="true">مسیر پژوهش</button>
+    <button type="button" class="tool" id="view-history" aria-pressed="false">آرشیو همهٔ آزمایش‌ها</button>
+  </div>
   <div class="bar">
-    <div class="filters" role="group" aria-label="نمایش براساس نتیجه">
+    <div class="filters" role="group" aria-labelledby="graph-filter-heading">
+      <span id="graph-filter-heading">فیلتر وضعیت</span>
       <button type="button" class="filter" data-filter="all" aria-pressed="true">همه</button>
       <button type="button" class="filter" data-filter="best" aria-pressed="false"><i class="dot" aria-hidden="true"></i>بهترین محفوظ</button>
       <button type="button" class="filter" data-filter="promising" aria-pressed="false"><i class="dot" aria-hidden="true"></i>امیدوارکننده</button>
@@ -187,10 +189,11 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
     </section>
     <aside class="detail" aria-labelledby="detail-heading">
       <h2 id="detail-heading">جزئیات انتخاب‌شده</h2>
-      <div id="graph-detail" aria-live="polite" aria-atomic="true">
+      <div id="graph-detail" tabindex="-1" aria-live="polite" aria-atomic="true">
         <p>روی یکی از گره‌های نمودار بزن.</p>
       </div>
-      <p class="muted" id="graph-help">برای جابه‌جایی، زمینهٔ نمودار را بکش یا پیمایش کن.</p>
+      <a class="detail-back" href="#graph-heading">بازگشت به نقشه</a>
+      <p class="muted" id="graph-help">برای باز کردن یک شاخه، آن را انتخاب کن. برای جابه‌جایی، زمینهٔ نمودار را بکش یا پیمایش کن.</p>
     </aside>
   </div>
   <section id="fit-charts" class="fit-charts" aria-labelledby="fit-charts-heading" tabindex="-1" hidden>
@@ -212,13 +215,277 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
     </figure>
   </section>
   <p class="footnote">R1، R3 و R10 شمار تکرارهای واقعی ونگ برای هر محرک‌اند. بهترین‌های محفوظ هنوز هر دو معیار انتخاب و دقت را پاس نکرده‌اند.</p>
-  <p class="footnote">بنفش نشان‌دهندهٔ طرح‌هایی است که در سوابق بررسی‌شده نتیجهٔ اجرایی ندارند. شاخهٔ هدف ۳۸ برازش توصیفی کل دادهٔ همان شرکت‌کنندگان را جداگانه نشان می‌دهد.</p>
+  <p class="footnote">گره‌های کم‌رنگ با کادر نقطه‌چین، روش‌های آزموده‌نشده‌اند.</p>
+  </section>
 </main>
+
+<script id="tree-overview-data" type="application/json">
+[
+  {
+    "id": "vision",
+    "title": "بینایی و اسپایک‌های Conv3",
+    "test": "آموزش STDP و R‑STDP روی تصاویر نویزی، مقایسهٔ وزن‌های جفت‌شده و اندازهٔ استخرهای گزینشی.",
+    "result": "در نویز ۹۲٪ حاشیهٔ فعالیت کل Conv3 در دو قاعده تقریباً یکسان بود. استخر اسب در v5 کم‌فعال بود.",
+    "remaining": "اندازهٔ استخر را روی اشیای کنارگذاشته‌شده انتخاب و اثرش را پس از اتصال به ونگ بسنجیم.",
+    "leaves": [
+      {
+        "status": "control",
+        "title": "مقایسهٔ STDP و R‑STDP",
+        "test": "Conv1/2 ثابت، TRAIN تمیز و پنج سطح نویز در کل ۵۴۰ و ۷۲۰ تصویر TEST.",
+        "result": "حاشیهٔ فعالیت کل لایه در نویز ۹۲٪ تقریباً یکسان بود. این شاخص اختلاف فعالیت کلاس‌ها را می‌سنجد.",
+        "remaining": "مقایسهٔ اثر دو قاعده روی انتخاب‌های خود ونگ."
+      },
+      {
+        "status": "control",
+        "title": "اندازهٔ استخرهای گزینشی R‑STDP v5",
+        "test": "پنج اندازه در استخر ۳۶۰۰تایی و در کل Conv3 بررسی شد.",
+        "result": "گزینش‌پذیری به کلاس وابسته بود. برای نمونه، در نویز ۹۲٪ استخر اسب فقط در ۱ از ۳۶ تصویر اسب اسپایک داشت.",
+        "remaining": "اندازه را بیرون از TEST فعلی تعیین و خوانش چند استخر را بسنجیم."
+      },
+      {
+        "status": "pending",
+        "title": "نورون‌های گزینشی STDP",
+        "test": "برای سه‌کلاسه و چهارکلاسه، تحلیل با تفکیک هویت شیء آماده شد.",
+        "result": "اجرای اعتبارسنجی در انتظار GPU است.",
+        "remaining": "اعتبارسنجی و سپس مقایسهٔ اتصال با مرجع."
+      }
+    ]
+  },
+  {
+    "id": "connector",
+    "title": "اتصال Conv3 به ونگ",
+    "test": "تجمیع سراسری و ناحیه‌ای، RFF علّی و وزن‌های مشترک آموزش‌دیده با برچسب تصویر یا پاسخ انسان.",
+    "result": "t11 انسانی برای سه‌کلاسه و W0 تصویری برای چهارکلاسه حفظ شدند.",
+    "remaining": "خوانش ورودی جایگزین را با مدار ثابت و روی اشیای کنارگذاشته‌شده مقایسه کنیم.",
+    "leaves": [
+      {
+        "status": "best",
+        "title": "t11 سه‌کلاسه و W0 چهارکلاسه",
+        "test": "t11 با نسبت پاسخ‌های انسانیِ TRAIN و کنتراست کمتر؛ W0 با برچسب تصاویر TRAIN و کنتراست مرجع.",
+        "result": "این دو نسخه مرجع مقایسهٔ جاری‌اند.",
+        "remaining": "ورودی هر دو را برای برازش جداگانهٔ پارامترهای ونگ ثابت نگه داریم."
+      },
+      {
+        "status": "running",
+        "title": "اتصال در سطح جمعیت یا تک‌نورون",
+        "test": "اتصال تجمیعی و تک‌نورونی با تفکیک هویت شیء مقایسه می‌شوند.",
+        "result": "برای هر نمایش، ۳ از ۵ بخش سه‌کلاسه و ۲ از ۵ بخش چهارکلاسه قفل شده‌اند. ارزیابی کامل کنارگذاشته‌شده باز است.",
+        "remaining": "تکمیل پنج بخش و ارزیابی اشیای کنارگذاشته‌شده برای هر دو نمایش."
+      },
+      {
+        "status": "pending",
+        "title": "خوانش چند استخر روی تصاویر سخت",
+        "test": "در v5، خوانش اولین اسپایک و قدرت ورودی هر استخر بررسی شد.",
+        "result": "پاسخ اسب به‌شدت کم بود و استخر گاو به گلابی هم پاسخ قوی داشت.",
+        "remaining": "خوانش مکانی و چنداستخرِ همهٔ ۳۰ بازه را با شدت ورودی برابر مقایسه کنیم."
+      }
+    ]
+  },
+  {
+    "id": "circuit",
+    "title": "مدار و برازش پارامترها",
+    "test": "شدت، کنتراست و مدت ورودی، مهار، بازگشت و ثابت‌های زمانی در مدار کامل ونگ.",
+    "result": "هیچ تغییر تأییدشده‌ای جای مرجع را نگرفت. غربال اولیهٔ ورودی v5 معیارهای انتخاب و دقت را پاس نکرد.",
+    "remaining": "برازش ونگ با ورودی ثابت t11/W0 روی همهٔ تصاویر اولویت اول است.",
+    "leaves": [
+      {
+        "status": "pending",
+        "title": "برازش ونگ با ورودی ثابت t11/W0",
+        "test": "ورودی‌های مرجع برای ۵۴۰ و ۷۲۰ تصویر نویزی ثابت می‌مانند. Ax/BoTorch برای تنظیم پارامترهای ونگ در نظر گرفته شده.",
+        "result": "جست‌وجوهای محدود قبلی ثبت شده‌اند. برای این اجرای کامل هنوز نتیجه‌ای ثبت نشده.",
+        "remaining": "تنظیم مدار روی کل دادهٔ انسانی، سپس ارزیابی با تکرارهای تازه."
+      },
+      {
+        "status": "failed",
+        "title": "ونگ با ورودی R‑STDP v5",
+        "test": "هشت تنظیم اولیهٔ هر وظیفه روی ۳۰ تصویر سه‌کلاسه و ۴۰ تصویر چهارکلاسه غربال شد.",
+        "result": "هیچ‌یک از نتایج اولیه معیارهای انتخاب و دقت را پاس نکرد.",
+        "remaining": "جمع‌بندی غربال و، در صورت عبور نامزد، ارزیابی ۵۴۰/۷۲۰ تصویر با بذرهای تازه."
+      },
+      {
+        "status": "failed",
+        "title": "برازش مشترک سه‌کلاسه",
+        "test": "اتصال و مدار با سنجه‌های انتخاب، دقت، زمان تصمیم، زمان پاسخ و اطمینان ارزیابی شدند.",
+        "result": "تا آخرین ثبت، هیچ نامزدی هر پنج سنجه را بهتر نکرد.",
+        "remaining": "بازبینی نتیجهٔ رفتاری و کنترل‌های پایه پیش از گسترش جست‌وجو.",
+        "progressKey": "joint_K3"
+      },
+      {
+        "status": "running",
+        "title": "برازش مشترک چهارکلاسه",
+        "test": "تغییرهای اتصال و مدار با همان پنج سنجه مقایسه می‌شوند.",
+        "result": "تا آخرین ثبت، هیچ نامزدی هر پنج سنجه را بهتر نکرد.",
+        "remaining": "تعیین تکلیف آزمون‌های باز و مقایسه با مرجع همتا.",
+        "progressKey": "joint_K4"
+      }
+    ]
+  },
+  {
+    "id": "human-comparison",
+    "title": "مقایسه با انسان",
+    "test": "دقت، انتخاب، زمان تصمیم، زمان پاسخ و اطمینان به تفکیک کلاس و نویز سنجیده شدند.",
+    "result": "اطمینان W0 بعد از کنترل کلاس و نویز بالاتر از شانس بود. آزمون تک‌تکراری t11 چنین شواهدی نداد.",
+    "remaining": "۱۰ تکرار واقعی t11 را کامل و نتیجهٔ تصاویر کنارگذاشته‌شده را جداگانه گزارش کنیم.",
+    "leaves": [
+      {
+        "status": "control",
+        "title": "کنترل شانس اطمینان W0",
+        "test": "۷۲۰ تصویر × ۱۰ اجرای واقعی؛ جابه‌جایی پاسخ‌ها با کنترل کلاس، نویز و بخش اعتبارسنجی.",
+        "result": "همبستگی از ۰٫۳۳ خام به ۰٫۲۹ کنترل‌شده رسید (p=0.0002). توافق سه‌سطحی ۷۳٫۸٪ در برابر ۶۹٫۲٪ کنترل بود.",
+        "remaining": "همین مقایسه را با تکرار همتا برای t11 انجام دهیم."
+      },
+      {
+        "status": "failed",
+        "title": "کنترل شانس t11 روی ۱۲۰ تصویر",
+        "test": "یک اجرا برای هر تصویرِ کنارگذاشته‌شده با همان کنترل‌ها.",
+        "result": "همبستگی از ۰٫۲۸ خام به ۰٫۰۷ کنترل‌شده رسید (p=0.29). توافق سه‌سطحی ۵۳٫۳٪ در برابر ۵۳٫۶٪ کنترل بود.",
+        "remaining": "برای نتیجهٔ همتا، پوشش ده‌تکراری را بسنجیم."
+      },
+      {
+        "status": "running",
+        "title": "کنترل شانس t11 روی ۵۴۰ تصویر",
+        "test": "یک اجرای معتبر در دسترس بود و ۹ تکرار جدید در سه بسته تعریف شد. دو نگاشت اطمینان پیشاپیش مشخص شدند.",
+        "result": "تا ۱۶ نوامبر، نتیجهٔ نهایی هنوز ثبت نشده بود.",
+        "remaining": "تجمیع ۵۴۰ × ۱۰ اجرا و گزارش جداگانهٔ ۱۲۰ تصویر کنارگذاشته‌شده."
+      },
+      {
+        "status": "best",
+        "title": "نمودارهای t11 سه‌کلاسه",
+        "test": "مرجع اتصال انسانی با یک تکرار واقعی برای هر تصویر.",
+        "result": "دقت میانگین مدل ۶۵٫۳۷٪ در برابر ۵۸٫۰۱٪ انسان بود. توزیع انتخاب، زمان و اطمینان در نمودار آمده‌اند.",
+        "remaining": "ارزیابی ده‌تکراری اطمینان و کاهش خطای انتخاب.",
+        "fitFigure": {
+          "path": "./3class_best_fit_by_class.svg",
+          "width": 1498,
+          "height": 874,
+          "caption": "t11 با یک تکرار واقعی برای هر محرک. شکل به تفکیک کلاس و نویز است."
+        }
+      },
+      {
+        "status": "best",
+        "title": "نمودارهای W0 چهارکلاسه",
+        "test": "مرجع اتصال تصویری با ۱۰ تکرار واقعی برای هر تصویر.",
+        "result": "دقت میانگین مدل ۹۱٫۸۳٪ در برابر ۸۳٫۶۹٪ انسان بود. توزیع انتخاب، زمان و اطمینان در نمودار آمده‌اند.",
+        "remaining": "کاهش اختلاف دقت و خطاهای فنجان و گلابی.",
+        "fitFigure": {
+          "path": "./4class_best_fit_by_class.svg",
+          "width": 1498,
+          "height": 1099,
+          "caption": "W0 با ده تکرار واقعی برای هر محرک. شکل به تفکیک کلاس و نویز است."
+        }
+      }
+    ]
+  },
+  {
+    "id": "hard-inputs",
+    "title": "آزمون‌های ورودی روی تصاویر سخت",
+    "test": "تغییر شواهد رقیب در تصاویر گاو و در جفت فنجان–گلابی با ونگ ثابت.",
+    "result": "مداخلهٔ کنترل‌شده انتخاب ونگ را تغییر داد. قاعدهٔ خودکار افت روی تصاویر آسان داشت.",
+    "remaining": "روی تصاویر سخت، یافتن شواهد زودهنگام رقیب با حفظ کیفیت تصاویر آسان.",
+    "leaves": [
+      {
+        "status": "failed",
+        "title": "گاو و سگ در سه‌کلاسه",
+        "test": "اصلاح ورودی روی ۹۰ تصویر TRAIN ارزیابی شد.",
+        "result": "شواهد سگ برای تصاویر گاو در نویز ۹۲٪ حدود ۷٪ کمتر شد.",
+        "remaining": "آزمون خوانش همتای چنداستخر و نمایش ناحیه‌ای."
+      },
+      {
+        "status": "control",
+        "title": "فنجان و گلابی در چهارکلاسه",
+        "test": "شواهد زودهنگام و پایدار فنجان و گلابی به‌صورت کنترل‌شده جابه‌جا شد.",
+        "result": "انتخاب‌های خود ونگ جابه‌جا شد. قاعدهٔ خودکار شواهد گزینهٔ درست را در تصاویر آسان تضعیف کرد.",
+        "remaining": "تمرکز روی رقیب درست در نمونه‌های سخت و کنترل هم‌زمان نمونه‌های آسان."
+      },
+      {
+        "status": "pending",
+        "title": "سهم بازگشت ونگ",
+        "test": "خوانش مستقیم، مسابقهٔ ساده و مدار بازگشت خاموش به‌عنوان کنترل بررسی شدند.",
+        "result": "مزیت پایدار در مقایسهٔ رفتاریِ هم‌ورودی تثبیت نشده است.",
+        "remaining": "مقایسهٔ بازگشت روشن/خاموش و خوانش ساده با ورودی و بودجهٔ تنظیم همتا."
+      }
+    ]
+  },
+  {
+    "id": "unexplored",
+    "title": "روش‌های آزموده‌نشده",
+    "test": "مطالعات مقدماتی به تعیین گلوگاه ورودی، مدار و خوانش کمک کردند.",
+    "result": "برای روش‌های زیر هنوز نتیجهٔ آزمون همتا ثبت نشده.",
+    "remaining": "آزمون هر روش به شواهد گلوگاه مربوط به آن وابسته است.",
+    "leaves": [
+      {
+        "status": "untested",
+        "title": "اتصال تنک با موقعیت‌های ۱۵×۱۵",
+        "test": "تجمیع سراسری و ۳×۳ بررسی شد.",
+        "result": "اتصال تنک مستقیمِ موقعیت‌ها هنوز آزموده نشده.",
+        "remaining": "اسپایک‌های مکانی را با تجمیع ۳×۳ روی اشیای کنارگذاشته‌شده مقایسه کنیم."
+      },
+      {
+        "status": "untested",
+        "title": "Conv2 و آموزش لایه‌های اولیه",
+        "test": "Conv1/2 در مقایسهٔ جفت‌شده ثابت بودند؛ SG روی Conv3 سه‌کلاسه پایلوت شد.",
+        "result": "ترکیب Conv2 و Conv3، SG چهارکلاسه و افزایش کانال Conv1 ارزیابی همتا ندارند.",
+        "remaining": "اگر Conv3ِ چنداستخر کافی نبود، ابتدا اطلاعات Conv2 را ارزیابی کنیم."
+      },
+      {
+        "status": "untested",
+        "title": "نویز و حجم دادهٔ آموزش",
+        "test": "آموزش نویزی قبلاً اجرا شد.",
+        "result": "نویز مستقل و تجمعی با حجم و منابع برابر مقایسه نشده‌اند.",
+        "remaining": "مقایسهٔ همتا با داده و بودجهٔ ثابت."
+      },
+      {
+        "status": "untested",
+        "title": "خوانش همهٔ جمعیت‌ها برای اطمینان",
+        "test": "فاصلهٔ نرخ برنده و نفر دوم و چند خلاصهٔ زمانی آزموده شدند.",
+        "result": "خوانش احتمالاتیِ وابسته به زمان از همهٔ رقبا روی مرجع‌ها آزمون نهایی ندارد.",
+        "remaining": "مقایسه با خوانش فعلی روی مسیرهای ذخیره‌شده و سپس ارزیابی کنارگذاشته‌شده."
+      },
+      {
+        "status": "untested",
+        "title": "مدار ۳۰۰۰ یا ۴۰۰۰ نورونی",
+        "test": "نتایج فعلی از مدار ۲۰۰۰ نورونی‌اند.",
+        "result": "مقیاس بزرگ‌تر نتیجهٔ رفتاری ثبت‌شده ندارد.",
+        "remaining": "در صورت باقی‌ماندن گلوگاه مدار، مقایسه با ورودی ثابت."
+      },
+      {
+        "status": "untested",
+        "title": "مرحلهٔ گزارش پس از تصمیم",
+        "test": "نگاشت تجربی زمان عصبی به زمان تصمیم و پاسخ آزموده شد.",
+        "result": "مدل مرحلهٔ گزارش و تأخیر تجربی روی دادهٔ واقعی هنوز تأیید نشده.",
+        "remaining": "اگر خطای زمانی منظم باقی ماند، با کنترل تأخیر صفر مقایسه کنیم."
+      },
+      {
+        "status": "untested",
+        "title": "نگاشت جداگانه برای هر شرکت‌کننده",
+        "test": "نسخه‌های فعلی از نگاشت مشترک زمان و اطمینان استفاده می‌کنند.",
+        "result": "نگاشت متکی به تفاوت‌های پایدار افراد مقایسهٔ نهایی ندارد.",
+        "remaining": "اگر تفاوت افراد بین بخش‌ها پایدار بود، ارزیابی آن روی دادهٔ کنارگذاشته‌شده."
+      }
+    ]
+  }
+]
+</script>
 <script id="tree-data" type="application/json">
 [
   {
+    "id": "joint-conv3-wang",
+    "title": "برازش مشترک اتصال Conv3 و ونگ",
+    "test": "اتصال و تنظیم‌های مدار در سه‌کلاسه و چهارکلاسه با پنج سنجه مقایسه شدند.",
+    "result": "هیچ تنظیم ثبت‌شده‌ای هر پنج سنجه را بهتر نکرد.",
+    "remaining": "تکمیل آزمون‌های باز و بررسی کنترل‌های پایه.",
+    "note": "هر تنظیم مدار بر اساس توزیع انتخاب، دقت، زمان تصمیم، زمان پاسخ و اطمینان روی مسیرهای عصبی همتا ارزیابی می‌شود.",
+    "leaves": [
+      {"progressKey": "joint_K3", "status": "pending", "title": "برازش مشترک سه‌کلاسه", "note": "در انتظار ثبت اجرای مدار و امتیازدهی."},
+      {"progressKey": "joint_K4", "status": "pending", "title": "برازش مشترک چهارکلاسه", "note": "در انتظار ثبت اجرای مدار و امتیازدهی."}
+    ]
+  },
+  {
     "id": "goal38",
     "title": "هدف ۳۸ · برازش توصیفی کل داده",
+    "test": "برازش روی کل ۵۴۰ و ۷۲۰ تصویر نویزی و پاسخ همان شرکت‌کنندگان.",
+    "result": "بهبودهای موضعی چهارکلاسه و سه‌کلاسه جایگزین مرجع نشدند.",
+    "remaining": "سنجش نامزد موفق با تکرارها و دادهٔ کنارگذاشته‌شده.",
     "note": "اتصال هر مسئله بین همهٔ محرک‌های آن مشترک است. این شاخه نتایج روی همان شرکت‌کنندگان را نشان می‌دهد، نتایج اعتبارسنجی کنارگذاشته‌شده در شاخه‌های قبلی حفظ شده‌اند.",
     "leaves": [
       {
@@ -316,6 +583,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "مدل بینایی",
+    "test": "وزن‌های آماده، پیش‌پردازش، STDP، R‑STDP و یک پایلوت SG سه‌کلاسه.",
+    "result": "مدل R‑STDP نویزی در مرجع فعلی حفظ شد.",
+    "remaining": "تشخیص اینکه محدودیت شواهد از Conv3 است یا از لایه‌های قبلی.",
     "leaves": [
       {
         "status": "control",
@@ -361,6 +631,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "استخراج شواهد و اتصال Conv3 به ونگ",
+    "test": "تجمیع سراسری و ناحیه‌ای، Ridge، RFF و اتصال‌های آموزش‌دیده با تصویر یا انسان.",
+    "result": "اتصال انسانی t11 و اتصال تصویری W0 مرجع ماندند.",
+    "remaining": "آزمون خوانش ناحیه‌ای یا چنداستخر با همان مدار و شدت ورودی.",
     "leaves": [
       {
         "status": "control",
@@ -406,6 +679,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "مدار ونگ و انتقال شواهد به تصمیم",
+    "test": "شدت و زمان ورودی، پس‌زمینه، مهار و بازگشت، به‌همراه ثابت‌های زمانی.",
+    "result": "بهبود اولیهٔ NMDA‌ در آزمون بزرگ‌تر پایدار نماند.",
+    "remaining": "جست‌وجوی مشترک پارامترهای مؤثر با ورودی ثابت.",
     "leaves": [
       {
         "status": "control",
@@ -451,6 +727,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "برازش انتخاب، زمان و اطمینان",
+    "test": "نگاشت زمان عصبی و چند خوانش اطمینان از نرخ‌های ونگ سنجیده شد.",
+    "result": "بعضی خلاصه‌ها خطای میانگین را کم کردند. اختلاف انتخاب و اطمینان در نمونه‌ها باقی ماند.",
+    "remaining": "مقایسهٔ همتا با تکرار کافی و کنترل‌های شانس.",
     "leaves": [
       {
         "status": "control",
@@ -486,6 +765,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "جست‌وجوی واقعی پارامترها با اجرای کامل ونگ",
+    "test": "Ax/BoTorch، نوسان حسی و تغییر محدود وزن‌ها با اجرای کامل مدار بررسی شدند.",
+    "result": "نتایج پایلوت مرجع را جابه‌جا نکردند.",
+    "remaining": "گسترش مقایسه با ورودی ثابت به همهٔ تصاویر.",
     "leaves": [
       {
         "status": "promising",
@@ -516,6 +798,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "کنترل‌ها و محل خطای باقی‌مانده",
+    "test": "پیش‌بین فقط نویز، خوانش مستقیم شواهد، مسابقهٔ ساده و مدار بازگشت خاموش.",
+    "result": "ضعف شواهد رقیب در نویز بالا باقی ماند. سهم رفتاری بازگشت تثبیت نشده.",
+    "remaining": "مقایسهٔ هم‌ورودی و با بودجهٔ تنظیم برابر.",
     "leaves": [
       {
         "status": "control",
@@ -541,6 +826,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "آخرین پایلوت، ۱۰ نوامبر",
+    "test": "دو اصلاح اتصال سه‌کلاسه و دو تنظیم ورودی چهارکلاسه در ۷۰۰ مسیر واقعی.",
+    "result": "پایلوت نامزد واجد شرایطی برای جایگزینی مرجع پیدا نکرد.",
+    "remaining": "ارزیابی تنظیم‌های تازه با کنترل‌های همتا.",
     "leaves": [
       {
         "status": "control",
@@ -571,6 +859,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "بهترین شاخه‌های محفوظ و پرسش‌های باز",
+    "test": "t11 سه‌کلاسه با یک تکرار و W0 چهارکلاسه با ده تکرار.",
+    "result": "بهترین مرجع‌های محفوظ‌اند. هنوز خطای انتخاب و دقت از حد پذیرش بیشتر است.",
+    "remaining": "تکرار همتا در سه‌کلاسه و تأیید مرجع نهایی.",
     "leaves": [
       {
         "status": "best",
@@ -606,6 +897,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "ایده‌های پیشنهادی و وضعیت آزمون",
+    "test": "کنتراست ابتدایی، اتصال دوهدفه و نگاشت فردی در برنامه بررسی شدند.",
+    "result": "دو مسیر اول پایلوت دارند. نگاشت فردی نتیجهٔ همتا ندارد.",
+    "remaining": "راه‌های دارای شاهد اولیه را روی دادهٔ جدا بسنجیم.",
     "note": "ایده‌ها و دلیل پیشنهاد حفظ شده‌اند؛ مواردی که اکنون آزموده شده‌اند جدا علامت دارند.",
     "leaves": [
       {
@@ -659,6 +953,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "آزمون‌های ناتمام یا آمادهٔ تأیید",
+    "test": "نامزدهای خوانش اطمینان، کنترل بازگشت و تنظیم بیزی آماده یا بخشی از آن‌ها اجرا شد.",
+    "result": "هیچ نتیجهٔ نهایی برای کل این مجموعه ثبت نشده.",
+    "remaining": "برای هر روش، مقایسهٔ همتای ثبت‌شده در برگ را تکمیل کنیم.",
     "note": "برای هر برگ مشخص است کدام بخش اجرا یا آماده شده و برای نتیجهٔ معتبر چه مقایسه‌ای باقی مانده است.",
     "leaves": [
       {
@@ -749,6 +1046,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "حالت‌های آزموده‌نشدهٔ مشروط به گلوگاه",
+    "test": "مطالعات مقدماتی شواهد، مدار و خوانش، ایده‌های این شاخه را مشخص کردند.",
+    "result": "برای نسخه‌های دقیق این شاخه هنوز نتیجهٔ همتا ثبت نشده.",
+    "remaining": "هر روش را پس از مشاهدهٔ گلوگاه مربوط به آن اجرا کنیم.",
     "note": "این گزینه‌ها می‌توانند جای گلوگاه را مشخص کنند. هزینهٔ بیشترشان زمانی توجیه دارد که آزمون ساده‌تر نشانه‌ای از همان گلوگاه بدهد.",
     "leaves": [
       {
@@ -854,6 +1154,9 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   },
   {
     "title": "Goal ۳۷ · نتایج تازه و برازش در جریان",
+    "test": "کنتراست اولیه، شکل اتصال، خوانش اطمینان و جست‌وجوی مدار در پایلوت‌ها سنجیده شدند.",
+    "result": "هیچ نامزد تأییدشده‌ای جای بهترین‌های محفوظ را نگرفت.",
+    "remaining": "مقایسه‌های نیمه‌تمام را با کنترل‌ها و دادهٔ کنارگذاشته‌شده ببندیم.",
     "note": "بررسی ۱۱ نوامبر ۲۰۲۶؛ نسخه‌های بهترِ محفوظ تغییر نکرده‌اند. موارد زیر پایانِ Goal یا پذیرش انسانی هر دو مسئله نیستند.",
     "leaves": [
       {
@@ -1007,7 +1310,7 @@ button:focus-visible, #graph-viewport:focus-visible { outline: 3px solid var(--f
   }
 ]
 </script>
-<script src="./tree.js?v=4" defer></script>
-<script src="./live.js?v=compact" defer></script>
+<script src="./tree.js?v=research-20261116" defer></script>
+<script src="./live.js?v=direct" defer></script>
 </body>
 </html>

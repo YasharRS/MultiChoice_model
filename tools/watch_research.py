@@ -545,7 +545,7 @@ def measured_batch_eta(history,now):
         observed_batches=done-first,scope='Remaining native batches only; saving/review/download excluded')
 
 
-def enrich(row,entry,now):
+def enrich(row,entry,now,*,include_saved_output=False):
     row['round_id']=entry.get('round_id')
     row['state_directory']=str(entry['state_path'].parent.resolve())
     row.setdefault('job_spec',entry['job']);row['role']=entry['job'].get('family',entry['job'].get('role',''))
@@ -679,7 +679,12 @@ def enrich(row,entry,now):
     if paired:
         row.pop('paired_training',None)
         row.pop('progress',None)
-    captured=retained_lines(entry)+row.get('all_lines',row.get('lines',[]))
+    retained=retained_lines(entry)
+    observed=row.get('all_lines') or row.get('lines',[])
+    captured=retained+observed
+    exact_output=include_saved_output and type(row.get('version')) is int and row['version']==1
+    if exact_output and not observed and retained:
+        row['all_lines']=retained
     if entry.get('goal36_lane')=='smoke':
         row['goal36_smoke_worker_phase']=goal36_smoke_worker_phase(captured) if exact_paired_stream(row,entry) else None
     for line in captured:
@@ -890,6 +895,9 @@ def enrich(row,entry,now):
             row['backup']=dict(downloaded_files=inventory.get('downloaded_files',0),
                 available_files=inventory.get('available_files',inventory.get('currently_published_files',0)),
                 backup_complete=inventory.get('status')=='backed_up')
+            if exact_output and type(inventory['version_number']) is int and not row.get('artifact_details'):
+                row['artifact_details']=dict(verified_files=inventory.get('downloaded_files'),
+                                             bytes=inventory.get('downloaded_bytes'))
     except (OSError,ValueError):pass
     return row
 
@@ -1710,7 +1718,7 @@ def matched_case_human_progress(section,base,*,family='matched'):
     return values
 
 
-def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
+def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None,read_entry=None):
     linked=related_rounds(round_id,root)
     explicit=jobs_path is not None or state_path is not None
     if explicit and (jobs_path is None or state_path is None):raise ValueError('Explicit jobs and state must be paired')
@@ -1721,7 +1729,7 @@ def snapshot(round_id,root=ROOT,memory=None,*,jobs_path=None,state_path=None):
         discovered=[entry for entry in discovered if entry['saved'].get('status') in ACTIVE]
     entries=goal36+pick(discovered);now=datetime.now(timezone.utc);rows=[]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        pending=[pool.submit(poll_entry,e) for e in entries]
+        pending=[pool.submit(read_entry or poll_entry,e) for e in entries]
         for entry,future in zip(entries,pending):
             try:rows.append(future.result())
             except Exception as exc:rows.append(dict(job=entry['job']['job'],account=entry['job']['account'],version=1,status='READ_ERROR',lines=[],url='',error=type(exc).__name__))

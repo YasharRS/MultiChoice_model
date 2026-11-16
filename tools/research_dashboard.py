@@ -749,11 +749,12 @@ def open_action(key,value,root,overview=False):
         if directory is not None and directory.is_dir() and os.name=='nt':os.startfile(str(directory))
 
 
-def live_loop(fetch,args,root):
+def live_loop(fetch,args,root,*,renderer=None,actions=True,prompt=None):
     """Network reads run in one background poll; the terminal never freezes."""
     console=Console(highlight=False,safe_box=True);pool=ThreadPoolExecutor(max_workers=1)
     value=None;future=pool.submit(fetch);last_started=time.monotonic();error=None;details=False;history=False;logs=False;cpu=False;overview=True;artifacts=False;selected_task=0
-    placeholder=Panel('Connecting to the tracked Kaggle notebooks…',title='KAGGLE / LIVE RESEARCH',border_style='cyan')
+    render=renderer or build_dashboard
+    placeholder=Panel(prompt or 'Connecting to the tracked Kaggle notebooks…',title='KAGGLE / LIVE RESEARCH',border_style='cyan')
     try:
         with Live(placeholder,console=console,screen=True,auto_refresh=False,vertical_overflow='crop') as live:
             while True:
@@ -773,8 +774,8 @@ def live_loop(fetch,args,root):
                 if key=='\t':selected_task+=1;overview=False;artifacts=False
                 if key=='r' and future is None:future=pool.submit(fetch);last_started=time.monotonic()
                 if value is not None:
-                    if key in ('1','2','3','4','5','6','7','8','9','b','f'):open_action(key,value,root,overview=overview or artifacts)
-                    live.update(build_dashboard(value,width=console.width,height=console.height,details=details,history=history,logs=logs,cpu=cpu,
+                    if actions and key in ('1','2','3','4','5','6','7','8','9','b','f'):open_action(key,value,root,overview=overview or artifacts)
+                    live.update(render(value,width=console.width,height=console.height,details=details,history=history,logs=logs,cpu=cpu,
                         overview=overview,artifacts=artifacts,refreshing=future is not None,error=error,selected_task=selected_task),refresh=True)
                 elif error:live.update(Panel('Waiting for a successful read. '+error,title='Connection issue',border_style='yellow'),refresh=True)
                 time.sleep(.5)

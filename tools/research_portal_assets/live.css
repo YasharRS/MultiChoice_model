@@ -19,13 +19,22 @@ body:has(#live-dashboard:not([hidden])) .portal-nav { max-width: 1120px; }
 .live-heading h1 { font-size: clamp(1.35rem, 3vw, 1.65rem); }
 .live-freshness { color: #556982; font-size: .75rem; }
 .live-freshness.is-stale { color: #87551f; }
+.live-feeds { display: flex; flex-wrap: wrap; gap: 4px 16px; color: #41617b; font-size: .77rem; margin-block: 5px 12px; }
+.live-feeds .is-stale { color: #87551f; }
+.live-run-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-block: 8px; }
+.live-subheading { margin-block: 6px; font-size: .95rem; }
+.live-account-filter { display: flex; align-items: center; gap: 8px; color: #354f69; font-size: .8rem; }
+.live-account-filter select { min-height: 38px; max-width: 100%; padding: 4px 9px; border: 1px solid #c7d6e6; border-radius: 7px; background: #fff; color: inherit; font: inherit; }
+.live-status-pause { margin-block: 0 8px; padding: 6px 10px; border: 1px solid #ead39b; border-radius: 7px; background: #fff3d9; color: #694a1e; font-size: .8rem; overflow-wrap: anywhere; }
+.live-local-card { padding: 5px 0; overflow-wrap: anywhere; }
+.live-local-card + .live-local-card { border-block-start: 1px solid #e6edf5; }
 .live-refresh {
     min-height: 38px; padding: 5px 12px; border: 1px solid #245b92; border-radius: 7px;
     background: #245b92; color: white; font: inherit; font-size: .8rem;
 }
 .live-refresh:hover { background: #194a7d; }
 .live-refresh:disabled { opacity: .65; cursor: progress; }
-#live-dashboard button:focus-visible, #live-dashboard a:focus-visible, #live-dashboard summary:focus-visible {
+#live-dashboard :is(button, a, summary, select, pre):focus-visible {
     outline: 2px solid #1767b5; outline-offset: -2px;
 }
 .live-message { background: #eaf2fb; border: 1px solid #c9dcef; border-radius: 7px; padding: 5px 10px; font-size: .8rem; margin-bottom: 8px; }
@@ -61,6 +70,7 @@ body:has(#live-dashboard:not([hidden])) .portal-nav { max-width: 1120px; }
 .live-job-account { flex: 0 0 auto; max-width: 9rem; overflow: hidden; text-overflow: ellipsis; color: #496480; font: 700 .73rem/1.5 "Segoe UI", Arial, sans-serif; }
 .live-job-ref { color: #254b72; font: .83rem/1.5 "Segoe UI", Arial, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
 .live-job-version { flex: 0 0 auto; font: .67rem/1.5 "Segoe UI", Arial, sans-serif; color: #52677f; border: 1px solid #dce7ef; border-radius: 4px; padding: 0 3px; }
+.live-job-output { flex: 0 0 auto; color: #345f86; font-size: .68rem; }
 .live-status { justify-self: start; font-size: .69rem; font-weight: 700; line-height: 1.5; padding: 3px 6px; border-radius: 5px; color: #51647a; background: #f0f4f8; }
 .live-status[data-live-status="RUNNING"] { background: #e5f4ed; color: #216244; }
 .live-status[data-live-status="QUEUED"], .live-status[data-live-status="PENDING"], .live-status[data-live-status="CANCEL_REQUESTED"] { background: #fff2d6; color: #755006; }
@@ -86,7 +96,8 @@ body:has(#live-dashboard:not([hidden])) .portal-nav { max-width: 1120px; }
 .live-gpu.is-live .live-gpu-state { color: #237044; }
 .live-device { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; }
 .live-device-name { font-family: "Segoe UI", Arial, sans-serif; }
-.live-job-detail pre { margin: 6px 0 0; padding: 8px; max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #f0f5fa; color: #354d65; border: 1px solid #e0e8f0; border-radius: 6px; font: 11px/1.65 Consolas, "Courier New", monospace; }
+.live-log-title { margin-block: 0 4px; color: #354f69; font-size: .8rem; }
+.live-job-log { margin: 0 0 8px; padding: 9px; max-height: 13rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #172537; color: #e8f0fa; border-radius: 6px; font: 12px/1.6 Consolas, "Courier New", monospace; text-align: left; }
 .live-muted, .live-empty { color: #5d7288; font-size: .75rem; }
 .live-empty { padding: 10px 12px; background: #fff; border: 1px solid #dbe5ef; border-radius: 8px; }
 .live-local { color: #4c6279; font-size: .78rem; }

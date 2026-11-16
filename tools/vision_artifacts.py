@@ -142,25 +142,26 @@ def _pages(api_method, request):
         request.page_token = token
 
 
-def _remote_files(client, job, version):
+def _remote_files(client, job, version, *, include_metadata=True):
     """Return serializable descriptors and an ephemeral URL map separately."""
     api = client.kernels.kernels_api_client
     files, urls, errors, log, output_names = {}, {}, [], None, set()
-    query = _request("ApiListKernelFilesRequest", job, version)
-    try:
-        for response in _pages(api.list_kernel_files, query):
-            for item in response.files or []:
-                name = _name(item.name)
-                size = getattr(item, "size", None)
-                files[name] = {"name": name, "group": artifact_group(name),
-                    # This endpoint can return display basenames and sizes
-                    # inconsistent with the actual published object. Retain
-                    # the hint, but never use it as a content integrity check.
-                    "size_bytes": None,
-                    "metadata_reported_size_bytes": int(size) if size is not None and int(size) >= 0 else None,
-                    "created_at": getattr(item, "creation_date", None), "downloadable": False}
-    except Exception as exc:
-        errors.append({"source": "file_metadata", **_error(exc)})
+    if include_metadata:
+        query = _request("ApiListKernelFilesRequest", job, version)
+        try:
+            for response in _pages(api.list_kernel_files, query):
+                for item in response.files or []:
+                    name = _name(item.name)
+                    size = getattr(item, "size", None)
+                    files[name] = {"name": name, "group": artifact_group(name),
+                        # This endpoint can return display basenames and sizes
+                        # inconsistent with the actual published object. Retain
+                        # the hint, but never use it as a content integrity check.
+                        "size_bytes": None,
+                        "metadata_reported_size_bytes": int(size) if size is not None and int(size) >= 0 else None,
+                        "created_at": getattr(item, "creation_date", None), "downloadable": False}
+        except Exception as exc:
+            errors.append({"source": "file_metadata", **_error(exc)})
     query = _request("ApiListKernelSessionOutputRequest", job, version)
     try:
         for response in _pages(api.list_kernel_session_output, query):
@@ -234,6 +235,43 @@ def _http_download(url, *, headers, http_get):
     with requests.Session() as session:
         with session.get(url, stream=True, headers=headers, auth=NoAccountAuth(), timeout=(20, 120)) as response:
             yield response
+
+
+def _joint_publication(job, urls, http_get):
+    """Recognize a final joint worker report from the exact-version output listing."""
+    prefix = "human_outputs/"
+    report_name = prefix + "report.json"
+    if not {report_name, prefix + "result.json"} <= urls.keys():
+        return None
+    data = bytearray()
+    with _http_download(urls[report_name], headers={}, http_get=http_get) as response:
+        response.raise_for_status()
+        for block in response.iter_content(64 * 1024):
+            data.extend(block)
+            if len(data) > 2 * 1024**2:
+                raise ValueError("Joint publication report exceeds its expected size")
+    doc = json.loads(data)
+    result = doc.get("result", {})
+    ineligible = result.get("scientific_nominal_ineligible")
+    backend = job["native_execution"]
+    if (doc.get("job") != {key: value for key, value in job.items() if key != "notebook_sha256"}
+            or doc.get("native_execution") != backend or doc.get("circuit_variant") != job["circuit_variant"]
+            or result.get("native_plan_sha256") != job["native_plan"]["plan_sha256"]
+            or {prefix + name for name in doc["artifacts"]} != {name for name in urls if name.startswith(prefix)} - {report_name}):
+        raise ValueError("Exact-version joint publication does not match the registered worker")
+    if doc.get("status") == result.get("status") == "failed" and result.get("error") and prefix + "failure.txt" in urls:
+        status = "ERROR"
+    elif (doc.get("status") == result.get("status") == "complete" and doc.get("worker_exit_code") == 0
+            and prefix + "parallel_execution.json" in urls and doc.get("gpu_preflight", {}).get("status") == "passed"
+            and doc.get("cpu_fallback") is False and result.get("full_neurons_per_replica") == 2000
+            and type(ineligible) is bool
+            and result.get("actual_native_image_paths") == (0 if ineligible else job["new_native_image_paths"])
+            and doc.get("scientific_status") == ("native_control_infeasible" if ineligible else "native_paths_complete")):
+        status = "COMPLETE"
+    else:
+        raise ValueError("Exact-version joint publication lacks a final result or failure receipt")
+    return {"source": "exact_version_published_joint_report", "report_name": report_name, "status": status,
+            "sha256": hashlib.sha256(data).hexdigest(), "checked_at": utc_now()}
 
 
 def _download(item, url, path, binding, *, http_get=None, reserve_bytes=RESERVE_BYTES, disk_usage=shutil.disk_usage):
@@ -471,13 +509,19 @@ def _totals(report):
 
 def inventory_job(job, deployment, run_root, *, client=None, download=False, http_get=None,
                   reserve_bytes=RESERVE_BYTES, disk_usage=shutil.disk_usage,
-                  input_weights_root=None, retain_live=False):
+                  input_weights_root=None, retain_live=False, joint_publication=False,
+                  recorded_terminal=False):
     """Persist a truthful, signed-URL-free inventory; optionally back up every file.
 
     Existing exact-version backups are SHA256-verified rather than redownloaded.
     Published files can be copied while RUNNING; an empty live listing means
     publication is unavailable, not that the worker has generated nothing.
+    A rate-limited joint run can use its verified final report as terminal evidence.
     """
+    if recorded_terminal and (joint_publication or retain_live or deployment.get("status") not in TERMINAL
+            or deployment.get("ref") != job["kernel_slug"] or not deployment.get("checked_at")
+            or deployment.get("version_number") != 1 or job.get("expected_version_number") != 1):
+        raise ValueError("A saved official terminal response for this exact v1 is required")
     folder, inventory_path = _job_paths(job, deployment, run_root)
     report = dict(schema="vision_artifact_inventory_v1", job=job["job"], account=job["account"],
         ref=job["kernel_slug"], version_number=deployment.get("version_number"), checked_at=utc_now(),
@@ -486,10 +530,17 @@ def inventory_job(job, deployment, run_root, *, client=None, download=False, htt
         input_weights=dict(role="frozen_input", generated=False,
             checkpoint_sha256=job.get("expected_checkpoint_sha256", {}),
             note="The SNN checkpoint is an input, not a newly trained output; diagnostic readout weights are separate."))
+    if recorded_terminal:
+        report["terminal_status_checked_at"] = deployment["checked_at"]
     _totals(report)
     if not deployment.get("version_number"):
         write_json(inventory_path, report)
         return report
+    if joint_publication and (deployment.get("version_number") != 1
+            or deployment.get("last_error", {}).get("http") != 429
+            or not job.get("native_execution", "").startswith("two_gpu_joint_conv3_wang")
+            or not job.get("native_plan")):
+        raise ValueError("Joint publication recovery requires a rate-limited exact-version joint run")
     try:
         lock = state_lock(inventory_path)
         with lock:
@@ -509,9 +560,17 @@ def inventory_job(job, deployment, run_root, *, client=None, download=False, htt
                     report["live_log_backup"] = {"status": "unavailable", "error": _error(exc)}
             previous = {item["name"]: item for item in old.get("files", [])} if same_identity else {}
             with _connection(job, client) as connected:
-                report.update(status_request(connected, job, deployment["version_number"]))
-                report["session_status"] = report.pop("status")
-                files, urls, log, errors = _remote_files(connected, job, deployment["version_number"])
+                if not (joint_publication or recorded_terminal):
+                    report.update(status_request(connected, job, deployment["version_number"]))
+                    report["session_status"] = report.pop("status")
+                files, urls, log, errors = _remote_files(connected, job, deployment["version_number"],
+                                                        include_metadata=not (joint_publication or recorded_terminal))
+            if joint_publication and not errors:
+                evidence = _joint_publication(job, urls, http_get)
+                if not evidence:
+                    report["status"] = "awaiting_publication"
+                    return report
+                report.update(session_status=evidence["status"], completion_evidence=evidence)
             report["files"], report["errors"] = files, errors
             report["listing_stale"] = bool(errors)
             report["currently_published_files"] = len(files)
@@ -571,6 +630,11 @@ def inventory_job(job, deployment, run_root, *, client=None, download=False, htt
                 report["status"] = "backed_up" if report["downloaded_files"] == len(files) and not errors else "partial"
             elif files and report["downloaded_files"] == len(files) and not errors and report["currently_published_files"]:
                 report["status"] = "backed_up"
+            if joint_publication and not errors:
+                archived = next(item for item in files if item["name"] == evidence["report_name"])
+                if archived.get("sha256") != evidence["sha256"]:
+                    errors.append({"source": "joint_publication", "message": "Archived report differs from publication evidence"})
+                    report["status"] = "partial"
             report["backup_complete"] = bool(files and report["currently_published_files"] == len(files)
                 and report["downloaded_files"] == len(files) and not errors and report["session_status"] in TERMINAL)
             report["checked_at"] = utc_now()

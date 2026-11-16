@@ -128,6 +128,158 @@ def test_latest_cli_status_does_not_replace_exact_version_api_status():
     assert job["gpu"]["fresh"] is False
 
 
+def test_live_cli_discovers_project_jobs_and_keeps_exact_versions(tmp_path, monkeypatch):
+    from tools import kaggle_portal_cli
+
+    account = "yasharrs"
+    exact_ref = f"{account}/wang-t11-registered"
+    discovered_ref = f"{account}/wang-t11-new"
+    registry = {name: {} for name in (account, "personal", "hmohammadi03", "thisisyrs")}
+    monkeypatch.setattr(portal, "utcnow", lambda: NOW)
+    monkeypatch.setattr(portal, "registered_profiles", lambda: registry)
+    scans = {}
+
+    def list_notebooks(owner, profile):
+        scans[owner] = profile
+        return {
+            "status": "unavailable" if owner == "thisisyrs" else "available",
+            "checked_at": NOW.isoformat(),
+            "runs": [{"ref": ref, "last_run_at": NOW.isoformat()}
+                     for ref in (exact_ref, discovered_ref, f"{account}/private-unrelated")]
+                    if owner == account else [],
+        }
+
+    monkeypatch.setattr(kaggle_portal_cli, "read_recent_runs", list_notebooks)
+    value = snapshot_input("COMPLETE")
+    value["rows"][0]["job_spec"]["kernel_slug"] = exact_ref
+    reader = portal.SnapshotReader(tmp_path, "test-round", tmp_path / "status.json", discover_live=True)
+    status_reads = []
+
+    def read_status(job):
+        status_reads.append(job["kernel_slug"])
+        return {"latest_status": "RUNNING", "checked_at": NOW.isoformat()}
+
+    for _ in range(2):
+        result = reader._with_cli(value, read_status, lambda *args: {}, ())
+    registry["added_account"] = {}
+    result = reader._with_cli(value, read_status, lambda *args: {}, ())
+    jobs = {job["ref"]: job for row in result["accounts"] for job in row["jobs"]}
+    assert set(jobs) == {discovered_ref, exact_ref}
+    assert jobs[exact_ref]["version"] == 1 and jobs[exact_ref]["status"] == "COMPLETE"
+    assert jobs[discovered_ref]["version"] is None
+    assert jobs[discovered_ref]["latest_only"] and jobs[discovered_ref]["status"] == "RUNNING"
+    assert jobs[discovered_ref]["cli"]["scope"] == "latest"
+    assert result["feeds"]["kagitch"]["registered"] == 5
+    assert scans["yasharrshahir"] == "personal"
+    assert {"hmohammadi03", "thisisyrs", "added_account"} <= {row["account"] for row in result["accounts"]}
+    assert next(row for row in result["feeds"]["cli"] if row["account"] == "thisisyrs")["status"] == "unavailable"
+    assert status_reads == [discovered_ref]
+
+
+@pytest.mark.parametrize(("header_delay", "pause_seconds"), [(95, 95), (None, 180)])
+def test_status_rate_limit_pauses_only_one_account_and_survives_restart(tmp_path, monkeypatch,
+                                                                 header_delay, pause_seconds):
+    from tools import kaggle_portal_cli as cli, research_portal_live
+
+    owner, other = "yasharrshahir", "yasharrs"
+    first, second, unrelated = (f"{owner}/wang-jfit-4c-first", f"{owner}/wang-jfit-4c-second",
+                                f"{other}/wang-jfit-3c-other")
+    clock = [NOW]
+    monkeypatch.setattr(portal, "utcnow", lambda: clock[0])
+    monkeypatch.setattr(portal, "registered_profiles", lambda: {"personal": {}, other: {}})
+    monkeypatch.setattr(research_portal_live, "local_activity", lambda root: [])
+    monkeypatch.setattr(research_portal_live, "registered_activity", lambda root: [])
+    monkeypatch.setattr(portal.watch_research, "submitted", lambda root: [])
+    monkeypatch.setattr(cli, "read_recent_runs", lambda owner, profile: {
+        "status": "available", "runs": [
+            {"ref": ref, "last_run_at": NOW.isoformat()}
+            for ref in (first, second, unrelated) if ref.startswith(owner + "/")
+        ],
+    })
+    state = tmp_path / "status.json"
+    reader = portal.SnapshotReader(tmp_path, "test-round", state, discover_live=True)
+    checked = (NOW - timedelta(seconds=61)).isoformat()
+    reader.discovery_statuses[first] = dict(latest_status="RUNNING", last_run_at=NOW.isoformat(),
+                                            checked_at=checked)
+    calls = []
+
+    def read_status(job):
+        calls.append(job["kernel_slug"])
+        if job["account"] == owner and clock[0] == NOW:
+            return dict(status="unavailable", http=429, retry_after_seconds=header_delay)
+        return dict(status="available", latest_status="RUNNING", checked_at=clock[0].isoformat())
+
+    def refresh(reader):
+        result = reader._with_cli({}, read_status, lambda *args: {}, ())
+        return {row["account"]: row for row in result["accounts"]}
+
+    deadline = NOW + timedelta(seconds=pause_seconds)
+    accounts = refresh(reader)
+    assert len(set(calls) & {first, second}) == 1
+    assert unrelated in calls
+    assert accounts[owner]["status_retry_at"] == deadline.isoformat()
+    assert "status_retry_at" not in accounts[other]
+    jobs = {job["ref"]: job for job in accounts[owner]["jobs"]}
+    assert (jobs[first]["status"], jobs[first]["checked_at"]) == ("RUNNING", checked)
+    assert (jobs[second]["status"], jobs[second]["checked_at"]) == ("UNKNOWN", None)
+
+    calls.clear()
+    clock[0] = deadline - timedelta(seconds=1)
+    assert refresh(reader)[owner]["status_retry_at"] == deadline.isoformat()
+    assert calls == [unrelated]
+    restarted = portal.SnapshotReader(tmp_path, "test-round", state, discover_live=True)
+    assert refresh(restarted)[owner]["status_retry_at"] == deadline.isoformat()
+    assert set(calls) == {unrelated}
+
+    calls.clear()
+    clock[0] = deadline
+    accounts = refresh(restarted)
+    assert {first, second} <= set(calls)
+    assert "status_retry_at" not in accounts[owner]
+    assert {job["status"] for job in accounts[owner]["jobs"]} == {"RUNNING"}
+
+
+def test_exact_status_429_keeps_last_observation_and_defers_latest_status(tmp_path, monkeypatch):
+    owner = "yasharrshahir"
+    ref = owner + "/wang-jfit-4c"
+    reader = portal.SnapshotReader(tmp_path, "test-round", tmp_path / "status.json")
+    monkeypatch.setattr(portal, "utcnow", lambda: NOW)
+    job = dict(account=owner, job="wang-jfit-4c", kernel_slug=ref)
+    entry = dict(job=job, saved=dict(ref=ref, version_number=1, status="RUNNING"))
+    prior = dict(status="RUNNING", checked_at=NOW.isoformat(), all_lines=["last worker line"])
+    reader.exact_receipts[(ref, 1)] = prior
+    monkeypatch.setattr(portal.watch_research, "poll_entry", lambda entry: {
+        "status": "READ_ERROR", "error": {"http": 429, "retry_after_seconds": 95},
+    })
+    assert reader._watch_entry(entry) == prior
+    assert reader._read_status(owner, lambda: pytest.fail("Latest status must be deferred")) is None
+    assert reader._read_status("yasharrs", lambda: {"status": "RUNNING"}) == {"status": "RUNNING"}
+    assert reader.status_retry_at == NOW + timedelta(seconds=95)
+
+
+@pytest.mark.parametrize(("header", "seconds"), [
+    (" 95 ", 95), ("Wed, 11 Nov 2026 00:01:35 GMT", 95), ("0", 0),
+    ("Tue, 10 Nov 2026 23:59:00 GMT", 0), ("invalid", None), (None, None),
+])
+def test_retry_after_supports_delta_seconds_and_http_dates(header, seconds):
+    from tools.kaggle_parallel_vision import retry_after_seconds
+
+    assert retry_after_seconds(header, NOW) == seconds
+
+
+@pytest.mark.parametrize(("wire_value", "seconds"), [("95", 95), ("", None)])
+def test_cli_preserves_429_retry_after_from_subprocess(monkeypatch, wire_value, seconds):
+    from tools import kaggle_portal_cli as cli
+
+    monkeypatch.setattr(cli, "isolated_environment", lambda account, profile: {})
+    monkeypatch.setattr(cli.subprocess, "run", lambda *args, **kwargs: SimpleNamespace(
+        stdout="", stderr="KAGGLE_PORTAL_STATUS_429=" + wire_value + "\n", returncode=75,
+    ))
+    result = cli.read_status(dict(account="yasharrshahir", profile="personal",
+                                  kernel_slug="yasharrshahir/wang-jfit-4c"))
+    assert (result["status"], result["http"], result["retry_after_seconds"]) == ("unavailable", 429, seconds)
+
+
 def test_prepared_notebooks_do_not_trigger_cli_status_reads(tmp_path, monkeypatch):
     from tools import kaggle_portal_cli as cli
 
@@ -210,6 +362,55 @@ def test_goal47_reads_fresh_running_logs_once_and_keeps_saved_exact_status(tmp_p
     assert reads == [job["kernel_slug"]] * 2
 
 
+def test_portal_recovers_completed_run_output_from_exact_version_backup(tmp_path, monkeypatch):
+    row = snapshot_input("COMPLETE")["rows"][0]
+    job = row["job_spec"] | {"job": row["job"]}
+    ref = job["kernel_slug"]
+    saved = dict(ref=ref, version_number=1, status="COMPLETE", checked_at=NOW.isoformat())
+    entry = dict(job=job, saved=saved, state_path=tmp_path / "deployment.json")
+    reader = portal.SnapshotReader(tmp_path, "test-round", tmp_path / "status.json")
+    monkeypatch.setattr(portal.watch_research, "poll_entry", lambda entry: pytest.fail("Already complete"))
+    folder = tmp_path / "artifact_inventory"
+    folder.mkdir()
+    log_path = tmp_path / "live-log.json"
+    inventory = dict(ref=ref, version_number=1, downloaded_files=3, downloaded_bytes=128,
+                     live_log_backup={"manifest_path": str(log_path)})
+    (folder / (job["job"] + ".json")).write_text(json.dumps(inventory), encoding="utf-8")
+    log = dict(ref=ref, version_number=1, schema="vision_live_log_backup_v1",
+               source="kaggle_exact_version_log_stream", events=[{"data": "done\nBearer " + SECRET}])
+    log_path.write_text(json.dumps(log), encoding="utf-8")
+
+    def completed_job():
+        terminal = reader._live_exact_row(entry, NOW)
+        terminal = portal.watch_research.enrich(terminal, entry, NOW, include_saved_output=True)
+        return only_job(project({"rows": [terminal]}))
+
+    result = completed_job()
+    assert result["logs"][0] == "done"
+    assert SECRET not in json.dumps(result)
+    assert result["artifacts"] == {"verified_files": 3, "bytes": 128}
+    log_path.write_text(json.dumps(log | {"version_number": 2}), encoding="utf-8")
+    assert completed_job()["logs"] == []
+
+
+@pytest.mark.parametrize("recorded_terminal", [False, True])
+def test_portal_preserves_last_live_output_across_completion(tmp_path, monkeypatch, recorded_terminal):
+    row = snapshot_input("RUNNING")["rows"][0]
+    job = row["job_spec"] | {"job": row["job"]}
+    saved = dict(ref=job["kernel_slug"], version_number=1, status="RUNNING", checked_at=NOW.isoformat())
+    entry = dict(job=job, saved=saved)
+    reader = portal.SnapshotReader(tmp_path, "test-round", tmp_path / "status.json")
+    polls = iter([row | {"all_lines": ["last worker message"]},
+                  row | {"status": "COMPLETE", "all_lines": []}])
+    monkeypatch.setattr(portal.watch_research, "poll_entry", lambda entry: next(polls))
+    assert reader._live_exact_row(entry, NOW)["status"] == "RUNNING"
+    if recorded_terminal:
+        saved["status"] = "COMPLETE"
+    terminal = reader._live_exact_row(entry, NOW)
+    assert terminal["status"] == "COMPLETE"
+    assert terminal["all_lines"] == ["last worker message"]
+
+
 def goal38_queue_case(tmp_path):
     from tools.protected_kinetic_api import bind
 
@@ -255,7 +456,7 @@ def test_goal38_snapshot_switches_registered_queue_without_restarting(tmp_path, 
     portal.write_json(journal, journal_state)
     cli_reads = []
 
-    def snapshot(*args, jobs_path, state_path):
+    def snapshot(*args, jobs_path, state_path, read_entry=None):
         job = portal.dashboard.read_json(jobs_path)["job"]
         version = portal.dashboard.read_json(state_path)["version"]
         status = "RUNNING" if version else "PREPARED_NOT_SUBMITTED"
@@ -325,6 +526,30 @@ def test_manual_refresh_requests_coalesce_and_obey_cooldown(monkeypatch):
     assert state.request_refresh() is True
 
 
+@pytest.mark.parametrize(("refresh_seconds", "expected_wait"), [(0, 9), (10, 0)])
+def test_refresh_worker_wakes_at_status_retry_deadline(monkeypatch, refresh_seconds, expected_wait):
+    clock = [NOW]
+    monkeypatch.setattr(portal, "utcnow", lambda: clock[0])
+    deadline = NOW + timedelta(seconds=9)
+    waits = []
+
+    def refresh():
+        clock[0] += timedelta(seconds=refresh_seconds)
+        return {}
+
+    state = portal.PortalState(refresh, interval=30, next_status_retry=lambda: deadline)
+
+    def wait(seconds):
+        waits.append(seconds)
+        clock[0] += timedelta(seconds=seconds)
+        if len(waits) == 2:
+            state.close()
+
+    monkeypatch.setattr(state._wake, "wait", wait)
+    state._run()
+    assert waits == [expected_wait, 30]
+
+
 def test_inflight_refresh_cannot_be_duplicated():
     entered, release = threading.Event(), threading.Event()
     calls = []
@@ -374,7 +599,7 @@ def test_failed_refresh_keeps_previous_status_and_sanitizes_error():
 
 
 def handler_response(tmp_path, path, *, method="GET", origin=None,
-                     site=None, host="127.0.0.1:8766", state=None, receipts=None, payload=None,
+                     site=None, host="127.0.0.1:8766", state=None, payload=None,
                      oauth=None, smoke=None, cookie=None):
     """Exercise routing and origin checks using buffers, with no socket."""
     handler = portal.PortalHandler.__new__(portal.PortalHandler)
@@ -394,7 +619,7 @@ def handler_response(tmp_path, path, *, method="GET", origin=None,
         handler.rfile = BytesIO(body)
     handler.server = SimpleNamespace(
         server_port=8766, static_root=tmp_path.resolve(),
-        portal_state=state or portal.PortalState(lambda: {}), operator_receipts=receipts,
+        portal_state=state or portal.PortalState(lambda: {}),
         portal_oauth=oauth, oauth_smoke=smoke)
     handler.wfile = BytesIO()
     response = {"headers": {}}
@@ -464,39 +689,19 @@ def test_local_refresh_has_one_action_and_unknown_post_has_none(tmp_path):
     assert calls == [1]
 
 
-
-def test_operator_routes_register_check_and_forget_exact_versions(tmp_path):
-    calls = []
-
-    def check(ref, version):
-        calls.append((ref, version))
-        return dict(kaggle_status="COMPLETE", last_check="verified", verified_at="2026-11-11T09:00:00+00:00")
-
-    receipts = portal.OperatorReceipts(tmp_path / "receipts.json", portal.ACCOUNTS, check=check)
+def test_operator_routes_are_unavailable(tmp_path):
     endpoint = "/api/operator-runs"
-    target = dict(ref="barekati77/example-smoke", version=2)
-    local = dict(method="POST", origin="http://127.0.0.1:8766", payload=target, receipts=receipts)
-    assert handler_response(tmp_path, endpoint + "/check", **local)["code"] == 404
-    assert handler_response(tmp_path, endpoint, **dict(local, origin="https://example.invalid"))["code"] == 403
-    added = handler_response(tmp_path, endpoint, **local)
-    assert added["code"] == 200
-    assert json.loads(added["body"])["runs"][0]["last_check"] == "registered"
-    assert calls == []
-    verified = handler_response(tmp_path, endpoint + "/check", **local)
-    assert json.loads(verified["body"])["runs"][0]["kaggle_status"] == "COMPLETE"
-    assert calls == [("barekati77/example-smoke", 2)]
-    assert handler_response(tmp_path, endpoint, receipts=receipts)["body"] == verified["body"]
-    removed = handler_response(tmp_path, endpoint + "/forget", **local)
-    assert json.loads(removed["body"])["runs"] == []
-    assert calls == [("barekati77/example-smoke", 2)]
+    assert handler_response(tmp_path, endpoint)["code"] == 404
+    local = dict(method="POST", origin="http://127.0.0.1:8766", payload={"ref": "owner/notebook", "version": 2})
+    for suffix in ("", "/check", "/forget"):
+        assert handler_response(tmp_path, endpoint + suffix, **local)["code"] == 404
 
 
-def test_operator_assets_expose_only_download_packages(tmp_path):
-    for name in ("operator-handoff.html", "operator-handoff.js", "operator-smoke.json", "operator-smoke-yshahir.zip"):
+def test_operator_assets_are_unavailable(tmp_path):
+    for name in ("operator-handoff.html", "operator-handoff.js", "operator-smoke.json",
+                 "operator-smoke-yshahir.zip", "viewer-jobs.json"):
         (tmp_path / name).write_bytes(b"artifact")
-        assert handler_response(tmp_path, "/" + name)["body"] == b"artifact"
-    (tmp_path / "viewer-jobs.json").write_text("{}", encoding="utf-8")
-    assert handler_response(tmp_path, "/viewer-jobs.json")["code"] == 404
+        assert handler_response(tmp_path, "/" + name)["code"] == 404
 
 
 def test_oauth_connect_binds_callback_to_browser_and_does_not_echo_code(tmp_path):
@@ -515,9 +720,9 @@ def test_oauth_connect_binds_callback_to_browser_and_does_not_echo_code(tmp_path
     assert "HttpOnly" in cookie and "SameSite=Lax" in cookie and "Path=/oauth/callback" in cookie
     callback = "/oauth/callback?code=one-time-code&state=fixture"
     rejected = handler_response(tmp_path, callback, cookie="research_portal_oauth=other", **localhost)
-    assert rejected["headers"]["location"].endswith("oauth=error") and calls == []
+    assert rejected["headers"]["location"] == "/?view=live&oauth=error" and calls == []
     finished = handler_response(tmp_path, callback, cookie=cookie.split(";")[0], **localhost)
-    assert finished["code"] == 303 and finished["headers"]["location"].endswith("oauth=connected")
+    assert finished["code"] == 303 and finished["headers"]["location"] == "/?view=live&oauth=connected"
     assert calls == [("fixture", "one-time-code")]
     assert b"one-time-code" not in finished["body"] and "one-time-code" not in str(finished["headers"])
 
@@ -672,7 +877,7 @@ def test_goal38_oracle_live_reuses_one_snapshot_and_one_cli_read(tmp_path, monke
     total = 6 if task == "3class" else 8
     snapshots, cli_reads = [], []
 
-    def snapshot(*args, jobs_path, state_path):
+    def snapshot(*args, jobs_path, state_path, read_entry=None):
         snapshots.append((Path(jobs_path), Path(state_path)))
         return {"rows": [dict(account="yasharrs", job="oracle", version=1, status="RUNNING",
                               job_spec=job, progress=dict(batches_done=2, batches_total=total,

@@ -17,14 +17,25 @@ import sys
 import threading
 import time
 
-from tools.kaggle_parallel_vision import account_client, registered_profiles, safe_message
+from tools.kaggle_parallel_vision import (
+    account_client, http_code, registered_profiles, retry_after_seconds, safe_message,
+)
 
 
 _IDENTITY_TTL = 120.0
+_RECENT_NOTEBOOK_LIMIT = 25
 _identity_times = {}
 _identity_locks = {}
 _cache_lock = threading.Lock()
 _ROOT = Path(__file__).resolve().parents[1]
+_STATUS_RATE_LIMIT_EXIT = 75
+_STATUS_RATE_LIMIT_PREFIX = "KAGGLE_PORTAL_STATUS_429="
+
+
+class _StatusRateLimit(RuntimeError):
+    def __init__(self, seconds):
+        super().__init__("429 Too Many Requests")
+        self.seconds = seconds
 
 # Configure authentication before importing kaggle, whose package import calls
 # authenticate(). Force every SDK client to the assigned credentials and block
@@ -52,6 +63,23 @@ kagglesdk.KaggleClient = assigned_client
 def refuse_oauth(*args, **kwargs):
     raise RuntimeError("Shared OAuth credentials are disabled for portal reads")
 kagglesdk.KaggleCredentials.load = refuse_oauth
+if sys.argv[1:3] == ["kernels", "status"]:
+    from requests.exceptions import HTTPError
+    from tools.kaggle_portal_cli import _STATUS_RATE_LIMIT_EXIT, _STATUS_RATE_LIMIT_PREFIX
+    from tools.kaggle_parallel_vision import retry_after_seconds
+
+    # Capture the response before the CLI flattens it to an error message.
+    original_call = sdk_http.KaggleHttpClient.call
+    def status_call(self, *args, **kwargs):
+        try:
+            return original_call(self, *args, **kwargs)
+        except HTTPError as exc:
+            if exc.response is None or exc.response.status_code != 429:
+                raise
+            seconds = retry_after_seconds(exc.response.headers.get("Retry-After"))
+            print(_STATUS_RATE_LIMIT_PREFIX + ("" if seconds is None else str(seconds)), file=sys.stderr)
+            raise SystemExit(_STATUS_RATE_LIMIT_EXIT) from None
+    sdk_http.KaggleHttpClient.call = status_call
 sys.argv = ["kaggle", *sys.argv[1:]]
 runpy.run_module("kaggle", run_name="__main__")
 '''
@@ -125,8 +153,11 @@ def _invoke(command, account, profile, ref=None):
         arguments = ["kernels", "status", ref]
     elif command == "quota" and ref is None:
         arguments = ["quota", "--format", "json"]
+    elif command == "list" and ref is None:
+        arguments = ["kernels", "list", "--mine", "--sort-by", "dateRun",
+                     "--page-size", str(_RECENT_NOTEBOOK_LIMIT), "--format", "json"]
     else:
-        raise ValueError("Only portal status and quota reads are allowed")
+        raise ValueError("Only portal notebook listing, status and quota reads are allowed")
     environment = isolated_environment(account, profile)
     try:
         completed = subprocess.run(
@@ -137,6 +168,12 @@ def _invoke(command, account, profile, ref=None):
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise RuntimeError(_redact(type(exc).__name__, environment)) from None
+    if command == "status" and completed.returncode == _STATUS_RATE_LIMIT_EXIT:
+        line = next((line for line in completed.stderr.splitlines()
+                     if line.startswith(_STATUS_RATE_LIMIT_PREFIX)), None)
+        if line is not None:
+            seconds = line.removeprefix(_STATUS_RATE_LIMIT_PREFIX)
+            raise _StatusRateLimit(int(seconds) if re.fullmatch(r"[0-9]{1,12}", seconds) else None)
     if completed.returncode:
         raise RuntimeError(_redact((completed.stderr or completed.stdout)[-6000:], environment))
     if len(completed.stdout) > 65536:
@@ -157,8 +194,64 @@ def read_status(job):
         if status not in {"QUEUED", "RUNNING", "COMPLETE", "ERROR", "CANCEL_REQUESTED", "CANCEL_ACKNOWLEDGED"}:
             raise ValueError("Official CLI returned an unrecognized notebook status")
         result.update(status="available", latest_status=status, message=output.strip())
+    except _StatusRateLimit as exc:
+        result.update(status="unavailable", latest_status=None, http=429,
+                      retry_after_seconds=exc.seconds, error=str(exc))
     except Exception as exc:
         result.update(status="unavailable", latest_status=None, error=safe_message(exc))
+        if http_code(exc) == 429:
+            result.update(http=429, retry_after_seconds=retry_after_seconds(exc.response.headers.get("Retry-After")))
+    return dict(result, checked_at=_now())
+
+
+def _json_rows(output, *, notebook_listing=False):
+    output = output.strip()
+    warnings = []
+    while output.startswith("Warning:"):
+        warning, separator, output = output.partition("\n")
+        if not separator:
+            raise ValueError("Official CLI JSON is missing after its warning")
+        warnings.append(safe_message(warning))
+        output = output.lstrip()
+    if notebook_listing and output.startswith("Next Page Token = "):
+        _, _, output = output.partition("\n")
+        output = output.lstrip()
+    if notebook_listing and output == "Not found":
+        return [], warnings
+    rows = json.loads(output)
+    if not isinstance(rows, list):
+        raise ValueError("Official CLI JSON must contain a list of rows")
+    return rows, warnings
+
+
+def read_recent_runs(account, profile):
+    """Discover recently run owned notebook refs, including private notebooks."""
+    result = dict(account=account, profile=profile, source="official_kaggle_cli",
+                  scope="recent_owned_notebooks", runs=[])
+    try:
+        rows, _ = _json_rows(_invoke("list", account, profile), notebook_listing=True)
+        owned_ref = re.compile(re.escape(account) + r"/[A-Za-z0-9_-]+", re.IGNORECASE)
+        runs = {}
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            ref = row.get("ref")
+            if not isinstance(ref, str) or not owned_ref.fullmatch(ref):
+                continue
+            raw_time = row.get("lastRunTime")
+            try:
+                last_run = datetime.fromisoformat(raw_time)
+            except (ValueError, TypeError):
+                continue
+            if last_run.tzinfo is None:
+                last_run = last_run.replace(tzinfo=timezone.utc)
+            slug = ref.split("/", 1)[1]
+            ref = account + "/" + slug
+            runs.setdefault(ref, dict(ref=ref, title=safe_message(row.get("title") or slug, max_length=160),
+                                      last_run_at=last_run.astimezone(timezone.utc).isoformat()))
+        result.update(status="available", runs=list(runs.values()))
+    except Exception as exc:
+        result.update(status="unavailable", error=safe_message(exc))
     return dict(result, checked_at=_now())
 
 
@@ -167,17 +260,7 @@ def read_quota(account, profile):
     result = dict(account=account, profile=profile, source="official_kaggle_cli_account_quota",
                   precision_hours=0.01)
     try:
-        output = _invoke("quota", account, profile).strip()
-        warnings = []
-        while output.startswith("Warning:"):
-            warning, separator, output = output.partition("\n")
-            if not separator:
-                raise ValueError("Official CLI quota JSON is missing after its warning")
-            warnings.append(safe_message(warning))
-            output = output.lstrip()
-        rows = json.loads(output)
-        if not isinstance(rows, list):
-            raise ValueError("Official CLI quota JSON must contain resource rows")
+        rows, warnings = _json_rows(_invoke("quota", account, profile))
         gpu_rows = [row for row in rows if isinstance(row, dict) and row.get("resource") == "GPU"]
         if len(gpu_rows) != 1:
             raise ValueError("Official CLI GPU quota is unavailable")
