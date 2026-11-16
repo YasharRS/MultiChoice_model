@@ -1,5 +1,11 @@
+from contextlib import contextmanager
+from types import SimpleNamespace
+
+from tools import run_final_wang_candidates as launcher
 from decision.synaptic_precision import SynapticCircuit
 from tools.control_final_wang_feedback import CHOICE_GUARDS, OUTCOMES, native_repeat_scale, rank_for_R3
+from tools.join_final_wang_R1_feedback import feedback_inputs
+from tools.propose_final_wang_fit import save
 
 
 def measurement(name, delta, **guards):
@@ -34,3 +40,44 @@ def test_missing_own_reference_variance_keeps_a_bounded_unresolved_shortlist():
     assert [r['status'] for r in rows] == ['unresolved_no_task_specific_repeat_guide',
                                           'unresolved_no_task_specific_repeat_guide',
                                           'no_R1_improvement_to_confirm']
+
+
+def test_parallel_feedback_preserves_score_receipts_and_failed_bank(tmp_path):
+    objective = save(tmp_path/'objective.json', {'observer': 'frozen'})
+    score = save(tmp_path/'score.json', {'J': .9})
+    bank = save(tmp_path/'failed_bank.json', {'status': 'verified_terminal_technical_failure'})
+    history = {'objective_registration': objective}
+    a = save(tmp_path/'feedback_a.json', dict(task='3class', objective=objective, archive_replay=False,
+             status='R1_feedback_reviewed', newly_received_real_costs=[score], unusable_results=[]))
+    b = save(tmp_path/'feedback_b.json', dict(task='3class', objective=objective, archive_replay=False,
+             status='R1_feedback_reviewed', newly_received_real_costs=[], unusable_results=[{'bank': bank}]))
+    rows = [(tmp_path/name, dict(task='3class', status='feedback_preserved', feedback=ref))
+            for name, ref in (('status_a.json', a), ('status_b.json', b))]
+    receipts, options, unresolved = feedback_inputs(history, '3class', rows)
+    assert receipts == [a, b]
+    assert options == ['--score', score['path'], '--bank', bank['path']]
+    assert not unresolved
+
+
+def test_busy_account_does_not_interrupt_another_shard(monkeypatch, capsys):
+    @contextmanager
+    def state_lock(path):
+        if path.name.endswith('_busy'):
+            raise RuntimeError('Another process is using this deployment state')
+        yield
+
+    completed = []
+
+    def controller(shard):
+        completed.append(shard.job['account'])
+        return SimpleNamespace(record={'status': 'native_artifacts_preserved', 'terminal': {}, 'inventory': {}})
+
+    monkeypatch.setattr(launcher, 'state_lock', state_lock)
+    monkeypatch.setattr(launcher, 'CandidateController', controller)
+    monkeypatch.setattr(launcher, 'checked', lambda receipt: receipt)
+    monkeypatch.setattr(launcher, 'forecast_storage', lambda shards: {'enough': True})
+    shards = [SimpleNamespace(job={'account': account, 'kernel_slug': f'{account}/native'})
+              for account in ('busy', 'free')]
+    assert launcher.run(shards) is False
+    assert completed == ['free']
+    assert 'account_dispatch_unavailable' in capsys.readouterr().out

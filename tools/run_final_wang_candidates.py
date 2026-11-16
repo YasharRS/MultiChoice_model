@@ -166,9 +166,10 @@ def run(shards):
     lock = Lock()
 
     def one(shard):
-        with state_lock(RUNS/f"final_wang_account_{shard.job['account']}"):
-            controller = CandidateController(shard)
-            try:
+        controller = None
+        try:
+            with state_lock(RUNS/f"final_wang_account_{shard.job['account']}"):
+                controller = CandidateController(shard)
                 phase = controller.record.get('status')
                 if phase in ('native_artifacts_preserved','technical_failure_preserved'):
                     checked(controller.record['terminal'])
@@ -181,9 +182,13 @@ def run(shards):
                 controller.submit_once()
                 controller.audit()
                 return controller.monitor(lock)
-            except Exception as exc:
+        except Exception as exc:
+            if controller is not None:
                 controller.stamp('requires_exact_reconciliation',error=safe_message(str(exc)))
-                return False
+            else:
+                print(json.dumps(dict(ref=shard.job['kernel_slug'], status='account_dispatch_unavailable',
+                                      error=safe_message(str(exc)))), flush=True)
+            return False
 
     require(forecast_storage(shards)['enough'],'Insufficient space for current and proposed artifact backups')
     with ThreadPoolExecutor(max_workers=len(shards)) as pool:
