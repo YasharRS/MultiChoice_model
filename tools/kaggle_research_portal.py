@@ -117,6 +117,11 @@ def _public_tree_progress(value):
 def public_snapshot(value, quotas, cli_statuses, now=None):
     """Project only display fields. Never serialize manifests or deployment state."""
     now = now or utcnow()
+    from tools.continuous_wang_portal import STAGE, local_fit_rows
+
+    fit_rows = local_fit_rows(ROOT, now)
+    if fit_rows:
+        value = value | {"active_goal_stage": STAGE, "portal_local": fit_rows + value.get("portal_local", [])}
     accounts = {account: dict(account=account, role="compute", quota=_quota(quotas.get(account, {})), jobs=[])
                 for account in ACCOUNTS}
     for row in value.get("rows", []):
