@@ -66,20 +66,54 @@ def geometry_tags(geometry):
     return {name: geometry[name] for name in ("total_neurons", "geometry_sha256")}
 
 
-def native_config(task, seed, geometry):
+def short_stimulus():
+    from behavioral.research import roshan_native_protocol
+
+    return roshan_native_protocol
+
+
+def protocol_for_job(job, geometry):
+    if "native_protocol" not in job:
+        return None
+    require(geometry is not None, "Short-stimulus fitting requires the fresh sized dual-device replay")
+    return short_stimulus().validate_protocol(job["native_protocol"])
+
+
+def native_tags(geometry, protocol=None):
+    tags = geometry_tags(geometry)
+    if protocol is not None:
+        tags["native_protocol_sha256"] = short_stimulus().validate_protocol(protocol)["protocol_sha256"]
+    return tags
+
+
+def native_config(task, seed, geometry, protocol=None):
     options = {} if geometry is None else {"total_neurons": geometry["total_neurons"]}
-    return WangConfig(int(task[0]), batch_size=SIZED_BATCH, seed=seed, stim_on_ms=50., stim_off_ms=1050., **options)
+    if protocol is None:
+        offset = 1050.
+    else:
+        settings = short_stimulus().validate_protocol(protocol)
+        offset = settings["stimulus_onset_ms"] + settings["stimulus_duration_ms"]
+    return WangConfig(int(task[0]), batch_size=SIZED_BATCH, seed=seed, stim_on_ms=50., stim_off_ms=offset, **options)
 
 
-def trial_identity(parameters, geometry):
-    if geometry is None:
+def trial_identity(parameters, geometry, protocol=None):
+    if geometry is None and protocol is None:
         return digest(parameters)
-    return digest(dict(geometry_sha256=geometry["geometry_sha256"], parameters=parameters))
+    identity = native_tags(geometry, protocol)
+    identity.pop("total_neurons", None)
+    return digest(dict(identity, parameters=parameters))
 
 
-def batch_identity(mode, values, parameters, seed, slots, geometry):
+def batch_identity(mode, values, parameters, seed, slots, geometry, protocol=None):
     return digest(dict(mode=mode, values=values, parameters=parameters, seed=seed, slots=slots,
-                       **geometry_tags(geometry)))
+                       **native_tags(geometry, protocol)))
+
+
+def native_readout(raw, cfg, policy, protocol=None):
+    if protocol is not None:
+        return short_stimulus().decode(raw["pool_counts"], raw["time_ms"], cfg, protocol)
+    rates = causal_rates(raw["pool_counts"], dt_ms=cfg.dt_ms, pool_size=cfg.pool_size, window_ms=50)
+    return apply_policy(rates, raw["time_ms"], policy, window_ms=1000.)
 
 
 def validate_sized_counts(raw, cfg):
@@ -91,10 +125,10 @@ def validate_sized_counts(raw, cfg):
             "Sized CUDA counts or the fixed native clock differ")
 
 
-def sized_batch_proof(path, geometry, key):
+def sized_batch_proof(path, geometry, key, protocol=None):
     proof = checked_batch(path)
     receipt = (path / proof["activity"]).with_name("runtime_arguments.json")
-    require(proof["key"] == key and all(proof.get(name) == value for name, value in geometry_tags(geometry).items())
+    require(proof["key"] == key and all(proof.get(name) == value for name, value in native_tags(geometry, protocol).items())
             and proof["native_end"] > proof["native_start"] and sha(receipt) == proof["argument_receipt_sha256"],
             "Cached proof belongs to another sized geometry or native stream")
     return proof
@@ -111,14 +145,13 @@ def sized_anchor_arrays(path, proof, cfg):
     return dict(data, **load_archive(rasters))
 
 
-def sized_replay_check(datasets, cfg, policy, slots):
+def sized_replay_check(datasets, cfg, policy, slots, protocol=None):
     full_a, full_b, masked_a, masked_b = datasets
     omit = sorted(set(range(cfg.batch_size)) - set(slots))
     require(0 in slots and omit and len(set(slots)) == len(slots), "Technical replay mask must retain raster slot zero")
     for raw in datasets:
         validate_sized_counts(raw, cfg)
-        rate = causal_rates(raw["pool_counts"], dt_ms=cfg.dt_ms, pool_size=cfg.pool_size, window_ms=50)
-        selected = apply_policy(rate, raw["time_ms"], policy, window_ms=1000.)
+        selected = native_readout(raw, cfg, policy, protocol)
         require(all(np.array_equal(raw[name], values, equal_nan=True) for name, values in selected.items()),
                 "Saved fresh sized replay differs from the locked physical readout")
     readout_fields = tuple(selected)
@@ -224,10 +257,11 @@ def worker(config_path):
     job = read(code / "base_job.json")
     task, seed = job["tasks"][0], setup["seed"]
     geometry = native_geometry(job, task)
-    tags = geometry_tags(geometry)
-    cfg = native_config(task, seed, geometry)
+    protocol = protocol_for_job(job, geometry)
+    tags = native_tags(geometry, protocol)
+    cfg = native_config(task, seed, geometry, protocol)
     require(geometry is None or all(setup.get(name) == value for name, value in tags.items()),
-            "Enlarged worker setup differs from the registered geometry")
+            "Enlarged worker setup differs from the registered geometry or protocol")
     deadline = setup["deadline"]
     capsule = load_capsule(job, code)
     pci = physical_device(directory)
@@ -248,11 +282,11 @@ def worker(config_path):
     static = (build / "static_arrays").resolve()
 
     def batch(mode, values, path, parameters, selected_slots):
-        key = batch_identity(mode, values, parameters.to_dict(), seed, selected_slots, geometry)
+        key = batch_identity(mode, values, parameters.to_dict(), seed, selected_slots, geometry, protocol)
         complete = path / "verified.json"
         if complete.is_file():
             if geometry is not None:
-                return sized_batch_proof(path, geometry, key)
+                return sized_batch_proof(path, geometry, key, protocol)
             prior = checked_batch(path)
             require(prior["key"] == key, "A checkpointed native batch identity changed")
             return prior
@@ -263,10 +297,13 @@ def worker(config_path):
             item = values[slot]
             evidence[slot] = (control_evidence(item, cfg.n_choices, capsule.gain)
                               if mode == "control" else capsule.evidence[item["index"]])
-        schedule = construct_schedule(evidence, capsule.gain, offset_ms=1050.)
-        require(not schedule[:500].any() and not schedule[10500:].any()
-                and np.array_equal(schedule[STEPS[:-1]], (evidence*capsule.gain).transpose(1, 0, 2)),
-                "Frozen stimulus schedule or clock changed")
+        if protocol is None:
+            schedule = construct_schedule(evidence, capsule.gain, offset_ms=1050.)
+            require(not schedule[:500].any() and not schedule[10500:].any()
+                    and np.array_equal(schedule[STEPS[:-1]], (evidence*capsule.gain).transpose(1, 0, 2)),
+                    "Frozen stimulus schedule or clock changed")
+        else:
+            schedule = short_stimulus().stimulus_schedule(evidence, capsule.gain, cfg, protocol, control=mode == "control")
         if deadline - time.monotonic() < 60:
             raise TimeoutError("Saving before the next native batch")
         receipt = attempt / "runtime_arguments.json"
@@ -280,8 +317,7 @@ def worker(config_path):
             validate_counts(raw, cfg.n_choices)
         else:
             validate_sized_counts(raw, cfg)
-        rates = causal_rates(raw["pool_counts"], dt_ms=cfg.dt_ms, pool_size=cfg.pool_size, window_ms=50)
-        selected = apply_policy(rates, raw["time_ms"], job["decision_readout"], window_ms=1000.)
+        selected = native_readout(raw, cfg, job["decision_readout"], protocol)
         activity = attempt / "activity.npz"
         raster = None
         if mode == "anchor":
@@ -354,7 +390,8 @@ class NativeRunner:
         self.job = read(self.code / "base_job.json")
         self.task = self.job["tasks"][0]
         self.geometry = native_geometry(self.job, self.task)
-        self.tags = geometry_tags(self.geometry)
+        self.protocol = protocol_for_job(self.job, self.geometry)
+        self.tags = native_tags(self.geometry, self.protocol)
         self.center = incumbent(self.task).to_dict() if self.geometry is None else self.geometry["center"]
         preflight_job(self.job, self.code)
         self.plan = read(self.code / "paired_plan.json")
@@ -374,6 +411,8 @@ class NativeRunner:
         require("V12.8.93" in self.gpu["nvcc"] and len(self.gpu["gpu"].strip().splitlines()) == 2,
                 "Pinned nvcc 12.8.93 and two actual CUDA devices required")
         write(self.work / "gpu_environment.json", self.gpu)
+        if self.protocol is not None:
+            write(self.work / "native_protocol.json", self.protocol)
 
     def __enter__(self):
         return self
@@ -448,7 +487,7 @@ class NativeRunner:
         masked = self._command(pair, "anchor", self.center, [[spec] for spec in specs])
         approval = dict(seed=seed, physical_devices=[r["pci"] for r in ready], **self.tags)
         if self.geometry is not None:
-            cfg = native_config(self.task, seed, self.geometry)
+            cfg = native_config(self.task, seed, self.geometry, self.protocol)
             require(all(row["config"] == cfg.to_dict() and row["seed_receipt"]["seed"] == seed
                         and all(row.get(key) == value for key, value in self.tags.items()) for row in ready),
                     "Both distinct CUDA devices must compile the same sized geometry and physical seed")
@@ -460,7 +499,8 @@ class NativeRunner:
             gates = [(anchor_dir / f"{name}-{gpu}", received[gpu][0])
                      for name, received in (("full", records), ("masked", masked)) for gpu in range(2)]
             datasets = [sized_anchor_arrays(path, proof, cfg) for path, proof in gates]
-            approval["fresh_sized_replay"] = sized_replay_check(datasets, cfg, self.job["decision_readout"], specs[0]["slots"])
+            approval["fresh_sized_replay"] = sized_replay_check(
+                datasets, cfg, self.job["decision_readout"], specs[0]["slots"], self.protocol)
         write(anchor_dir / "approved.json", approval)
         return pair
 
@@ -483,12 +523,13 @@ class NativeRunner:
         return [dict(items=self.job["native_plan"]["batches"][gpu]["items"], slots=list(range(SIZED_BATCH)),
                      path=str(folder / f"control-{gpu}")) for gpu in range(2)]
 
-    def _cached_sized_repeat(self, folder, result, record, parameters):
+    def _cached_sized_repeat(self, folder, result, record, parameters, protocol=None):
         seed = record["seed"]
         require(result["seed"] == seed and all(result.get(key) == value for key, value in self.tags.items()),
                 "Cached repeat belongs to another sized geometry or seed")
         controls = [sized_batch_proof(Path(spec["path"]), self.geometry,
-                    batch_identity("control", spec["items"], parameters, seed, spec["slots"], self.geometry))["gate"]
+                    batch_identity("control", spec["items"], parameters, seed, spec["slots"], self.geometry, protocol),
+                    protocol)["gate"]
                     for spec in self._control_specs(folder)]
         passed = controls[0]["background_crossings"] <= 1 and controls[1]["preferred"]["eligible"]
         require(result["controls"] == controls and result["eligible"] is passed,
@@ -497,14 +538,15 @@ class NativeRunner:
             require(result["rows"] == [], "A nominally ineligible sized repeat cannot contain scored choices")
             return
         verified = [sized_batch_proof(folder / f"batch-{i:04d}", self.geometry,
-                    batch_identity("data", items, parameters, seed, list(range(SIZED_BATCH)), self.geometry))
+                    batch_identity("data", items, parameters, seed, list(range(SIZED_BATCH)), self.geometry, protocol),
+                    protocol)
                     for i, items in enumerate(record["batches"])]
         require(result["rows"] == [row for proof in (*verified[::2], *verified[1::2]) for row in proof["rows"]],
                 "Cached sized endpoint rows changed")
 
     def run(self, parameters, repeat_ids):
         rows = []
-        identity = trial_identity(parameters, self.geometry)
+        identity = trial_identity(parameters, self.geometry, self.protocol)
         if self.geometry is not None:
             repeat_ids = tuple(repeat_ids)
             require(bool(repeat_ids) and len(set(repeat_ids)) == len(repeat_ids)
@@ -519,7 +561,7 @@ class NativeRunner:
                 require(result["identity"] == identity and result["repeat"] == repeat,
                         "Native repeat checkpoint belongs to another circuit")
                 if self.geometry is not None:
-                    self._cached_sized_repeat(folder, result, record, parameters)
+                    self._cached_sized_repeat(folder, result, record, parameters, self.protocol)
                 elif result["eligible"]:
                     verified = [checked_batch(folder / f"batch-{i:04d}") for i in range(len(record["batches"]))]
                     require(result["rows"] == [row for proof in (*verified[::2], *verified[1::2])

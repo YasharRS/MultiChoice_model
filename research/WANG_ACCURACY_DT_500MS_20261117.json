@@ -1,0 +1,58 @@
+{
+  "status": "implemented_and_tested_locally",
+  "preflight": {
+    "path": "../work/continuous_wang_20261116_v50/accuracy_dt_500ms_prepared_01/preflight.json",
+    "sha256": "5719a756985d950eb2c4d6b0db2d72700909e3fa0db4665e5af438a84f53b1da"
+  },
+  "source_sha256": {
+    "behavioral/research/roshan_native_protocol.py": "2267c6f8a2486cbc845cca73bbcaab35d6bc9473c2046dc7bababa9f10154464",
+    "tools/final_wang_kaggle_gpu.py": "fbc1d45e63e4395c8da300e766c4239c551571b7c71d203b376cd48ef53af23e",
+    "tools/prepare_wang_accuracy_dt_study.py": "d79dca86e38cc5dc2f160782328170db275bd07e308d198cd5f1e33bf62f7e36",
+    "tools/score_wang_accuracy_dt.py": "4ddb23b33020aa9aada63f017bc3f6f4a3a37d185a636f4a624fba9c5eb21452",
+    "tools/score_prepared_wang_accuracy_dt.py": "58bb01fa4ea1e1978ff9ce6d5435d4743f7e46b716bfba9498afaff66771c365",
+    "tools/fit_postlock_wang_confidence.py": "c32f9d5121dc4c4462eef42d762a90b0be22fbf0e53a587c939da0e2cf0e608f"
+  },
+  "tasks": {
+    "3class": {
+      "input_identity": "t11",
+      "total_neurons": 3000,
+      "train_images": 420,
+      "held_images": 120
+    },
+    "4class": {
+      "input_identity": "W0",
+      "total_neurons": 4000,
+      "train_images": 560,
+      "held_images": 160
+    }
+  },
+  "window": {
+    "onset_ms": 50,
+    "offset_ms": 550,
+    "bins": 30,
+    "dose": "preserve_expected_events"
+  },
+  "readout": {
+    "initial_threshold_hz": 25,
+    "causal_rate_window_ms": 50,
+    "rule": "first_strict_crossing",
+    "threshold_selection": "TRAIN only"
+  },
+  "objective": "equal mean of human-human-normalized accuracy MAE and mean DT MAE by class and noise",
+  "DT_alignment": "one additive offset per task from a fresh TRAIN reference repeat",
+  "confidence": "post-lock sigmoid or histogram via grouped TRAIN validation",
+  "verification": {
+    "local_tests_passed": 30,
+    "synthetic_full_grid_lock_checks": [
+      "3class",
+      "4class"
+    ],
+    "fresh_native_GPU_verified": false,
+    "new_fit_measured": false
+  },
+  "pending": [
+    "fresh reference and independent native verification",
+    "live optimizer integration under this objective"
+  ],
+  "remote_submissions": 0
+}
