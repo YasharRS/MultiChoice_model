@@ -18,6 +18,7 @@ from tools.prepare_wang_accuracy_dt_study import aggregate_training
 from tools.propose_final_wang_fit import bind, checked, require, save
 from tools.score_final_wang_fit import trials, verify_human
 from tools.sized_wang_hosted_entry import verify_rows
+from tools.wang_accuracy_dt_held_curves import write_held_curves
 
 
 LOCK_SCHEMA = "wang_accuracy_dt_final_train_choice_v1"
@@ -307,12 +308,18 @@ def evaluate(train_lock, reference_pin, candidate_pin, output, *, fit_confidence
                         held_arms=dict(reference=ref_arm, candidate=fit_arm, no_image=no_image),
                         comparison=comparison)
         save(final_path, baseline)
+    score_pin = bind(final_path)
+    curves_path = output / "held_curves.json"
+    native_arms = dict(reference=held_reference, candidate=held_candidate)
     if not fit_confidence:
-        return bind(final_path)
+        write_held_curves(curves_path, score_pin, full["classes"], full["noise_levels"], held_human, native_arms)
+        return score_pin
     slots = Path(__file__).resolve().parents[2] / "work/cpu_fit_slots"
     with reserve(slots, timeout=120), threadpool_limits(limits=1):
         confidence_record = _confidence_fit(task, train_lock, train_human, held_human,
                                             train_candidate, held_candidate, output)
+    write_held_curves(curves_path, score_pin, full["classes"], full["noise_levels"], held_human, native_arms,
+                      confidence_record)
     return save(combined_path, dict(baseline, confidence=confidence_record))
 
 

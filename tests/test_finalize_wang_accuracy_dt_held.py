@@ -135,3 +135,74 @@ def test_reference_can_be_selected_and_identical_plan_bytes_can_use_another_path
     monkeypatch.setattr(final, "trials", lambda _: {task:human})
     report = checked(final.evaluate(center, same, same, tmp_path/"ref_eval", fit_confidence=False))
     assert report["accepted"] and report["reference"] == report["candidate"]
+
+
+def test_held_curves_keep_centers_and_separate_sem_blocks(tmp_path, monkeypatch):
+    from contextlib import nullcontext
+    from math import sqrt
+
+    from tools.propose_final_wang_fit import bind
+
+    task, human, lock, reference, candidate = fixture(tmp_path)
+    split = checked(lock)["split"]
+    held_ids = set(split["held_image_ids"])
+    for row in human:
+        if row["vision_sample_index"] in held_ids:
+            first = int(row["subject_id"]) < 10
+            row.update(decision_time_s=.68 if first else .72, confidence_0_100=20. if first else 40.)
+    bank = checked(candidate)
+    rows = checked(bank["endpoints"])
+    for row in rows:
+        if row["index"] in held_ids:
+            row["gap_hz"] = 20. if row["repeat"] < 5 else 60.
+    bank["endpoints"] = save(tmp_path / "synthetic_gap_rows.json", rows)
+    candidate = save(tmp_path / "synthetic_gap_bank.json", bank)
+    monkeypatch.setattr(final, "trials", lambda _: {task: human})
+    monkeypatch.setattr(final, "reserve", lambda *args, **kwargs: nullcontext())
+
+    def score_synthetic_confidence(task, lock, _train_human, held_human, _train_native, held_native, output):
+        scope = checked(lock)
+        rows = [dict(row, task=task, parameters=scope["candidate_parameters"],
+                     threshold_hz=scope["candidate_threshold_hz"]) for row in held_native]
+        digest = final.confidence.native_signature(rows)
+        choice = save(output / "synthetic_choice_lock.json", dict(train_lock=lock, held_native_sha256=digest))
+        mapping = dict(kind="histogram", x=[0., 100.], y=[0., 100.])
+        fit = save(output / "synthetic_confidence_lock.json", dict(choice_lock=choice, map=mapping))
+        target, native = final.confidence._views(held_human, rows, len(CLASSES))
+        held = save(output / "synthetic_held_confidence.json",
+                    dict(task=task, choice_lock=choice, confidence_lock=fit, held_native_sha256=digest,
+                         summary=final.confidence._summary(target, native, mapping)))
+        return dict(held_report=held, confidence_lock=fit)
+
+    monkeypatch.setattr(final, "_confidence_fit", score_synthetic_confidence)
+    output = tmp_path / "curve_eval"
+    baseline = final.evaluate(lock, reference, candidate, output, fit_confidence=False)
+    curves_file = output / "held_curves.json"
+    plain = checked(bind(curves_file))
+    assert plain["schema"] == "wang_accuracy_dt_held_curves_v1"
+    assert plain["confidence"] is None and plain["held_accuracy_dt"] == baseline
+    assert plain["classes"] == CLASSES and plain["noise_levels"] == NOISES
+    human_dt = plain["arms"]["human"]["DT_s"]
+    assert human_dt["mean"][0] == pytest.approx([.7] * 5)
+    assert human_dt["sem"][0] == pytest.approx([.02 / sqrt(19)] * 5)
+    assert human_dt["blocks"][0] == [20] * 5
+    assert plain["arms"]["candidate"]["DT_s"]["sem"][0] == pytest.approx([0.] * 5)
+    assert plain["arms"]["candidate"]["DT_s"]["blocks"][0] == [10] * 5
+    assert plain["arms"]["no_image"]["DT_s"]["sem"][0] == [None] * 5
+    assert plain["arms"]["no_image"]["DT_s"]["blocks"][0] == [0] * 5
+
+    report = final.evaluate(lock, reference, candidate, output)
+    curves = checked(bind(curves_file))
+    assert curves["confidence"] == checked(report)["confidence"]["held_report"]
+    assert curves["held_accuracy_dt"] == baseline
+    assert curves["arms"]["human"]["confidence"]["mean"][0] == pytest.approx([30.] * 5)
+    assert curves["arms"]["human"]["confidence"]["sem"][0] == pytest.approx([10. / sqrt(19)] * 5)
+    assert curves["arms"]["candidate"]["confidence"]["mean"][0] == pytest.approx([40.] * 5)
+    assert curves["arms"]["candidate"]["confidence"]["sem"][0] == pytest.approx([20. / sqrt(9)] * 5)
+    assert "confidence" not in curves["arms"]["reference"]
+    assert "confidence" not in curves["arms"]["no_image"]
+
+    pin = bind(curves_file)
+    monkeypatch.setattr(final, "trials", lambda _: pytest.fail("Completed held curves must not reopen human rows"))
+    assert final.evaluate(lock, reference, candidate, output) == report
+    assert bind(curves_file) == pin
