@@ -41,6 +41,32 @@ def checked(receipt):
     return read(receipt["path"])
 
 
+def exact_version(doc):
+    job, submission = doc["job"], doc["submission"]
+    version = submission["version_number"]
+    require(type(version) is int and version >= 1 and version == job["expected_version_number"],
+            "The official version must equal the locally pinned version")
+    if version == 1:
+        require(doc["status"] == "exact_private_v1", "Require the original private version 1 attestation")
+        return version
+    original = checked(doc["adopted_from"])
+    proof = doc["official_attestation"]
+    require(doc["status"] == "exact_private_manual_version" and exact_version(original) == 1
+            and proof["ref"] == job["kernel_slug"] == original["job"]["kernel_slug"]
+            and proof["version_number"] == version and proof["checked_at"] == submission["checked_at"]
+            and proof["source_fingerprint"] == doc["source_fingerprint"]
+            and proof["is_private"] is True and proof["machine_shape"] == MACHINE
+            and set(proof["earlier_statuses"]) == {str(n) for n in range(1, version)}
+            and all(value in kaggle.TERMINAL for value in proof["earlier_statuses"].values()),
+            "Require exact server attestation and terminal predecessor versions")
+    require(all(doc[field] == original[field] for field in (
+        "task", "phase", "preflight", "dataset", "original_payload", "notebook", "plan",
+        "request_content_sha256", "package_sha256", "request", "parents", "source_fingerprint",
+    )) and job == {**original["job"], "expected_version_number": version},
+            "Manually saved version must reproduce the original deployment")
+    return version
+
+
 def encoded(data):
     return json.dumps(data, sort_keys=True, allow_nan=False).encode()
 
@@ -116,8 +142,8 @@ def caches(candidate_review_paths, task, registration, compact, base, trials, ph
         require(record["task"] == task and record["registration"] == registration,
                 "Cache recovery must come from the same exact native study")
         deployment = checked(record["requests"])
-        require(deployment["status"] == "exact_private_v1" and deployment["submission"]["version_number"] == 1
-                and deployment["job"]["account"] == ACCOUNT and checked(deployment["plan"]) == compact,
+        version = exact_version(deployment)
+        require(deployment["job"]["account"] == ACCOUNT and checked(deployment["plan"]) == compact,
                 "Cache recovery lost the exact private owner or compact layout")
         relevant = set()
         for pin in record["banks"]:
@@ -131,7 +157,7 @@ def caches(candidate_review_paths, task, registration, compact, base, trials, ph
         prior = checked(record["inventory"])
         ref = deployment["job"]["kernel_slug"]
         require(prior["session_status"] == "COMPLETE" and prior["backup_complete"] is True
-                and prior["ref"] == ref and prior["version_number"] == 1, "Require complete exact parent output")
+                and prior["ref"] == ref and prior["version_number"] == version, "Require complete exact parent output")
         files = []
         for row in prior["files"]:
             if not row["name"].startswith("wang_fit/"):
@@ -146,7 +172,9 @@ def caches(candidate_review_paths, task, registration, compact, base, trials, ph
                     "Cache member is not in the verified exact private inventory")
             files.append(dict(name=name, bytes=row["downloaded_bytes"], sha256=row["sha256"]))
         if files:
-            parents[ref] = dict(ref=ref, version=1, files=files)
+            parent = dict(ref=ref, version=version, files=files)
+            require(ref not in parents or parents[ref] == parent, "Conflicting artifacts from versions of one parent")
+            parents[ref] = parent
     return dict(schema=SCHEMA, parents=list(parents.values()))
 
 
@@ -236,32 +264,68 @@ def remote_preflight(doc):
     return dict(gpu_seconds_remaining=remaining, private_inputs=result)
 
 
-def check_exact(doc, state):
+def check_exact_source(client, doc, version):
     from tools.deploy_sized_wang_hosted_resume import exact_kernel
 
     job = doc["job"]
+    metadata, fingerprint = exact_kernel(client, job["kernel_slug"], version)
+    pin = re.escape(doc["dataset"]["ref"])
+    attached = list(metadata.kernel_data_sources or ())
+    parent_pins = [f'{re.escape(p["ref"])}/(?:versions/)?v?{p["version"]}' for p in doc.get("parents", [])]
+    require(len(attached) == len(parent_pins)
+            and all(sum(bool(re.fullmatch(rule, name)) for name in attached) == 1 for rule in parent_pins),
+            "Official parent notebook attachments must pin exact verified versions")
+    require(fingerprint == doc["source_fingerprint"]
+            and len(metadata.dataset_data_sources) == 1
+            and re.fullmatch(fr"{pin}(?:/(?:versions/)?1)?", metadata.dataset_data_sources[0])
+            and not metadata.competition_data_sources
+            and not metadata.model_data_sources,
+            "Official metadata does not match the submitted source or private inputs")
+    return dict(ref=job["kernel_slug"], version_number=version, source_fingerprint=fingerprint,
+                is_private=metadata.is_private, machine_shape=metadata.machine_shape)
+
+
+def check_exact(doc, state):
+    job = doc["job"]
     require(state["version_number"] == 1, "A fresh request must be served at version 1")
     with kaggle.account_client(job, timeout=(10, 30)) as client:
-        metadata, finger = exact_kernel(client, job["kernel_slug"], 1)
-        pin = re.escape(doc["dataset"]["ref"])
-        attached = list(metadata.kernel_data_sources or ())
-        parent_pins = [f'{re.escape(p["ref"])}/(?:versions/)?v?{p["version"]}' for p in doc.get("parents", [])]
-        require(len(attached) == len(parent_pins)
-                and all(sum(bool(re.fullmatch(rule, name)) for name in attached) == 1 for rule in parent_pins),
-                "Official parent notebook attachments must pin exact verified versions")
-        require(finger == doc["source_fingerprint"]
-                and len(metadata.dataset_data_sources) == 1
-                and re.fullmatch(fr"{pin}(?:/(?:versions/)?1)?", metadata.dataset_data_sources[0])
-                and not metadata.competition_data_sources
-                and not metadata.model_data_sources,
-                "Official metadata does not match the submitted source or private inputs")
+        check_exact_source(client, doc, 1)
         return kaggle.status_request(client, job, 1)
+
+
+def adopt(deploy, version, output):
+    original = bind(deploy)
+    doc = checked(original)
+    require(version > 1 and exact_version(doc) == 1 and doc["job"]["account"] == ACCOUNT,
+            "Adoption must start from the original private submission on the assigned account")
+    job = doc["job"]
+    with kaggle.state_lock(output):
+        if output.is_file():
+            saved = checked(bind(output))
+            require(saved.get("adopted_from") == original and exact_version(saved) == version,
+                    "This path already belongs to another adopted version")
+            return saved
+        with kaggle.account_client(job, timeout=(10, 30)) as client:
+            current = kaggle.get_existing(client, job)
+            require(current.metadata.current_version_number == version, "Only adopt the current official version")
+            proof = check_exact_source(client, doc, version)
+            earlier = {str(n): kaggle.status_request(client, job, n)["status"] for n in range(1, version)}
+            status = kaggle.status_request(client, job, version)
+        saved = dict(doc, job={**job, "expected_version_number": version},
+                     status="exact_private_manual_version", adopted_from=original,
+                     official_attestation=dict(proof, earlier_statuses=earlier, checked_at=status["checked_at"]),
+                     submission=dict(status, ref=job["kernel_slug"], version_number=version))
+        exact_version(saved)
+        kaggle.write_json(output, saved)
+        return saved
 
 
 def submit(deploy):
     with kaggle.state_lock(deploy):
         doc = checked(bind(deploy))
         job = doc["job"]
+        require(job["expected_version_number"] == 1 and "adopted_from" not in doc,
+                "A manually saved version must only be observed")
         _, _, fingerprint = kaggle.prepare_job(job)
         require(fingerprint == doc["source_fingerprint"], "Local notebook changed since preparation")
         if "submission" not in doc:
@@ -289,14 +353,17 @@ def observe(deploy):
     from tools.backup_vision_outputs import one as backup
 
     doc = checked(bind(deploy))
-    require(doc["status"] == "exact_private_v1", "Watch an explicitly attested fresh notebook")
+    version = exact_version(doc)
     job = doc["job"]
     with kaggle.state_lock(deploy.parent / "observer"):
         saved = dict(doc["submission"])
         with kaggle.account_client(job, timeout=(10, 30)) as client:
             saved.update(kaggle.status_request(client, job, saved["version_number"]))
         inventory = backup(job, saved, deploy.parent, canonical_outputs_only=True,
-                           recorded_terminal=saved["status"] in kaggle.TERMINAL, priority_names=OUTPUT_PRIORITY)
+                           recorded_terminal=version == 1 and saved["status"] in kaggle.TERMINAL,
+                           priority_names=OUTPUT_PRIORITY)
+        if version > 1 and inventory.get("listing_stale") is False:
+            saved.update(status=inventory["session_status"], checked_at=inventory["checked_at"])
         samples, _ = read_log_signals(inventory, deploy.parent, doc["task"], job["kernel_slug"], saved["version_number"])
         data = dict(**result_receipt(doc["task"], job, saved), status=saved["status"],
                     checked_at=saved["checked_at"], inventory=inventory["inventory_path"],
@@ -323,6 +390,10 @@ def main():
     for name in ("submit", "observe"):
         item = sub.add_parser(name)
         item.add_argument("deployment", type=Path)
+    manual = sub.add_parser("adopt")
+    manual.add_argument("deployment", type=Path)
+    manual.add_argument("--version", type=int, required=True)
+    manual.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "prepare":
         trials = checked(bind(args.trials)) if args.trials else None
@@ -330,6 +401,9 @@ def main():
                     cache_reviews=args.cache_reviews))
     elif args.command == "submit":
         data = submit(args.deployment)
+        print(json.dumps(data["submission"]), flush=True)
+    elif args.command == "adopt":
+        data = adopt(args.deployment, args.version, args.output.resolve())
         print(json.dumps(data["submission"]), flush=True)
     else:
         print(json.dumps(observe(args.deployment)), flush=True)

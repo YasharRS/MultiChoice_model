@@ -278,14 +278,16 @@ def verify_kinetic_sources(sealed):
 
 def read_deployment(sealed):
     """Load the already attested deployment record without calling remote services."""
-    spec, job, status = sealed["request"], sealed["job"], sealed["submission"]
-    require(sealed["status"] == "exact_private_v1" and status["version_number"] == 1
-            and sealed["task"] == spec["task"] == job["task"]
+    from tools.deploy_wang_accuracy_dt import exact_version
+
+    version = exact_version(sealed)
+    spec, job = sealed["request"], sealed["job"]
+    require(sealed["task"] == spec["task"] == job["task"]
             and sealed["phase"] == spec["phase"]
             and spec["paired_plan_sha256"] == sealed["plan"]["sha256"]
             and sealed["request_content_sha256"] == gpu.digest(spec),
             "The deployment does not attest this submitted native request")
-    remote = dict(ref=job["kernel_slug"], version=status["version_number"], owner=job["account"], job=job["job"])
+    remote = dict(ref=job["kernel_slug"], version=version, owner=job["account"], job=job["job"])
     request = {**spec, "remote": remote, "plan": sealed["plan"]}
     return request
 

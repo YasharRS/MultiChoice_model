@@ -8,7 +8,7 @@ import subprocess
 import time
 
 from tools import kaggle_parallel_vision as kaggle
-from tools.deploy_wang_accuracy_dt import checked, observe, submit
+from tools.deploy_wang_accuracy_dt import checked, exact_version, observe, submit
 from tools.watch_continuous_wang_hosted import bind, read, require
 from tools.watch_wang_accuracy_dt import review
 
@@ -43,7 +43,28 @@ def first_result(reference_state, path):
 
 
 def readiness(state):
-    if state["status"] not in kaggle.TERMINAL or not state["backup_complete"]:
+    if state["status"] not in kaggle.TERMINAL:
+        return "observing"
+    if not state["backup_complete"]:
+        if (state["status"] == "CANCEL_ACKNOWLEDGED" and state.get("inventory_status") == "no_outputs"
+                and state.get("available_files") == state.get("downloaded_files") == 0
+                and state.get("published_stage_result") is False and state.get("backup_error") is None
+                and state.get("checked_at") and state.get("ref")
+                and type(state.get("version")) is int and state["version"] >= 1):
+            # The backup layer deliberately leaves backup_complete false for an empty inventory.
+            # Only a successful exact-version listing from this terminal check establishes emptiness.
+            try:
+                inventory = read(state["inventory"])
+            except (KeyError, OSError, ValueError):
+                return "observing"
+            timestamp = "terminal_status_checked_at" if state["version"] == 1 else "checked_at"
+            if (inventory.get("listing_source") == "exact_version_session_outputs"
+                    and inventory.get(timestamp) == state["checked_at"]
+                    and inventory.get("ref") == state["ref"] and inventory.get("version_number") == state["version"]
+                    and inventory.get("session_status") == state["status"] and inventory.get("status") == "no_outputs"
+                    and inventory.get("listing_stale") is False and inventory.get("errors") == []
+                    and inventory.get("files") == [] and inventory.get("currently_published_files") == 0):
+                return "terminal_failure_preserved"
         return "observing"
     if state["status"] == "COMPLETE" and state["published_stage_result"]:
         return "native_stage_complete"
@@ -86,6 +107,32 @@ def dispatch(preflight, task, root, step, decision, previous_reviews):
     return Path(deployed)
 
 
+def attach_adopted(root, task, state, deployment):
+    pin = bind(deployment)
+    doc = checked(pin)
+    version = exact_version(doc)
+    require(version > 1 and doc["task"] == task and Path(pin["path"]).is_relative_to(root),
+            "Adoption must bind an exact version under the controller's own run root")
+    history = state.setdefault("adopted_versions", [])
+    if pin in [row["replacement"] for row in history]:
+        return
+    prior = bind(state["current"])
+    previous = checked(prior)
+    original = previous.get("adopted_from", prior)
+    prior_version = exact_version(previous)
+    prior_status = doc["official_attestation"]["earlier_statuses"].get(str(prior_version))
+    require(doc["adopted_from"] == original and prior_version < version
+            and state.get("pending_decision") and prior_status in kaggle.TERMINAL,
+            "Adoption must target the pending trial and supersede only a terminal version")
+    observed = read(Path(deployment).parent / "watch.json")
+    require(observed["version"] == version and observed["ref"] == doc["job"]["kernel_slug"]
+            and (observed["status"] not in kaggle.TERMINAL
+                 or (observed["status"] == "COMPLETE" and observed["published_stage_result"])),
+            "A partial or failed saved snapshot cannot replace the pending trial")
+    history.append(dict(previous=prior, replacement=pin, previous_inventory=state.get("latest_backup")))
+    state.update(current=pin["path"], remote=observed["status"], state="observing", error=None)
+
+
 def episode(reference_state, ref, path, state):
     ref = Path(ref).resolve()
     doc = checked(bind(ref))
@@ -103,7 +150,7 @@ def episode(reference_state, ref, path, state):
     if state.get("current"):
         current = Path(state["current"])
         exact = checked(bind(current))
-        if exact["status"] != "exact_private_v1":
+        if exact["status"] not in {"exact_private_v1", "exact_private_manual_version"}:
             state["state"] = "submitting_or_reconciling_exact_request"
             try:
                 result = submit(current)
@@ -166,12 +213,14 @@ CONTINUE = frozenset({
 })
 
 
-def run(root, reference_state, references, interval):
+def run(root, reference_state, references, interval, adopted=()):
     root = Path(root).resolve()
     references = [Path(x).resolve() for x in references]
     require(len(references) == 2 and {checked(bind(r))["task"] for r in references} == {"3class", "4class"}
             and interval >= 30 and VISION.is_file() and BAYES.is_file(),
             "Use the two task-bound exact references and local numerical environments")
+    adopted_by_task = {checked(bind(path))["task"]: Path(path).resolve() for path in adopted}
+    require(len(adopted_by_task) == len(adopted), "Use at most one replacement version per task")
     monitor_path = root / "fit_controller.json"
     with kaggle.state_lock(monitor_path):
         while True:
@@ -184,6 +233,9 @@ def run(root, reference_state, references, interval):
                 state = read(statefile) if statefile.is_file() else dict(task=task, reference=bind(ref),
                               state="awaiting_reference", verified=[], decisions=[], current=None, pending_decision=None)
                 require(state["reference"] == bind(ref), "Existing optimizer stage belongs to another reference")
+                if task in adopted_by_task:
+                    attach_adopted(root, task, state, adopted_by_task[task])
+                    save_read(statefile, state)
                 before = (state["state"], state.get("remote"), state.get("current"))
                 if state["state"] in CONTINUE:
                     try:
@@ -211,8 +263,9 @@ def main():
     parser.add_argument("--reference-state", type=Path, required=True)
     parser.add_argument("--references", type=Path, nargs=2, required=True)
     parser.add_argument("--interval", type=int, default=45)
+    parser.add_argument("--adopted", type=Path, nargs="*", default=())
     args = parser.parse_args()
-    raise SystemExit(run(args.root, args.reference_state, args.references, args.interval))
+    raise SystemExit(run(args.root, args.reference_state, args.references, args.interval, args.adopted))
 
 
 if __name__ == "__main__":
