@@ -1,0 +1,59 @@
+{
+  "schema": "sized_wang_private_deployment_v1",
+  "account": "hmohammadi03",
+  "prepared_commit": "4b6a475",
+  "private_gpu_requested": "NvidiaTeslaT4",
+  "work_receipt_root": "../work/continuous_wang_20261116_v50/sized_wang_hosted_hm_01",
+  "launch_manifest": {
+    "file": "launch_manifest.json",
+    "sha256": "949a41761585c29de3f76a827492bb100196f42e138e1b306351fbd6aa653bac"
+  },
+  "deployment": {
+    "file": "deployment.json",
+    "sha256": "a6feea484f422f32f67362dc8a22ab4ddc841846ab8f0a4734634fe48afb6aee"
+  },
+  "tasks": {
+    "3class": {
+      "total_neurons": 3000,
+      "notebook_ref": "hmohammadi03/t11-wang-3000-fit-20261117",
+      "version": 1,
+      "source_fingerprint": "b6e28d13e6cc361bc6899b1a04032320545c283d0da8d80eb0ab94dcc249a962",
+      "request_sha256": "600dcb5d21cbd407e0afb303cbd7651061bb3d57b58d2841947e090edf3ba7bc",
+      "submitted_at": "2026-11-17T07:33:02.942166+00:00",
+      "input_receipt": {
+        "file": "input_3class.json",
+        "sha256": "0943d2051acaaf0f7eee8b307438f18e08f157e55a3755786a23df51b5efcbdc"
+      },
+      "exact_pin_receipt": {
+        "file": "exact_pin_3class.json",
+        "sha256": "6c95a17cb54448812dcb5a9b190c12e578445fc4e994c46e238488af0c5459ad"
+      },
+      "watch_status": "watch_3class/status.json"
+    },
+    "4class": {
+      "total_neurons": 4000,
+      "notebook_ref": "hmohammadi03/w0-wang-4000-fit-20261117",
+      "version": 1,
+      "source_fingerprint": "4ce4cff094e0a5e07193c9a27e0941a493030c360ecccff6577ef561f2d0a886",
+      "request_sha256": "e0940e9b9db093af6beaf8b740e37262b1bca24e583d0ef9df55c472a60f73aa",
+      "submitted_at": "2026-11-17T07:33:08.983644+00:00",
+      "input_receipt": {
+        "file": "input_4class.json",
+        "sha256": "c5b6d538a398df9407ac5f97375e94a3467df08b58a2375586d5e49648578002"
+      },
+      "exact_pin_receipt": {
+        "file": "exact_pin_4class.json",
+        "sha256": "f5793a5c25ce83e34cf9246975bd812067192aba517f413dcd4805c4c191709d"
+      },
+      "watch_status": "watch_4class/status.json"
+    }
+  },
+  "periodic_exact_output_backup": true,
+  "checkpoint_backup_priority": true,
+  "actual_gpu_utilization_required": true,
+  "scientific_acceptance_verified": false,
+  "storage_receipt": {
+    "file": "terminal_duplicate_consolidation_01.json",
+    "sha256": "f986d2f98c375d249a41a7ba73e7a41ee27c4bfe15f138c4bb23bd2d8ae8281d"
+  }
+}

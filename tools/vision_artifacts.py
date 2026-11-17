@@ -523,7 +523,7 @@ def _totals(report):
 def inventory_job(job, deployment, run_root, *, client=None, download=False, http_get=None,
                   reserve_bytes=RESERVE_BYTES, disk_usage=shutil.disk_usage,
                   input_weights_root=None, retain_live=False, joint_publication=False,
-                  recorded_terminal=False, canonical_outputs_only=False):
+                  recorded_terminal=False, canonical_outputs_only=False, priority_names=()):
     """Persist a truthful, signed-URL-free inventory; optionally back up every file.
 
     Existing exact-version backups are SHA256-verified rather than redownloaded.
@@ -636,7 +636,9 @@ def inventory_job(job, deployment, run_root, *, client=None, download=False, htt
             if download and files and report["currently_published_files"]:
                 report["status"] = "backing_up"
                 write_json(inventory_path, report)
-                for item in files:
+                priority = {name: index for index, name in enumerate(priority_names)}
+                ordered = sorted(files, key=lambda item: priority.get(item["name"], len(priority))) if priority else files
+                for item in ordered:
                     if item["backup_status"] in {"downloaded", "verified"}:
                         continue
                     if not item["downloadable"]:
