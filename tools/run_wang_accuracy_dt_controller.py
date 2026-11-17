@@ -135,7 +135,73 @@ def attach_adopted(root, task, state, deployment):
     state.update(current=pin["path"], remote=observed["status"], state="observing", error=None)
 
 
-def episode(reference_state, ref, path, state):
+
+def admit_parallel_train(receipts, state, task, registration, *, validate):
+    """Admit independently verified R1 evidence at an unlocked planning boundary."""
+    if not receipts or state.get("final_lock") or state.get("final"):
+        return False
+    require(not state.get("current") and not state.get("pending_decision"),
+            "Parallel TRAIN evidence must enter before the next decision is sealed")
+    admitted = []
+    known = [*state["verified"]]
+    for pin in receipts:
+        document = checked(pin)
+        require(document["schema"] == "wang500_parallel_train_review_v1",
+                "Expected a sealed parallel TRAIN review")
+        for result in document["jobs"].values():
+            if result["task"] != task or result["status"] != "measured":
+                continue
+            review_pin = result["review"]
+            if review_pin in known:
+                continue
+            deployment = checked(result["deployment"])
+            trial, = deployment["request"]["trials"]
+            review = checked(review_pin)
+            remote = result["remote"]
+            job = deployment["job"]
+            inventory = checked(review["inventory"])
+            require(document["references"][task]["registration"] == registration
+                    and deployment["task"] == review["task"] == task
+                    and deployment["request"]["registration"] == review["registration"] == registration
+                    and review["schema"] == "wang_accuracy_dt_native_review_v1"
+                    and review["raw_human_outcomes_used"] is False
+                    and review["requests"] == result["deployment"]
+                    and exact_version(deployment) == remote["version"] == 1
+                    and job["kernel_slug"] == remote["ref"] and job["account"] == remote["owner"]
+                    and job["job"] == remote["job"]
+                    and inventory["ref"] == remote["ref"] and inventory["version_number"] == remote["version"]
+                    and inventory["account"] == remote["owner"] and inventory["job"] == remote["job"]
+                    and inventory["session_status"] == result["remote_status"] == "COMPLETE"
+                    and inventory["backup_complete"] is True and inventory["listing_stale"] is False
+                    and inventory["listing_source"] == "exact_version_session_outputs"
+                    and deployment["phase"] == deployment["request"]["phase"] == "train_full"
+                    and trial["repeat_ids"] == [0],
+                    "Parallel evidence must bind a complete independently reviewed private TRAIN R1")
+            identity = result["physical_identity"]
+            banks = [checked(bank) for bank in review["banks"]]
+            require(banks and len(banks) == len(trial["thresholds_hz"])
+                    and {bank["threshold_hz"] for bank in banks} == set(trial["thresholds_hz"])
+                    and all(bank["phase"] == "train_full" and bank["repeat_ids"] == [0]
+                            and bank["status"] in {"independently_verified_native_bank", "native_controls_ineligible"}
+                            and bank["physical_trial_identity"] == identity and bank["parameters"] == trial["parameters"]
+                            and bank["requests"] == result["deployment"] and bank["inventory"] == review["inventory"]
+                            and bank["remote"] == remote for bank in banks),
+                    "Parallel evidence must preserve its exact identity and full TRAIN threshold sweep")
+            known.append(review_pin)
+            admitted.append(dict(receipt=pin, review=review_pin, identity=identity))
+    if not admitted:
+        return False
+    validation = validate(known)
+    require(validation["schema"] == "wang500_parallel_train_admission_validation_v1"
+            and validation["task"] == task and validation["registration"] == registration
+            and validation["held_outcomes_used"] is False and validation["behavioral_scores_used"] is False,
+            "Admission validation does not match the original TRAIN evidence")
+    state["verified"].extend(row["review"] for row in admitted)
+    state.setdefault("parallel_train_admissions", []).extend(dict(row, validation=validation) for row in admitted)
+    return True
+
+
+def episode(reference_state, ref, path, state, parallel_train=()):
     ref = Path(ref).resolve()
     doc = checked(bind(ref))
     task, preflight = doc["task"], Path(doc["preflight"]["path"])
@@ -161,7 +227,13 @@ def episode(reference_state, ref, path, state):
                 return
             state.update(remote=result["submission"]["status"], error=None)
             return
-        observed = observe(current)
+        from requests.exceptions import Timeout
+
+        try:
+            observed = observe(current)
+        except Timeout as exc:
+            state.update(state="waiting_for_status", error=kaggle.error_info(exc))
+            return
         state.update(state=readiness(observed), remote=observed["status"], gpu_samples=observed["gpu_samples"],
                      latest_backup=observed["inventory"], error=observed.get("backup_error"))
         if state["state"] != "native_stage_complete":
@@ -177,6 +249,17 @@ def episode(reference_state, ref, path, state):
         index = len(state["decisions"]) + 1
         step = path / f"step_{index:02d}"
         if not (step / "next.json").is_file():
+            def validate_parallel(reviews):
+                options = ["--preflight", preflight, "--deployment", ref]
+                for bound in reviews:
+                    options.extend(("--review", bound["path"], bound["sha256"]))
+                value = numeric("validate_wang_accuracy_dt_admission", options, path / "parallel_train_admission.log")
+                return json.loads(value)
+
+            if parallel_train:
+                registration = checked(doc["preflight"])["registration"]
+                if admit_parallel_train(parallel_train, state, task, registration, validate=validate_parallel):
+                    save_read(path / "state.json", state)
             args = ["--preflight", preflight, "--deployment", ref, "--output", step,
                     "--reviews", *[pin["path"] for pin in previous]]
             if state["decisions"]:
@@ -216,7 +299,7 @@ CONTINUE = frozenset({
 })
 
 
-def run(root, reference_state, references, interval, adopted=()):
+def run(root, reference_state, references, interval, adopted=(), parallel_train=()):
     root = Path(root).resolve()
     references = [Path(x).resolve() for x in references]
     require(len(references) == 2 and {checked(bind(r))["task"] for r in references} == {"3class", "4class"}
@@ -224,6 +307,9 @@ def run(root, reference_state, references, interval, adopted=()):
             "Use the two task-bound exact references and local numerical environments")
     adopted_by_task = {checked(bind(path))["task"]: Path(path).resolve() for path in adopted}
     require(len(adopted_by_task) == len(adopted), "Use at most one replacement version per task")
+    for pin in parallel_train:
+        require(checked(pin)["schema"] == "wang500_parallel_train_review_v1",
+                "The explicit admission SHA256 must identify a parallel TRAIN review")
     monitor_path = root / "fit_controller.json"
     with kaggle.state_lock(monitor_path):
         while True:
@@ -242,7 +328,7 @@ def run(root, reference_state, references, interval, adopted=()):
                 before = (state["state"], state.get("remote"), state.get("current"))
                 if state["state"] in CONTINUE:
                     try:
-                        episode(reference_state, ref, work, state)
+                        episode(reference_state, ref, work, state, parallel_train)
                     except Exception as exc:
                         error = kaggle.error_info(exc)
                         if error.get("http") == 429:
@@ -267,8 +353,12 @@ def main():
     parser.add_argument("--references", type=Path, nargs=2, required=True)
     parser.add_argument("--interval", type=int, default=45)
     parser.add_argument("--adopted", type=Path, nargs="*", default=())
+    parser.add_argument("--parallel-train-receipt", nargs=2, metavar=("PATH", "SHA256"), action="append", default=[])
     args = parser.parse_args()
-    raise SystemExit(run(args.root, args.reference_state, args.references, args.interval, args.adopted))
+    parallel_train = [dict(path=str(Path(path).resolve()), sha256=expected)
+                      for path, expected in args.parallel_train_receipt]
+    raise SystemExit(run(args.root, args.reference_state, args.references, args.interval,
+                         args.adopted, parallel_train))
 
 
 if __name__ == "__main__":
