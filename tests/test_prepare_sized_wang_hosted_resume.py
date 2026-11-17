@@ -36,7 +36,8 @@ def saved(tmp_path, monkeypatch):
     put(notebook, dict(cells=[dict(cell_type="code", source=[
         'PAYLOAD = "test.bin"\n',
         f'PAYLOAD_SHA256 = "{frozen["sha256"]}"\n',
-        'RESUME_FROM = ""\n'])]))
+        'RESUME_FROM = ""\n', 'if RESUME_FROM and not output.exists():\n',
+        '    copytree(old, output)\n'])]))
     item = dict(notebook=bind(notebook), input_capsule=frozen, geometry=dict(geometry, task=task),
                 source_overlay_sha256={"sized_fit.json":"2"*64})
     handoff = put(tmp_path/"handoff.json", {"tasks":{task:item}})
@@ -96,11 +97,22 @@ def test_partial_sized_center_resume_pins_source_and_changes_only_resume_line(tm
     old = notebook.read_bytes()
     before = json.dumps('RESUME_FROM = ""')[1:-1].encode()
     after = json.dumps(f'RESUME_FROM = "{record["resume_from"]}"')[1:-1].encode()
-    assert new == old.replace(before, after, 1)
+    mount_only = old.replace(before, after, 1)
+    assert new != mount_only and b"_sized_verify_mount(RESUME_FROM" in new
+    attestation = record["mounted_parent_attestation"]
+    assert attestation["file_count"] == 6 and attestation["total_bytes"] > 0
     assert record["required_checkpoint_attachment"] == dict(
         ref="example/t11-sized-test", version=1, owner="example", is_private=True)
     assert record["optimizer_checkpoint"] is None and record["verified_center_batches"] == 1
     assert resume.validate_prepared(result["path"])[0] == result
+
+    # Earlier mount-only preparations must remain readable.
+    record.pop("mounted_parent_attestation")
+    Path(record["notebook"]["path"]).write_bytes(mount_only)
+    record["notebook"] = bind(record["notebook"]["path"])
+    record["notebook_fingerprint"] = resume.notebook_fingerprint(mount_only.decode("utf-8"))
+    legacy = put(Path(result["path"]), record)
+    assert resume.validate_prepared(legacy["path"])[0] == legacy
 
 
 @pytest.mark.parametrize("closed", ["wang_fit/center_refusal.json", "wang_fit/final_result.json"])

@@ -26,7 +26,8 @@ def chain(tmp_path):
     original = tmp_path/"original.ipynb"
     capsule = put(tmp_path/"test.bin", {"synthetic":True})
     source = put(original, {"cells":[{"cell_type":"code", "source":[
-        'PAYLOAD = "test.bin"\n', f'PAYLOAD_SHA256 = "{capsule["sha256"]}"\n', 'RESUME_FROM = ""\n']}]})
+        'PAYLOAD = "test.bin"\n', f'PAYLOAD_SHA256 = "{capsule["sha256"]}"\n', 'RESUME_FROM = ""\n',
+        'if RESUME_FROM and not output.exists():\n', '    copytree(old, output)\n']}]})
     geometry = dict(schema="sized_wang_native_geometry_v1", task=TASK, total_neurons=3000, center={"sample":1})
     geometry["geometry_sha256"] = sha256(json.dumps(geometry, sort_keys=True, allow_nan=False).encode()).hexdigest()
     size_file = "1"*64
@@ -38,7 +39,7 @@ def chain(tmp_path):
     base = put(tmp_path/"original_pin.json", dict(schema=watch.MANIFEST_SCHEMA, handoff=handoff, pins={TASK:entry}))
     parent = watch.load_pin(base["path"], TASK)
 
-    def prepare(pin, label):
+    def prepare(pin, label, *, attested=False):
         root = tmp_path/label
         files = []
         def artifact(name, data):
@@ -74,6 +75,11 @@ def chain(tmp_path):
                     required_checkpoint_attachment=attach, required_input_dataset=DATA, resume_from=mount,
                     terminal_receipt=terminal, source_inventory=inventory, identity=identity, pause=pause, progress=progress,
                     optimizer_checkpoint=None, measured_center=None, verified_center_batches=1, pending=None)
+        if attested:
+            prep["mounted_parent_attestation"] = watch.inventory_attestation(files)
+            nb.write_bytes(watch.patch_source(original.read_bytes(), mount, prep["mounted_parent_attestation"]))
+            prep["notebook"] = watch.bind(nb)
+            prep["notebook_fingerprint"] = watch.notebook_fingerprint(nb.read_text(encoding="utf-8"))
         return put(root/"resume.json", prep), attach
 
     def child(label, prepared, attachment, *, ref=REF, version=2, fingerprint=None):
@@ -150,3 +156,23 @@ def test_new_ref_and_version_still_refuse_parent_pause_file_tampering(chain):
     path.write_text('{"status":"unverified"}')
     with pytest.raises(ValueError, match="checkpoint file differs"):
         watch.load_pin(manifest, TASK)
+
+
+
+def test_watcher_reconstructs_exact_guard_and_rejects_forged_inventory_aggregate(chain):
+    parent, prepare, child = chain
+    receipt, attachment = prepare(parent, "attested", attested=True)
+    pin = watch.load_pin(child("child", receipt, attachment), TASK)
+    assert pin["resume_preparation"] == receipt
+
+    prepared = watch.bound(receipt)
+    input_source = Path(prepared["original_notebook"]["path"])
+    notebook = Path(prepared["notebook"]["path"])
+    prepared["mounted_parent_attestation"]["manifest_sha256"] = "1"*64
+    forged = watch.patch_source(input_source.read_bytes(), prepared["resume_from"], prepared["mounted_parent_attestation"])
+    notebook.write_bytes(forged)
+    prepared["notebook"] = watch.bind(notebook)
+    prepared["notebook_fingerprint"] = watch.notebook_fingerprint(forged.decode("utf-8"))
+    proof = put(Path(receipt["path"]), prepared)
+    with pytest.raises(ValueError, match="bind all sealed parent checkpoint bytes"):
+        watch.load_pin(child("forged", proof, attachment), TASK)

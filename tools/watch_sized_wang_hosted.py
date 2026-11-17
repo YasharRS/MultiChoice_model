@@ -10,6 +10,7 @@ import re
 import time
 
 from tools.kaggle_parallel_vision import TERMINAL, error_info, notebook_fingerprint, safe_message, state_lock, write_json
+from tools.sized_wang_mount_attestation import inventory_attestation, patch_source
 from tools.vision_artifacts import _io_path
 from tools.watch_continuous_wang_hosted import REF, bind, now, parse_time, read, read_log_signals, require
 from tools.watch_kaggle_vision import hosted_wang_cost
@@ -76,14 +77,13 @@ def check_resume(entry, item, handoff, task, visited):
     mount = prepared["resume_from"]
     require(mount in (f"/kaggle/input/{slug}/wang_fit", f"/kaggle/input/notebooks/{ref}/wang_fit"),
             "Continuation mount does not identify the sealed parent notebook output")
-    before, after = (json.dumps(line)[1:-1].encode() for line in
-                     ('RESUME_FROM = ""', f'RESUME_FROM = "{mount}"'))
+    attestation = prepared.get("mounted_parent_attestation")
     notebook = Path(prepared["notebook"]["path"])
-    require(notebook.parent == Path(receipt["path"]).parent and old.count(before) == 1
-            and bind(notebook) == prepared["notebook"] and notebook.read_bytes() == old.replace(before, after, 1)
+    require(notebook.parent == Path(receipt["path"]).parent
+            and bind(notebook) == prepared["notebook"] and notebook.read_bytes() == patch_source(old, mount, attestation)
             and notebook_fingerprint(notebook.read_text(encoding="utf-8"))
             == entry["source_fingerprint"] == prepared["notebook_fingerprint"],
-            "Only RESUME_FROM may change in the exact saved child source")
+            "Only RESUME_FROM and its approved exact mount guard may change in the saved child source")
 
     terminal_ref = prepared["terminal_receipt"]
     terminal = bound(terminal_ref)
@@ -108,6 +108,9 @@ def check_resume(entry, item, handoff, task, visited):
             and not ({"wang_fit/center_refusal.json", "wang_fit/final_result.json", "wang_fit/release_sha256.json",
                       "wang_fit/optimized_wang_parameters.json", "wang_fit/optimization/final_result.json"} & files.keys()),
             "Require complete exact parent outputs from an unfinished sized fit")
+    if attestation is not None:
+        require(attestation == inventory_attestation(files.values()),
+                "The approved mount guard must bind all sealed parent checkpoint bytes")
     checkpoint = checkpoint_artifacts(inventory, root, parent)
     require(terminal["checkpoint"] == checkpoint and checkpoint["native_progress_present"] is True
             and checkpoint["identity"] == prepared["identity"]

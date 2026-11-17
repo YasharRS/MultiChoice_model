@@ -15,6 +15,7 @@ from tools.final_wang_kaggle_gpu import batch_identity, coverage, trial_identity
 from tools.kaggle_parallel_vision import notebook_fingerprint, state_lock
 from tools.prepare_continuous_wang_hosted_resume import patch_notebook, validate_mount
 from tools.propose_final_wang_fit import bind, checked, read, require, save
+from tools.sized_wang_mount_attestation import inventory_attestation, patch_source
 from tools.vision_artifacts import _io_path
 from tools.windows_artifact_inventory import WindowsArtifactInventory
 
@@ -115,7 +116,7 @@ def measured_center_progress(archive, item):
     return progress
 
 
-def verify_terminal(terminal_path):
+def verify_terminal(terminal_path, *, include_mount_attestation=True):
     terminal_ref = bind(terminal_path)
     terminal = checked(terminal_ref)
     require(Path(terminal_ref["path"]).name == "terminal_receipt.json"
@@ -166,10 +167,18 @@ def verify_terminal(terminal_path):
     pending = saved_optimizer(archive, pin, identity) if has_optimizer else None
     require(bind(terminal_path) == terminal_ref and bind(inventory["path"]) == inventory,
             "Preserved source changed during continuation preparation")
-    return terminal_ref, pin, item, dict(
-        source_inventory=inventory, identity=checkpoint["identity"], pause=receipt(archive, PAUSE),
+    preserved = dict(source_inventory=inventory, identity=checkpoint["identity"], pause=receipt(archive, PAUSE),
         progress=receipt(archive, PROGRESS), optimizer_checkpoint=checkpoint["optimizer"], measured_center=checkpoint["sized_center"],
         verified_center_batches=native_batches, pending=pending)
+    if include_mount_attestation:
+        preserved["mounted_parent_attestation"] = inventory_attestation(contents["files"])
+    return terminal_ref, pin, item, preserved
+
+
+def approved_source(item, mount, attestation=None):
+    original = Path(item["notebook"]["path"]).read_bytes()
+    unguarded = patch_notebook(original, item["input_capsule"], mount)
+    return unguarded if attestation is None else patch_source(original, mount, attestation)
 
 
 def prepare(terminal_path, output, *, mount=None):
@@ -177,7 +186,7 @@ def prepare(terminal_path, output, *, mount=None):
     ref, owner, task = (pin[name] for name in ("ref", "owner", "task"))
     mount = validate_mount(ref, mount or f"/kaggle/input/notebooks/{ref}/wang_fit")
     original = Path(item["notebook"]["path"])
-    payload = patch_notebook(original.read_bytes(), item["input_capsule"], mount)
+    payload = approved_source(item, mount, custody["mounted_parent_attestation"])
     output = Path(output).resolve()
     require(not output.exists(), "Use a fresh offline continuation directory")
     with state_lock(output):
@@ -200,10 +209,11 @@ def validate_prepared(path):
     document = checked(proof)
     require(document["schema"] == SCHEMA and document["status"] == "prepared_offline",
             "Expected a prepared offline sized continuation")
-    terminal, pin, item, custody = verify_terminal(document["terminal_receipt"]["path"])
+    terminal, pin, item, custody = verify_terminal(document["terminal_receipt"]["path"],
+        include_mount_attestation="mounted_parent_attestation" in document)
     attachment = dict(ref=pin["ref"], version=pin["version"], owner=pin["owner"], is_private=True)
     mount = validate_mount(pin["ref"], document["resume_from"])
-    payload = patch_notebook(Path(item["notebook"]["path"]).read_bytes(), item["input_capsule"], mount)
+    payload = approved_source(item, mount, custody.get("mounted_parent_attestation"))
     notebook = Path(document["notebook"]["path"]).resolve(strict=True)
     require(terminal == document["terminal_receipt"] and pin == document["parent_pin"]
             and document["task"] == pin["task"] and document["handoff"] == pin["handoff"]
