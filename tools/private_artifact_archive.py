@@ -387,7 +387,11 @@ def upload(plan_path, journal):
                 req = ApiStartBlobUploadRequest()
                 req.type, req.name, req.content_type = ApiBlobType.DATASET, row["remote_name"], "application/octet-stream"
                 req.content_length, req.last_modified_epoch_seconds = row["bytes"], int(Path(row["local_path"]).stat().st_mtime)
-                blob = client.blobs.blob_api_client.start_blob_upload(req)
+                stamp("requesting_resumable_blob", current_file=row["remote_name"], acknowledged_bytes=0)
+                # Direct data transfer can outlive the earlier Kaggle API
+                # connection. Open a fresh authenticated client for each blob.
+                with account_client(value) as publishing:
+                    blob = publishing.blobs.blob_api_client.start_blob_upload(req)
                 stamp("uploading_resumable_file", current_file=row["remote_name"], acknowledged_bytes=0)
                 try:
                     transfer_resumable_blob(blob.create_url, row["local_path"], row["bytes"],
