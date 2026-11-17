@@ -1,0 +1,15 @@
+2026-11-18
+- Applied the user's selected DTmethod3+Cmethod1 jointly to both tasks.
+- Preserved exact frozen DT and Roshan image masks;no threshold or ranking refit.
+- Exported separate local actual CSVs:10785K3 and14324K4retained trials.
+- Marked C-only exclusions with explicit flags;valid Ccounts8350and11117.
+- Preserved all retained measurements,identifiers,row order and raw validity.
+- Updated derived valid_joint and preprocessing provenance consistently.
+- Reused unchanged non-Ctargets/margins;computed200combined Cdraws and targets.
+- Enabled lossless local filesystem compression and verified dataset byte hashes.
+- Prepared dataset/target hashes for next-fit registration;no fitting or GPU
+  submission started and no prior model acceptance/cost history changed.
+- Kept human rows/private exclusions local;Git receives code,aggregate proofs
+  and selected-dataset receipts only.
+- Independent50pin review passed;all retained lexical values/order/masks/flags,
+  targets and200combined-Cdraws were reproduced. No demonstrated bugs.
