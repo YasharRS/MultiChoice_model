@@ -1,0 +1,19 @@
+{
+  "schema": "whole_trial_preprocessing_sensitivity_policy_v1",
+  "status": "Requested comparison branch; not automatically adopted as the primary dataset",
+  "exclusions": "Use exactly the 91 already frozen slow-DT primary outlier IDs: 15 three-class and 76 four-class. No new cutoff or model-residual selection.",
+  "operation": "Export a new CSV physically omitting these whole trials; preserve every value of every retained row and the canonical original dataset",
+  "baseline_comparison": "Raw original data, prior DT-only mask and whole-trial omission with the same native Wang models and fixed additive DT offsets",
+  "human_human": "Recompute all five margins with the original 200 common-source/independent-subject resamples, 20 people and 36 sources per class; seeds 3003475188/3791137992",
+  "human_intervals": "2000 matched participant/source resamples, seed 20261116",
+  "native_intervals": "Reuse the existing three-repeat native intervals without new simulation or calibration",
+  "source_csv_sha256": "590c2c6d5cca779476997af94557e560766297ae6a45e1f734850b3336c6ef45",
+  "frozen_thresholds_sha256": "0af3853413af689aa657a01f0b3014075bf1c945ba61756fd3c1eaa6604bf6e3",
+  "source_rows": 25200,
+  "expected_retained_rows": 25109,
+  "expected_task_rows": {"3class": 10785, "4class": 14324},
+  "interpretation": "A statistical slow-time flag does not prove the entire trial invalid. Changes in fit scores describe a changed human analysis sample, not improved native circuit parameters.",
+  "new_native_simulations": 0,
+  "new_observer_fits": 0,
+  "raw_individual_data_may_be_published": false
+}

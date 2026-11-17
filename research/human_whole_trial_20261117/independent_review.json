@@ -1,0 +1,60 @@
+{
+  "schema": "independent_whole_trial_frozen_native_comparison_review_v1",
+  "status": "passed",
+  "reviewer": "/root/whole_trial_review",
+  "checks": {
+    "all_retained_rows_exactly_equal_original_minus_91_fixed_ids": true,
+    "all_original_columns_values_validity_flags_and_order_preserved_for_retained_rows": true,
+    "canonical_source_sha256_unchanged": true,
+    "all_report_manifest_and_resample_source_pins_valid": true,
+    "same_20_subjects_and_all_540_720_images_preserved": true,
+    "native_model_identities_parameters_offsets_curves_repeat_intervals_and_prior_guards_unchanged": true,
+    "actual_native_conditions_match_frozen_accuracy_and_DT_curves": true,
+    "raw_and_DT_only_variants_exactly_preserved": true,
+    "all_five_200_draw_resample_sequences_and_margins_independently_reproduced": true,
+    "candidate_and_reference_accuracy_DT_choice_JSD_and_confidence_errors_independently_reproduced": true,
+    "2000_draw_human_intervals_independently_reproduced": true,
+    "not_adopted_as_primary_and_no_new_model_or_confidence_fits": true
+  },
+  "report_sha256": "df331f444d2bba31145f01c0b027803800e608f07ca1f74cbba8dcbd84ff38c2",
+  "retained_dataset_sha256": "64af8e8d938cd982f28bc610a8416fc2e5a379cb419dfab6126e078038d0283f",
+  "source_sha256": "590c2c6d5cca779476997af94557e560766297ae6a45e1f734850b3336c6ef45",
+  "checked_file_pins": 13,
+  "tasks": {
+    "3class": {
+      "retained_rows": 10785,
+      "whole_trial_exclusions": 15,
+      "subjects": 20,
+      "images": 540,
+      "participant_class_noise_cells": 300,
+      "minimum_people_per_image": 19,
+      "minimum_DT_per_participant_class_noise_cell": 33,
+      "accuracy_margin_pp": 8.143798657944764,
+      "DT_margin_ms": 156.621185006139,
+      "candidate_accuracy_MAE_pp": 10.776952060285398,
+      "candidate_DT_MAE_ms": 46.6158292427374,
+      "accuracy_pass": false,
+      "DT_pass": true
+    },
+    "4class": {
+      "retained_rows": 14324,
+      "whole_trial_exclusions": 76,
+      "subjects": 20,
+      "images": 720,
+      "participant_class_noise_cells": 400,
+      "minimum_people_per_image": 18,
+      "minimum_DT_per_participant_class_noise_cell": 33,
+      "accuracy_margin_pp": 6.138055280236431,
+      "DT_margin_ms": 104.53799040460846,
+      "candidate_accuracy_MAE_pp": 8.845807161248334,
+      "candidate_DT_MAE_ms": 39.06614854405334,
+      "accuracy_pass": false,
+      "DT_pass": true
+    }
+  },
+  "demonstrated_bugs": [],
+  "limitations": [
+    "Statistical slow-DT flags do not establish whole-trial invalidity.",
+    "Prior native choice/control failures remain; neither task passes both accuracy and DT margins."
+  ]
+}
