@@ -1,0 +1,43 @@
+{
+  "schema": "three_requested_behavioral_preprocessing_branches_v1",
+  "registration_scope": "Retrospective sensitivity study. Rules fixed before computing new masks and scores; raw data and historical fits have already been inspected. Not prospective preregistration.",
+  "source_sha256": "590c2c6d5cca779476997af94557e560766297ae6a45e1f734850b3336c6ef45",
+  "raw_observations": 25200,
+  "tasks": {"3class": {"observations": 10800, "images": 540}, "4class": {"observations": 14400, "images": 720}},
+  "branches": {
+    "invalid_C_only": {
+      "operation": "Mask C only for original invalid-C flags, missing/nonfinite, outside instrument range0-100, or independently documented recording/identity invalidity. No other endpoint changed.",
+      "preserve": "Legal extremes, incorrect choices, between-person disagreement, valid C from a DT or RT statistical outlier. No imputation or normalization."
+    },
+    "roshan_variance_C_only": {
+      "operation": "After invalid-C QC, rank presented noisy images by across-participant sample C variance (ddof1), globally within each task; mask C for all participants on the highest-variance22.5% of images.",
+      "fraction": 0.225,
+      "rounding": "round-half-up floor(image_count * .225 + .5)",
+      "excluded_images": {"3class": 122, "4class": 162},
+      "tie_break": "ascending integer vision_sample_index",
+      "model_comparison": "Apply exactly the same retained-image mask to native model C, without fitting a new confidence map. Other endpoints retain the full original image support.",
+      "interpretation": "Quota-based adaptation of Roshan section3.3, not recovery of its unreported numerical variance cutoff. Images with human disagreement are not established invalid trials. Selection is confidence-correlation sensitivity, not recommended primary data QC."
+    },
+    "any_endpoint_whole_trial": {
+      "operation": "Remove whole trial if ANY endpoint is invalid, documented identity/context is invalid, RT<DT, or either DT or RT is a statistical extreme-slow outlier.",
+      "timing_outlier": "Separately for DT and RT: log(t)>Q3+3*(Q3-Q1), positive finite original observations within participant and task, pooling all classes/noises; linear quantiles; IQR0=>no statistical flags; no iterative trimming.",
+      "fast_times": "No automatic lower-tail cutoff; no150ms floor is justified by the post-mask mouse-departure task clock.",
+      "choice": "Missing/unrecorded/out-of-domain response or original invalid-choice flag can invalidate a trial. A wrong response is valid; unordered class labels have no numerical outlier test.",
+      "confidence": "Only invalidity QC above, not an IQR/MAD outlier test for bounded ratings.",
+      "interpretation": "Listwise statistical sensitivity, not proof all endpoints on a slow trial are invalid. Do not automatically adopt based on lower model error."
+    }
+  },
+  "ordering": "Construct and freeze all human-only masks and private threshold receipts before loading native prediction files for scoring.",
+  "frozen_models": "The same archived2000-neuron1000ms20Hz+50ms-dwell R3 candidates/reference and locked additive DT/confidence map from human_confidence_qc_20261117_01. No new training, calibration, simulation or candidate selection.",
+  "scoring": "Report separate choice JSD, accuracy MAE, arithmetic DT and C mean MAEs with equal class-by-noise weights and participant-balanced human means. Report human RT changes and human-human margins; archived native additive-DT models have no frozen RT prediction, so RT model error is unavailable and must not be invented. Confidence-only screens do not change choice/DT/RT data.",
+  "margins": "Original200 common-source/independent-person bootstrap draws with20people and36sources/class, seeds3003475188/3791137992. Reuse previously verified unchanged margins; recompute changed endpoints only. Keep masks fixed during resampling and explicitly label selection-conditional intervals/margins.",
+  "confidence_association": "Pearson correlation over presented images with available native unique-choice C, plus within-class-by-noise demeaned correlation. Report paired image count; no imputation. Descriptive same-cohort association, not independent validation or proof of nonchance fit.",
+  "plot_uncertainty": "2000 human participant/source draws, seed20261116. Native uncertainty from all27 ordered resamples of3actual repeat blocks; held corpus fixed. Uncertainty sources separate. Roshan screen held fixed, so human intervals are conditional on that selected subset.",
+  "privacy_storage": "Private compact row/image masks and threshold receipts only; no duplicate full human CSV required. Git publishes code, aggregate summaries, plots and hashes only.",
+  "primary_recommendation_basis": "Validity of observations and acquisition rationale, not which cleaning policy lowers model residuals. Preserve raw analysis and explicitly disclose sensitivity exclusions.",
+  "primary_sources": [
+    "https://doi.org/10.1016/j.neunet.2024.106318",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm",
+    "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.675558/full"
+  ]
+}

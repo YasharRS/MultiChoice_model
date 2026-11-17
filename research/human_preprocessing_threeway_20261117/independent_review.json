@@ -1,0 +1,267 @@
+{
+  "schema": "independent_threeway_preprocessing_review_v1",
+  "status": "passed",
+  "report_sha256": "b53df1e3d15825ace2d5bf70a4ebbfd89f1641f07eb259bc3ea5730fc2b18fe6",
+  "code_sha256": "8cbdf68baadac462912afa6c32e43345ae8d9adaa72833e3d24899e7284a1aa6",
+  "protocol_sha256": "d8d69aabd07c07fc01df94069e1f7c2ea1e3f608f9b8e6ee5497f19b80c9cdc3",
+  "loader_sha256": "fc85bb63df08ce29017d20755e5fb22d5ac60701095e19fe3de1e01576f845ea",
+  "review_code_sha256": "238a397ab9c6adcf3f46e4a4c956331e3d96fd19d7596f0c1fba1edb65f46ad4",
+  "verified_unique_source_pins": 23,
+  "source_sha256": "590c2c6d5cca779476997af94557e560766297ae6a45e1f734850b3336c6ef45",
+  "original_observations": 25200,
+  "producer_imported": false,
+  "independently_rebuilt_masks_and_human_means": true,
+  "native_loader_used_with_independent_aggregation": true,
+  "all_200_HH_draws_recomputed": true,
+  "human_2000_CI_rerun": false,
+  "no_new_model_fits_or_simulation": true,
+  "no_individual_ids_in_review": true,
+  "maximum_absolute_differences": {
+    "variance": 0.0,
+    "timing_threshold": 0.0,
+    "human_summary": 2.842170943040401e-14,
+    "model_curve": 4.547473508864641e-13,
+    "model_error": 6.394884621840902e-14,
+    "association": 1.3183898417423734e-16,
+    "HH_margin": 0.0,
+    "HH_draw": 0.0
+  },
+  "tasks": {
+    "3class": {
+      "DT_flags": 15,
+      "RT_flags": 7,
+      "DT_RT_overlap": 2,
+      "invalid_trials": 0,
+      "whole_trials_removed": 20,
+      "roshan_removed_images": 122,
+      "roshan_retained_images": 418,
+      "branches": {
+        "raw": {
+          "retained_rows": 10800,
+          "confidence_observations": 10800,
+          "metrics": {
+            "reference": {
+              "choice_JSD": 0.03073408868102417,
+              "accuracy_MAE_pp": 11.614197530864196,
+              "DT_MAE_ms": 45.504460243066774,
+              "C_MAE_0_100": 8.466493575032612
+            },
+            "candidate": {
+              "choice_JSD": 0.029588183574355584,
+              "accuracy_MAE_pp": 10.793209876543214,
+              "DT_MAE_ms": 46.5695995562344,
+              "C_MAE_0_100": 11.449002900772003
+            }
+          },
+          "HH_margins": {
+            "choice_jsd": 0.008549128613281685,
+            "accuracy": 0.08129629629629627,
+            "DT": 0.15949141730986932,
+            "RT": 0.24871173577091885,
+            "C": 9.813725213222328
+          }
+        },
+        "invalid_C_only": {
+          "retained_rows": 10800,
+          "confidence_observations": 10800,
+          "metrics": {
+            "reference": {
+              "choice_JSD": 0.03073408868102417,
+              "accuracy_MAE_pp": 11.614197530864196,
+              "DT_MAE_ms": 45.504460243066774,
+              "C_MAE_0_100": 8.466493575032612
+            },
+            "candidate": {
+              "choice_JSD": 0.029588183574355584,
+              "accuracy_MAE_pp": 10.793209876543214,
+              "DT_MAE_ms": 46.5695995562344,
+              "C_MAE_0_100": 11.449002900772003
+            }
+          },
+          "HH_margins": {
+            "choice_jsd": 0.008549128613281685,
+            "accuracy": 0.08129629629629627,
+            "DT": 0.15949141730986932,
+            "RT": 0.24871173577091885,
+            "C": 9.813725213222328
+          }
+        },
+        "roshan_variance_C_only": {
+          "retained_rows": 10800,
+          "confidence_observations": 8360,
+          "metrics": {
+            "reference": {
+              "choice_JSD": 0.03073408868102417,
+              "accuracy_MAE_pp": 11.614197530864196,
+              "DT_MAE_ms": 45.504460243066774,
+              "C_MAE_0_100": 9.072866275231123
+            },
+            "candidate": {
+              "choice_JSD": 0.029588183574355584,
+              "accuracy_MAE_pp": 10.793209876543214,
+              "DT_MAE_ms": 46.5695995562344,
+              "C_MAE_0_100": 10.25520874839716
+            }
+          },
+          "HH_margins": {
+            "choice_jsd": 0.008549128613281685,
+            "accuracy": 0.08129629629629627,
+            "DT": 0.15949141730986932,
+            "RT": 0.24871173577091885,
+            "C": 9.08042007553368
+          }
+        },
+        "any_endpoint_whole_trial": {
+          "retained_rows": 10780,
+          "confidence_observations": 10780,
+          "metrics": {
+            "reference": {
+              "choice_JSD": 0.030686997228240934,
+              "accuracy_MAE_pp": 11.596118986315066,
+              "DT_MAE_ms": 46.23790760940783,
+              "C_MAE_0_100": 8.469360365051555
+            },
+            "candidate": {
+              "choice_JSD": 0.02955640523791469,
+              "accuracy_MAE_pp": 10.767723924586674,
+              "DT_MAE_ms": 47.303046922575454,
+              "C_MAE_0_100": 11.446780480965272
+            }
+          },
+          "HH_margins": {
+            "choice_jsd": 0.008580888117999888,
+            "accuracy": 0.08143798657944765,
+            "DT": 0.15515582161342462,
+            "RT": 0.24647409990604632,
+            "C": 9.821148947637337
+          }
+        }
+      }
+    },
+    "4class": {
+      "DT_flags": 76,
+      "RT_flags": 55,
+      "DT_RT_overlap": 20,
+      "invalid_trials": 0,
+      "whole_trials_removed": 111,
+      "roshan_removed_images": 162,
+      "roshan_retained_images": 558,
+      "branches": {
+        "raw": {
+          "retained_rows": 14400,
+          "confidence_observations": 14400,
+          "metrics": {
+            "reference": {
+              "choice_JSD": 0.05373358285018899,
+              "accuracy_MAE_pp": 9.546296296296294,
+              "DT_MAE_ms": 48.03144783166073,
+              "C_MAE_0_100": 5.212461240919777
+            },
+            "candidate": {
+              "choice_JSD": 0.055164070661869305,
+              "accuracy_MAE_pp": 8.990740740740739,
+              "DT_MAE_ms": 46.90479299136278,
+              "C_MAE_0_100": 5.9558567582447095
+            }
+          },
+          "HH_margins": {
+            "choice_jsd": 0.0126744690981515,
+            "accuracy": 0.06169791666666662,
+            "DT": 0.12295319592197093,
+            "RT": 0.21553571690833273,
+            "C": 9.695011708783687
+          }
+        },
+        "invalid_C_only": {
+          "retained_rows": 14400,
+          "confidence_observations": 14400,
+          "metrics": {
+            "reference": {
+              "choice_JSD": 0.05373358285018899,
+              "accuracy_MAE_pp": 9.546296296296294,
+              "DT_MAE_ms": 48.03144783166073,
+              "C_MAE_0_100": 5.212461240919777
+            },
+            "candidate": {
+              "choice_JSD": 0.055164070661869305,
+              "accuracy_MAE_pp": 8.990740740740739,
+              "DT_MAE_ms": 46.90479299136278,
+              "C_MAE_0_100": 5.9558567582447095
+            }
+          },
+          "HH_margins": {
+            "choice_jsd": 0.0126744690981515,
+            "accuracy": 0.06169791666666662,
+            "DT": 0.12295319592197093,
+            "RT": 0.21553571690833273,
+            "C": 9.695011708783687
+          }
+        },
+        "roshan_variance_C_only": {
+          "retained_rows": 14400,
+          "confidence_observations": 11160,
+          "metrics": {
+            "reference": {
+              "choice_JSD": 0.05373358285018899,
+              "accuracy_MAE_pp": 9.546296296296294,
+              "DT_MAE_ms": 48.03144783166073,
+              "C_MAE_0_100": 6.109433861732692
+            },
+            "candidate": {
+              "choice_JSD": 0.055164070661869305,
+              "accuracy_MAE_pp": 8.990740740740739,
+              "DT_MAE_ms": 46.90479299136278,
+              "C_MAE_0_100": 5.5929541593030265
+            }
+          },
+          "HH_margins": {
+            "choice_jsd": 0.0126744690981515,
+            "accuracy": 0.06169791666666662,
+            "DT": 0.12295319592197093,
+            "RT": 0.21553571690833273,
+            "C": 8.694822769935982
+          }
+        },
+        "any_endpoint_whole_trial": {
+          "retained_rows": 14289,
+          "confidence_observations": 14289,
+          "metrics": {
+            "reference": {
+              "choice_JSD": 0.0526763482502958,
+              "accuracy_MAE_pp": 9.31303086891322,
+              "DT_MAE_ms": 44.2866903625198,
+              "C_MAE_0_100": 5.197417333929778
+            },
+            "candidate": {
+              "choice_JSD": 0.05417484785762343,
+              "accuracy_MAE_pp": 8.757475313357663,
+              "DT_MAE_ms": 39.482324954042916,
+              "C_MAE_0_100": 5.820602947812138
+            }
+          },
+          "HH_margins": {
+            "choice_jsd": 0.01314435268626358,
+            "accuracy": 0.061349862495938816,
+            "DT": 0.10386703453425185,
+            "RT": 0.1882427401722571,
+            "C": 9.744581251897914
+          }
+        }
+      }
+    }
+  },
+  "method_findings": [
+    "Mask selection uses human measurements only and precedes native-loader use in producer code.",
+    "Whole-trial deletion is the exact union of invalidity and separately screened slow DT/RT.",
+    "Roshan sample-variance image rankings are global within task with stable integer-index ties; C-only masks are identical for human and model retained images.",
+    "Wrong choices and legal C extremes are retained; source contains no invalid endpoints.",
+    "Native choice JSD includes distinct tie and timeout states; timing/C means use available unique-choice native paths.",
+    "Confidence map, actual three-repeat circuit outputs and additive DT offsets stay frozen.",
+    "Native RT model error is explicitly unavailable.",
+    "Bootstrap uncertainty is conditional on fixed data-selected masks and cannot establish external validation.",
+    "Roshan trimming changes image composition; lower model error does not justify declaring those observations invalid."
+  ],
+  "limitations": [
+    "2000-draw human plot confidence intervals were not independently rerun; masks, point estimates and all 200 margin draws were independently reproduced."
+  ]
+}

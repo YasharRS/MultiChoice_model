@@ -1,0 +1,21 @@
+2026-11-17
+- Specified three requested retrospective preprocessing branches before new
+  masks/scores:invalid-C-only,Roshan-style C subset,any-endpoint whole-trial.
+- Froze all masks from human measurements before opening native predictions.
+- Added22.5% highest-across-human-variance image screen with explicit quota
+  adaptation and matched model-image screening;122/162images removed for C.
+- Added RT extreme-slow flags to the existing DT convention;whole-trial union
+  removes20/111trials without treating wrong responses or legal C as invalid.
+- Kept original25200observations and every retained measurement unchanged.
+- Reused exact frozen R3 native identities,locked C/DT maps and reference paths;
+  generated no new native paths,weights,decoder or report calibration.
+- Recomputed changed human-human margins and human C intervals;reported
+  image-level/class-noise-demeaned confidence association and subset composition.
+- Marked model RT error unavailable because these native archives do not
+  contain a frozen RT report;RT still participates in human-only screening.
+- Retained validity-based C QC as recommended primary;labelled variance and
+  whole-trial policies as sensitivity. No task becomes fully accepted.
+- Independent source/mask/native/error/correlation/200draw-margin review passed
+  for23sourcepins;all reproduced metrics differed by less than4.6e-13.
+- Added by-class confidence plots with separate human/native intervals and
+  explicit one-image native-C omission in t11;kept layout drafts locally.
