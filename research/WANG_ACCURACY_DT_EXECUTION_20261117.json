@@ -138,5 +138,50 @@
       "fitting": "../work/wa_dt500_04/fit_controller.json"
     },
     "no_legacy_behavior_scores_used": true
+  },
+  "first_train_costs": {
+    "recorded_at": "2026-11-17T11:43:27.494336+00:00",
+    "status": "verified_reference_R1_costs_and_pilot_dispatch",
+    "by_task": {
+      "3class": {
+        "verified_reference": {
+          "path": "../work/wa_dt500_04/t11-wang500-train-full-e6fd14f1dd16/verified_01/reference_train_R1_cost.json",
+          "sha256": "fd5c173cd26d0c4a666bbbb62c160cd5b93261fff6af8a97c4e4ddf9db55b6b6"
+        },
+        "training_image_paths": 420,
+        "reference_25Hz_J": 1.423242452916891,
+        "accuracy_mae_proportion": 0.23011904761905028,
+        "dt_mae_seconds": 0.04323120582611167,
+        "passed_both_human_norms": false,
+        "readout_scan_best_hz": 27.5,
+        "readout_scan_best_J": 1.3989025289191086,
+        "readout_scan_passed": false,
+        "calibration_pilot_ref": "hmohammadi03/t11-wang500-train-full-2731992abc40",
+        "calibration_pilot_version": 1,
+        "calibration_pilot_trials": 2,
+        "observed_pilot_status": "QUEUED"
+      },
+      "4class": {
+        "verified_reference": {
+          "path": "../work/wa_dt500_04/w0-wang500-train-full-66bb0afc9bc1/verified_01/reference_train_R1_cost.json",
+          "sha256": "b61ca539e0c339d7a26b31341d33d552068cac1bb2ba73c365b8a4f326cc202f"
+        },
+        "training_image_paths": 560,
+        "reference_25Hz_J": 0.8407458742443981,
+        "accuracy_mae_proportion": 0.09794642857142924,
+        "dt_mae_seconds": 0.05444107334043791,
+        "passed_both_human_norms": false,
+        "readout_scan_best_hz": 27.5,
+        "readout_scan_best_J": 0.8294631497201951,
+        "readout_scan_passed": false,
+        "calibration_pilot_ref": "hmohammadi03/w0-wang500-train-full-e369e738a571",
+        "calibration_pilot_version": 1,
+        "calibration_pilot_trials": 2,
+        "observed_pilot_status": "RUNNING"
+      }
+    },
+    "actual_fitting_proposal_scores_measured": 0,
+    "held_scores_measured": 0,
+    "fit_accepted": false
   }
 }
