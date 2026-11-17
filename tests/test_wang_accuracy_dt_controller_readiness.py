@@ -1,7 +1,9 @@
 import json
+from unittest.mock import Mock, call
 
 import pytest
 
+from tools import run_wang_accuracy_dt_controller as controller
 from tools.run_wang_accuracy_dt_controller import readiness
 
 
@@ -57,3 +59,53 @@ def test_other_unbacked_states_stay_observing(cancelled, change):
     path, snapshot, state = cancelled
     path.write_text(json.dumps(snapshot))
     assert readiness(state | change) == "observing"
+
+
+@pytest.fixture
+def queued_episode(tmp_path, monkeypatch):
+    pytest.importorskip("requests.exceptions")
+    reference = tmp_path / "reference.json"
+    reference.write_text(json.dumps({"task": "3class", "preflight": {"path": "unused"}}))
+    deployment = tmp_path / "exact-private-v1.json"
+    deployment.write_text('{"status":"exact_private_v1"}')
+    pending = str(tmp_path / "step_04")
+    state = dict(state="observing", current=str(deployment), pending_decision=pending,
+                 remote="QUEUED", verified=[{"path": "prior-review"}])
+    submit = Mock(side_effect=AssertionError("The exact deployment must never be submitted again"))
+    monkeypatch.setattr(controller, "submit", submit)
+    return reference, deployment, pending, state, submit
+
+
+def test_read_timeout_keeps_same_exact_queued_stage(queued_episode, tmp_path, monkeypatch):
+    from requests.exceptions import ReadTimeout
+
+    reference, deployment, pending, state, submit = queued_episode
+    queued = dict(status="QUEUED", gpu_samples=[], inventory="inventory.json")
+    observe = Mock(side_effect=[ReadTimeout("Transient status timeout"), queued])
+    monkeypatch.setattr(controller, "observe", observe)
+
+    controller.episode(tmp_path / "reference_state.json", reference, tmp_path, state)
+    assert state["state"] == "waiting_for_status"
+    assert state["error"]["type"] == "ReadTimeout"
+    assert state["remote"] == "QUEUED"
+    assert state["current"] == str(deployment)
+    assert state["pending_decision"] == pending
+
+    controller.episode(tmp_path / "reference_state.json", reference, tmp_path, state)
+    assert state["state"] == "observing"
+    assert state["remote"] == "QUEUED"
+    assert state["error"] is None
+    assert state["current"] == str(deployment)
+    assert state["pending_decision"] == pending
+    assert observe.call_args_list == [call(deployment), call(deployment)]
+    submit.assert_not_called()
+
+
+def test_unexpected_observation_error_reaches_original_guard(queued_episode, tmp_path, monkeypatch):
+    reference, _, _, state, submit = queued_episode
+    monkeypatch.setattr(controller, "observe", Mock(side_effect=ValueError("Broken archive")))
+    before = state.copy()
+    with pytest.raises(ValueError, match="Broken archive"):
+        controller.episode(tmp_path / "reference_state.json", reference, tmp_path, state)
+    assert state == before
+    submit.assert_not_called()

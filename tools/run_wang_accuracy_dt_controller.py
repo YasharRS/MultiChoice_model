@@ -227,7 +227,13 @@ def episode(reference_state, ref, path, state, parallel_train=()):
                 return
             state.update(remote=result["submission"]["status"], error=None)
             return
-        observed = observe(current)
+        from requests.exceptions import Timeout
+
+        try:
+            observed = observe(current)
+        except Timeout as exc:
+            state.update(state="waiting_for_status", error=kaggle.error_info(exc))
+            return
         state.update(state=readiness(observed), remote=observed["status"], gpu_samples=observed["gpu_samples"],
                      latest_backup=observed["inventory"], error=observed.get("backup_error"))
         if state["state"] != "native_stage_complete":
