@@ -10,7 +10,6 @@ import re
 import time
 
 from tools.kaggle_parallel_vision import TERMINAL, error_info, notebook_fingerprint, safe_message, state_lock, write_json
-from tools.backup_vision_outputs import one
 from tools.vision_artifacts import _io_path
 from tools.watch_continuous_wang_hosted import REF, bind, now, parse_time, read, read_log_signals, require
 from tools.watch_kaggle_vision import hosted_wang_cost
@@ -28,6 +27,12 @@ PRIORITY_NAMES = (
     "wang_fit/center_reference.json", "wang_fit/center_refusal.json", "wang_fit/paused_checkpoint.json",
     "wang_fit/final_result.json", "wang_fit/release_sha256.json", "wang_fit/optimized_wang_parameters.json",
 )
+
+
+def one(*args, **kwargs):
+    from tools.backup_vision_outputs import one as backup
+
+    return backup(*args, **kwargs)
 
 
 def bound(receipt):
