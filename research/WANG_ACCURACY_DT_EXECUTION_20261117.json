@@ -498,5 +498,76 @@
       "sha256": "f955bbc26b939a419fb3a0f80b68bcfc68e696ea7e9a45f1a413fab1e6b61403"
     },
     "held_outcomes_used": false
+  },
+  "verified_paired_R3_and_next_confirmations": {
+    "recorded_at": "2026-11-17T14:53:01.709607+00:00",
+    "held_outcomes_used": false,
+    "fit_accepted": false,
+    "observed_R3_runtime": {
+      "path": "../work/wa_dt500_04/observed_native_runtime_R3_01.json",
+      "sha256": "0b285fdce3b22094d53b03105c3929bc9f912fe24361f6d685aa8888da211b07"
+    },
+    "actual_account_billing_attributed": false,
+    "fit_controller_epoch": {
+      "path": "../work/wa_dt500_04/fit_controller_parallel_train_active_01.json",
+      "sha256": "a29649258d42a468415b31ebdd0d60d8bea8adac2f05b083433fe79eb4146a59"
+    },
+    "t11_candidate": {
+      "threshold_hz": 22.5,
+      "J": 1.3062253434008964,
+      "reference_J": 1.2996431658065448,
+      "accuracy_mae": 0.20869047619047784,
+      "DT_mae_s": 0.04418625194441524,
+      "paired_improvement_repeats": 2,
+      "promoted": false
+    },
+    "W0_reference": {
+      "threshold_hz": 25.0,
+      "J": 0.825656331072042,
+      "accuracy_mae": 0.09598214285714346,
+      "DT_mae_s": 0.0538613709594855,
+      "reference_only": true
+    },
+    "TRAIN_figures": [
+      {
+        "path": "../work/wa_dt500_04/plots_train_R3_01/t11_train_R3_by_class.png",
+        "sha256": "cf2fdddfcbf36e4266cd6ba30a05abc0bd3b7dd1246599d201e99a7bb8b3d935"
+      },
+      {
+        "path": "../work/wa_dt500_04/plots_train_R3_01/W0_train_R3_by_class.png",
+        "sha256": "46146f7cf11d0157131523ca82b9c33cab5aacb76867e4c872e9e7872cf718c3"
+      }
+    ],
+    "next_pending": {
+      "3class": {
+        "deployment": {
+          "path": "../work/wa_dt500_04/t11-wang500-train-full-a411182b91cc/deployment.json",
+          "sha256": "c4b91fee0ba5be4601227a8dbf756eb9b8240f8c36010458ab35e721210c18d4"
+        },
+        "decision": {
+          "path": "../work/wa_dt500_04/controller_stages/3class/step_04/next.json",
+          "sha256": "194dcbeeb937729a08a5ffe90bee3d35a27259c47314a57fd7445f5b715de1a0"
+        },
+        "ref": "hmohammadi03/t11-wang500-train-full-a411182b91cc",
+        "version": 1,
+        "actual_reference_matched_tier": 3,
+        "parallel_train_reviews_admitted": 1
+      },
+      "4class": {
+        "deployment": {
+          "path": "../work/wa_dt500_04/yasharrshahir/w0-wang500-train-full-e8671faee2bf/deployment.json",
+          "sha256": "322ae765d1b48d9ccd71ca05b2f766b3e95b06c30078ccb692142c41964e3c70"
+        },
+        "decision": {
+          "path": "../work/wa_dt500_04/controller_stages/4class/step_04/next.json",
+          "sha256": "741126b566da033924157db8468c8bdf8d4bdda8bef702ec417e42aaf965458c"
+        },
+        "ref": "yasharrshahir/w0-wang500-train-full-e8671faee2bf",
+        "version": 1,
+        "actual_reference_matched_tier": 3,
+        "parallel_train_reviews_admitted": 2
+      }
+    },
+    "runtime_R10_seed_order_prepared_not_activated": "ea92701"
   }
 }
