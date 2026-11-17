@@ -66,14 +66,16 @@ def test_only_exact_log_releases_gpu_and_provisional_cost(tmp_path):
     assert watch.read_log_signals(inventory, tmp_path, '3class', 'yasharrs/example', 2) == ([], [])
 
 
-def test_resume_pins_identity_and_preserves_queued_snapshot(tmp_path, monkeypatch):
+@pytest.mark.parametrize('canonical', [False, True])
+def test_resume_pins_identity_and_preserves_queued_snapshot(tmp_path, monkeypatch, canonical):
     calls = []
 
     def find(*_):
         calls.append('discover')
         return dict(ref='yasharrs/example', version=1), 'exact_private_saved_source_verified'
 
-    def backup(job, saved, _root):
+    def backup(job, saved, _root, **options):
+        assert options == ({'canonical_outputs_only': True} if canonical else {})
         calls.append((job['kernel_slug'], saved['version_number']))
         return dict(ref=saved['ref'], version_number=1, status='awaiting_publication', session_status='QUEUED',
                     checked_at='2026-11-16T18:00:00Z', available_files=0, downloaded_files=0)
@@ -82,8 +84,8 @@ def test_resume_pins_identity_and_preserves_queued_snapshot(tmp_path, monkeypatc
     watch.write_json(bundle, {})
     monkeypatch.setattr(watch, 'find_saved', find)
     monkeypatch.setattr(watch, 'one', backup)
-    first = watch.observe_task('3class', {}, watch.bind(bundle), tmp_path)
-    second = watch.observe_task('3class', {}, watch.bind(bundle), tmp_path)
+    first = watch.observe_task('3class', {}, watch.bind(bundle), tmp_path, canonical_outputs_only=canonical)
+    second = watch.observe_task('3class', {}, watch.bind(bundle), tmp_path, canonical_outputs_only=canonical)
 
     assert first == second
     assert first['status'] == 'QUEUED'

@@ -30,10 +30,10 @@ INVENTORY_KEYS = ('session_status', 'status', 'available_files', 'downloaded_fil
                   'backup_complete', 'listing_stale')
 
 
-def one(job, saved, output):
+def one(job, saved, output, *, canonical_outputs_only=False):
     from tools.backup_vision_outputs import one as backup
 
-    return backup(job, saved, output)
+    return backup(job, saved, output, canonical_outputs_only=canonical_outputs_only)
 
 
 def now():
@@ -324,7 +324,7 @@ def read_log_signals(inventory, root, task, ref, version):
     return samples[-10:], scores[-40:]
 
 
-def observe_task(task, item, handoff, output, selected=None):
+def observe_task(task, item, handoff, output, selected=None, *, canonical_outputs_only=False):
     owner = owner_for(task, selected['ref'] if selected else None)
     preparation = (selected or {}).get('resume_preparation')
     output.mkdir(exist_ok=True)
@@ -347,7 +347,8 @@ def observe_task(task, item, handoff, output, selected=None):
         exact = dict(match, handoff=handoff, task=task, owner=owner, checked_at=now().isoformat())
         write_json(pinned, exact)
     ref, version = exact['ref'], exact['version']
-    observed = one(expected_job(task, ref), dict(ref=ref, version_number=version), output)
+    listing_options = {'canonical_outputs_only': True} if canonical_outputs_only else {}
+    observed = one(expected_job(task, ref), dict(ref=ref, version_number=version), output, **listing_options)
     require(observed['ref'] == ref and observed['version_number'] == version, 'Inventory identity differs')
     gpu, scores = read_log_signals(observed, output, task, ref, version)
     stamp = parse_time(gpu[-1]['measured_at']) if gpu else None
@@ -371,7 +372,7 @@ def complete(row):
             and inv.get('listing_stale') is False)
 
 
-def tick(handoff, items, output, selected):
+def tick(handoff, items, output, selected, *, canonical_outputs_only=False):
     path = output / 'status.json'
     old = read(path) if path.is_file() else {}
     require(not old or old.get('schema') == SCHEMA and old['handoff'] == handoff,
@@ -394,7 +395,8 @@ def tick(handoff, items, output, selected):
             value = prior
         else:
             try:
-                value = observe_task(task, items[task], handoff, output / task, selection)
+                value = observe_task(task, items[task], handoff, output / task, selection,
+                                     canonical_outputs_only=canonical_outputs_only)
             except Exception as error:
                 detail = error_info(error)
                 delay = detail.get('retry_after_seconds', 180) if detail['http'] == 429 else None
@@ -421,6 +423,8 @@ def main(argv=None):
                               help='Wait for this saved ordinal or newer on the explicit notebook ref')
     p.add_argument('--w0-yshahir', action='store_true',
                    help='Observe the operator-started exact W0 notebook on its alternate account')
+    p.add_argument('--canonical-outputs-only', action='store_true',
+                   help='Use the exact session output listing with bounded backoff on HTTP 429')
     p.add_argument('--watch', action='store_true')
     args = p.parse_args(argv)
     chosen = {'3class': parse_ref(args.t11_ref, OWNERS['3class'], args.t11_version, min_version=args.t11_min_version),
@@ -434,7 +438,7 @@ def main(argv=None):
     with state_lock(Path(handoff['path']).parent / 'hosted_observer'), state_lock(output / 'status.json'):
         prior = None
         while True:
-            snapshot = tick(handoff, items, output, chosen)
+            snapshot = tick(handoff, items, output, chosen, canonical_outputs_only=args.canonical_outputs_only)
             rows = snapshot['tasks']
             visible = [(r['status'], r['ref'], r['version'], r.get('artifact_inventory'), r['gpu_samples'],
                         r['provisional_scores']) for r in rows.values()]

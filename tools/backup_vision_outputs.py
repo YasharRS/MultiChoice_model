@@ -29,11 +29,12 @@ def download_session():
 
 
 def one(job,saved,root,*,input_weights_root=None,session_factory=download_session,
-        joint_publication=False,recorded_terminal=False):
+        joint_publication=False,recorded_terminal=False,canonical_outputs_only=False):
     with session_factory() as downloads:
         return inventory_job(job,saved,root,download=True,http_get=downloads.get,
             retain_live=not (joint_publication or recorded_terminal),input_weights_root=input_weights_root,
-            joint_publication=joint_publication,recorded_terminal=recorded_terminal)
+            joint_publication=joint_publication,recorded_terminal=recorded_terminal,
+            canonical_outputs_only=canonical_outputs_only)
 
 
 def main(argv=None):

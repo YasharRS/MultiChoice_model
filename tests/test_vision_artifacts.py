@@ -95,6 +95,76 @@ def test_terminal_empty_listing_is_never_complete_backup(tmp_path):
     assert not result["backup_complete"]
 
 
+def rate_limited(delay):
+    error = RuntimeError("Rate limited")
+    error.response = NS(status_code=429, headers={"Retry-After": str(delay)}, json=lambda: {})
+    return error
+
+
+def test_canonical_listing_retries_same_cursor_and_removes_only_unbacked_flat_hints(tmp_path, monkeypatch):
+    class OldListing(Api):
+        def list_kernel_session_output(self, request):
+            return NS(files=[NS(file_name="root.json", url="https://storage.example/root")],
+                      next_page_token=None, log=None)
+
+    old = run(tmp_path, OldListing([("root.json", b"{}"), ("old-flat-hint.json", b"hint")], status="COMPLETE"),
+              download=True, http_get=lambda *_a, **_kw: Response([b"{}"]))
+    assert not old["backup_complete"] and old["downloaded_files"] == 1
+
+    class CanonicalListing(Api):
+        def list_kernel_session_output(self, request):
+            self.requests.append(("outputs", request.version_label, request.page_token))
+            cursor = request.page_token
+            if cursor and len(self.requests) == 2:
+                raise rate_limited(5)
+            name = "wang_fit/optimization/checkpoint.json" if cursor else "root.json"
+            return NS(files=[NS(file_name=name, url=f"https://storage.example/{name}")],
+                      next_page_token=None if cursor else "page-2", log=None)
+
+    api = CanonicalListing(status="COMPLETE")
+    waits, downloads = [], []
+    monkeypatch.setattr(artifacts, "sleep", waits.append)
+
+    def get(url, **_):
+        downloads.append(url)
+        return Response([b"{\"wave\":1}"])
+
+    result = run(tmp_path, api, canonical_outputs_only=True, download=True, http_get=get)
+    assert api.requests == [("outputs", "v7", None), ("outputs", "v7", "page-2"), ("outputs", "v7", "page-2")]
+    assert waits == [5] and len(downloads) == 1
+    assert result["listing_source"] == "exact_version_session_outputs"
+    assert result["backup_complete"] and not result["listing_stale"]
+    files = {row["name"]: row for row in result["files"]}
+    assert set(files) == {"root.json", "wang_fit/optimization/checkpoint.json"}
+    assert files["root.json"]["backup_status"] == "verified"
+    for row in files.values():
+        assert artifacts.sha256_file(row["local_path"]) == row["sha256"]
+
+
+@pytest.mark.parametrize(("canonical", "delay", "waits"), [
+    (False, 5, []), (True, 40, []), (True, 5, [5] * 6),
+])
+def test_rate_limited_listing_never_marks_partial_archive_complete(tmp_path, monkeypatch, canonical, delay, waits):
+    class InterruptedListing(Api):
+        def list_kernel_session_output(self, request):
+            self.requests.append(("outputs", request.version_label, request.page_token))
+            if request.page_token:
+                raise rate_limited(delay)
+            return NS(files=[NS(file_name="wang_fit/progress.json", url="https://storage.example/progress")],
+                      next_page_token="later", log=None)
+
+    api = InterruptedListing(status="COMPLETE")
+    actual_waits = []
+    monkeypatch.setattr(artifacts, "sleep", actual_waits.append)
+    result = run(tmp_path, api, canonical_outputs_only=canonical, download=True,
+                 http_get=lambda *_a, **_kw: Response([b"{}"]))
+    assert actual_waits == waits
+    expected = [("outputs", "v7", None)] + [("outputs", "v7", "later")] * (len(waits) + 1)
+    assert api.requests == (expected if canonical else [("metadata", "v7"), *expected])
+    assert result["downloaded_files"] == 1 and result["listing_stale"]
+    assert not result["backup_complete"] and result["error"]["retry_after_seconds"] == delay
+
+
 @pytest.mark.parametrize("case", ["complete", "failed", "unpublished", "wrong_plan", "different_archive"])
 def test_rate_limited_joint_publication_needs_exact_final_report_and_archive(tmp_path, case):
     job = dict(JOB, native_execution="two_gpu_joint_conv3_wang_v1", native_plan={"plan_sha256": "plan"},

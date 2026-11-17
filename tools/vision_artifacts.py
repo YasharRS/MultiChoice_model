@@ -16,6 +16,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import shutil
+from time import sleep
 from urllib.parse import urlsplit
 
 if __package__:
@@ -128,10 +129,22 @@ def _request(type_name, job, version):
     return request
 
 
-def _pages(api_method, request):
+def _pages(api_method, request, *, retry_rate_limit=False):
     seen = set()
+    waits_left, seconds_left = (6, 30) if retry_rate_limit else (0, 0)
     while True:
-        response = api_method(request)
+        try:
+            response = api_method(request)
+        except Exception as exc:
+            if not waits_left or getattr(getattr(exc, "response", None), "status_code", None) != 429:
+                raise
+            delay = max(1, error_info(exc).get("retry_after_seconds", 5))
+            if delay > seconds_left:
+                raise
+            sleep(delay)
+            waits_left -= 1
+            seconds_left -= delay
+            continue
         yield response
         token = getattr(response, "next_page_token", None)
         if not token:
@@ -142,7 +155,7 @@ def _pages(api_method, request):
         request.page_token = token
 
 
-def _remote_files(client, job, version, *, include_metadata=True):
+def _remote_files(client, job, version, *, include_metadata=True, retry_rate_limit=False):
     """Return serializable descriptors and an ephemeral URL map separately."""
     api = client.kernels.kernels_api_client
     files, urls, errors, log, output_names = {}, {}, [], None, set()
@@ -164,7 +177,7 @@ def _remote_files(client, job, version, *, include_metadata=True):
             errors.append({"source": "file_metadata", **_error(exc)})
     query = _request("ApiListKernelSessionOutputRequest", job, version)
     try:
-        for response in _pages(api.list_kernel_session_output, query):
+        for response in _pages(api.list_kernel_session_output, query, retry_rate_limit=retry_rate_limit):
             if response.log:
                 log = response.log
             for item in response.files or []:
@@ -510,7 +523,7 @@ def _totals(report):
 def inventory_job(job, deployment, run_root, *, client=None, download=False, http_get=None,
                   reserve_bytes=RESERVE_BYTES, disk_usage=shutil.disk_usage,
                   input_weights_root=None, retain_live=False, joint_publication=False,
-                  recorded_terminal=False):
+                  recorded_terminal=False, canonical_outputs_only=False):
     """Persist a truthful, signed-URL-free inventory; optionally back up every file.
 
     Existing exact-version backups are SHA256-verified rather than redownloaded.
@@ -532,6 +545,8 @@ def inventory_job(job, deployment, run_root, *, client=None, download=False, htt
             note="The SNN checkpoint is an input, not a newly trained output; diagnostic readout weights are separate."))
     if recorded_terminal:
         report["terminal_status_checked_at"] = deployment["checked_at"]
+    if canonical_outputs_only:
+        report["listing_source"] = "exact_version_session_outputs"
     _totals(report)
     if not deployment.get("version_number"):
         write_json(inventory_path, report)
@@ -563,8 +578,11 @@ def inventory_job(job, deployment, run_root, *, client=None, download=False, htt
                 if not (joint_publication or recorded_terminal):
                     report.update(status_request(connected, job, deployment["version_number"]))
                     report["session_status"] = report.pop("status")
-                files, urls, log, errors = _remote_files(connected, job, deployment["version_number"],
-                                                        include_metadata=not (joint_publication or recorded_terminal))
+                files, urls, log, errors = _remote_files(
+                    connected, job, deployment["version_number"],
+                    include_metadata=not (joint_publication or recorded_terminal or canonical_outputs_only),
+                    retry_rate_limit=canonical_outputs_only,
+                )
             if joint_publication and not errors:
                 evidence = _joint_publication(job, urls, http_get)
                 if not evidence:
@@ -581,8 +599,12 @@ def inventory_job(job, deployment, run_root, *, client=None, download=False, htt
             # record of bytes already backed up. Retained entries are explicit
             # about their stale publication state and are SHA256-verified below.
             def unbacked_metadata_alias(name, item):
-                return ("/" not in name and item.get("backup_status") not in {"downloaded", "verified", "partial"}
-                        and any(PurePosixPath(actual).name == name for actual in current_names))
+                if "/" in name or item.get("backup_status") in {"downloaded", "verified", "partial"}:
+                    return False
+                if (canonical_outputs_only and not errors and "metadata_reported_size_bytes" in item
+                        and not item.get("downloadable")):
+                    return True
+                return any(PurePosixPath(actual).name == name for actual in current_names)
             retained = [dict(item, downloadable=False, currently_published=False)
                         for name, item in previous.items()
                         if name not in current_names and not unbacked_metadata_alias(name, item)]
@@ -619,6 +641,8 @@ def inventory_job(job, deployment, run_root, *, client=None, download=False, htt
                         continue
                     if not item["downloadable"]:
                         item.update(backup_status="not_downloadable")
+                        if canonical_outputs_only:
+                            continue
                     else:
                         binding = {"ref": report["ref"], "version_number": report["version_number"],
                                    "name": item["name"], "size_bytes": item["size_bytes"]}
