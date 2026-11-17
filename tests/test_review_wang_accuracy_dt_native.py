@@ -13,6 +13,46 @@ from tools import review_wang_accuracy_dt_native as stage
 from tools import review_sized_wang_hosted as sized
 
 
+def test_bare_parent_alias_must_resolve_to_the_completed_private_requested_version(monkeypatch):
+    from tools import deploy_sized_wang_hosted_resume as hosted
+    from tools import deploy_wang_accuracy_dt as deployment
+
+    ref = "owner/sealed-parent"
+    metadata = SimpleNamespace(ref=ref, id=21, is_private=True, current_version_number=1)
+    source = '{"cells":[]}'
+    fingerprint = deployment.kaggle.notebook_fingerprint(source)
+    monkeypatch.setattr(deployment.kaggle, "get_existing",
+                        lambda *_: SimpleNamespace(metadata=metadata, blob=SimpleNamespace(source=source)))
+    monkeypatch.setattr(hosted, "exact_kernel", lambda *_: (metadata, fingerprint))
+    monkeypatch.setattr(deployment.kaggle, "status_request", lambda *_: {
+        "status": "COMPLETE", "checked_at": "2026-11-17T12:00:00+00:00"})
+    args = object(), {"account": "owner"}, [{"ref": ref, "version": 1}]
+    proof = deployment.attest_parent_sources(*args, [ref])
+    assert proof[0]["resolution"] == "current_exact_private_complete"
+    assert proof[0]["source_fingerprint"] == fingerprint
+    metadata.current_version_number = 2
+    with pytest.raises(ValueError, match="does not resolve"):
+        deployment.attest_parent_sources(*args, [ref])
+
+
+def test_restored_cache_receipt_and_archived_bytes_match_the_uploaded_manifest(tmp_path):
+    from tools.wang_staged_cache import SCHEMA
+
+    ref = dict(ref="owner/sealed-parent", version=1)
+    item = dict(name="native/trials/circuit/activity.npz", sha256="a" * 64, bytes=72)
+    manifest = dict(schema=SCHEMA, parents=[dict(ref, files=[item])])
+    overlay = {"import_native_cache.json": json.dumps(manifest).encode()}
+    receipt = tmp_path / "restored_native_cache.json"
+    receipt.write_text(json.dumps({"parents": [dict(ref, files=1)]}), encoding="utf-8")
+    key = "wang_fit/" + item["name"]
+    archive = SimpleNamespace(verified={"wang_fit/restored_native_cache.json": receipt},
+                              files={key: {"sha256": item["sha256"], "downloaded_bytes": 72}})
+    stage.verify_restored_cache(archive, dict(parents=[ref]), overlay)
+    archive.files[key]["sha256"] = "b" * 64
+    with pytest.raises(ValueError, match="bytes differ"):
+        stage.verify_restored_cache(archive, dict(parents=[ref]), overlay)
+
+
 def test_exact_short_drive_and_decoding_replay(tmp_path):
     parameters = sized.gpu.incumbent("3class").to_dict()
     settings = dict(schema=sized.gpu.GEOMETRY_SCHEMA, task="3class", total_neurons=3000, center=parameters)
