@@ -1,9 +1,11 @@
 from dataclasses import replace
 
+import numpy as np
 import pytest
 
 from behavioral.research.pooled_observation import make_target
 from decision.synaptic_precision import SynapticCircuit
+from tools import advance_wang_accuracy_dt as advance
 from tools import plan_wang_accuracy_dt_search as fit
 from tools import score_wang_accuracy_dt as scoring
 from tools.final_wang_kaggle_gpu import digest
@@ -115,3 +117,56 @@ def test_initial_proposals_reserve_distinct_settings_in_approved_bounds():
     for item in next_batch["params"]:
         assert all(low <= item[key] <= high for key, (low, high) in fit.INITIAL.items())
         assert item["background_scale"] == center["background_scale"]
+
+
+def test_reference_feedback_passes_actual_fixed_threshold_cost_to_model(tmp_path, monkeypatch):
+    target, native = fixture("3class", fidelity=100)
+    center = SynapticCircuit().to_dict()
+    reference = bank(tmp_path/"reference.json", target, [dict(row, L_s=.55) for row in native], center, 25.)
+    other_threshold = bank(tmp_path/"other-threshold.json", target, native, center, 20.)
+    candidate = bank(tmp_path/"candidate.json", target, native,
+                     replace(SynapticCircuit(), w_plus=1.72).to_dict(), 25.)
+    record = fit.measure(target, [reference], [candidate])
+    records = [record]
+    captured = {}
+
+    def capture(X, Y, banned, *args, **kwargs):
+        captured.update(X=X, Y=Y, banned=banned)
+        return [np.array([.1, .2, .3, .4])], "captured_without_fit", []
+
+    monkeypatch.setattr(fit, "candidates", capture)
+    measured, proposal = advance.propose_with_reference(
+        center, records, [], target, [other_threshold, reference], count=1, seed=1800)
+    center_unit = fit.coordinates(center, center, fit.INITIAL)
+    center_rows = [i for i, row in enumerate(captured["X"]) if np.array_equal(row, center_unit)]
+    assert center_rows == [1]
+    assert proposal["observations"] == 2
+    assert measured["selected"]["threshold_hz"] == 25.
+    assert measured["selected"]["J"] == pytest.approx(.75)
+    assert captured["Y"][1] == pytest.approx(fit._reward(measured))
+    assert captured["Y"][1, 0] == pytest.approx(-.75)
+    assert all(abs(delta) < 1e-12 for delta in measured["selected"]["score"]["guard_deltas"].values())
+    assert records == [record]
+
+    changed_reference = bank(tmp_path/"changed-reference.json", target, native, center, 25.)
+    advance.propose_with_reference(center, records, [], target, [changed_reference], count=1, seed=1800)
+    assert captured["Y"][1, 0] == pytest.approx(0., abs=1e-12)
+
+
+def test_reference_feedback_reserves_known_negative_and_center_settings(tmp_path):
+    target, native = fixture("3class", fidelity=100)
+    center = SynapticCircuit().to_dict()
+    reference = bank(tmp_path/"reference.json", target, native, center, 25.)
+    failed_parameters = replace(SynapticCircuit(), w_plus=1.72).to_dict()
+    failed = bank(tmp_path/"failed.json", target, [], failed_parameters, 25., eligible=False)
+    negative = fit.measure(target, [reference], [failed])
+    measured, proposal = advance.propose_with_reference(
+        center, [negative], [], target, [reference], count=2, seed=1800)
+    assert proposal["observations"] == 1
+    for parameters in proposal["params"]:
+        unit = fit.coordinates(parameters, center, fit.INITIAL)
+        for previous in (center, failed_parameters):
+            prior = fit.coordinates(previous, center, fit.INITIAL)
+            assert np.linalg.norm(unit-prior) >= .07
+    with pytest.raises(ValueError, match="Duplicate R1 circuit measurement"):
+        advance.propose_with_reference(center, [measured], [], target, [reference], count=1, seed=1800)

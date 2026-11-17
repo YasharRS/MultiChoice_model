@@ -356,6 +356,19 @@ def round_progress(previous, registration, task, base, plan, records, pending, n
                 best_measured=best_measured, best_measured_is_scientific_acceptance=False, rounds=reports)
 
 
+def propose_with_reference(center, records, pending, target, reference_banks, *, count, seed):
+    """Include the measured fixed-threshold reference in this fidelity's GP input."""
+    reference = [pin for pin in reference_banks if checked(pin)["threshold_hz"] == REFERENCE_THRESHOLD]
+    require(len(reference) == 1, "BO needs one exact fixed-threshold reference bank")
+    measured = search.measure(target, reference, reference, reference_threshold_hz=REFERENCE_THRESHOLD)
+    require(measured["parameters"] == center and measured["repeat_ids"] == R1
+            and measured["actual_native_objective"],
+            "BO reference feedback must be the measured R1 center at this TRAIN fidelity")
+    proposal = search.propose(center, [*records, measured], pending, fidelity=target["fidelity"],
+                              count=count, seed=seed)
+    return measured, proposal
+
+
 def advance(preflight, deployment, reviews, output, *, pending=(), count=2, past_decisions=()):
     """Produce one sealed local decision. It never submits a cloud request."""
     require(type(count) is int and count >= 1, "The proposal batch must be positive")
@@ -530,8 +543,10 @@ def advance(preflight, deployment, reviews, output, *, pending=(), count=2, past
         return done("recheck_fit_bottleneck_after_two_complete_rounds", screen_fidelity=first,
                     best_repeatable=progress["best_repeatable"], best_measured=progress["best_measured"],
                     scientific_fit_accepted=False)
-    proposal = search.propose(center, records, pending, fidelity=first, count=count,
-                              seed=20261117 + len(physical))
+    reference_feedback, proposal = propose_with_reference(
+        center, records, pending, targets[first], ref_views[first, 1],
+        count=count, seed=20261117 + len(physical))
+    proposal["reference_measurement"] = save(output / "bo_reference_measurement.json", reference_feedback)
     proposal["full_followup_for_control_eligible_R1"] = qualification["full_followup_for_control_eligible_R1"]
     requests = [trial(f"search-{first}-{native_key(params, base, plan)[:12]}", params, R1)
                 for params in proposal["params"]]
