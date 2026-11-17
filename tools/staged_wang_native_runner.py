@@ -61,6 +61,26 @@ class StagedNativeRunner(NativeRunner):
 
     def run_stage(self, parameters, repeat_ids, phase, thresholds_hz=(25.,)):
         """Return measured endpoints and nominal controls for every requested readout."""
+        *_, result = self._stage_repeats(parameters, repeat_ids, phase, thresholds_hz)
+        return result
+
+    def run_paired_r10(self, trials, before_repeat):
+        """Finish each paired repeat before the next seed replaces its GPU workers."""
+        repeats = list(range(10))
+        require(len(trials) > 1 and len({trial["id"] for trial in trials}) == len(trials)
+                and all(trial["repeat_ids"] == repeats for trial in trials),
+                "The paired final evaluation needs distinct trial IDs and all ten repeats")
+        arms = [self._stage_repeats(trial["parameters"], repeats, "all", trial["thresholds_hz"])
+                for trial in trials]
+        for repeat in repeats:
+            for trial, measure in zip(trials, arms, strict=True):
+                before_repeat(trial)
+                result = next(measure)
+                if repeat == repeats[-1]:
+                    yield trial["id"], result
+
+    def _stage_repeats(self, parameters, repeat_ids, phase, thresholds_hz):
+        """Measure one repeat per step and emit the result after coverage verification."""
         parameters = self._checked_parameters(parameters)
         repeat_ids = list(repeat_ids)
         require(repeat_ids in ([0], list(range(3)), list(range(10))),
@@ -94,18 +114,18 @@ class StagedNativeRunner(NativeRunner):
                 row["native_controls_eligible"] = row["native_controls_eligible"] and eligible
                 if row["native_controls_eligible"]:
                     active[key] = row["threshold_hz"]
-            if not active:
-                continue
-
-            specs = [dict(items=items, slots=list(range(cfg.batch_size)), path=str(folder / f"batch-{i:04d}"))
-                     for i, items in enumerate(record["batches"][:count])]
-            proofs = self._measure("data", parameters, record, specs)
-            for spec, proof in zip(specs, proofs, strict=True):
-                decoded = self._replay_thresholds(spec, proof, cfg, active.values())
-                for key, value in decoded.items():
-                    tags = native_tags(self.geometry, protocols[key])
-                    readouts[key]["rows"].extend(dict(endpoint(item, value, slot, record["seed"]), **tags)
-                                                 for slot, item in enumerate(spec["items"]))
+            if active:
+                specs = [dict(items=items, slots=list(range(cfg.batch_size)), path=str(folder / f"batch-{i:04d}"))
+                         for i, items in enumerate(record["batches"][:count])]
+                proofs = self._measure("data", parameters, record, specs)
+                for spec, proof in zip(specs, proofs, strict=True):
+                    decoded = self._replay_thresholds(spec, proof, cfg, active.values())
+                    for key, value in decoded.items():
+                        tags = native_tags(self.geometry, protocols[key])
+                        readouts[key]["rows"].extend(dict(endpoint(item, value, slot, record["seed"]), **tags)
+                                                     for slot, item in enumerate(spec["items"]))
+            if repeat != repeat_ids[-1]:
+                yield None
         result = dict(task=self.task, phase=phase, phase_manifest_sha256=self.plan["phase_manifest_sha256"],
                       batch_count_per_repeat=count, physical_identity=physical_id, repeat_ids=repeat_ids,
                       image_ids=indices, geometry_sha256=self.geometry["geometry_sha256"], readouts=readouts)
@@ -117,4 +137,4 @@ class StagedNativeRunner(NativeRunner):
                         "The exact compact phase has missing or duplicate measured image paths")
             else:
                 row["rows"] = []
-        return result
+        yield result

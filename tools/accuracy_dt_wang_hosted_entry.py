@@ -47,22 +47,35 @@ def run(code, output, *, deadline, package_sha256):
         restored = restore(output, read(cache_manifest))
         write(output / "restored_native_cache.json", dict(parents=restored))
     measurements = {}
+    trials, phase = request["trials"], request["phase"]
+
+    def start(trial):
+        if time.monotonic() >= deadline - 60 or disk_usage(output).free < 512 * 2**20:
+            raise TimeoutError("Native measurement needs continuation")
+        parameters = SynapticCircuit.from_dict(trial["parameters"]).to_dict()
+        require(parameters == trial["parameters"] and trial["id"] not in measurements,
+                "Native request uses noncanonical or duplicate parameters")
+        write(progress, dict(status="native_measurement", identity=identity, trial=trial["id"],
+                             parameters=parameters, repeats=trial["repeat_ids"]))
+        return parameters
+
+    def one_trial_at_a_time(native):
+        for trial in trials:
+            parameters = start(trial)
+            result = native.run_stage(parameters, trial["repeat_ids"], phase, trial["thresholds_hz"])
+            yield trial["id"], result
+
     try:
         with StagedNativeRunner(code, output / "native", deadline) as native:
-            for trial in request["trials"]:
-                if time.monotonic() >= deadline - 60 or disk_usage(output).free < 512 * 2**20:
-                    raise TimeoutError("Native measurement needs continuation")
-                parameters = SynapticCircuit.from_dict(trial["parameters"]).to_dict()
-                require(parameters == trial["parameters"] and trial["id"] not in measurements,
-                        "Native request uses noncanonical or duplicate parameters")
-                write(progress, dict(status="native_measurement", identity=identity, trial=trial["id"],
-                                     parameters=parameters, repeats=trial["repeat_ids"]))
-                result = native.run_stage(parameters, trial["repeat_ids"], request["phase"], trial["thresholds_hz"])
-                measurements[trial["id"]] = result
+            paired_r10 = (phase == "all" and len(trials) > 1
+                          and all(trial["repeat_ids"] == list(range(10)) for trial in trials))
+            results = native.run_paired_r10(trials, start) if paired_r10 else one_trial_at_a_time(native)
+            for trial_id, result in results:
+                measurements[trial_id] = result
                 summary = {key: dict(native_controls_eligible=value["native_controls_eligible"],
                                      paths=len(value["rows"]))
                            for key, value in result["readouts"].items()}
-                print(json.dumps(dict(status="native_measurement_saved", task=task, trial=trial["id"],
+                print(json.dumps(dict(status="native_measurement_saved", task=task, trial=trial_id,
                                       physical_identity=result["physical_identity"], readouts=summary)), flush=True)
                 write(output / "native_stage_measurements.json", measurements)
     except TimeoutError:
