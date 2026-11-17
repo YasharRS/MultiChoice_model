@@ -159,11 +159,11 @@ def episode(reference_state, ref, path, state):
             except Exception as exc:
                 state.update(state="submission_reconciliation_required", error=kaggle.error_info(exc))
                 return
-            state["remote"] = result["submission"]["status"]
+            state.update(remote=result["submission"]["status"], error=None)
             return
         observed = observe(current)
         state.update(state=readiness(observed), remote=observed["status"], gpu_samples=observed["gpu_samples"],
-                     latest_backup=observed["inventory"])
+                     latest_backup=observed["inventory"], error=observed.get("backup_error"))
         if state["state"] != "native_stage_complete":
             return
         state["verified"].append(review(current, observed, VISION))

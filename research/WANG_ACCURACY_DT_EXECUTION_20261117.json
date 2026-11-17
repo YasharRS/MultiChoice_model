@@ -368,5 +368,118 @@
       "path": "tools/advance_wang_accuracy_dt.py",
       "sha256": "4e7505a0f9cb869d6fa7cd2b662d8020b5c555760e04b27b1f92d07b419613db"
     }
+  },
+  "pinned_controller_runtime": {
+    "recorded_at": "2026-11-17T13:14:43.636281+00:00",
+    "commit": "c119e37a79f0b45bd5e06d636ec09fca761e7c35",
+    "handoff": {
+      "path": "../work/wa_dt500_04/fit_controller_c119e37_handoff_01.json",
+      "sha256": "075efb79e3753d5604ecbcfbac5f2bb52fc8cbb083ec8617dff4ee65437bfe25"
+    },
+    "controller_pid_at_registration": 17864,
+    "uploaded_native_source_files_byte_identical": 10,
+    "remote_jobs_restarted": false,
+    "local_worktree_edits_preserved": true,
+    "held_outcomes_used": false
+  },
+  "verified_W0_cold_storage": {
+    "dataset": "yasharrs/w0-v3-private-recovery-ba4d98d67ecd",
+    "version": 1,
+    "private": true,
+    "sha256_readback": {
+      "path": "../work/wa_dt500_04/w0_v3_private_export_custody_01/verify.json",
+      "sha256": "30696e35a92bcd4b76b71f6ccbb4df9d30e1500c7b6bf9fa5c543a1fb06549e2"
+    },
+    "restoration": {
+      "path": "../work/wa_dt500_04/w0_v3_private_export_custody_01/restoration_index.json",
+      "sha256": "d6f8bd08743511979c90d015f3a0da8e44993e8efc0a59d8ded8ce18c11783ff"
+    },
+    "reclamation_receipt": {
+      "path": "../work/wa_dt500_04/w0_v3_private_export_custody_01/reclamation.json",
+      "sha256": "21da617fc6dae9069a20421f3b07939ff5e361a7c80603975ec0ca60aed0bb54"
+    },
+    "local_archive_payload_bytes_removed": 170374076,
+    "native_study_inputs_removed": false
+  },
+  "verified_t11_cold_storage": {
+    "dataset": "yasharrs/t11-v3-private-recovery-07e25bb099fd",
+    "version": 1,
+    "private": true,
+    "sha256_readback": {
+      "path": "../work/wa_dt500_04/t11_v3_private_export_custody_01/verify.json",
+      "sha256": "acf194afff439f0311572c0a3b564bc3d4e38b3dddf356c7c63fbecd4e8ce344"
+    },
+    "restoration": {
+      "path": "../work/wa_dt500_04/t11_v3_private_export_custody_01/restoration_index.json",
+      "sha256": "561dc9c8d509d7faccc0571b2395ff76c80f811c7d525295c36c4d2cf21601f9"
+    },
+    "reclamation_receipt": {
+      "path": "../work/wa_dt500_04/t11_v3_private_export_custody_01/reclamation.json",
+      "sha256": "06c0dddf04914bd63a4cbf97f274413b5ac0e345f5806c4604f44ebf17f3103e"
+    },
+    "local_archive_payload_bytes_removed": 210106538,
+    "native_study_inputs_removed": false
+  },
+  "verified_t11_second_pilot": {
+    "recorded_at": "2026-11-17T13:24:57.615042+00:00",
+    "notebook": "hmohammadi03/t11-wang500-train-full-c21ddf2437d8",
+    "version": 1,
+    "review": {
+      "path": "../work/wa_dt500_04/t11-wang500-train-full-c21ddf2437d8/verified_01/review.json",
+      "sha256": "e7d039a9700cd0a9089216a044272a5c6a7aac425c85e9d560e37424aca7cacf"
+    },
+    "measurements": {
+      "path": "../work/wa_dt500_04/controller_stages/3class/step_03/measurements.json",
+      "sha256": "65eab217d57fb7adaae418f90d7fce616dac4e738fc45d9161cf36ef7ed54468"
+    },
+    "next_decision": {
+      "path": "../work/wa_dt500_04/controller_stages/3class/step_03/next.json",
+      "sha256": "c04b43ee074589df789cecc5358a3809bdf8db377561c738bd5eef548050d169"
+    },
+    "pilot_id": "a86082d5554b66189da389bd400ba377df4e61caf51fe1e3117c57da75b1641e",
+    "threshold_hz": 22.5,
+    "J": 1.3999335780042041,
+    "reference_J": 1.4232424529168908,
+    "accuracy_mae": 0.2253571428571455,
+    "DT_mae_seconds": 0.044308606045305954,
+    "all_choice_guards_passed": true,
+    "fit_accepted": false,
+    "held_outcomes_used": false,
+    "next_step": "paired full-TRAIN R3 for reference and candidate"
+  },
+  "W0_verified_second_pilot_and_paired_R3": {
+    "recorded_at": "2026-11-17T13:36:45.308286+00:00",
+    "held_outcomes_used": false,
+    "fit_accepted": false,
+    "W0": {
+      "review": {
+        "path": "../work/wa_dt500_04/yasharrshahir/w0-wang500-train-full-cab6c2e64f55/verified_01/review.json",
+        "sha256": "f2061c4b9c0685a8b25a18950ecac748cc612b0ea4db1a17eb077f041fb4c704"
+      },
+      "measurements": {
+        "path": "../work/wa_dt500_04/controller_stages/4class/step_03/measurements.json",
+        "sha256": "2cc5b10ee38d63772e5c9a346f2e9c72e0b44cae6606368ab1b05172763fc487"
+      },
+      "next_decision": {
+        "path": "../work/wa_dt500_04/controller_stages/4class/step_03/next.json",
+        "sha256": "d92507c512a2a6ada13d7bcfd9964dd7795868eeceeec475ca9005a65b1ecd9c"
+      },
+      "verified_files": 337,
+      "eligible_for_promotion": 0,
+      "reference_only_R3": {
+        "path": "../work/wa_dt500_04/yasharrshahir/w0-wang500-train-full-baaaa11cc772/deployment.json",
+        "sha256": "8bab076a5bd687b549356127cfd2062703701d9975355ecf8fbc73ae4edfb97f"
+      }
+    },
+    "t11": {
+      "R3": {
+        "path": "../work/wa_dt500_04/t11-wang500-train-full-58569334cfcd/deployment.json",
+        "sha256": "ba4725b9337e3b6c5523ff957fc8f0c3d7b8feb575d20eb1d35e28039d173b90"
+      },
+      "parent_refs_returned_unversioned": true,
+      "parents_reconciled_by_current_private_completed_exact_version": true,
+      "new_submission_during_reconciliation": false,
+      "archived_cache_byte_replay_required": true
+    }
   }
 }
