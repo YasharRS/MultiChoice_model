@@ -1,0 +1,54 @@
+{
+  "schema": "wang_accuracy_rt_cost_comparison_20261117_v1",
+  "objective": "0.5*(accuracy_mae/human_human_accuracy + RT_mean_mae_s/human_human_RT)",
+  "timing": "neural latency plus one fixed offset calibrated on original reference repeat 0 per task",
+  "scope": "Retrospective paired R3 rescore of exact version 3 at N=2000",
+  "registration": {
+    "path": "../work/continuous_wang_20261116_v50/accuracy_rt_v3_rescore_01/registration.json",
+    "sha256": "5fdf0d01dd61241bde8402e9daa70c31c021d555fe31096d1bb36ce7dedb0cae"
+  },
+  "selection": {
+    "path": "../work/continuous_wang_20261116_v50/accuracy_rt_v3_rescore_01/selection.json",
+    "sha256": "c53708003ed8a2d5403ab60e6802f68226fb306c03f125dad68f615a085e8a91"
+  },
+  "confidence_assessment": {
+    "path": "../work/continuous_wang_20261116_v50/accuracy_rt_v3_rescore_01/confidence_after_selection.json",
+    "sha256": "a88c1cc6337d3ffcbbf1d83d8459674bc040ad48a5e292ff548973c15e7bf0f8"
+  },
+  "confidence_in_search": false,
+  "prior_archive_selected_with_confidence": true,
+  "final_fit_accepted": false,
+  "new_native_runs": 0,
+  "tasks": {
+    "3class": {
+      "observations": 10800,
+      "stimuli": 540,
+      "frozen_rt_offset_s": 1.2869221455554087,
+      "candidate_count": 4,
+      "reference_J": 0.8663417226418206,
+      "lowest_candidate_J": 0.8137467554011883,
+      "lowest_candidate": "ac684518e588c8999d6b2007b7f896d85c909e24cdfed549aebdf639578cd262",
+      "lowest_candidate_accuracy_mae": 0.10793209876543482,
+      "lowest_candidate_rt_mae_s": 0.07457744218135261,
+      "accuracy_margin": 0.08129629629629627,
+      "rt_margin_s": 0.24871173577091885,
+      "guarded_candidates": 0,
+      "selected": "reference"
+    },
+    "4class": {
+      "observations": 14400,
+      "stimuli": 720,
+      "frozen_rt_offset_s": 1.1182927033886805,
+      "candidate_count": 4,
+      "reference_J": 0.9446396025021431,
+      "lowest_candidate_J": 0.9016259100104748,
+      "lowest_candidate": "99cb87fa546009491aa77fcb67081a4ecf7fa28f3042eee60a5abb2008ea1aa9",
+      "lowest_candidate_accuracy_mae": 0.08990740740740341,
+      "lowest_candidate_rt_mae_s": 0.07458232371026915,
+      "accuracy_margin": 0.06169791666666662,
+      "rt_margin_s": 0.21553571690833273,
+      "guarded_candidates": 0,
+      "selected": "reference"
+    }
+  }
+}
