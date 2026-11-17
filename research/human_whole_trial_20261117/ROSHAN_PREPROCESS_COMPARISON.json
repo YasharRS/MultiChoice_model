@@ -1,0 +1,61 @@
+{
+  "schema": "Roshan_preprocessing_primary_source_review_v1",
+  "source": {
+    "doi": "10.1016/j.neunet.2024.106318",
+    "title": "A neurocomputational model of decision and confidence in object recognition task",
+    "year": 2024,
+    "local_pdf_sha256": "ea5813322d299e6e1c77da217e025d9556f935ca2628d0c29d6568ce41204f2e",
+    "pages": 19,
+    "full_article_uploaded": false
+  },
+  "verified_main_text": [
+    {
+      "section": "2.2.1",
+      "page": 3,
+      "finding": "20 human participants; no participant exclusion rule or excluded count reported"
+    },
+    {
+      "section": "2.4.1; equation 2; 3.1",
+      "page": 8,
+      "finding": "Main Bayesian fit uses pooled category mean reaction time and accuracy; definitions refer to all trials within each category"
+    },
+    {
+      "section": "3.3",
+      "page": 10,
+      "finding": "For the human-model confidence-correlation analysis,135of600 images with largest across-human confidence variance are identified as outliers; a numerical variance cutoff is not specified"
+    },
+    {
+      "section": "3.4",
+      "page": 10,
+      "finding": "Subsequent confidence-group analysis refers to the entire test-image set"
+    },
+    {
+      "section": "2.3.3",
+      "page": 5,
+      "finding": "Histogram matching calibrates the neural confidence proxy to behavioral confidence; it is not a reported behavioral RT trimming method"
+    }
+  ],
+  "not_reported_is_not_proof_of_absence": true,
+  "RT_preprocessing_description": "No minimum/maximum RT threshold,IQR/MAD trimming,or global behavioral-trial removal rule was found in the main article",
+  "do_not_infer": "The article does not state that135images were removed from the main RT/accuracy fit; confidence-correlation subset selection must not be treated as global trial cleaning",
+  "our_frozen_native_comparison": {
+    "3class": {
+      "raw_accuracy_MAE_pp": 10.793209876543212,
+      "DT_only_accuracy_MAE_pp": 10.793209876543212,
+      "whole_trial_accuracy_MAE_pp": 10.776952060285398,
+      "raw_DT_MAE_ms": 46.56959955623433,
+      "DT_only_and_whole_DT_MAE_ms": 46.6158292427374
+    },
+    "4class": {
+      "raw_accuracy_MAE_pp": 8.990740740740739,
+      "DT_only_accuracy_MAE_pp": 8.990740740740739,
+      "whole_trial_accuracy_MAE_pp": 8.845807161248334,
+      "raw_DT_MAE_ms": 46.90479299136284,
+      "DT_only_and_whole_DT_MAE_ms": 39.06614854405334
+    }
+  },
+  "interpretation": "Whole-trial omission gives a tiny additional accuracy-score change; the four-class DT improvement is already achieved by DT-only masking. Three-class differences are negligible. Prefer endpoint-specific DT trimming absent independent evidence that the whole trial is invalid;retain whole-trial deletion as disclosed sensitivity analysis.",
+  "new_model_fits": 0,
+  "new_data_exclusions": 0,
+  "copyrighted_article_text_or_figures_included": false
+}
