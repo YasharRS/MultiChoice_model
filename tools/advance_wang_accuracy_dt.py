@@ -291,6 +291,15 @@ def stage_transition(record, *, noise=None, full_followup=False):
     return search.next_stage(record, noise=noise)
 
 
+def proposal_execution(qualification):
+    """Combine mandatory full TRAIN follow-up into a new proposal's first run."""
+    objective = qualification["first_stage"]
+    combine = objective == 100 and qualification["full_followup_for_control_eligible_R1"]
+    return dict(objective_fidelity=objective, execution_fidelity=140 if combine else objective,
+                execution_reason="control_eligible_R1_already_requires_full_TRAIN" if combine
+                else "follow_registered_stage_policy")
+
+
 def round_progress(previous, registration, task, base, plan, records, pending, noise):
     """Close only measured proposal rounds and compare repeat-stable progress with the incumbent."""
     existing = {(row["physical_trial_identity"], row["stage"], len(row["repeat_ids"])): row
@@ -548,9 +557,11 @@ def advance(preflight, deployment, reviews, output, *, pending=(), count=2, past
         count=count, seed=20261117 + len(physical))
     proposal["reference_measurement"] = save(output / "bo_reference_measurement.json", reference_feedback)
     proposal["full_followup_for_control_eligible_R1"] = qualification["full_followup_for_control_eligible_R1"]
+    proposal.update(proposal_execution(qualification))
     requests = [trial(f"search-{first}-{native_key(params, base, plan)[:12]}", params, R1)
                 for params in proposal["params"]]
-    return done("measure_BoTorch_proposals", phase=TRAIN_PHASES[first], trials=requests, proposal=proposal)
+    return done("measure_BoTorch_proposals", phase=TRAIN_PHASES[proposal["execution_fidelity"]],
+                trials=requests, proposal=proposal)
 
 
 def main():

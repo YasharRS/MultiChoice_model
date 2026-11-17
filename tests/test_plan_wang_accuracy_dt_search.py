@@ -170,3 +170,35 @@ def test_reference_feedback_reserves_known_negative_and_center_settings(tmp_path
             assert np.linalg.norm(unit-prior) >= .07
     with pytest.raises(ValueError, match="Duplicate R1 circuit measurement"):
         advance.propose_with_reference(center, [measured], [], target, [reference], count=1, seed=1800)
+
+
+def test_full_execution_reuses_exact_100_image_prefix_objective(tmp_path):
+    full_target, all_rows = fixture("3class", fidelity=140)
+    target, _ = fixture("3class", fidelity=100)
+    allowed = set(target["image_ids"])
+    ordered = sorted(all_rows, key=lambda row: (row["index"] not in allowed, row["index"]))
+    physical_rows = [dict(row, slot=slot % 20) for slot, row in enumerate(ordered)]
+    plan = dict(phase_manifest=dict(batch_prefixes=dict(train100=15, train_full=21)),
+        repeats=[dict(seed=1800, batches=[
+            [dict(row, expected_slot=row["slot"]) for row in physical_rows[start:start+20]]
+            for start in range(0, len(physical_rows), 20)])])
+    center = SynapticCircuit().to_dict()
+    candidate = replace(SynapticCircuit(), w_plus=1.72).to_dict()
+    views, direct = [], []
+    for name, parameters, latency in (("reference", center, .45), ("candidate", candidate, .36)):
+        rows = [dict(row, L_s=latency+(row["index"] % 7)*.01) for row in physical_rows]
+        full_pin = bank(tmp_path / f"{name}-full.json", full_target, rows, parameters, 25.)
+        full_bank = fit.checked(full_pin) | dict(phase="train_full")
+        full_pin = save(tmp_path / f"{name}-phased-full.json", full_bank)
+        identity = full_bank["physical_trial_identity"]
+        catalog = {(identity, 1, 140, 25.): (full_pin, full_bank)}
+        views.append(advance.measurement_view(catalog, identity, 1, 100, plan, tmp_path / "prefix"))
+        direct.append(bank(tmp_path / f"{name}-100.json", target,
+                           [row for row in rows if row["index"] in allowed], parameters, 25.))
+    derived = fit.measure(target, views[0], views[1])
+    expected = fit.measure(target, [direct[0]], [direct[1]])
+    assert derived["stage"] == expected["stage"] == 100
+    assert derived["stage_target_sha256"] == expected["stage_target_sha256"]
+    assert derived["selected"]["J"] == expected["selected"]["J"]
+    assert derived["selected"]["metrics"] == expected["selected"]["metrics"]
+    assert fit._reward(derived) == fit._reward(expected)

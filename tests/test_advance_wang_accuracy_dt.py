@@ -28,6 +28,47 @@ def test_pilot_design_freezes_inactive_fields():
     assert all(row["gaba_decay_ms"] == center["gaba_decay_ms"] for row in proposals)
 
 
+@pytest.mark.parametrize("first,followup,execution", [(100, True, 140), (100, False, 100),
+                                                    (40, True, 40), (140, False, 140)])
+def test_new_proposal_execution_combines_only_mandatory_full_followup(first, followup, execution):
+    policy = stage.proposal_execution(dict(first_stage=first, full_followup_for_control_eligible_R1=followup))
+    assert policy["objective_fidelity"] == first
+    assert policy["execution_fidelity"] == execution
+    assert (policy["execution_reason"] == "control_eligible_R1_already_requires_full_TRAIN") == (
+        first == 100 and followup)
+
+
+def test_combined_full_execution_waits_for_actual_full_cost_and_r3(tmp_path):
+    registration, plan_pin = dict(sha256="1" * 64), dict(sha256="2" * 64)
+    base = dict(plan_sha256=plan_pin["sha256"], geometry=dict(geometry_sha256="3" * 64),
+                native_protocol=make_protocol())
+    plan = dict(phase_manifest_sha256="4" * 64)
+    params = stage.pilot_circuits(SynapticCircuit().to_dict())[0]
+    identity = stage.native_key(params, base, plan)
+    policy = stage.proposal_execution(dict(first_stage=100, full_followup_for_control_eligible_R1=True))
+    proposal = save(tmp_path / "proposal.json", dict(schema=stage.SCHEMA, task="3class",
+        registration=registration, plan=plan_pin, action="measure_BoTorch_proposals",
+        proposal=dict(actual_costs_only=True, full_followup_for_control_eligible_R1=True, **policy),
+        dispatch=dict(phase=stage.TRAIN_PHASES[policy["execution_fidelity"]],
+                      trials=[stage.trial("probe", params, stage.R1)])))
+
+    def progress(rows, pending=()):
+        return stage.round_progress([proposal["path"]], registration, "3class", base, plan, rows, pending, None)
+
+    prefix = record(identity, J=1.2) | dict(stage=100, threshold_results=[dict(native_controls_eligible=True)])
+    assert not progress([prefix])["rounds"][0]["complete"]
+    full = record(identity, J=.8, eligible=True)
+    assert not progress([prefix, full])["rounds"][0]["complete"]
+    jitter = record(identity, J=.98, paired=(-.08, -.02, .03), eligible=True)
+    assert not progress([prefix, full, jitter], pending=[identity])["rounds"][0]["complete"]
+    closed = progress([prefix, full, jitter])
+    assert closed["rounds"][0]["complete"]
+    assert closed["consecutive_complete_rounds_without_gain"] == 1
+    assert closed["best_repeatable"] is None
+    gain = record(identity, J=.8, paired=(-.21, -.19, -.20), eligible=True)
+    assert progress([prefix, full, gain])["consecutive_complete_rounds_without_gain"] == 0
+
+
 def test_unqualified_100_screen_preserves_control_eligible_full_followup(tmp_path):
     registration, plan_pin = dict(sha256="1" * 64), dict(sha256="2" * 64)
     base = dict(plan_sha256=plan_pin["sha256"], geometry=dict(geometry_sha256="3" * 64),
