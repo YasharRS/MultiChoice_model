@@ -78,6 +78,33 @@ def test_exact_short_drive_and_decoding_replay(tmp_path):
         review()
 
 
+def test_only_registered_preferred_controls_change_their_physical_dose():
+    from behavioral.research import roshan_native_protocol as protocol
+
+    legacy = make_protocol()
+    registered = make_protocol(positive_control="preferred_240_hz_rivals_40_hz")
+    assert protocol.positive_control_name(legacy) == "40 Hz"
+    assert protocol.positive_control_name(registered) == "240/40 Hz"
+    assert protocol.at_threshold(registered, 30.)["positive_control"] == registered["positive_control"]
+    for k in (3, 4):
+        gain = 8.
+        target = k - 1
+        preferred = dict(control="preferred", preferred=target)
+        equal = dict(control="equal")
+        blank = dict(control="background")
+        original = sized.expected_control_evidence(preferred, k, gain, legacy)
+        assert np.allclose(original[:, target] * gain, 50.24)
+        rates = sized.expected_control_evidence(preferred, k, gain, registered) * gain
+        assert np.array_equal(rates[:, target], np.full(30, 240.))
+        assert np.array_equal(rates[:, :target], np.full((30, target), 40.))
+        assert np.all(sized.expected_control_evidence(equal, k, gain, registered) * gain == 40.)
+        assert np.all(sized.expected_control_evidence(blank, k, gain, registered) == 0.)
+        goal = [dict(control="preferred", preferred=label) for label in range(k)]
+        gates = stage.native_gates(goal, {"choice": np.arange(k)}, k, registered)
+        assert gates["preferred"]["eligible"]
+        assert "240/40 Hz" in gates["preferred"]["interpretation"]
+
+
 def test_promoted_suffix_binds_each_device_command(tmp_path):
     files, root = {}, "wang_fit/native/sessions/session/7"
     parameters = {"probe": 1}

@@ -4,7 +4,7 @@ import hashlib
 import json
 
 from behavioral.research.roshan_native_protocol import (
-    ONSET_MS, RATE_WINDOW_MS, make_protocol, validate_protocol,
+    ONSET_MS, RATE_WINDOW_MS, at_threshold, validate_protocol,
 )
 from decision.readout import causal_rates, threshold_readout
 
@@ -143,13 +143,16 @@ def image_ids_for_phase(plan, phase):
 def physical_protocol_sha256(protocol):
     """Exclude only post-simulation threshold and decode fields from the trace key."""
     protocol = validate_protocol(protocol)
-    return digest(dict(schema=ACTIVITY_SCHEMA, stimulus_onset_ms=protocol["stimulus_onset_ms"],
-                       stimulus_duration_ms=protocol["stimulus_duration_ms"], rate_dose=protocol["rate_dose"],
-                       simulation_duration_ms=3000., dt_ms=.1))
+    physical = dict(schema=ACTIVITY_SCHEMA, stimulus_onset_ms=protocol["stimulus_onset_ms"],
+                    stimulus_duration_ms=protocol["stimulus_duration_ms"], rate_dose=protocol["rate_dose"],
+                    simulation_duration_ms=3000., dt_ms=.1)
+    if "positive_control" in protocol:
+        physical["positive_control"] = protocol["positive_control"]
+    return digest(physical)
 
 
 def activity_identity(parameters, geometry, protocol, phase_manifest_sha256):
-    _require(valid_sha256(phase_manifest_sha256), " A compact phase plan digest is required")
+    _require(valid_sha256(phase_manifest_sha256), "A compact phase plan digest is required")
     return digest(dict(parameters=parameters, geometry_sha256=geometry["geometry_sha256"],
                        physical_protocol_sha256=physical_protocol_sha256(protocol),
                        phase_manifest_sha256=phase_manifest_sha256))
@@ -157,8 +160,7 @@ def activity_identity(parameters, geometry, protocol, phase_manifest_sha256):
 
 def threshold_protocols(protocol, thresholds_hz):
     protocol = validate_protocol(protocol)
-    choices = [make_protocol(threshold_hz=threshold, rate_dose=protocol["rate_dose"])
-               for threshold in thresholds_hz]
+    choices = [at_threshold(protocol, threshold) for threshold in thresholds_hz]
     _require(choices and len(set(q["threshold_hz"] for q in choices)) == len(choices),
              "Require distinct registered thresholds for the exact trace")
     return {str(q["threshold_hz"]): q for q in choices}

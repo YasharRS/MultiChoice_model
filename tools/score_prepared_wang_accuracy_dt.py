@@ -5,7 +5,7 @@ from pathlib import Path
 from zipfile import ZipFile
 import json
 
-from behavioral.research.roshan_native_protocol import make_protocol
+from behavioral.research.roshan_native_protocol import at_threshold
 from tools import fit_postlock_wang_confidence as confidence
 from tools import score_wang_accuracy_dt as scorer
 from tools.final_wang_kaggle_gpu import coverage, native_tags, trial_identity
@@ -20,7 +20,7 @@ R10 = tuple(range(10))
 
 def training_bank(reference, registration, task, base, streams):
     bank = checked(reference)
-    protocol = make_protocol(threshold_hz=bank["threshold_hz"], rate_dose=base["native_protocol"]["rate_dose"])
+    protocol = at_threshold(base["native_protocol"], bank["threshold_hz"])
     parameters = circuit(bank["parameters"]).to_dict()
     require(bank["schema"] == BANK_SCHEMA and bank["status"] == "independently_verified_native_bank"
             and bank["task"] == task and bank["registration"] == registration

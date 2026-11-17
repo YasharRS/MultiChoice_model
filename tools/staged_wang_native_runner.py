@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from behavioral.research.control_eligibility import preferred_response
+from behavioral.research.roshan_native_protocol import positive_control_name
 from behavioral.research.final_wang_native import BOUNDS, load_archive, require
 from behavioral.research.wang_accuracy_dt_stage import (
     activity_identity, decode_thresholds, image_ids_for_phase, phase_batches, threshold_protocols,
@@ -86,7 +87,8 @@ class StagedNativeRunner(NativeRunner):
             active = {}
             for key, row in readouts.items():
                 crossings = int((~background[key]["timeout"]).sum())
-                favoured = preferred_response(controls[1]["items"], preferred[key]["choice"], cfg.n_choices)
+                favoured = preferred_response(controls[1]["items"], preferred[key]["choice"], cfg.n_choices,
+                                               stimulus_label=positive_control_name(self.protocol))
                 eligible = crossings <= 1 and favoured["eligible"]
                 row["controls"][str(repeat)] = dict(background_crossings=crossings, preferred=favoured, eligible=eligible)
                 row["native_controls_eligible"] = row["native_controls_eligible"] and eligible

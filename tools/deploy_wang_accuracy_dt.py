@@ -26,6 +26,7 @@ CUSTODY_ROOT = ROOT.parent / "work/continuous_wang_20261116_v50/sized_wang_hoste
 NATIVE_FILES = (
     "decision/config.py", "decision/synaptic_precision_graph.py", "decision/sized_kinetic_validation.py",
     "behavioral/research/roshan_native_protocol.py", "behavioral/research/wang_accuracy_dt_stage.py",
+    "behavioral/research/control_eligibility.py",
     "tools/final_wang_kaggle_gpu.py", "tools/staged_wang_native_runner.py", "tools/accuracy_dt_wang_hosted_entry.py",
     "tools/wang_staged_cache.py",
 )

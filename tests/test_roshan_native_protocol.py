@@ -85,3 +85,39 @@ def test_short_protocol_cannot_reuse_legacy_or_different_threshold_proofs():
         native.protocol_for_job({"native_protocol": selected}, None)
     with pytest.raises(ValueError, match="registered hash"):
         native.protocol_for_job({"native_protocol": dict(selected, threshold_hz=30.)}, geometry)
+
+
+@pytest.mark.parametrize("k", [3, 4])
+def test_bounded_strong_preferred_probe_preserves_other_physical_inputs(k):
+    from behavioral.research.intrinsic_plan import control_evidence
+    from behavioral.research.wang_accuracy_dt_stage import physical_protocol_sha256, threshold_protocols
+
+    default = protocol.make_protocol()
+    selected = protocol.make_protocol(positive_control=protocol.DIRECT_PREFERRED_CONTROL)
+    gain = 7.25
+    cfg = short_config(k)
+    assert "positive_control" not in default
+    assert protocol.positive_control_name(default) == "40 Hz"
+    assert protocol.positive_control_name(selected) == "240/40 Hz"
+    assert physical_protocol_sha256(selected) != physical_protocol_sha256(default)
+    logical = protocol.at_threshold(selected, 22.5)
+    assert logical == threshold_protocols(selected, (22.5,))["22.5"]
+    assert logical["protocol_sha256"] != selected["protocol_sha256"]
+    assert physical_protocol_sha256(selected) == physical_protocol_sha256(logical)
+    probe_item = dict(control="preferred", preferred=k-1)
+    new = protocol.control_evidence_for_protocol(probe_item, k, gain, selected)
+    baseline = protocol.control_evidence_for_protocol(probe_item, k, gain, default)
+    np.testing.assert_array_equal(baseline, control_evidence(probe_item, k, gain))
+    schedule = protocol.stimulus_schedule(np.stack([new, new]), gain, cfg, selected, control=True)
+    np.testing.assert_allclose(schedule[500:5500, :, :-1], 40., rtol=1e-15)
+    np.testing.assert_allclose(schedule[500:5500, :, -1], 240., rtol=1e-15)
+    assert not schedule[:500].any() and not schedule[5500:].any()
+    for kind in ("background", "equal"):
+        item = dict(control=kind)
+        np.testing.assert_array_equal(protocol.control_evidence_for_protocol(item, k, gain, selected),
+                                      control_evidence(item, k, gain))
+    image = np.ones((2, 30, k))
+    np.testing.assert_array_equal(protocol.stimulus_schedule(image, gain, cfg, selected),
+                                  protocol.stimulus_schedule(image, gain, cfg, default))
+    with pytest.raises(ValueError, match="Unregistered native positive control"):
+        protocol.make_protocol(positive_control="unsupported-positive-control")

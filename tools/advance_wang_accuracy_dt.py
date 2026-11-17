@@ -9,11 +9,12 @@ import json
 from statistics import pstdev
 
 from behavioral.research import pooled_protocol
-from behavioral.research.roshan_native_protocol import make_protocol
+from behavioral.research.roshan_native_protocol import at_threshold
 from behavioral.research.wang_accuracy_dt_stage import (
     activity_identity, compact_plan, image_ids_for_phase, phase_batches, verify_compact_plan,
 )
 from tools import plan_wang_accuracy_dt_search as search, score_wang_accuracy_dt as scoring
+from tools.wang_accuracy_dt_gap_monitor import summarize_review
 from tools.propose_final_wang_fit import INITIAL, bind, checked, circuit, require, save
 
 
@@ -105,7 +106,7 @@ def append_reviews(reviews, registration, task, base, plan_pin, plan):
             seed_ids = bank["repeat_ids"]
             phase = bank["phase"]
             threshold = bank["threshold_hz"]
-            logical = make_protocol(threshold_hz=threshold, rate_dose=base["native_protocol"]["rate_dose"])
+            logical = at_threshold(base["native_protocol"], threshold)
             identity = activity_identity(params, base["geometry"], logical, plan["phase_manifest_sha256"])
             require(bank["schema"] == search.BANK_SCHEMA and bank["task"] == task
                     and bank["registration"] == registration and seed_ids in (R1, R3, R10)
@@ -367,6 +368,16 @@ def advance(preflight, deployment, reviews, output, *, pending=(), count=2, past
             return done("await_reference_R1")
         return done("measure_reference_R1", phase="train_full",
                     trials=[trial("center", center, R1)])
+    gap_monitoring = []
+    for previous_review in reviews:
+        try:
+            previous_review = Path(previous_review)
+            gap_monitoring.append(summarize_review(bind(preflight), bind(previous_review),
+                previous_review.parent / "train_native_confidence_signal.json"))
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            gap_monitoring.append(dict(review=bind(previous_review), status="monitor_unavailable", reason=str(error)))
+    meta["confidence_signal_monitoring"] = gap_monitoring
+
     if not reference[1]["native_controls_eligible"]:
         return done("review_failed_reference_native_controls", reference=reference[0],
                     observed_controls=reference[1]["controls"],

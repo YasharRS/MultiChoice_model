@@ -17,24 +17,59 @@ DURATION_MS = 500.
 RATE_WINDOW_MS = 50.
 LEGACY_DURATION_MS = 1000.
 DOSE_POLICIES = ("keep_rate", "preserve_expected_events")
+DIRECT_PREFERRED_CONTROL = "preferred_240_hz_rivals_40_hz"
 
 
-def make_protocol(*, threshold_hz=25., rate_dose="preserve_expected_events"):
+def make_protocol(*, threshold_hz=25., rate_dose="preserve_expected_events", positive_control=None):
     if (isinstance(threshold_hz, bool) or not isinstance(threshold_hz, Real)
             or not math.isfinite(threshold_hz) or threshold_hz <= 0. or rate_dose not in DOSE_POLICIES):
         raise ValueError("Expected a finite positive first-crossing threshold and registered dose policy")
     body = dict(schema=SCHEMA, stimulus_onset_ms=ONSET_MS, stimulus_duration_ms=DURATION_MS,
                 rate_window_ms=RATE_WINDOW_MS, decision_rule="first_strict_threshold_crossing",
                 threshold_hz=float(threshold_hz), rate_dose=rate_dose)
+    if positive_control is not None:
+        if positive_control != DIRECT_PREFERRED_CONTROL:
+            raise ValueError("Unregistered native positive control")
+        body["positive_control"] = positive_control
     digest = hashlib.sha256(json.dumps(body, sort_keys=True, allow_nan=False).encode()).hexdigest()
     return dict(body, protocol_sha256=digest)
 
 
 def validate_protocol(protocol):
     if (not isinstance(protocol, dict) or "threshold_hz" not in protocol or "rate_dose" not in protocol
-            or protocol != make_protocol(threshold_hz=protocol["threshold_hz"], rate_dose=protocol["rate_dose"])):
+            or protocol != make_protocol(threshold_hz=protocol["threshold_hz"], rate_dose=protocol["rate_dose"],
+                                         positive_control=protocol.get("positive_control"))):
         raise ValueError("Native protocol settings do not match their registered hash")
     return protocol
+
+
+def at_threshold(protocol, threshold_hz):
+    """Change only the post-simulation threshold while retaining the physical probe."""
+    protocol = validate_protocol(protocol)
+    return make_protocol(threshold_hz=threshold_hz, rate_dose=protocol["rate_dose"],
+                         positive_control=protocol.get("positive_control"))
+
+
+def positive_control_name(protocol):
+    """Display label for the registered preferred sensory test."""
+    protocol = validate_protocol(protocol)
+    return "240/40 Hz" if protocol.get("positive_control") == DIRECT_PREFERRED_CONTROL else "40 Hz"
+
+
+def control_evidence_for_protocol(item, k, gain_hz, protocol):
+    """Apply the explicitly registered preferred probe only to preferred controls."""
+    from behavioral.research.intrinsic_plan import control_evidence
+
+    protocol = validate_protocol(protocol)
+    if item["control"] != "preferred" or protocol.get("positive_control") != DIRECT_PREFERRED_CONTROL:
+        return control_evidence(item, k, gain_hz)
+    preferred = item["preferred"]
+    if (type(preferred) is not int or preferred not in range(k)
+            or not math.isfinite(gain_hz) or gain_hz <= 0.):
+        raise ValueError("The preferred pool and sensory gain must be physically valid")
+    rates = np.full(k, 40.0)
+    rates[preferred] = 240.0
+    return np.broadcast_to(rates/gain_hz, (30, k)).copy()
 
 
 def bin_ticks(dt_ms, duration_ms):

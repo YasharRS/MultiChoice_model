@@ -143,10 +143,11 @@ def complete_inventory(inventory_path, archive_root, remote):
     return archive, pin
 
 
-def native_gates(items, chosen, n_choices):
+def native_gates(items, chosen, n_choices, protocol):
     if items[0]["control"] == "background":
         return dict(background_crossings=int(np.count_nonzero(~chosen["timeout"])))
-    return dict(preferred=preferred_response(items, chosen["choice"], n_choices))
+    return dict(preferred=preferred_response(items, chosen["choice"], n_choices,
+                                              stimulus_label=timing.positive_control_name(protocol)))
 
 
 def decode_thresholds(values, cfg, protocols):
@@ -196,7 +197,7 @@ def measured_batches(archive, approved, folder, mode, batches, parameters, cfg, 
         stem = f"{folder}/{name}"
         def retain(values):
             for threshold, chosen in decode_thresholds(values, cfg, protocols).items():
-                result = (native_gates(items, chosen, cfg.n_choices) if mode == "control" else
+                result = (native_gates(items, chosen, cfg.n_choices, protocols[threshold]) if mode == "control" else
                           [dict(gpu.endpoint(item, chosen, slot, cfg.seed), **tags[threshold])
                            for slot, item in enumerate(items)])
                 results[threshold].append(result)
@@ -213,8 +214,7 @@ def verify_trial(archive, approvals, parameters, repeats, phase, thresholds, job
     geometry, physical = job["geometry"], job["native_protocol"]
     task = geometry["task"]
     physical_id = scan_identity(plan, parameters, job)
-    protocols = {threshold: timing.make_protocol(threshold_hz=threshold, rate_dose=physical["rate_dose"])
-                 for threshold in thresholds}
+    protocols = {threshold: timing.at_threshold(physical, threshold) for threshold in thresholds}
     arms = {threshold: dict(controls=[], outputs=[], streams={}, coverage=[]) for threshold in protocols}
     for repeat in repeats:
         record = plan["repeats"][repeat]
@@ -361,7 +361,7 @@ def review(preflight, task, archive_root, requests, output, *, inventory_path):
         thresholds = trial.get("thresholds_hz", [trial.get("threshold_hz", physical["threshold_hz"])])
         key = (json.dumps(parameters, sort_keys=True), phase, repeats)
         for threshold in thresholds:
-            protocol = timing.make_protocol(threshold_hz=threshold, rate_dose=physical["rate_dose"])
+            protocol = timing.at_threshold(physical, threshold)
             value = protocol["threshold_hz"]
             require(value not in expected[key], "Duplicate native evaluation identity")
             expected[key][value] = trial.get("id")

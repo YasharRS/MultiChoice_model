@@ -95,7 +95,7 @@ def aggregate_training(task, human_rows, spec, fold, split, registration_sha256)
                 contains_individual_or_image_level_human_outcomes=False)
 
 
-def prepare(handoff_path, output):
+def prepare(handoff_path, output, *, positive_control=None, superseded_preflight=None):
     handoff_ref = bind(handoff_path)
     handoff = checked(handoff_ref)
     require(handoff["schema"] == "sized_wang_full_fit_handoff_v1", "Use the previously prepared sized inputs")
@@ -105,6 +105,11 @@ def prepare(handoff_path, output):
     protocol_ref = pooled["protocol"]
     original_protocol = checked(protocol_ref)
     human_by_task = preserved.trials(pooled["trials"])
+    prior = None
+    if superseded_preflight is not None:
+        prior = bind(superseded_preflight)
+        prior_record = checked(prior)
+        require(prior_record["schema"] == SCHEMA, "Control revision requires the previous prepared study")
     contexts = {}
     for task, size in TASKS.items():
         capsule, job, plan, sensory = frozen_inputs(handoff_ref, task)
@@ -117,7 +122,13 @@ def prepare(handoff_path, output):
         geometry = dict(schema="sized_wang_native_geometry_v1", task=task, total_neurons=size,
                         center=SynapticCircuit().to_dict())
         geometry["geometry_sha256"] = digest(geometry)
-        native_protocol = make_protocol(threshold_hz=25.0, rate_dose="preserve_expected_events")
+        native_protocol = make_protocol(threshold_hz=25.0, rate_dose="preserve_expected_events",
+                                        positive_control=positive_control)
+        if prior is not None:
+            older = checked(checked(prior)["registration"])["tasks"][task]
+            require(older["split"] == split and older["geometry"] == geometry and older["capsule"] == capsule
+                    and native_protocol["rate_dose"] == older["native_protocol"]["rate_dose"],
+                    "A positive-control revision cannot change the existing task or presented image stream")
         job.update(geometry=geometry, native_protocol=native_protocol)
         require(native_geometry(job, task) == geometry, "Prepared geometry is not supported by the native runner")
         contexts[task] = (spec, fold, rows, job, dict(
@@ -132,6 +143,7 @@ def prepare(handoff_path, output):
         DT_calibration="one empirical additive offset from the fresh reference on TRAIN only",
         confidence_in_cost=False, confidence_selection="inner source TRAIN validation after circuit and threshold lock",
         held_scope="original source_0 holdout reused in an adaptive historical project",
+        superseded_preflight=prior, control_revision=positive_control,
         tasks={task: values[-1] for task, values in contexts.items()}))
 
     files = {}
@@ -152,4 +164,6 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--handoff", dest="handoff_path", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--positive-control", choices=("preferred_240_hz_rivals_40_hz",))
+    parser.add_argument("--superseded-preflight", type=Path)
     print(prepare(**vars(parser.parse_args())))

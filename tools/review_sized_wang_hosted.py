@@ -192,6 +192,19 @@ def expected_variables(cfg, parameters):
     return values
 
 
+def expected_control_evidence(item, n_choices, gain, protocol):
+    """Rebuild the registered preferred stimulus independently of the GPU worker."""
+    if (protocol is None or gpu.short_stimulus().positive_control_name(protocol) == "40 Hz"
+            or item["control"] != "preferred"):
+        return control_evidence(item, n_choices, gain)
+    require(gpu.short_stimulus().positive_control_name(protocol) == "240/40 Hz"
+            and type(item["preferred"]) is int and item["preferred"] in range(n_choices),
+            "Unknown registered positive control or preferred population")
+    rates = np.full(n_choices, 40.)
+    rates[item["preferred"]] = 240.
+    return np.broadcast_to(rates / gain, (30, n_choices)).copy()
+
+
 def audit_batch(archive, folder, mode, items, parameters, cfg, job, evidence, gain, slots=None, *, raw_output=None):
     files = archive.verified
     geometry = job["geometry"]
@@ -217,7 +230,7 @@ def audit_batch(archive, folder, mode, items, parameters, cfg, job, evidence, ga
     requested = np.zeros((cfg.batch_size, 30, cfg.n_choices), dtype=np.float64)
     for slot in slots:
         item = items[slot]
-        requested[slot] = (control_evidence(item, cfg.n_choices, gain) if mode == "control"
+        requested[slot] = (expected_control_evidence(item, cfg.n_choices, gain, protocol) if mode == "control"
                            else evidence[item["index"]])
     require(float(values["gain_hz"]) == gain and np.array_equal(values["input_evidence"], requested),
             "Raw timed sensory evidence changed")
@@ -252,9 +265,10 @@ def audit_batch(archive, folder, mode, items, parameters, cfg, job, evidence, ga
         require(archive.files[name]["sha256"] == proof["raster_sha256"], "Sized replay raster changed")
         return proof, dict(values, **load_archive(files[name]))
     if mode == "control":
+        stimulus_label = gpu.short_stimulus().positive_control_name(protocol) if protocol is not None else "40 Hz"
         result = (dict(background_crossings=int(np.count_nonzero(~chosen["timeout"])))
                   if items[0]["control"] == "background" else
-                  dict(preferred=preferred_response(items, chosen["choice"], cfg.n_choices)))
+                  dict(preferred=preferred_response(items, chosen["choice"], cfg.n_choices, stimulus_label=stimulus_label)))
         require(result == proof["gate"], "Native control gate was inaccurately reported")
         return proof, result
     rows = [dict(gpu.endpoint(item, chosen, slot, cfg.seed), **tags) for slot, item in enumerate(items)]

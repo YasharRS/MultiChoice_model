@@ -67,5 +67,76 @@
       "path": "../work/wa_dt500_02/w0-wang500-train-full-8d6960635289/submission_reconciled_absent.json",
       "sha256": "312d753fbd56452d467ba5653de54fb42017c9b378af5becd52ca6ea7b085edf"
     }
-  ]
+  ],
+  "reference_control_revision": {
+    "status": "exact_private_corrective_references_running",
+    "recorded_at": "2026-11-17T11:04:42.018616+00:00",
+    "prior_outcome": {
+      "native_controls_eligible": false,
+      "preferred_unique_counts": {
+        "3class": [
+          0,
+          15
+        ],
+        "4class": [
+          1,
+          16
+        ]
+      },
+      "actual_image_anchor_unique_at_25_hz": {
+        "3class": [
+          20,
+          20
+        ],
+        "4class": [
+          20,
+          20
+        ]
+      },
+      "behavioral_score": null
+    },
+    "independent_diagnosis": {
+      "path": "../work/wa_dt500_03/reference_control_diagnosis_01.json",
+      "sha256": "731cc801f36c11b472cee151f5741747e970f20e86af6442af4c4f88c1079cfa"
+    },
+    "prepared": {
+      "path": "../work/wa_dt500_pos_probe_01/preflight.json",
+      "sha256": "dd12521cb7b5e1b228a067a0a136a401ca032d7ca911372ae428c80955fd51e5"
+    },
+    "preferred_probe_rates_hz": {
+      "preferred": 240,
+      "each_rival": 40
+    },
+    "blank_equal_unchanged": true,
+    "actual_image_schedule_unchanged": true,
+    "circuit_geometry_parameters_unchanged": true,
+    "thresholds_unchanged": true,
+    "fitting_cost_and_guard_unchanged": true,
+    "held_human_outcomes_read": false,
+    "submitted_versions": {
+      "3class": {
+        "ref": "hmohammadi03/t11-wang500-train-full-e6fd14f1dd16",
+        "exact_version": 1,
+        "source_fingerprint": "897211c233574685da8e725f91e0a06cdcd8d8813371279a8dc5e3d4376e4f4f",
+        "receipt": {
+          "path": "../work/wa_dt500_04/t11-wang500-train-full-e6fd14f1dd16/deployment.json",
+          "sha256": "14e9b616d36e5fec883fbffe2babaf6aacc1201b5490df77dd6dd106ef6f218b"
+        }
+      },
+      "4class": {
+        "ref": "hmohammadi03/w0-wang500-train-full-66bb0afc9bc1",
+        "exact_version": 1,
+        "source_fingerprint": "552cd8abba8483c094b4d0b4b6604c60974ff5451be992755c2fded7981be906",
+        "receipt": {
+          "path": "../work/wa_dt500_04/w0-wang500-train-full-66bb0afc9bc1/deployment.json",
+          "sha256": "b2c6c158764803cf1a8c80b1866f0fe5b0be30fc88c852815d03d41c11c8a029"
+        }
+      }
+    },
+    "runtime": {
+      "watch": "../work/wa_dt500_04/reference_controller.json",
+      "fitting": "../work/wa_dt500_04/fit_controller.json"
+    },
+    "no_legacy_behavior_scores_used": true
+  }
 }

@@ -295,8 +295,11 @@ def worker(config_path):
         evidence = np.zeros((20, 30, cfg.n_choices), dtype=np.float64)
         for slot in selected_slots:
             item = values[slot]
-            evidence[slot] = (control_evidence(item, cfg.n_choices, capsule.gain)
-                              if mode == "control" else capsule.evidence[item["index"]])
+            if mode == "control":
+                evidence[slot] = (control_evidence(item, cfg.n_choices, capsule.gain) if protocol is None else
+                                  short_stimulus().control_evidence_for_protocol(item, cfg.n_choices, capsule.gain, protocol))
+            else:
+                evidence[slot] = capsule.evidence[item["index"]]
         if protocol is None:
             schedule = construct_schedule(evidence, capsule.gain, offset_ms=1050.)
             require(not schedule[:500].any() and not schedule[10500:].any()
@@ -345,7 +348,9 @@ def worker(config_path):
         elif mode == "control":
             proof["gate"] = (dict(background_crossings=int(np.count_nonzero(~selected["timeout"])))
                              if values[0]["control"] == "background" else
-                             dict(preferred=preferred_response(values, selected["choice"], cfg.n_choices)))
+                             dict(preferred=preferred_response(values, selected["choice"], cfg.n_choices,
+                                  stimulus_label=("40 Hz" if protocol is None else
+                                                  short_stimulus().positive_control_name(protocol)))))
         write(complete, proof)
         return proof
 
