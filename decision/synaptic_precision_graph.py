@@ -52,14 +52,16 @@ def build_synaptic_graph(config, backend="numpy", stimulus_rates_hz=None, replay
     local_e = np.arange(n_e) % ne
     trial_e, trial_i = np.arange(n_e) // ne, np.arange(n_i) // ni
     pool_e = np.minimum(local_e // p, k)
+    excitatory_source_scale = 1600 / ne
+    inhibitory_source_scale = 400 / ni
     namespace = dict(VrevE=0 * br.mV, VrevI=-70 * br.mV, Vl=-70 * br.mV,
                      Vt=-50 * br.mV, Vr=-55 * br.mV,
                      tau_AMPA=2 * br.ms, tau_GABA=5 * br.ms,
                      tau_NMDA_decay=100 * br.ms, tau_NMDA_rise=2 * br.ms,
                      alpha_NMDA=0.5 * br.kHz, wp=parameters.w_plus, wm=parameters.w_minus,
-                     ae=0.05 / 25, ai=0.04 / 20,
-                     gie=1.3 / 25, gii=1.0 / 20,
-                     nme=0.165 / 25, nmi=0.13 / 20,
+                     ae=0.05 / 25 * excitatory_source_scale, ai=0.04 / 20 * excitatory_source_scale,
+                     gie=1.3 / 25 * inhibitory_source_scale, gii=1.0 / 20 * inhibitory_source_scale,
+                     nme=0.165 / 25 * excitatory_source_scale, nmi=0.13 / 20 * excitatory_source_scale,
                      stim_on=c.stim_on_ms * br.ms, stim_off=c.stim_off_ms * br.ms)
     common = '''
     dV/dt = (-gea*(V-VrevE) - gen*(V-VrevE)/(1+exp(-V/mV*0.062)/3.57) - gi*(V-VrevI) - (V-Vl))/tau : volt

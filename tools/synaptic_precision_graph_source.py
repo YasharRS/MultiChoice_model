@@ -4,6 +4,14 @@ from pathlib import Path
 
 EDITS=(
     ('def build_nmda_graph(', 'def build_synaptic_graph('),
+    ('    pool_e = np.minimum(local_e // p, k)\n',
+     '    pool_e = np.minimum(local_e // p, k)\n    excitatory_source_scale = 1600 / ne\n    inhibitory_source_scale = 400 / ni\n'),
+    ('                     ae=0.05 / 25, ai=0.04 / 20,\n'
+     '                     gie=1.3 / 25, gii=1.0 / 20,\n'
+     '                     nme=0.165 / 25, nmi=0.13 / 20,\n',
+     '                     ae=0.05 / 25 * excitatory_source_scale, ai=0.04 / 20 * excitatory_source_scale,\n'
+     '                     gie=1.3 / 25 * inhibitory_source_scale, gii=1.0 / 20 * inhibitory_source_scale,\n'
+     '                     nme=0.165 / 25 * excitatory_source_scale, nmi=0.13 / 20 * excitatory_source_scale,\n'),
     ('dgea/dt = -gea/tau_AMPA : 1', 'dgea/dt = -gea/fit_tau_ampa : 1'),
     ('dgi/dt = -gi/tau_GABA : 1', 'dgi/dt = -gi/fit_tau_gaba : 1'),
     ('    fit_nmda_conductance : 1 (constant)\n',

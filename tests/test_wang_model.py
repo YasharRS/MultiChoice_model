@@ -1,6 +1,7 @@
 """Protocol and small real-network checks, without long experiments or GPU jobs."""
 
 import importlib.util
+from dataclasses import asdict, replace
 import numpy as np
 import pytest
 from decision.config import WangConfig
@@ -15,9 +16,26 @@ def test_full_size_and_source_weight_rule(k, nonselective):
     assert c.to_dict()["refractory_voltage"].startswith("integrates")
 
 
+@pytest.mark.parametrize("k,total,expected", [(3, 3000, (2400, 600, 360, 1320)), (4, 4000, (3200, 800, 480, 1280))])
+def test_enlarged_config_preserves_legacy_digests_and_has_distinct_geometry(k, total, expected):
+    base = WangConfig(k)
+    enlarged = WangConfig(k, total_neurons=total)
+    legacy_fields = dict(n_choices=k, batch_size=20, dt_ms=.1, duration_ms=3000.,
+                         stim_on_ms=50., stim_off_ms=2000., seed=1729)
+    assert asdict(base) == legacy_fields and "total_neurons" not in base.to_dict()
+    assert hash(base) == hash(tuple(legacy_fields.values()))
+    assert (enlarged.n_e, enlarged.n_i, enlarged.pool_size, enlarged.n_nonselective) == expected
+    assert enlarged.to_dict()["total_neurons"] == total
+    assert enlarged.w_minus == base.w_minus
+    assert enlarged != base and len({base, enlarged}) == 2
+    assert replace(enlarged, batch_size=2).total_neurons == total
+
+
 @pytest.mark.parametrize("kwargs", [{"n_choices":1},{"n_choices":3,"batch_size":0},
     {"n_choices":3,"dt_ms":.3},{"n_choices":3,"seed":-1},
-    {"n_choices":3,"duration_ms":float("nan")},{"n_choices":3,"dt_ms":.5}])
+    {"n_choices":3,"duration_ms":float("nan")},{"n_choices":3,"dt_ms":.5},
+    {"n_choices":2,"total_neurons":3000},{"n_choices":3,"total_neurons":4000},
+    {"n_choices":4,"total_neurons":3000},{"n_choices":3,"total_neurons":3000.0}])
 def test_invalid_config_rejected(kwargs):
     with pytest.raises(ValueError):
         WangConfig(**kwargs)

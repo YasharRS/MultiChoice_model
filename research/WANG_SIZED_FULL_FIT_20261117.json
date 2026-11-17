@@ -1,0 +1,111 @@
+{
+  "schema": "Wang_sized_full_fit_preparation_20261117_v1",
+  "handoff": {
+    "path_relative_to_work": "continuous_wang_20261116_v50/sized_wang_full_fit_02/handoff.json",
+    "sha256": "ec9763b08cc411802623b47becb3f6b1d774eb5cb30df9da6e332a09cfd6ef39"
+  },
+  "tasks": {
+    "3class": {
+      "notebook": {
+        "path_relative_to_work": "continuous_wang_20261116_v50/sized_wang_full_fit_02/t11_Wang_3000_full_fit.ipynb",
+        "sha256": "a5353bbe3aa67a232d81b95d6f022bf54fb6e342bca987cd39e94a3bf557d3dc"
+      },
+      "dataset": "yasharrs/t11-wang-fit-v50-input",
+      "inputs_sha256": "ea1d9ea97b32b33866ea390dacff4f4c0f91a06eaf71982e968cae21e5836b7d",
+      "incarnation": "91fa3d39bd35d8dbbb350031dc2e16b8f6200e3ce0cc0a642b1b3de11f4219e2",
+      "origin": {
+        "saved_ref": "yasharrs/notebook24026023fc",
+        "saved_version": 3,
+        "selection": "minimum_v3_R3_cost_start_location",
+        "review_sha256": "3ec8a535372d4b647f701a6e85ee3be6e7b63f8b1ea401e247900f34bc743c91",
+        "prior_checkpoint_sha256": "81e6dd9a5ec4b345adaa9c86e75cf2868de76e156fe09ed89bbfb20aedd4c851"
+      },
+      "geometry": {
+        "n_choices": 3,
+        "batch_size": 20,
+        "dt_ms": 0.1,
+        "duration_ms": 3000.0,
+        "stim_on_ms": 50.0,
+        "stim_off_ms": 1050.0,
+        "seed": 2026110201,
+        "total_neurons": 3000,
+        "n_e": 2400,
+        "n_i": 600,
+        "pool_size": 360,
+        "n_nonselective": 1320,
+        "w_plus": 1.6,
+        "w_minus": 0.8941176470588235,
+        "recurrent_delay_ms": 0.5,
+        "external_delay_ms": 0.0,
+        "method": "euler",
+        "precision": "float64",
+        "refractory_voltage": "integrates as in supplied script"
+      },
+      "coverage": {
+        "images": 540,
+        "observations": 10800,
+        "native_R10_paths": 5400
+      },
+      "actual_local_cpu_validation": {
+        "path_relative_to_work": "continuous_wang_20261116_v50/sized_kinetic_cpu_03/3class/report.json",
+        "sha256": "53cf9dc8b843289e32a45cd861b07c83c94fafb4800ec3b264e7c8446c692b1b"
+      }
+    },
+    "4class": {
+      "notebook": {
+        "path_relative_to_work": "continuous_wang_20261116_v50/sized_wang_full_fit_02/W0_Wang_4000_full_fit.ipynb",
+        "sha256": "03ebcf2d2e414be63971a60d3f162fe4370b8a4ab5e616b19fc6edbf6ee51547"
+      },
+      "dataset": "yshahir/w0-wang-fit-v50-input2",
+      "inputs_sha256": "4cb272f465253c6ecc6d3bb7f6c6d269cb7aa165aa72f16ab895daff664892f3",
+      "incarnation": "4015b3de4b03b682299ee51967b3e7379d7afbdc0959a4a92d70b9e64b500156",
+      "origin": {
+        "saved_ref": "yshahir/notebook7535f4c07b",
+        "saved_version": 3,
+        "selection": "W0_frozen_reference_start_location",
+        "review_sha256": "aef20a6bc0971aa3af5674a3b394a648e5b333ba3c85256f624b562b66fabd02",
+        "prior_checkpoint_sha256": "0fe380bd0454ea88ff2dbbfcf0bc9244a1985043bfc8696c06ffff0fab299611"
+      },
+      "geometry": {
+        "n_choices": 4,
+        "batch_size": 20,
+        "dt_ms": 0.1,
+        "duration_ms": 3000.0,
+        "stim_on_ms": 50.0,
+        "stim_off_ms": 1050.0,
+        "seed": 2026110201,
+        "total_neurons": 4000,
+        "n_e": 3200,
+        "n_i": 800,
+        "pool_size": 480,
+        "n_nonselective": 1280,
+        "w_plus": 1.6,
+        "w_minus": 0.8941176470588235,
+        "recurrent_delay_ms": 0.5,
+        "external_delay_ms": 0.0,
+        "method": "euler",
+        "precision": "float64",
+        "refractory_voltage": "integrates as in supplied script"
+      },
+      "coverage": {
+        "images": 720,
+        "observations": 14400,
+        "native_R10_paths": 7200
+      },
+      "actual_local_cpu_validation": {
+        "path_relative_to_work": "continuous_wang_20261116_v50/sized_kinetic_cpu_03/4class/report.json",
+        "sha256": "d4e6d318726f0c8e4da10fca7151165f39666488c6f560cf0745d0408ea785f7"
+      }
+    }
+  },
+  "protocol": "Fresh same-size center R10 on all original images followed by native R1/R3/R10 constrained BoTorch where needed",
+  "cpu_smoke": "passes both sizes",
+  "local_test_suite": {
+    "passed": 47,
+    "win32_index_dtype_adapter_value_exact": true,
+    "legacy_win32_failures_reproduced_before_change": 3
+  },
+  "remote_cuda_checked": false,
+  "remote_submissions": 0,
+  "accepted_fits": 0
+}
