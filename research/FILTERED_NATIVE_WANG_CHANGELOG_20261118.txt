@@ -1,0 +1,69 @@
+2026-11-18 — Selected filtered native Wang fitting
+
+Scientific scope
+Registered a new active Goal for the selected DT3+C1 full-cohort reconstruction.
+Preserve all 540/720 presented noisy stimuli; use 10785/14324 retained choice/DT
+rows and endpoint-specific flags. The Roshan confidence image screen is not a
+choice/DT exclusion. Original raw data and historical failures remain untouched.
+
+Cost and clock
+The objective is max(accuracy_MAE/mAccuracy, DT_mean_MAE_s/mDT), equally weighted
+over class x noise cells. Confidence and RT are outside the objective. Rebuilt
+human targets exactly match the pinned selected datasets. One reference-only
+additive DT offset is frozen per task, slope1: .59814051609296s / .40484409904298024s.
+These offsets align empirical clocks; they are not physiological time estimates.
+No fitted probabilistic choice decoder or free DT regression enters this fit.
+
+Independently redecoded current native reference, R1
+K3: accuracy MAE .24127633477633476; DT MAE .04239913449067979s; J2.9627001465827645.
+K4: accuracy MAE .09216177531618708; DT MAE .04390485367709976s; J1.5014816763370222.
+Both fail the accuracy target. Existing calibrated green curves are not these
+native endpoints. All 524/241 archived files and 540/720 native endpoints verified;
+Windows extended-length paths resolved the apparent missing W0 files.
+
+First native block
+Only post-frozen, nonnegative evidence class strengths change. Existing t11
+contrast and clean-TRAIN q95 stay fixed. Positive multipliers exp(u) use
+u=(v,-sum(v)), allabs(u)<=.25. This preserves geometric mean strength, not each
+image's total current, and is not a pre-contrast Conv3 weight retraining claim.
+Zero replay then independent +.05 axes: 3 total K3 trials, 4 total K4 trials,
+each over the complete corpus with paired repeat0 seed/slots. The full sized
+3000/4000-neuron Euler/float64 circuits, 500ms input, 25Hz first crossing and all
+kinetic/CPU-CUDA/dual-device technical gates remain unchanged. Cache, activity
+and proof identities explicitly bind the class-strength vector.
+
+Adaptive local loop
+The collector releases endpoints only after complete exact-version backup,
+independent raw redecoding/transport/control checks and byte-exact zero replay.
+The local controller scores measured circuits, fits an independent-rank-checked
+local response, and emits bounded measured-next-step or paired R3 requests.
+Predicted costs are never recorded as actual results; failed predictions shrink
+the trust region; two nonimproving measured rounds trigger bottleneck review.
+An intrinsic block follows with selected input strengths fixed. No new fit
+acceptance or physiological optimum has been claimed.
+
+Execution and preservation
+Private exactv1 notebooks submitted after independent package review:
+hmohammadi03/t11-dt3-c1-class-72067b99dbb9
+barekati77/w0-dt3-c1-class-bb19c6e3ecc2
+Official source/privacy/T4 attestations saved; both RUNNING, no queue or duplicate.
+CUDA12.8.93 probes passed on both devices in both exact-version live logs.
+Initial samples show compilation with 0% GPU; main simulation/cost is not yet
+attested. Existing private source inputs were hash-read back; no raw humans or
+new input dataset uploaded. Display-only portal registration exposes both jobs.
+One bounded observer preserves published files before independent collection.
+First local observer launch failed before API access because a file invocation
+could not import its tools package. Failed source/log retained; module invocation
+fixed and regression tested; a fresh controller attempt started, no GPU retry.
+All prior computational charges are retained. New authoritative account wall
+cost stays pending until available; measured device intervals are separate.
+
+Storage and checks
+Lossless filesystem compression of two package-cache files freed134224384bytes;
+both complete SHA256 streams unchanged. No research payload was deleted.
+Joint output forecast160MiB plus512MiB reserve checked before submissions.
+98 focused tests passed; after correcting observer module invocation, the four
+monitor tests were rerun and passed. Independent evidence-boundary tests cover
+12 K3/K4 data/control/anchor cases; archived replay compatibility also checked.
+Large human/weight/activity payloads stay local/private with hashes. Only code,
+aggregate Goal/execution/provenance and this changelog enter Git.
