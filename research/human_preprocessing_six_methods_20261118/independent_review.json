@@ -1,0 +1,115 @@
+{
+  "schema": "independent_six_policy_preprocessing_review_v1",
+  "status": "passed",
+  "report_sha256": "39ac18e6f6ee65198839b92afab321264f6314d15b60843233261c159f7ec84e",
+  "producer_sha256": "759a1766baece98b5755ddd6b0075cda6465dc3c0d1eeb395445f220f0095efe",
+  "protocol_sha256": "01f1e60f385ebd7bcf8e59dcde408473c7aa2d2e4d0f0bd77c4a20847958861a",
+  "review_code_sha256": "a1555f61d8e069388c1856626dd9937e7c69d5dfc0dfeb7cb6a25b926fe4b930",
+  "source_sha256": "590c2c6d5cca779476997af94557e560766297ae6a45e1f734850b3336c6ef45",
+  "verified_unique_pins": 41,
+  "original_observations": 25200,
+  "producer_imported": false,
+  "all_six_method_mappings_verified": true,
+  "only_new_RT_subset_recomputed": true,
+  "new_RT_200_HH_draws_reproduced": true,
+  "old_bootstraps_or_native_paths_rerun": false,
+  "new_fits_or_simulation": false,
+  "maximum_absolute_differences": {
+    "RT_threshold": 0.0,
+    "method3_reuse": 0.0,
+    "method3_metric_reuse": 3.694822225952521e-13,
+    "RT_human_mean": 2.842170943040401e-14,
+    "RT_model_error": 3.552713678800501e-14,
+    "RT_HH_margin": 0.0,
+    "RT_HH_draw": 0.0
+  },
+  "tasks": {
+    "3class": {
+      "method_whole_trial_exclusions": {
+        "1": 0,
+        "2": 0,
+        "3": 15,
+        "4": 7,
+        "5": 0,
+        "6": 0
+      },
+      "invalid_choice": 0,
+      "invalid_C": 0,
+      "RT_retained_rows": 10793,
+      "RT_independent_metrics": {
+        "candidate": {
+          "choice_JSD": 0.029519520695290714,
+          "accuracy_MAE_pp": 10.778690735553482,
+          "DT_MAE_ms": 47.243358820465744,
+          "C_MAE_0_100": 11.449385161701725
+        },
+        "reference": {
+          "choice_JSD": 0.030645988178750645,
+          "accuracy_MAE_pp": 11.602323892519967,
+          "DT_MAE_ms": 46.17821950729812,
+          "C_MAE_0_100": 8.469557268075508
+        }
+      },
+      "RT_HH_margins": {
+        "choice_jsd": 0.00856536265493231,
+        "accuracy": 0.08129629629629627,
+        "DT": 0.1574256375492725,
+        "RT": 0.2429032222361416,
+        "C": 9.81357845691131
+      },
+      "separate_union_exclusions": 20,
+      "prior_methods_reused_exactly": true
+    },
+    "4class": {
+      "method_whole_trial_exclusions": {
+        "1": 0,
+        "2": 0,
+        "3": 76,
+        "4": 55,
+        "5": 0,
+        "6": 0
+      },
+      "invalid_choice": 0,
+      "invalid_C": 0,
+      "RT_retained_rows": 14345,
+      "RT_independent_metrics": {
+        "candidate": {
+          "choice_JSD": 0.054623278294700525,
+          "accuracy_MAE_pp": 8.869764168293576,
+          "DT_MAE_ms": 42.09601228999014,
+          "C_MAE_0_100": 5.8718695010101625
+        },
+        "reference": {
+          "choice_JSD": 0.053179385532964175,
+          "accuracy_MAE_pp": 9.425319723849132,
+          "DT_MAE_ms": 44.074548980886675,
+          "C_MAE_0_100": 5.222523956917476
+        }
+      },
+      "RT_HH_margins": {
+        "choice_jsd": 0.012783441404337799,
+        "accuracy": 0.06168993552913588,
+        "DT": 0.11466995548683255,
+        "RT": 0.1952520968459634,
+        "C": 9.741434118362985
+      },
+      "separate_union_exclusions": 111,
+      "prior_methods_reused_exactly": true
+    }
+  },
+  "findings": [
+    "All six policies start independently from raw observations.",
+    "Methods1,2,5,6 and separate OR-union control are exact copies of their previously sealed branches apart from identifying metadata.",
+    "Method3 is the exact prior DT-trigger whole-trial case:15/76 removals,with sealed margins and metrics reused.",
+    "Method4 independently removes only the7/55 RT-trigger trials from all endpoints;no DT-only or Roshan exclusions leak into it.",
+    "No invalid choice,C,timing or time-pair observations exist;methods2,5,6 therefore equal raw despite different policy definitions.",
+    "Wrong categorical choices and valid bounded confidence extremes are retained.",
+    "Native model curves and mappings stay fixed;new RT human subset is compared with sealed native aggregate curves and response matrices.",
+    "Native RT model prediction remains unavailable.",
+    "Conditional descriptive comparisons do not establish improved circuit parameters or accepted overall fit."
+  ],
+  "limitations": [
+    "Existing sealed Roshan/DT/raw bootstraps and native paths were reused rather than rerun.",
+    "This is a retrospective same-cohort sensitivity comparison."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "six_independent_preprocessing_policies_v1",
+  "definition": "User-confirmed six different methods,each applied independently to raw data for both tasks. Do not combine them or interpret three policies times two tasks as six methods.",
+  "retrospective": true,
+  "methods": {
+    "1": "Roshan-inspired highest22.5% across-human-variance noisy images excluded from C only;reuse sealed122/162 image masks and matching model-C support.",
+    "2": "Only invalid C masked for C endpoint;preserve legal extremes,wrong choices,disagreement and valid C from slow DT/RT trials.",
+    "3": "Remove whole trial if DT is invalid OR its already frozen upper log3IQR slow flag is true.",
+    "4": "Remove whole trial if RT is invalid OR its already frozen upper log3IQR slow flag is true.",
+    "5": "Remove whole trial if choice is missing,unrecorded,out of task response domain or originally invalid;wrong/uncommon valid choices are NOT numerical outliers.",
+    "6": "Remove whole trial if C is missing,nonfinite,outside0-100 or documented invalid;legal high/low C and wrong answers are not outliers."
+  },
+  "separate_control": "Previously sealed ORunion of all invalidity,identity/time-pair errors and DT/RT slow flags. Keep as supplemental control,not one of the six methods.",
+  "timing_rule": "Reuse existing separate DT and RT log(t)>Q3+3IQR thresholds within participant/task,pooling classes/noises,linear quantiles,no iterative or lower-tail trimming. Do not refit thresholds or select a cutoff using model residuals.",
+  "independence": "Each method starts from original25200rows,not from another cleaned method.",
+  "source_sha256": "590c2c6d5cca779476997af94557e560766297ae6a45e1f734850b3336c6ef45",
+  "models": "Same archived2000-neuron1000ms20Hz/50ms-dwell nativeR3 parameters/input/decisions and locked additiveDT/C mappings as previous comparison. No nativeRTprediction exists.",
+  "reuse": "Reuse raw,methods1/2/3/5/6 and unioncontrol summaries/margins when byte-pinned existing branch is exactly identical. Only RT-trigger whole-trial needs new retained-sample scoring and200HHdraws.",
+  "new_RT_margins": "Original common-source/independent-person200bootstrap draws,20people,36sources/class,seeds3003475188/3791137992. No new fitting or arbitrary budget reset.",
+  "charts": "Six numbered method cards for each task;accuracy,arithmeticDT andC,pooled over equal class/noise cells,with rawhuman and fixed-native comparisons. HumanRTchanges reported separately;modelRTerror unavailable. Point-estimate charts,not invented uncertainty.",
+  "privacy": "Preserve rawdata;compact private exclusion-ID receipts only. Publish code,aggregate results,plots,hashes;no humanrecords or participantthresholds.",
+  "interpretation": "Conceptually distinct policies can yield identical observed results. Do not manufacture separated curves. Cleaning-score changes are not newly improved circuit parameters or evidence of accepted fit."
+}
