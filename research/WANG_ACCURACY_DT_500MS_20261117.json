@@ -54,5 +54,51 @@
     "fresh reference and independent native verification",
     "live optimizer integration under this objective"
   ],
-  "remote_submissions": 0
+  "remote_submissions": 0,
+  "approved_protocol": {
+    "status": "approved_by_user_for_later_execution",
+    "comparison_to_roshan": {
+      "doi": "10.1016/j.neunet.2024.106318",
+      "paper_scope": "Two options, pooled category-wise accuracy and RT fit, 500 ms sensory input, first threshold crossing at 25 Hz in the main confidence experiment, followed by histogram mapping of the absolute two-pool rate difference.",
+      "project_scope": "Three and four options with separate circuit fits, equal-weight normalized accuracy and DT errors per class and noise, TRAIN-fixed additive DT offset, 25 Hz as initial threshold, time-compressed evidence at preserved expected input events, and post-lock confidence from the winner minus strongest rival.",
+      "validation_scope": "Original held image sources from the same cohort are evaluated once after lock. All noise variants of each image source stay together."
+    },
+    "repeat_policy": {
+      "screen": 1,
+      "verify_promising_or_near_boundary_candidates_with_paired_streams": 3,
+      "final_locked_identity_with_matched_reference_on_every_stimulus": 10
+    },
+    "acceptance": {
+      "apply_separately_to_each_task": true,
+      "training_derived_human_human_limits": {
+        "3class": {
+          "accuracy_MAE_proportion": 0.08929166666666662,
+          "mean_DT_MAE_seconds": 0.16051783287973342,
+          "source": "2b01a4bba38f01abf1da7aea66059a622933d24e7d1e780978eff9d4fdb4376a"
+        },
+        "4class": {
+          "accuracy_MAE_proportion": 0.07506249999999996,
+          "mean_DT_MAE_seconds": 0.14454913946823436,
+          "source": "b0aecf0ad27f10d673515b5d2edc3891780036e226a8f32b2df03012a3c0d0ca"
+        }
+      },
+      "must_pass_both_error_limits_individually": true,
+      "no_worsening_vs_matched_reference": [
+        "choice_distribution_error",
+        "accuracy_error",
+        "response_bias",
+        "tie_fraction",
+        "timeout_fraction"
+      ],
+      "cost_lower_than_no_image_control": true,
+      "final_evaluation": "Lock one circuit and threshold per task on TRAIN. Apply the frozen analysis once on the original held image sources at R10.",
+      "confidence": "Compare parametric and histogram mappings on grouped TRAIN after the decision lock. Report held confidence separately from circuit fit acceptance."
+    },
+    "search_stop": {
+      "on_success": "Complete discovery when a TRAIN candidate qualifies for final locked R10 verification.",
+      "without_success": "After two complete rounds without a gain that persists across matched repeats, stop discovery and report the best measured result and unmet acceptance criteria.",
+      "on_final_holdout_failure": "Report the failed criteria and the measured result. Keep the held outcomes out of tuning."
+    },
+    "execution_state": "awaiting_next_user_instruction"
+  }
 }
