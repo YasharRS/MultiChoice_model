@@ -276,6 +276,45 @@ def remote_preflight(doc):
     return dict(gpu_seconds_remaining=remaining, private_inputs=result)
 
 
+def attest_parent_sources(client, job, parents, attached):
+    from tools.deploy_sized_wang_hosted_resume import exact_kernel
+
+    require(len(attached) == len(parents) and len(set(attached)) == len(attached),
+            "The attached parent notebook set differs from the verified request")
+    verified = []
+    for parent in parents:
+        ref, version = parent["ref"], parent["version"]
+        pinned = fr"{re.escape(ref)}/(?:versions/)?v?{version}"
+        matches = [name for name in attached if name == ref or re.fullmatch(pinned, name)]
+        require(len(matches) == 1 and ref.split("/")[0] == job["account"]
+                and type(version) is int and version > 0,
+                "Expected one exact same-owner parent notebook attachment")
+        server_ref = matches[0]
+        proof = dict(ref=ref, version=version, server_ref=server_ref, resolution="explicit_version")
+        if server_ref == ref:
+            # Kaggle can normalize a requested versioned input to its bare slug.
+            # A bare alias is usable only while it resolves to the exact private
+            # completed version. The worker and reviewer also hash all cache files.
+            parent_job = dict(job, kernel_slug=ref)
+            latest = kaggle.get_existing(client, parent_job)
+            require(latest is not None and latest.metadata.is_private is True
+                    and latest.metadata.current_version_number == version,
+                    "An unversioned parent alias does not resolve to the exact private version")
+            kaggle.normalize_kernel_ref(latest.metadata.ref, ref)
+            exact, fingerprint = exact_kernel(client, ref, version)
+            require(exact.id == latest.metadata.id
+                    and fingerprint == kaggle.notebook_fingerprint(latest.blob.source),
+                    "Exact and unversioned parent source reads differ")
+            status = kaggle.status_request(client, parent_job, version)
+            require(status["status"] == "COMPLETE", "Parent cache source is not the exact completed run")
+            proof.update(resolution="current_exact_private_complete", source_fingerprint=fingerprint,
+                         checked_at=status["checked_at"])
+        verified.append(proof)
+    require(len({row["server_ref"] for row in verified}) == len(attached),
+            "Repeated parent notebook identity")
+    return verified
+
+
 def check_exact_source(client, doc, version):
     from tools.deploy_sized_wang_hosted_resume import exact_kernel
 
@@ -283,26 +322,23 @@ def check_exact_source(client, doc, version):
     metadata, fingerprint = exact_kernel(client, job["kernel_slug"], version)
     pin = re.escape(doc["dataset"]["ref"])
     attached = list(metadata.kernel_data_sources or ())
-    parent_pins = [f'{re.escape(p["ref"])}/(?:versions/)?v?{p["version"]}' for p in doc.get("parents", [])]
-    require(len(attached) == len(parent_pins)
-            and all(sum(bool(re.fullmatch(rule, name)) for name in attached) == 1 for rule in parent_pins),
-            "Official parent notebook attachments must pin exact verified versions")
     require(fingerprint == doc["source_fingerprint"]
             and len(metadata.dataset_data_sources) == 1
             and re.fullmatch(fr"{pin}(?:/(?:versions/)?1)?", metadata.dataset_data_sources[0])
             and not metadata.competition_data_sources
             and not metadata.model_data_sources,
             "Official metadata does not match the submitted source or private inputs")
+    parent_sources = attest_parent_sources(client, job, doc.get("parents", []), attached)
     return dict(ref=job["kernel_slug"], version_number=version, source_fingerprint=fingerprint,
-                is_private=metadata.is_private, machine_shape=metadata.machine_shape)
+                is_private=metadata.is_private, machine_shape=metadata.machine_shape, parent_sources=parent_sources)
 
 
 def check_exact(doc, state):
     job = doc["job"]
     require(state["version_number"] == 1, "A fresh request must be served at version 1")
     with kaggle.account_client(job, timeout=(10, 30)) as client:
-        check_exact_source(client, doc, 1)
-        return kaggle.status_request(client, job, 1)
+        proof = check_exact_source(client, doc, 1)
+        return dict(kaggle.status_request(client, job, 1), parent_sources=proof["parent_sources"])
 
 
 def adopt(deploy, version, output):

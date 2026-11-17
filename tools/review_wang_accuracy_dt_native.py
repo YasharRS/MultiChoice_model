@@ -243,11 +243,8 @@ def verify_trial(archive, approvals, parameters, repeats, phase, thresholds, job
     return physical_id, protocols, arms
 
 
-def verify_kinetic_sources(sealed):
+def verified_uploaded_overlay(sealed):
     """Use the exact submitted code bytes, independent of checkout line endings."""
-    if sealed is None:
-        root = Path(__file__).resolve().parents[1]
-        return {filename: (root / filename).read_bytes() for filename in KINETIC_SOURCES}
     notebook = checked(sealed["notebook"])
     code = [cell["source"] for cell in notebook["cells"] if cell["cell_type"] == "code"]
     require(len(code) == 1, "Expected one attested hosted native source cell")
@@ -273,7 +270,37 @@ def verify_kinetic_sources(sealed):
             and hashes["paired_plan.json"] == sealed["plan"]["sha256"]
             and hashes["accuracy_dt_native_request.json"] == sealed["request_content_sha256"],
             "The mounted physical notebook source or compact plan differs from the exact deployment")
+    return overlay
+
+
+def verified_kinetic_sources(overlay):
+    if overlay is None:
+        root = Path(__file__).resolve().parents[1]
+        return {name: (root / name).read_bytes() for name in KINETIC_SOURCES}
     return {name: overlay[name] for name in KINETIC_SOURCES}
+
+
+def verify_restored_cache(archive, sealed, overlay):
+    spec = overlay.get("import_native_cache.json")
+    require(bool(spec) == bool(sealed["parents"]), "Unexpected native cache package scope")
+    if spec is None:
+        return
+    from tools.wang_staged_cache import SCHEMA
+
+    manifest = json.loads(spec)
+    parents = manifest["parents"]
+    require(manifest["schema"] == SCHEMA
+            and [{k: row[k] for k in ("ref", "version")} for row in parents] == sealed["parents"],
+            "Native cache manifest does not bind the exact parent references")
+    receipt = archive.verified.get("wang_fit/restored_native_cache.json")
+    require(receipt is not None and read(receipt) == {"parents": [
+        dict(ref=row["ref"], version=row["version"], files=len(row["files"])) for row in parents
+    ]}, "The GPU did not attest restoring the full cache manifest")
+    for row in parents:
+        for item in row["files"]:
+            entry = archive.files.get("wang_fit/" + item["name"], {})
+            require(entry.get("sha256") == item["sha256"] and entry.get("downloaded_bytes") == item["bytes"],
+                    "Archived restored-cache bytes differ from the sealed exact parent")
 
 
 def read_deployment(sealed):
@@ -368,7 +395,10 @@ def review(preflight, task, archive_root, requests, output, *, inventory_path):
             require(value not in expected[key], "Duplicate native evaluation identity")
             expected[key][value] = trial.get("id")
     seeds = {plan["repeats"][repeat]["seed"] for _, _, repeats in expected for repeat in repeats}
-    overlay = verify_kinetic_sources(sealed if deployment else None)
+    uploaded = verified_uploaded_overlay(sealed) if deployment else None
+    if deployment:
+        verify_restored_cache(archive, sealed, uploaded)
+    overlay = verified_kinetic_sources(uploaded)
     output.mkdir(parents=True, exist_ok=False)
     records = []
     with threadpool_limits(limits=1):
