@@ -92,18 +92,20 @@ def promotion_lock(decision, state, work, preflight, task):
     return bind(path)
 
 
-def dispatch(preflight, task, root, step, decision, previous_reviews):
+def dispatch(preflight, task, root, step, decision, previous_reviews, input_route=None):
     allocation = decision["dispatch"]
     trial_path = step / "requested_gpu_trials.json"
     if not trial_path.is_file():
         save_read(trial_path, allocation["trials"])
     else:
         require(read(trial_path) == allocation["trials"], "Saved GPU trial requests changed")
-    deployed = numeric("deploy_wang_accuracy_dt",
-        ["prepare", "--preflight", preflight, "--task", task, "--root", root,
-         "--phase", allocation["phase"], "--trials", trial_path,
-         "--cache-reviews", *[pin["path"] for pin in previous_reviews]],
-        step / "prepare_gpu.log")
+    args = ["prepare", "--preflight", preflight, "--task", task, "--root", root,
+            "--phase", allocation["phase"], "--trials", trial_path,
+            "--cache-reviews", *[pin["path"] for pin in previous_reviews]]
+    if input_route:
+        checked(input_route)
+        args.extend(("--input-route", input_route["path"]))
+    deployed = numeric("deploy_wang_accuracy_dt", args, step / "prepare_gpu.log")
     return Path(deployed)
 
 
@@ -200,7 +202,8 @@ def episode(reference_state, ref, path, state):
         state["state"] = checked(state["final"])["status"]
         return
     if decision["dispatch"]:
-        state["current"] = str(dispatch(preflight, task, path.parent.parent, step, decision, previous))
+        state["current"] = str(dispatch(preflight, task, path.parent.parent, step, decision, previous,
+                                        state.get("input_route")))
         state.update(state="prepared_next_exact_notebook", previous_action=decision["action"])
         return
     state["state"] = decision["action"]

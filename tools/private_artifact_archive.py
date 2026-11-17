@@ -103,7 +103,8 @@ def row_for(path):
                 sha256=digest, remote_name="payload-" + digest + ".bin")
 
 
-def plan(output, *, index=None, files=(), allowed_roots=(), dependency_roots=(), account=None, profile=None, dataset=None):
+def plan(output, *, index=None, files=(), allowed_roots=(), dependency_roots=(), account=None, profile=None,
+         dataset=None, credential_store=None):
     output = Path(output).resolve()
     require(not output.exists(), "Never overwrite an archive plan")
     if index:
@@ -118,6 +119,9 @@ def plan(output, *, index=None, files=(), allowed_roots=(), dependency_roots=(),
         allowed_roots = allowed_roots or [Path.home() / "Downloads"]
     require(re.fullmatch(r"[a-z0-9_-]+/[a-z0-9][a-z0-9-]{5,99}", dataset or "") is not None
             and dataset.split("/")[0] == account, "Exact own-account dataset ref is required")
+    require(credential_store is None or (credential_store in {"os_keychain", "isolated_account_config"}
+                                        and (profile or account) == account),
+            "The explicit credential must match the archive owner")
     require(allowed_roots and files, "Explicit files and allowed roots are required")
     rows = []
     for source in files:
@@ -143,6 +147,8 @@ def plan(output, *, index=None, files=(), allowed_roots=(), dependency_roots=(),
                  dependency_roots=[str(Path(p).resolve()) for p in dependency_roots],
                  total_payload_bytes=sum(r["bytes"] for r in rows), source_copy_created=False,
                  notebook_submissions=0, signed_urls_recorded=False)
+    if credential_store is not None:
+        value["credential_store"] = credential_store
     fresh_output(output, value)
     return value
 
@@ -413,6 +419,7 @@ def main():
     p.add_argument("--allowed-root", action="append", type=Path, default=[])
     p.add_argument("--dependency-root", action="append", type=Path, default=[])
     p.add_argument("--account"); p.add_argument("--profile"); p.add_argument("--dataset")
+    p.add_argument("--credential-store", choices=("os_keychain", "isolated_account_config"))
     p.add_argument("--output", type=Path, required=True)
     for action in ("upload", "verify", "restore", "reclaim-review"):
         p = sub.add_parser(action)
@@ -427,7 +434,8 @@ def main():
     try:
         if args.action == "plan":
             result = plan(args.output, index=args.from_index, files=args.files, allowed_roots=args.allowed_root,
-                          dependency_roots=args.dependency_root, account=args.account, profile=args.profile, dataset=args.dataset)
+                          dependency_roots=args.dependency_root, account=args.account, profile=args.profile,
+                          dataset=args.dataset, credential_store=args.credential_store)
         elif args.action == "upload": result = upload(args.plan, args.output)
         elif args.action == "verify": result = verify(args.plan, args.output)
         elif args.action == "restore": result = restore(args.plan, args.output_root, args.output)

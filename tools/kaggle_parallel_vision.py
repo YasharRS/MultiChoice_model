@@ -185,9 +185,13 @@ def account_client(job, timeout=(20, 120)):
     from kagglesdk.security.types.oauth_service import IntrospectTokenRequest
     http_module.get_access_token_from_env = lambda: (None, None)
     explicit_keychain = job.get("credential_store") == "os_keychain"
-    if explicit_keychain and job["profile"] != job["account"]:
-        raise RuntimeError("An explicit OS credential must match the exact assigned account name")
-    profile = {"credential_store": "os_keychain"} if explicit_keychain else registered_profiles()[job["profile"]]
+    explicit_config = job.get("credential_store") == "isolated_account_config"
+    if explicit_keychain or explicit_config:
+        if job["profile"] != job["account"] or not re.fullmatch(r"[a-zA-Z0-9_-]+", job["account"]):
+            raise RuntimeError("An explicit credential must match the exact assigned account name")
+        profile = {"credential_store": "os_keychain"} if explicit_keychain else {"config_dir": job["account"]}
+    else:
+        profile = registered_profiles()[job["profile"]]
     suffix = profile.get("config_dir", "")
     config_dir = Path.home() / (".kaggle-" + suffix if suffix else ".kaggle")
     token_file = config_dir / "access_token"
@@ -201,7 +205,7 @@ def account_client(job, timeout=(20, 120)):
         client = KaggleClient(api_token=token)
     else:
         legacy = config_dir / "kaggle.json"
-        if not legacy.exists() and job["profile"] == "personal":
+        if not legacy.exists() and job["profile"] == "personal" and not explicit_config:
             legacy = Path.home() / ".kaggle" / "kaggle.json"
         credentials = json.loads(legacy.read_text())
         if credentials["username"].lower() != job["account"].lower():

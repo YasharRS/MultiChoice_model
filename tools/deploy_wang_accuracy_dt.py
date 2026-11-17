@@ -114,20 +114,29 @@ def notebook(path, payload, overlays, task, geometry):
     return package, bind(path)
 
 
-def original_data(task, capsule):
-    inputs = checked(bind(CUSTODY_ROOT / f"input_{task}.json"))
+def original_data(task, capsule, input_route=None):
+    source = input_route or CUSTODY_ROOT / f"input_{task}.json"
+    inputs = checked(bind(source))
     require(inputs["status"] == "verified_private_v1", "Original private inputs are not verified")
     data = inputs["plan"]
-    require(data["account"] == ACCOUNT and data["source"] == capsule
-            and data["file"]["sha256"] == capsule["sha256"], "Frozen evidence differs from its private bytes")
-    return {"ref": data["dataset"], "version": 1, "is_private": True}, data["file"]
+    owner = data["account"]
+    require(data["task"] == task and data["dataset"].split("/")[0] == owner and data["source"] == capsule
+            and data["file"]["sha256"] == capsule["sha256"] and inputs["readback"] == data["file"]
+            and inputs["remote"] == dict(dataset=data["dataset"], version=1, is_private=True, pages=1, files=1),
+            "Frozen evidence differs from its private bytes")
+    auth = dict(account=owner, profile=data["profile"])
+    if data.get("credential_store"):
+        auth["credential_store"] = data["credential_store"]
+    elif input_route is None and owner == ACCOUNT:
+        auth["credential_store"] = "os_keychain"
+    return {"ref": data["dataset"], "version": 1, "is_private": True}, data["file"], auth
 
 
 def result_receipt(task, job, state):
-    return dict(ref=job["kernel_slug"], version=state["version_number"], owner=ACCOUNT, job=job["job"])
+    return dict(ref=job["kernel_slug"], version=state["version_number"], owner=job["account"], job=job["job"])
 
 
-def caches(candidate_review_paths, task, registration, compact, base, trials, phase):
+def caches(candidate_review_paths, task, registration, compact, base, trials, phase, owner=ACCOUNT):
     from behavioral.research.wang_accuracy_dt_stage import activity_identity, phase_batches
     from tools.wang_staged_cache import SCHEMA
 
@@ -143,8 +152,10 @@ def caches(candidate_review_paths, task, registration, compact, base, trials, ph
                 "Cache recovery must come from the same exact native study")
         deployment = checked(record["requests"])
         version = exact_version(deployment)
-        require(deployment["job"]["account"] == ACCOUNT and checked(deployment["plan"]) == compact,
+        require(checked(deployment["plan"]) == compact,
                 "Cache recovery lost the exact private owner or compact layout")
+        if deployment["job"]["account"] != owner:
+            continue
         relevant = set()
         for pin in record["banks"]:
             bank = checked(pin)
@@ -178,7 +189,7 @@ def caches(candidate_review_paths, task, registration, compact, base, trials, ph
     return dict(schema=SCHEMA, parents=list(parents.values()))
 
 
-def build(preflight, task, root, *, phase="train_full", trials=None, cache_reviews=()):
+def build(preflight, task, root, *, phase="train_full", trials=None, cache_reviews=(), input_route=None):
     from behavioral.research.wang_accuracy_dt_stage import compact_plan
 
     preflight = bind(preflight)
@@ -187,7 +198,8 @@ def build(preflight, task, root, *, phase="train_full", trials=None, cache_revie
     base = checked(registration)["tasks"][task]
     capsule = base["capsule"]
     require(bind(capsule["path"]) == capsule, "The frozen native input changed")
-    dataset, payload = original_data(task, capsule)
+    dataset, payload, auth = original_data(task, capsule, input_route)
+    owner = auth["account"]
     with ZipFile(capsule["path"]) as archive:
         original_plan = json.loads(archive.read("paired_plan.json"))
     job_config = checked(prepared["files"][task]["native_job"])
@@ -203,21 +215,21 @@ def build(preflight, task, root, *, phase="train_full", trials=None, cache_revie
         compile(data, name, "exec")
     overlays.update({"base_job.json": encoded(job_config), "paired_plan.json": compact_bytes,
                      "accuracy_dt_native_request.json": encoded(request)})
-    parents = caches(cache_reviews, task, registration, compact, base, trials, phase) if cache_reviews else {"parents": []}
+    parents = caches(cache_reviews, task, registration, compact, base, trials, phase, owner) if cache_reviews else {"parents": []}
     if parents["parents"]:
         overlays["import_native_cache.json"] = encoded(parents)
 
     incarnation = sha256(encoded(dict(encoding="zlib_v1", overlay={name: sha256(data).hexdigest() for name, data in overlays.items()}))).hexdigest()
     job_slug = f"{TASKS[task]}-wang500-{phase.replace('_','-')}-{incarnation[:12]}"
     root.mkdir(parents=True, exist_ok=True)
-    run_dir = root / job_slug
-    run_dir.mkdir(exist_ok=True)
+    run_dir = (root if input_route is None else root / owner) / job_slug
+    run_dir.mkdir(parents=True, exist_ok=True)
     with kaggle.state_lock(run_dir / "deployment.json"):
         deploy = run_dir / "deployment.json"
         if deploy.is_file():
             old = checked(bind(deploy))
             require(old["request_content_sha256"] == sha256(encoded(request)).hexdigest()
-                    and checked(old["plan"]) == compact and old["phase"] == phase
+                    and checked(old["plan"]) == compact and old["phase"] == phase and old["dataset"] == dataset
                     and bind(old["notebook"]["path"]) == old["notebook"],
                     "Deployment directory belongs to a different request")
             return deploy
@@ -227,10 +239,10 @@ def build(preflight, task, root, *, phase="train_full", trials=None, cache_revie
         plan_file.write_bytes(compact_bytes)
         package, book = notebook(run_dir / "fit.ipynb", capsule, overlays, task, base["geometry"])
         slug = dataset["ref"].split("/")[1]
-        job = dict(job=job_slug, task=task, account=ACCOUNT, profile=ACCOUNT, credential_store="os_keychain",
-                   kernel_slug=f"{ACCOUNT}/{job_slug}", directory=str(run_dir.resolve()),
+        job = dict(job=job_slug, task=task, **auth,
+                   kernel_slug=f"{owner}/{job_slug}", directory=str(run_dir.resolve()),
                    notebook_sha256=book["sha256"], expected_version_number=1,
-                   expected_input_versions={slug: dict(owner=ACCOUNT, version=1)})
+                   expected_input_versions={slug: dict(owner=owner, version=1)})
         meta = dict(id=job["kernel_slug"], title=job_slug, code_file="fit.ipynb", language="python",
                     kernel_type="notebook", is_private=True, enable_gpu=True, enable_tpu=False,
                     enable_internet=True, machine_shape=MACHINE, dataset_sources=[dataset["ref"]],
@@ -387,6 +399,7 @@ def main():
     prepare.add_argument("--phase", default="train_full")
     prepare.add_argument("--trials", type=Path)
     prepare.add_argument("--cache-reviews", type=Path, nargs="*", default=())
+    prepare.add_argument("--input-route", type=Path)
     for name in ("submit", "observe"):
         item = sub.add_parser(name)
         item.add_argument("deployment", type=Path)
@@ -398,7 +411,7 @@ def main():
     if args.command == "prepare":
         trials = checked(bind(args.trials)) if args.trials else None
         print(build(args.preflight, args.task, args.root.resolve(), phase=args.phase, trials=trials,
-                    cache_reviews=args.cache_reviews))
+                    cache_reviews=args.cache_reviews, input_route=args.input_route))
     elif args.command == "submit":
         data = submit(args.deployment)
         print(json.dumps(data["submission"]), flush=True)
