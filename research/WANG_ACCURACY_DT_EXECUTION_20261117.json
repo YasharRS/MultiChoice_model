@@ -300,5 +300,54 @@
       "old_owner_cancelled_without_outputs": true,
       "status_at_registration": "RUNNING"
     }
+  },
+  "R1_class_noise_report": {
+    "recorded_at": "2026-11-17T12:55:06.596969+00:00",
+    "held_outcomes_used": false,
+    "new_native_runs": 0,
+    "t11_v5": {
+      "deployment": {
+        "path": "../work/wa_dt500_04/t11_manual_v5_snapshot_01/deployment.json",
+        "sha256": "b17db8b84fa80dd1c2b594275b7b72e948ed71651c4ce0b9905c335b4a793141"
+      },
+      "inventory": {
+        "path": "../work/wa_dt500_04/t11_manual_v5_snapshot_01/artifact_inventory/t11-wang500-train-full-2731992abc40.json",
+        "sha256": "16cc52c957c81dd5773f697c7666b962f75b8fc245887d0814cd2c77357c6940"
+      },
+      "published_native_files": 0
+    },
+    "study_figures": {
+      "t11": {
+        "path": "../work/wa_dt500_04/plots_wang500_pilots_R1_02/t11/manifest.json",
+        "sha256": "1c2c08db8675a83e8dcd14ef76842cb94f2f824bd8af3fdd8079d6cafc885908"
+      },
+      "W0": {
+        "path": "../work/wa_dt500_04/plots_wang500_pilots_R1_02/W0/manifest.json",
+        "sha256": "9c918f76077a4e960c4f09941d9b6024cf0096848b3ce9baaa761c6682175ade"
+      }
+    },
+    "scope": "Original TRAIN, one paired native repeat, 25 and 30 Hz pilot readouts with 25 Hz reference",
+    "confidence_scope": "Descriptive shared reference-TRAIN histogram, excluded from optimizer"
+  },
+  "queued_gpu_failover": {
+    "recorded_at": "2026-11-17T12:55:06.606179+00:00",
+    "accounts": [
+      "aahm18766",
+      "barekati77",
+      "ibrainbytes"
+    ],
+    "task_ready_inputs": {
+      "3class": {
+        "path": "../work/wa_dt500_04/t11_alternate_input_aahm18766_01.json",
+        "sha256": "2f562f6052c3bd8823f7afcce9e4612dc68150e544072550e51c4b293199d937"
+      },
+      "4class": {
+        "path": "../work/wa_dt500_04/w0_input_route_ibrainbytes_01.json",
+        "sha256": "b6456b90ab6d082813c08dcec0df8f483d9323871d25ab0aff5e5c0cb8ea0769"
+      }
+    },
+    "each_replacement_requires": "Confirmed exact queue cancellation, output reconciliation, matching private input and no active duplicate",
+    "exact_cancellation_requires": "Official run/session identifier; existing SDK version status does not expose it",
+    "failover_submissions": 0
   }
 }
