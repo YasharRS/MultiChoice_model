@@ -1,0 +1,76 @@
+{
+  "schema": "independent_confidence_QC_frozen_native_review_v1",
+  "status": "passed",
+  "reviewer": "/root/confidence_qc_review",
+  "report_sha256": "a9028a4a6dbaf9044db1fe163291a1d94b2a299b9fede2f8d71811c0a808bd1f",
+  "code_sha256": "135a51110a6c753f4833d7006b92d91fe95ace06d5c6fc2dda5cafe92fe38ba2",
+  "checked_unique_source_pins": 13,
+  "checks": {
+    "all_report_source_sha256_and_byte_pins_valid": true,
+    "prior_whole_trial_review_matches_sealed_report": true,
+    "raw_confidence_validity_counts_independently_reproduced": true,
+    "raw_and_DT_only_rows_confidence_identity_and_aggregation_exactly_equal": true,
+    "whole_trial_is_original_minus_same_91_fixed_ids_with_values_unchanged": true,
+    "participant_balanced_C_means_distributions_and_all_metrics_independently_reproduced": true,
+    "exact_frozen_R3_parameters_controls_and_actual_repeats_qualified": true,
+    "model_confidence_condition_values_exactly_match_pinned_native_reports": true,
+    "frozen_confidence_mapping_matches_prior_registration_and_native_lock": true,
+    "all_C_margins_match_previously_verified_resampling_reports": true,
+    "no_new_exclusions_imputation_normalization_fits_or_simulations": true,
+    "endpoint_specific_primary_and_whole_trial_sensitivity_scientifically_appropriate": true
+  },
+  "method": "Independent standard-library CSV aggregation: mean over retained sources within participant/class/noise, then equal participant and condition weights; no producer helper imported or rerun. Reused previously independent bootstrap/margin proof.",
+  "maximum_numeric_reproduction_error": 4.1389114358025836e-13,
+  "tasks": {
+    "3class": {
+      "source_rows": 10800,
+      "whole_trial_rows": 10785,
+      "subjects": 20,
+      "images": 540,
+      "exact_qualified_R3_matches": 1,
+      "frozen_map_kind": "bounded_sigmoid_gap_parametric",
+      "independent_C_MAE": {
+        "raw": {
+          "candidate": 11.449002900772006,
+          "reference": 8.466493575032606
+        },
+        "DT_only": {
+          "candidate": 11.449002900772006,
+          "reference": 8.466493575032606
+        },
+        "whole_trial": {
+          "candidate": 11.450195672071981,
+          "reference": 8.470744046743976
+        }
+      }
+    },
+    "4class": {
+      "source_rows": 14400,
+      "whole_trial_rows": 14324,
+      "subjects": 20,
+      "images": 720,
+      "exact_qualified_R3_matches": 1,
+      "frozen_map_kind": "bounded_sigmoid_gap_parametric",
+      "independent_C_MAE": {
+        "raw": {
+          "candidate": 5.955856758244707,
+          "reference": 5.212461240919806
+        },
+        "DT_only": {
+          "candidate": 5.955856758244707,
+          "reference": 5.212461240919806
+        },
+        "whole_trial": {
+          "candidate": 5.8699521221391855,
+          "reference": 5.18227329818915
+        }
+      }
+    }
+  },
+  "demonstrated_bugs": [],
+  "limitations": [
+    "Descriptive same-cohort class-by-noise mean comparisons are not held-out validation, distributional agreement or metacognitive validation.",
+    "Statistical DT flags alone do not establish invalid confidence or whole-trial invalidity.",
+    "Legal extreme confidence and participant disagreement must remain unless independently invalid."
+  ]
+}

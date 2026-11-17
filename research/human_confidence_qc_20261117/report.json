@@ -1,0 +1,682 @@
+{
+  "schema": "confidence_endpoint_QC_and_fixed_native_comparison_v1",
+  "code": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\human_confidence_qc_20261117_01\\analyze_confidence.py",
+    "sha256": "135a51110a6c753f4833d7006b92d91fe95ace06d5c6fc2dda5cafe92fe38ba2",
+    "bytes": 11568
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\phase1_data\\trials.csv",
+    "sha256": "590c2c6d5cca779476997af94557e560766297ae6a45e1f734850b3336c6ef45",
+    "bytes": 19372404
+  },
+  "DT_only_dataset": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\human_preprocessing_20261117_01\\trials_with_qc_masks.csv",
+    "sha256": "46d0f4418550ba3d695216bef01d20040e35b2a40c39b2bd621d48d57b6f616b",
+    "bytes": 20231248
+  },
+  "whole_trial_dataset": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\human_whole_trial_20261117_01\\trials_retained.csv",
+    "sha256": "64af8e8d938cd982f28bc610a8416fc2e5a379cb419dfab6126e078038d0283f",
+    "bytes": 19299137
+  },
+  "prior_DT_report": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\human_preprocessing_20261117_01\\comparison.json",
+    "sha256": "e3ad4503497618e7edf637470a8f3a9c685723ba602a76f75fe213bc6f5e5cdf",
+    "bytes": 111425
+  },
+  "prior_whole_trial_report": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\human_whole_trial_20261117_01\\report.json",
+    "sha256": "df331f444d2bba31145f01c0b027803800e608f07ca1f74cbba8dcbd84ff38c2",
+    "bytes": 128757
+  },
+  "prior_whole_trial_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\human_whole_trial_20261117_01\\independent_review.json",
+    "sha256": "03246af5d80b58d115402c1433cb5c17135acb6732dd8d88a9f6fbe5a1e0fa9a",
+    "bytes": 2694
+  },
+  "confidence_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\final_wang_full_corpus_20261116\\additive_DT_C_registration_02.json",
+    "sha256": "42a05859658ef5b5d9dc13048e08b05ca2aab703ea0904f6364730986f1a15da",
+    "bytes": 10974
+  },
+  "pooled_protocol_code": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\behavioral\\research\\pooled_protocol.py",
+    "sha256": "7e7e0dae04b9251a07dc0385daff26f41699cca84b21903f9de4b1b351bc0450",
+    "bytes": 10315
+  },
+  "source_observations": 25200,
+  "QC": {
+    "nonfinite": 0,
+    "outside_0_100": 0,
+    "invalid_C_flag": 0,
+    "invalid_source_context": 0,
+    "unmatched_visual_identity": 0
+  },
+  "newly_excluded_confidence_observations": 0,
+  "raw_and_DT_only_confidence_exactly_equal": true,
+  "new_native_runs": 0,
+  "new_model_fits": 0,
+  "new_confidence_mapping_fits": 0,
+  "tasks": {
+    "3class": {
+      "name": "t11",
+      "classes": [
+        "cow",
+        "dog",
+        "horse"
+      ],
+      "native_model": {
+        "identity": "ac684518e588c8999d6b2007b7f896d85c909e24cdfed549aebdf639578cd262",
+        "parameters": {
+          "w_plus": 1.8549751519225537,
+          "inhibition_scale": 1.242947196122259,
+          "tau_nmda_ms": 81.78751561790705,
+          "background_scale": 0.9996754301786422,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 19.486701097488403,
+          "nmda_conductance_scale": 0.9669614942744373,
+          "inhibitory_tau_ms": 10.026269855499267,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.886333732604981,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.849122032013667,
+          "effective_w_plus": 1.8549751519225537,
+          "effective_w_minus": 0.849122032013667
+        },
+        "DT_offset_s": 0.35448139750083624,
+        "prior_matched_choice_guards": {
+          "choice_jsd": true,
+          "accuracy_mae": true,
+          "max_response_bias": false,
+          "tie_fraction": true,
+          "timeout_fraction": false
+        },
+        "accepted_before": false,
+        "accepted_after": false,
+        "reason": "Native choices and their previously failed safeguards are unchanged"
+      },
+      "native_report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\continuous_wang_20261116_v50\\hosted_review_v3_01\\3class\\review.json",
+        "sha256": "3ec8a535372d4b647f701a6e85ee3be6e7b63f8b1ea401e247900f34bc743c91",
+        "bytes": 546683
+      },
+      "actual_repeat_ids": [
+        0,
+        1,
+        2
+      ],
+      "selection_scope": "Previously frozen native candidate chosen on accuracy with DT feasibility; not selected on this confidence comparison",
+      "confidence_map": {
+        "kind": "bounded_sigmoid_gap_parametric",
+        "theta": [
+          -1.5973754015898565,
+          1.0000284780932667,
+          0.5004814669988539
+        ],
+        "quadrature_points": 64,
+        "unchanged": true
+      },
+      "model_C": {
+        "candidate": [
+          [
+            73.27506685940172,
+            72.47310230708273,
+            71.9068336932112,
+            72.19390421256952,
+            76.33570230529907
+          ],
+          [
+            79.01634753009819,
+            77.27487570175165,
+            75.74201779798902,
+            76.45771716761544,
+            73.77814805612265
+          ],
+          [
+            76.74483833578073,
+            76.98245835981423,
+            77.54147993953944,
+            79.92272673166882,
+            84.77932932215829
+          ]
+        ],
+        "reference": [
+          [
+            64.4553591100134,
+            66.61522775479602,
+            64.87994376596924,
+            63.59705220348567,
+            67.72573102815541
+          ],
+          [
+            72.56854250300111,
+            68.89814806280732,
+            68.97687494597201,
+            67.39783148291022,
+            62.90817403423872
+          ],
+          [
+            69.59854235418679,
+            70.442249536153,
+            71.06564342715888,
+            69.77422236593273,
+            71.22952028449241
+          ]
+        ]
+      },
+      "variants": {
+        "raw": {
+          "observations": 10800,
+          "subjects": 20,
+          "images": 540,
+          "human_C": [
+            [
+              72.02476628313592,
+              70.05044757810441,
+              64.95035437654585,
+              57.21986464674792,
+              45.555288013437135
+            ],
+            [
+              77.90368449247515,
+              75.94786112752756,
+              68.87501055501963,
+              61.05981503504721,
+              45.08648967187557
+            ],
+            [
+              79.53597370547288,
+              78.1469240209473,
+              73.69616874807129,
+              63.48668816079112,
+              47.061370454974096
+            ]
+          ],
+          "human_C_pooled": [
+            76.48814149369464,
+            74.71507757552642,
+            69.17384455987893,
+            60.58878928086208,
+            45.9010493800956
+          ],
+          "C_human_human_margin": 9.813725213222328,
+          "metrics": {
+            "candidate": {
+              "C_mean_MAE_0_100": 11.449002900772006,
+              "error_over_C_margin": 1.1666316971404924,
+              "mean_confidence_within_margin": false
+            },
+            "reference": {
+              "C_mean_MAE_0_100": 8.466493575032604,
+              "error_over_C_margin": 0.8627196493769198,
+              "mean_confidence_within_margin": true
+            }
+          },
+          "confidence_distribution": {
+            "min": 0.02007566967705543,
+            "max": 99.96928458527267,
+            "mean": 65.37338045801154,
+            "exact_zero_count": 0,
+            "exact_100_count": 0
+          }
+        },
+        "DT_only": {
+          "observations": 10800,
+          "subjects": 20,
+          "images": 540,
+          "human_C": [
+            [
+              72.02476628313592,
+              70.05044757810441,
+              64.95035437654585,
+              57.21986464674792,
+              45.555288013437135
+            ],
+            [
+              77.90368449247515,
+              75.94786112752756,
+              68.87501055501963,
+              61.05981503504721,
+              45.08648967187557
+            ],
+            [
+              79.53597370547288,
+              78.1469240209473,
+              73.69616874807129,
+              63.48668816079112,
+              47.061370454974096
+            ]
+          ],
+          "human_C_pooled": [
+            76.48814149369464,
+            74.71507757552642,
+            69.17384455987893,
+            60.58878928086208,
+            45.9010493800956
+          ],
+          "C_human_human_margin": 9.813725213222328,
+          "metrics": {
+            "candidate": {
+              "C_mean_MAE_0_100": 11.449002900772006,
+              "error_over_C_margin": 1.1666316971404924,
+              "mean_confidence_within_margin": false
+            },
+            "reference": {
+              "C_mean_MAE_0_100": 8.466493575032604,
+              "error_over_C_margin": 0.8627196493769198,
+              "mean_confidence_within_margin": true
+            }
+          },
+          "confidence_distribution": {
+            "min": 0.02007566967705543,
+            "max": 99.96928458527267,
+            "mean": 65.37338045801154,
+            "exact_zero_count": 0,
+            "exact_100_count": 0
+          }
+        },
+        "whole_trial": {
+          "observations": 10785,
+          "subjects": 20,
+          "images": 540,
+          "human_C": [
+            [
+              72.02476628313592,
+              70.04114534852155,
+              64.95035437654585,
+              57.21986464674792,
+              45.46150825438702
+            ],
+            [
+              77.89085348785844,
+              75.99292711481257,
+              68.93225165650522,
+              61.047232501159385,
+              45.12787431594062
+            ],
+            [
+              79.62784285499916,
+              78.1469240209473,
+              73.69616874807129,
+              63.48668816079112,
+              47.12015182930257
+            ]
+          ],
+          "human_C_pooled": [
+            76.51448754199784,
+            74.72699882809381,
+            69.19292492704078,
+            60.58459510289947,
+            45.903178133210076
+          ],
+          "C_human_human_margin": 9.820821435764795,
+          "metrics": {
+            "candidate": {
+              "C_mean_MAE_0_100": 11.450195672071983,
+              "error_over_C_margin": 1.1659101783862442,
+              "mean_confidence_within_margin": false
+            },
+            "reference": {
+              "C_mean_MAE_0_100": 8.470744046743974,
+              "error_over_C_margin": 0.8625290768342246,
+              "mean_confidence_within_margin": true
+            }
+          },
+          "confidence_distribution": {
+            "min": 0.02007566967705543,
+            "max": 99.96928458527267,
+            "mean": 65.39060311352544,
+            "exact_zero_count": 0,
+            "exact_100_count": 0
+          }
+        }
+      },
+      "whole_trial_human_C_mean_absolute_shift": 0.02818918558852772,
+      "whole_trial_human_C_max_absolute_shift": 0.09377975905011482
+    },
+    "4class": {
+      "name": "W0",
+      "classes": [
+        "car",
+        "cow",
+        "cup",
+        "pear"
+      ],
+      "native_model": {
+        "identity": "99cb87fa546009491aa77fcb67081a4ecf7fa28f3042eee60a5abb2008ea1aa9",
+        "parameters": {
+          "w_plus": 1.5975275059230625,
+          "inhibition_scale": 1.0239461865276098,
+          "tau_nmda_ms": 105.19302736967802,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0619066273793578,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8945539695429889,
+          "effective_w_plus": 1.5975275059230625,
+          "effective_w_minus": 0.8945539695429889
+        },
+        "DT_offset_s": 0.24281183621831187,
+        "prior_matched_choice_guards": {
+          "choice_jsd": false,
+          "accuracy_mae": true,
+          "max_response_bias": false,
+          "tie_fraction": true,
+          "timeout_fraction": true
+        },
+        "accepted_before": false,
+        "accepted_after": false,
+        "reason": "Native choices and their previously failed safeguards are unchanged"
+      },
+      "native_report": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\continuous_wang_20261116_v50\\hosted_review_v3_01\\4class\\review.json",
+        "sha256": "aef20a6bc0971aa3af5674a3b394a648e5b333ba3c85256f624b562b66fabd02",
+        "bytes": 720317
+      },
+      "actual_repeat_ids": [
+        0,
+        1,
+        2
+      ],
+      "selection_scope": "Previously frozen native candidate chosen on accuracy with DT feasibility; not selected on this confidence comparison",
+      "confidence_map": {
+        "kind": "bounded_sigmoid_gap_parametric",
+        "theta": [
+          -9.518963168630846,
+          2.751595958946812,
+          0.06200965878895052
+        ],
+        "quadrature_points": 64,
+        "unchanged": true
+      },
+      "model_C": {
+        "candidate": [
+          [
+            79.73840846117388,
+            77.64605187274921,
+            78.41157150170814,
+            74.70215626164762,
+            69.65496078462154
+          ],
+          [
+            80.10004798298549,
+            75.78903687512887,
+            80.93638935532574,
+            74.1139032469227,
+            67.2453757237958
+          ],
+          [
+            82.52726458665141,
+            82.91870943436639,
+            80.83497373897133,
+            76.0282878239504,
+            75.35117021041597
+          ],
+          [
+            79.47754447110212,
+            80.03170913189825,
+            81.60740270314366,
+            74.29080547330668,
+            71.1221327037886
+          ]
+        ],
+        "reference": [
+          [
+            76.3786299719173,
+            73.9412184532272,
+            76.16136886293012,
+            72.2602102807435,
+            65.38233729116857
+          ],
+          [
+            74.95357134492703,
+            71.20739833141832,
+            76.99176188363266,
+            70.06612962601673,
+            61.89945392096314
+          ],
+          [
+            80.53443653632537,
+            80.01835318449004,
+            79.32113361346663,
+            72.76685103246528,
+            71.80705920293191
+          ],
+          [
+            76.47151210410557,
+            75.28720995632544,
+            77.72311182905933,
+            72.01522796536963,
+            64.54844827281799
+          ]
+        ]
+      },
+      "variants": {
+        "raw": {
+          "observations": 14400,
+          "subjects": 20,
+          "images": 720,
+          "human_C": [
+            [
+              88.34492953808581,
+              85.76516846672675,
+              84.9639816395173,
+              78.2706287475188,
+              64.92187788967682
+            ],
+            [
+              79.00776017071067,
+              75.22509544157954,
+              72.70944250387026,
+              65.49962832053856,
+              52.37764845648279
+            ],
+            [
+              80.6646454881778,
+              79.38498549374833,
+              75.33132000820588,
+              73.02721696606471,
+              56.39765568102665
+            ],
+            [
+              81.9517761664,
+              81.81412439397197,
+              78.48027218833882,
+              72.25059888009034,
+              59.228345241910596
+            ]
+          ],
+          "human_C_pooled": [
+            82.49227784084357,
+            80.54734344900665,
+            77.87125408498306,
+            72.2620182285531,
+            58.23138181727422
+          ],
+          "C_human_human_margin": 9.695011708783687,
+          "metrics": {
+            "candidate": {
+              "C_mean_MAE_0_100": 5.955856758244711,
+              "error_over_C_margin": 0.6143217705295498,
+              "mean_confidence_within_margin": true
+            },
+            "reference": {
+              "C_mean_MAE_0_100": 5.21246124091981,
+              "error_over_C_margin": 0.5376436251435691,
+              "mean_confidence_within_margin": true
+            }
+          },
+          "confidence_distribution": {
+            "min": 0.01142446650916007,
+            "max": 99.99919425305197,
+            "mean": 74.28085508413211,
+            "exact_zero_count": 0,
+            "exact_100_count": 0
+          }
+        },
+        "DT_only": {
+          "observations": 14400,
+          "subjects": 20,
+          "images": 720,
+          "human_C": [
+            [
+              88.34492953808581,
+              85.76516846672675,
+              84.9639816395173,
+              78.2706287475188,
+              64.92187788967682
+            ],
+            [
+              79.00776017071067,
+              75.22509544157954,
+              72.70944250387026,
+              65.49962832053856,
+              52.37764845648279
+            ],
+            [
+              80.6646454881778,
+              79.38498549374833,
+              75.33132000820588,
+              73.02721696606471,
+              56.39765568102665
+            ],
+            [
+              81.9517761664,
+              81.81412439397197,
+              78.48027218833882,
+              72.25059888009034,
+              59.228345241910596
+            ]
+          ],
+          "human_C_pooled": [
+            82.49227784084357,
+            80.54734344900665,
+            77.87125408498306,
+            72.2620182285531,
+            58.23138181727422
+          ],
+          "C_human_human_margin": 9.695011708783687,
+          "metrics": {
+            "candidate": {
+              "C_mean_MAE_0_100": 5.955856758244711,
+              "error_over_C_margin": 0.6143217705295498,
+              "mean_confidence_within_margin": true
+            },
+            "reference": {
+              "C_mean_MAE_0_100": 5.21246124091981,
+              "error_over_C_margin": 0.5376436251435691,
+              "mean_confidence_within_margin": true
+            }
+          },
+          "confidence_distribution": {
+            "min": 0.01142446650916007,
+            "max": 99.99919425305197,
+            "mean": 74.28085508413211,
+            "exact_zero_count": 0,
+            "exact_100_count": 0
+          }
+        },
+        "whole_trial": {
+          "observations": 14324,
+          "subjects": 20,
+          "images": 720,
+          "human_C": [
+            [
+              88.34492953808581,
+              85.85744082081825,
+              84.99908395451858,
+              78.47366522206993,
+              65.02423705901586
+            ],
+            [
+              79.05400746053166,
+              75.44637059860439,
+              72.9876559994934,
+              65.73903693021508,
+              52.55021940477381
+            ],
+            [
+              80.67465798374158,
+              79.30943137349205,
+              75.45799474426785,
+              73.15283805844517,
+              56.65116296688909
+            ],
+            [
+              81.9517761664,
+              81.86910886632312,
+              78.6434719558964,
+              72.24141001149135,
+              59.67748652166961
+            ]
+          ],
+          "human_C_pooled": [
+            82.50634278718977,
+            80.62058791480945,
+            78.02205166354406,
+            72.40173755555537,
+            58.47577648808709
+          ],
+          "C_human_human_margin": 9.708291841470333,
+          "metrics": {
+            "candidate": {
+              "C_mean_MAE_0_100": 5.869952122139187,
+              "error_over_C_margin": 0.6046328456119193,
+              "mean_confidence_within_margin": true
+            },
+            "reference": {
+              "C_mean_MAE_0_100": 5.182273298189154,
+              "error_over_C_margin": 0.5337986725998847,
+              "mean_confidence_within_margin": true
+            }
+          },
+          "confidence_distribution": {
+            "min": 0.01142446650916007,
+            "max": 99.99919425305197,
+            "mean": 74.4463755063914,
+            "exact_zero_count": 0,
+            "exact_100_count": 0
+          }
+        }
+      },
+      "whole_trial_human_C_mean_absolute_shift": 0.1329184965905572,
+      "whole_trial_human_C_max_absolute_shift": 0.4491412797590115
+    }
+  },
+  "policy": {
+    "primary": "Preserve valid confidence with endpoint-specific masks",
+    "invalid_only": [
+      "missing/nonfinite",
+      "outside documented legal instrument range",
+      "independently documented acquisition or identity error"
+    ],
+    "preserve": [
+      "legal extreme ratings",
+      "incorrect choices",
+      "between-person disagreement",
+      "confidence from a DT-flagged trial unless the whole trial is independently invalid"
+    ],
+    "prohibited_automatic_actions": [
+      "model-residual-based rejection",
+      "imputation",
+      "winsorization",
+      "per-person normalization to improve fit",
+      "discarding high-variance images as primary QC"
+    ],
+    "numeric_confidence_primary": true,
+    "optional_coarse_bins": "Secondary only, shared and fixed before comparison",
+    "histogram_matching": "Model observation calibration, not human-data cleaning"
+  },
+  "interpretation": [
+    "Whole-trial deletion is a sensitivity branch, not an adopted primary confidence exclusion.",
+    "Passing a class-by-noise mean confidence margin does not establish full model acceptance, image-level concordance or metacognitive sensitivity.",
+    "Results use three actual native repeats and the same frozen confidence map; no choice decoder was fitted."
+  ],
+  "process_seconds": 2.46875,
+  "elapsed_seconds": 2.562352299995837
+}

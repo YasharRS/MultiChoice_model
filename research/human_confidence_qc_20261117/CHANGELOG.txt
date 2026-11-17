@@ -1,0 +1,14 @@
+2026-11-17
+- Added a confidence-specific validity audit of all25200original observations.
+- Verified raw and DT-only confidence equality and preserved all valid ratings.
+- Recomputed class-by-noise confidence means and fixed candidate/reference errors
+  for the previously sealed whole-trial sensitivity dataset.
+- Kept the same R3 native identities and locked parametric confidence maps.
+- Reused independently verified200-draw human-human margins;no new fits/runs.
+- Recorded that whole-trial deletion gives negligible confidence benefit and
+  does not fix K3's missing decline of confidence at high noise.
+- Defined endpoint-specific confidence QC and separated Roshan's correlation
+  subset selection from invalid-trial removal and model-report calibration.
+- Added an aggregate by-class plot;private behavioral rows/IDs stay local.
+- Independent standard-library aggregation and13source-pin checks passed;all
+  confidence means/errors reproduced within4.14e-13,with no demonstrated bugs.
