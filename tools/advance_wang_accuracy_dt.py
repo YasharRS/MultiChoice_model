@@ -273,6 +273,24 @@ def confirmed_gain(record):
                 physical_identity=record["physical_trial_identity"], threshold_hz=selected["threshold_hz"])
 
 
+def pilot_screen(pilot_records):
+    measured = sum(row["stage"] == 140 and row["actual_native_objective"] for row in pilot_records)
+    if measured < 4:
+        # Use the registered 100-image fallback without letting an unvalidated
+        # prefix eliminate a circuit whose full TRAIN score is still unknown.
+        return dict(first_stage=100, full_pilot_circuits=measured, full_followup_for_control_eligible_R1=True,
+                    reason="too_few_measured_pilots_to_validate_40_image_screening")
+    return dict(search.qualify_screen(pilot_records), full_followup_for_control_eligible_R1=False)
+
+
+def stage_transition(record, *, noise=None, full_followup=False):
+    if full_followup and record["stage"] == 100 and any(
+        row["native_controls_eligible"] for row in record["threshold_results"]
+    ):
+        return "extend_same_repeat_to_140"
+    return search.next_stage(record, noise=noise)
+
+
 def round_progress(previous, registration, task, base, plan, records, pending, noise):
     """Close only measured proposal rounds and compare repeat-stable progress with the incumbent."""
     existing = {(row["physical_trial_identity"], row["stage"], len(row["repeat_ids"])): row
@@ -306,7 +324,8 @@ def round_progress(previous, registration, task, base, plan, records, pending, n
                 if identity in pending or record is None:
                     finished = False
                     break
-                status = search.next_stage(record, noise=noise if size == 140 else None)
+                status = stage_transition(record, noise=noise if size == 140 else None,
+                                          full_followup=decision["proposal"].get("full_followup_for_control_eligible_R1", False))
                 if status in ("extend_same_repeat_to_100", "extend_same_repeat_to_140"):
                     size = 100 if size == 40 else 140
                     continue
@@ -461,12 +480,7 @@ def advance(preflight, deployment, reviews, output, *, pending=(), count=2, past
     pilot_keys = {key for key, _ in pilot}
     pilot_records = [row for row in records
                      if row["physical_trial_identity"] in pilot_keys and row["repeat_ids"] == R1]
-    actual_pilot_n = sum(row["stage"] == 140 and row["actual_native_objective"] for row in pilot_records)
-    if actual_pilot_n >= 4:
-        qualification = search.qualify_screen(pilot_records)
-    else:
-        qualification = dict(first_stage=140, full_pilot_circuits=actual_pilot_n,
-                             reason="too_few_eligible_paired_full_TRAIN_pilots_to_qualify_a_smaller_screen")
+    qualification = pilot_screen(pilot_records)
     meta["screen_qualification"] = save(output / "screen_qualification.json", qualification)
     first = qualification["first_stage"]
     noise = None
@@ -479,9 +493,10 @@ def advance(preflight, deployment, reviews, output, *, pending=(), count=2, past
         if row["repeat_ids"] != R1:
             continue
         identity, stage = row["physical_trial_identity"], row["stage"]
-        if identity in pending_keys or not row["actual_native_objective"] or stage < first:
+        if identity in pending_keys or stage < first:
             continue
-        status = search.next_stage(row, noise=noise if stage == 140 else None)
+        status = stage_transition(row, noise=noise if stage == 140 else None,
+                                  full_followup=qualification["full_followup_for_control_eligible_R1"])
         target = {"extend_same_repeat_to_100": (100, 1), "extend_same_repeat_to_140": (140, 1),
                   "extend_to_paired_R3": (140, 3)}.get(status)
         if target is None:
@@ -494,7 +509,8 @@ def advance(preflight, deployment, reviews, output, *, pending=(), count=2, past
     if promotions:
         n, repeat_count = max(promotions, key=lambda pair: (pair[1], pair[0]))
         repeat_ids = list(range(repeat_count))
-        eligible = sorted(promotions[n, repeat_count], key=lambda row: row["selected"]["J"])
+        eligible = sorted(promotions[n, repeat_count],
+                          key=lambda row: row["selected"]["J"] if row["selected"] else float("inf"))
         requests = []
         if repeat_count == 3 and ref_r3 is None and center_key not in pending_keys:
             requests.append(trial("center-r3", center, R3, (REFERENCE_THRESHOLD,)))
@@ -516,6 +532,7 @@ def advance(preflight, deployment, reviews, output, *, pending=(), count=2, past
                     scientific_fit_accepted=False)
     proposal = search.propose(center, records, pending, fidelity=first, count=count,
                               seed=20261117 + len(physical))
+    proposal["full_followup_for_control_eligible_R1"] = qualification["full_followup_for_control_eligible_R1"]
     requests = [trial(f"search-{first}-{native_key(params, base, plan)[:12]}", params, R1)
                 for params in proposal["params"]]
     return done("measure_BoTorch_proposals", phase=TRAIN_PHASES[first], trials=requests, proposal=proposal)

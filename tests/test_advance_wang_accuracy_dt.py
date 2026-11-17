@@ -28,6 +28,31 @@ def test_pilot_design_freezes_inactive_fields():
     assert all(row["gaba_decay_ms"] == center["gaba_decay_ms"] for row in proposals)
 
 
+def test_unqualified_100_screen_preserves_control_eligible_full_followup(tmp_path):
+    registration, plan_pin = dict(sha256="1" * 64), dict(sha256="2" * 64)
+    base = dict(plan_sha256=plan_pin["sha256"], geometry=dict(geometry_sha256="3" * 64),
+                native_protocol=make_protocol())
+    plan = dict(phase_manifest_sha256="4" * 64)
+    params = stage.pilot_circuits(SynapticCircuit().to_dict())[0]
+    identity = stage.native_key(params, base, plan)
+    full = record(identity, J=1.2, eligible=False) | dict(actual_native_objective=True)
+    scope = stage.pilot_screen([full])
+    assert scope["first_stage"] == 100 and scope["full_followup_for_control_eligible_R1"]
+    # The prefix lacks a DT cell even though the circuit controls passed.
+    small = full | dict(stage=100, actual_native_objective=False, selected=None,
+                         threshold_results=[dict(native_controls_eligible=True)])
+    assert stage.stage_transition(small, full_followup=True) == "extend_same_repeat_to_140"
+    assert stage.stage_transition(small | dict(threshold_results=[dict(native_controls_eligible=False)]),
+                                  full_followup=True) == "ineligible_native_or_DT"
+    pin = save(tmp_path / "proposal.json", dict(schema=stage.SCHEMA, task="3class",
+        registration=registration, plan=plan_pin, action="measure_BoTorch_proposals",
+        proposal=dict(actual_costs_only=True, full_followup_for_control_eligible_R1=True),
+        dispatch=dict(phase="train100", trials=[stage.trial("probe", params, stage.R1)])))
+    args = [pin["path"]], registration, "3class", base, plan
+    assert not stage.round_progress(*args, [small], (), None)["rounds"][0]["complete"]
+    assert stage.round_progress(*args, [small, full], (), None)["rounds"][0]["complete"]
+
+
 def test_kaggle_rounds_count_only_after_the_exact_science_paths_finish(tmp_path):
     registration, plan_pin = dict(sha256="1" * 64), dict(sha256="2" * 64)
     base = dict(plan_sha256=plan_pin["sha256"], geometry=dict(geometry_sha256="3" * 64),

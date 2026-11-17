@@ -10,6 +10,22 @@ from tools.final_wang_kaggle_gpu import digest
 from tools.propose_final_wang_fit import save
 
 
+def test_screen_qualification_checks_actual_promotion_of_full_leaders():
+    records = []
+    for circuit in range(4):
+        for stage in (40, 100, 140):
+            retained = stage != 40 or circuit not in (0, 3)
+            records.append(dict(schema=fit.MEASUREMENT_SCHEMA, scope=scoring.SCOPE, repeat_ids=[0],
+                task="3class", registration_sha256="1" * 64, stage=stage, parameters={"test_circuit": circuit},
+                actual_native_objective=True, selected=dict(J=float(circuit), score=dict(
+                    passes_scientific_gates=False, eligible_for_promotion=retained,
+                    matched_reference_choice_guards={"accuracy_mae": retained}))))
+    result = fit.qualify_screen(records)
+    assert result["qualification"]["40"]["ranked_full_leaders"] == 2
+    assert result["qualification"]["40"]["retained_full_leaders"] == 1
+    assert result["first_stage"] == 100
+
+
 def fixture(task, fidelity=40, repeats=(0,)):
     k = scoring.TASKS[task][0]
     levels = [.68, .74, .80, .86, .92]

@@ -279,8 +279,14 @@ def qualify_screen(records, *, shortlist=2):
         seen = [key for key in full if key in stage and stage[key]["actual_native_objective"]]
         # A missing or ineligible small-stage winner counts as a prediction failure.
         ranked = sorted(seen, key=lambda key: _rank(stage[key]))[:shortlist+1]
-        retained = winners & set(ranked)
-        diagnostics[str(size)] = dict(covered=len(seen), retained_full_leaders=len(retained),
+        ranked_leaders = winners & set(ranked)
+        retained = {
+            key for key in ranked_leaders
+            if key in by_stage[100] and next_stage(by_stage[100][key]) == "extend_same_repeat_to_140"
+            and (size == 100 or next_stage(stage[key]) == "extend_same_repeat_to_100")
+        }
+        diagnostics[str(size)] = dict(covered=len(seen), ranked_full_leaders=len(ranked_leaders),
+                                      retained_full_leaders=len(retained),
                                       total_full_leaders=len(winners),
                                       qualified=len(seen) >= minimum and retained == winners)
     return dict(first_stage=next((s for s in (40, 100) if diagnostics[str(s)]["qualified"]), 140),
