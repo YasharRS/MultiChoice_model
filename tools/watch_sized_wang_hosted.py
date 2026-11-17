@@ -40,8 +40,109 @@ def bound(receipt):
     return read(receipt["path"])
 
 
+def check_resume(entry, item, handoff, task, visited):
+    """Bind a changed resume source to the already-prepared exact parent."""
+    receipt = entry.get("resume_preparation")
+    attachment = entry.get("parent_kernel_attachment")
+    if receipt is None:
+        require(attachment is None, "A parent attachment requires an exact sized continuation preparation")
+        return None
+
+    prepared = bound(receipt)
+    parent = prepared["parent_pin"]
+    require(prepared["schema"] == "sized_wang_hosted_resume_preparation_v1"
+            and prepared["status"] == "prepared_offline" and prepared["task"] == parent["task"] == task
+            and prepared["handoff"] == parent["handoff"] == handoff
+            and prepared["original_notebook"] == item["notebook"] and prepared["input_capsule"] == item["input_capsule"]
+            and prepared["required_input_dataset"] == entry["dataset"]
+            and parent["dataset"] == entry["dataset"]["ref"]
+            and parent["owner"] == entry["owner"] and parent["profile"] == entry["profile"]
+            and parent["geometry_sha256"] == item["geometry"]["geometry_sha256"]
+            and parent["total_neurons"] == item["geometry"]["total_neurons"]
+            and parent["package_sha256"] == item["incarnation"], "Continuation belongs to a different sized study or account")
+    required = dict(ref=parent["ref"], version=parent["version"], owner=parent["owner"], is_private=True)
+    require(isinstance(attachment, dict) and type(attachment.get("version")) is int
+            and prepared["required_checkpoint_attachment"] == attachment == required,
+            "Require an explicitly verified private parent attachment at the approved exact version")
+    ancestry = [*parent.get("resume_ancestry", []), required]
+    require(all(entry["ref"] != prior["ref"] or entry["version"] > prior["version"] for prior in ancestry),
+            "The resumed child must be newer than every ancestor of the same notebook")
+    require(_load_pin(parent["manifest"]["path"], task, visited) == parent,
+            "The continuation parent does not match its sealed exact pin")
+
+    old = Path(item["notebook"]["path"]).read_bytes()
+    ref = parent["ref"]
+    slug = ref.split("/")[1]
+    mount = prepared["resume_from"]
+    require(mount in (f"/kaggle/input/{slug}/wang_fit", f"/kaggle/input/notebooks/{ref}/wang_fit"),
+            "Continuation mount does not identify the sealed parent notebook output")
+    before, after = (json.dumps(line)[1:-1].encode() for line in
+                     ('RESUME_FROM = ""', f'RESUME_FROM = "{mount}"'))
+    notebook = Path(prepared["notebook"]["path"])
+    require(notebook.parent == Path(receipt["path"]).parent and old.count(before) == 1
+            and bind(notebook) == prepared["notebook"] and notebook.read_bytes() == old.replace(before, after, 1)
+            and notebook_fingerprint(notebook.read_text(encoding="utf-8"))
+            == entry["source_fingerprint"] == prepared["notebook_fingerprint"],
+            "Only RESUME_FROM may change in the exact saved child source")
+
+    terminal_ref = prepared["terminal_receipt"]
+    terminal = bound(terminal_ref)
+    inventory_ref = prepared["source_inventory"]
+    root = Path(terminal_ref["path"]).parent
+    require(Path(terminal_ref["path"]).name == "terminal_receipt.json"
+            and terminal["schema"] == TERMINAL_SCHEMA and terminal["pin"] == parent
+            and terminal["artifacts_complete"] is True and terminal.get("scientific_acceptance_verified") is not True
+            and terminal["remote_terminal_status"] in ("COMPLETE", "CANCEL_ACKNOWLEDGED")
+            and terminal["inventory"] == inventory_ref
+            and Path(inventory_ref["path"]) == root / f"terminal_inventory_{inventory_ref['sha256']}.json",
+            "Continuation is missing its complete, explicitly stopped parent custody")
+    inventory = bound(inventory_ref)
+    inventory_identity(inventory, parent)
+    files = {row["name"]: row for row in inventory["files"]}
+    require(inventory["backup_complete"] is True and inventory["listing_stale"] is False
+            and inventory["session_status"] == terminal["remote_terminal_status"]
+            and terminal["file_count"] == inventory["available_files"] == inventory["downloaded_files"]
+            == len(inventory["files"]) == len(files) > 0
+            and all(row["currently_published"] and row["backup_status"] in ("downloaded", "verified")
+                    for row in files.values())
+            and not ({"wang_fit/center_refusal.json", "wang_fit/final_result.json", "wang_fit/release_sha256.json",
+                      "wang_fit/optimized_wang_parameters.json", "wang_fit/optimization/final_result.json"} & files.keys()),
+            "Require complete exact parent outputs from an unfinished sized fit")
+    checkpoint = checkpoint_artifacts(inventory, root, parent)
+    require(terminal["checkpoint"] == checkpoint and checkpoint["native_progress_present"] is True
+            and checkpoint["identity"] == prepared["identity"]
+            and checkpoint["optimizer"] == prepared["optimizer_checkpoint"]
+            and checkpoint["sized_center"] == prepared["measured_center"]
+            and type(prepared["verified_center_batches"]) is int and prepared["verified_center_batches"] > 0,
+            "Continuation checkpoint differs from the sealed sized preparation")
+    identity = {key: parent[key] for key in ("task", "total_neurons", "geometry_sha256", "package_sha256", "objective")}
+    identity.update(center=item["geometry"]["center"], sized_fit_sha256=item["source_overlay_sha256"]["sized_fit.json"])
+    require(read(_io_path(Path(checkpoint["identity"]["path"]))) == identity,
+            "Parent checkpoint changed its frozen objective, center or geometry")
+    pause = local_receipt(files["wang_fit/paused_checkpoint.json"], root)
+    progress = local_receipt(files["wang_fit/progress.json"], root)
+    observed = read(_io_path(Path(progress["path"])))
+    require(pause == prepared["pause"] and progress == prepared["progress"]
+            and read(_io_path(Path(pause["path"])))["status"] == "session_checkpoint_saved"
+            and observed["status"] == "paused_checkpoint" and observed["task"] == task
+            and observed["total_neurons"] == parent["total_neurons"], "Parent pause proof changed")
+    if checkpoint["optimizer"] is not None:
+        state = read(_io_path(Path(checkpoint["optimizer"]["path"])))
+        require(state["final"] is None and state["pending"] == prepared["pending"],
+                "Parent no longer binds the same unfinished optimizer")
+    return dict(resume_preparation=receipt, parent_kernel_attachment=attachment, resume_ancestry=ancestry,
+                copied_input_receipt=parent["copied_input_receipt"])
+
+
 def load_pin(manifest_path, task):
+    return _load_pin(manifest_path, task, frozenset())
+
+
+def _load_pin(manifest_path, task, visited):
     manifest = bind(manifest_path)
+    key = manifest["path"], task
+    require(key not in visited, "Cyclic exact sized continuation custody")
+    visited = visited | {key}
     document = bound(manifest)
     require(document["schema"] == MANIFEST_SCHEMA and document["pins"].keys() <= TASKS.keys()
             and task in document["pins"], "Use an explicit exact pin for this sized task")
@@ -67,14 +168,18 @@ def load_pin(manifest_path, task):
             and sha256(json.dumps(physical, sort_keys=True, allow_nan=False).encode()).hexdigest() == fingerprint,
             "Handoff does not bind the exact sized geometry")
     notebook, capsule = item["notebook"], item["input_capsule"]
-    require(bind(notebook["path"]) == notebook and bind(capsule["path"]) == capsule
-            and notebook_fingerprint(Path(notebook["path"]).read_text(encoding="utf-8")) == entry["source_fingerprint"],
-            "The pin does not attest the same sized notebook source")
+    require(bind(notebook["path"]) == notebook and bind(capsule["path"]) == capsule,
+            "The frozen sized notebook or capsule changed")
+    continuation = check_resume(entry, item, handoff_ref, task, visited)
+    if continuation is None:
+        require(notebook_fingerprint(Path(notebook["path"]).read_text(encoding="utf-8")) == entry["source_fingerprint"],
+                "The pin does not attest the same sized notebook source")
     require(item["input_dataset"]["is_private"] is True and item["input_dataset"]["version"] == 1,
             "Original sized source must use its exact private input")
     copied_input = None
     if dataset != item["input_dataset"]["ref"]:
-        copied_input = bind(Path(manifest["path"]).with_name(f"input_{task}.json"))
+        copied_input = (continuation["copied_input_receipt"] if continuation is not None
+                        else bind(Path(manifest["path"]).with_name(f"input_{task}.json")))
         staged = bound(copied_input)
         plan = staged["plan"]
         remote = staged["remote"]
@@ -88,11 +193,13 @@ def load_pin(manifest_path, task):
     objective = handoff["objective"]
     require(all(HEX.fullmatch(value) for value in (item["incarnation"], objective["sha256"], capsule["sha256"])),
             "Sized task has no immutable package and objective identity")
+    inherited = {} if continuation is None else {key: value for key, value in continuation.items()
+                                                 if key != "copied_input_receipt"}
     return dict(schema=MANIFEST_SCHEMA, manifest=manifest, handoff=handoff_ref, task=task, owner=owner, profile=profile,
                 ref=ref, version=entry["version"], dataset=dataset, source_fingerprint=entry["source_fingerprint"],
                 input_capsule_sha256=capsule["sha256"], private_gpu=True, package_sha256=item["incarnation"],
                 objective=objective["sha256"], total_neurons=geometry["total_neurons"], geometry_sha256=fingerprint,
-                copied_input_receipt=copied_input)
+                copied_input_receipt=copied_input, **inherited)
 
 
 def inventory_identity(inventory, pin):
