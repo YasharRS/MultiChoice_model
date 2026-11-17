@@ -18,6 +18,7 @@ from behavioral.research.case_locked_readout import apply_policy
 from behavioral.research.control_eligibility import preferred_response
 from behavioral.research.final_wang_native import PROTECTED, load_archive
 from behavioral.research.intrinsic_plan import control_evidence
+from decision.inputs import RateSchedule
 from decision.readout import causal_rates
 from decision.synaptic_precision import SynapticCircuit, parameter_vectors
 from decision.validation import compare_snapshots
@@ -191,14 +192,15 @@ def expected_variables(cfg, parameters):
     return values
 
 
-def audit_batch(archive, folder, mode, items, parameters, cfg, job, evidence, gain, slots=None):
+def audit_batch(archive, folder, mode, items, parameters, cfg, job, evidence, gain, slots=None, *, raw_output=None):
     files = archive.verified
     geometry = job["geometry"]
-    tags = gpu.geometry_tags(geometry)
+    protocol = gpu.protocol_for_job(job, geometry)
+    tags = gpu.native_tags(geometry, protocol)
     slots = list(range(cfg.batch_size)) if slots is None else slots
     proof = read(files[folder + "/verified.json"])
     attempt = proof["activity"]
-    require(proof["key"] == gpu.batch_identity(mode, items, parameters, cfg.seed, slots, geometry)
+    require(proof["key"] == gpu.batch_identity(mode, items, parameters, cfg.seed, slots, geometry, protocol)
             and proof["native_end"] > proof["native_start"]
             and all(proof.get(key) == value for key, value in tags.items())
             and re.fullmatch(r"attempt-[0-9a-f]{32}/activity\.npz", attempt),
@@ -232,12 +234,19 @@ def audit_batch(archive, folder, mode, items, parameters, cfg, job, evidence, ga
     require(actual.keys() == expected.keys() and all(actual[key].dtype == expected[key].dtype
             and np.array_equal(actual[key], vector) for key, vector in expected.items()),
             "Returned circuit arrays differ from the requested same-geometry physical parameters")
-    # The legacy byte-transport checker packs rates by slot and class, independent of neuron count.
-    legacy.audit_transport(transport, files[name], requested, gain, cfg.n_choices, cfg.seed)
-    raw_rate = causal_rates(values["pool_counts"], dt_ms=cfg.dt_ms, pool_size=cfg.pool_size, window_ms=50.)
-    chosen = apply_policy(raw_rate, values["time_ms"], job["decision_readout"], window_ms=1000.)
+    if protocol is None:
+        legacy.audit_transport(transport, files[name], requested, gain, cfg.n_choices, cfg.seed)
+        raw_rate = causal_rates(values["pool_counts"], dt_ms=cfg.dt_ms, pool_size=cfg.pool_size, window_ms=50.)
+        chosen = apply_policy(raw_rate, values["time_ms"], job["decision_readout"], window_ms=1000.)
+    else:
+        stimulus = gpu.short_stimulus().stimulus_schedule(requested, gain, cfg, protocol, control=(mode == "control"))
+        schedule = RateSchedule(stimulus, dt_ms=cfg.dt_ms).packed(cfg)
+        legacy.audit_transport(transport, files[name], requested, gain, cfg.n_choices, cfg.seed, physical_schedule=schedule)
+        chosen = gpu.short_stimulus().decode(values["pool_counts"], values["time_ms"], cfg, protocol)
     require(all(np.array_equal(values[key], field, equal_nan=True) for key, field in chosen.items()),
             "Saved choices do not replay using the true pool size and locked decision rule")
+    if raw_output is not None:
+        raw_output(values)
     if mode == "anchor":
         name = prefix + "replay_raster.npz"
         require(archive.files[name]["sha256"] == proof["raster_sha256"], "Sized replay raster changed")
@@ -282,9 +291,10 @@ def verify_kinetic(archive, worker, cfg, overlay, expected):
             "Sized CPU fixture lacks verified replica isolation")
 
 
-def audit_seed_replay(archive, job, paired, evidence, gain, overlay):
+def audit_seed_replay(archive, job, paired, evidence, gain, overlay, *, required_seeds=None):
     geometry = job["geometry"]
-    tags = gpu.geometry_tags(geometry)
+    protocol = gpu.protocol_for_job(job, geometry)
+    tags = gpu.native_tags(geometry, protocol)
     approvals = {}
     kinetic_sessions = set()
     pattern = re.compile(rf"{NATIVE}sessions/([0-9a-f]{{32}})/(\d+)/replay/approved\.json")
@@ -296,7 +306,7 @@ def audit_seed_replay(archive, job, paired, evidence, gain, overlay):
         seed = int(number)
         replay = name.removesuffix("/approved.json")
         root = replay.removesuffix("/replay")
-        cfg = gpu.native_config(geometry["task"], seed, geometry)
+        cfg = gpu.native_config(geometry["task"], seed, geometry, protocol)
         anchor = paired["anchors"][number]
         saved = read(path)
         devices = saved["physical_devices"]
@@ -332,10 +342,13 @@ def audit_seed_replay(archive, job, paired, evidence, gain, overlay):
             require(max(a["native_start"], b["native_start"]) < min(a["native_end"], b["native_end"]),
                     "Sized technical replays did not actually overlap across devices")
             outcomes.extend(raw for _, raw in pair)
-        rebuilt = gpu.sized_replay_check(outcomes, cfg, job["decision_readout"], mask)
+        rebuilt = gpu.sized_replay_check(outcomes, cfg, job["decision_readout"], mask, protocol)
         require(rebuilt == saved["fresh_sized_replay"], "Published full/masked sized replay proof differs")
         approvals.setdefault(seed, set()).add((session, root))
-    require(set(approvals) == {row["seed"] for row in paired["repeats"]}
+    observed = set(approvals)
+    native_seeds = {row["seed"] for row in paired["repeats"]}
+    required = native_seeds if required_seeds is None else set(required_seeds)
+    require(required <= observed <= native_seeds
             and all(session in kinetic_sessions for paths in approvals.values() for session, _ in paths),
             "All exact physical repeat seeds need verified sized two-device proofs")
     return {seed: [root for _, root in sorted(paths)] for seed, paths in approvals.items()}

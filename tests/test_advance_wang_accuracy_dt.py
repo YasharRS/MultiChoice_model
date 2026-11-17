@@ -1,0 +1,67 @@
+"""Controller contracts for repeat-wise gains and staged trial histories."""
+
+import pytest
+
+from behavioral.research.roshan_native_protocol import make_protocol
+from decision.synaptic_precision import SynapticCircuit
+from tools import advance_wang_accuracy_dt as stage
+from tools import score_wang_accuracy_dt as scoring
+from tools.propose_final_wang_fit import save
+
+
+def record(identity, *, J, paired=(), eligible=False):
+    return dict(schema=stage.search.MEASUREMENT_SCHEMA, scope=scoring.SCOPE, task="3class",
+                stage=140, repeat_ids=stage.R3 if paired else stage.R1, reference_J=1.,
+                physical_trial_identity=identity, selected=dict(
+                    J=J, threshold_hz=25., score=dict(eligible_for_promotion=eligible,
+                    passes_scientific_gates=False), per_repeat_J_delta=list(paired),
+                    paired_improvement_repeats=sum(delta < 0. for delta in paired)))
+
+
+def test_pilot_design_freezes_inactive_fields():
+    center = SynapticCircuit().to_dict()
+    proposals = stage.pilot_circuits(center)
+    assert proposals == stage.pilot_circuits(center)
+    assert len({tuple(sorted(row.items())) for row in proposals}) == 4
+    for key, (lo, hi) in stage.INITIAL.items():
+        assert lo < min(row[key] for row in proposals) < center[key] < max(row[key] for row in proposals) < hi
+    assert all(row["gaba_decay_ms"] == center["gaba_decay_ms"] for row in proposals)
+
+
+def test_kaggle_rounds_count_only_after_the_exact_science_paths_finish(tmp_path):
+    registration, plan_pin = dict(sha256="1" * 64), dict(sha256="2" * 64)
+    base = dict(plan_sha256=plan_pin["sha256"], geometry=dict(geometry_sha256="3" * 64),
+                native_protocol=make_protocol())
+    plan = dict(phase_manifest_sha256="4" * 64)
+    center = SynapticCircuit().to_dict()
+    params = stage.pilot_circuits(center)
+    identities = [stage.native_key(parameter, base, plan) for parameter in params]
+    pilot_history = []
+    for n in range(3):
+        pin = save(tmp_path / f"previous-{n}.json", dict(
+            schema=stage.SCHEMA, task="3class", registration=registration, plan=plan_pin,
+            action="measure_BoTorch_proposals", proposal=dict(actual_costs_only=True),
+            dispatch=dict(phase="train_full", trials=[stage.trial(f"probe-{n}", params[n], stage.R1)])))
+        pilot_history.append(pin["path"])
+
+    args = registration, "3class", base, plan
+    r1_a, r1_b = (record(identity, J=1.1) for identity in identities[:2])
+    r1_c = record(identities[2], J=.8, eligible=True)
+    def progress(rows, *, pending=(), previous=pilot_history):
+        return stage.round_progress(previous, *args, rows, pending, None)
+
+    unfinished = progress([r1_a, r1_b, r1_c], pending=[identities[1]])
+    assert unfinished["consecutive_complete_rounds_without_gain"] == 1
+    assert [r["complete"] for r in unfinished["rounds"]] == [True, False, False]
+    plateau = progress([r1_a, r1_b, r1_c])
+    assert plateau["consecutive_complete_rounds_without_gain"] == 2
+    assert plateau["best_measured_is_scientific_acceptance"] is False
+    assert plateau["best_measured"]["physical_trial_identity"] == identities[2]
+
+    jitter = record(identities[2], J=.98, paired=(-.08, -.02, .03), eligible=True)
+    assert stage.confirmed_gain(jitter) is None
+    gain = record(identities[2], J=.8, paired=(-.21, -.19, -.20), eligible=True)
+    advanced = progress([r1_a, r1_b, r1_c, gain])
+    assert advanced["consecutive_complete_rounds_without_gain"] == 0
+    assert advanced["best_repeatable"]["gain_vs_reference"] == pytest.approx(.2)
+    assert advanced["best_repeatable"]["physical_identity"] == identities[2]

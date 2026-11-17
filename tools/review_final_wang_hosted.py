@@ -28,7 +28,7 @@ from tools.final_wang_kaggle_gpu import checked_batch, coverage, digest, endpoin
 from tools.final_wang_kaggle_loop import GUARD_TOLERANCE, R3, R10, SCHEMA, digest as lock_digest
 
 
-def audit_transport(transport, readback, evidence, gain, k, seed):
+def audit_transport(transport, readback, evidence, gain, k, seed, *, physical_schedule=None):
     variables = load_archive(readback)
     checks = transport["parameter_readback"]
     specs = transport["arrays"]
@@ -39,15 +39,16 @@ def audit_transport(transport, readback, evidence, gain, k, seed):
     require(all(check["elements"] == variables[check["variable"]].size for check in checks),
             "Applied circuit array size differs")
 
-    cfg = WangConfig(k, batch_size=20, seed=seed, stim_on_ms=50., stim_off_ms=1050.)
-    schedule = RateSchedule(construct_schedule(evidence, gain, offset_ms=1050.)).packed(cfg)
+    if physical_schedule is None:
+        cfg = WangConfig(k, batch_size=20, seed=seed, stim_on_ms=50., stim_off_ms=1050.)
+        physical_schedule = RateSchedule(construct_schedule(evidence, gain, offset_ms=1050.)).packed(cfg)
     timed = [spec for spec in specs if spec["kind"] == "TimedArray"]
     require(len(timed) == 1 and timed[0]["variable"] == "wang_stimulus_rates.values",
             "Expected exactly one frozen sensory rate argument")
     for spec in specs:
         name = spec["variable"]
         if spec["kind"] == "TimedArray":
-            actual = schedule
+            actual = physical_schedule
         else:
             require(spec["kind"] == "VariableView", "Unknown native argument type")
             actual = variables[name]

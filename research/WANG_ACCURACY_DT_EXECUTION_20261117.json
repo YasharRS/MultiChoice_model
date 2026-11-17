@@ -1,0 +1,71 @@
+{
+  "schema": "wang500_staged_fit_execution_v1",
+  "recorded_at": "2026-11-17T10:43:28.030453+00:00",
+  "account": "hmohammadi03",
+  "state": "active_exact_native_reference",
+  "approved_protocol": {
+    "path": "research/WANG_ACCURACY_DT_500MS_20261117.json",
+    "sha256": "6763335b1eef9ec9e64adea197167470eae7793472ddfa389b7e9719c8a2155f"
+  },
+  "initial_preflight": {
+    "path": "../work/continuous_wang_20261116_v50/accuracy_dt_500ms_prepared_01/preflight.json",
+    "sha256": "5719a756985d950eb2c4d6b0db2d72700909e3fa0db4665e5af438a84f53b1da"
+  },
+  "reference_natives": {
+    "3class": {
+      "ref": "hmohammadi03/t11-wang500-train-full-afb388d6e8e0",
+      "exact_version": 1,
+      "source_fingerprint": "67dbd1bb935fe352f38a7d177aad99db4f3519df64cbac627eab672e23854297",
+      "receipt": {
+        "path": "../work/wa_dt500_03/t11-wang500-train-full-afb388d6e8e0/deployment.json",
+        "sha256": "7cb62a556df89f9a9163e23d7c43dde6ef885be734838be3c75bbbf8742ca8b9"
+      },
+      "phases": [
+        6,
+        15,
+        21,
+        27
+      ]
+    },
+    "4class": {
+      "ref": "hmohammadi03/w0-wang500-train-full-5a29440c9c31",
+      "exact_version": 1,
+      "source_fingerprint": "4459a3eb1301c9711490525016353ea968e5ec392c33a5e054ec131a85526ccf",
+      "receipt": {
+        "path": "../work/wa_dt500_03/w0-wang500-train-full-5a29440c9c31/deployment.json",
+        "sha256": "6abe40c9c1914b0da72f471ad753ceb18f087eefe509eb68488b20767692c1a2"
+      },
+      "phases": [
+        8,
+        20,
+        28,
+        36
+      ]
+    }
+  },
+  "private_gpu_requested": "NvidiaTeslaT4",
+  "checks": {
+    "exact_private_version_verified": true,
+    "dual_CUDA_toolchain_probe_passed": true,
+    "scientific_optimizer_cost_measured_yet": false,
+    "human_fit_accepted": false,
+    "raw_human_records_uploaded": false,
+    "legacy_scores_used": false
+  },
+  "runtime": {
+    "watch": "../work/wa_dt500_03/reference_controller.json",
+    "fitting": "../work/wa_dt500_03/fit_controller.json",
+    "exact_reference_observer": true,
+    "automatic_verified_stage_feedback": true
+  },
+  "reconciled_failed_intents": [
+    {
+      "path": "../work/wa_dt500_02/t11-wang500-train-full-e731bb05d9a7/submission_reconciled_absent.json",
+      "sha256": "822a5a72a7c90c21814375e71aa868d12bb10bcb069cf69e8e9cad1f6d17037b"
+    },
+    {
+      "path": "../work/wa_dt500_02/w0-wang500-train-full-8d6960635289/submission_reconciled_absent.json",
+      "sha256": "312d753fbd56452d467ba5653de54fb42017c9b378af5becd52ca6ea7b085edf"
+    }
+  ]
+}

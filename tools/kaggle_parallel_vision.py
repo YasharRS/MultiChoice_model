@@ -184,11 +184,14 @@ def account_client(job, timeout=(20, 120)):
     import kagglesdk.kaggle_http_client as http_module
     from kagglesdk.security.types.oauth_service import IntrospectTokenRequest
     http_module.get_access_token_from_env = lambda: (None, None)
-    profile = registered_profiles()[job["profile"]]
+    explicit_keychain = job.get("credential_store") == "os_keychain"
+    if explicit_keychain and job["profile"] != job["account"]:
+        raise RuntimeError("An explicit OS credential must match the exact assigned account name")
+    profile = {"credential_store": "os_keychain"} if explicit_keychain else registered_profiles()[job["profile"]]
     suffix = profile.get("config_dir", "")
     config_dir = Path.home() / (".kaggle-" + suffix if suffix else ".kaggle")
     token_file = config_dir / "access_token"
-    token = token_file.read_text().strip() if token_file.exists() else None
+    token = token_file.read_text().strip() if not explicit_keychain and token_file.exists() else None
     if not token and profile.get("credential_store") == "os_keychain":
         from kaggle_switch.keychain import get_token
         token = get_token(job["profile"])
