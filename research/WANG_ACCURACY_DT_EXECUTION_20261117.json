@@ -620,5 +620,40 @@
     "native_jobs_restarted": false,
     "scientific_fit_accepted": false,
     "held_outcomes_used": false
+  },
+  "R3_negative_findings_to_first_measured_BO_round": {
+    "recorded_at": "2026-11-17T16:14:42.232866+00:00",
+    "controller_epoch": {
+      "path": "../work/wa_dt500_04/fit_controller_input_route_active_01.json",
+      "sha256": "8086f14a1bfc2b4c56c462b6666e79d42e85a2e647dbdb701c7700eed7f0b72b"
+    },
+    "t11": {
+      "path": "../work/wa_dt500_04/t11_second_R3_and_first_measured_BO_01.json",
+      "sha256": "f3227b4444e05a4c6ab42d3b45a78dffabb77a3aecf6416eace8cc1b5df38994"
+    },
+    "W0": {
+      "path": "../work/wa_dt500_04/W0_first_candidate_R3_and_measured_BO_01.json",
+      "sha256": "a31d666b902c9086b8b1b747b0a970154d078b75e2a13b6b367e41e20259aab9"
+    },
+    "objective": "accuracy_and_mean_DT",
+    "confidence_in_objective": false,
+    "held_outcomes_used": false,
+    "fit_accepted": false,
+    "proposal_method": "BoTorch_constrained_qLogNEI",
+    "observations_per_task_at_fidelity100": 5,
+    "completed_t11_R3s_better_than_reference": 0,
+    "completed_W0_candidate_R3s_better_than_reference": 0,
+    "scope": "Same original TRAIN source split, 100 stimuli per class in the next paired R1 candidate stage",
+    "old_neural_export_private_custody": {
+      "restoration": {
+        "path": "../work/wa_dt500_04/old_native_private_k4-link-source_01/restoration_index.json",
+        "sha256": "70fae774aef1c00f4f03a7b89589c240e8ffea1e4fe469ebab52aedcaaf29d3f"
+      },
+      "reclamation": {
+        "path": "../work/wa_dt500_04/old_native_private_k4-link-source_01/local_reclamation_01.json",
+        "sha256": "041f9cd9f4f6fe85d3f211d7e4796a78b305eb3b46266e87ea9ea6d59a469351"
+      },
+      "payload_bytes": 125787662
+    }
   }
 }
