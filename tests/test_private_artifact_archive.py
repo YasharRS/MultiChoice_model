@@ -190,3 +190,91 @@ def test_work_export_reclamation_requires_exact_contained_approval(tmp_path, mon
     assert target.is_file()
     with pytest.raises(ValueError, match="contained ZIP"):
         archive.reclamation_review(plan_path, verified, tmp_path / "outside.json", approved_work_exports=[source])
+
+def test_resumable_upload_probes_the_same_session_and_sends_exact_remaining_bytes(tmp_path):
+    from requests.exceptions import ConnectionError
+
+    chunk = archive.UPLOAD_CHUNK_BYTES
+    payload = bytes(range(256)) * (chunk // 256) + b"archive-tail"
+    source = tmp_path / "archive.bin"
+    source.write_bytes(payload)
+    url = "https://storage.test/upload?private=live-in-memory"
+    accepted = bytearray()
+    responses = []
+    progress = []
+
+    def put(target, *, data, headers, timeout, allow_redirects):
+        assert target == url and timeout == archive.UPLOAD_TIMEOUT and allow_redirects is False
+        assert headers["Content-Length"] == str(len(data)) and len(data) <= chunk
+        content_range = headers["Content-Range"]
+        responses.append(content_range)
+        if len(responses) == 1:
+            assert data == payload[:chunk]
+            accepted.extend(data[:chunk-256])
+            raise ConnectionError(url)
+        if content_range == f"bytes */{len(payload)}":
+            assert not data
+            return SimpleNamespace(status_code=308, headers={"Range": f"bytes=0-{len(accepted)-1}"})
+        start = len(accepted)
+        assert content_range == f"bytes {start}-{len(payload)-1}/{len(payload)}"
+        assert data == payload[start:]
+        accepted.extend(data)
+        return SimpleNamespace(status_code=201, headers={})
+
+    assert archive.transfer_resumable_blob(url, source, len(payload), put=put, on_progress=progress.append) == len(payload)
+    assert bytes(accepted) == payload and progress == [chunk-256, len(payload)]
+    assert len(responses) == 3 and list(tmp_path.iterdir()) == [source]
+
+
+@pytest.mark.parametrize("status,response_range,error", [
+    (200, None, "completion before"),
+    (308, "bytes=0-8", "outside the transmitted"),
+    (308, "bytes=2-3", "invalid acknowledged"),
+    (305, None, "HTTP 305"),
+])
+def test_resumable_upload_refuses_premature_or_untrusted_ack(tmp_path, monkeypatch, status, response_range, error):
+    source = tmp_path / "archive.bin"
+    source.write_bytes(b"abcdefghij")
+    monkeypatch.setattr(archive, "UPLOAD_CHUNK_BYTES", 4)
+    headers = {"Range": response_range} if response_range else {}
+    calls = []
+
+    def put(*args, **kwargs):
+        calls.append((args, kwargs))
+        return SimpleNamespace(status_code=status, headers=headers)
+
+    with pytest.raises(RuntimeError, match=error):
+        archive.transfer_resumable_blob("https://storage.test/resume", source, 10, put=put)
+    assert len(calls) == 1
+
+
+def test_resumable_upload_bounds_uncertain_probes_without_exposing_signed_url(tmp_path):
+    from requests.exceptions import ConnectionError
+
+    source = tmp_path / "archive.bin"
+    source.write_bytes(b"payload")
+    url = "https://storage.test/upload?private=do-not-persist"
+    requests = []
+
+    def put(target, *, headers, **kwargs):
+        requests.append(headers["Content-Range"])
+        raise ConnectionError(target)
+
+    with pytest.raises(RuntimeError, match="could not be reconciled") as error:
+        archive.transfer_resumable_blob(url, source, 7, put=put)
+    assert url not in str(error.value) and error.value.__cause__ is None and error.value.__suppress_context__
+    assert requests == ["bytes 0-6/7"] + ["bytes */7"] * archive.UPLOAD_STALL_LIMIT
+
+
+def test_resumable_upload_does_not_spin_when_no_bytes_are_acknowledged(tmp_path):
+    source = tmp_path / "archive.bin"
+    source.write_bytes(b"payload")
+    requests = []
+
+    def put(target, *, headers, **kwargs):
+        requests.append(headers["Content-Range"])
+        return SimpleNamespace(status_code=308, headers={})
+
+    with pytest.raises(RuntimeError, match="did not acknowledge progress"):
+        archive.transfer_resumable_blob("https://storage.test/resume", source, 7, put=put)
+    assert requests == ["bytes 0-6/7"] * archive.UPLOAD_STALL_LIMIT

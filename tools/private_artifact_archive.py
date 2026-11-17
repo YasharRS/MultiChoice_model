@@ -251,6 +251,97 @@ def verify(plan_path, output):
     return result
 
 
+UPLOAD_CHUNK_BYTES = 8 * 1024 * 1024
+UPLOAD_TIMEOUT = (30, 90)
+UPLOAD_STALL_LIMIT = 3
+UPLOAD_TRANSIENT = {408, 429, 500, 502, 503, 504}
+
+
+def _put_blob_range(put, url, payload, content_range):
+    headers = {"Content-Type": "application/octet-stream", "Content-Length": str(len(payload))}
+    if content_range is not None:
+        headers["Content-Range"] = content_range
+    response = put(url, data=payload, headers=headers, timeout=UPLOAD_TIMEOUT, allow_redirects=False)
+    return response.status_code, response.headers.get("Range")
+
+
+def _probe_blob_range(put, url, size):
+    from requests.exceptions import ConnectionError, RequestException, Timeout
+
+    # Query the same in-memory session after uncertainty. No new blob is started.
+    for _ in range(UPLOAD_STALL_LIMIT):
+        try:
+            status, response_range = _put_blob_range(put, url, b"", f"bytes */{size}")
+        except (ConnectionError, Timeout):
+            continue
+        except RequestException:
+            raise RuntimeError("Blob offset probe was rejected") from None
+        if status not in UPLOAD_TRANSIENT:
+            return status, response_range
+    raise RuntimeError("Blob offset could not be reconciled in this upload session") from None
+
+
+def _acknowledged_offset(response_range):
+    if response_range is None:
+        return 0
+    bound = re.fullmatch(r"bytes=0-([0-9]{1,19})", response_range)
+    if not bound:
+        raise RuntimeError("Blob returned an invalid acknowledged byte range")
+    return int(bound.group(1)) + 1
+
+
+def transfer_resumable_blob(url, path, size, *, put, on_progress=None):
+    """Upload exact source bytes in bounded ranges, without a resumable secret on disk."""
+    from requests.exceptions import ConnectionError, RequestException, Timeout
+
+    target = urlsplit(url)
+    require(target.scheme == "https" and target.hostname and not target.username
+            and not target.password and not target.fragment, "HTTPS upload required")
+    require(type(size) is int and size >= 0, "Invalid local blob byte count")
+    offset, stalled = 0, 0
+    with Path(path).open("rb") as stream:
+        require(os.fstat(stream.fileno()).st_size == size, "Local blob size changed")
+        while True:
+            end = min(size, offset + UPLOAD_CHUNK_BYTES)
+            if offset == size and size:
+                status, response_range = _probe_blob_range(put, url, size)
+            else:
+                stream.seek(offset)
+                payload = stream.read(end - offset)
+                require(len(payload) == end - offset, "Local blob ended before planned length")
+                content_range = f"bytes {offset}-{end - 1}/{size}" if size else None
+                try:
+                    status, response_range = _put_blob_range(put, url, payload, content_range)
+                except (ConnectionError, Timeout):
+                    status, response_range = _probe_blob_range(put, url, size)
+                except RequestException:
+                    raise RuntimeError("Blob transfer request was rejected") from None
+                else:
+                    if status in UPLOAD_TRANSIENT:
+                        status, response_range = _probe_blob_range(put, url, size)
+                finally:
+                    del payload
+            if status in (200, 201):
+                if end != size:
+                    raise RuntimeError("Blob reported completion before its final byte was sent")
+                if on_progress is not None:
+                    on_progress(size)
+                return size
+            if status != 308:
+                raise RuntimeError(f"Private blob upload failed with HTTP {status}")
+            acknowledged = _acknowledged_offset(response_range)
+            if not offset <= acknowledged <= end:
+                raise RuntimeError("Blob acknowledged bytes outside the transmitted range")
+            if acknowledged == offset:
+                stalled += 1
+                if stalled >= UPLOAD_STALL_LIMIT:
+                    raise RuntimeError("Blob did not acknowledge progress")
+            else:
+                offset, stalled = acknowledged, 0
+                if on_progress is not None:
+                    on_progress(offset)
+
+
 def upload(plan_path, journal):
     import requests
     from kagglesdk.blobs.types.blob_api_service import ApiStartBlobUploadRequest, ApiBlobType
@@ -297,12 +388,16 @@ def upload(plan_path, journal):
                 req.type, req.name, req.content_type = ApiBlobType.DATASET, row["remote_name"], "application/octet-stream"
                 req.content_length, req.last_modified_epoch_seconds = row["bytes"], int(Path(row["local_path"]).stat().st_mtime)
                 blob = client.blobs.blob_api_client.start_blob_upload(req)
-                require(urlsplit(blob.create_url).scheme == "https", "HTTPS upload required")
-                stamp("uploading_direct_file", current_file=row["remote_name"])
-                with Path(row["local_path"]).open("rb") as stream:
-                    response = requests.put(blob.create_url, data=stream, headers={"Content-Type": "application/octet-stream",
-                                            "Content-Length": str(row["bytes"])}, timeout=(30, 600))
-                require(response.status_code in (200, 201), "Blob upload HTTP error")
+                stamp("uploading_resumable_file", current_file=row["remote_name"], acknowledged_bytes=0)
+                try:
+                    transfer_resumable_blob(blob.create_url, row["local_path"], row["bytes"],
+                        put=requests.put, on_progress=lambda offset: stamp(
+                            "uploading_resumable_file", acknowledged_bytes=offset))
+                except Exception as exc:
+                    stamp("blob_transfer_stopped_before_create", error_type=type(exc).__name__,
+                          http_status=http_code(exc))
+                    raise
+                require(sha(row["local_path"]) == row["sha256"], "Source changed during upload")
                 item = types["ApiDatasetNewFile"]()
                 item.token = blob.token
                 new_files.append(item)
