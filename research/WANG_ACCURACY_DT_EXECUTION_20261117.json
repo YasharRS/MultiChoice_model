@@ -183,5 +183,85 @@
     "actual_fitting_proposal_scores_measured": 0,
     "held_scores_measured": 0,
     "fit_accepted": false
+  },
+  "first_pilot_custody": {
+    "recorded_at": "2026-11-17T12:30:38.538797+00:00",
+    "active_goal": true,
+    "fit_accepted": false,
+    "held_outcomes_used": false,
+    "controller": "../work/wa_dt500_04/fit_controller.json",
+    "controller_pid_at_record": 3100,
+    "by_task": {
+      "3class": {
+        "original": {
+          "ref": "hmohammadi03/t11-wang500-train-full-2731992abc40",
+          "exact_version": 1,
+          "deployment": {
+            "path": "../work/wa_dt500_04/t11-wang500-train-full-2731992abc40/deployment.json",
+            "sha256": "ee55cf7b339b6d3fc06fe9e816feee190ebcc418fd4ff102ae3fabcce1b771d1"
+          }
+        },
+        "manual_saved_version": 2,
+        "manual_startup_archive": {
+          "path": "../work/wa_dt500_04/t11_manual_v2_snapshot_01/summary.json",
+          "sha256": "3dd06c52b7e737d8455fcf0f756c6c15f3a90c0d74dcf87eee54eeef53c89b7e"
+        },
+        "manual_cancelled": {
+          "ref": "hmohammadi03/t11-wang500-train-full-2731992abc40",
+          "exact_version": 3,
+          "deployment": {
+            "path": "../work/wa_dt500_04/t11_manual_v3_snapshot_01/deployment.json",
+            "sha256": "739ec4a6bfb42cdf0a988fa02613c47b473cca3a1a19cbd03ac99b89376fe122"
+          }
+        },
+        "retry": {
+          "ref": "hmohammadi03/t11-wang500-train-full-retry-7654f438de9e",
+          "exact_version": 1,
+          "deployment": {
+            "path": "../work/wa_dt500_04/t11-wang500-train-full-retry-7654f438de9e/deployment.json",
+            "sha256": "40ae7862689fc07260584205cecd565460f35acdf80246384f428f5b1f01c8cf"
+          }
+        },
+        "retry_status_at_record": "QUEUED",
+        "physical_package_changed": false,
+        "actual_pilot_cost_measured": false
+      },
+      "4class": {
+        "completed": {
+          "ref": "hmohammadi03/w0-wang500-train-full-e369e738a571",
+          "exact_version": 1,
+          "deployment": {
+            "path": "../work/wa_dt500_04/w0-wang500-train-full-e369e738a571/deployment.json",
+            "sha256": "648d102220042575fb1373efe28279d125bf21d8614f9336abaebc411dab38ed"
+          }
+        },
+        "verified_review": {
+          "path": "../work/wa_dt500_04/w0-wang500-train-full-e369e738a571/verified_01/review.json",
+          "sha256": "761b7b1286223689dc1583437343aa8f64361c6f46befb3fb1d22a4f30bfd576"
+        },
+        "all_published_files_preserved": 221,
+        "measurements": {
+          "path": "../work/wa_dt500_04/controller_stages/4class/step_02/measurements.json",
+          "sha256": "29bc0dee1d12a51c5867e73161368736182e65ad3d22632e43305d5e171deff4"
+        },
+        "plots": {
+          "path": "../work/wa_dt500_04/plots_W0_pilot_R1_01/manifest.json",
+          "sha256": "95ff8ebe86849962652f9a070d5cefd8abea4f7fe0c2365c8cdc21ba1c91037a"
+        },
+        "eligible_native_pilot_count": 1,
+        "promotion_eligible_count": 0,
+        "next_pilot": {
+          "ref": "hmohammadi03/w0-wang500-train-full-cab6c2e64f55",
+          "exact_version": 1,
+          "deployment": {
+            "path": "../work/wa_dt500_04/w0-wang500-train-full-cab6c2e64f55/deployment.json",
+            "sha256": "89b5691d8d560660de4de68065bc73bb829a7ff9359972ee8e430955415c23a8"
+          }
+        },
+        "next_status_at_record": "CANCEL_ACKNOWLEDGED",
+        "next_published_files": 0,
+        "next_stage_cost_measured": false
+      }
+    }
   }
 }
