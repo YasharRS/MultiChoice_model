@@ -1,0 +1,36 @@
+{
+  "schema": "human_DT_tail_descriptive_sensitivity_v1",
+  "source_sha256": "590c2c6d5cca779476997af94557e560766297ae6a45e1f734850b3336c6ef45",
+  "scope": "All 25200 original observations, equal weighting of class-by-noise cells",
+  "source_modified": false,
+  "cleaning_rule_selected": false,
+  "model_fitted_or_rescored": false,
+  "diagnostic": "Hypothetically omit one largest DT per class-by-noise cell; this is an influence check, not a proposed validity rule",
+  "3class": {
+    "observations": 10800,
+    "DT_below_150ms": 267,
+    "DT_above_3s": 71,
+    "DT_above_5s": 10,
+    "DT_above_10s": 0,
+    "equal_cell_mean_DT_s": 0.681288,
+    "diagnostic_mean_DT_s": 0.675152,
+    "diagnostic_mean_decrease_ms": 6.14,
+    "largest_cell_decrease_ms": 11.48,
+    "leave_one_participant_out_median_absolute_mean_change_ms": 10.25,
+    "leave_one_participant_out_maximum_absolute_mean_change_ms": 24.42
+  },
+  "4class": {
+    "observations": 14400,
+    "DT_below_150ms": 387,
+    "DT_above_3s": 92,
+    "DT_above_5s": 38,
+    "DT_above_10s": 5,
+    "equal_cell_mean_DT_s": 0.555834,
+    "diagnostic_mean_DT_s": 0.544073,
+    "diagnostic_mean_decrease_ms": 11.76,
+    "largest_cell_decrease_ms": 45.56,
+    "leave_one_participant_out_median_absolute_mean_change_ms": 6.10,
+    "leave_one_participant_out_maximum_absolute_mean_change_ms": 26.98
+  },
+  "interpretation": "Some DT cell means are tail-sensitive. These calculations do not establish invalidity or improvement in model fit. Endpoint-specific DT exclusion alone leaves the choice sample unchanged."
+}

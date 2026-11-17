@@ -1,0 +1,30 @@
+{
+  "schema": "independent_behavioral_QC_comparison_review_v1",
+  "status": "passed",
+  "reviewer": "/root/cleaning_method_check",
+  "checks": {
+    "all_25200_rows_preserved": true,
+    "original_measured_values_and_identifiers_preserved": true,
+    "permitted_mask_changes_only": true,
+    "choice_RT_confidence_validity_unchanged": true,
+    "all_40_subject_task_threshold_groups_independently_recomputed": true,
+    "primary_exclusion_sets_exactly_reproduced": true,
+    "sensitivity_exclusion_sets_exactly_reproduced": true,
+    "participant_balanced_DT_means_independently_reproduced": true,
+    "all_six_200_draw_human_human_resamples_exactly_reproduced": true,
+    "all_original_images_and_participant_class_noise_cells_retained": true,
+    "frozen_models_parameters_native_curves_DT_offsets_unchanged": true,
+    "source_and_report_hashes_valid": true
+  },
+  "primary_DT_exclusions": {"3class": 15, "4class": 76},
+  "sensitivity_DT_exclusions": {"fast": 286, "slow": 249, "total": 535},
+  "minimum_valid_DT_participants_per_image": {"3class": 19, "4class": 18},
+  "minimum_valid_DT_per_participant_class_noise_cell": {"3class": 33, "4class": 33},
+  "demonstrated_bugs": [],
+  "limitations": [
+    "Conservative statistical trimming does not establish that a recorded response was invalid",
+    "Rule registration is retrospective relative to historical model development",
+    "Historical acquisition code version remains unknown",
+    "No native model fit or new GPU simulation was performed"
+  ]
+}

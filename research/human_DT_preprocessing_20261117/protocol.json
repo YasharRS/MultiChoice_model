@@ -1,0 +1,57 @@
+{
+  "schema": "behavioral_preprocessing_comparison_policy_v1",
+  "scope": "Descriptive full-data preprocessing and sensitivity analysis for the same 20 participants per task, 540/720 noisy stimuli and 25200 original observations",
+  "registration_timing": "Rule fixed before calculating this cleaning comparison; historical raw data and model results were already inspected. This is retrospective, not prospective preregistration.",
+  "source": {
+    "path": "C:/Users/YRS/Documents/ChatGPT/Multi Alternative Decision-Making/work/pooled_human_fit_20261101/phase1_data/trials.csv",
+    "sha256": "590c2c6d5cca779476997af94557e560766297ae6a45e1f734850b3336c6ef45"
+  },
+  "previous_figures": "C:/Users/YRS/Documents/ChatGPT/Multi alternative decision making project/output/figures/best_native_accuracy_dt_20261117_01/report.json",
+  "primary_rule": {
+    "endpoint": "DT",
+    "group": "participant within task, pooling all classes and noise levels",
+    "transform": "natural log of positive finite DT in seconds",
+    "exclusion": "log(DT) > Q3 + 3 * (Q3-Q1)",
+    "quantiles": "numpy quantile linear interpolation",
+    "zero_spread_policy": "No statistical exclusion when IQR is zero; report this case",
+    "lower_tail": "Descriptive flag only; no encoding-time minimum cutoff",
+    "interpretation": "Conservative extreme-slow statistical trimming; an outlier flag alone does not establish recording error"
+  },
+  "fixed_sensitivity_rule": {
+    "endpoint": "DT",
+    "group": "same participant-by-task groups",
+    "exclusion": "absolute(log(DT)-median(log(DT))) > 4 * 1.4826 * MAD(log(DT))",
+    "report_fast_slow_separately": true,
+    "zero_spread_policy": "No statistical exclusion when MAD is zero",
+    "status": "Sensitivity only, never selected as primary based on fit error"
+  },
+  "endpoint_policy": {
+    "original_rows_and_values": "Keep all original records and measured values; export endpoint masks and reasons",
+    "valid_DT": "Original validity AND primary retention rule",
+    "valid_joint_and_time_pair": "Preserve original flags separately; disable analyses requiring DT when DT is masked",
+    "choice_RT_confidence": "Retain their original endpoint-specific validity and all their valid observations",
+    "incorrect_choices": "Retained; correctness and model residuals are never cleaning criteria",
+    "model_predictions_accessed_during_mask_selection": false
+  },
+  "comparison": {
+    "models": "Exact identities, input weights, native choices, neural paths and additive DT offsets from the previous figures are frozen",
+    "new_model_fits_or_GPU_runs": 0,
+    "averaging": "Mean over available sources within each participant and class-noise cell, then equal participant and cell weights",
+    "human_human": "200 registered common-source/independent-subject resamples, 20 participants and 36 sources per class",
+    "human_human_seeds": {"3class": 3003475188, "4class": 3791137992},
+    "human_plot_uncertainty": "2000 participant/source bootstrap draws, seed 20261116, matched random draws across raw and cleaned views",
+    "model_plot_uncertainty": "Reuse the sealed intervals from three actual native repeat blocks",
+    "support_checks": "Every participant/class/noise cell and every presented image retains at least one valid DT",
+    "acceptance": "Accuracy and DT margins separately; retain all previously failed choice/control guards; a cleaning effect cannot establish a newly accepted native model"
+  },
+  "sources": [
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm",
+    "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.675558/full"
+  ],
+  "historical_limitations": [
+    "DT is post-mask first cursor departure according to inspected code, not image-onset neural decision latency",
+    "Historical acquisition code version is not established",
+    "No raw observation or human image may be modified to match model predictions",
+    "Statistical trimming may remove genuine slow decisions; untrimmed results remain visible"
+  ]
+}
