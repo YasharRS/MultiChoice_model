@@ -1,0 +1,124 @@
+{
+  "schema": "shared_half_K3_gain24_preparation_proof_v1",
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\prepare_shared_half_gain24.py",
+    "sha256": "3baf2fa7db8e53f07ca2ad5bce4f635f2b23a97f13217cd9f98c06faf46a4610",
+    "bytes": 5139
+  },
+  "study": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_gain24_native_preparation_01\\study_registration_01.json",
+    "sha256": "18499cc39f15f575346e1aa35ab70108fa235720c48f848a3db5f96e0795900b",
+    "bytes": 7388
+  },
+  "deployment": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_gain24_R1_01\\yasharkhiabanian\\t11-gain24-7f6d2b8da15b\\deployment.json",
+    "sha256": "8d1fa978c62f657a2f15521b0946e2eda3acedb444c0c0cacc153ff11b18d895"
+  },
+  "generated_builder_sha256": "bdba7bb327d6c5c79f23c1893627e0d268ccedf5b8c7455784597d49eb4e5dfb",
+  "input_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_rank_one_half_preparation_01\\inputs\\export_manifest.json",
+    "sha256": "3b4772af58f44531fe227cc40718d433472316fffcf6734059b2302647059b22",
+    "bytes": 12525
+  },
+  "canonical_base_evidence_unchanged": true,
+  "actual_parameters_by_role": {
+    "reference": {
+      "w_plus": 1.6,
+      "inhibition_scale": 1.0,
+      "tau_nmda_ms": 100.0,
+      "background_scale": 1.0,
+      "selective_recurrence_scale": 1.0,
+      "excitatory_tau_ms": 24.0,
+      "nmda_conductance_scale": 1.0,
+      "inhibitory_tau_ms": 10.0,
+      "ampa_decay_ms": 2.0,
+      "gaba_decay_ms": 5.0,
+      "sensory_event_scale": 1.0,
+      "w_minus": 0.8941176470588235,
+      "effective_w_plus": 1.6,
+      "effective_w_minus": 0.8941176470588235
+    },
+    "candidate": {
+      "w_plus": 1.6,
+      "inhibition_scale": 1.0,
+      "tau_nmda_ms": 100.0,
+      "background_scale": 1.0,
+      "selective_recurrence_scale": 1.0,
+      "excitatory_tau_ms": 24.0,
+      "nmda_conductance_scale": 1.0,
+      "inhibitory_tau_ms": 10.0,
+      "ampa_decay_ms": 2.0,
+      "gaba_decay_ms": 5.0,
+      "sensory_event_scale": 1.0,
+      "w_minus": 0.8941176470588235,
+      "effective_w_plus": 1.6,
+      "effective_w_minus": 0.8941176470588235
+    }
+  },
+  "actual_class_gain_spec_by_role": {
+    "reference": {
+      "schema": "filtered_wang_post_frozen_class_scaling_v1",
+      "stage": "post_frozen_nonnegative_evidence_class_scaling",
+      "coordinates": [
+        0.0,
+        0.05
+      ],
+      "class_log_gains": [
+        0.0,
+        0.05,
+        -0.05
+      ],
+      "multipliers": [
+        1.0,
+        1.0512710963760241,
+        0.951229424500714
+      ],
+      "dependent": "-sum(v)",
+      "controls": "unchanged_nominal_evidence",
+      "anchors": "unchanged_zero_vector",
+      "global_gain_fixed": true,
+      "clean_train_q95_fixed": true,
+      "image_or_noise_normalization": false
+    },
+    "candidate": {
+      "schema": "filtered_wang_post_frozen_class_scaling_v1",
+      "stage": "post_frozen_nonnegative_evidence_class_scaling",
+      "coordinates": [
+        -0.01855206194769258,
+        0.048552061947692585
+      ],
+      "class_log_gains": [
+        -0.01855206194769258,
+        0.048552061947692585,
+        -0.030000000000000006
+      ],
+      "multipliers": [
+        0.9816189682660756,
+        1.0497500224284622,
+        0.9704455335485082
+      ],
+      "dependent": "-sum(v)",
+      "controls": "unchanged_nominal_evidence",
+      "anchors": "unchanged_zero_vector",
+      "global_gain_fixed": true,
+      "clean_train_q95_fixed": true,
+      "image_or_noise_normalization": false
+    }
+  },
+  "floating_log_encoding_max_abs_difference": 3.469446951953614e-18,
+  "registered_and_canonical_actual_multipliers_bit_equal": true,
+  "head_lock_forged": false,
+  "fresh_DATA_batches": 54,
+  "fresh_DATA_paths": 1080,
+  "required_fixture_cases": [
+    "default",
+    "mixed_ab",
+    "mixed_ba",
+    "target_tau24_ab",
+    "target_tau24_ba",
+    "target_tau24_pair"
+  ],
+  "new_fits": 0,
+  "remote_submissions": 0,
+  "accepted": false
+}
