@@ -1,0 +1,160 @@
+{
+  "schema": "reviewed_W0_GP_actual_failure_and_bounded_continuation_v1",
+  "recorded_at": "2026-11-18T14:56:04.548160+00:00",
+  "status": "prior_native_R1_reviewed_new_constrained_GP_R1_submitted",
+  "actual_native_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_W0_post_R3_GP_R1_review_01.json",
+    "sha256": "4bb9813d8489ea2f9d9acb72ac069af660b87628125fba2408690a48edd5d9dd",
+    "bytes": 4252
+  },
+  "all_402_outputs_preserved_and_independently_rehashed": true,
+  "bytes": 47344293,
+  "actual_results": [
+    {
+      "role": "reference",
+      "J": 1.5014816763370222,
+      "metrics": {
+        "accuracy_mae": 0.09216177531618708,
+        "DT_mean_mae_s": 0.04390485367709976,
+        "choice_jsd": 0.05844219405956445,
+        "max_response_bias": 0.061395223240811474,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.002777777777777778
+      }
+    },
+    {
+      "role": "actual_GP_candidate",
+      "J": 1.3506531796021424,
+      "metrics": {
+        "accuracy_mae": 0.08290383880825054,
+        "DT_mean_mae_s": 0.04636725543975162,
+        "choice_jsd": 0.06125308480503481,
+        "max_response_bias": 0.07667300101858925,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      }
+    }
+  ],
+  "J_reduction_percent": 10.045310516398532,
+  "all_five_guards_pass": false,
+  "failed_guards": [
+    "choice_jsd",
+    "max_response_bias"
+  ],
+  "guard_deltas": {
+    "accuracy_mae": -0.009257936507936534,
+    "choice_jsd": 0.0028108907454703555,
+    "max_response_bias": 0.015277777777777772,
+    "tie_fraction": 0.0,
+    "timeout_fraction": -0.002777777777777778
+  },
+  "native_device_seconds": 4199.586701802001,
+  "authoritative_billed_wall_seconds": null,
+  "read_only_bottleneck_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_GP_tradeoff_diagnostic_02\\report.json",
+    "sha256": "186463a34fcd9c63ed51b8d0dfdb15f98d7f989a28681f1aa67cee8b18658425",
+    "bytes": 26400
+  },
+  "repeat_noise_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\W0_GP_actual_repeat_noise_review_01.json",
+    "sha256": "7ee123d2182dbca7cdd82518c7581bf08c41dec75ec3831a1388bee7a2377d8d",
+    "bytes": 24113
+  },
+  "interpretation": "J decreased primarily through lower human-relative accuracy MAE, but early additional Cow choices worsened JSD/bias. The Cup/Pear high-noise missing-rival input witness remains. Bias delta is 6.35 times the largest observed old paired SD, a descriptive guide rather than formal inference. Defer blind R3; one updated constrained GP point uses all seven actual R1 observations.",
+  "new_proposal_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\W0_post_bottleneck_GP_independent_review_03.json",
+    "sha256": "1a6b48523bced25623b4b700d2a4492c78cc819ac19b6fbd21669293c7908934",
+    "bytes": 4643
+  },
+  "concrete_packet_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\W0_post_bottleneck_GP_packet_review_01.json",
+    "sha256": "287937c57ef4db9fa89e5cc17f477362a80e6481d687fb71715dea896cd094dc",
+    "bytes": 2080
+  },
+  "new_GP_proposal": {
+    "accepted": false,
+    "constrained_noisy_expected_improvement": 0.009812354616205181,
+    "coordinates": [
+      0.5699056535959244,
+      0.6844665687531233,
+      0.7307601682841778,
+      0.9221896473318338
+    ],
+    "parameters": {
+      "ampa_decay_ms": 2.0,
+      "background_scale": 1.0,
+      "class_log_gain_v1": 0.0,
+      "class_log_gain_v2": 0.0,
+      "class_log_gain_v3": 0.0,
+      "excitatory_tau_ms": 20.569905653595924,
+      "gaba_decay_ms": 5.0,
+      "global_gain": 1.0,
+      "inhibition_scale": 1.0461094823665917,
+      "inhibitory_tau_ms": 10.342233284376562,
+      "nmda_conductance_scale": 0.8705756446119527,
+      "selective_recurrence_scale": 1.0,
+      "sensory_event_scale": 1.0,
+      "tau_nmda_ms": 115.0,
+      "w_plus": 1.636538008414209
+    },
+    "posterior_mean_J": 1.4282248119157437,
+    "posterior_native_guard_feasibility_probability": 0.15234375,
+    "posterior_sd_J": 0.04240955773033269,
+    "requires_actual_native_measurement": true
+  },
+  "GP_predictions_are_not_results": true,
+  "GP_method": "Unchanged fixed-hyperparameter exact Matern52 NumPy/SciPy constrained noisy EI; not Ax/BoTorch",
+  "plateau_rounds": 2,
+  "plateau_not_reset": true,
+  "maximum_additional_R1_after_completed_review": 1,
+  "deferred_R3_request": {
+    "bytes": 8510,
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\advance_01\\next_request.json",
+    "sha256": "c0434db9480831d9245fb35b45d9ad349e824adfa5c7694ca58671a245c6edbd"
+  },
+  "new_deployment": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_post_bottleneck_GP_n1\\aahm18766\\w0-intrinsic-c358f4261792\\deployment.json",
+    "sha256": "2aa54e3b29ca48337e36f6f458dc0d279b37a82cf8612561da432ed87cdfcdcb",
+    "bytes": 7829
+  },
+  "ref": "aahm18766/w0-intrinsic-c358f4261792",
+  "version": 1,
+  "submission_status": "QUEUED",
+  "submission_checked_at": "2026-11-18T14:51:38.405005+00:00",
+  "backup_controller": {
+    "pid": 13076,
+    "session": 76192,
+    "state": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_observer_01\\controller.json"
+  },
+  "terminal_CPU_controller": {
+    "pid": 24004,
+    "session": 57253,
+    "state": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\runtime.json",
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalization_plan_01.json",
+      "sha256": "cbf38390b8bad8bd673a6e92ae69a4d2186eefd059d660dcc632267ad00ec5ce",
+      "bytes": 9606
+    }
+  },
+  "archive_scope": "Code and small aggregate/provenance reports only; raw human rows, per-image targets and native output bank remain private local with hashes.",
+  "plots": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_GP_R1_figures_01\\manifest.json",
+    "sha256": "073b5249f89c2861dcc48bb7b01ac396ba1a8303111deca29614b4faf0d29e1e",
+    "bytes": 2477
+  },
+  "invalid_review_attempts_preserved": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\W0_post_bottleneck_GP_review_01_failure.json",
+      "sha256": "d478b0171d8a81aa2f4a9948837794a606477e45307eb0fa4af0c30a7af82ceb",
+      "bytes": 391
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\W0_post_bottleneck_GP_review_02_failure.json",
+      "sha256": "973840684d122a463aac0b9a5a98f375452b7264b55166c84271ad55d80d1298",
+      "bytes": 396
+    }
+  ],
+  "acceptance_unchanged": true,
+  "accepted": false,
+  "final_identity_locked": false
+}

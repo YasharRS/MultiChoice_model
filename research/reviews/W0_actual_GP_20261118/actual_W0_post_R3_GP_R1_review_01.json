@@ -1,0 +1,99 @@
+{
+  "schema": "independent_actual_W0_constrained_GP_R1_review_v1",
+  "status": "passed",
+  "reviewed_at": "2026-11-18T14:24:27.303580+00:00",
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\review_actual_W0_post_R3_GP_R1_01.py",
+    "sha256": "dbb39a506a2e8806bb361d2e69f028b66e3d7f0f6adb09a32bd7cc1490195001",
+    "bytes": 9190
+  },
+  "scalar_method": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\review_actual_W0_jointLP02_intrinsic_R3_02.py",
+    "sha256": "5881a9dcf2cf442954963750152586127abedb1feee591875c3b3a1e2bc28434",
+    "bytes": 20923
+  },
+  "completion_record": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\completion_record.json",
+    "sha256": "1155ea94dc46e3a23e505a817d341688d28f85857ab08861903183582275a518",
+    "bytes": 7932
+  },
+  "verified_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\native_review_01\\verified_bank.json",
+    "sha256": "e15489bf06bdc982eaad0cf02b1e4f73d49fab7fbd475970c1884fbbc20b080b",
+    "bytes": 10325
+  },
+  "history": {
+    "bytes": 66901,
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\advance_01\\history.json",
+    "sha256": "8e4dc399017d31b978d6476af7b87f7261accc11d9fbe45eff96ee85219eb05f"
+  },
+  "proposal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_01\\next_request.json",
+    "sha256": "f89484b699477bb98f82967922dec6a6080fd89d732d90ada077c08e408767c1"
+  },
+  "rows": 14324,
+  "images": 720,
+  "people": 20,
+  "records": [
+    {
+      "role": "reference",
+      "J": 1.5014816763370222,
+      "metrics": {
+        "accuracy_mae": 0.09216177531618708,
+        "DT_mean_mae_s": 0.04390485367709976,
+        "choice_jsd": 0.05844219405956445,
+        "max_response_bias": 0.061395223240811474,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.002777777777777778
+      }
+    },
+    {
+      "role": "actual_GP_candidate",
+      "J": 1.3506531796021424,
+      "metrics": {
+        "accuracy_mae": 0.08290383880825054,
+        "DT_mean_mae_s": 0.04636725543975162,
+        "choice_jsd": 0.06125308480503481,
+        "max_response_bias": 0.07667300101858925,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      }
+    }
+  ],
+  "J_reduction_percent": 10.045310516398532,
+  "all_five_point_guards_passed": false,
+  "guard_deltas": {
+    "accuracy_mae": -0.009257936507936534,
+    "choice_jsd": 0.0028108907454703555,
+    "max_response_bias": 0.015277777777777772,
+    "tie_fraction": 0.0,
+    "timeout_fraction": -0.002777777777777778
+  },
+  "failed_guards": [
+    "choice_jsd",
+    "max_response_bias"
+  ],
+  "both_HH_components_within_bounds": false,
+  "plateau_rounds": 2,
+  "all_402_files_rehashed": true,
+  "inventory_bytes": 47344293,
+  "independent_proof_counts": {
+    "DATA": 72,
+    "control": 4
+  },
+  "native_device_seconds": 4199.586701802001,
+  "authoritative_billed_wall_seconds": null,
+  "all_past_costs_preserved": true,
+  "raw_audit_reused_unchanged": true,
+  "no_new_fit": true,
+  "no_new_native_run": true,
+  "no_API": true,
+  "accepted": false,
+  "final_identity_locked": false,
+  "generated_R3_request_not_launched": {
+    "bytes": 8510,
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\advance_01\\next_request.json",
+    "sha256": "c0434db9480831d9245fb35b45d9ad349e824adfa5c7694ca58671a245c6edbd"
+  },
+  "next_decision": "Required bottleneck review before any further native point or blind confirmation; lower J does not establish guard-qualified progress."
+}

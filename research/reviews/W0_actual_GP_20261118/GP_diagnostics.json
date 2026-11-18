@@ -1,0 +1,359 @@
+{
+  "GP_condition_numbers": [
+    25.735079982832538,
+    20.588124021887197,
+    31.59622287723654,
+    10.142930922421789,
+    7300.30715198647,
+    45.86299895034997
+  ],
+  "accepted": false,
+  "acquisition_MC_samples": 256,
+  "acquisition_candidates": 63,
+  "actual_observed_J": [
+    1.3506531796021424,
+    1.4071572971101942,
+    1.5014816763370222,
+    1.456226662314555,
+    1.456226662314555,
+    1.4297848041214276,
+    1.5241091833482558
+  ],
+  "actual_reference_J": 1.5014816763370222,
+  "actual_training_observations": 7,
+  "admission_note": "Caller must authenticate artifact pins and coordinate-to-physical provenance; this pure numerical API validates supplied attestations, not files.",
+  "best_expected_improvement": 0.009812354616205181,
+  "design_diagnostics": {
+    "condition_number": 2.2525521118102905,
+    "dimensions": 4,
+    "rank": 4,
+    "singular_values": [
+      2.252552111810291,
+      1.4221659100824382,
+      1.0000000000000004,
+      1.0000000000000002
+    ],
+    "status": "identified_linear_response",
+    "suggested_probe": null
+  },
+  "identity": {
+    "bridge_sha256": "85864481a13db182f66e40c4bc2fc8d4ef73a1cae2274e491c301e97e5ea591d",
+    "geometry_sha256": "b8e988eddd8499b63cf0e590e1e3c6041600888cffa4d97cc593ff9d6ae22244",
+    "neurons": 4000,
+    "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+    "repeat_ids": [
+      0
+    ],
+    "residual_normalization": "registered_margins",
+    "scope": "filtered_DT3_C1_full_cohort_fit",
+    "stimulus_duration_ms": 500.0,
+    "target_sha256": "440ff661ece5e8f3d1bc9c1478b7b7695b90d7f11a30326c4feaf27cc79720b2",
+    "task": "4class",
+    "threshold_hz": 25.0
+  },
+  "kernel": {
+    "length_scale_fitted": false,
+    "length_scale_in_registered_parameter_steps": 1.0,
+    "marginal_likelihood_optimized": false,
+    "name": "Matern_5_2"
+  },
+  "method": "exact_Matern52_GP_constrained_Monte_Carlo_noisy_expected_improvement",
+  "modeled_noninferiority_guards": [
+    "accuracy_mae",
+    "choice_jsd",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "noise": {
+    "R3_noise_evidence": [
+      {
+        "coordinates": [
+          -0.0842857142857163,
+          1.0,
+          1.0000000000000009,
+          1.0000000000000009
+        ],
+        "native_validation_sha256": "8bd1aa82ecc30d5c03a22075461db181b52ee6b221b3a7be5252209f134dbc0b",
+        "raw_sample_variance": {
+          "J": 7.323121120452554e-05,
+          "accuracy_mae": 9.672199126564192e-07,
+          "choice_jsd": 2.3737530559744916e-06,
+          "max_response_bias": 4.501028806584398e-06,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 6.430041152263375e-07
+        }
+      },
+      {
+        "coordinates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_validation_sha256": "df1671983f6068a7785cc31b133e48cc75ff3abf52454c05dc45ecabc85d2d0e",
+        "raw_sample_variance": {
+          "J": 0.000601181947675232,
+          "accuracy_mae": 0.0,
+          "choice_jsd": 0.0,
+          "max_response_bias": 0.0,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 0.0
+        }
+      },
+      {
+        "coordinates": [
+          0.0,
+          0.0,
+          1.0000000000000009,
+          0.0
+        ],
+        "native_validation_sha256": "6126c36b4052ecf3ae7c9be5fcc39b286f2e0669d7aa66738728c1e147e7a680",
+        "raw_sample_variance": {
+          "J": 0.000540518869116783,
+          "accuracy_mae": 2.8588435374149207e-06,
+          "choice_jsd": 3.059547220802636e-06,
+          "max_response_bias": 4.5010288065844174e-06,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 6.430041152263375e-07
+        }
+      },
+      {
+        "coordinates": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "native_validation_sha256": "5ff58548d588edebb9376277ecee1bbdb35383d3cbb54ec475dccdb38769e4d6",
+        "raw_sample_variance": {
+          "J": 0.0004989260266363356,
+          "accuracy_mae": 3.105667884437688e-06,
+          "choice_jsd": 1.613256805211406e-06,
+          "max_response_bias": 5.787037037037102e-06,
+          "tie_fraction": 0.0,
+          "timeout_fraction": 6.430041152263375e-07
+        }
+      }
+    ],
+    "R3_rows_added_as_training_observations": 0,
+    "likelihood_variance": [
+      [
+        0.04,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001
+      ],
+      [
+        7.323121120452554e-05,
+        9.672199126564192e-07,
+        2.3737530559744916e-06,
+        4.501028806584398e-06,
+        1e-08,
+        6.430041152263375e-07
+      ],
+      [
+        0.000601181947675232,
+        1e-08,
+        1e-08,
+        1e-08,
+        1e-08,
+        1e-08
+      ],
+      [
+        0.04,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001
+      ],
+      [
+        0.000540518869116783,
+        2.8588435374149207e-06,
+        3.059547220802636e-06,
+        4.5010288065844174e-06,
+        1e-08,
+        6.430041152263375e-07
+      ],
+      [
+        0.0004989260266363356,
+        3.105667884437688e-06,
+        1.613256805211406e-06,
+        5.787037037037102e-06,
+        1e-08,
+        6.430041152263375e-07
+      ],
+      [
+        0.04,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001,
+        0.0001
+      ]
+    ],
+    "note": "R3 variance estimates single-repeat variability; diagonal likelihood ignores paired cross-point noise correlation.",
+    "numerical_variance_floor": {
+      "J": 1e-06,
+      "accuracy_mae": 1e-08,
+      "choice_jsd": 1e-08,
+      "max_response_bias": 1e-08,
+      "tie_fraction": 1e-08,
+      "timeout_fraction": 1e-08
+    },
+    "sources": [
+      "explicit_single_repeat_variance_prior",
+      "actual_matched_R3_single_repeat_sample_variance",
+      "actual_matched_R3_single_repeat_sample_variance",
+      "explicit_single_repeat_variance_prior",
+      "actual_matched_R3_single_repeat_sample_variance",
+      "actual_matched_R3_single_repeat_sample_variance",
+      "explicit_single_repeat_variance_prior"
+    ],
+    "variance_prior": {
+      "J": 0.04,
+      "accuracy_mae": 0.0001,
+      "choice_jsd": 0.0001,
+      "max_response_bias": 0.0001,
+      "tie_fraction": 0.0001,
+      "timeout_fraction": 0.0001
+    }
+  },
+  "operational_budget": {
+    "deadline_type": "checked_between_bounded_numerical_stages",
+    "max_seconds": 10,
+    "maximum_measured_points": 32,
+    "maximum_pending_points": 8
+  },
+  "output_assumption": "independent GP outputs; no claim of exact cross-guard or paired cross-point covariance",
+  "output_standardization": {
+    "amplitude": [
+      0.05809366322018549,
+      0.003565821162769364,
+      0.0026586074957622168,
+      0.008075827439346383,
+      0.0001,
+      0.002367133620128741
+    ],
+    "amplitude_rule": "max(sample_standard_deviation_ddof1_or_zero_for_one_observation,sqrt(median_likelihood_variance))",
+    "center": [
+      1.446519923592593,
+      -0.003373582766439923,
+      -0.0010109922640853936,
+      0.0015873015873015886,
+      0.0,
+      -0.0009920634920634922
+    ],
+    "center_rule": "empirical_training_output_mean",
+    "hyperparameter_uncertainty_integrated": false
+  },
+  "pending_points": 0,
+  "pending_points_added_as_observations": 0,
+  "predictions_are_not_results": true,
+  "promotion_requirement": "All five guards need actual paired confirmation/uncertainty review; acquisition feasibility is not acceptance.",
+  "proposal": {
+    "accepted": false,
+    "constrained_noisy_expected_improvement": 0.009812354616205181,
+    "coordinates": [
+      0.5699056535959244,
+      0.6844665687531233,
+      0.7307601682841778,
+      0.9221896473318338
+    ],
+    "parameters": {
+      "ampa_decay_ms": 2.0,
+      "background_scale": 1.0,
+      "class_log_gain_v1": 0.0,
+      "class_log_gain_v2": 0.0,
+      "class_log_gain_v3": 0.0,
+      "excitatory_tau_ms": 20.569905653595924,
+      "gaba_decay_ms": 5.0,
+      "global_gain": 1.0,
+      "inhibition_scale": 1.0461094823665917,
+      "inhibitory_tau_ms": 10.342233284376562,
+      "nmda_conductance_scale": 0.8705756446119527,
+      "selective_recurrence_scale": 1.0,
+      "sensory_event_scale": 1.0,
+      "tau_nmda_ms": 115.0,
+      "w_plus": 1.636538008414209
+    },
+    "posterior_mean_J": 1.4282248119157437,
+    "posterior_native_guard_feasibility_probability": 0.15234375,
+    "posterior_sd_J": 0.04240955773033269,
+    "requires_actual_native_measurement": true
+  },
+  "registry_sha256": "b27ea8e99be0bff366b4de13520d4ed761206023b90a7c4b7bf64869dd8a6c28",
+  "remote_submissions": 0,
+  "schema": "filtered_wang_local_bayesian_proposal_v1",
+  "scientific_objective_unchanged": true,
+  "scope": "filtered_DT3_C1_full_cohort_fit",
+  "status": "Bayesian_local_proposal_requires_actual_native_measurement",
+  "training_coordinates": [
+    [
+      -0.6110793724656105,
+      0.9925754517316818,
+      0.7739916164427996,
+      -0.36298176459968134
+    ],
+    [
+      -0.0842857142857163,
+      1.0,
+      1.0000000000000009,
+      1.0000000000000009
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0000000000000009
+    ],
+    [
+      0.0,
+      0.0,
+      1.0000000000000009,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "trust_region": {
+    "center": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "lower": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "radius": 1.0,
+    "upper": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}
