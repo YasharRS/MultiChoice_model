@@ -1,0 +1,101 @@
+{
+  "schema": "joint_R1_frozen_confidence_display_review_v1",
+  "recorded_at": "2026-11-18T11:23:52.384542+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\INTERIM_JOINT_R1_CONFIDENCE_DISPLAY_20261118.json",
+    "sha256": "3a3eba1c2649c5ef97bb34281b14814922b41125f01b91779fa93d03066f288e",
+    "bytes": 2946
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\plot_joint_R1_frozen_confidence.py",
+    "sha256": "20f4e9f23c177b71051db2a0529186d2d9db556537b0ddae643ee2e87a344c4e",
+    "bytes": 9569
+  },
+  "report": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\joint_R1_frozen_confidence_01\\report.json",
+    "sha256": "9b0c39fa3ef9efe5355445be0321f1a8b1077c19f35f535b925d9c01872f1ece",
+    "bytes": 3155
+  },
+  "results": [
+    {
+      "task": "3class",
+      "valid_C_rows": 8350,
+      "C1_images": 418,
+      "coverage": {
+        "reference": {
+          "full_native_images": 540,
+          "C1_images": 418,
+          "C1_unique_paths": 410,
+          "undefined_C1_paths": 8
+        },
+        "candidate": {
+          "full_native_images": 540,
+          "C1_images": 418,
+          "C1_unique_paths": 404,
+          "undefined_C1_paths": 14
+        }
+      },
+      "MAE": {
+        "sigmoid": {
+          "reference": 10.219069218073333,
+          "candidate": 10.08976279379071
+        },
+        "histogram": {
+          "reference": 12.937833276748943,
+          "candidate": 12.851535526274734
+        }
+      }
+    },
+    {
+      "task": "4class",
+      "valid_C_rows": 11117,
+      "C1_images": 558,
+      "coverage": {
+        "reference": {
+          "full_native_images": 720,
+          "C1_images": 558,
+          "C1_unique_paths": 556,
+          "undefined_C1_paths": 2
+        },
+        "candidate": {
+          "full_native_images": 720,
+          "C1_images": 558,
+          "C1_unique_paths": 558,
+          "undefined_C1_paths": 0
+        }
+      },
+      "MAE": {
+        "sigmoid": {
+          "reference": 5.310473262365596,
+          "candidate": 5.720433066284156
+        },
+        "histogram": {
+          "reference": 5.443728605172329,
+          "candidate": 7.2756086774588535
+        }
+      }
+    }
+  ],
+  "figures": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\figures\\20261118_joint_R1_confidence\\3class_joint_R1_confidence_by_class.png",
+      "sha256": "110764d1a59ba7c260d047d0e1e23f3edce9c3aa6e0e64603a1982327a2ebbcc",
+      "bytes": 262014
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\figures\\20261118_joint_R1_confidence\\4class_joint_R1_confidence_by_class.png",
+      "sha256": "77dfafe9e320e16f13ca956dcef1384ecdd9dba8cdda7c275e0e30e0e50838ab",
+      "bytes": 293920
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\figures\\20261118_joint_R1_confidence\\joint_R1_confidence_pooled.png",
+      "sha256": "d1a188b0ef2540ef600f42a69f773ec289177ed2e5b8833484fbac1022e365a4",
+      "bytes": 214857
+    }
+  ],
+  "validation": "Both frozen reference-only maps applied without refitting. Reference R0 endpoints byte-exactly match the previous map source; whole540/720 grid verified before fixed C1 mask. Every sigmoid/interpolation prediction independently replayed with scalar Python within1e-10. All three plots visually inspected. Human private person means stay local.",
+  "caveat": "R1 descriptive only. K3 sigmoid MAE changes10.2191to10.0898 but undefined C1 paths increase8to14/418; this is not qualified improvement. W0 sigmoid5.3105to5.7204 and histogram5.4437to7.2756 worsen. No confidence in native parameter selection or cost.",
+  "new_fit": false,
+  "new_native_run": false,
+  "accepted": false
+}
