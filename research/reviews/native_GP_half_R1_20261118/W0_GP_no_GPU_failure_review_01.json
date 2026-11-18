@@ -1,0 +1,59 @@
+{
+  "schema": "native_W0_runtime_no_GPU_failure_review_v1",
+  "status": "terminal_technical_failure_preserved",
+  "recorded_at": "2026-11-18T13:20:19.004609+00:00",
+  "deployment": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_post_R3_GP_n1\\mehrdaddolatabadi\\w0-intrinsic-766c46f2a75a\\deployment.json",
+    "sha256": "1eb6e81f880503e78493961a50b9a0491a5a8b73ef2d019830d0023c66677189",
+    "bytes": 7917
+  },
+  "official_status": {
+    "status": "ERROR",
+    "failure_message": "",
+    "checked_at": "2026-11-18T13:20:15.922821+00:00"
+  },
+  "exact_server_source": {
+    "source_fingerprint": "536f5cbf75f01971414ba2cb67aef7759eabad4060f29d83534c2f63be796f84",
+    "is_private": true,
+    "enable_gpu": true,
+    "enable_tpu": false,
+    "machine_shape": "NvidiaTeslaT4"
+  },
+  "inventory": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_post_R3_GP_n1\\mehrdaddolatabadi\\w0-intrinsic-766c46f2a75a\\artifact_inventory\\w0-intrinsic-766c46f2a75a.json",
+    "sha256": "91028ec7cd786e5a77a4ced472bb063bbe6809b20b140a78502476e9f21ecfd3",
+    "bytes": 2858
+  },
+  "published_file_count": 0,
+  "preserved_file_count": 0,
+  "all_listed_files_rehashed": true,
+  "log": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_post_R3_GP_n1\\mehrdaddolatabadi\\w0-intrinsic-766c46f2a75a\\artifact_backups\\w0-intrinsic-766c46f2a75a\\3ddc33e7046c\\v1\\published-kernel.log",
+    "sha256": "783f13e9c615d566e65c7c144c4c7400b3df47401a281e3344fa48329aa73c57",
+    "bytes": 9452
+  },
+  "notebook_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_post_R3_GP_n1\\mehrdaddolatabadi\\w0-intrinsic-766c46f2a75a\\fit.ipynb",
+    "sha256": "566b3d7cfde787a8a6825bc6952f900241a7d42b67e0ee132343df3a62511df9"
+  },
+  "demonstrated_cause": "The requested private T4 runtime failed before CUDA setup at invocation of nvidia-smi: executable absent. Official exact metadata requested GPU; hardware access was not actually obtained. This is a compute environment failure, not a negative parameter fit.",
+  "runtime_GPU_access_confirmed": false,
+  "native_simulation_started": false,
+  "native_DATA_paths": 0,
+  "objective_J": null,
+  "actual_GPU_device_seconds": null,
+  "authoritative_billed_wall_seconds": null,
+  "quote_GPU_seconds": 10000,
+  "quote_is_charge": false,
+  "standing_technical_retry_applicable": true,
+  "repair": "Migrate the identical numerical request to the previously successful registered GPU owner aahm18766 after fresh quota and private-capsule readback. Do not repeat on the failed owner or change model/parameters/acceptance.",
+  "prior_observer_PID": 17700,
+  "prior_observer_stopped_after_exact_ERROR_reconciliation": true,
+  "raw_human_uploaded": false,
+  "accepted": false,
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\preserve_failed_W0_GP_noGPU_01.py",
+    "sha256": "df591d5142d935f82e1a68370a7828ec6e136b437ab543d8e8ee1490188cb615",
+    "bytes": 3624
+  }
+}
