@@ -1,0 +1,12 @@
+{
+  "schema": "queued_observer_recovery_failure_v1",
+  "recorded_at": "2026-11-18T17:28:35.190928+00:00",
+  "source_SHA256": "04e2d3f53b8aef39715e34926e9ecfc073c109a8e497e4e1cab0588ef8a05c3b",
+  "cause": "The pinned original observer pin helper requires Path; the new provenance constructor passed __file__ as str. Recovery failed before API observation or state replacement.",
+  "old_API_observer_confirmed_terminal": true,
+  "failed_new_recovery_confirmed_terminal": true,
+  "old_controller_archive_preserved": true,
+  "model_or_GPU_execution_changed": false,
+  "remote_submissions": 0,
+  "repair": "New immutable02 source wraps __file__ in Path and retains a separate recovery archive; original source and failed attempt are preserved."
+}

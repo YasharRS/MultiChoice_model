@@ -1,0 +1,116 @@
+{
+  "schema": "K3_tau24_actual_native_result_seal_v1",
+  "recorded_at": "2026-11-18T20:57:34.884284+00:00",
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_independent_review_02\\report.json",
+    "sha256": "32760de2d56a520e26ccd1a8657e7c537f0cd03150790e314463cbb1bf33d9c5",
+    "bytes": 6768
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_collector_recovery_02\\native_review_01\\verified_bank.json",
+    "sha256": "580b3131e97eccc80de513f5108ed49739552f6ede5f3940a64208bc86b7ac84",
+    "bytes": 15088
+  },
+  "ref": "arminarabi/t11-half-time-3506f7696cec",
+  "version": 1,
+  "status": "COMPLETE_preserved_independently_reviewed",
+  "files": 358,
+  "bytes": 31883185,
+  "DATA_paths": 1080,
+  "DATA_batches": 54,
+  "nominal_controls": 4,
+  "actual_repeats": [
+    0
+  ],
+  "reference": {
+    "J": 1.3095449633036407,
+    "metrics": {
+      "accuracy_mae": 0.10664670514670514,
+      "DT_mean_mae_s": 0.0430649229353506,
+      "choice_jsd": 0.03163505434866531,
+      "max_response_bias": 0.033916065416065413,
+      "tie_fraction": 0.012962962962962963,
+      "timeout_fraction": 0.001851851851851852
+    }
+  },
+  "candidate": {
+    "J": 1.205693777724774,
+    "metrics": {
+      "accuracy_mae": 0.09818927368927369,
+      "DT_mean_mae_s": 0.042872566283758955,
+      "choice_jsd": 0.03358385987532895,
+      "max_response_bias": 0.05051659451659453,
+      "tie_fraction": 0.014814814814814815,
+      "timeout_fraction": 0.007407407407407408
+    }
+  },
+  "J_reduction_percent": 7.930326066611504,
+  "comparisons": {
+    "paired_working_reference": {
+      "J_delta": -0.10385118557886663,
+      "guard_deltas": {
+        "accuracy_mae": -0.008457431457431455,
+        "choice_jsd": 0.0019488055266636412,
+        "max_response_bias": 0.016600529100529116,
+        "tie_fraction": 0.0018518518518518528,
+        "timeout_fraction": 0.005555555555555556
+      },
+      "all_five_point_guards_nonworse": false,
+      "actual_R1_J_improved": true
+    },
+    "archived_original_neutral_R0": {
+      "J_delta": -1.7570063688579904,
+      "guard_deltas": {
+        "accuracy_mae": -0.14308706108706107,
+        "choice_jsd": -0.08832581598245393,
+        "max_response_bias": -0.2397075517075517,
+        "tie_fraction": -0.009259259259259259,
+        "timeout_fraction": 0.005555555555555556
+      },
+      "all_five_point_guards_nonworse": false,
+      "actual_R1_J_improved": true
+    }
+  },
+  "failed_working_reference_guards": [
+    "choice_jsd",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "HH_pass": false,
+  "exact_archived_reference_raw_array_replay": {
+    "batches": 27,
+    "array_comparisons": 351,
+    "scalar_elements_compared": 49462569,
+    "all_population_counts_inputs_and_raw_readouts_exact": true,
+    "per_neuron_DATA_rasters_claimed": false
+  },
+  "all_target_CPU_CUDA_and_saved_isolation_cases_replayed": true,
+  "localization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_change_localization_01\\report.json",
+    "sha256": "9f281d432ce187525e3f47347922f72c2ab4327733ca8a33f2bf8a5d3c3aa65b",
+    "bytes": 13539
+  },
+  "figures": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_figures_01\\manifest.json",
+    "sha256": "0103ee13c5f450cd31410223cf29891005375baf4a8a39bb958bc8c057840969",
+    "bytes": 2538
+  },
+  "repairs": "Old attestation lacked enable_tpu; fresh exact official sidecar supplied false with unchanged strict gate. Separate reviewer slot-API intake failed before data replay and was fixed in immutable02; all failures/logs/sources retained.",
+  "qualitative_finding": "Dog underselection improves, but Horse underselection worsens and Cow remains overselected. Uniform tau slowing is insufficient. No qualified promotion or blind R3.",
+  "YPK_previous_hedge_not_submitted": true,
+  "YPK_reason": "Prior exact run found COMPLETE at resumption, making the same-seed extra run unnecessary; prepared packet and pause history preserved.",
+  "native_cost": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\reviews\\K3_tau24_R1_20261119\\measured_cost_index.json",
+    "sha256": "c1bb047da56f3cbf0321a0593213475313315de469096694cee041e2514fc808",
+    "bytes": 3927
+  },
+  "preservation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\reviews\\K3_tau24_R1_20261119\\preservation_manifest.json",
+    "sha256": "943c380bd2b7d29d0e40d9a7e4b943e64e370a35e48bd25f8d1be54d98a97101",
+    "bytes": 42122
+  },
+  "accepted": false,
+  "final_identity_locked": false,
+  "Goal_achieved": false
+}

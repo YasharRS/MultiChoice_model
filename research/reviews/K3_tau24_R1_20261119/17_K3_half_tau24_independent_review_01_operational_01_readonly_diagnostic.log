@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\YRS\Documents\ChatGPT\Multi alternative decision making project\output\filtered_wang_fit_20261118_01_independent\review_actual_K3_half_tau24_R1_01.py", line 165, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--registration',type=Path,required=True);run(p.parse_args().registration)
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\YRS\Documents\ChatGPT\Multi alternative decision making project\output\filtered_wang_fit_20261118_01_independent\review_actual_K3_half_tau24_R1_01.py", line 92, in run
+    with life.numerical_slot(life._lock_factory(),Path(reg['coordination_root'])):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\YRS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 301, in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\YRS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 105, in __init__
+    self.gen = func(*args, **kwds)
+               ^^^^^^^^^^^^^^^^^^^
+TypeError: numerical_slot() missing 2 required positional arguments: 'state' and 'state_path'

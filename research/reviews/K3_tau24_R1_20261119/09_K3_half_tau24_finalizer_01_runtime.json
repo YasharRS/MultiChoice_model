@@ -1,0 +1,84 @@
+{
+  "schema": "fixed_half_timing_terminal_CPU_runtime_v1",
+  "pid": 22164,
+  "status": "failure_preserved_no_retry",
+  "started_at": "2026-11-18T16:48:45.047230+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_finalization_plan_01.json",
+    "sha256": "df2aa8165494a0a2634b69909f605470c3a0c41ed90bd652c3cb1ea62cd001ec",
+    "bytes": 9888
+  },
+  "deployment": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_half_tau24_R1_01\\arminarabi\\t11-half-time-3506f7696cec\\deployment.json",
+    "sha256": "574ca126651bc7b52e430cf87cfe6927dc8283ca00bd1fad15f9287ef738c57f",
+    "bytes": 9091
+  },
+  "stages": [
+    {
+      "stage": "collect",
+      "command": [
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\vision_runtime\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\collect_fixed_half_head_timing.py",
+        "--base-repo",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_approved_c119e37",
+        "--deployment",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_half_tau24_R1_01\\arminarabi\\t11-half-time-3506f7696cec\\deployment.json",
+        "--inventory",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_finalizer_01\\terminal_inventory.json",
+        "--output",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_finalizer_01\\native_review_01",
+        "--half-support",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\half_rank_one_preparation_01\\half_rank_one_support_01.py"
+      ],
+      "started_at": "2026-11-18T20:40:22.763465+00:00",
+      "watchdog_seconds": 1800,
+      "stage_nonce": "2bfdaaa15b62c905f9f3df5639e342d4e4e75b9133ff19b2",
+      "log": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_finalizer_01\\collect.log",
+        "sha256": "28368dee90b9194262a805f13c6b21453c8fdbdc1e295515c640c0f736dde1be",
+        "bytes": 1361
+      },
+      "exit_code": 1,
+      "child_pid": 23384,
+      "launcher_pid": 23384,
+      "worker_pid": 10400,
+      "handle_observed": true,
+      "network_guard_directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_finalizer_01\\collect_network_guards",
+      "process_receipts_immutable": true,
+      "worker_parent_pid": 23384,
+      "worker_relation": "direct_child_of_launcher",
+      "worker_handle_observed": true,
+      "worker_already_exited_before_handle_capture": false,
+      "network_guard": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_finalizer_01\\collect_network_guards\\10400.json",
+        "sha256": "1385afffcbc2139be9754029053add411f6103d9570cc4a2acadabcd00fc0733",
+        "bytes": 128
+      },
+      "launcher_exit_code": 1,
+      "worker_exit_code": 1,
+      "confirmed_exited": true,
+      "launcher_confirmed_exited": true,
+      "worker_confirmed_exited": true,
+      "finished_at": "2026-11-18T20:40:29.984295+00:00",
+      "status": "child_failure_or_handle_failure_preserved_no_retry",
+      "watchdog_expired": false,
+      "error": "AssertionError(('collect', 'failed; log and partial output preserved; no rerun'))",
+      "cleanup_worker_pids": [
+        10400
+      ]
+    }
+  ],
+  "accepted": false,
+  "submissions": 0,
+  "checked_at": "2026-11-18T20:40:22.731926+00:00",
+  "native_status": "COMPLETE",
+  "observer_status": "terminal_backup_ready_for_independent_review",
+  "terminal_inventory": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_finalizer_01\\terminal_inventory.json",
+    "sha256": "8bee65a8ecf186216c48655d40e5c038d4e9f971feb71fc14d4613c10e38e04b",
+    "bytes": 308201
+  },
+  "error": "AssertionError(('collect', 'failed; log and partial output preserved; no rerun'))",
+  "finished_at": "2026-11-18T20:40:29.984295+00:00"
+}

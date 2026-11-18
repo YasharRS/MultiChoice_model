@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\collect_fixed_half_head_timing.py", line 148, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\collect_fixed_half_head_timing.py", line 147, in main
+    a=p.parse_args();print(json.dumps(collect(a.base_repo,a.deployment,a.inventory,a.output,a.half_support)))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\collect_fixed_half_head_timing.py", line 129, in collect
+    receipt=ns['collect'](Path(base_repo),Path(deployment),Path(inventory),Path(output))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\collect_fixed_half_head_timing.py:collect", line 8, in collect
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\collect_fixed_half_head_timing.py:intake", line 30, in intake
+KeyError: 'enable_tpu'
