@@ -1,0 +1,64 @@
+{
+  "schema": "fixed_half_head_one_parameter_native_hypothesis_v1",
+  "recorded_at": "2026-11-18T16:11:48.752070+00:00",
+  "status": "registered_pending_separate_implementation_and_preflight",
+  "authority": "Existing active filtered-native Goal and FILTERED_NATIVE_MODEL_SCOPE_AUTHORIZATION_20261118.json",
+  "rationale_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\K3_HALF_R3_TIMING_REVIEW_20261118.json",
+    "sha256": "66f710cbb940913d96a72ddec72f7b2b0fec3319b138918a6b414911a7562e1c",
+    "bytes": 14571
+  },
+  "independent_timing_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_R3_residual_timing_independent_review_01\\report.json",
+    "sha256": "2c0e6c3ae3a818c29ac45d4f8633ab6f9a88bcaa3b589d2819426ca5479ec15d",
+    "bytes": 11545
+  },
+  "question": "Does increasing the excitatory membrane integration time from20 to24ms on the SAME frozen half-head reduce premature low-noise Dog/Horse choice errors?",
+  "exact_proposed_difference": {
+    "parameter": "excitatory_tau_ms",
+    "reference": 20.0,
+    "candidate": 24.0,
+    "units": "ms"
+  },
+  "native_equation": "dV/dt = (-gAMPA*(V-VE)-gNMDA*(V-VE)/(1+exp(-V/mV*0.062)/3.57)-gGABA*(V-VI)-(V-Vl))/tau",
+  "direction_interpretation": "At an identical voltage/conductance state, tau20->24 scales the E voltage derivative by5/6. All leak and synaptic terms are scaled together. This does not guarantee slower decisions or improved choices in the recurrent stochastic circuit.",
+  "physics_source_pins": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\decision\\synaptic_precision_graph.py",
+      "sha256": "458a2270b380f8f6eb85335b748cdafab87a3fd7f4f6de75f7b6f384604f7874",
+      "bytes": 15267
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\decision\\extended.py",
+      "sha256": "0a4db66857fb362746af7d808ae686c2d4eac52ca854c6d244b6689cc55b5128",
+      "bytes": 4938
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\decision\\synaptic_precision.py",
+      "sha256": "d7dccb78cefa5ce4e53c8e7a0fcaf3120c07bbe05dd36f0c8fe9a367da9e770e",
+      "bytes": 5613
+    }
+  ],
+  "compared_DATA_inputs": "The reviewed half-head evidence array in BOTH arms, before exactly one frozen exp([0,.05,-.05]) scaling. Do not use the original-head reference array for one DATA arm.",
+  "half_head_input_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_rank_one_half_preparation_01\\inputs\\export_manifest.json",
+    "sha256": "3b4772af58f44531fe227cc40718d433472316fffcf6734059b2302647059b22",
+    "bytes": 12525
+  },
+  "research_head_status": "R3 improves working-reference guards but neutral-reference tie SEM is unresolved; exploratory research head only, not a qualified/final identity.",
+  "unchanged": "All other theta0 values, 3000 total neurons, SNN/RFF/weights/q95/gain/contrast, all540stimuli, fixed500ms preserved-event schedule, first strict25Hz readout, DT slope1/offset.59814051609296 remain unchanged.",
+  "first_measurement": "One fresh paired R1 with all540 images per arm, repeat0 seed2026110201 and exact original physical slots; 54DATA batches plus4nominal control proofs. No proxy probability score or new observer fitting.",
+  "prelaunch_requirements": [
+    "A new truthful fixed-research-head intrinsic contract and physical identities, without forging a qualified-head lock.",
+    "Original-image full/masked technical anchors remain original theta0/evidence. Validate CPU-CUDA correspondence for the actual candidate tau24, runtime update, independent replicas and both GPUs.",
+    "An independent collector must verify all physical parameters per role, all1080DATApaths, raw counts/raster reference replay against the archived half-head repeat0, source/privacy/version/provenance and complete output backup.",
+    "Fresh actual owner occupancy/quota and storage forecasts; preserve all old costs and the live W0 job without cancellation or duplication."
+  ],
+  "decision": "Prespecified all-five native guard and fixed cost screening versus paired half-head and original-neutral reference. R1 cannot establish stable improvement; matched R3 and unchanged dual-reference uncertainty requirements precede any promotion.",
+  "no_guaranteed_gain": true,
+  "parameter_grid": false,
+  "new_fit_or_simulation_by_registration": false,
+  "remote_submissions": 0,
+  "accepted": false,
+  "final_identity_locked": false
+}

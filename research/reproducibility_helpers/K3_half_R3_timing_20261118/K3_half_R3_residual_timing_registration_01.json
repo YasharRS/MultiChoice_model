@@ -1,0 +1,94 @@
+{
+  "schema": "new_half_R3_readonly_timing_registration_v1",
+  "registered_at": "2026-11-18T15:57:46.031287+00:00",
+  "authority": "Standing goal and recorded next step: localize remaining raw-choice errors on the newly measured half-head before one justified native/input change. No new fitting, parameter/window grid or GPU/API submission.",
+  "local_readonly_diagnostic_only": true,
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\diagnose_K3_half_R3_residual_timing_01.py",
+    "sha256": "458b1f3908d826e91cd6cc7836146aa881ea28a4ec0c6dfe2fd013579db203d3",
+    "bytes": 15232
+  },
+  "launcher": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\run_registered_readonly_diagnostic_01.py",
+    "sha256": "f79e8e3d4a5f7f3ce847747f4358a3873630329a4ebc9c85c063b381992e1a52",
+    "bytes": 2811
+  },
+  "lifecycle": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\cpu_terminal_stage_lifecycle_02.py",
+    "sha256": "a86f3ae150e32691ea41200c6982294d3549063fddec2742ea43a7a85524598b",
+    "bytes": 5023
+  },
+  "method": {
+    "schema": "reviewed_K3_half_R3_residual_timing_method_v1",
+    "images": 540,
+    "human_rows": 10785,
+    "roles": [
+      "reference",
+      "candidate"
+    ],
+    "actual_paths_per_role": 1620,
+    "repeat_ids": [
+      0,
+      1,
+      2
+    ],
+    "input_onset_ms": 50.0,
+    "input_end_ms": 550.0,
+    "simulation_ms": 3000.0,
+    "dt_ms": 0.1,
+    "rate_dose": "preserve_expected_events",
+    "L_clock": "Stored L_s is relative to sensory onset; input prefixes use relative0..5000 ticks.",
+    "frozen_class_log_gains": [
+      0.0,
+      0.05,
+      -0.05
+    ],
+    "class_scaling_count": 1,
+    "input_stage": "manifest arrays are already after ReLU/frozencontrast, before fixed class scaling",
+    "primary_cost_and_targets_unchanged": true,
+    "all_images_and_native_undefined_outcomes_retained": true,
+    "human_image_summary": "available selected subject rows per image; descriptive image-level pool, not a replacement for the subject-balanced cost",
+    "transfer_rule": "for actual unique response c with modelP[c]>humanP[c], weight(c->j)=(modelP[c]-humanP[c])/modelP[c] * max(humanP[j]-modelP[j],0)/sum(positive needs)",
+    "flow_mass_units": "probability mass summed across images; each three-path total divided by3, not a probability bounded by1 for the full cohort",
+    "undefined_rule": "ties/timeouts remain in model probabilities and original cost; their deficits are reported separately, never assigned a winner",
+    "windows": "prefix at each actual decision, first6, full30 and last10 bins fixed; no window/parameter fit or grid",
+    "inference": "Prefix/full/late leads are observational witnesses, not causal sensitivities, native counterfactual scores, or a promised repair",
+    "new_fits": 0,
+    "new_native_runs": 0,
+    "API_calls": 0
+  },
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_shared_K3_half_R3_review_02\\review.json",
+    "sha256": "c80641f6b01819dd043c8d4a8e281cf6369a1bce4f65c30ac5b81b557daf8706",
+    "bytes": 27030
+  },
+  "input_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_rank_one_half_preparation_01\\inputs\\export_manifest.json",
+    "sha256": "3b4772af58f44531fe227cc40718d433472316fffcf6734059b2302647059b22",
+    "bytes": 12525
+  },
+  "pins": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_shared_K3_half_R3_review_02\\review.json",
+      "sha256": "c80641f6b01819dd043c8d4a8e281cf6369a1bce4f65c30ac5b81b557daf8706",
+      "bytes": 27030
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_rank_one_half_preparation_01\\inputs\\export_manifest.json",
+      "sha256": "3b4772af58f44531fe227cc40718d433472316fffcf6734059b2302647059b22",
+      "bytes": 12525
+    }
+  ],
+  "output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_R3_residual_timing_01",
+  "worker_acquires_numerical_slot": true,
+  "maximum_global_single_thread_workers": 2,
+  "threads_per_worker": 1,
+  "worker_watchdog_seconds": 120,
+  "numerical_python": "C:/Users/YRS/Documents/ChatGPT/Multi Alternative Decision-Making/work/vision_runtime/Scripts/python.exe",
+  "source_tests": {
+    "tests": 6,
+    "passed": true,
+    "scope": "Physical clock/dose/causality and desired-flow conservation with modal and undefined responses; no fitted-data test"
+  },
+  "accepted": false
+}
