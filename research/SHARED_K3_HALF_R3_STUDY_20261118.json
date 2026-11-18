@@ -1,0 +1,165 @@
+{
+  "schema": "shared_K3_connector_native_study_v1",
+  "status": "registered_fixed_half_head_R3_confirmation_not_launched",
+  "scope": "Same filtered DT3+C1 cohort, all 540 stimuli, descriptive native Wang fitting",
+  "reason": "The independently audited full-amplitude R1 improved J but worsened JSD and added ties. Test overshoot with exactly one prespecified shrinkage of the same frozen a and b; no new fit, direction, normalization, physics or clock.",
+  "local_diagnostic": {
+    "receipt_sha256": "0f4d346d59977eb86f6c76186a7164e0923dce60b41840a8efeb916fab5c6b8a",
+    "prospective_method_sha256": "c64bb8b55dce95f9205387354798bc7d9412c7c4fe8db663683a60d9e5488edc",
+    "direction_sha256": "6d9e5d090ebfe7e3b54f267357a17535e728e35a4f0d6a19c4fceb838d73c33b",
+    "scope": "One fixed Dog\u2212Horse contrast. Source-grouped validation of this direction conditional on the existing human-trained model; no independent population or native improvement claim.",
+    "MSE_direction": 0.48033887,
+    "MSE_intercept_only": 0.54885675,
+    "relative_proxy_improvement": 0.1248
+  },
+  "checked_input_export": {
+    "manifest_sha256": "3b4772af58f44531fe227cc40718d433472316fffcf6734059b2302647059b22",
+    "input_identity_sha256": "7466d0a1bd51b44c32b263ad907e07aac594668006983e6f5bbc01b5944d48de",
+    "candidate_head_sha256": "584fe0554e74815aa493f34ed3079ec05b5772e2f2a8afcd3be0d0ea18578010",
+    "candidate_evidence_sha256": "506fe51a8b62e0a83bd03851e327b5dd8a9992d997be899f3837e7a2211e3d74",
+    "array_shape": [
+      540,
+      30,
+      3
+    ],
+    "class_scaling_stage": "Candidate overlay evidence is before the existing class scaling; apply it once.",
+    "actual_scheduled_candidate_max_Hz": 1211.496669467816,
+    "verified_runtime_convention": "All 30 bins use the existing 500 ms schedule with preservation of expected dose; the earlier 19.424 Hz maximum difference measured nominal rates before this dose compensation.",
+    "original_technical_evidence_byte_exact": true,
+    "raw_behavioral_rows_or_targets_in_new_overlay": false
+  },
+  "first_native_comparison": {
+    "task": "3class",
+    "expected_owner": "arminarabi",
+    "alternatives": [
+      "working reference with original connector",
+      "same reference with the one bounded shared rank-one connector change"
+    ],
+    "evidence": "Candidate DATA only: W_half = W0 + 0.5 a b^T before ReLU, fixed contrast and exactly one exp(u) scaling. Original frozen a,b are unchanged, b=[0,1,-1]. Original reference, anchors and nominal controls remain byte exact.",
+    "pairing": "All 540 images for each arm with identical repeat-0 physical seeds and slots. The archived original neutral reference is an additional comparison only after exact common reference and stream provenance checks.",
+    "model_constants": "3000 neurons, 500 ms sensory window, actual full Euler float64 native circuit, fixed theta0, original gain/contrast/q95/timing, strict first >25 Hz choice and fixed additive DT offset.",
+    "runtime_identity": "Separate candidate head, evidence, trial and batch fingerprints. Evidence substitution allowed only for candidate DATA; full and masked technical replay and nominal controls retain their original input tensors. Exact-version CUDA/CPU, stream and local collector review required.",
+    "input_privacy": "Private isolated account. The new overlay contains approved simulator sources, model-derived arrays and identity metadata. The exact pre-existing v50 source capsule contains old aggregate summaries, which the bootstrap excludes. Raw human rows, per-image choice frequencies, new filtered target summaries and credentials remain local.",
+    "initial_measurement": "One fresh paired reference/candidate R3 all540stimuli at three distinct existing masterseeds. Current R1 repeat0 is replayed for exact reproducibility and is not counted as a fourth observation.",
+    "selection": "Same unchanged all-five-guard paired review: aggregate and paired mean J improve; every aggregate/paired mean guard nonworse; descriptive mean+oneSEM screen for all guards and J. Evaluate against both working and original-neutral archived matching R3. No new amplitude/direction, head/physics/decoder/clock selection.",
+    "confirmation": "If promoted, paired R3 then full actual R10 for the locked identity and true zero-DATA controls. Confidence remains the post-lock C1 evaluation."
+  },
+  "accepted": false,
+  "native_submissions": 0,
+  "recorded_at": "2026-11-18T13:41:59.644275+00:00",
+  "parent_full_amplitude_study": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\SHARED_K3_CONNECTOR_NATIVE_STUDY_20261118.json",
+    "sha256": "74b939f6eebc84c787568544e64eaa241155a5536c14db9b8c1c5a6aa81bf5b6",
+    "bytes": 4246
+  },
+  "half_amplitude_experiment": {
+    "schema": "fixed_shared_K3_rank_one_half_amplitude_v1",
+    "amplitude": 0.5,
+    "formula": "W_half = W0 + 0.5 * a * b.T BEFORE ReLU and frozen contrast",
+    "frozen_direction": "6d9e5d090ebfe7e3b54f267357a17535e728e35a4f0d6a19c4fceb838d73c33b",
+    "fixed_b": [
+      0.0,
+      1.0,
+      -1.0
+    ],
+    "original_full_input": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_connector_native_input_01\\export_manifest.json",
+      "sha256": "bbcf9f7f23d7cc8d436083ee84f0b2d7e5dac2bdcabff16853bccb7389643efa",
+      "bytes": 10344
+    },
+    "original_actual_R1_bank": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_rank_one_terminal_ERROR_collector_01\\verified_bank.json",
+      "sha256": "bef8c94e3d2d1cce67699cf3e116bd3fcbcd351ee1c93dba35e7921a3e034640",
+      "bytes": 14292
+    },
+    "independent_actual_R1_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_shared_K3_rank_one_R1_review_01.json",
+      "sha256": "698d0495eb8c53cdc1b2bb3ccf7ff373ff453bf7e5b87398faefd51c664f4eaf",
+      "bytes": 9923
+    },
+    "independent_changed_image_localization": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_shared_K3_rank_one_R1_localization_01.json",
+      "sha256": "d2cff7cefb912f9ca2ce19633c0cadd4107dc8a8c0b5e6edf2d2d49fc3954524",
+      "bytes": 45487
+    },
+    "new_fits": 0,
+    "new_directions": 0,
+    "amplitude_search": false,
+    "accepted": false
+  },
+  "half_support_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\half_rank_one_preparation_01\\half_rank_one_support_01.py",
+    "sha256": "4e42cdedf91b117ae522c982566c2fb17ad52dd740f09e81589241295b3d520e",
+    "bytes": 12340
+  },
+  "half_builder_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\half_rank_one_preparation_01\\prepare_half_rank_one_01.py",
+    "sha256": "c5c0706cf38b6959382b24a3ed9cf78c4764f7e7eed75c71f6610e3e01c70ae3",
+    "bytes": 6566
+  },
+  "prior_half_R1_study": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_rank_one_half_preparation_01\\study.json",
+    "sha256": "94e5f123bf8e438dd3bed52135df4a0a426e7a0e132d9f38319d47e02e060013",
+    "bytes": 7157
+  },
+  "paired_R3_confirmation": {
+    "repeat_ids": [
+      0,
+      1,
+      2
+    ],
+    "freeze_same_head_and_theta0": true,
+    "independent_R1_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_shared_K3_half_rank_one_R1_review_02.json",
+      "sha256": "b03ca23476f49dbb4b137fc3e40fc60d2bc053b6a255d528b2328a2551f8cd1f",
+      "bytes": 9966
+    },
+    "input_manifest": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_rank_one_half_preparation_01\\inputs\\export_manifest.json",
+      "sha256": "3b4772af58f44531fe227cc40718d433472316fffcf6734059b2302647059b22",
+      "bytes": 12525
+    },
+    "reference_role": "unchanged working theta0, u=[0,.05,-.05]",
+    "candidate_role": "same W0+.5*a*bT beforeReLU,contrast.25,exactlyoneclassgain",
+    "source_contracts": [
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\shared_rank_one_wang_R3_native.py",
+        "sha256": "8a4dc069884e22ac3a08a34d60bbd1c891b08aeb845ff56b946b1b295bbb1749",
+        "bytes": 17801
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\shared_rank_one_wang_R3_hosted_entry.py",
+        "sha256": "5f2cc6959cce4431f465640ab7d8f75558e8c14a51d0ea62dc7341a6f52f6ea5",
+        "bytes": 4004
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\prepare_shared_K3_half_R3.py",
+        "sha256": "a290d0b371d87b78c05fbf9268861a551f9f86a93afa7fcac78267550fb3de48",
+        "bytes": 5492
+      },
+      {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\collect_shared_K3_half_R3.py",
+        "sha256": "ac428b274500fc60021ff95aa2013bd0c0cedc557829f4b3f830051d54f63e5e",
+        "bytes": 8353
+      }
+    ],
+    "original_qualification_source": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\advance_intrinsic_filtered_wang.py",
+      "sha256": "12d69316e2654d1ec7c84f282a53fe4ffd32c81fffbbf148f279e764e12c8299",
+      "bytes": 70212
+    },
+    "tests": {
+      "passed": 81,
+      "seconds": 5.31,
+      "fixture_note": "R3strictcontract,complete1620rows/87proofsperarm,missinglastseedcontrol/wrongstream rejection and unchanged physiologicaloverlaybytes; plus originalrouting/raw/collectorregressions. InitialR1onlystreamguard exposedandadaptedstrictly forR3. Tempdirectorypermissionfailurepreserved; tests use fresh owned workfolder."
+    },
+    "no_native_prior_result_R3": true,
+    "native_ref_candidate_paths": 3240,
+    "fresh_DATA_batches": 162,
+    "fresh_nominal_controls": 12,
+    "new_fit_or_direction": false,
+    "quote_GPU_seconds": 20000,
+    "quote_is_charge": false,
+    "accepted": false
+  }
+}

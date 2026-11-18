@@ -1,0 +1,56 @@
+{
+  "schema": "W0_GP_actual_native_start_observation_v1",
+  "recorded_at": "2026-11-18T13:48:48.620995+00:00",
+  "snapshot": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\two_native_jobs_snapshot_01.json",
+    "sha256": "eb7f5548bdf2096b00d5b1805ad55795a52bfaa87e9abec6bed42707b3fad49e",
+    "bytes": 2697
+  },
+  "job": {
+    "ref": "aahm18766/w0-intrinsic-e530d6155147",
+    "version": 1,
+    "status": "RUNNING",
+    "checked_at": "2026-11-18T13:47:27.669511+00:00",
+    "phase": "native_measurement",
+    "stage": "native_measurement | 8/72 batches",
+    "batches": {
+      "done": 8,
+      "total": 72,
+      "percent": 11.11111111111111,
+      "source": "retained_exact_worker_log",
+      "cached_data_batches": 0,
+      "fresh_data_batches_done": 8
+    },
+    "gpu": {
+      "measured_at": "2026-11-18T13:47:23.981286+00:00",
+      "devices": [
+        {
+          "index": 0,
+          "name": "Tesla T4",
+          "utilization_percent": 92,
+          "memory_used_bytes": 514850816,
+          "memory_total_bytes": null
+        },
+        {
+          "index": 1,
+          "name": "Tesla T4",
+          "utilization_percent": 92,
+          "memory_used_bytes": 514850816,
+          "memory_total_bytes": null
+        }
+      ],
+      "age_seconds": 70.53089499473572,
+      "fresh": true
+    },
+    "artifacts": {
+      "verified_files": 0,
+      "bytes": 0,
+      "available_files": 0,
+      "backup_complete": false
+    }
+  },
+  "actual_native_image_batches_started": true,
+  "no_cost_yet": true,
+  "scope": "The next constrained-GP request is actually measured by the full circuit. GPU samples establish execution, not human-fit acceptance.",
+  "accepted": false
+}
