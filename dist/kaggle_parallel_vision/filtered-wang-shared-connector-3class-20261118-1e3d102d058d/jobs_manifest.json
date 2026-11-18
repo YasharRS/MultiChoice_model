@@ -1,0 +1,58 @@
+{
+  "schema": "parallel_vision_jobs_v1",
+  "run_id": "filtered-wang-shared-connector-3class-20261118-1e3d102d058d",
+  "round_id": "2026-11-18T10:15:44.687298+00:00",
+  "stage": "research_filtered_wang_exploratory20261118",
+  "jobs": [
+    {
+      "job": "t11-rank-one-1e3d102d058d",
+      "task": "3class",
+      "account": "amiralikoohpayeh",
+      "profile": "amiralikoohpayeh",
+      "credential_store": "os_keychain",
+      "kernel_slug": "amiralikoohpayeh/t11-rank-one-1e3d102d058d",
+      "directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\k3_rank_one_n1\\amiralikoohpayeh\\t11-rank-one-1e3d102d058d",
+      "notebook_sha256": "63fdcbfec32bc86042f2360903c95e76cfa952efc03245d8485676307f3e6b6c",
+      "expected_version_number": 1,
+      "expected_input_versions": {
+        "t11-wang-v50-ea1d9ea97b32": {
+          "owner": "amiralikoohpayeh",
+          "version": 1
+        }
+      },
+      "actual_deployment_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\k3_rank_one_n1\\amiralikoohpayeh\\t11-rank-one-1e3d102d058d\\deployment.json",
+      "display_title": "t11: shared Dog–Horse connector correction (R1)",
+      "n_choices": 3,
+      "tasks": [
+        "3class"
+      ],
+      "stage": "research_filtered_wang_exploratory20261118",
+      "paired_repeat_ids": [
+        0
+      ],
+      "accepted": false,
+      "role": "Fresh two-arm reference/candidate R1, 540 images per arm",
+      "operation": "filtered_native_shared_rank_one_connector_probe",
+      "goal_label": "Native Wang fit: shared connector weight direction",
+      "method_registration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\SHARED_K3_CONNECTOR_NATIVE_STUDY_20261118.json",
+        "sha256": "74b939f6eebc84c787568544e64eaa241155a5536c14db9b8c1c5a6aa81bf5b6",
+        "bytes": 4246
+      },
+      "planned_native_data_batches": 54,
+      "planned_fresh_native_data_batches": 54,
+      "cached_native_data_batches": 0,
+      "planned_native_image_paths": 1080,
+      "planned_fresh_native_image_paths": 1080,
+      "cached_native_image_paths": 0,
+      "planned_images_per_trial": 540,
+      "planned_initial_trials": 2,
+      "final_fit": false,
+      "raw_human_data_uploaded": false,
+      "scientific_guards_unchanged": true,
+      "gpu_actual_started_requires_fresh_sample": true
+    }
+  ],
+  "no_submission_authority": true,
+  "purpose": "display_only_exact_submitted_shared_connector_R1"
+}
