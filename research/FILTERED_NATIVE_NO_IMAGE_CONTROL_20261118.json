@@ -1,0 +1,56 @@
+{
+  "schema": "filtered_native_zero_sensory_behavioral_control_v1",
+  "created_at": "2026-11-18T02:59:13.100005+00:00",
+  "status": "registered_not_executed",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\FILTERED_NATIVE_WANG_GOAL_20261118.json",
+    "sha256": "4b1c6e5ce41d0098cebc108278d50ab4c5b233bb50d8b45b85d01538b9004b2f"
+  },
+  "prepared": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\prepared.json",
+    "sha256": "4a8d83368a8a46216b89a6be9c2b810c047052c21123997a0ceac21787ec9ead"
+  },
+  "scope": "Descriptive reconstruction of the selected DT3+C1 cohort; causal image-input ablation at the final locked native circuit parameters. No independent population claim.",
+  "tasks": {
+    "3class": {
+      "image_count": 540,
+      "primary_input": "t11",
+      "total_neurons": 3000
+    },
+    "4class": {
+      "image_count": 720,
+      "primary_input": "W0",
+      "total_neurons": 4000
+    }
+  },
+  "protocol": {
+    "role": "zero_sensory_DATA_arm",
+    "same_final_circuit_parameters": true,
+    "same_background_and_recurrent_dynamics": true,
+    "sensory_rates_Hz": "All zeros at every original sensory time bin and class, after the frozen evidence/class-strength transforms and before sensory Poisson generation.",
+    "no_extra_sensory_spikes": true,
+    "new_explicit_evidence_identity": true,
+    "unchanged_readout_and_DT_clock": true,
+    "all_original_image_IDs_are_paired_schedule_labels_only": true,
+    "same_physical_seed_slot_schedule_as_final_image_arm": true,
+    "actual_repeats_per_image": 10,
+    "require_10_unique_actual_streams_per_image": true,
+    "reuse": "Only independently verified zero-sensory DATA rows with exact control input, circuit, readout, clock and seed/slot identity. Existing 20-replica technical zero fixtures are ineligible as behavioral DATA."
+  },
+  "scoring": {
+    "human_target_and_endpoint_masks": "Exactly the current prepared DT3+C1 target, with C1 removal never filtering native choice/DT.",
+    "choice": "Native decisions, ties and omissions retained; omissions are accuracy errors. No fabricated choices.",
+    "DT": "Use actual unique decisions with the locked additive offset. Missing per-cell native DT remains undefined; never impute or assign a finite penalty as a measured DT.",
+    "finite_J": "Compute the unchanged max-normalized accuracy/DT objective only when all required components are actually defined.",
+    "comparison": "Report raw accuracy/choice-JSD, bias, ties and omissions against the paired final image arm, including actual paired uncertainty. Compare J when both arm objectives are defined; otherwise report undefined control DT/J and its genuine missing-decision prediction failure.",
+    "new_confidence_or_acceptance_thresholds": false,
+    "technical_eligibility_is_not_behavioral_superiority": true
+  },
+  "implementation_and_evidence": {
+    "native_executor_ready": false,
+    "actual_control_bank": null,
+    "independent_control_review": null,
+    "final_goal_acceptance": false,
+    "remaining": "Implement/review a distinct full-schedule zero-sensory DATA path and preserve its raw output, then independently score after a final identity exists. A protocol/technical fixture alone never completes this deliverable."
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "masked_cohort_confidence_protocol_v1",
+  "status": "prospective_method_registered_not_evaluated",
+  "registered_at": "2026-11-18T03:04:07.230668+00:00",
+  "policy": {
+    "families": [
+      "sigmoid",
+      "histogram"
+    ],
+    "sigmoid": "100*sigmoid(intercept+slope*log1p(winner_runnerup_gap_hz)); slope>=0",
+    "sigmoid_bounds": [
+      [
+        -12.0,
+        12.0
+      ],
+      [
+        0.0,
+        20.0
+      ]
+    ],
+    "sigmoid_fit": {
+      "method": "Powell",
+      "initial": [
+        0.0,
+        1.0
+      ],
+      "max_evaluations": 2000,
+      "watchdog_seconds": 120
+    },
+    "histogram": "Monotone weighted empirical quantile mapping, 101 fixed quantiles, linear interpolation",
+    "calibration": "Descriptive in-sample calibration after the circuit and threshold identity lock",
+    "criterion": "Equal class-by-noise MAE of full C1 human means versus conditional unique-decision native means",
+    "family_tie_preference": "sigmoid",
+    "reference_freedom": "Every distinct reference and finalist receives the same two families and fitting limits",
+    "confidence_in_circuit_cost": false,
+    "confidence_acceptance_threshold": null,
+    "undefined_native_confidence": "Ties/timeouts stay undefined, with all-path coverage reported separately",
+    "human_uncertainty": "Between-person SEM of available within-person cell means; frozen DT3/C1 validity",
+    "native_uncertainty": "SEM of actual R10 conditional unique-decision means, labeled with observed seed/slot design",
+    "controls": "Fixed selected map; uniform[0,100] image confidence and within-class-by-noise shuffled image predictions",
+    "control_draws": 999,
+    "control_seed": 2026111807,
+    "control_tail": "One-sided upper tail for Pearson association; no control refitting",
+    "reporting_scope": "Same filtered cohort and stimuli; adaptive descriptive reconstruction"
+  },
+  "evaluator_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\evaluate_masked_wang_confidence.py",
+    "sha256": "1248e9d9cd246e01857d5227ee3e4d572a383b60db4675c8f880bc2e720b2de4"
+  },
+  "behavioral_selection": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\BEHAVIORAL_PREPROCESSING_SELECTED_20261118.json",
+    "sha256": "c59d3162b3b117e9c9829f569c4ff72c20d405289c67f12b1dc7ddf997f1ae9f"
+  },
+  "current_goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\FILTERED_NATIVE_WANG_GOAL_20261118.json",
+    "sha256": "4b1c6e5ce41d0098cebc108278d50ab4c5b233bb50d8b45b85d01538b9004b2f"
+  },
+  "task_contracts": {
+    "3class": {
+      "all_images": 540,
+      "retained_rows": 10785,
+      "C1_images": 418,
+      "valid_C_rows": 8350
+    },
+    "4class": {
+      "all_images": 720,
+      "retained_rows": 14324,
+      "C1_images": 558,
+      "valid_C_rows": 11117
+    }
+  },
+  "native_admission": {
+    "module": "tools/final_native_r10_wang.py",
+    "method": "verify_final_bank(bank, final_lock)",
+    "expected_lock_schema": "filtered_wang_final_R10_identity_lock_v1",
+    "expected_bank_schema": "filtered_wang_verified_final_R10_bank_v1",
+    "expected_mode": "final_native_R10_confirmation_only",
+    "reader_source_SHA_must_be_explicit_at_execution": true,
+    "require_separately_reviewed_final_reader": true,
+    "raw_native_gap_hz_verified_from_actual_causal_decision": true
+  },
+  "human_validity": "Exact selected DT3 whole-row filtering and C1 image mask. Unequal per-image valid C counts are retained. No imputation and no confidence exclusion propagated to choice/DT.",
+  "coverage": "Validate all actual R10 native paths first. Report requested C1 mask, human valid rows, native unique-decision image/repeat/cell support and undefined confidence separately.",
+  "family_selection": "Compare and report both complete global mappings for every distinct native identity. Select the smaller equal-cell in-sample C-MAE, with sigmoid as exact-tie preference; selection is descriptive and does not alter final native circuit selection.",
+  "control_interpretation": "Randomization results describe image association under the frozen mapping and tested available C1 images. Conditional shuffle preserves class/noise membership. Current same-cohort selection and shared sources preclude a new independent-human validation claim.",
+  "scope": "Local post-lock reports and plot data only; no new circuit evaluation, no C acceptance gate.",
+  "actual_final_identity": null,
+  "actual_native_R10_evaluated": false,
+  "actual_C_outcomes_read": false,
+  "actual_mappings_fitted": false,
+  "execution_limits": {
+    "shared_coordination_root": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\native_intrinsic_observer_coordination",
+    "slots": 2,
+    "lock_protocol": "Reuse tools.monitor_intrinsic_filtered_wang.numerical_slot and tools.kaggle_parallel_vision.state_lock; exact single_thread_CPU_slot_0/1.lock OS-held files shared with both native observers.",
+    "on_both_slots_busy": "Raise CPUUnavailable before confidence calibration; caller may retry when a shared slot becomes free.",
+    "single_thread_numerics": true
+  },
+  "operational_revision": "Shared native observer semaphore replaces the distinct historical C1 cpu_fit_slots namespace. Scientific masks, mappings, controls and scoring are identical."
+}
