@@ -1,0 +1,67 @@
+{
+  "schema": "K3_half_R3_seed_description_erratum_v1",
+  "recorded_at": "2026-11-18T15:45:24.465955+00:00",
+  "issue": "Earlier reviewer01 and some narrative summaries assumed consecutive master seeds rather than deriving them from the immutable paired plan. The actual native run followed the correct pre-submission plan throughout.",
+  "incorrect_consecutive_description": [
+    2026110201,
+    2026110202,
+    2026110203
+  ],
+  "correct_registered_master_seeds_by_repeat": [
+    2026110201,
+    3647532682,
+    2641499897
+  ],
+  "authoritative_sources": {
+    "pre_submission_deployment_snapshot": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\k3_half_R3_01\\arminarabi\\t11-half-r3-d94875f42809\\prepared_deployment_before_submission_01.json",
+      "sha256": "855f476c98f2084378c5159cd57cfd9a8d54dea440feeb9c32116040bfef0d0e",
+      "bytes": 7032
+    },
+    "paired_plan": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\k3_half_R3_01\\arminarabi\\t11-half-r3-d94875f42809\\paired_plan.json",
+      "sha256": "dc83516adf387fa1c19c65c769f9be82ad03b8d1c45c1a60c57e1df473ef8add",
+      "bytes": 817068
+    },
+    "preparation_proof": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\k3_half_R3_01\\arminarabi\\t11-half-r3-d94875f42809\\R3_preparation_proof.json",
+      "sha256": "357f8efbf27a1241cd403fb0a212f7f18199d147fe1d95315561536e51bf4dc8",
+      "bytes": 2383
+    }
+  },
+  "preserved_first_failure": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_shared_K3_half_R3_review_01\\failure.json",
+    "sha256": "1bf2cab2afe9bfca2cec4627fe43f5631bf815648a93136bfb8eadfad56840f9",
+    "bytes": 381
+  },
+  "preserved_first_reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\review_actual_shared_K3_half_R3_01.py",
+    "sha256": "b7150a5ea9b36037943180c539db366e84b074f9d218c561230aa492f960f41f",
+    "bytes": 25391
+  },
+  "corrected_reviewer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\review_actual_shared_K3_half_R3_02.py",
+    "sha256": "0ae1caa7eea6863ee5be17ac8246387652d035e91433f0541bfa3ce21b62116f",
+    "bytes": 29034
+  },
+  "independent_corrected_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_shared_K3_half_R3_review_02\\review.json",
+    "sha256": "c80641f6b01819dd043c8d4a8e281cf6369a1bce4f65c30ac5b81b557daf8706",
+    "bytes": 27030
+  },
+  "corrected_plotter": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\plot_reviewed_K3_half_R3_02.py",
+    "sha256": "41da85545c82ba77f465eeda40e3a93e55a17465d863bd5525c0a23cc3b297b7",
+    "bytes": 20167
+  },
+  "located_outdated_narrative_fields": [
+    "SHARED_K3_HALF_R3_LIVE_20261118.json.master_seeds"
+  ],
+  "correction_scope": "Reviewer/plot admission and documentation only. Expected seeds now derive from authenticated frozen plan, independently tied to pre-submission snapshot, original export-manifest plan and preparation proof; every row seed/slot is matched to that plan. All three distinct seeds remain required. Per-seed CPU/CUDA/raw replay checks are unchanged.",
+  "scientific_impact": "No change to weights, inputs, dynamics, decision/clock, objective, coverage, scores, guard rules or observed outputs. Working-reference gain passes, but original-neutral tie mean+SEM remains positive and dual-reference qualification stays false.",
+  "producer_files_modified": false,
+  "old_sources_or_failure_deleted": false,
+  "new_native_run": false,
+  "new_fit": false,
+  "accepted": false
+}
