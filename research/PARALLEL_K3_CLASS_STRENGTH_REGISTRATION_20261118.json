@@ -1,0 +1,149 @@
+{
+  "schema": "parallel_K3_class_strength_exploratory_registration_v1",
+  "status": "registered_prospectively",
+  "drafted_at": "2026-11-18T11:45:40.3957+03:30",
+  "registered_at": "2026-11-18T08:21:09.2707641+00:00",
+  "task": "3class",
+  "scope": "filtered_DT3_C1_full_cohort_fit",
+  "method_source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\plan_parallel_K3_class_strength.py",
+    "sha256": "6a5f7749476319a04a5503b002d942592e72140a09bb8845cc90f5dde4ffba60",
+    "bytes": 13136
+  },
+  "prepared_run": {
+    "bytes": 4092,
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\prepared.json",
+    "sha256": "4a8d83368a8a46216b89a6be9c2b810c047052c21123997a0ceac21787ec9ead"
+  },
+  "history": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_R3_controller_01\\3class\\cost_and_next_request_01\\history.json",
+    "sha256": "99a34039d6b252d32202dc091ca24f7ebfc1e11ba0fb7bf30cf75b831bf903a5",
+    "bytes": 25405
+  },
+  "source_advance": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_R3_controller_01\\3class\\cost_and_next_request_01\\advance.json",
+    "sha256": "0a4b38e069670f447068ef3304ad5ffe3d535b59dc26ce35c42b74a6433eb260",
+    "bytes": 3758
+  },
+  "proposal_output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_parallel_class_strength_LP_01",
+  "one_proposal_only": true,
+  "confidence_in_cost": false,
+  "accepted": false,
+  "actual_native_runs_at_registration": 0,
+  "actual_LP_calls_at_draft": 0,
+  "old_failed_head_qualification": {
+    "bytes": 157574,
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_intrinsic_head_lock_01\\bridge_R3_qualification.json",
+    "sha256": "cd130ef562c74deeee9dd7e2d04c93298ca4f54cf2ab05cca68ed1e2e2cb2400"
+  },
+  "old_no_lock_result": {
+    "bytes": 446,
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_intrinsic_head_lock_01\\lock_result.json",
+    "sha256": "203c661f9131404d700e20de893256f9c60eb3481e402af5ebc6f1ae81f4fa6b"
+  },
+  "promotion_references": [
+    "original_neutral_theta0",
+    "current_Dog_plus_Horse_minus_theta0"
+  ],
+  "all_five_guards_HH_R3_R10_unchanged": true,
+  "intended_compute_owner": "yasharkhiabanian",
+  "method_independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\parallel_K3_class_strength_method_independent_review_01.json",
+    "sha256": "2360251b68330bf3cce0785d1b18ac3c29c0dcf4c652637b0f793558de512ced",
+    "bytes": 7564
+  },
+  "scientific_design": {
+    "dimensions": 2,
+    "parameters": [
+      "class_log_gain_v1",
+      "class_log_gain_v2"
+    ],
+    "formula": "e_new[t,k]=e_frozen[t,k]*exp(u_k), u=(v1,v2,-v1-v2); applied after the existing frozen t11 contrast and nonnegative evidence scaling",
+    "all_class_log_gains_abs_max": 0.25,
+    "shared_across_all_images_and_noise": true,
+    "image_or_noise_normalization": false,
+    "geometric_mean_gain_fixed": true,
+    "total_input_sum_preserved": false,
+    "global_gain_fixed": true,
+    "static_clean_TRAIN_q95_fixed": true,
+    "original_intrinsic_theta0_fixed": true,
+    "neurons": 3000,
+    "stimulus_duration_ms": 500.0,
+    "strict_threshold_hz": 25.0,
+    "DT_slope": 1.0,
+    "DT_offset_s": 0.59814051609296,
+    "target_sha256": "d38c39da7f5831be6dcf9b3e357c789c1c3a924745e07caf273f3bdfc9f8e6f3",
+    "evidence": "Exactly3actualR1 coordinates(0,0),(1,0),(0,1), rank2; original center and Dog+/Horse- R3 remain actual repeated outcomes at existing coordinates.",
+    "response": "Cellwise signed accuracy and DT residuals normalized by unchanged HH margins.",
+    "planning": "Existing targeted_wang_search.fit_linear_response+propose_local_step, normalized trust_radius<=1 and existingL1=.01. Model J remains max(meanabsacc,meanabsDT); penalized planning criterion reported separately.",
+    "limitations": [
+      "Saturated linear interpolation, zero residual degrees of freedom, no validated interactions/curvature.",
+      "LP models accuracy/DT only; no predictions of choiceJSD/bias/ties/timeouts/five-guard feasibility.",
+      "R3 noise is not an extra coordinate or used to fit the initial linear response.",
+      "Joint means optimize both allowed coordinates, not force both to move; do not hand-edit an optimum.",
+      "One fourth ACTUAL coordinate may admit existing2DGP later; no phantom observation, fit guarantee or acceptance.",
+      "Same selected full cohort10785 observations; no held-out/CV claim; confidence remains outside circuit cost."
+    ],
+    "stored_SNN_RFF_connector_weights_unchanged": true,
+    "not_precontrast_Conv3_W_scaling": true
+  },
+  "native_plan": {
+    "phase": "all",
+    "images_per_arm": 540,
+    "repeat_ids": [
+      0
+    ],
+    "arms": [
+      "reference-zero",
+      "one_novel_candidate"
+    ],
+    "full_native_DATA_batches": 54,
+    "fresh_native_DATA_batches": 54,
+    "nominal_control_batches": 4,
+    "fresh_reference_required": true,
+    "foreign_private_cache_parents_allowed": false,
+    "raw_human_or_target_values_uploaded": false,
+    "optimizer_or_scheduler_uploaded": false,
+    "original_kinetic_full_masked_dualGPU_and_positive_controls_required": true,
+    "SNN_or_RFF_retraining": false,
+    "new_base_input_payload": false,
+    "shared_class_strength_parameters_fitted": true
+  },
+  "future_promotion": {
+    "requires_actual_paired_R3": true,
+    "all_five_guards": [
+      "accuracy_mae",
+      "choice_jsd",
+      "max_response_bias",
+      "tie_fraction",
+      "timeout_fraction"
+    ],
+    "both_original_and_current_best_reference_required": true,
+    "unchanged_paired_uncertainty_and_HH": true,
+    "independent_final_R10": true,
+    "true_zero_sensory_behavioral_DATA_still_required": true,
+    "old_tie_SEM_failure_not_overwritten": true
+  },
+  "runtime": {
+    "shared_native_observer_two_CPU_slots": true,
+    "BLAS_threads": 1,
+    "HiGHS_threads": 1,
+    "LP_time_limit_seconds": 120.0,
+    "elapsed_gate_seconds": 180.0
+  },
+  "sealing_instructions": "Root must review and seal this prospective registration (set status=registered_prospectively and timezone-aware registered_at, retain exact source/input pins and one fresh output) BEFORE any actual prepare/LP. No code rewrite or past qualification status change.",
+  "supersedes_draft": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\PARALLEL_K3_CLASS_STRENGTH_REGISTRATION_20261118_DRAFT.json",
+    "sha256": "1643c9b61e96e54effab271332901dbf2272e659c63c44f8d71023bdb7cfb83b"
+  },
+  "metadata_revision_at": "2026-11-18T11:47:03.262274+03:30",
+  "metadata_revision_reason": "Clarify actual post-frozen-evidence operation after t11 contrast; it is effective shared input strength, without retraining or changing stored feature/connector weights.",
+  "implementation_independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\parallel_K3_class_strength_implementation_independent_review_01.json",
+    "sha256": "0bd91c2049e820c191b7c5a247f624a96968bc5a9110960ded1d3946a2396069"
+  },
+  "actual_formula_independent_addendum": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\parallel_K3_class_strength_formula_metadata_independent_addendum_01.json",
+    "sha256": "1e4585e8158a9a90c25f42f78f5f697a97a5c21209dc01726a0790a10dabaa06"
+  }
+}
