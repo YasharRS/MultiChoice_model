@@ -1,0 +1,121 @@
+{
+  "schema": "filtered_native_single_connector_lineage_summary_v1",
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\frozen_input_connector_lineage_01.json",
+    "sha256": "fc72f2935e2beae572f51a294676afbf4de070e0c29f3785c83792743abd20e5",
+    "bytes": 18882
+  },
+  "tasks": [
+    {
+      "task": "3class",
+      "model": "t11",
+      "capsule": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\continuous_wang_20261116_v50\\independent_Kaggle_notebooks_02\\t11_wang_fit_v50_input.bin",
+        "sha256": "ea1d9ea97b32b33866ea390dacff4f4c0f91a06eaf71982e968cae21e5836b7d"
+      },
+      "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+      "shared_connector_all_images": true,
+      "fold_routing_or_fallback": false,
+      "head_shape": [
+        256,
+        3
+      ],
+      "connector_type": "single_frozen_human_TRAIN_source_0_head",
+      "actual_head": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-incumbent-wang-20261103t103824z\\portable\\human_evidence\\source_0\\head.npy",
+        "sha256": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591"
+      },
+      "visual_RFF_package": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-incumbent-wang-20261103t103824z\\portable\\evidence_inputs\\mapping.npz",
+        "sha256": "5ffa78db6547a7ff901ca5dfc5dcf4091ecf6da2a2b2f945a61b69ef8ea50d67"
+      },
+      "supervision": "Original unfiltered behavioral ownTRAIN fractional choice targets; balanced crossentropy of rectified/time-integrated evidence, L2 toward fixed visual head; Ridge warm start. Not STDP/RSTDP learning of bridge.",
+      "contrast": 0.25,
+      "gain": 16.0,
+      "static_q95": 1.0730018794008156,
+      "frozen_evidence_sha256": "c19f5eeaa1ccffc70590ff37f0ab030d61d41593ac922f40011fb306192d298d",
+      "legacy_aggregate_targets_used_by_current_native_execution": false
+    },
+    {
+      "task": "4class",
+      "model": "W0",
+      "capsule": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\continuous_wang_20261116_v50\\independent_Kaggle_notebooks_02\\W0_wang_fit_v50_input.bin",
+        "sha256": "4cb272f465253c6ecc6d3bb7f6c6d269cb7aa165aa72f16ab895daff664892f3"
+      },
+      "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+      "shared_connector_all_images": true,
+      "fold_routing_or_fallback": false,
+      "head_shape": [
+        256,
+        4
+      ],
+      "connector_type": "single_frozen_visual_TRAIN_causal_kernel_mapping",
+      "actual_head": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\frozen_case_capsules\\4class-trained\\mapping.npz",
+        "sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+      },
+      "visual_RFF_package": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\frozen_case_capsules\\4class-trained\\mapping.npz",
+        "sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+      },
+      "supervision": "Visual TRAIN class labels; causal cumulative anchored RFF regularized linear mapping. Human outcomes not used to train/nominate this bridge.",
+      "contrast": 1.0,
+      "gain": 8.0,
+      "static_q95": 1.1304641207245285,
+      "frozen_evidence_sha256": "29675f044d6aa9be50e0462f48b02cf82bb8c35131cb16e76b47b0904a445bcd",
+      "legacy_aggregate_targets_used_by_current_native_execution": false,
+      "actual_head_and_basis_package": {
+        "mapping_hash_includes_output_weights_not_only_RFF_basis": true,
+        "mapping_metadata": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\frozen_case_capsules\\4class-trained\\mapping.json",
+          "sha256": "4c4c32600439dff1ee13c6710d242631f6d9221db8bb97593f30b4a747957d0e"
+        },
+        "mapping_package": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\frozen_case_capsules\\4class-trained\\mapping.npz",
+          "sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+        },
+        "mapping_package_arrays": [
+          "inverse_rms",
+          "weights"
+        ]
+      }
+    }
+  ],
+  "current_class_strength_stage": {
+    "K3_independent_parameters": 2,
+    "K4_independent_parameters": 3,
+    "code": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\filtered_wang_native.py",
+      "sha256": "f41cfb8ffdf50e4375284d5d1e9d21709ab1c7bb3ea5ffa81b175120d702b63b"
+    },
+    "formula": "current_frozen_input_evidence * exp([v1,...,vKminus1,-sum(v)])",
+    "global_gain_and_static_q95_fixed": true,
+    "not_precontrast_Conv3_weight_retraining": true,
+    "per_image_total_evidence_not_preserved": true,
+    "shared_across_all_images_classes_and_noise": true,
+    "stage": "post_frozen_nonnegative_evidence_class_scaling",
+    "zero_input_still_zero": true
+  },
+  "scope_corrections": [
+    {
+      "fact": "They contain old aggregate class-by-noise human targets; no individual/raw or image-level human outcome records. Current native bootstrap deliberately skips their two old target/search JSON files before extraction; current filtered scoring and acquisition remain local.",
+      "location": "Existing old capsule payloads"
+    },
+    {
+      "correction": "The earlier false field was overbroad if read as the full preexisting capsule. It applies to new adaptive overlays and filtered outcomes. Full preexisting capsule has old aggregate targets=true; raw rows=false, image-level outcomes=false. This clarification supersedes that broad interpretation without altering the sealed review.",
+      "location": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_W0_next_packet_prelaunch_review.json / raw_human_rows_or_values_uploaded"
+    },
+    {
+      "correction": "Read target_values_uploaded as new filtered target values added by this package, not absence of legacy aggregates inside the unchanged existing private input dataset. Do not mutate bound source for this wording clarification.",
+      "location": "tools/adaptive_filtered_wang_gpu.py preparation fields target_values_uploaded=False/raw_human_uploaded=False"
+    }
+  ],
+  "final_identity_requirements": [
+    "Both current evidence banks already use one fixed connector across every stimulus. They are not the early fold-specific/fallback pipeline.",
+    "K3 retains one source_0-trained head applied globally; call this full-cohort descriptive fitting, not a fresh all-cohort head refit or unbiased held-fold pipeline.",
+    "Final lock must jointly pin SNN checkpoint, visual RFF package, actual output weights, class order, frozen evidence bytes/order, contrast, q95/basegain, new class gains, physical circuit and native decoder/clock. A basis hash alone is insufficient.",
+    "Final actualR10 must cover every image for that same combined identity; frozen precomputed input capsules alone do not replace retaining original head/basis files for reproduction on new images."
+  ],
+  "no_new_fit_or_run": true
+}
