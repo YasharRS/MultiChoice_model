@@ -1,0 +1,42 @@
+{
+  "schema": "shared_K3_connector_native_study_v1",
+  "status": "registered_for_concrete_package_review",
+  "scope": "Same filtered DT3+C1 cohort, all 540 stimuli, descriptive native Wang fitting",
+  "reason": "The previous scalar class-strength change reduced accuracy error but increased ties and worsened choice distribution relative to the working reference. A feature-dependent correction can change dog–horse evidence differently for different images using one shared weight matrix.",
+  "local_diagnostic": {
+    "receipt_sha256": "0f4d346d59977eb86f6c76186a7164e0923dce60b41840a8efeb916fab5c6b8a",
+    "prospective_method_sha256": "c64bb8b55dce95f9205387354798bc7d9412c7c4fe8db663683a60d9e5488edc",
+    "direction_sha256": "6d9e5d090ebfe7e3b54f267357a17535e728e35a4f0d6a19c4fceb838d73c33b",
+    "scope": "One fixed Dog−Horse contrast. Source-grouped validation of this direction conditional on the existing human-trained model; no independent population or native improvement claim.",
+    "MSE_direction": 0.48033887,
+    "MSE_intercept_only": 0.54885675,
+    "relative_proxy_improvement": 0.1248
+  },
+  "checked_input_export": {
+    "manifest_sha256": "bbcf9f7f23d7cc8d436083ee84f0b2d7e5dac2bdcabff16853bccb7389643efa",
+    "input_identity_sha256": "95a2844e0ef042d1d03f8eadc43e4e2dec87463593bf0ab9e022ab1f306d27de",
+    "candidate_head_sha256": "1d705eefbba290deb1deb7d90a263e205826427aa2b85fe0ce4f1aac1f1ee22f",
+    "candidate_evidence_sha256": "f9cdfc8eece9b04fdb794bc9c200165fea5c8f43f5a7767cb45c62c6696936b2",
+    "array_shape": [540, 30, 3],
+    "class_scaling_stage": "Candidate overlay evidence is before the existing class scaling; apply it once.",
+    "actual_scheduled_candidate_max_Hz": 1216.7802019050941,
+    "verified_runtime_convention": "All 30 bins use the existing 500 ms schedule with preservation of expected dose; the earlier 19.424 Hz maximum difference measured nominal rates before this dose compensation.",
+    "original_technical_evidence_byte_exact": true,
+    "raw_behavioral_rows_or_targets_in_new_overlay": false
+  },
+  "first_native_comparison": {
+    "task": "3class",
+    "expected_owner": "amiralikoohpayeh",
+    "alternatives": ["working reference with original connector", "same reference with the one bounded shared rank-one connector change"],
+    "evidence": "For the candidate only, compute W_new = W_frozen + a b^T before rectification, contrast and fixed working class scaling. No per-image weights or dependence on the known image class. Original reference rates and technical replay inputs remain byte exact.",
+    "pairing": "All 540 images for each arm with identical repeat-0 physical seeds and slots. The archived original neutral reference is an additional comparison only after exact common reference and stream provenance checks.",
+    "model_constants": "3000 neurons, 500 ms sensory window, actual full Euler float64 native circuit, fixed theta0, original gain/contrast/q95/timing, strict first >25 Hz choice and fixed additive DT offset.",
+    "runtime_identity": "Separate candidate head, evidence, trial and batch fingerprints. Evidence substitution allowed only for candidate DATA; full and masked technical replay and nominal controls retain their original input tensors. Exact-version CUDA/CPU, stream and local collector review required.",
+    "input_privacy": "Private isolated account. The new overlay contains approved simulator sources, model-derived arrays and identity metadata. The exact pre-existing v50 source capsule contains old aggregate summaries, which the bootstrap excludes. Raw human rows, per-image choice frequencies, new filtered target summaries and credentials remain local.",
+    "initial_measurement": "One R1 pair. No reuse from a foreign owner. No grid or new amplitude without evidence.",
+    "selection": "Score only raw native choices and the pre-existing fixed DT clock. Report accuracy MAE, mean DT MAE, choice distribution, response bias, ties and timeouts against both references. A lower cost alone cannot promote.",
+    "confirmation": "If promoted, paired R3 then full actual R10 for the locked identity and true zero-DATA controls. Confidence remains the post-lock C1 evaluation."
+  },
+  "accepted": false,
+  "native_submissions": 0
+}
