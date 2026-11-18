@@ -1,0 +1,344 @@
+{
+  "schema": "user_requested_interim_R3_confidence_review_v1",
+  "reviewed_at": "2026-11-18T06:42:20.666528+00:00",
+  "protocol": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\R3_INTERIM_CONFIDENCE_DISPLAY_20261118.json",
+    "sha256": "c7e35b27ca516ef485b29b0ad89eaf24d21a56ffbbe092139e04173b561ef4f0",
+    "bytes": 2626
+  },
+  "compatibility_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\R3_confidence_map_compatibility_review_01.json",
+    "sha256": "fcec1b32540b2049426ac0fb262875c6f4e3bd119daed9e7f3294b6646661194",
+    "bytes": 22224
+  },
+  "result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\interim_R3_confidence_01\\report.json",
+    "sha256": "144c33729c34e0ea3166063aa91de733e81d6d22e99f9383ab3cf9088fcb2e6f",
+    "bytes": 19620
+  },
+  "manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\interim_R3_confidence_01\\manifest.json",
+    "sha256": "a31faf745dda62f9375687472c3c632973b6fd9d4bb16365f1c4e23682794b75",
+    "bytes": 4582
+  },
+  "independent_numeric_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\interim_R3_confidence_independent_review_01.json",
+    "sha256": "df8320690fe91f3e542ee3b069e6a1b0bd74e78b0e1fe2f7d9620cadac917198",
+    "bytes": 6395
+  },
+  "independent_display_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\interim_R3_confidence_display03_independent_addendum_01.json",
+    "sha256": "21d675626411633e0b8590334d49ef71e791029a98273ebaa1c255310fa6638b",
+    "bytes": 1979
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\plot_interim_R3_confidence.py",
+    "sha256": "22557cc1430eca61b1f04541ec418dd2a8c86470464953011cd5293a42c22e74",
+    "bytes": 20861
+  },
+  "frozen_postlock_helper": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\evaluate_masked_wang_confidence.py",
+    "sha256": "1248e9d9cd246e01857d5227ee3e4d572a383b60db4675c8f880bc2e720b2de4"
+  },
+  "tasks": [
+    {
+      "task": "3class",
+      "coverage": {
+        "reference": {
+          "all_paths": 1620,
+          "all_images": 540,
+          "C1_paths": 1254,
+          "unique_C1_paths": 1234,
+          "C1_supported_images": 417,
+          "C1_missing_images": [
+            204
+          ],
+          "C1_ties": 17,
+          "C1_timeouts": 3,
+          "sampling": {
+            "schema": "native_Wang_sampling_design_sidecar_v1",
+            "actual_paths": 1620,
+            "expected_paths": 1620,
+            "image_count": 540,
+            "repeat_ids": [
+              0,
+              1,
+              2
+            ],
+            "complete_endpoint_coverage": true,
+            "unique_physical_seed_count": 3,
+            "physical_seeds": [
+              2026110201,
+              2641499897,
+              3647532682
+            ],
+            "physical_seeds_by_repeat": {
+              "0": [
+                2026110201
+              ],
+              "1": [
+                3647532682
+              ],
+              "2": [
+                2641499897
+              ]
+            },
+            "unique_seedslot_stream_bank_size": 60,
+            "unique_seedslot_perimage_min": 3,
+            "unique_seedslot_perimage_max": 3,
+            "unique_seedslot_perimage_histogram": {
+              "3": 540
+            },
+            "all_images_have_distinct_actual_streams_across_repeats": true,
+            "per_image_stream_reuse_detected": false,
+            "sampling_variance_interpretation": "independent_seed_variance",
+            "repeat_standard_error_label": "standard_error_across_distinct_seed_runs_under_independence_assumption",
+            "repeat_variance_conditional_on_observed_stream_bank_or_schedule": false,
+            "iid_master_seed_assumption_empirically_established": false,
+            "R1_likelihood_variance_formula": "sample_variance(actual_per_repeat_metric,ddof=1)",
+            "divide_R3_variance_by_three_for_R1_likelihood": false,
+            "note": "Distinct seed/slot streams for every image preserve actual repeated-path coverage. One shared master seed with slot rotations does not establish independent-seed condition-average repeats. Distinct master seeds describe the run design; they do not empirically prove IID samples.",
+            "scientific_scores_changed": false,
+            "human_uncertainty_described": false,
+            "neural_simulations_performed": 0,
+            "remote_submissions": 0
+          }
+        },
+        "candidate": {
+          "all_paths": 1620,
+          "all_images": 540,
+          "C1_paths": 1254,
+          "unique_C1_paths": 1232,
+          "C1_supported_images": 417,
+          "C1_missing_images": [
+            204
+          ],
+          "C1_ties": 18,
+          "C1_timeouts": 4,
+          "sampling": {
+            "schema": "native_Wang_sampling_design_sidecar_v1",
+            "actual_paths": 1620,
+            "expected_paths": 1620,
+            "image_count": 540,
+            "repeat_ids": [
+              0,
+              1,
+              2
+            ],
+            "complete_endpoint_coverage": true,
+            "unique_physical_seed_count": 3,
+            "physical_seeds": [
+              2026110201,
+              2641499897,
+              3647532682
+            ],
+            "physical_seeds_by_repeat": {
+              "0": [
+                2026110201
+              ],
+              "1": [
+                3647532682
+              ],
+              "2": [
+                2641499897
+              ]
+            },
+            "unique_seedslot_stream_bank_size": 60,
+            "unique_seedslot_perimage_min": 3,
+            "unique_seedslot_perimage_max": 3,
+            "unique_seedslot_perimage_histogram": {
+              "3": 540
+            },
+            "all_images_have_distinct_actual_streams_across_repeats": true,
+            "per_image_stream_reuse_detected": false,
+            "sampling_variance_interpretation": "independent_seed_variance",
+            "repeat_standard_error_label": "standard_error_across_distinct_seed_runs_under_independence_assumption",
+            "repeat_variance_conditional_on_observed_stream_bank_or_schedule": false,
+            "iid_master_seed_assumption_empirically_established": false,
+            "R1_likelihood_variance_formula": "sample_variance(actual_per_repeat_metric,ddof=1)",
+            "divide_R3_variance_by_three_for_R1_likelihood": false,
+            "note": "Distinct seed/slot streams for every image preserve actual repeated-path coverage. One shared master seed with slot rotations does not establish independent-seed condition-average repeats. Distinct master seeds describe the run design; they do not empirically prove IID samples.",
+            "scientific_scores_changed": false,
+            "human_uncertainty_described": false,
+            "neural_simulations_performed": 0,
+            "remote_submissions": 0
+          }
+        }
+      },
+      "families": {
+        "sigmoid": {
+          "valid": true,
+          "reference_MAE": 11.39703206124884,
+          "candidate_MAE": 11.541705573587732
+        },
+        "histogram": {
+          "valid": true,
+          "reference_MAE": 13.81834182735776,
+          "candidate_MAE": 13.99781838212362
+        }
+      }
+    },
+    {
+      "task": "4class",
+      "coverage": {
+        "reference": {
+          "all_paths": 2160,
+          "all_images": 720,
+          "C1_paths": 1674,
+          "unique_C1_paths": 1670,
+          "C1_supported_images": 557,
+          "C1_missing_images": [
+            149
+          ],
+          "C1_ties": 0,
+          "C1_timeouts": 4,
+          "sampling": {
+            "schema": "native_Wang_sampling_design_sidecar_v1",
+            "actual_paths": 2160,
+            "expected_paths": 2160,
+            "image_count": 720,
+            "repeat_ids": [
+              0,
+              1,
+              2
+            ],
+            "complete_endpoint_coverage": true,
+            "unique_physical_seed_count": 1,
+            "physical_seeds": [
+              2026110201
+            ],
+            "physical_seeds_by_repeat": {
+              "0": [
+                2026110201
+              ],
+              "1": [
+                2026110201
+              ],
+              "2": [
+                2026110201
+              ]
+            },
+            "unique_seedslot_stream_bank_size": 20,
+            "unique_seedslot_perimage_min": 3,
+            "unique_seedslot_perimage_max": 3,
+            "unique_seedslot_perimage_histogram": {
+              "3": 720
+            },
+            "all_images_have_distinct_actual_streams_across_repeats": true,
+            "per_image_stream_reuse_detected": false,
+            "sampling_variance_interpretation": "shared_seed_schedule_variance",
+            "repeat_standard_error_label": "descriptive_standard_error_across_schedule_rotations",
+            "repeat_variance_conditional_on_observed_stream_bank_or_schedule": true,
+            "iid_master_seed_assumption_empirically_established": false,
+            "R1_likelihood_variance_formula": "sample_variance(actual_per_repeat_metric,ddof=1)",
+            "divide_R3_variance_by_three_for_R1_likelihood": false,
+            "note": "Distinct seed/slot streams for every image preserve actual repeated-path coverage. One shared master seed with slot rotations does not establish independent-seed condition-average repeats. Distinct master seeds describe the run design; they do not empirically prove IID samples.",
+            "scientific_scores_changed": false,
+            "human_uncertainty_described": false,
+            "neural_simulations_performed": 0,
+            "remote_submissions": 0
+          }
+        },
+        "candidate": {
+          "all_paths": 2160,
+          "all_images": 720,
+          "C1_paths": 1674,
+          "unique_C1_paths": 1674,
+          "C1_supported_images": 558,
+          "C1_missing_images": [],
+          "C1_ties": 0,
+          "C1_timeouts": 0,
+          "sampling": {
+            "schema": "native_Wang_sampling_design_sidecar_v1",
+            "actual_paths": 2160,
+            "expected_paths": 2160,
+            "image_count": 720,
+            "repeat_ids": [
+              0,
+              1,
+              2
+            ],
+            "complete_endpoint_coverage": true,
+            "unique_physical_seed_count": 1,
+            "physical_seeds": [
+              2026110201
+            ],
+            "physical_seeds_by_repeat": {
+              "0": [
+                2026110201
+              ],
+              "1": [
+                2026110201
+              ],
+              "2": [
+                2026110201
+              ]
+            },
+            "unique_seedslot_stream_bank_size": 20,
+            "unique_seedslot_perimage_min": 3,
+            "unique_seedslot_perimage_max": 3,
+            "unique_seedslot_perimage_histogram": {
+              "3": 720
+            },
+            "all_images_have_distinct_actual_streams_across_repeats": true,
+            "per_image_stream_reuse_detected": false,
+            "sampling_variance_interpretation": "shared_seed_schedule_variance",
+            "repeat_standard_error_label": "descriptive_standard_error_across_schedule_rotations",
+            "repeat_variance_conditional_on_observed_stream_bank_or_schedule": true,
+            "iid_master_seed_assumption_empirically_established": false,
+            "R1_likelihood_variance_formula": "sample_variance(actual_per_repeat_metric,ddof=1)",
+            "divide_R3_variance_by_three_for_R1_likelihood": false,
+            "note": "Distinct seed/slot streams for every image preserve actual repeated-path coverage. One shared master seed with slot rotations does not establish independent-seed condition-average repeats. Distinct master seeds describe the run design; they do not empirically prove IID samples.",
+            "scientific_scores_changed": false,
+            "human_uncertainty_described": false,
+            "neural_simulations_performed": 0,
+            "remote_submissions": 0
+          }
+        }
+      },
+      "families": {
+        "sigmoid": {
+          "valid": true,
+          "reference_MAE": 5.4902148270361595,
+          "candidate_MAE": 5.463079821804666
+        },
+        "histogram": {
+          "valid": true,
+          "reference_MAE": 5.471771476983984,
+          "candidate_MAE": 8.47596934637085
+        }
+      }
+    }
+  ],
+  "actual_recorded_process_seconds": 3.90625,
+  "note": "New reference-only C calibration requested for plotting during fitting. Same frozen map is applied to tested circuit; candidate C not refitted. Both families shown; no circuit or family selected from candidate C.",
+  "confidence_display": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\interim_R3_confidence_01\\display_03\\display_manifest.json",
+    "sha256": "59f4e494673c6ca97759a1645b376d8859fb241974ef238ab0484aab50d66e9f",
+    "bytes": 6237
+  },
+  "native_accuracy_DT_display": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\native_R3_axis_zoom_01\\manifest.json",
+    "sha256": "019442a3a8350107928e3a53f779ad6c0eb53d4c9098c50839c14b1fc64f3a2b",
+    "bytes": 4792
+  },
+  "shared_display_limits": {
+    "accuracy_percent": [
+      20,
+      100
+    ],
+    "DT_seconds": [
+      0.35,
+      0.95
+    ],
+    "confidence_points": [
+      35,
+      95
+    ]
+  },
+  "visual_review": "Root inspected all four class-by-class PNGs: readable labels/curves/SEM; common per-endpoint scales across both tasks; all confidence bars40.176..90.949 lie inside35..95; full-scale originals retained.",
+  "choices_and_clocks_changed": false,
+  "new_GPU_runs": 0,
+  "final_postlock_R10_confidence_evaluated": false,
+  "accepted": false
+}

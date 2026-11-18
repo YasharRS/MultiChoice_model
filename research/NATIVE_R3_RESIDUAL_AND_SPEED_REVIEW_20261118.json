@@ -1,0 +1,35 @@
+{
+  "schema": "actual_R3_residual_and_execution_efficiency_review_v1",
+  "K3": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\actual_K3_intrinsic_R3_residual_summary_01.json",
+    "sha256": "48907022d1b89dc89dfcc725caf26f13ecf87fec3d4845935692b5641c2e6ec2",
+    "bytes": 29393
+  },
+  "W0": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\actual_W0_intrinsic_R3_residual_diagnostic_01.json",
+    "sha256": "c879024189c117a5c3c3e9c5bad022d79110d0ac566a73a840839a8513765c70",
+    "bytes": 34319
+  },
+  "compile_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\native_compile_reuse_performance_audit_01.json",
+    "sha256": "b245a06e839b0a35ed4f2a17dd91ef9cb03bd586b12995275a328fc8c26f5e1d",
+    "bytes": 15054
+  },
+  "LP_scheduling_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\initial_PRIMARY4_joint_LP_scheduling_audit_01.json",
+    "sha256": "8bf45d35ea190e8120ae81f1ecd010331b21f99f90e90b70cda771ce0346d3da",
+    "bytes": 17811
+  },
+  "findings": [
+    "K3 remaining accuracy error is mainly low/middle-noise underaccuracy; six cells account for70.8%. Most human-modal disagreements already exist in the consumed early input prefix; late full-window true-class advantage is not proof that delaying would fix decisions.",
+    "W0 accuracy-MAE improves while raw accuracy drops; cow response count increases by6 and violates bias guard. Twenty-six switched paths move toward a less human-image-probable response. A lower aggregate cost is not complete image-level agreement.",
+    "K3/W0 initial4-parameter designs have rank4. A hypothetical bounded joint sixthR1 exists, but its interpolated predicted cost is not a measured result; guards/interactions remain unvalidated.",
+    "After current second confirmation, review whether another unqualified standalone-axisR3 adds more information than a new jointR1 followed by6point GP. No current scheduling/source/history changed.",
+    "Repeated main compiler sources are identical in several jobs, but binary hashes differ. Exact compiler-input object caching is a candidate only; whole-binary reuse and a concrete speed gain are unproven."
+  ],
+  "additional_recorded_planning_CPU_seconds": 2.953125,
+  "new_native_runs": 0,
+  "current_jobs_unchanged": true,
+  "no_new_actual_request_created": true,
+  "accepted": false
+}

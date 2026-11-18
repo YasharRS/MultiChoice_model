@@ -1,0 +1,56 @@
+{
+  "schema": "user_requested_interim_R3_confidence_display_v1",
+  "status": "registered_before_new_R3_C_calibration",
+  "registered_at": "2026-11-18T06:17:16.1901006Z",
+  "authorization": "User explicitly requested confidence plots and class-by-class plots during ongoing parameter fitting.",
+  "scope": "Exploratory descriptive display of completed R3 only; separate from final post-lock R10 assessment.",
+  "final_R10_protocol_unchanged": true,
+  "public_final_evaluator_guard_unchanged": true,
+  "confidence_in_circuit_cost": false,
+  "confidence_used_to_select_circuit_parameters": false,
+  "new_GPU_runs": 0,
+  "reference_only_calibration": true,
+  "same_frozen_map_applied_to_candidate": true,
+  "classes_and_noise_share_one_map_per_task": true,
+  "families": [
+    "sigmoid",
+    "histogram"
+  ],
+  "show_both_families_without_candidate_based_selection": true,
+  "sigmoid": "100*sigmoid(a+b*log1p(winner_runnerup_gap_hz)), b>=0",
+  "sigmoid_bounds": [
+    [
+      -12.0,
+      12.0
+    ],
+    [
+      0.0,
+      20.0
+    ]
+  ],
+  "sigmoid_optimizer": {
+    "method": "Powell",
+    "max_evaluations": 2000,
+    "max_iterations": 100,
+    "validity": "solver success, finite, within bounds, no worse than start",
+    "initial": [
+      0.0,
+      1.0
+    ],
+    "watchdog_seconds": 120
+  },
+  "histogram": "Weighted empirical monotone101quantile mapping, linear interpolation; preserve per-person/cell and native-repeat/cell weights from registered pure functions.",
+  "criterion": "Equal class-by-noise MAE of fixed C1 human means and conditional unique-decision native means, reference only.",
+  "cohort": "Fixed DT3+C1 rows/mask; K3 validC8350 on418images; W0 validC11117 on558images; original540/720pathgrid required for every actualR3arm.",
+  "undefined": "No imputation. All human C1 values retained; ties/timeouts stay undefined native C and remain choice errors. Report all-path, masked-path and image coverage.",
+  "uncertainty": "Human between-personSEM; native descriptiveSEM across3actualrepeat means. W0same-master-seed rotatedstreambank remains explicitly conditional.",
+  "outputs": [
+    "pooled and class-by-class sigmoid confidence panels",
+    "pooled and class-by-class histogram confidence panels",
+    "human/rawgap/calibrated cells and coverage",
+    "weights/mapping parameters and actualCPU cost",
+    "source/model/target/mask hashes"
+  ],
+  "reporting": "Same-cohort in-sample calibration, not independent prediction, finalR10 or model acceptance. No C-based changes to live jobs or current optimization history.",
+  "accepted": false
+}
