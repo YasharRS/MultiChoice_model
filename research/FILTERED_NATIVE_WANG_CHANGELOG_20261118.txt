@@ -124,3 +124,13 @@ found no further >1MiB duplicates, so no consolidation/deletion was applied.
 New intrinsic preparation supports a strict true-R3 selected-head lock and a
 separate retained-neutral-reference mode after bounded authenticated no-gain
 rounds. No intrinsic lock/packet/fit is claimed; final audit remains separate.
+
+2026-11-18 — Future intrinsic fitting implementation independently sealed
+New selected-head intrinsic lock/propose/ingest and GPU executor passed90
+independent source/mock tests (58executor+32planner). Strict nonzeroR3 and
+retained-neutralR1-after-bounded-no-gain modes remain distinct. A review found
+and repaired missing ingest ancestry labels before any actual stage use;
+missing/wrong mode, selected ancestral tier and replay tier now reject.
+All new six source/test hashes are sealed; currently bound live files remain
+unchanged. This is implementation signoff only: no actual intrinsic headlock,
+packet, fit, GPU proposal measurement or acceptance is claimed.
