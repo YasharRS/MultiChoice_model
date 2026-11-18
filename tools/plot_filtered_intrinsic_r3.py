@@ -122,9 +122,10 @@ def collect(prepared_path, bank_path, qualification_path):
     prepared = checked(pin(prepared_path), sources)
     bank = checked(pin(bank_path), sources)
     review = checked(pin(qualification_path), sources)
-    task = bank["task"]
     verified_replay(bank)
-    require(task in ("3class", "4class") and len(bank["records"]) == 2,
+    task = bank["source_identity"]["task"]
+    require(task in ("3class", "4class") and len(bank["records"]) == 2
+            and all(record["task"] == task for record in bank["records"]),
             "A verified two-arm native circuit bank is required")
     target = checked(prepared["tasks"][task]["target"], sources)
     clock = checked(prepared["tasks"][task]["reference_lock"], sources)
@@ -155,7 +156,7 @@ def render(data, output):
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     k = len(data["classes"])
     for pooled in (False, True):
-        figure, axes = plt.subplots(1 if pooled else k, 2, figsize=(13, 6 if pooled else 3*k+2), squeeze=False, sharex=True, sharey="col")
+        figure, axes = plt.subplots(1 if pooled else k, 2, figsize=(13, 8 if pooled else 3*k+2), squeeze=False, sharex=True, sharey="col")
         figure.subplots_adjust(left=.09, right=.98, top=.77 if pooled else .83, bottom=.25 if pooled else .16, hspace=.36, wspace=.23)
         figure.suptitle(f"{k}-choice task | measured native R3 circuit comparison", y=.98, fontsize=18, fontweight="bold")
         figure.text(.53, .935 if pooled else .94, f"{data['images']} images × 3 actual streams · 20 people · selected DT3+C1 cohort", ha="center")
