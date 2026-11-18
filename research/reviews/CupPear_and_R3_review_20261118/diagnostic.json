@@ -1,0 +1,287 @@
+{
+  "schema": "W0_CupPear_single_registered_local_diagnostic_v1",
+  "status": "internal_source_group_association_qualified",
+  "created_at": "2026-11-18T15:04:10.276764+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\W0_CupPear_rank_one_local_registration_02.json",
+    "sha256": "d4beaccf4b1f9363d37b30fdc2d93a8f6652d5460f824cb14204e6d55e7f5c24",
+    "bytes": 10895
+  },
+  "algorithm": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\fit_W0_CupPear_direction_01.py",
+    "sha256": "e834f0d8e6f784b7e360b44644fa27e9777466c3631a9ee9b802390976849125",
+    "bytes": 18075
+  },
+  "method": {
+    "schema": "W0_CupPear_shared_rank_one_internal_diagnostic_method_v1",
+    "task": "4class",
+    "class_order": [
+      "car",
+      "cow",
+      "cup",
+      "pear"
+    ],
+    "fixed_contrast": [
+      0.0,
+      0.0,
+      1.0,
+      -1.0
+    ],
+    "native_target_arm": "retained_reference_theta0_R3_record0",
+    "images": 720,
+    "human_rows": 14324,
+    "early_bins": 6,
+    "total_bins": 30,
+    "feature_summary": "mean first6frozenRFFbins; no new centering/standardization or window selection",
+    "projection": "Euclidean orthogonal complement of frozen W column span; SVD rank eps*max(Wshape)*s0",
+    "pair_target_units": "signed probability transfer, not twice/fullcontrast residual",
+    "pair_target": "e=pooled_available_human_image_prob-native_actual3path_prob; y=sign(eCup)*min(abs(eCup),abs(ePear)) only when eCup*ePear<0; otherwise0",
+    "prior_fixed_cell_mask": "also y=0 for everyimage in class-by-noise cells whose20person-balanced Cup/Pear residuals are same-sign or zero; frozen prior full-cohort mask, never a deployed input",
+    "all_zero_target_rows_retained": true,
+    "labels_in_model_input": false,
+    "per_image_or_noise_weights": false,
+    "ridge_relative_strength": 1.0,
+    "ridge_lambda": "trace(Xtrain.T@Xtrain)/256",
+    "intercept": false,
+    "fold_policy": "original protocol five source folds; allfive noise siblings remain together",
+    "qualification": "aggregate heldsource MSE+1e-12<min(null0,trainmean intercept) AND at least4/5folds likewise; MAE reported only",
+    "minimum_qualified_folds": 4,
+    "qualification_tolerance": 1e-12,
+    "early_action_fraction": 0.05,
+    "whole_schedule_action_fraction": 0.05,
+    "head_Frobenius_fraction": 0.05,
+    "bound": "one deterministic scale=min(1,early_limit/raw_early_max,full_limit/raw_full_max,headnorm_limit/raw_deltaWnorm); no amplitude grid",
+    "full_cohort_final_ridge_only_if_crossfit_qualified": true,
+    "clock_and_neural_params_fixed": true,
+    "actual_native_J_prediction": false,
+    "scientific_promotion": false,
+    "validation_scope": "adaptive internal direction stability conditional on prior full-cohort head/native history/cellmask; not independent full-pipeline/cohort validation"
+  },
+  "diagnostic": {
+    "folds": [
+      {
+        "fold": 0,
+        "train_images": 560,
+        "held_images": 160,
+        "train_sources": 112,
+        "held_sources": 32,
+        "ridge_lambda": 1.3979277094673495,
+        "scores": {
+          "direction": {
+            "MSE": 0.0025783715146364085,
+            "MAE": 0.039090108514471214
+          },
+          "null0": {
+            "MSE": 0.002091585872576177,
+            "MAE": 0.01611842105263158
+          },
+          "trainmean": {
+            "MSE": 0.0022498002991305018,
+            "MAE": 0.02608168859649123
+          }
+        },
+        "qualified": false
+      },
+      {
+        "fold": 1,
+        "train_images": 580,
+        "held_images": 140,
+        "train_sources": 116,
+        "held_sources": 28,
+        "ridge_lambda": 1.4349616232187086,
+        "scores": {
+          "direction": {
+            "MSE": 0.018081137310442554,
+            "MAE": 0.05728456087252241
+          },
+          "null0": {
+            "MSE": 0.020827633777426018,
+            "MAE": 0.04778822055137844
+          },
+          "trainmean": {
+            "MSE": 0.020603551574296317,
+            "MAE": 0.05113421484746349
+          }
+        },
+        "qualified": true
+      },
+      {
+        "fold": 2,
+        "train_images": 580,
+        "held_images": 140,
+        "train_sources": 116,
+        "held_sources": 28,
+        "ridge_lambda": 1.4452563860961605,
+        "scores": {
+          "direction": {
+            "MSE": 0.01094858017087155,
+            "MAE": 0.05040986982498767
+          },
+          "null0": {
+            "MSE": 0.01362964978235061,
+            "MAE": 0.0444172932330827
+          },
+          "trainmean": {
+            "MSE": 0.01352373552448198,
+            "MAE": 0.05076505919972345
+          }
+        },
+        "qualified": true
+      },
+      {
+        "fold": 3,
+        "train_images": 580,
+        "held_images": 140,
+        "train_sources": 116,
+        "held_sources": 28,
+        "ridge_lambda": 1.4491213998667853,
+        "scores": {
+          "direction": {
+            "MSE": 0.006782116075019559,
+            "MAE": 0.045867726329270046
+          },
+          "null0": {
+            "MSE": 0.007986446379105661,
+            "MAE": 0.03229323308270677
+          },
+          "trainmean": {
+            "MSE": 0.008021329802945211,
+            "MAE": 0.04078320802005012
+          }
+        },
+        "qualified": true
+      },
+      {
+        "fold": 4,
+        "train_images": 580,
+        "held_images": 140,
+        "train_sources": 116,
+        "held_sources": 28,
+        "ridge_lambda": 1.431614692287135,
+        "scores": {
+          "direction": {
+            "MSE": 0.006876821918802994,
+            "MAE": 0.046539454674146406
+          },
+          "null0": {
+            "MSE": 0.008142313019390583,
+            "MAE": 0.03268796992481202
+          },
+          "trainmean": {
+            "MSE": 0.00813154052888861,
+            "MAE": 0.04063624578688099
+          }
+        },
+        "qualified": true
+      }
+    ],
+    "aggregate": {
+      "direction": {
+        "MSE": 0.008873543345640215,
+        "MAE": 0.04759533750061821
+      },
+      "null0": {
+        "MSE": 0.010300971880236652,
+        "MAE": 0.03414595516569201
+      },
+      "trainmean": {
+        "MSE": 0.01027665290020358,
+        "MAE": 0.041441238993076564
+      }
+    },
+    "aggregate_qualified": true,
+    "four_of_five_folds_qualified": true,
+    "qualified": true,
+    "pairwise_fold_coefficient_cosines": [
+      0.8694127930185431,
+      0.9244235975578968,
+      0.7944605853925032,
+      0.9384436585556196,
+      0.8703457172735652,
+      0.8914379884793977,
+      0.9602706305432168,
+      0.8748726807812328,
+      0.9047840546167116,
+      0.9250838945026781
+    ],
+    "projection_rank": 3,
+    "projected_dimensions": 253
+  },
+  "coverage": {
+    "human_rows": 14324,
+    "images": 720,
+    "actual_native_paths": 2160,
+    "human_rows_per_image": [
+      18,
+      20
+    ],
+    "zero_targets": 556,
+    "positive_targets": 72,
+    "negative_targets": 92,
+    "prior_cell_mask_eligible": 12,
+    "all_images_and_zero_targets_evaluated": true,
+    "original_sensory_replay_max_error": 6.5503158452884236e-15
+  },
+  "direction": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_W0_CupPear_direction_02\\direction.json",
+    "sha256": "51650ff8a2ddea3d74847bbe2c4845b43b5ed84e6313a79579b04af988a9c9e4",
+    "bytes": 9635
+  },
+  "bounds": {
+    "full_cohort_ridge_lambda": 1.7897204527340347,
+    "scale": 0.39746822361280704,
+    "early_action_limit": 0.0702759944640945,
+    "whole_action_limit": 0.07399493087452487,
+    "head_norm_limit": 0.8751229869185869,
+    "early_action_actual": 0.07027599446409429,
+    "whole_action_actual": 0.07027599446409429,
+    "head_Frobenius_delta": 0.235125233172055,
+    "head_Frobenius_fraction": 0.013433839396674929,
+    "orthogonality_norm": 2.2885543270310074e-16,
+    "minimum_rate_Hz": 0.0,
+    "maximum_rate_Hz": 421.8777898777623,
+    "maximum_scheduled_rate_Hz": 841.2293654448794,
+    "maximum_dt_times_Hz": 0.08412293654448794
+  },
+  "private_targets": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_W0_CupPear_direction_02\\private_transfer_targets.json",
+    "sha256": "c785d390105d3bee7196beecba099e0912a477af55b3298bf8a19b12365f0d3b",
+    "bytes": 53736
+  },
+  "all_source_fold_coefficients": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_W0_CupPear_direction_02\\source_fold_coefficients.npz",
+    "sha256": "a05740c1225d4d2d492f840baa5862ca621facef474d956c8ac79081a6b903b3",
+    "bytes": 16382
+  },
+  "native_target_arm": "reference-selected-head",
+  "native_endpoints": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0n3h\\4class\\intrinsic_native_review_01\\endpoints_000.json",
+    "sha256": "ff436eb4fb19ae1d1a05569216474a868f24ee4917983b5225c52873829c4a5a"
+  },
+  "base_head": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\frozen_case_capsules\\4class-trained\\mapping.npz",
+    "sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+  },
+  "cost": {
+    "process_CPU_seconds": 0.53125,
+    "wall_seconds": 0.5939999999827705,
+    "threads": 1,
+    "shared_global_numerical_slots": 2,
+    "ridge_source_fold_fits": 5,
+    "full_cohort_final_ridge_fits": 1,
+    "amplitude_grid_fits": 0
+  },
+  "limitations": [
+    "Same-cohort adaptive internal proposal diagnostic conditional on frozenvisual-TRAINhead,fullnativehistoryandpriorcellmask; sourcefoldsare not independent fullpipelinevalidation.",
+    "No labels/noiseclass/imageID enter modelinputs; target/loss construction only. All720includingzerotransfersremaininevaluation.",
+    "First6bins fixed prospectively; later than some firstcrossings. Shared instantaneousphi(t) remainscausal, but proxy is not a causalnativeJacobian.",
+    "Direction proxy is not native J or a five-guard prediction. Car/Cow is a separate closed negative; this run tests only Cup/Pear.",
+    "Originalreference/technicalevidencebytes preserved; W0baselinephi@W is toleranceexactonly. No inference that failedglobalgain/variancecontrols should repeat."
+  ],
+  "archived_secondary_hypothesis": "Feature-dependentCup-Pearhumanresidualcontrast remainsimportant(highnoiseoracleboundnearlytiesCupPear); excludedfromthisregisteredrun.",
+  "no_API": true,
+  "no_GPU_preparation": true,
+  "new_native_runs": 0,
+  "model_accepted": false,
+  "accepted": false
+}

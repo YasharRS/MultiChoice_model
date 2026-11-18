@@ -1,0 +1,178 @@
+{
+  "schema": "W0_CupPear_rank_one_local_diagnostic_registration_v1",
+  "registered_at": "2026-11-18T15:02:44.202209+00:00",
+  "authorization": "Standing user authorization for failure-directed limited shared connection improvement. One previously excluded Cup/Pear direction, same fixed method and gates, no grid or native submission; current GP and K3 jobs unchanged.",
+  "authorized_local_diagnostic_only": true,
+  "actual_fits_started": false,
+  "algorithm": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\fit_W0_CupPear_direction_01.py",
+    "sha256": "e834f0d8e6f784b7e360b44644fa27e9777466c3631a9ee9b802390976849125",
+    "bytes": 18075
+  },
+  "launcher": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\run_W0_CupPear_direction_01.py",
+    "sha256": "d0cd429980640ad3f1d029bce1560c2be2e3779d8e268c06130c25716eb6d9bd",
+    "bytes": 3694
+  },
+  "common_lifecycle": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\cpu_terminal_stage_lifecycle_02.py",
+    "sha256": "a86f3ae150e32691ea41200c6982294d3549063fddec2742ea43a7a85524598b",
+    "bytes": 5023
+  },
+  "method": {
+    "schema": "W0_CupPear_shared_rank_one_internal_diagnostic_method_v1",
+    "task": "4class",
+    "class_order": [
+      "car",
+      "cow",
+      "cup",
+      "pear"
+    ],
+    "fixed_contrast": [
+      0.0,
+      0.0,
+      1.0,
+      -1.0
+    ],
+    "native_target_arm": "retained_reference_theta0_R3_record0",
+    "images": 720,
+    "human_rows": 14324,
+    "early_bins": 6,
+    "total_bins": 30,
+    "feature_summary": "mean first6frozenRFFbins; no new centering/standardization or window selection",
+    "projection": "Euclidean orthogonal complement of frozen W column span; SVD rank eps*max(Wshape)*s0",
+    "pair_target_units": "signed probability transfer, not twice/fullcontrast residual",
+    "pair_target": "e=pooled_available_human_image_prob-native_actual3path_prob; y=sign(eCup)*min(abs(eCup),abs(ePear)) only when eCup*ePear<0; otherwise0",
+    "prior_fixed_cell_mask": "also y=0 for everyimage in class-by-noise cells whose20person-balanced Cup/Pear residuals are same-sign or zero; frozen prior full-cohort mask, never a deployed input",
+    "all_zero_target_rows_retained": true,
+    "labels_in_model_input": false,
+    "per_image_or_noise_weights": false,
+    "ridge_relative_strength": 1.0,
+    "ridge_lambda": "trace(Xtrain.T@Xtrain)/256",
+    "intercept": false,
+    "fold_policy": "original protocol five source folds; allfive noise siblings remain together",
+    "qualification": "aggregate heldsource MSE+1e-12<min(null0,trainmean intercept) AND at least4/5folds likewise; MAE reported only",
+    "minimum_qualified_folds": 4,
+    "qualification_tolerance": 1e-12,
+    "early_action_fraction": 0.05,
+    "whole_schedule_action_fraction": 0.05,
+    "head_Frobenius_fraction": 0.05,
+    "bound": "one deterministic scale=min(1,early_limit/raw_early_max,full_limit/raw_full_max,headnorm_limit/raw_deltaWnorm); no amplitude grid",
+    "full_cohort_final_ridge_only_if_crossfit_qualified": true,
+    "clock_and_neural_params_fixed": true,
+    "actual_native_J_prediction": false,
+    "scientific_promotion": false,
+    "validation_scope": "adaptive internal direction stability conditional on prior full-cohort visual-TRAIN head/native history/cellmask; not independent full-pipeline/cohort validation"
+  },
+  "inputs": {
+    "replay": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_connector_feature_replay_01.json",
+      "sha256": "5556057273a0dbc323e12d7bdbc316c1cf4a1ece9ee8e6d86983b0e1a5e116a4",
+      "bytes": 4693
+    },
+    "prepared": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\prepared.json",
+      "sha256": "4a8d83368a8a46216b89a6be9c2b810c047052c21123997a0ceac21787ec9ead",
+      "bytes": 4092
+    },
+    "native_bank": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0n3h\\4class\\intrinsic_native_review_01\\verified_bank.json",
+      "sha256": "d48f78e0dfdc1f5e8294c58a679cae3f30d9d6418b9d4a154b8186908eea95b9",
+      "bytes": 10387
+    },
+    "independent_native_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_W0_jointLP02_intrinsic_R3_02_review.json",
+      "sha256": "20d81a44967a8a0279a67c5b7b5d9919d47bfd6b68c9b91c96b60a465a5dff48",
+      "bytes": 17808
+    },
+    "protocol": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\protocol_01.json",
+      "sha256": "a66fc488cf004c2e5ac901cb6a610832ca799befbf8ab0bbff03d07472541518",
+      "bytes": 114614
+    },
+    "human_dataset": {
+      "bytes": 12074679,
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\behavioral_DT3_C1_20261118_01\\data\\behavioral_4class_DT3_C1.csv",
+      "sha256": "fc04402311b6998e835ea032c7b06f78773c20e69cc02afe53b0df99ecd879eb"
+    },
+    "prior_diagnostic": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\W0_choice_bias_diagnostic_01\\report.json",
+      "sha256": "6177daa23177ba69fd605c2b540ef847336238fc3cabb0bef9d67b238edcc447",
+      "bytes": 40696
+    }
+  },
+  "source_pins": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\diagnose_shared_K3_connector_direction.py",
+      "sha256": "262a6288aa654aa21da68fc77f304d1a95907ad390c184b36c0d5b09d15ce912",
+      "bytes": 18552
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\audit_filtered_connector_replay.py",
+      "sha256": "230758b58d466ad490f14abdfc11e7ad64f37ea0ff9855028a436088a92353a2",
+      "bytes": 5888
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_connector_direction_01\\prospective_method.json",
+      "sha256": "c64bb8b55dce95f9205387354798bc7d9412c7c4fe8db663683a60d9e5488edc",
+      "bytes": 2501
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\cpu_terminal_stage_lifecycle_02.py",
+      "sha256": "a86f3ae150e32691ea41200c6982294d3549063fddec2742ea43a7a85524598b",
+      "bytes": 5023
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\finalize_actual_K3_jointLP02_terminal_cpu_01.py",
+      "sha256": "4829c6a1b58ad833f9d708d2e08837b89384067dd7b3688454b12d1e66b8e839",
+      "bytes": 31260
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\cpu_terminal_stage_lifecycle_02_fixture_01\\test_proof.json",
+      "sha256": "752cb72670240922ce623799d33dbb1056504dd1c767e284637f8f75f58647ec",
+      "bytes": 3928
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\SHARED_CLASS_CONNECTOR_CONTRACT_20261104_v31.json",
+      "sha256": "60e393e4d96a73cdf5c99bb81b01f1e6549004d5ae5809066a96e5fec671ddc6",
+      "bytes": 1652
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\W0_CupPear_rank_one_scope_audit_01.json",
+      "sha256": "6984801a331921d6afe57774432cb778c27d241b15d198a2349da06d3b44b57a",
+      "bytes": 8308
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\fit_W0_CarCow_direction_01.py",
+      "sha256": "a33d1aeb488a3c671da06ef2001d35b9aa578e1c97f568a8193fc2c6b92b7eb8",
+      "bytes": 17738
+    }
+  ],
+  "output": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_W0_CupPear_direction_01",
+  "numerical_python": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\vision_runtime\\Scripts\\python.exe",
+  "coordination_root": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\native_intrinsic_observer_coordination",
+  "watchdog_seconds": 120,
+  "maximum_global_single_thread_workers": 2,
+  "registration_before_any_new_ridge_fit": true,
+  "secondary_CupPear_hypothesis": "Now one explicitly registered test, previously excluded from Car/Cow. Old general-rankone and post-ReLU negatives remain closed.",
+  "no_native_performance_or_acceptance_claim": true,
+  "no_GPU_or_API_authorization": true,
+  "accepted": false,
+  "pair": "Cup/Pear only",
+  "save_every_source_fold_weight_even_if_negative": true,
+  "original_negative_CarCow": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\W0_CarCow_registered_negative_closure_01.json",
+    "sha256": "b70dc01e937d9773e53e249bdb708c7a9b4f40a6fe5702f93a997ff44912161c",
+    "bytes": 8988
+  },
+  "scope_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\W0_CupPear_rank_one_scope_audit_01.json",
+    "sha256": "6984801a331921d6afe57774432cb778c27d241b15d198a2349da06d3b44b57a",
+    "bytes": 8308
+  },
+  "recent_actual_native_bottleneck_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_GP_tradeoff_diagnostic_02\\report.json",
+    "sha256": "186463a34fcd9c63ed51b8d0dfdb15f98d7f989a28681f1aa67cee8b18658425",
+    "bytes": 26400
+  }
+}

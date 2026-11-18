@@ -1,0 +1,30 @@
+{
+  "schema": "CupPear_local_pre_intake_registration_failure_v1",
+  "recorded_at": "2026-11-18T15:04:03.504004+00:00",
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\fit_W0_CupPear_direction_01.py",
+    "sha256": "e834f0d8e6f784b7e360b44644fa27e9777466c3631a9ee9b802390976849125",
+    "bytes": 18075
+  },
+  "failed_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\W0_CupPear_rank_one_local_registration_01.json",
+    "sha256": "5106197120c99b6bffeb961a8096c1f13313731cee284414518d1bf7e031729b",
+    "bytes": 10564
+  },
+  "failed_runtime": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_W0_CupPear_direction_01\\local_CPU_attempt_01\\runtime.json",
+    "sha256": "0a11c41531104dc9c003ef241e30c3654b986362aa94aefbc76b5c5b3d53b0b1",
+    "bytes": 3731
+  },
+  "cause": "Registration reused METHOD dict by reference and changed only its descriptive validation_scope before serializing, while on-disk source constant retained its original wording. Exact-method guard stopped before intake or fitting.",
+  "differences": {
+    "validation_scope": [
+      "adaptive internal direction stability conditional on prior full-cohort visual-TRAIN head/native history/cellmask; not independent full-pipeline/cohort validation",
+      "adaptive internal direction stability conditional on prior full-cohort head/native history/cellmask; not independent full-pipeline/cohort validation"
+    ]
+  },
+  "source_algorithm_changed": false,
+  "actual_ridge_fits": 0,
+  "native_runs": 0,
+  "all_failed_records_preserved": true
+}
