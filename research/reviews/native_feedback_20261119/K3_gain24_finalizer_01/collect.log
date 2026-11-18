@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\collect_shared_half_gain24.py", line 118, in <module>
+    a=p.parse_args();print(json.dumps(collect(a.base_repo,a.deployment,a.inventory,a.output,a.half_support)))
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\collect_shared_half_gain24.py", line 105, in collect
+    receipt=ns['collect'](Path(base_repo),Path(deployment),Path(inventory),Path(output));bank=read(receipt['path'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\collect_shared_half_gain24.py:collect", line 8, in collect
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\collect_shared_half_gain24.py:intake", line 39, in intake
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\collect_shared_half_gain24.py:verify_bootstrap", line 9, in verify_bootstrap
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\export_shared_K3_connector_native_input.py", line 36, in require
+    raise ValueError(message)
+ValueError: Notebook bootstrap changed outside the approved complete overlay

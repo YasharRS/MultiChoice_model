@@ -1,0 +1,11 @@
+--- expected
++++ submitted
+@@ -279,7 +279,7 @@
+ try:
+     report = hosted.run(code, output, deadline=START + 43200 - 480, package_sha256=PACKAGE_SHA256)
+     print(json.dumps({"status": report["status"], "accepted": report["accepted"],
+-                      "recommended": report["recommended"], "outputs": str(output)}), flush=True)
++                      "recommended": report.get("recommended"), "outputs": str(output)}), flush=True)
+ except TimeoutError as error:
+     write(output / "paused_checkpoint.json", dict(status="session_checkpoint_saved", detail=str(error),
+           resume="Attach this version's output. Set RESUME_FROM to its wang_fit folder. Run All."))

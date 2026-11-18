@@ -1,0 +1,75 @@
+[{"stream_name":"stderr","time":10.65331014,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.653423141,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.653428347,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.653430685,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.403551668,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.403606396,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.403612187,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.403615859,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":15.078737601,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15.07939571,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15.079412543,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":15.079419404,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.079423725,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":15.079427476,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":15.079430775,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":15.079434057,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":15.079437629,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":15.079440773,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":15.079443901,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15.079447032,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":15.079449221,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15.079451345,"data":"FileNotFoundError                         Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":15.079453329,"data":"/tmp/ipykernel_17/3014241507.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":15.079455522,"data":"    250     return proof\n"}
+,{"stream_name":"stderr","time":15.079457517,"data":"    251 \n"}
+,{"stream_name":"stderr","time":15.079459542,"data":"--\u003e 252 prepare_kaggle_cuda(ROOT, Path(\"/kaggle/temp\"))\n"}
+,{"stream_name":"stderr","time":15.079461756,"data":"    253 \n"}
+,{"stream_name":"stderr","time":15.079463852,"data":"    254 for key in (\"OMP_NUM_THREADS\", \"OPENBLAS_NUM_THREADS\", \"MKL_NUM_THREADS\", \"BLIS_NUM_THREADS\", \"NUMEXPR_NUM_THREADS\"):\n"}
+,{"stream_name":"stderr","time":15.079466376,"data":"\n"}
+,{"stream_name":"stderr","time":15.079481639,"data":"/tmp/ipykernel_17/3014241507.py in prepare_kaggle_cuda(output, temporary)\n"}
+,{"stream_name":"stderr","time":15.079483942,"data":"    198     if platform.system() != \"Linux\" or platform.machine() != \"x86_64\":\n"}
+,{"stream_name":"stderr","time":15.079486164,"data":"    199         raise RuntimeError(\"Use a Linux x86_64 Kaggle session with GPU T4 x2\")\n"}
+,{"stream_name":"stderr","time":15.079488381,"data":"--\u003e 200     gpu = _cuda_run([\"nvidia-smi\", \"--query-gpu=index,name\", \"--format=csv,noheader\"], timeout=20)\n"}
+,{"stream_name":"stderr","time":15.079490799,"data":"    201     devices = [line.split(\",\", 1) for line in gpu.splitlines()]\n"}
+,{"stream_name":"stderr","time":15.079492912,"data":"    202     if len(devices) != 2 or any(len(d) != 2 or \"T4\" not in d[1] for d in devices):\n"}
+,{"stream_name":"stderr","time":15.0794958,"data":"\n"}
+,{"stream_name":"stderr","time":15.079498785,"data":"/tmp/ipykernel_17/3014241507.py in _cuda_run(command, timeout, env)\n"}
+,{"stream_name":"stderr","time":15.079502086,"data":"    146 \n"}
+,{"stream_name":"stderr","time":15.079505295,"data":"    147 def _cuda_run(command, *, timeout, env=None):\n"}
+,{"stream_name":"stderr","time":15.079509459,"data":"--\u003e 148     result = subprocess.run(command, capture_output=True, text=True, timeout=timeout, env=env)\n"}
+,{"stream_name":"stderr","time":15.079512931,"data":"    149     if result.returncode:\n"}
+,{"stream_name":"stderr","time":15.079515607,"data":"    150         detail = (result.stderr or result.stdout).strip()\n"}
+,{"stream_name":"stderr","time":15.079518574,"data":"\n"}
+,{"stream_name":"stderr","time":15.079521858,"data":"/usr/lib/python3.13/subprocess.py in run(input, capture_output, timeout, check, *popenargs, **kwargs)\n"}
+,{"stream_name":"stderr","time":15.079525139,"data":"    553         kwargs['stderr'] = PIPE\n"}
+,{"stream_name":"stderr","time":15.079528301,"data":"    554 \n"}
+,{"stream_name":"stderr","time":15.079531268,"data":"--\u003e 555     with Popen(*popenargs, **kwargs) as process:\n"}
+,{"stream_name":"stderr","time":15.079534569,"data":"    556         try:\n"}
+,{"stream_name":"stderr","time":15.079537592,"data":"    557             stdout, stderr = process.communicate(input, timeout=timeout)\n"}
+,{"stream_name":"stderr","time":15.079540885,"data":"\n"}
+,{"stream_name":"stderr","time":15.079544206,"data":"/usr/lib/python3.13/subprocess.py in __init__(self, args, bufsize, executable, stdin, stdout, stderr, preexec_fn, close_fds, shell, cwd, env, universal_newlines, startupinfo, creationflags, restore_signals, start_new_session, pass_fds, user, group, extra_groups, encoding, errors, text, umask, pipesize, process_group)\n"}
+,{"stream_name":"stderr","time":15.079548527,"data":"   1038                             encoding=encoding, errors=errors)\n"}
+,{"stream_name":"stderr","time":15.079551714,"data":"   1039 \n"}
+,{"stream_name":"stderr","time":15.079554681,"data":"-\u003e 1040             self._execute_child(args, executable, preexec_fn, close_fds,\n"}
+,{"stream_name":"stderr","time":15.079558072,"data":"   1041                                 pass_fds, cwd, env,\n"}
+,{"stream_name":"stderr","time":15.079561232,"data":"   1042                                 startupinfo, creationflags, shell,\n"}
+,{"stream_name":"stderr","time":15.079564415,"data":"\n"}
+,{"stream_name":"stderr","time":15.079601194,"data":"/usr/lib/python3.13/subprocess.py in _execute_child(self, args, executable, preexec_fn, close_fds, pass_fds, cwd, env, startupinfo, creationflags, shell, p2cread, p2cwrite, c2pread, c2pwrite, errread, errwrite, restore_signals, gid, gids, uid, umask, start_new_session, process_group)\n"}
+,{"stream_name":"stderr","time":15.079610509,"data":"   1990                         err_msg = os.strerror(errno_num)\n"}
+,{"stream_name":"stderr","time":15.079613896,"data":"   1991                     if err_filename is not None:\n"}
+,{"stream_name":"stderr","time":15.079616772,"data":"-\u003e 1992                         raise child_exception_type(errno_num, err_msg, err_filename)\n"}
+,{"stream_name":"stderr","time":15.079620312,"data":"   1993                     else:\n"}
+,{"stream_name":"stderr","time":15.07962309,"data":"   1994                         raise child_exception_type(errno_num, err_msg)\n"}
+,{"stream_name":"stderr","time":15.079626487,"data":"\n"}
+,{"stream_name":"stderr","time":15.079629291,"data":"FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'\n"}
+,{"stream_name":"stderr","time":15.079632702,"data":"\n"}
+,{"stream_name":"stderr","time":17.792281641,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":17.792319587,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":17.990367225,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":17.990414182,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":18.794376907,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":18.872646287,"data":"[NbConvertApp] Writing 175832 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":21.705510819,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":22.326767469,"data":"[NbConvertApp] Writing 497092 bytes to __results__.html\n"}
+]
