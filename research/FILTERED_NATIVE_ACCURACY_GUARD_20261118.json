@@ -1,0 +1,23 @@
+{
+  "schema": "filtered_native_accuracy_noninferiority_clarification_v1",
+  "goal": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\FILTERED_NATIVE_WANG_GOAL_20261118.json",
+    "sha256": "4b1c6e5ce41d0098cebc108278d50ab4c5b233bb50d8b45b85d01538b9004b2f"
+  },
+  "objective_unchanged": "max(accuracy_MAE/mAccuracy, DT_mean_MAE_s/mDT)",
+  "reason": "A max objective can decrease when DT dominates while accuracy worsens. Reporting separate endpoint margins does not enforce accuracy noninferiority against the matched reference.",
+  "selection_guard_metrics": [
+    "accuracy_mae",
+    "choice_jsd",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "R1_rule": "Nomination only. Explicitly report every guard delta; near-noise tradeoffs may request matched R3 but cannot be called accepted.",
+  "R3_rule": "Before locking bridge or entering intrinsic optimization, compare paired mean guard metrics against the matching reference at the same three repeats; require no deterioration in accuracy and review every other guard. Quantify neural uncertainty and retain unresolved cases rather than silently accepting them.",
+  "R10_rule": "Selected final identity must satisfy its separate registered accuracy and DT human-human bounds; compare all five guards against matched reference R10 and report paired repeat uncertainty. No worsening may be hidden behind lower J.",
+  "frozen_initial_controller_limitation": "advance_filtered_native_wang.py uses four diagnostic guard metrics excluding accuracy. Its proposals/R3 nominations are not bridge locks or final fit acceptance; an independent five-guard review is required before selection.",
+  "frozen_current_sources_changed": false,
+  "future_optional_GP_rule": "Include accuracy_mae as an explicit outcome constraint together with the four diagnostic guards.",
+  "raw_data_or_cost_changed": false
+}

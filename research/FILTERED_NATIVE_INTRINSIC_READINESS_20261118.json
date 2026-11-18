@@ -1,0 +1,54 @@
+{
+  "schema": "filtered_native_intrinsic_runtime_readiness_v1",
+  "scope": "Preparation only; no new intrinsic native fit or validation claimed",
+  "source_pins": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_approved_c119e37\\behavioral\\research\\final_wang_native.py",
+      "sha256": "24f971ddb1798a4cc7930cfabb65ba0e8d4c65c5b0849d33bb6a5f4a35c31cc1"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_approved_c119e37\\decision\\synaptic_precision.py",
+      "sha256": "d7dccb78cefa5ce4e53c8e7a0fcaf3120c07bbe05dd36f0c8fe9a367da9e770e"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_approved_c119e37\\decision\\extended.py",
+      "sha256": "0a4db66857fb362746af7d808ae686c2d4eac52ca854c6d244b6689cc55b5128"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_approved_c119e37\\decision\\nmda_charge.py",
+      "sha256": "9cb83fd57cafc6571084eccce38a71f99b8908edd208ac497bf7dda66a1ab319"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_approved_c119e37\\decision\\sized_kinetic_validation.py",
+      "sha256": "bef1cd659e00edf60ed3882e129279b55f28fd82a3de1411d8cb51fe7847f774"
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_approved_c119e37\\tools\\final_wang_kaggle_gpu.py",
+      "sha256": "1daa86b3ffa0fc0245e82c6888811c48183f2a07e6903955ef56526e936fc06c"
+    }
+  ],
+  "current_worker_immutable": true,
+  "current_intrinsic_stage_started": false,
+  "runtime_parameter_support": [
+    "excitatory_tau_ms",
+    "inhibitory_tau_ms",
+    "w_plus",
+    "inhibition_scale",
+    "tau_nmda_ms",
+    "nmda_conductance_scale",
+    "gaba_decay_ms",
+    "background_scale"
+  ],
+  "deferred_extra": "ampa_decay_ms is modeled and included in mixed kinetic fixtures but is absent from current production BOUNDS; requires new declared overlay and independent review before use.",
+  "compile_reuse": "SynapticNetwork.run_args transports per-replica membrane/synaptic values and schedule without changing fixed neuron geometry; actual GPU transport and kinetic gates remain mandatory.",
+  "first_intrinsic_block": [
+    "excitatory_tau_ms",
+    "inhibitory_tau_ms",
+    "w_plus",
+    "inhibition_scale"
+  ],
+  "intrinsic_entry_condition": "Independently reviewed selected bridge first; freeze its exact class-strength vector.",
+  "amplitude_time_aliases": "Do not fit derived w_minus/effective fields independently; do not silently mean-match changed AMPA sensory charge.",
+  "kinetic_fixture_cases": "default and mixed AB/BA already exercise N=1000*K, tauI8 and tauE22, AMPA2.5, NMDA and inhibition; this is model implementation validation, not fit acceptance or validation of every proposed parameter point.",
+  "next_action": "Wait for actual class-strength results and paired R3; no speculative new GPU jobs."
+}
