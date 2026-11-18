@@ -1,0 +1,64 @@
+{
+  "schema": "actual_W0_post_bottleneck_GP_result_seal_v1",
+  "created_at": "2026-11-18T17:45:13.377640+00:00",
+  "ref": "aahm18766/w0-intrinsic-c358f4261792",
+  "version": 1,
+  "status": "COMPLETE_preserved_reviewed",
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_independent_review_01\\report.json",
+    "sha256": "5ad7fe114deed43d06f6faec76e47b7ef9475df5ae254b56e5d63e4f40c11ea7",
+    "bytes": 4684
+  },
+  "records": [
+    {
+      "role": "reference",
+      "J": 1.5014816763370222,
+      "metrics": {
+        "accuracy_mae": 0.09216177531618708,
+        "DT_mean_mae_s": 0.04390485367709976,
+        "choice_jsd": 0.05844219405956445,
+        "max_response_bias": 0.061395223240811474,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.002777777777777778
+      }
+    },
+    {
+      "role": "actual_GP_candidate",
+      "J": 1.5014816763370222,
+      "metrics": {
+        "accuracy_mae": 0.09216177531618708,
+        "DT_mean_mae_s": 0.04424548859773471,
+        "choice_jsd": 0.05773184561637329,
+        "max_response_bias": 0.06556188990747815,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      }
+    }
+  ],
+  "J_reduction_percent": 0,
+  "all_five_guards": false,
+  "failed_guards": [
+    "max_response_bias"
+  ],
+  "HH_pass": false,
+  "plateau_rounds": 3,
+  "raw_auditor_reused_unchanged": true,
+  "files": 402,
+  "bytes": 44699001,
+  "DATA_paths": 1440,
+  "DATA_proofs": 72,
+  "controls": 4,
+  "charged_costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\reviews\\timing_native_execution_20261118_02\\measured_cost_index.json",
+    "sha256": "92545364162cc9cf22b6642b2234e8ecfeac8375f87a94e423c1069cef086a13",
+    "bytes": 2786
+  },
+  "preservation": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\reviews\\timing_native_execution_20261118_02\\preservation_manifest.json",
+    "sha256": "c3e2940e5355ffc84a2bc8eff7c2232af1ec3847d2698dd991fe3471178d32d1",
+    "bytes": 33329
+  },
+  "next_step": "Failure-directed bottleneck review; generated next request preserved and NOT submitted. No automatic unchanged BO loop.",
+  "accepted": false,
+  "final_identity_locked": false
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "exact_intrinsic_GP_terminal_completion_v1",
+  "status": "native_bank_verified_actual_cost_ingested",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalization_plan_01.json",
+    "sha256": "cbf38390b8bad8bd673a6e92ae69a4d2186eefd059d660dcc632267ad00ec5ce",
+    "bytes": 9606
+  },
+  "deployment": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_post_bottleneck_GP_n1\\aahm18766\\w0-intrinsic-c358f4261792\\deployment.json",
+    "sha256": "2aa54e3b29ca48337e36f6f458dc0d279b37a82cf8612561da432ed87cdfcdcb",
+    "bytes": 7829
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\native_review_01\\verified_bank.json",
+    "sha256": "8d68c5a7053ae7edecdd5d9fc3f6965b9fb9379709ebf21b3d57579d9ece7137",
+    "bytes": 10348
+  },
+  "advance": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\advance_01\\advance.json",
+    "sha256": "7b638481aaa468abeb7d86c9aab0be43f02da9d16c0baa9e555827d38f0c4715",
+    "bytes": 4421
+  },
+  "cost_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\native_review_01\\cost_ledger.json",
+    "sha256": "9226c23f8f64fd3078ee2678368a50456fd538a2314162978c31267c9aefba68"
+  },
+  "stages": [
+    {
+      "stage": "collect",
+      "command": [
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\vision_runtime\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\intrinsic_filtered_wang_gpu.py",
+        "--base-repo",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_approved_c119e37",
+        "--collect",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_post_bottleneck_GP_n1\\aahm18766\\w0-intrinsic-c358f4261792\\deployment.json",
+        "--inventory",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\terminal_inventory.json",
+        "--output",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\native_review_01"
+      ],
+      "started_at": "2026-11-18T16:45:44.764086+00:00",
+      "watchdog_seconds": 1800,
+      "stage_nonce": "e7fdee77ff280f8d0511a3d2e40546539ecc0f0a817783b8",
+      "log": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\collect.log",
+        "sha256": "e0ea8ce921afa3edf22ca026c8b1e9cef0cd2e6652dae84e5a827b7f45257e44",
+        "bytes": 10577
+      },
+      "exit_code": 0,
+      "child_pid": 24124,
+      "launcher_pid": 24124,
+      "worker_pid": 23152,
+      "handle_observed": true,
+      "network_guard_directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\collect_network_guards",
+      "process_receipts_immutable": true,
+      "worker_parent_pid": 24124,
+      "worker_relation": "direct_child_of_launcher",
+      "worker_handle_observed": true,
+      "worker_already_exited_before_handle_capture": false,
+      "network_guard": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\collect_network_guards\\23152.json",
+        "sha256": "65e3d0aedbc787cd853d02e6107abc8b4118dcf84e67c221a146aa888d3da45d",
+        "bytes": 128
+      },
+      "launcher_exit_code": 0,
+      "worker_exit_code": 0,
+      "confirmed_exited": true,
+      "launcher_confirmed_exited": true,
+      "worker_confirmed_exited": true,
+      "finished_at": "2026-11-18T16:46:13.548641+00:00"
+    },
+    {
+      "stage": "ingest",
+      "command": [
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\vision_runtime\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\advance_intrinsic_filtered_wang.py",
+        "ingest",
+        "--bridge-lock",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_intrinsic_head_lock_01\\bridge_lock.json",
+        "--bank",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\native_review_01\\verified_bank.json",
+        "--history",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_01\\history.json",
+        "--expected-request",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_01\\next_request.json",
+        "--output",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\advance_01",
+        "--seed",
+        "20261118"
+      ],
+      "started_at": "2026-11-18T16:46:13.592541+00:00",
+      "watchdog_seconds": 600,
+      "stage_nonce": "fdcb5a491c06d8f850982039a434485a7bec5d7767d1acab",
+      "log": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\ingest.log",
+        "sha256": "99a69de21512b6fa8e34686d32afaac7f4d5c69870dc1b7b0cb462e4f5b6fe68",
+        "bytes": 285
+      },
+      "exit_code": 0,
+      "child_pid": 3956,
+      "launcher_pid": 3956,
+      "worker_pid": 4084,
+      "handle_observed": true,
+      "network_guard_directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\ingest_network_guards",
+      "process_receipts_immutable": true,
+      "worker_parent_pid": 3956,
+      "worker_relation": "direct_child_of_launcher",
+      "worker_handle_observed": true,
+      "worker_already_exited_before_handle_capture": false,
+      "network_guard": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\ingest_network_guards\\4084.json",
+        "sha256": "ee99122eadea922970fa94c487c22287a69fc6ee06a74c7888d7addcd356a43e",
+        "bytes": 126
+      },
+      "launcher_exit_code": 0,
+      "worker_exit_code": 0,
+      "confirmed_exited": true,
+      "launcher_confirmed_exited": true,
+      "worker_confirmed_exited": true,
+      "finished_at": "2026-11-18T16:46:17.925762+00:00"
+    }
+  ],
+  "shared_numerical_slot": {
+    "index": 0,
+    "coordination_root": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\native_intrinsic_observer_coordination",
+    "maximum_global_workers": 2,
+    "threads_per_worker": 1,
+    "acquired_at": "2026-11-18T16:45:44.742159+00:00"
+  },
+  "accepted": false,
+  "automatic_next_submission": false
+}
