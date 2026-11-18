@@ -253,9 +253,21 @@
         if (hasProgress) {
             const count = make("span", "", number.format(batches.done) + " / " + number.format(batches.total), progress);
             count.dir = "ltr";
-            const caption = "آخرین لاگ · " + number.format(batches.done) + " از " + number.format(batches.total) + " دسته";
+            const split = [];
+            if (Number.isInteger(batches.cached_data_batches) && batches.cached_data_batches >= 0) {
+                split.push("استفادهٔ مجدد: " + number.format(batches.cached_data_batches));
+            }
+            if (Number.isInteger(batches.fresh_data_batches_done) && batches.fresh_data_batches_done >= 0) {
+                split.push("تازه محاسبه‌شده: " + number.format(batches.fresh_data_batches_done));
+            }
+            const caption = "آخرین لاگ · " + number.format(batches.done) + " از " + number.format(batches.total)
+                + " دسته در مجموع" + (split.length ? " · " + split.join(" · ") : "");
             count.title = caption;
             count.setAttribute("aria-label", caption);
+            if (split.length) {
+                make("br", "", undefined, progress);
+                make("small", "live-muted", split.join(" · "), progress);
+            }
             if (job.status === "RUNNING" && batches.done === 0 && phase === "parallel_gpu_validation_and_compile") {
                 make("small", "live-muted", "کنترل و کامپایل", progress);
             } else if (job.status === "RUNNING") {

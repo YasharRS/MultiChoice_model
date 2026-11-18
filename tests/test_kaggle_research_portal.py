@@ -82,6 +82,42 @@ def only_job(result):
     return next(row for account in result["accounts"] for row in account["jobs"])
 
 
+@pytest.mark.parametrize("source", ["progress", "native_progress"])
+def test_batch_breakdown_exports_explicit_counts_and_keeps_total(source):
+    value = snapshot_input()
+    value["rows"][0][source] = dict(ref="yasharrs/wang-portal-test", version_number=1,
+        batches_done=3, batches_total=10, cached_data_batches=3, fresh_data_batches_done=0)
+    batches = only_job(project(value))["batches"]
+    assert (batches["done"], batches["total"]) == (3, 10)
+    assert batches["cached_data_batches"] == 3 and batches["fresh_data_batches_done"] == 0
+
+
+def test_batch_breakdown_does_not_invent_unknown_counts():
+    value = snapshot_input()
+    assert "cached_data_batches" not in only_job(project(value))["batches"]
+    value["rows"][0]["progress"]["cached_data_batches"] = 1
+    batches = only_job(project(value))["batches"]
+    assert batches["cached_data_batches"] == 1 and "fresh_data_batches_done" not in batches
+    del value["rows"][0]["progress"]["cached_data_batches"]
+    value["rows"][0]["progress"]["fresh_data_batches_done"] = 2
+    batches = only_job(project(value))["batches"]
+    assert batches["fresh_data_batches_done"] == 2 and "cached_data_batches" not in batches
+
+
+@pytest.mark.parametrize("change", [
+    dict(cached_data_batches=True), dict(cached_data_batches=-1), dict(fresh_data_batches_done=4),
+    dict(fresh_data_batches_done=1), dict(batches_done=2), dict(batches_total=11),
+    dict(ref="yasharrs/another-notebook"), dict(version_number=2), dict(version_number=True),
+])
+def test_batch_breakdown_omits_inconsistent_or_foreign_samples(change):
+    value = snapshot_input()
+    value["rows"][0]["native_progress"] = dict(batches_done=3, batches_total=10,
+        cached_data_batches=1, fresh_data_batches_done=2)
+    value["rows"][0]["native_progress"].update(change)
+    batches = only_job(project(value))["batches"]
+    assert "cached_data_batches" not in batches and "fresh_data_batches_done" not in batches
+
+
 @pytest.mark.parametrize("status", ["COMPLETE", "ERROR", "QUEUED"])
 def test_ended_or_queued_job_cannot_claim_live_gpu_even_with_recent_sample(status):
     value = snapshot_input(status)

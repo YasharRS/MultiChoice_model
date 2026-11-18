@@ -117,6 +117,24 @@ def _public_tree_progress(value):
     return result
 
 
+def _batch_breakdown(row, batches, ref, version):
+    """Export only explicit counts from the same job/version/progress sample."""
+    for sample in (row.get("native_progress"), row.get("progress")):
+        if not isinstance(sample, dict) or not batches:
+            continue
+        if (sample.get("ref", ref) != ref or type(sample.get("version_number", version)) is not int
+                or sample.get("version_number", version) != version
+                or sample.get("batches_done") != batches["done"] or sample.get("batches_total") != batches["total"]):
+            continue
+        counts = {key: sample[key] for key in ("cached_data_batches", "fresh_data_batches_done") if key in sample}
+        if not counts or any(type(n) is not int or not 0 <= n <= batches["done"] for n in counts.values()):
+            continue
+        if len(counts) == 2 and sum(counts.values()) != batches["done"]:
+            continue
+        return counts
+    return {}
+
+
 def public_snapshot(value, quotas, cli_statuses, now=None, *, account_names=ACCOUNTS):
     """Project only display fields. Never serialize manifests or deployment state."""
     now = now or utcnow()
@@ -152,6 +170,8 @@ def public_snapshot(value, quotas, cli_statuses, now=None, *, account_names=ACCO
         progress = dashboard.progress(row) if version else None
         batches = ({key: progress.get(key) for key in ("done", "total", "percent", "source")}
                    if progress else None)
+        if batches:
+            batches.update(_batch_breakdown(row, batches, ref, version))
         artifacts = row.get("artifact_details") or {}
         cli = cli_statuses.get(ref) if version or latest_only else None
         logs = row.get("all_lines") or row.get("lines") or []
