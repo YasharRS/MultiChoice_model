@@ -1,0 +1,79 @@
+{
+  "schema": "W0_CowRest_independently_reviewed_native_R1_result_and_requested_figures_v1",
+  "recorded_at": "2026-11-19T06:53:31.403191+00:00",
+  "exact_ref": "yasharkhiabanian/w0-cowrest-533dfceaa9c9",
+  "version": 1,
+  "independent_native_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_native_independent_review_01\\report.json",
+    "sha256": "2ec6da9df063fb7a8e4be91df081a4bf05d12a368ad2fd9988a1f1a3efbf1bce",
+    "bytes": 3837
+  },
+  "files_rehashed": 442,
+  "DATA_paths": 1440,
+  "images_per_role": 720,
+  "human_rows": 14324,
+  "people": 20,
+  "repeats": [
+    0
+  ],
+  "reference_array_comparisons": 468,
+  "scores": {
+    "reference": {
+      "J": 1.5014816763370222,
+      "metrics": {
+        "accuracy_mae": 0.09216177531618708,
+        "DT_mean_mae_s": 0.04390485367709976,
+        "choice_jsd": 0.05844219405956445,
+        "max_response_bias": 0.061395223240811474,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.002777777777777778
+      }
+    },
+    "candidate": {
+      "J": 1.5241091833482558,
+      "metrics": {
+        "accuracy_mae": 0.09355066420507596,
+        "DT_mean_mae_s": 0.04381847272471882,
+        "choice_jsd": 0.05601365493086189,
+        "max_response_bias": 0.047506334351922586,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.002777777777777778
+      }
+    }
+  },
+  "J_reduction_percent": -1.5070118648690567,
+  "guard_deltas": {
+    "accuracy_mae": 0.001388888888888884,
+    "choice_jsd": -0.002428539128702563,
+    "max_response_bias": -0.013888888888888888,
+    "tie_fraction": 0.0,
+    "timeout_fraction": 0.0
+  },
+  "all_five_R1_point_guards_nonworse": false,
+  "interpretation": "The new shared head reduces choiceJSD and marginal response bias, but accuracyMAE and max-cost are worse. DT error is almost unchanged. R1 does not establish a new accepted model or neural SEM.",
+  "unchanged_reference_remains_available": true,
+  "final_model_not_selected": true,
+  "requested_figures": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_figures_01\\report.json",
+    "sha256": "27ef5fa77790ddb49c7e82ef0df54807c7cad5f1badc20f884492c398981959b",
+    "bytes": 4017
+  },
+  "visual_QA": "All three PNGs inspected: readable legends, complete panels, correct fixed axes and units; green/positive error reduction means closer to the human mean.",
+  "plots_use_raw_native_choices_and_fixed_additive_DT_clock": true,
+  "human_SEM_across20_people": true,
+  "model_SEM_unavailable_from_one_actual_repeat": true,
+  "archive": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\reviews\\w0_cowrest_result_20261119_01\\byte_exact_manifest.json",
+    "sha256": "a41bac717c64e3fb67a725249fed6d760cced077f1d5163793527b0d02af9c2d",
+    "bytes": 11635
+  },
+  "costs": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\reviews\\w0_cowrest_result_20261119_01\\measured_costs.json",
+    "sha256": "8b8a973a8e6de9d926e2b29322a91b0347d674af79462e91431f6bc15882bc53",
+    "bytes": 1218
+  },
+  "goal_remains_paused": true,
+  "new_submissions_for_this_request": 0,
+  "new_fits": 0,
+  "accepted": false
+}

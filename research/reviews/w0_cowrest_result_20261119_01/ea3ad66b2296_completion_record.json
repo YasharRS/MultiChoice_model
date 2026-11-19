@@ -1,0 +1,83 @@
+{
+  "schema": "exact_shared_W0_CowRest_wang_terminal_completion_v1",
+  "status": "native_R1_bank_verified_pending_independent_review",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_finalization_plan_01.json",
+    "sha256": "423236c58f9fa43dcafdeaabeef5abcc6cb91c0e25df79d903290bb02f6aba3f",
+    "bytes": 15740
+  },
+  "deployment": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_CowRest_feature_R1_02\\yasharkhiabanian\\w0-cowrest-533dfceaa9c9\\deployment.json",
+    "sha256": "0149044fd3a58e26b438530faeb42609c2f0db4635082b368341849b7451956e",
+    "bytes": 8153
+  },
+  "native_bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_finalizer_01\\native_review_01\\verified_bank.json",
+    "sha256": "7f6959fad1377537653d61367a85285d11422ff21ad9f7c8f5f4338fbc2332c1",
+    "bytes": 9370
+  },
+  "scope_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_finalizer_01\\collection_scope.json",
+    "sha256": "567700c82ebe129ba4c21f5458c28df41329e591d890b64c71698cccfe65efe1",
+    "bytes": 909
+  },
+  "cost_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_finalizer_01\\native_review_01\\cost_ledger.json",
+    "sha256": "94771d91a07606b569ea0b790a2bcc67ecd31ad9c477bdaeb3d05273de935689",
+    "bytes": 939
+  },
+  "stages": [
+    {
+      "stage": "collect",
+      "command": [
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\vision_runtime\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\collect_shared_W0_CowRest_wang.py",
+        "--base-repo",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_approved_c119e37",
+        "--deployment",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_CowRest_feature_R1_02\\yasharkhiabanian\\w0-cowrest-533dfceaa9c9\\deployment.json",
+        "--inventory",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_finalizer_01\\terminal_inventory.json",
+        "--output",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_finalizer_01\\native_review_01"
+      ],
+      "started_at": "2026-11-19T05:48:37.441770+00:00",
+      "watchdog_seconds": 1800,
+      "stage_nonce": "e828cfae9cb82d1368d7ceab45ac6c0773c8d3af5867fb1d",
+      "log": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_finalizer_01\\collect.log",
+        "sha256": "477170e29c1556dd7a71da10775eacd25fccd9d4b03f6365efcc89bebd4429ae",
+        "bytes": 286
+      },
+      "exit_code": 0,
+      "child_pid": 5104,
+      "launcher_pid": 5104,
+      "worker_pid": 20704,
+      "handle_observed": true,
+      "network_guard_directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_finalizer_01\\collect_network_guards",
+      "process_receipts_immutable": true,
+      "worker_parent_pid": 5104,
+      "worker_relation": "direct_child_of_launcher",
+      "worker_handle_observed": true,
+      "worker_already_exited_before_handle_capture": false,
+      "network_guard": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_finalizer_01\\collect_network_guards\\20704.json",
+        "sha256": "49cde49ae967d054f5adcae252ac9efdb821a9bdbd4cc95e2429126d1f5ce59b",
+        "bytes": 127
+      },
+      "launcher_exit_code": 0,
+      "worker_exit_code": 0,
+      "confirmed_exited": true,
+      "launcher_confirmed_exited": true,
+      "worker_confirmed_exited": true,
+      "finished_at": "2026-11-19T05:49:04.194592+00:00"
+    }
+  ],
+  "maximum_local_numerical_workers": 2,
+  "threads_per_worker": 1,
+  "shared_numerical_slot_owned_by_original_collector": true,
+  "parent_does_not_acquire_nested_slot": true,
+  "accepted": false,
+  "automatic_next_submission": false
+}
