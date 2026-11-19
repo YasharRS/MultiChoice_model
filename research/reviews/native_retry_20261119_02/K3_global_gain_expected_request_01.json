@@ -1,0 +1,212 @@
+{
+  "schema": "registered_K3_global_gain_native_request_envelope_v1",
+  "native_request": {
+    "schema": "fixed_half_K3_globalgain_native_request_v1",
+    "task": "3class",
+    "mode": "exploratory_fixed_half_head_global_sensory_gain_tau24_R1",
+    "accepted": false,
+    "repeat_ids": [
+      0
+    ],
+    "roles": [
+      "reference",
+      "candidate"
+    ],
+    "input_identity": {
+      "schema": "prospective_shared_K3_rank_one_native_input_identity_v1",
+      "task": "3class",
+      "base_head": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591",
+      "basis": "5ffa78db6547a7ff901ca5dfc5dcf4091ecf6da2a2b2f945a61b69ef8ea50d67",
+      "feature_array": "7b1e0188b1ee8a74292cafeafbe7d6566f64ceb7aa9d9a0d5e83a64b735f1316",
+      "direction": "6d9e5d090ebfe7e3b54f267357a17535e728e35a4f0d6a19c4fceb838d73c33b",
+      "candidate_head": "584fe0554e74815aa493f34ed3079ec05b5772e2f2a8afcd3be0d0ea18578010",
+      "candidate_evidence": "506fe51a8b62e0a83bd03851e327b5dd8a9992d997be899f3837e7a2211e3d74",
+      "original_technical_evidence": "c19f5eeaa1ccffc70590ff37f0ab030d61d41593ac922f40011fb306192d298d",
+      "candidate_evidence_canonical_float64_C_order_sha256": "f59f7bf5bd7ccc04b78fdbcc93fa850dd590265cfb929d0df1edf5d8e02a6276",
+      "candidate_head_canonical_float64_C_order_sha256": "b13d32e5edf2b22306909f43bcde3e18b793b34cd560f3a0370c818149934e66",
+      "original_index_canonical_int64_sha256": "5abd87dd8f22d8c636fd07bde2e1de3303027bc4ac6a0e36acd86e3dad68a21c",
+      "paired_plan": "dc83516adf387fa1c19c65c769f9be82ad03b8d1c45c1a60c57e1df473ef8add",
+      "class_gain_spec": {
+        "anchors": "unchanged_zero_vector",
+        "class_log_gains": [
+          0.0,
+          0.05,
+          -0.05
+        ],
+        "clean_train_q95_fixed": true,
+        "controls": "unchanged_nominal_evidence",
+        "coordinates": [
+          0.0,
+          0.05
+        ],
+        "dependent": "-sum(v)",
+        "global_gain_fixed": true,
+        "image_or_noise_normalization": false,
+        "multipliers": [
+          1.0,
+          1.0512710963760241,
+          0.951229424500714
+        ],
+        "schema": "filtered_wang_post_frozen_class_scaling_v1",
+        "stage": "post_frozen_nonnegative_evidence_class_scaling"
+      },
+      "intrinsic_parameters": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "excitatory_tau_ms": 20.0,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "nmda_conductance_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "w_minus": 0.8941176470588235,
+        "w_plus": 1.6
+      },
+      "geometry": {
+        "center": {
+          "ampa_decay_ms": 2.0,
+          "background_scale": 1.0,
+          "effective_w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "excitatory_tau_ms": 20.0,
+          "gaba_decay_ms": 5.0,
+          "inhibition_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "nmda_conductance_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "sensory_event_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "w_minus": 0.8941176470588235,
+          "w_plus": 1.6
+        },
+        "geometry_sha256": "a44ec5559471c35110c5d8715968687f153f611e418ba1e747af6df9d2a1794a",
+        "schema": "sized_wang_native_geometry_v1",
+        "task": "3class",
+        "total_neurons": 3000
+      },
+      "native_protocol": {
+        "decision_rule": "first_strict_threshold_crossing",
+        "positive_control": "preferred_240_hz_rivals_40_hz",
+        "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+        "rate_dose": "preserve_expected_events",
+        "rate_window_ms": 50.0,
+        "schema": "roshan_wang_native_protocol_v1",
+        "stimulus_duration_ms": 500.0,
+        "stimulus_onset_ms": 50.0,
+        "threshold_hz": 25.0
+      },
+      "static_q95": 1.0730018794008156,
+      "global_gain": 16.0,
+      "gain_hz": 596.4574827747628,
+      "contrast": 0.25,
+      "DT_slope": 1.0,
+      "DT_offset_s": 0.59814051609296
+    },
+    "input_identity_sha256": "7466d0a1bd51b44c32b263ad907e07aac594668006983e6f5bbc01b5944d48de",
+    "paired_plan_sha256": "dc83516adf387fa1c19c65c769f9be82ad03b8d1c45c1a60c57e1df473ef8add",
+    "geometry_sha256": "a44ec5559471c35110c5d8715968687f153f611e418ba1e747af6df9d2a1794a",
+    "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+    "registration_sha256": "088e85de82773d1c99787e5f98726d3daea7d2d5da4ce3d4dfc444edcdd81e4c",
+    "ref": "yasharkhiabanian/t11-globalgain-0ae1e35a2d17",
+    "version_number": 1,
+    "parameters_by_role": {
+      "reference": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 24.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "candidate": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 24.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      }
+    },
+    "research_head_status": "unqualified_R3_research_head_neutral_tie_SEM_unresolved",
+    "parent_R3_review_sha256": "c80641f6b01819dd043c8d4a8e281cf6369a1bce4f65c30ac5b81b557daf8706",
+    "timing_review_sha256": "2c0e6c3ae3a818c29ac45d4f8633ab6f9a88bcaa3b589d2819426ca5479ec15d",
+    "class_gain_spec_by_role": {
+      "reference": {
+        "schema": "filtered_wang_post_frozen_class_scaling_v1",
+        "stage": "post_frozen_nonnegative_evidence_class_scaling",
+        "coordinates": [
+          0.0,
+          0.05
+        ],
+        "class_log_gains": [
+          0.0,
+          0.05,
+          -0.05
+        ],
+        "multipliers": [
+          1.0,
+          1.0512710963760241,
+          0.951229424500714
+        ],
+        "dependent": "-sum(v)",
+        "controls": "unchanged_nominal_evidence",
+        "anchors": "unchanged_zero_vector",
+        "global_gain_fixed": true,
+        "clean_train_q95_fixed": true,
+        "image_or_noise_normalization": false
+      },
+      "candidate": {
+        "schema": "filtered_wang_post_frozen_class_scaling_v1",
+        "stage": "post_frozen_nonnegative_evidence_class_scaling",
+        "coordinates": [
+          0.0,
+          0.05
+        ],
+        "class_log_gains": [
+          0.0,
+          0.05,
+          -0.05
+        ],
+        "multipliers": [
+          1.0,
+          1.0512710963760241,
+          0.951229424500714
+        ],
+        "dependent": "-sum(v)",
+        "controls": "unchanged_nominal_evidence",
+        "anchors": "unchanged_zero_vector",
+        "global_gain_fixed": true,
+        "clean_train_q95_fixed": true,
+        "image_or_noise_normalization": false
+      }
+    },
+    "global_sensory_gain_by_role": {
+      "reference": 1.0,
+      "candidate": 0.5
+    },
+    "parent_tau24_review_sha256": "32760de2d56a520e26ccd1a8657e7c537f0cd03150790e314463cbb1bf33d9c5",
+    "correction_proposal_sha256": "27c24de6a00197175dbe1d212c25d242251dfa9ed07f88a1a457eca1cef57f90",
+    "registered_gain_registry_sha256": "0e8af17013d4c495c28ec73a762917f4dada4bfa5678d044abc9ea861b4b33ad"
+  },
+  "accepted": false
+}

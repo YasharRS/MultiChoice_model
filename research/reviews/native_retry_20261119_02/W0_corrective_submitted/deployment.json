@@ -1,0 +1,199 @@
+{
+  "schema": "wang_accuracy_dt_private_deployment_v1",
+  "task": "4class",
+  "phase": "all",
+  "preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\wa_dt500_pos_probe_01\\preflight.json",
+    "sha256": "dd12521cb7b5e1b228a067a0a136a401ca032d7ca911372ae428c80955fd51e5"
+  },
+  "dataset": {
+    "ref": "yasharkhiabanian/w0-wang-v50-4cb272f46525",
+    "version": 1,
+    "is_private": true
+  },
+  "original_payload": {
+    "remote_name": "W0_wang_fit_v50_input.bin",
+    "bytes": 2756538,
+    "sha256": "4cb272f465253c6ecc6d3bb7f6c6d269cb7aa165aa72f16ab895daff664892f3"
+  },
+  "job": {
+    "job": "w0-sensory-varfix-fe47294e7cb8",
+    "task": "4class",
+    "account": "yasharkhiabanian",
+    "profile": "yasharkhiabanian",
+    "credential_store": "os_keychain",
+    "kernel_slug": "yasharkhiabanian/w0-sensory-varfix-fe47294e7cb8",
+    "directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_fix_R1_01\\yasharkhiabanian\\w0-sensory-varfix-fe47294e7cb8",
+    "notebook_sha256": "ad39b9ebe4c36e7e07857b60c2d5b50672fb852c3bf5ec8adb3ac8435bd3c987",
+    "expected_version_number": 1,
+    "expected_input_versions": {
+      "w0-wang-v50-4cb272f46525": {
+        "owner": "yasharkhiabanian",
+        "version": 1
+      }
+    }
+  },
+  "notebook": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_fix_R1_01\\yasharkhiabanian\\w0-sensory-varfix-fe47294e7cb8\\fit.ipynb",
+    "sha256": "ad39b9ebe4c36e7e07857b60c2d5b50672fb852c3bf5ec8adb3ac8435bd3c987"
+  },
+  "plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_fix_R1_01\\yasharkhiabanian\\w0-sensory-varfix-fe47294e7cb8\\paired_plan.json",
+    "sha256": "96b8a95e4521ac5ebf6b00ee8588097c7eb776321510fc2afb8d1423973e1d5e"
+  },
+  "request": {
+    "schema": "W0_sensory_variance_native_requests_v1",
+    "task": "4class",
+    "phase": "all",
+    "trials": [
+      {
+        "id": "reference-selected-head",
+        "parameters": {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 115.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 0.8705756446119527,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        "repeat_ids": [
+          0
+        ],
+        "threshold_hz": 25.0,
+        "thresholds_hz": [
+          25.0
+        ],
+        "class_gain_spec": {
+          "schema": "filtered_wang_post_frozen_class_scaling_v1",
+          "stage": "post_frozen_nonnegative_evidence_class_scaling",
+          "coordinates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "class_log_gains": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "multipliers": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "dependent": "-sum(v)",
+          "controls": "unchanged_nominal_evidence",
+          "anchors": "unchanged_zero_vector",
+          "global_gain_fixed": true,
+          "clean_train_q95_fixed": true,
+          "image_or_noise_normalization": false
+        }
+      },
+      {
+        "id": "candidate-sensory-variance-a1p5",
+        "parameters": {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 115.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 0.8705756446119527,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        "repeat_ids": [
+          0
+        ],
+        "threshold_hz": 25.0,
+        "thresholds_hz": [
+          25.0
+        ],
+        "class_gain_spec": {
+          "schema": "filtered_wang_post_frozen_class_scaling_v1",
+          "stage": "post_frozen_nonnegative_evidence_class_scaling",
+          "coordinates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "class_log_gains": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "multipliers": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "dependent": "-sum(v)",
+          "controls": "unchanged_nominal_evidence",
+          "anchors": "unchanged_zero_vector",
+          "global_gain_fixed": true,
+          "clean_train_q95_fixed": true,
+          "image_or_noise_normalization": false
+        }
+      }
+    ],
+    "registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\wa_dt500_pos_probe_01\\registration.json",
+      "sha256": "41f97e06ccba9a0efc1be61459a3969102138eb4c30eed04ced4ba3cc3cf15d4"
+    },
+    "paired_plan_sha256": "96b8a95e4521ac5ebf6b00ee8588097c7eb776321510fc2afb8d1423973e1d5e",
+    "filtered_target_sha256": "440ff661ece5e8f3d1bc9c1478b7b7695b90d7f11a30326c4feaf27cc79720b2",
+    "filtered_target_file_sha256": "79e9c16e2915a66f33e2304137449a0854498c16ed8a9357bbf4b688231b9b4e",
+    "base_bridge_sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c",
+    "base_evidence_sha256": "29675f044d6aa9be50e0462f48b02cf82bb8c35131cb16e76b47b0904a445bcd",
+    "baseline_bank_sha256": "7ce4970b37245ccf21fbbe3ddd61491af89422d68e7817f0c0903d76f3beab61",
+    "scope": "filtered_DT3_C1_full_cohort_fit",
+    "bridge_lock_sha256": "f9cfb586c1d7f32a9149ef0c727124028a0e069e0639a558000e1c96c9f257a9",
+    "selected_head_sha256": "85864481a13db182f66e40c4bc2fc8d4ef73a1cae2274e491c301e97e5ea591d",
+    "selected_reference_bank_sha256": "1ffc216e9138ca060ea07f4a9e1a9d6dff29dacdbc758d71f28d9cdad149c4cf",
+    "sensory_variance_proposal_review_sha256": "d1ade59bc40cb4ec47c497e6056dbebd0142b84f387be97c854be88163273a24"
+  },
+  "request_content_sha256": "d39f6b9dfca62b37d4dd7da2411a052b01e88419dbb1c6aadb1378d00170aacb",
+  "package_sha256": "fec44d132b94746cf24c22259a6b25d83649d5bafe52915ab46feb93096220f5",
+  "parents": [],
+  "source_fingerprint": "52c3a9fb8d701f64641451ec93b3d1c999eef834b6ce79783e3881147ff90cab",
+  "status": "exact_private_v1",
+  "sensory_variance_next_request": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_sensory_variance_request_01.json",
+    "sha256": "c75e833326271f41dbd48fe8a563ee67fb95d20ef6dc5ba0ecee292e06333714"
+  },
+  "private_input_status": "requires_same_owner_exact_private_v1_full_readback_before_submission",
+  "submission_admitted": false,
+  "future_execution_requires_new_disk_quota_and_identity_preflight": true,
+  "submission": {
+    "ref": "yasharkhiabanian/w0-sensory-varfix-fe47294e7cb8",
+    "url": "https://www.kaggle.com/code/yasharkhiabanian/w0-sensory-varfix-fe47294e7cb8",
+    "version_number": 1,
+    "kernel_id": 145888607,
+    "machine_shape": "NvidiaTeslaT4",
+    "request_sha256": "edbd44640669f9f59019e7965471fbd354fbd26afc0255c7bd3afdc734b4feac",
+    "source_fingerprint": "52c3a9fb8d701f64641451ec93b3d1c999eef834b6ce79783e3881147ff90cab",
+    "submitted_at": "2026-11-19T01:59:08.265083+00:00",
+    "status": "RUNNING",
+    "failure_message": "",
+    "checked_at": "2026-11-19T01:59:15.370226+00:00",
+    "parent_sources": []
+  },
+  "error": null
+}

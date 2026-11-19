@@ -1,0 +1,23 @@
+test_exact_registered_request (__main__.GlobalGainContract.test_exact_registered_request) ... ok
+test_generated_builder_and_raw_collector_bind_gain (__main__.GlobalGainContract.test_generated_builder_and_raw_collector_bind_gain) ... FAIL
+test_model_identity_changes_and_original_anchors_stay_exact (__main__.GlobalGainContract.test_model_identity_changes_and_original_anchors_stay_exact) ... ok
+test_one_original_readout_and_R1_only (__main__.GlobalGainContract.test_one_original_readout_and_R1_only) ... ok
+test_proofs_distinguish_registered_and_applied_control_gain (__main__.GlobalGainContract.test_proofs_distinguish_registered_and_applied_control_gain) ... ok
+test_reference_returns_same_bytes_and_zero_has_no_added_evidence (__main__.GlobalGainContract.test_reference_returns_same_bytes_and_zero_has_no_added_evidence) ... ok
+test_reject_invalid_evidence (__main__.GlobalGainContract.test_reject_invalid_evidence) ... ok
+test_reject_reference_or_extra_or_boolean_factor (__main__.GlobalGainContract.test_reject_reference_or_extra_or_boolean_factor) ... ok
+test_reject_unregistered_gain (__main__.GlobalGainContract.test_reject_unregistered_gain) ... ok
+test_scalar_changes_DATA_only_and_does_not_mutate_input (__main__.GlobalGainContract.test_scalar_changes_DATA_only_and_does_not_mutate_input) ... ok
+
+======================================================================
+FAIL: test_generated_builder_and_raw_collector_bind_gain (__main__.GlobalGainContract.test_generated_builder_and_raw_collector_bind_gain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\YRS\Documents\ChatGPT\Multi alternative decision making project\work\K3_global_gain_01\test_global_gain_contract_01.py", line 91, in test_generated_builder_and_raw_collector_bind_gain
+    self.assertIn('all13physical_arrays_match_existing_tau24',collected.verify_tau24_reference_raw.__code__.co_consts)
+AssertionError: 'all13physical_arrays_match_existing_tau24' not found in (None, 0, ('load_archive',), 'preparation', 'study', 'path', 'parent_tau24_independent_review', 'verified_bank', 'deployment', 'job', 'kernel_slug', 1, 'account', ('ref', 'version', 'owner', 'job'), 'audit', 'inventory', 'records', 'physical_trial_identity', 27, 'wang_fit/native/trials/', '/repeat-00/batch-', '04d', '/', 'verified.json', 'activity', True, False, ('complete_27_batches', 'all13physical_arrays_match_existing_tau24', 'DATA_per_neuron_rasters_claimed'))
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.113s
+
+FAILED (failures=1)

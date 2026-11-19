@@ -1,0 +1,2409 @@
+{
+  "schema": "actual_stage_guard_preflight_and_W0_failure_review_v1",
+  "status": "passed",
+  "reviewed_at": "2026-11-19T01:44:32.289813+00:00",
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\review_native_parameter_gates_03.py",
+    "sha256": "f554b5aa53e120ee8e6acdd9bcbbc5a1a156f3532a9984e90c2b098f825a49f9",
+    "bytes": 8546
+  },
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_global_gain_01\\parameter_gate_registration_03.json",
+    "sha256": "2cbd9bf136a3451ae38bef1d1d1e44407d799d0176e753c4a3ab8748c943b2d2",
+    "bytes": 6772
+  },
+  "outcomes": {
+    "3class": {
+      "deployment": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_global_gain_R1_01\\yasharkhiabanian\\t11-globalgain-0ae1e35a2d17\\deployment.json",
+        "sha256": "7b571062ad0b7b2c8f665521119d75e58dec68d8220512d26c10ab69031b0bd1",
+        "bytes": 10357
+      },
+      "guard_source_sha256": "0b7f1cc2ff791b9f2fc8b0696b42fa7341b91cb000c733868134fde1165ef24a",
+      "uploaded_allowed_bounds": {
+        "w_plus": [
+          1.4,
+          1.9
+        ],
+        "inhibition_scale": [
+          0.75,
+          1.25
+        ],
+        "nmda_conductance_scale": [
+          0.85,
+          1.15
+        ],
+        "tau_nmda_ms": [
+          80.0,
+          120.0
+        ],
+        "excitatory_tau_ms": [
+          16.0,
+          24.0
+        ],
+        "inhibitory_tau_ms": [
+          8.0,
+          12.0
+        ],
+        "gaba_decay_ms": [
+          4.0,
+          6.0
+        ],
+        "background_scale": [
+          0.975,
+          1.025
+        ]
+      },
+      "actual_guard_tests": {
+        "reference": {
+          "passed": true
+        },
+        "candidate": {
+          "passed": true
+        }
+      }
+    },
+    "4class": {
+      "deployment": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\deployment.json",
+        "sha256": "a40ff96758ade7530e2c49efec43da35dffbe50098020cbf58d0f7b4bbaf665e",
+        "bytes": 7991
+      },
+      "guard_source_sha256": "e480f38424b24b0e007154f56a85c0f46d593751896ac5fce27c04fcdfdb2688",
+      "uploaded_allowed_bounds": {
+        "w_plus": [
+          1.4,
+          1.9
+        ],
+        "inhibition_scale": [
+          0.75,
+          1.25
+        ],
+        "nmda_conductance_scale": [
+          0.85,
+          1.15
+        ],
+        "tau_nmda_ms": [
+          80.0,
+          120.0
+        ],
+        "excitatory_tau_ms": [
+          16.0,
+          24.0
+        ],
+        "inhibitory_tau_ms": [
+          8.0,
+          12.0
+        ],
+        "gaba_decay_ms": [
+          4.0,
+          6.0
+        ],
+        "background_scale": [
+          0.975,
+          1.025
+        ]
+      },
+      "actual_guard_tests": {
+        "reference-selected-head": {
+          "passed": true
+        },
+        "candidate-sensory-variance-a1p5": {
+          "passed": false,
+          "error": "Staged evaluation changed a fixed parameter or exceeded the native physical bounds",
+          "changed_outside_registered_bounds": [
+            "sensory_event_scale"
+          ]
+        }
+      }
+    }
+  },
+  "all282published_files_rehashed": true,
+  "files": [
+    {
+      "name": "cuda_toolchain_probe.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_toolchain_probe-f21584aa019e23.json",
+        "sha256": "ced6c7e9346840dd042444b8ae20db31ff46b4abd808a3f0142064456ca977a1",
+        "bytes": 592
+      }
+    },
+    {
+      "name": "dependency_install.log",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\dependency_install-a5a65668234b69.log",
+        "sha256": "7f671149e14b5ddb824949654e6dfdb49fb7b70e286a0d54a52fa02c369f6a14",
+        "bytes": 8796
+      }
+    },
+    {
+      "name": "wang_fit/fresh_technical_gate_receipt.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\fresh_technical_gate_receipt-8db0dfb2005563.json",
+        "sha256": "faa61f41b965bae92d56e0e6369119ae0b7561a290e6366c847be2cf423c1a81",
+        "bytes": 468
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/command-00000.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\command-00000-50492a7c79afea.json",
+        "sha256": "556ec75a7997807bc714e770053d14bc1dcd21ca9482d5d735ddb3a64f43cfca",
+        "bytes": 6903
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/command-00001.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\command-00001-174498a4070b42.json",
+        "sha256": "47eab4a46a3b8a97fbb95e426692d7235ddbbc5fbcc003eefbfb2847999c206c",
+        "bytes": 6790
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/command-00002.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\command-00002-188ab794b7aaa0.json",
+        "sha256": "cc220c1591bad9df96aa80deb3e64ffeedaaac2a423b8a5e5b20e37c800866b1",
+        "bytes": 5055
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/command-00003.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\command-00003-d98219a7978662.json",
+        "sha256": "4dd7bdd17da96665d096ef1b1382a63a994bdeafb4bc6e2bfc7f173a817d46df",
+        "bytes": 112889
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/device.cu",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\device-98d5c0752fc7b2.cu",
+        "sha256": "e57791209e94c815689cffeffff0e7e407b080cbd8a4fc612a182223a8a7525e",
+        "bytes": 217
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/device_probe",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\device_probe-c75e0747a67558",
+        "sha256": "da70567fc71548ee518f46c39e9b2a5b962330ddaca9aa0b301eaeb1497343e8",
+        "bytes": 1002920
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/generated_main.cu",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\generated_main-492550ad13502c.cu",
+        "sha256": "88e8686cdac64d33aff03dbb8aadcfa0852bbfb6129e9c4fcde4e6f1ab260dae",
+        "bytes": 55069
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_default.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_default-b81ec77a84d57c.npz",
+        "sha256": "daae2ab1c51db9c2394d17b9970875b75cf46791ca9ec342dcfe5b0c28c88552",
+        "bytes": 58677
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_mixed_ab.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_mixed_ab-fab06c1318e472.npz",
+        "sha256": "52b6b53343a61d5ea29bcc80933a0178b6ef237f9efeba8b64276d73bc73b8c9",
+        "bytes": 63182
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_mixed_ab_isolated_0.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_mixed_ab_isolated_0-7d57d4733445af.npz",
+        "sha256": "c34447152379142d635f78203598379e4e965a636ce529e35f48e72b3193d558",
+        "bytes": 34816
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_mixed_ab_isolated_1.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_mixed_ab_isolated_1-a41b69496fd8a2.npz",
+        "sha256": "54302e263fb58cb10cd61fcb156c38b273a5eff04a9131c11841e841de127500",
+        "bytes": 34861
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_mixed_ba.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_mixed_ba-e2d2d092add920.npz",
+        "sha256": "122836c2673cfa99d9a856a8fbb1b670603c339f41a52f41d6f3647f462abe9e",
+        "bytes": 63209
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_variance_ab.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ab-39d9e64c100e52.npz",
+        "sha256": "3f250bbff4bf27eeb9f53c85dbfb0cd5b35360533f5e6bb8921a0b196133eeff",
+        "bytes": 58706
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_variance_ab_isolated_0.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ab_isolated_0-9e757e21352943.npz",
+        "sha256": "5e9e9fce8af7a66d8f49140be2679302949a565762dc236644fec3c86689f614",
+        "bytes": 34736
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_variance_ab_isolated_1.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ab_isolated_1-ce6be0c2de8c24.npz",
+        "sha256": "3f90f01ccf6153ca1e075b8e94a03e8300dd368c59633189edcfc8018e93efa2",
+        "bytes": 34609
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_variance_ba.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ba-483bb456852174.npz",
+        "sha256": "28b2d832e83ba5fb4794bbb74185b0534bf5335cedc9c608f91cfbf827411ce8",
+        "bytes": 58746
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_variance_ba_isolated_0.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ba_isolated_0-5a3ab91f07943c.npz",
+        "sha256": "dd821ac8038c7e831bc00de51d85b3c091c28843dacca4e25abd3cdf50307c69",
+        "bytes": 34727
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_variance_ba_isolated_1.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ba_isolated_1-94ab88fc2a6031.npz",
+        "sha256": "e8a18e1930b256332fdd8ced14b3083dddfcce449dcd9572fc4638abbb17786b",
+        "bytes": 34609
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_variance_pair.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_pair-c1c6ea70f1eea7.npz",
+        "sha256": "aaa497acc36cd45535c37aef03653fcd878f326330efa2a834b31505ed06d613",
+        "bytes": 58736
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_variance_pair_isolated_0.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_pair_isolated_0-df37f16746758b.npz",
+        "sha256": "dd821ac8038c7e831bc00de51d85b3c091c28843dacca4e25abd3cdf50307c69",
+        "bytes": 34727
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cpu_variance_pair_isolated_1.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_pair_isolated_1-7b8b302fe7e955.npz",
+        "sha256": "3f90f01ccf6153ca1e075b8e94a03e8300dd368c59633189edcfc8018e93efa2",
+        "bytes": 34609
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cuda_default.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_default-db1c71444bd9b6.npz",
+        "sha256": "329e8420fe9571ead31c7c1c2eb416a2301ea0f896bf34b55ae53d97e797b8de",
+        "bytes": 58676
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cuda_mixed_ab.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_mixed_ab-7b5cffcdbb4d61.npz",
+        "sha256": "f7c890e4870eb4b368a749992e1d6986a6c06f93e9842db915e4bf6e3b642d2c",
+        "bytes": 63178
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cuda_mixed_ba.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_mixed_ba-065243aa60f52b.npz",
+        "sha256": "74014d3249ae853f21729863d5bdf79cf948a4943c7de9dcc48e4d1dcee03079",
+        "bytes": 63203
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cuda_variance_ab.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_variance_ab-e94cc1881994c8.npz",
+        "sha256": "48aba00919481f9f4c831e7974413c27d6dad3d6b757eaaa736311b0e206d33b",
+        "bytes": 58697
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cuda_variance_ba.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_variance_ba-13c37e30e10d2b.npz",
+        "sha256": "e2e3677e2cbbb70023c308e5e953a682139634ff504d93a9a628a07dc62f4674",
+        "bytes": 58740
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/cuda_variance_pair.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_variance_pair-51965cb9ee1552.npz",
+        "sha256": "14b0937fdfdf61e19401615bce14c66c918e2ee7d72d603218e1d45f32f6f130",
+        "bytes": 58727
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/default_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\default_arguments-e1357357ea05f0.json",
+        "sha256": "a586cac1afcf50f649331105bf7bca6c87fb9de896397289a013d1f3d0ce1d15",
+        "bytes": 9634
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/default_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\default_arguments.readback-136619b7e5a7ba.npz",
+        "sha256": "09399df16c124e04abb04fa5fb6cce8ecda1a35f118884004cd78c1b946b3af8",
+        "bytes": 4570
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/fixture.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\fixture-5bda5cd3664ab1.npz",
+        "sha256": "0233d1f9abdaa61b3bf6c713daabbca53346581b71fc6a0c7029b4f66b29808e",
+        "bytes": 454952
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/mixed_ab_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\mixed_ab_arguments-e0ac5947936917.json",
+        "sha256": "f3e2dcabbeb819bb247722f46f9528faaa79a57f109366d7ffec79260dded7e9",
+        "bytes": 9635
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/mixed_ab_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\mixed_ab_arguments.readback-f1b2b1302274bc.npz",
+        "sha256": "418b891aee2739af4facdf271eb87208ea6f9eddd3ae04dbdeb06595121ac27b",
+        "bytes": 4721
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/mixed_ba_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\mixed_ba_arguments-9a7f1dd28fd0e9.json",
+        "sha256": "2391539614981ef8c6e499d1d53d42cf9a1ca28cfa2e1077aae9b4e0cbb37d55",
+        "bytes": 9634
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/mixed_ba_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\mixed_ba_arguments.readback-40be5f2a6c3f64.npz",
+        "sha256": "04a3baf4e4f987cd3f52a90c0696faca10056a37c4c23047c6800328d2da60f5",
+        "bytes": 4721
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/report.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\report-650fd449375dfa.json",
+        "sha256": "a6f1ad7e6e63d1aeb2a46a362d9a6c88d8780527236163a9aa69e156a77d91d0",
+        "bytes": 29610
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/variance_ab_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_ab_arguments-31de3188ab5aa2.json",
+        "sha256": "b2ce46624d747eb9264530d9b386e1c4671d5f2a38d27106272054c8a5d0cc06",
+        "bytes": 9638
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/variance_ab_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_ab_arguments.readba-9e40c39c2e1fc7.npz",
+        "sha256": "7e7ed41798de861e2837aecbba30325be0f2936f413847e46249167bb3557509",
+        "bytes": 4598
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/variance_ba_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_ba_arguments-a4607eb81df780.json",
+        "sha256": "2becb8e6c2bb2e15d00845072c1f683a00d7ea3efff877e0ab415f49877b9a15",
+        "bytes": 9638
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/variance_ba_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_ba_arguments.readba-059fcc111df063.npz",
+        "sha256": "76b1cd569a40040d6a1dfb653488c3e05e94d6f2cbde78a2be4202ee7d111fb6",
+        "bytes": 4598
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/variance_pair_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_pair_arguments-17734f5e337d00.json",
+        "sha256": "c7dfd4ebc091dc94c53afdd48f3458d65f31313dd51f6d5238cdf544f988e0bf",
+        "bytes": 9640
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_fixture/variance_pair_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_pair_arguments.read-5d1016f080acfa.npz",
+        "sha256": "33c6465c5bba06138e9acf05991351d847d9b2946295c47b12ecfe6458fb28ca",
+        "bytes": 4593
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_gate.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\kinetic_gate-76bbf51cddde40.json",
+        "sha256": "a6f1ad7e6e63d1aeb2a46a362d9a6c88d8780527236163a9aa69e156a77d91d0",
+        "bytes": 29610
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/kinetic_gate.log",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\kinetic_gate-10e3eedee2ce3b.log",
+        "sha256": "d3391e824aeb0eacfd9ab102191b918bbadb94e9ed2bd0cdb4e59949f2cc053b",
+        "bytes": 3006
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/ready.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\ready-96d96a549f7756.json",
+        "sha256": "1bacb90bbd550d36aa7afd0eff3d6adaaf6354562286375a01dc133e6d765923",
+        "bytes": 1942
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/result-00000.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\result-00000-9fcab53208b9ae.json",
+        "sha256": "709f1aee8b7ff7a254ebda7c3ba14dbfe5afb8546732fa8cdc655b0ee9b2c136",
+        "bytes": 1473
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/result-00001.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\result-00001-0ef6360784723d.json",
+        "sha256": "1445614e970b58239042ba4b8ea8300181ed171bb549b9d4efc7ba33c19679a3",
+        "bytes": 1473
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/result-00002.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\result-00002-1eee70610e3d60.json",
+        "sha256": "b21eee11d4565b454383264cee803738dd64b995133a682df61c16a55a7ef790",
+        "bytes": 1441
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/result-00003.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\result-00003-45c88d60fc067f.json",
+        "sha256": "29dbbcc6ad6b3ee2b7744024040ebdd2667b836cbe62a3f7b8eb578a072ba17a",
+        "bytes": 285247
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/setup.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\setup-1732663f458eea.json",
+        "sha256": "fc7cbe98f18450868b6f63b8f5c944bb4c471169ab385f3351ec03accd3450b1",
+        "bytes": 6249
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu0/worker.log",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\worker-0c401d275cc890.log",
+        "sha256": "c5ac794faf1a155b9a6fc801748e1a747b7fa0dba5831d693bfeccd195229334",
+        "bytes": 3193
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/command-00000.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\command-00000-779cce96854c6a.json",
+        "sha256": "40b9e7c019782ca6eac26346c67150ff27ed09ebb385761ab885933c647a2bf4",
+        "bytes": 6903
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/command-00001.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\command-00001-ea09a6a9713dda.json",
+        "sha256": "d9f429004e9cfa8b26dd56ffcdb0e8cb784c0bc3301e97527c6a190008286311",
+        "bytes": 6790
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/command-00002.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\command-00002-2e2c8637c8334b.json",
+        "sha256": "0585c0d89e4c7a6e1db20b4e2db46c5fc22349a9a12eb72e0209ef2cab4ec59a",
+        "bytes": 5357
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/command-00003.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\command-00003-a7b49418a23787.json",
+        "sha256": "6d69fa8309ed41e550185d875e17cc9770eaf90f88b1c6fd53224581d3f364c4",
+        "bytes": 112839
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/device.cu",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\device-57bf53b51896b1.cu",
+        "sha256": "e57791209e94c815689cffeffff0e7e407b080cbd8a4fc612a182223a8a7525e",
+        "bytes": 217
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/device_probe",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\device_probe-d18e376f15bee9",
+        "sha256": "072e992cb180d01dba180a003ccce9da6dc637915d565df494c0f6d60e9ba8d5",
+        "bytes": 1002920
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/generated_main.cu",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\generated_main-efa7cd1ec9f0b3.cu",
+        "sha256": "88e8686cdac64d33aff03dbb8aadcfa0852bbfb6129e9c4fcde4e6f1ab260dae",
+        "bytes": 55069
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_default.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_default-8490a533197dac.npz",
+        "sha256": "daae2ab1c51db9c2394d17b9970875b75cf46791ca9ec342dcfe5b0c28c88552",
+        "bytes": 58677
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_mixed_ab.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_mixed_ab-1f83190a4a0614.npz",
+        "sha256": "52b6b53343a61d5ea29bcc80933a0178b6ef237f9efeba8b64276d73bc73b8c9",
+        "bytes": 63182
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_mixed_ab_isolated_0.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_mixed_ab_isolated_0-9ccc080169a11f.npz",
+        "sha256": "c34447152379142d635f78203598379e4e965a636ce529e35f48e72b3193d558",
+        "bytes": 34816
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_mixed_ab_isolated_1.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_mixed_ab_isolated_1-bd5cd1faaa32ed.npz",
+        "sha256": "54302e263fb58cb10cd61fcb156c38b273a5eff04a9131c11841e841de127500",
+        "bytes": 34861
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_mixed_ba.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_mixed_ba-c5d125e6ae9242.npz",
+        "sha256": "122836c2673cfa99d9a856a8fbb1b670603c339f41a52f41d6f3647f462abe9e",
+        "bytes": 63209
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_variance_ab.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ab-ed96b932820c89.npz",
+        "sha256": "3f250bbff4bf27eeb9f53c85dbfb0cd5b35360533f5e6bb8921a0b196133eeff",
+        "bytes": 58706
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_variance_ab_isolated_0.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ab_isolated_0-782f31a0ad4554.npz",
+        "sha256": "5e9e9fce8af7a66d8f49140be2679302949a565762dc236644fec3c86689f614",
+        "bytes": 34736
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_variance_ab_isolated_1.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ab_isolated_1-f428b121fa4d8d.npz",
+        "sha256": "3f90f01ccf6153ca1e075b8e94a03e8300dd368c59633189edcfc8018e93efa2",
+        "bytes": 34609
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_variance_ba.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ba-f5f486b4c7dce4.npz",
+        "sha256": "28b2d832e83ba5fb4794bbb74185b0534bf5335cedc9c608f91cfbf827411ce8",
+        "bytes": 58746
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_variance_ba_isolated_0.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ba_isolated_0-5c8a9bb7885678.npz",
+        "sha256": "dd821ac8038c7e831bc00de51d85b3c091c28843dacca4e25abd3cdf50307c69",
+        "bytes": 34727
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_variance_ba_isolated_1.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_ba_isolated_1-bbb54589c53935.npz",
+        "sha256": "e8a18e1930b256332fdd8ced14b3083dddfcce449dcd9572fc4638abbb17786b",
+        "bytes": 34609
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_variance_pair.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_pair-a11cf7b7977ef7.npz",
+        "sha256": "aaa497acc36cd45535c37aef03653fcd878f326330efa2a834b31505ed06d613",
+        "bytes": 58736
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_variance_pair_isolated_0.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_pair_isolated_0-98d0b5243ea218.npz",
+        "sha256": "dd821ac8038c7e831bc00de51d85b3c091c28843dacca4e25abd3cdf50307c69",
+        "bytes": 34727
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cpu_variance_pair_isolated_1.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cpu_variance_pair_isolated_1-766a5b39ee845d.npz",
+        "sha256": "3f90f01ccf6153ca1e075b8e94a03e8300dd368c59633189edcfc8018e93efa2",
+        "bytes": 34609
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cuda_default.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_default-6756508874933d.npz",
+        "sha256": "55019a6f22af50a1652e0077b9634f59081bee7b84e4c14b493159249fbbac21",
+        "bytes": 58674
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cuda_mixed_ab.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_mixed_ab-25f9fbc4590050.npz",
+        "sha256": "b727492446ec1621ac009e3129a11021a0a6bbc3c8091708074f4ab3aad69a07",
+        "bytes": 63180
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cuda_mixed_ba.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_mixed_ba-49a240645c2c10.npz",
+        "sha256": "4805f636c801bcfa59fcc00902579cea506dc64ab55d3c8e126074eabe3ab093",
+        "bytes": 63205
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cuda_variance_ab.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_variance_ab-6996f196b1dea4.npz",
+        "sha256": "48aba00919481f9f4c831e7974413c27d6dad3d6b757eaaa736311b0e206d33b",
+        "bytes": 58697
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cuda_variance_ba.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_variance_ba-22b88db3af3bf7.npz",
+        "sha256": "5f7e007aa5747308edc48cfbc348c5541b1d382a8510f21e874c6e2244bac5fe",
+        "bytes": 58742
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/cuda_variance_pair.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\cuda_variance_pair-3cee07bd5303a1.npz",
+        "sha256": "9d1cd2aa0d4527467d3570fc33a8568fb6af51c1e55adca13f465bf7e2b002c5",
+        "bytes": 58727
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/default_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\default_arguments-3b9816d4b4d654.json",
+        "sha256": "48ac58e56a9c8e63441136f01137799b3031dd47fcb1ada9748f24d19679b52a",
+        "bytes": 9634
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/default_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\default_arguments.readback-7fb7f72d141cac.npz",
+        "sha256": "09399df16c124e04abb04fa5fb6cce8ecda1a35f118884004cd78c1b946b3af8",
+        "bytes": 4570
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/fixture.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\fixture-8cadcb50fae5fa.npz",
+        "sha256": "0233d1f9abdaa61b3bf6c713daabbca53346581b71fc6a0c7029b4f66b29808e",
+        "bytes": 454952
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/mixed_ab_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\mixed_ab_arguments-45ce8ed2d405a3.json",
+        "sha256": "066bfef2ff0ba80a51adb6c803e732c50ef9579ceae2b300c062f6ea64dc3314",
+        "bytes": 9635
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/mixed_ab_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\mixed_ab_arguments.readback-05983c9267eda5.npz",
+        "sha256": "418b891aee2739af4facdf271eb87208ea6f9eddd3ae04dbdeb06595121ac27b",
+        "bytes": 4721
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/mixed_ba_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\mixed_ba_arguments-02fd05c6169434.json",
+        "sha256": "d1e6867faa76310fe0ae2480f07742d46c348edb3377508a0c06bb93244f440c",
+        "bytes": 9635
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/mixed_ba_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\mixed_ba_arguments.readback-249c377c498879.npz",
+        "sha256": "04a3baf4e4f987cd3f52a90c0696faca10056a37c4c23047c6800328d2da60f5",
+        "bytes": 4721
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/report.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\report-9bf5c15547059d.json",
+        "sha256": "d179e23bc7d3057b95baee2cb059361d0184d71b7cdf0703875274cbfd038a9f",
+        "bytes": 29611
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/variance_ab_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_ab_arguments-02775de360de35.json",
+        "sha256": "50e611e2ec55115b04d689969325d9a9bdbe8b8ade175dab45dd42d85975cbb6",
+        "bytes": 9637
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/variance_ab_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_ab_arguments.readba-6c40f556a3d0b8.npz",
+        "sha256": "7e7ed41798de861e2837aecbba30325be0f2936f413847e46249167bb3557509",
+        "bytes": 4598
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/variance_ba_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_ba_arguments-1af202ba20eeef.json",
+        "sha256": "0c0251cadc3ada9254a2b6abfe9e76a481ed30f2d9a63836d06c98f90727f207",
+        "bytes": 9637
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/variance_ba_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_ba_arguments.readba-06385552bad808.npz",
+        "sha256": "76b1cd569a40040d6a1dfb653488c3e05e94d6f2cbde78a2be4202ee7d111fb6",
+        "bytes": 4598
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/variance_pair_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_pair_arguments-cc3ae6a4836c65.json",
+        "sha256": "1ddb42f0f859d84d0d16fcaaa555a532ee7d36f1b4a28d095a6028eecfe7ed2c",
+        "bytes": 9639
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_fixture/variance_pair_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\variance_pair_arguments.read-d1ab8f92227578.npz",
+        "sha256": "33c6465c5bba06138e9acf05991351d847d9b2946295c47b12ecfe6458fb28ca",
+        "bytes": 4593
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_gate.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\kinetic_gate-51bb436563bce9.json",
+        "sha256": "d179e23bc7d3057b95baee2cb059361d0184d71b7cdf0703875274cbfd038a9f",
+        "bytes": 29611
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/kinetic_gate.log",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\kinetic_gate-d3876eeed89ede.log",
+        "sha256": "d3391e824aeb0eacfd9ab102191b918bbadb94e9ed2bd0cdb4e59949f2cc053b",
+        "bytes": 3006
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/ready.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\ready-9c279ade539e03.json",
+        "sha256": "1783f31c8c77de8066f67dcea17200daabc4f155efaf4461b11ccf24a55271f6",
+        "bytes": 1942
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/result-00000.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\result-00000-adc2d054a1236f.json",
+        "sha256": "122e3b3d122d080ada6e9e199611835fd55ab458234995ba7aed29a5f3679ea9",
+        "bytes": 1472
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/result-00001.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\result-00001-48690bf5b1863e.json",
+        "sha256": "5c95f4eeb99feae8e24d322acf2267e7e01c9620a8f913001710606f0108e8cb",
+        "bytes": 1473
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/result-00002.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\result-00002-b5545efcb8d185.json",
+        "sha256": "7fe13de0cef5451980d8c08f9090cda96beff7a7eb69d20b5d1fb3a4adde38bf",
+        "bytes": 1807
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/result-00003.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\result-00003-acfc781d679eb5.json",
+        "sha256": "886a8243f244245d099d6db05c1b59bc47d6a5eb6897ca785f96f14904a32761",
+        "bytes": 285010
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/setup.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\setup-8b5f30c6b4faa8.json",
+        "sha256": "fef8196dc1cf00de0c150778d2d34c05ffb4a1ac5d768b1e832f5cefc74fdd11",
+        "bytes": 6249
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/gpu1/worker.log",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\worker-2fcff5b216e18b.log",
+        "sha256": "c5ac794faf1a155b9a6fc801748e1a747b7fa0dba5831d693bfeccd195229334",
+        "bytes": 3193
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/approved.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\approved-def3fbebf4e945.json",
+        "sha256": "fd76419250204304fa1779a6fc8bf5f4a2d1cac8bc5061575579b64d158e17b1",
+        "bytes": 1639
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/full-0/attempt-04de3e69364440199da86258026b4ad8/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-457644f66c0663.npz",
+        "sha256": "34aca5a143c10386ef2a37996eee5821b101c44a3ef020e33b4344e1c276f1f3",
+        "bytes": 478872
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/full-0/attempt-04de3e69364440199da86258026b4ad8/replay_raster.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\replay_raster-3aa088d495acfe.npz",
+        "sha256": "3e500e144b1bae7c762c6c22b84672c8c46978de6ef2d3d32625d00e9ea65145",
+        "bytes": 331393
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/full-0/attempt-04de3e69364440199da86258026b4ad8/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-2f87a8c5a854b5.json",
+        "sha256": "4e2b67b85032ff45d67ac58e1c94fb61e1337d331801d38a015b8468ec247437",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/full-0/attempt-04de3e69364440199da86258026b4ad8/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-471bcc7475291f.npz",
+        "sha256": "7f2ed8d8e12c7bbc1802c941331f820aa7b1807a9c4965ae8911655b97d8e298",
+        "bytes": 13239
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/full-0/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-94a0f61f786cb3.json",
+        "sha256": "c655d3f624ba5d4e786b96f5ff6d042df4111610c0759979c605284df7b8dc48",
+        "bytes": 1280
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/full-1/attempt-ec7bbd3037a14d7ca113825b832f12b1/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-5ef1be6b3f46cb.npz",
+        "sha256": "34aca5a143c10386ef2a37996eee5821b101c44a3ef020e33b4344e1c276f1f3",
+        "bytes": 478872
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/full-1/attempt-ec7bbd3037a14d7ca113825b832f12b1/replay_raster.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\replay_raster-714e9cabf6f76f.npz",
+        "sha256": "0404a3da9eb83cdd82d792f4895bf86addc26b02055300009eb4f0b62460d8b7",
+        "bytes": 331455
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/full-1/attempt-ec7bbd3037a14d7ca113825b832f12b1/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-18446ab5a30028.json",
+        "sha256": "274590dacea95077de69193be6a75eb4250eb383834563f4f9542303586702a1",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/full-1/attempt-ec7bbd3037a14d7ca113825b832f12b1/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-6d0571306dab7e.npz",
+        "sha256": "7f2ed8d8e12c7bbc1802c941331f820aa7b1807a9c4965ae8911655b97d8e298",
+        "bytes": 13239
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/full-1/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-8fcca312b7a533.json",
+        "sha256": "5f598086bea71f6cfbd89f048e6d3b9ba57b8029c89265f0359b499d8cedd747",
+        "bytes": 1279
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/masked-0/attempt-39a8b7c9469c4feea9c54417baf85bff/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-484abda173d47e.npz",
+        "sha256": "2c760e4cfd8f5c3782f3ff17a816fb59580447fb180b783599bb09fbdf478de6",
+        "bytes": 396656
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/masked-0/attempt-39a8b7c9469c4feea9c54417baf85bff/replay_raster.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\replay_raster-1cf9b0d7bb5360.npz",
+        "sha256": "c75bd4057aab13717fe0ca8d32d40a5ab192f895dd6fddc19221ca0b40cef37b",
+        "bytes": 331455
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/masked-0/attempt-39a8b7c9469c4feea9c54417baf85bff/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-a3904d199a21e3.json",
+        "sha256": "b5e1e56e88fe469058c3d255223f8be109bb7324e82dd9240e20b362a2304dfe",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/masked-0/attempt-39a8b7c9469c4feea9c54417baf85bff/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-6c335c5116f9d2.npz",
+        "sha256": "7f2ed8d8e12c7bbc1802c941331f820aa7b1807a9c4965ae8911655b97d8e298",
+        "bytes": 13239
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/masked-0/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-1c2233934244f9.json",
+        "sha256": "247ef7e48957ccb90bce8ba410a5ad5d58075177402720d09888ebb96fef93a1",
+        "bytes": 1280
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/masked-1/attempt-ea68efafd3784af59a38a7a9c3bbfec8/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-6a80e41e9dd30a.npz",
+        "sha256": "2c760e4cfd8f5c3782f3ff17a816fb59580447fb180b783599bb09fbdf478de6",
+        "bytes": 396656
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/masked-1/attempt-ea68efafd3784af59a38a7a9c3bbfec8/replay_raster.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\replay_raster-50a38f8dc000a5.npz",
+        "sha256": "b37b75edd1906b94e45d6246b575400c42294aa32cf8848adf9e4f179136606e",
+        "bytes": 331530
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/masked-1/attempt-ea68efafd3784af59a38a7a9c3bbfec8/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-c2485f0c4c40bb.json",
+        "sha256": "80e7840e6b11fc8048ec082c7e7ee90458e60ab3d54ec722128bfb94b75ac7a3",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/masked-1/attempt-ea68efafd3784af59a38a7a9c3bbfec8/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-cad09e538d4125.npz",
+        "sha256": "7f2ed8d8e12c7bbc1802c941331f820aa7b1807a9c4965ae8911655b97d8e298",
+        "bytes": 13239
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/2026110201/replay/masked-1/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-5b85134c7fb589.json",
+        "sha256": "952f396256abb89dc6a0d2dbba3971652b4338ac14b41cc007cc2b860e76359c",
+        "bytes": 1280
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/gpu_environment.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\gpu_environment-707b1d23fa7cab.json",
+        "sha256": "575f9b79feaadcae8e0bec475822502277dcb2407e8511415d2ef50371d4d63f",
+        "bytes": 861
+      }
+    },
+    {
+      "name": "wang_fit/native/sessions/ebad0cbf8e7c407280f89271fad1e021/native_protocol.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\native_protocol-fba14d4e78cf70.json",
+        "sha256": "0f32f6794eaa9073559e35a84588ed378257d845fa1b12e29807fd760fc025d2",
+        "bytes": 402
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0000/attempt-85b6aab7232f46c1ba558ac927ec1cb3/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-db918b6bf223d4.npz",
+        "sha256": "f7c6f9a6b75dcc810b2113517e312509de280075056fd17593674711913d1aee",
+        "bytes": 399828
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0000/attempt-85b6aab7232f46c1ba558ac927ec1cb3/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-dc91b195686d83.json",
+        "sha256": "5858b1e4e21f77abe942565cd321becdf26cb431ac46712c7fe252c124cc4b23",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0000/attempt-85b6aab7232f46c1ba558ac927ec1cb3/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-ccdbd1ca999203.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0000/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-ce19264def3cc6.json",
+        "sha256": "5aeb397956339f93235d506e66e69c750d47645a32456697fab3a50e329a7f63",
+        "bytes": 14131
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0001/attempt-df35f169a149451c91b4c8beabce888f/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-753cac1ba51022.npz",
+        "sha256": "a2c86422427081a0e88f0e48be09ee2804173bc26ca41a9e35d15084ffebd0b0",
+        "bytes": 398299
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0001/attempt-df35f169a149451c91b4c8beabce888f/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-27c87b5af5bd9f.json",
+        "sha256": "5711ee1fbf3579e17c442d0a85b7de6219dafcf90983120c8f19789878d7f1f6",
+        "bytes": 10917
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0001/attempt-df35f169a149451c91b4c8beabce888f/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-595f7020d97a11.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0001/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-680e020455094b.json",
+        "sha256": "be8ed170bdb60f95b8f6164ee1074d8c3cbbf53059c9d2fb21e4a4eca4327d3c",
+        "bytes": 14137
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0002/attempt-d1e175630a704f27aa17596bf0be2a77/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-f30d48ed450385.npz",
+        "sha256": "ac17f1826778221a3ecebff6711d5995a69c5e1e8e0e6f686b6c2514b1e903de",
+        "bytes": 402122
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0002/attempt-d1e175630a704f27aa17596bf0be2a77/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-e479345c9f82a1.json",
+        "sha256": "2098b1eebb905fd1d1a80103586bf639ec898b66aa50089758e9808d89972e6b",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0002/attempt-d1e175630a704f27aa17596bf0be2a77/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-1e9e869c06a7b1.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0002/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-163b66e935bacc.json",
+        "sha256": "d4af835a60ac9e04442e23513c0f072d062fd898629bd505d6a464a2932854e9",
+        "bytes": 14041
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0003/attempt-e44849ce0fb64e04a0fb65cdc376649a/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-290f6cfbdbb808.npz",
+        "sha256": "a1106942af2be3edaf176aa0221efb2feeb64e2051ce1340256a0a870cd286a2",
+        "bytes": 397618
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0003/attempt-e44849ce0fb64e04a0fb65cdc376649a/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-93683bee43931e.json",
+        "sha256": "a254ff9d729c9265bf67afb437babbfc6b318048bd9bc6754145a83cc2582483",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0003/attempt-e44849ce0fb64e04a0fb65cdc376649a/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-cd1e356a08fbd8.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0003/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-9c39bd414d996c.json",
+        "sha256": "277b8e1878e1ea706e05c1ce6ebe1c3eeacec3417f92ff3e87a9cdaf783af0c6",
+        "bytes": 14079
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0004/attempt-be251147cd354277b07bc8f90d8256b8/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-52552c71b10057.npz",
+        "sha256": "636ea6b2cc7a5102b50b41673b20adf81e3fc359cb401d0daa0385f9fac3c3fe",
+        "bytes": 404009
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0004/attempt-be251147cd354277b07bc8f90d8256b8/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-916fb89ef6ffcd.json",
+        "sha256": "0e91cacfc5c1909c2890116047fc1d6f94a4cf78b69e7abbe04f8e0ddc066836",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0004/attempt-be251147cd354277b07bc8f90d8256b8/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-ff381c5148e6d3.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0004/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-abc44562e9b379.json",
+        "sha256": "36900dee5a1062ffb433d4e8d2ee77711684b1426c459f894ad1edfd759d0065",
+        "bytes": 14068
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0005/attempt-0faf91c967484bc7a0acc1803898e02a/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-a4136d377ad8d3.npz",
+        "sha256": "f32826c1bd51fa2ee009abec9441820be0e336dc76c4e0a6db4628c5aeff03a3",
+        "bytes": 400801
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0005/attempt-0faf91c967484bc7a0acc1803898e02a/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-755e28f4d50618.json",
+        "sha256": "07a8d31e0087cd32eacbde8604845c30c08336b3bcdce13932a6609e84dec737",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0005/attempt-0faf91c967484bc7a0acc1803898e02a/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-5b62e74147645f.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0005/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-90d273b598c6cc.json",
+        "sha256": "2be219bf835908363d6484f19281c3041bb9fd421475da8c7242232ce09da3ec",
+        "bytes": 14009
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0006/attempt-b4102ce3a73c4bf9a7a94b51e18d6c3c/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-a916b74b94ddcc.npz",
+        "sha256": "3a115bafb5e87f718f9cfb1f30f57fb8eef30fdd514abe653db544ef302266b4",
+        "bytes": 398018
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0006/attempt-b4102ce3a73c4bf9a7a94b51e18d6c3c/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-1c4eac7a327df7.json",
+        "sha256": "0bbb2719ce045ad440b55dce260103edea32268c078df1a592cdb7f768c3567a",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0006/attempt-b4102ce3a73c4bf9a7a94b51e18d6c3c/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-abbd73ca8b2b73.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0006/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-4e84461a23f7a9.json",
+        "sha256": "0dd414a33d66ff85c6616b0bef5bebc76254f74a2aa86248eb416c97dd160206",
+        "bytes": 14039
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0007/attempt-8f39ae1753cb4a34918b6b40a7da488f/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-f9fa240aeab070.npz",
+        "sha256": "e7a088f2c6dd81e79ae8efd021effd1c213a29edebaec9c263c51f90958b446e",
+        "bytes": 399681
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0007/attempt-8f39ae1753cb4a34918b6b40a7da488f/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-e0346f813e07e9.json",
+        "sha256": "d5ac6d6051f1dc84c28ae157d1045ed7b3676e61efd11d4ce3d773c92b8d5c56",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0007/attempt-8f39ae1753cb4a34918b6b40a7da488f/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-14b8aa600c4d44.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0007/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-9b32c64fb6364a.json",
+        "sha256": "55c67fdc6363fa22053825d5141fcbdd2c5096c3433868f75da66036599509b9",
+        "bytes": 13994
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0008/attempt-d2d1b55cf694454787501c1315378712/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-5aa02fa79488b7.npz",
+        "sha256": "658db09fe7fcd4f0d42f15f0eaab66342e6b8477ca4ca5eaada651db2c13bf8d",
+        "bytes": 403443
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0008/attempt-d2d1b55cf694454787501c1315378712/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-87894e1b0edb68.json",
+        "sha256": "8fac0ad56820b56ec10939a72bf9a6729684b41990fd4260279542c807471933",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0008/attempt-d2d1b55cf694454787501c1315378712/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-cdc602a225f2d7.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0008/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-4ba94fd1ff07c5.json",
+        "sha256": "e572f52a4edf99d487891fa3366f16a7c09e32012f0bb8b98089fe9d7aa55be9",
+        "bytes": 14034
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0009/attempt-5044fa7dbb4d4e42b5734d59538489ab/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-4c25616ba5267c.npz",
+        "sha256": "8e5d01efaeb634ef4ea10ee0b3bd107b1a37b43e7b1a774e7b7be3eabf98b910",
+        "bytes": 400412
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0009/attempt-5044fa7dbb4d4e42b5734d59538489ab/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-7e901fc7428cd2.json",
+        "sha256": "639efd33315ded5effc15fc306324cef372acbd8dad671a7f616f42587d587b4",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0009/attempt-5044fa7dbb4d4e42b5734d59538489ab/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-b0f109afd399bd.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0009/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-988bd1bc7e86e1.json",
+        "sha256": "bcc43ca6edb0719de3005bb598eaf59d562e6b0f3526171df24ae724547d6ba7",
+        "bytes": 14032
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0010/attempt-edf2e965a3ce4e1cbe1b3beeab3c6dbd/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-986cc0d0cc1109.npz",
+        "sha256": "33653c5fd142f80cd23194ea9f9cdd2693f76b101d587474b1cbc4cb96ff3f6c",
+        "bytes": 398879
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0010/attempt-edf2e965a3ce4e1cbe1b3beeab3c6dbd/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-d935ca91321079.json",
+        "sha256": "157f33f6ab07ef05094e8c3a07306ccf35f10abf3fbaf14906538bfcaf476108",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0010/attempt-edf2e965a3ce4e1cbe1b3beeab3c6dbd/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-1525f6a3d50a67.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0010/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-91132d8f8ff0c6.json",
+        "sha256": "5db56225aacc02d30e812471e834fd96800d05b243f1447dc16d2860d1abd88a",
+        "bytes": 14178
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0011/attempt-bf21c9cf53524600b2780856626e13bd/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-23eda296cc1626.npz",
+        "sha256": "b09b7b31d7c6440ebb9e339f1424d4b1f0eca81cf64065b03554ee6e12d3d00d",
+        "bytes": 403756
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0011/attempt-bf21c9cf53524600b2780856626e13bd/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-084252a02e21d8.json",
+        "sha256": "6ca3b56c4aff1d1c6de344cbe900a3aa9ced56b426565f6b19be6f8ec214a449",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0011/attempt-bf21c9cf53524600b2780856626e13bd/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-c4cf8ced6d2e8f.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0011/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-eb7493f6eb3403.json",
+        "sha256": "1a03f9531f5c9aa0ab7ce20ed96389c57d13961c20a835f8589692521f43f4a1",
+        "bytes": 14131
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0012/attempt-f270d15be6144a849a22ad93aff88f77/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-64ef7c414bb2d4.npz",
+        "sha256": "d8289377a5185914dfec0fc6dadd9a15c5e67a5efb005190c31ca45a7b468764",
+        "bytes": 399596
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0012/attempt-f270d15be6144a849a22ad93aff88f77/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-af6389c27c432c.json",
+        "sha256": "35997db3971934902ebfcb8ef9603e94ad1903cd924005093f5b313ca9b8774a",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0012/attempt-f270d15be6144a849a22ad93aff88f77/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-e0664d8acc4033.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0012/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-748f33bcb7398e.json",
+        "sha256": "415f99a690e1ed20c1c43357c13b11f75dbbd93d4b3cd244ff33a7a2e7f3d19b",
+        "bytes": 14110
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0013/attempt-26383bd8a8a94185bf6f2fc9e90e7205/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-dbdc0886ff03ca.npz",
+        "sha256": "bce24026b185d39c8ac812e4d74e5ef48f350f37ade0971f39991c866c390c2f",
+        "bytes": 402816
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0013/attempt-26383bd8a8a94185bf6f2fc9e90e7205/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-dd9d7a0b46c96c.json",
+        "sha256": "11e9cffbfe14e72889b77747115c5276240c0b4d3181b54ca4023648f7507e92",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0013/attempt-26383bd8a8a94185bf6f2fc9e90e7205/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-2f12b29d883fc0.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0013/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-fb991ddf9d3270.json",
+        "sha256": "fbf57318e114b45b7ed3e62adea68af1ba027ea765c9df6b50eb1d3b8ef765b3",
+        "bytes": 14029
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0014/attempt-f11d524e23b74d22873bd3e3cf7159fa/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-69b86b2d0ea493.npz",
+        "sha256": "954d93efb5a5d2c5299e246d7c69fb26f9823ef7c1ab520636c285d2d4350c0d",
+        "bytes": 396925
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0014/attempt-f11d524e23b74d22873bd3e3cf7159fa/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-0be62ccf19af0c.json",
+        "sha256": "c1e3f8532e738b33ee7efba7f84cd22ce9584f27cb29c77772ffa6d02358f996",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0014/attempt-f11d524e23b74d22873bd3e3cf7159fa/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-bb8b8465d2d769.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0014/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-e32f3f7b30fb6b.json",
+        "sha256": "f9969ead8cc471f7b4a7e1457a7b234ebafb9882c7e1ff9de3dc4665898f5e8c",
+        "bytes": 14067
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0015/attempt-921aeef630c447bc85d3deddea08b66e/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-372f740857255e.npz",
+        "sha256": "3007b3be2c166de9d582b56c03d7ce322bdd63c97f1e697d68c92160ed5ecbe0",
+        "bytes": 401493
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0015/attempt-921aeef630c447bc85d3deddea08b66e/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-2014263c14e679.json",
+        "sha256": "12f716929988fde2f3403d91cd24a200782f6bde9b9d69da659915ab336ca46c",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0015/attempt-921aeef630c447bc85d3deddea08b66e/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-889ff8630bab35.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0015/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-34ff7d29ae820a.json",
+        "sha256": "574411ed165da77f92c0445e4c7d1c5c5d8388c2a55d684993814ee0730bf5c7",
+        "bytes": 14115
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0016/attempt-48dcdb1e766841bda6e7f2ff55846f10/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-c522ab3ad5af7d.npz",
+        "sha256": "fbb624f977e35b9fae32867a40ea3712545cca122046cdc89fe5eb38ebdf19ad",
+        "bytes": 399655
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0016/attempt-48dcdb1e766841bda6e7f2ff55846f10/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-e9c68042d8d0ff.json",
+        "sha256": "5727fff32046801a8c6bce7b17233fa76c9a344e9d0f85717d93e7757f26de80",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0016/attempt-48dcdb1e766841bda6e7f2ff55846f10/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-60c57780bc4a32.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0016/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-c5109f3f73d7d6.json",
+        "sha256": "5622f365002c7ac84a5c0189bfe7f4bc8c2f09eb3efe641f638b709304c5642a",
+        "bytes": 14087
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0017/attempt-99609da712e642348608ce9a15514b76/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-6a37e63166172e.npz",
+        "sha256": "0a7fecc2ac09d6235bdb9b5fa9585e0f3049a83d30755d37f2e32bd93b952e82",
+        "bytes": 399113
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0017/attempt-99609da712e642348608ce9a15514b76/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-130a91bbc50219.json",
+        "sha256": "341482acccd8a3a191e5f1923b75f3d3ff76228b00a87ff0af5335a8cb606606",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0017/attempt-99609da712e642348608ce9a15514b76/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-ac32663b21f863.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0017/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-2e2a472a53e41b.json",
+        "sha256": "21c512d55b5d01cd23f4c8ce4c7f4c07da4189c10836f7e1cd76befee4dcd13a",
+        "bytes": 14055
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0018/attempt-8b5e6f9fa87c4040b16ae91b04f6fa62/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-af7f5df0ad3017.npz",
+        "sha256": "e71c6d8569ccafb101f0e302337531b9607ee8747bbc5e37ea54b6993f5a7570",
+        "bytes": 403273
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0018/attempt-8b5e6f9fa87c4040b16ae91b04f6fa62/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-0619c382fa4f64.json",
+        "sha256": "054ed3c946b3c154ec24aaf9c393e372255ac996dd49c01d311a70955bd65911",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0018/attempt-8b5e6f9fa87c4040b16ae91b04f6fa62/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-533a12376d558e.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0018/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-688f8135cb813e.json",
+        "sha256": "96df1b839ff809917e1c832cce483408c92c1d466b8280e4fc9559f2d5536255",
+        "bytes": 14051
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0019/attempt-3b3b2b28e0dc4377901a4eff89bfa9b7/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-b52dc67f3540dd.npz",
+        "sha256": "f1d511c037d45d07ce7c582cc1967d8caf34798c9fd51ca98837b68bae83d8ee",
+        "bytes": 400531
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0019/attempt-3b3b2b28e0dc4377901a4eff89bfa9b7/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-3ff50a4f2ba73f.json",
+        "sha256": "b937b9e425ad5332c2688a50b40308a40bb444d70d29d2e1772eeb5fee7ccc78",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0019/attempt-3b3b2b28e0dc4377901a4eff89bfa9b7/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-c61860b9373b4d.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0019/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-28b77b1b26af25.json",
+        "sha256": "cc2d8ec1b26f016ef8675017605f959181930bf62ef49dd7ae5d25f4d2835890",
+        "bytes": 14110
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0020/attempt-b2ec26a8cff747668e7bffbfe3fc3388/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-cd0e143f6c331b.npz",
+        "sha256": "90ae54de7492b4861e305dadbd25b8e0f2c6054b8684f8ff5ac7902bd731a062",
+        "bytes": 401693
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0020/attempt-b2ec26a8cff747668e7bffbfe3fc3388/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-75544abfc2ff2e.json",
+        "sha256": "fc81997e5cf6637cb0466c38a81d95bd48c27a3a540a43c227c9b4a28302715c",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0020/attempt-b2ec26a8cff747668e7bffbfe3fc3388/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-ca32b7941a3bdb.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0020/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-2245fdccc05ae3.json",
+        "sha256": "4e88b51e248a5bea249d90674524b696b94fb127a1e76228cc6d73feeec130e4",
+        "bytes": 14073
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0021/attempt-145de2cefb0d47b6b137d7b414eebb7a/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-6a2078c2b05bd2.npz",
+        "sha256": "ae424159f9db0bcdb368dc8ad41b03b664600ca273961161ab9f4749cb9e042c",
+        "bytes": 398009
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0021/attempt-145de2cefb0d47b6b137d7b414eebb7a/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-9fdbf496e078af.json",
+        "sha256": "957ea953752699e4300d33d51ee35cdb1c931c0670a638bd329bbdec1ceb72aa",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0021/attempt-145de2cefb0d47b6b137d7b414eebb7a/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-a0252bd804225a.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0021/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-a3e44e5da81a6b.json",
+        "sha256": "e05bb75b2d6bcbbd93807a2e740814c6d991bed11762b369bcff3dd8528c98c5",
+        "bytes": 14036
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0022/attempt-c59e5ded3de7468d9c4e94dac58fbc1f/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-b53c2c8e916a18.npz",
+        "sha256": "5ff3590c7abe215a7ca71bfff99ef98ca69dd239eb21900a4873e38e1a395c27",
+        "bytes": 399492
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0022/attempt-c59e5ded3de7468d9c4e94dac58fbc1f/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-7149c376ab9b98.json",
+        "sha256": "99257b72397e0f6b4a740d396543beb285cbfc6e1fc485faa44e14a7d4078d9d",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0022/attempt-c59e5ded3de7468d9c4e94dac58fbc1f/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-ae29c5f9b637a9.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0022/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-1987ce3b1b4029.json",
+        "sha256": "943d6ce4f8a0fd098e5e7569434d2ae5919b6b87cb8b2e05e0fa2fc9ad4f0ad2",
+        "bytes": 14101
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0023/attempt-a2adba8363b14c16a64769d7baac0d49/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-f068cf52d587f6.npz",
+        "sha256": "5af06175347cb81976b9e3e3429bc43a59e8ab32329f45e834afd9f21da5cd1c",
+        "bytes": 403793
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0023/attempt-a2adba8363b14c16a64769d7baac0d49/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-ade9c9daf3cd5c.json",
+        "sha256": "d2a63fe5b04adcbfb960bd4c547b49df97b807119c917da1358595fe9df50c68",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0023/attempt-a2adba8363b14c16a64769d7baac0d49/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-f501501c6c7023.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0023/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-161ec93ce453cc.json",
+        "sha256": "7897b108dd3173f9c1bceeef9d92b137304e107fd2c485a9d706877237caea9b",
+        "bytes": 14102
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0024/attempt-f5d586c03ff84cc183aea8f71140e38d/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-2479924faf7322.npz",
+        "sha256": "565dbdbb16a657dc69ccb6748b0ca8d186df7b5f16eed858a9c43125deaaed83",
+        "bytes": 400871
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0024/attempt-f5d586c03ff84cc183aea8f71140e38d/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-4d7154a7294e25.json",
+        "sha256": "e356f24ba095f086e3de712c4cba85b9c22a3c5be657e1a6b82aaf14959a4653",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0024/attempt-f5d586c03ff84cc183aea8f71140e38d/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-8eacc7a4aae098.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0024/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-6c85cfce3fae88.json",
+        "sha256": "efd693883f98e5a044a3723b06aeb8a278cd5934d1ddabad574e100b78f3b152",
+        "bytes": 14051
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0025/attempt-ac54df79f08945648a4bd2d93d9496ed/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-a10900446fe62b.npz",
+        "sha256": "c99477d8e56d69fdaabbb79961805f857aeac29c1f67cf70e7fa92a0f17611ad",
+        "bytes": 402102
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0025/attempt-ac54df79f08945648a4bd2d93d9496ed/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-32497e64d92dd5.json",
+        "sha256": "272cc1d41451db53b5294efd39ac99bc31542ce6782fee174f16ae891a479c7d",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0025/attempt-ac54df79f08945648a4bd2d93d9496ed/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-ed7b301391c831.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0025/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-e626995247098f.json",
+        "sha256": "9ee71f2bdb6d874fa7257aff148aa0dfc457ce2652bfb45a54132fb2fa55cde4",
+        "bytes": 14073
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0026/attempt-7a4c03ec476b4d27a5550e5da7f5a91a/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-68a081e2b207e5.npz",
+        "sha256": "866f6066cb7453dcbb40cb454b74ef92d1695a85029788e167964ef618e9ff55",
+        "bytes": 404023
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0026/attempt-7a4c03ec476b4d27a5550e5da7f5a91a/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-3e3f6d5d10ac23.json",
+        "sha256": "f37510b5a4d6a4904afd40d0fb5363e77113171dfcce84e77fd167a7c987703e",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0026/attempt-7a4c03ec476b4d27a5550e5da7f5a91a/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-ca38c1695f0307.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0026/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-dbf3521ab27f76.json",
+        "sha256": "efb0bbbc55051cac114f8ef7aa52d6e4e515e3262fab2573dae4b338a48d1d76",
+        "bytes": 14135
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0027/attempt-697c99aefe144038be669ebbd669e46a/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-ff5649a01d7501.npz",
+        "sha256": "0cf7a74c166d75ca7e99cf949873ae65f1122fd701f8dc57cf6dacacd5ed7dfb",
+        "bytes": 402241
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0027/attempt-697c99aefe144038be669ebbd669e46a/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-4468d2f5806862.json",
+        "sha256": "6d1cce092117b67d8b38c25a0a3bc0c34c7d45de939fe7243a45e3683b7e2515",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0027/attempt-697c99aefe144038be669ebbd669e46a/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-5cc68c8f57c8f2.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0027/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-792d954aa2b058.json",
+        "sha256": "4aab426a030969a86447603b75edc44c8293b8896e3c0d6f4d21c7345a750c14",
+        "bytes": 14096
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0028/attempt-3bcce0f4a659475882502614c221b4fe/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-d0d588d6a0a275.npz",
+        "sha256": "76bc0286f6223ebf43fa9cf4bcd3b0d0c9dec01c816f3d83f4323eeedb7411b9",
+        "bytes": 395404
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0028/attempt-3bcce0f4a659475882502614c221b4fe/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-6ee7552fe11eca.json",
+        "sha256": "bff6befc5ad84205e4474d8ceef47ccbe04cbc65f72d695b2f0da453c22b8620",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0028/attempt-3bcce0f4a659475882502614c221b4fe/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-e7452cc03254cb.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0028/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-4085ad18f015e0.json",
+        "sha256": "e98361dd24e16d23a59dbff8dc57dfc99bb94f92688e84b496bb69740521508c",
+        "bytes": 14133
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0029/attempt-65059292f32f426fb53f2e91647a727c/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-c978fc11cc6e4f.npz",
+        "sha256": "a0082ab18e3d3e7b29394eea88693944a86e46a9e3801b99f17ad999752acfd0",
+        "bytes": 404505
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0029/attempt-65059292f32f426fb53f2e91647a727c/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-18a2f2787d4e6b.json",
+        "sha256": "cddb555feca900f98e7004e6cf180944ba9603d036e000954a3fd00056743dd2",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0029/attempt-65059292f32f426fb53f2e91647a727c/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-260d1ee9d1e798.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0029/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-7d0ef674bd7548.json",
+        "sha256": "6da568da9caf22604a6bebd6661a41de901dfa9e751c21d6bd5a77a8c4e4a4b7",
+        "bytes": 14057
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0030/attempt-fd96dbc55ed34269a4396537f70e83f7/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-1fd9c6b35a2abf.npz",
+        "sha256": "b38f31733c6cdd1dc3cbee40055e7cbb71871c08bf3f33d09857396ff876a27e",
+        "bytes": 402158
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0030/attempt-fd96dbc55ed34269a4396537f70e83f7/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-bf6cfe6b901666.json",
+        "sha256": "904839517e631438cb11f6e5111f6139feaf987c1326b17ec150f7cd3dccede1",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0030/attempt-fd96dbc55ed34269a4396537f70e83f7/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-bd2f51195b1e9d.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0030/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-1cb244d44f2bfd.json",
+        "sha256": "e9e348dddb43ea68644a5bfd08a52622d2143302e78f85bc5273da073dc2225e",
+        "bytes": 14104
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0031/attempt-1a5e3c6690fd4c39abfcb2a9e9371d5a/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-66120f11bf0cf8.npz",
+        "sha256": "83250bb16fe4cdc2541b0abd222881222b5e16217c97c0d2299e5699d7047f5e",
+        "bytes": 401277
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0031/attempt-1a5e3c6690fd4c39abfcb2a9e9371d5a/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-ece68dda7a0d51.json",
+        "sha256": "2bbcd964066c40420ec29ac5f5770ec6894d13348a1b345a7ad8fcc90df15327",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0031/attempt-1a5e3c6690fd4c39abfcb2a9e9371d5a/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-831d6a623eba39.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0031/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-75d0db42d22b4f.json",
+        "sha256": "5b7341acc6e59bce2cd8704c399530e47fa9f9df80bd62028841bfb023a6d0c2",
+        "bytes": 14084
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0032/attempt-1316266450644d06b6cbe47faacf2132/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-690355854df5a7.npz",
+        "sha256": "ca52063199988840938463da4085dd6227235e3f9018fb551d93a250f94e1475",
+        "bytes": 401149
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0032/attempt-1316266450644d06b6cbe47faacf2132/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-420f90153916ec.json",
+        "sha256": "6a60e0d5d445a8e0f436d0c4a4a18aa59211c84fc127a26dab5bb20e9a17012e",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0032/attempt-1316266450644d06b6cbe47faacf2132/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-2275844b991c5e.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0032/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-d1138c08056770.json",
+        "sha256": "133c05184e686d8ef457e485218561d70073e01778ee0bdc01539ecbeea8a648",
+        "bytes": 14046
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0033/attempt-ad6b16aa5532484398549f82a79f89df/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-13d10b6fb1c5c8.npz",
+        "sha256": "d7358545cdb47d3e6e896a92ba0f87ae0a79cfb1cd39bad64cd12fdd6d147b9e",
+        "bytes": 402549
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0033/attempt-ad6b16aa5532484398549f82a79f89df/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-5d2c1493ffed65.json",
+        "sha256": "ad5c507703cbd98766903cca21fe879e8d2ca61ed92fb3104dbb3fcccc8d0892",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0033/attempt-ad6b16aa5532484398549f82a79f89df/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-3917bd924d325c.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0033/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-1a92f91ac05413.json",
+        "sha256": "d92144e8aa3589233e0f75646fd708bf5c2fbb6122a2f5426307805c8d785dd5",
+        "bytes": 14074
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0034/attempt-34f9420c34f64804ba5924e4f8b1e1c4/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-06edf6a79e560c.npz",
+        "sha256": "fe130b95f3f6e2bf5d8906a4bc1c9e6f3d8f287c25e098cefc9e6be113bcf390",
+        "bytes": 401044
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0034/attempt-34f9420c34f64804ba5924e4f8b1e1c4/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-f17a383fb10e21.json",
+        "sha256": "8e9785373a33fe84aa6d38a37e7492f641ed5453f5258f9bf72b1f467e39ae71",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0034/attempt-34f9420c34f64804ba5924e4f8b1e1c4/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-73f3fc8191fc18.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0034/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-2819ad64a499ed.json",
+        "sha256": "5cf525ddf71c36f56d59437c5f6fe5f1b91f6353c4360199e6b97d3f69ce0045",
+        "bytes": 14064
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0035/attempt-90906d1a9bb34c44b51a0b60a555d46e/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-9ac868171074dc.npz",
+        "sha256": "719b6d6bed3625c7f808b6913b65ecc9e01e95ac8a47b956200ec7fe47ad3312",
+        "bytes": 400105
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0035/attempt-90906d1a9bb34c44b51a0b60a555d46e/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-aaf422c65d23fb.json",
+        "sha256": "d3fbe5c8be0a3716f1c1a225f21e58ec3bd8537e33b26cc37ce96f04b4360b9c",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0035/attempt-90906d1a9bb34c44b51a0b60a555d46e/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-7c832a15826f0f.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/batch-0035/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-97620f64adddcc.json",
+        "sha256": "76b42d83a52a11ebdb55cc89b6d8453ef49ee699f6baf3912b257a56f9fd3c4e",
+        "bytes": 14063
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/control-0/attempt-c024c048434547b480c77f48080385ab/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-2e69672e7ced57.npz",
+        "sha256": "a0a4625e77db00ff4ef478c2d27ad427f560ad5abb61bda126cce5a900d238df",
+        "bytes": 297259
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/control-0/attempt-c024c048434547b480c77f48080385ab/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-20a604542c1d2b.json",
+        "sha256": "473b0d5acd19406f12f5152f649d75e5a30dcfa0ff8aac80fe18c85dae050d1c",
+        "bytes": 10922
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/control-0/attempt-c024c048434547b480c77f48080385ab/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-5af4b8a4002610.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/control-0/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-938dd2d43058d5.json",
+        "sha256": "6a7bdae69d62ce1631f8b78f8a947f9383342855e6aef54467ea3e58a190b63d",
+        "bytes": 1240
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/control-1/attempt-846e4bbe47ca4680b02097f947fcfd09/activity.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\activity-1ebaab268bfd26.npz",
+        "sha256": "8766e2b5c73a884f47ffe0ebabf39d816692b20b0720a4ecec18442947afcc65",
+        "bytes": 381199
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/control-1/attempt-846e4bbe47ca4680b02097f947fcfd09/runtime_arguments.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments-9f92eb0f2a38f8.json",
+        "sha256": "40099b5348ca2b3f36cd8eaa84b78089ec7ccbec45cebc5a8a3b9ae6099ec3cf",
+        "bytes": 10923
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/control-1/attempt-846e4bbe47ca4680b02097f947fcfd09/runtime_arguments.readback.npz",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\runtime_arguments.readback-f44a6d5173076b.npz",
+        "sha256": "0ff22aa95952069a6232821c96c50f5a36451d010000f4d6019baa8ea4551387",
+        "bytes": 13261
+      }
+    },
+    {
+      "name": "wang_fit/native/trials/df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f/repeat-00/control-1/verified.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\verified-b6a8d13d51c2ce.json",
+        "sha256": "16c811f1f896183f88561d0724189055717dd4552c568c81ac49a4549c5cd9dd",
+        "bytes": 1558
+      }
+    },
+    {
+      "name": "wang_fit/native_stage_measurements.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\native_stage_measurements-b46e832d6629e9.json",
+        "sha256": "717ca60fc26a3035cfb5787ee8e25dad934245033dec8c2d03ec334098646502",
+        "bytes": 560870
+      }
+    },
+    {
+      "name": "wang_fit/progress.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\progress-aeca507a3b3d69.json",
+        "sha256": "262e591ef5ac97d9b62676b4752dd37232e31171daa1861156fb8fb85a0b1b55",
+        "bytes": 2388
+      }
+    },
+    {
+      "name": "wang_fit/source_identity.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\source_identity-e044b0caf72cb7.json",
+        "sha256": "065752bd6c2c6c235a9c0e9387848424e983cff895c0f09435c5e409492de1a8",
+        "bytes": 2126
+      }
+    },
+    {
+      "name": "wang_fit/technical_failure.json",
+      "file": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\technical_failure-5740a8b62066a6.json",
+        "sha256": "ed57cba1409abd779390272bdcebbf6cc8e6467d62039a444272baae2723162c",
+        "bytes": 134
+      }
+    }
+  ],
+  "published_terminal_log": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_R1_02\\yasharkhiabanian\\w0-sensory-var-c9696d31eb2b\\artifact_backups\\w0-sensory-var-c9696d31eb2b\\86f69f2fcc68\\v1\\published-kernel.log",
+    "sha256": "c8dc943493a73502e144a17c8fda99229894bf84deb0bfbc54201fb1b388d2a4",
+    "bytes": 61588
+  },
+  "terminal_inventory": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_sensory_variance_observer_01\\terminal_inventory.json",
+    "sha256": "d15d2a7e6584d11c22b01d67f62ebab7ee75c761efb7666f3a97b5a88dc5f9d1",
+    "bytes": 246199
+  },
+  "W0_reference_DATA_batches": 36,
+  "W0_candidate_DATA_batches": 0,
+  "complete_pair_behavioral_cost_available": false,
+  "scientific_improvement_or_failure_not_assigned": true,
+  "technical_cause": "Actual uploaded StagedNativeRunner guard keeps sensory_event_scale fixed at1. Candidate1.5 is rejected before any candidate control or DATA dispatch.",
+  "repair_scope": "A fresh immutable executor may admit only the exact preregistered reference/candidate pair, preserve every original bound/derived-value check for other parameters, and keep all physical equations and scientific guards unchanged.",
+  "native_device_seconds": 2096.005115399,
+  "device_seconds_scope": "36 completed reference DATA batches +2 nominal controls; technical fixtures/compilation and billed wall not included.",
+  "authoritative_billed_wall_seconds": null,
+  "all_prior_cost_ancestry_retained": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_native_feedback_finalizer_02\\native_review_01\\cost_ledger.json",
+    "sha256": "3eb399c9edbbfd382a245a646e5bf986465d7f454beb391e253af0c7d91be33f"
+  },
+  "no_new_fits": true,
+  "no_API": true,
+  "no_new_native_run": true,
+  "accepted": false,
+  "process_CPU_seconds": 1.53125,
+  "wall_seconds": 1.7030000000086147
+}
