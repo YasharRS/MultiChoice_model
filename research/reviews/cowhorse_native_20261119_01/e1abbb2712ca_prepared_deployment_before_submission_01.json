@@ -1,0 +1,278 @@
+{
+  "schema": "wang_accuracy_dt_private_deployment_v1",
+  "task": "3class",
+  "phase": "all",
+  "preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\wa_dt500_pos_probe_01\\preflight.json",
+    "sha256": "dd12521cb7b5e1b228a067a0a136a401ca032d7ca911372ae428c80955fd51e5"
+  },
+  "status": "prepared_local",
+  "job": {
+    "job": "t11-cowhorsefeat-a84be87b8581",
+    "task": "3class",
+    "account": "yasharkhiabanian",
+    "profile": "yasharkhiabanian",
+    "credential_store": "os_keychain",
+    "kernel_slug": "yasharkhiabanian/t11-cowhorsefeat-a84be87b8581",
+    "directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_CowHorse_feature_R1_03\\yasharkhiabanian\\t11-cowhorsefeat-a84be87b8581",
+    "notebook_sha256": "a7623d37d247cbf126ae0f9dacefe1c54dc429f658a4af3669b023e0df4917f6",
+    "expected_version_number": 1,
+    "expected_input_versions": {
+      "t11-wang-v50-ea1d9ea97b32": {
+        "owner": "yasharkhiabanian",
+        "version": 1
+      }
+    }
+  },
+  "notebook": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_CowHorse_feature_R1_03\\yasharkhiabanian\\t11-cowhorsefeat-a84be87b8581\\fit.ipynb",
+    "sha256": "a7623d37d247cbf126ae0f9dacefe1c54dc429f658a4af3669b023e0df4917f6"
+  },
+  "dataset": {
+    "ref": "yasharkhiabanian/t11-wang-v50-ea1d9ea97b32",
+    "version": 1,
+    "is_private": true
+  },
+  "original_payload": {
+    "remote_name": "t11_wang_fit_v50_input.bin",
+    "bytes": 9443221,
+    "sha256": "ea1d9ea97b32b33866ea390dacff4f4c0f91a06eaf71982e968cae21e5836b7d"
+  },
+  "plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_CowHorse_feature_R1_03\\yasharkhiabanian\\t11-cowhorsefeat-a84be87b8581\\paired_plan.json",
+    "sha256": "dc83516adf387fa1c19c65c769f9be82ad03b8d1c45c1a60c57e1df473ef8add"
+  },
+  "package_sha256": "089411e1325df363a078329643e9f482005b130212a18467d46a135550ba7019",
+  "source_fingerprint": "02a1eb4bd34f0db141caf38692eb4ec0e5eb7e44ede8e7230b31b9a70ecbb433",
+  "parents": [],
+  "request": {
+    "schema": "shared_K3_cowhorse_pair_native_request_v1",
+    "task": "3class",
+    "mode": "exploratory_two_human_supervised_heads_CowHorse_tau24_R1",
+    "accepted": false,
+    "repeat_ids": [
+      0
+    ],
+    "roles": [
+      "reference",
+      "candidate"
+    ],
+    "input_identity": {
+      "schema": "prospective_shared_K3_rank_one_native_input_identity_v1",
+      "task": "3class",
+      "base_head": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591",
+      "basis": "5ffa78db6547a7ff901ca5dfc5dcf4091ecf6da2a2b2f945a61b69ef8ea50d67",
+      "feature_array": "7b1e0188b1ee8a74292cafeafbe7d6566f64ceb7aa9d9a0d5e83a64b735f1316",
+      "direction": "6d9e5d090ebfe7e3b54f267357a17535e728e35a4f0d6a19c4fceb838d73c33b",
+      "candidate_head": "584fe0554e74815aa493f34ed3079ec05b5772e2f2a8afcd3be0d0ea18578010",
+      "candidate_evidence": "506fe51a8b62e0a83bd03851e327b5dd8a9992d997be899f3837e7a2211e3d74",
+      "original_technical_evidence": "c19f5eeaa1ccffc70590ff37f0ab030d61d41593ac922f40011fb306192d298d",
+      "candidate_evidence_canonical_float64_C_order_sha256": "f59f7bf5bd7ccc04b78fdbcc93fa850dd590265cfb929d0df1edf5d8e02a6276",
+      "candidate_head_canonical_float64_C_order_sha256": "b13d32e5edf2b22306909f43bcde3e18b793b34cd560f3a0370c818149934e66",
+      "original_index_canonical_int64_sha256": "5abd87dd8f22d8c636fd07bde2e1de3303027bc4ac6a0e36acd86e3dad68a21c",
+      "paired_plan": "dc83516adf387fa1c19c65c769f9be82ad03b8d1c45c1a60c57e1df473ef8add",
+      "class_gain_spec": {
+        "anchors": "unchanged_zero_vector",
+        "class_log_gains": [
+          0.0,
+          0.05,
+          -0.05
+        ],
+        "clean_train_q95_fixed": true,
+        "controls": "unchanged_nominal_evidence",
+        "coordinates": [
+          0.0,
+          0.05
+        ],
+        "dependent": "-sum(v)",
+        "global_gain_fixed": true,
+        "image_or_noise_normalization": false,
+        "multipliers": [
+          1.0,
+          1.0512710963760241,
+          0.951229424500714
+        ],
+        "schema": "filtered_wang_post_frozen_class_scaling_v1",
+        "stage": "post_frozen_nonnegative_evidence_class_scaling"
+      },
+      "intrinsic_parameters": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "excitatory_tau_ms": 20.0,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "nmda_conductance_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "w_minus": 0.8941176470588235,
+        "w_plus": 1.6
+      },
+      "geometry": {
+        "center": {
+          "ampa_decay_ms": 2.0,
+          "background_scale": 1.0,
+          "effective_w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "excitatory_tau_ms": 20.0,
+          "gaba_decay_ms": 5.0,
+          "inhibition_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "nmda_conductance_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "sensory_event_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "w_minus": 0.8941176470588235,
+          "w_plus": 1.6
+        },
+        "geometry_sha256": "a44ec5559471c35110c5d8715968687f153f611e418ba1e747af6df9d2a1794a",
+        "schema": "sized_wang_native_geometry_v1",
+        "task": "3class",
+        "total_neurons": 3000
+      },
+      "native_protocol": {
+        "decision_rule": "first_strict_threshold_crossing",
+        "positive_control": "preferred_240_hz_rivals_40_hz",
+        "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+        "rate_dose": "preserve_expected_events",
+        "rate_window_ms": 50.0,
+        "schema": "roshan_wang_native_protocol_v1",
+        "stimulus_duration_ms": 500.0,
+        "stimulus_onset_ms": 50.0,
+        "threshold_hz": 25.0
+      },
+      "static_q95": 1.0730018794008156,
+      "global_gain": 16.0,
+      "gain_hz": 596.4574827747628,
+      "contrast": 0.25,
+      "DT_slope": 1.0,
+      "DT_offset_s": 0.59814051609296
+    },
+    "input_identity_sha256": "7466d0a1bd51b44c32b263ad907e07aac594668006983e6f5bbc01b5944d48de",
+    "paired_plan_sha256": "dc83516adf387fa1c19c65c769f9be82ad03b8d1c45c1a60c57e1df473ef8add",
+    "geometry_sha256": "a44ec5559471c35110c5d8715968687f153f611e418ba1e747af6df9d2a1794a",
+    "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+    "registration_sha256": "43a268a75c4d3af3c4530a2c7cd4fba62af3e34e3a50463c25096cbf6daccef8",
+    "ref": "yasharkhiabanian/t11-cowhorsefeat-a84be87b8581",
+    "version_number": 1,
+    "parameters_by_role": {
+      "reference": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 24.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "candidate": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 24.0,
+        "nmda_conductance_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "ampa_decay_ms": 2.0,
+        "gaba_decay_ms": 5.0,
+        "sensory_event_scale": 1.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      }
+    },
+    "research_head_status": "unqualified_R3_research_head_neutral_tie_SEM_unresolved",
+    "parent_R3_review_sha256": "c80641f6b01819dd043c8d4a8e281cf6369a1bce4f65c30ac5b81b557daf8706",
+    "timing_review_sha256": "2c0e6c3ae3a818c29ac45d4f8633ab6f9a88bcaa3b589d2819426ca5479ec15d",
+    "class_gain_spec_by_role": {
+      "reference": {
+        "schema": "filtered_wang_post_frozen_class_scaling_v1",
+        "stage": "post_frozen_nonnegative_evidence_class_scaling",
+        "coordinates": [
+          0.0,
+          0.05
+        ],
+        "class_log_gains": [
+          0.0,
+          0.05,
+          -0.05
+        ],
+        "multipliers": [
+          1.0,
+          1.0512710963760241,
+          0.951229424500714
+        ],
+        "dependent": "-sum(v)",
+        "controls": "unchanged_nominal_evidence",
+        "anchors": "unchanged_zero_vector",
+        "global_gain_fixed": true,
+        "clean_train_q95_fixed": true,
+        "image_or_noise_normalization": false
+      },
+      "candidate": {
+        "schema": "filtered_wang_post_frozen_class_scaling_v1",
+        "stage": "post_frozen_nonnegative_evidence_class_scaling",
+        "coordinates": [
+          0.0,
+          0.05
+        ],
+        "class_log_gains": [
+          0.0,
+          0.05,
+          -0.05
+        ],
+        "multipliers": [
+          1.0,
+          1.0512710963760241,
+          0.951229424500714
+        ],
+        "dependent": "-sum(v)",
+        "controls": "unchanged_nominal_evidence",
+        "anchors": "unchanged_zero_vector",
+        "global_gain_fixed": true,
+        "clean_train_q95_fixed": true,
+        "image_or_noise_normalization": false
+      }
+    },
+    "global_sensory_gain_by_role": {
+      "reference": 1.0,
+      "candidate": 1.0
+    },
+    "parent_tau24_review_sha256": "32760de2d56a520e26ccd1a8657e7c537f0cd03150790e314463cbb1bf33d9c5",
+    "correction_proposal_sha256": "11e2ca228e8cb2c7f6ae9654892a637e514bfcfb3ae57114955bc47ba99a4c7c",
+    "registered_gain_registry_sha256": "0e8af17013d4c495c28ec73a762917f4dada4bfa5678d044abc9ea861b4b33ad",
+    "correction_input_identity": {
+      "schema": "human_supervised_CowHorse_shared_weight_correction_v1",
+      "pair_identity_sha256": "94b084c2d17d9378c9272de6426f1239f0c7ee01c10bcc4781a9de6e2d439aee",
+      "roles": {
+        "reference": {
+          "head_file_sha256": "584fe0554e74815aa493f34ed3079ec05b5772e2f2a8afcd3be0d0ea18578010",
+          "evidence_file_sha256": "506fe51a8b62e0a83bd03851e327b5dd8a9992d997be899f3837e7a2211e3d74",
+          "head_canonical_sha256": "b13d32e5edf2b22306909f43bcde3e18b793b34cd560f3a0370c818149934e66",
+          "evidence_canonical_sha256": "f59f7bf5bd7ccc04b78fdbcc93fa850dd590265cfb929d0df1edf5d8e02a6276"
+        },
+        "candidate": {
+          "head_file_sha256": "02da0eab732e70341b66961b46965a90cb82612154e82cd23de8309aab3d5ee3",
+          "evidence_file_sha256": "1ef6aa3933bb8a374744cf9b783581d70ca619622f78465fcd03518e737dc333",
+          "head_canonical_sha256": "2688bcc0661854a076954b518cf3340afa3227985b435a24ff531a34f8c35153",
+          "evidence_canonical_sha256": "51495f5ecf94bf5e14ef4e1581955f6ae0d89d4d2f6576ef4a251c2456a606dd"
+        }
+      },
+      "independent_fit_review_sha256": "507d23784b91d69e20d13b4f9aeef5615e5a4a1c6c5d468af8cce4ed5f3f4b18",
+      "supervision": "same_cohort_human_minus_native_shared_weight_residual_no_per_image_parameters"
+    }
+  },
+  "request_content_sha256": "65fb828ba2e0999c7602a61887ff8e0f987d8d90db1fd257c39fd2b6a94f9081",
+  "submission_admitted": false
+}
