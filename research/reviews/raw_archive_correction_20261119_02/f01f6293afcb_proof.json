@@ -1,0 +1,502 @@
+{
+  "schema": "legacy_K4_source1_quartergain_raw_native_proof_recheck_v1",
+  "status": "passed",
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\best_raw_archive_missing_scores_01\\verify_legacy_K4_quartergain.py",
+    "sha256": "3d868f5e9afd570d214dc345b3aaf94ebb934ef7c5c7fb4ab0953cd30595dae6",
+    "bytes": 9323
+  },
+  "bank": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\verified_01\\comparison.json",
+    "sha256": "b2687e8f39a2f6e4411917d4406364c887ad78b17af37fcfcef4ded9fd6530dd",
+    "bytes": 63681
+  },
+  "endpoints": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\verified_01\\source_1_endpoints.jsonl",
+    "sha256": "b06e6b534e14e28593742a3c889dfc0653923d0374704c8ac9ab2b12961f4251",
+    "bytes": 891059
+  },
+  "jobs_manifest": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\jobs_manifest.json",
+    "sha256": "94b3e736edd85f3247719eb581a3f6d1ba1f1b0e35d7bfc7d164bef1fe638d18",
+    "bytes": 2992592
+  },
+  "local_private_metadata": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\dist\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\wang-ng-4c-source\\kernel-metadata.json",
+    "sha256": "28649c4623fe7dbd029854428a03aedf287bd05bdd8224f4ed9f30894f5223d4",
+    "bytes": 715
+  },
+  "target": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\4class\\target.json",
+    "sha256": "79e9c16e2915a66f33e2304137449a0854498c16ed8a9357bbf4b688231b9b4e",
+    "bytes": 67875
+  },
+  "candidate": {
+    "task": "4class",
+    "context": "source_1",
+    "candidate": {
+      "gain": 8.0,
+      "contrast": 1.0,
+      "window_ms": 1000.0,
+      "evidence_case": "source_1",
+      "id": "native-gain-source_1",
+      "circuit": {
+        "w_plus": 1.6,
+        "inhibition_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "background_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "excitatory_tau_ms": 20.0,
+        "w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "effective_w_minus": 0.8941176470588235
+      },
+      "mapping_sha256": "1a61eb185a030485e0344bbcbfd90dcbc48c0ca11caf3e22063a79418137b2ea",
+      "input_compression": {
+        "gain_fraction": 0.25,
+        "contrast_fraction": 1.0
+      }
+    },
+    "endpoint_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\verified_01\\source_1_endpoints.jsonl",
+    "endpoint_sha256": "b06e6b534e14e28593742a3c889dfc0653923d0374704c8ac9ab2b12961f4251",
+    "readout_eligible": true,
+    "native_paths": 720,
+    "native_repeats_per_image": 1,
+    "final_R10_confirmation": false,
+    "fold_specific_head": true
+  },
+  "metrics": {
+    "accuracy_MAE": 0.050386798658857465,
+    "choice_JSD": 0.07204321926955519,
+    "max_response_bias": 0.05902778838808249,
+    "class_response_biases": [
+      -0.0013833184789067052,
+      0.011395223240811474,
+      -0.05902778838808249,
+      -0.007928560818266704
+    ],
+    "ties": 0,
+    "timeouts": 41
+  },
+  "class_noise_cells": [
+    {
+      "label": 0,
+      "noise_level": 0.68,
+      "model_response": [
+        0.9722222222222222,
+        0.027777777777777776,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "human_accuracy": 0.986111111111111,
+      "model_accuracy": 0.9722222222222222,
+      "raw_native_paths": 36,
+      "accuracy_residual": -0.01388888888888884
+    },
+    {
+      "label": 1,
+      "noise_level": 0.68,
+      "model_response": [
+        0.05555555555555555,
+        0.8611111111111112,
+        0.0,
+        0.05555555555555555,
+        0.0,
+        0.027777777777777776
+      ],
+      "human_accuracy": 0.9083333333333334,
+      "model_accuracy": 0.8611111111111112,
+      "raw_native_paths": 36,
+      "accuracy_residual": -0.047222222222222276
+    },
+    {
+      "label": 2,
+      "noise_level": 0.68,
+      "model_response": [
+        0.027777777777777776,
+        0.0,
+        0.9444444444444444,
+        0.0,
+        0.0,
+        0.027777777777777776
+      ],
+      "human_accuracy": 0.9354761904761905,
+      "model_accuracy": 0.9444444444444444,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.008968253968253959
+    },
+    {
+      "label": 3,
+      "noise_level": 0.68,
+      "model_response": [
+        0.0,
+        0.027777777777777776,
+        0.0,
+        0.9166666666666666,
+        0.0,
+        0.05555555555555555
+      ],
+      "human_accuracy": 0.9069444444444444,
+      "model_accuracy": 0.9166666666666666,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.009722222222222188
+    },
+    {
+      "label": 0,
+      "noise_level": 0.74,
+      "model_response": [
+        0.9722222222222222,
+        0.027777777777777776,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "human_accuracy": 0.9638492063492062,
+      "model_accuracy": 0.9722222222222222,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.008373015873015976
+    },
+    {
+      "label": 1,
+      "noise_level": 0.74,
+      "model_response": [
+        0.027777777777777776,
+        0.9444444444444444,
+        0.0,
+        0.027777777777777776,
+        0.0,
+        0.0
+      ],
+      "human_accuracy": 0.8710410830999067,
+      "model_accuracy": 0.9444444444444444,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.07340336134453773
+    },
+    {
+      "label": 2,
+      "noise_level": 0.74,
+      "model_response": [
+        0.027777777777777776,
+        0.027777777777777776,
+        0.8611111111111112,
+        0.05555555555555555,
+        0.0,
+        0.027777777777777776
+      ],
+      "human_accuracy": 0.9143253968253967,
+      "model_accuracy": 0.8611111111111112,
+      "raw_native_paths": 36,
+      "accuracy_residual": -0.05321428571428555
+    },
+    {
+      "label": 3,
+      "noise_level": 0.74,
+      "model_response": [
+        0.0,
+        0.027777777777777776,
+        0.0,
+        0.9722222222222222,
+        0.0,
+        0.0
+      ],
+      "human_accuracy": 0.8872619047619047,
+      "model_accuracy": 0.9722222222222222,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.08496031746031751
+    },
+    {
+      "label": 0,
+      "noise_level": 0.8,
+      "model_response": [
+        0.9722222222222222,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.027777777777777776
+      ],
+      "human_accuracy": 0.9480392156862745,
+      "model_accuracy": 0.9722222222222222,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.024183006535947738
+    },
+    {
+      "label": 1,
+      "noise_level": 0.8,
+      "model_response": [
+        0.0,
+        0.9722222222222222,
+        0.0,
+        0.0,
+        0.0,
+        0.027777777777777776
+      ],
+      "human_accuracy": 0.8298051948051948,
+      "model_accuracy": 0.9722222222222222,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.14241702741702744
+    },
+    {
+      "label": 2,
+      "noise_level": 0.8,
+      "model_response": [
+        0.08333333333333333,
+        0.05555555555555555,
+        0.8611111111111112,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "human_accuracy": 0.8871031746031746,
+      "model_accuracy": 0.8611111111111112,
+      "raw_native_paths": 36,
+      "accuracy_residual": -0.0259920634920634
+    },
+    {
+      "label": 3,
+      "noise_level": 0.8,
+      "model_response": [
+        0.027777777777777776,
+        0.027777777777777776,
+        0.0,
+        0.9166666666666666,
+        0.0,
+        0.027777777777777776
+      ],
+      "human_accuracy": 0.862063492063492,
+      "model_accuracy": 0.9166666666666666,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.05460317460317465
+    },
+    {
+      "label": 0,
+      "noise_level": 0.86,
+      "model_response": [
+        0.9444444444444444,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.05555555555555555
+      ],
+      "human_accuracy": 0.8861391223155929,
+      "model_accuracy": 0.9444444444444444,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.05830532212885153
+    },
+    {
+      "label": 1,
+      "noise_level": 0.86,
+      "model_response": [
+        0.1111111111111111,
+        0.8055555555555556,
+        0.027777777777777776,
+        0.05555555555555555,
+        0.0,
+        0.0
+      ],
+      "human_accuracy": 0.7373809523809524,
+      "model_accuracy": 0.8055555555555556,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.06817460317460322
+    },
+    {
+      "label": 2,
+      "noise_level": 0.86,
+      "model_response": [
+        0.027777777777777776,
+        0.027777777777777776,
+        0.8055555555555556,
+        0.05555555555555555,
+        0.0,
+        0.08333333333333333
+      ],
+      "human_accuracy": 0.8371825396825396,
+      "model_accuracy": 0.8055555555555556,
+      "raw_native_paths": 36,
+      "accuracy_residual": -0.03162698412698406
+    },
+    {
+      "label": 3,
+      "noise_level": 0.86,
+      "model_response": [
+        0.027777777777777776,
+        0.027777777777777776,
+        0.0,
+        0.8888888888888888,
+        0.0,
+        0.05555555555555555
+      ],
+      "human_accuracy": 0.8166666666666667,
+      "model_accuracy": 0.8888888888888888,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.07222222222222219
+    },
+    {
+      "label": 0,
+      "noise_level": 0.92,
+      "model_response": [
+        0.7777777777777778,
+        0.1111111111111111,
+        0.0,
+        0.0,
+        0.0,
+        0.1111111111111111
+      ],
+      "human_accuracy": 0.7368487394957983,
+      "model_accuracy": 0.7777777777777778,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.04092903828197947
+    },
+    {
+      "label": 1,
+      "noise_level": 0.92,
+      "model_response": [
+        0.05555555555555555,
+        0.7222222222222222,
+        0.027777777777777776,
+        0.05555555555555555,
+        0.0,
+        0.1388888888888889
+      ],
+      "human_accuracy": 0.5735502079619726,
+      "model_accuracy": 0.7222222222222222,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.14867201426024956
+    },
+    {
+      "label": 2,
+      "noise_level": 0.92,
+      "model_response": [
+        0.05555555555555555,
+        0.027777777777777776,
+        0.6944444444444444,
+        0.0,
+        0.0,
+        0.2222222222222222
+      ],
+      "human_accuracy": 0.6712091503267974,
+      "model_accuracy": 0.6944444444444444,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.02323529411764702
+    },
+    {
+      "label": 3,
+      "noise_level": 0.92,
+      "model_response": [
+        0.08333333333333333,
+        0.027777777777777776,
+        0.0,
+        0.6388888888888888,
+        0.0,
+        0.25
+      ],
+      "human_accuracy": 0.6212662337662338,
+      "model_accuracy": 0.6388888888888888,
+      "raw_native_paths": 36,
+      "accuracy_residual": 0.01762265512265504
+    }
+  ],
+  "complete_coverage": true,
+  "single_fixed_head_for_all720": true,
+  "one_fixed_setting": true,
+  "image_specific_weights": false,
+  "actual_repeats": [
+    0
+  ],
+  "native_N": 2000,
+  "dt_ms": 0.1,
+  "method": "Euler",
+  "dtype": "float64",
+  "input_window_ms": [
+    50.0,
+    1050.0
+  ],
+  "policy": {
+    "rule": "gated_sustained_same_winner",
+    "threshold_hz": 20.0,
+    "margin_hz": 0.0,
+    "dwell_ms": 50.0,
+    "gate_fraction": 0.0
+  },
+  "native_controls_eligible": true,
+  "CPU_CUDA_and_parallel_proofs_passed": true,
+  "old_image_spike_anchor_exact": true,
+  "raw_native_choices_not_probabilistic_decoder": true,
+  "source_input_synthetic": false,
+  "raw_human_upload_declared": false,
+  "local_notebook_private_true": true,
+  "source_patch_private_true": true,
+  "fresh_server_privacy_claim": false,
+  "head_supervision": "human TRAIN responses within original source_1 context; common weights applied to all720",
+  "original_TRAIN_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_gain_TRAIN_review_01.json",
+    "sha256": "bcc4b2191defb75dbb88fd13169c9a30f7cc2038a0c04533247a6617b6a6cf00",
+    "bytes": 10143
+  },
+  "original_source1_TRAIN_qualification": {
+    "context": "source_1",
+    "eligible": false,
+    "controls": {
+      "matched_reference": {
+        "reference": {
+          "choice_jsd": 0.051060255365133506,
+          "accuracy_mae": 0.0920689655172425
+        },
+        "candidate": {
+          "choice_jsd": 0.0812418609724926,
+          "accuracy_mae": 0.053275862068966194
+        },
+        "eligible": false
+      },
+      "same_head_fullgain": {
+        "reference": {
+          "choice_jsd": 0.05031416007512463,
+          "accuracy_mae": 0.07379310344827557
+        },
+        "candidate": {
+          "choice_jsd": 0.0812418609724926,
+          "accuracy_mae": 0.053275862068966194
+        },
+        "eligible": false
+      }
+    },
+    "held_outcomes_used": false
+  },
+  "confidence_observer_fitted_for_this_quartergain_candidate": false,
+  "possible_frozen_reference_maps": [
+    {
+      "family": "parametric",
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_link_observers_01\\source\\source_1\\reference\\parametric.json",
+        "sha256": "3ba70de8bac989a746f9c6ff2c7833944662cc8f8bacbecd4c88f7e278caf07d",
+        "bytes": 23515
+      },
+      "scope": "same older reference/readout family; transfer to quarter-gain head, not candidate-specific calibration"
+    },
+    {
+      "family": "histogram",
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_link_observers_01\\source\\source_1\\reference\\histogram.json",
+        "sha256": "45fced07848dc5343396e269dc55c184dee318ee85738d9d39400cb563f07c74",
+        "bytes": 57546
+      },
+      "scope": "same older reference/readout family; transfer to quarter-gain head, not candidate-specific calibration"
+    }
+  ],
+  "current500ms_DT_clock_not_applied": true,
+  "new_DT_or_confidence_fit": false,
+  "archived_raw_arrays_not_replayed_again_here": true,
+  "previous_verified_proofs_checked_and_bound": true,
+  "retrospective_accuracy_winner_is_not_accepted_model": true,
+  "accepted": false,
+  "final_identity_locked": false,
+  "no_new_fits": true,
+  "no_new_native_runs": true,
+  "no_API": true,
+  "goal_remains_paused": true,
+  "CPU_seconds": 0.0625
+}

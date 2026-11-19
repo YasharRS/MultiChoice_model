@@ -1,0 +1,194 @@
+{
+  "schema": "other_historical_native_families_final_readonly_audit_v1",
+  "recorded_at": "2026-11-19T08:08:39.320032+00:00",
+  "endpoint_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\best_raw_archive_other_families_01\\old_JSONL_native_audit.json",
+    "sha256": "073c45347c7e71c430acc0cf646dd433722ec80f7d58ea66063d48b667f9acae",
+    "bytes": 2252776
+  },
+  "schema121_overlap_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\best_raw_archive_other_families_01\\endpoint_bank_audit.json",
+    "sha256": "b2b2e7eed994da95ebbb6da7f326126a2e4a4f1dcc077e17bccdd2db2255dbf3",
+    "bytes": 74748
+  },
+  "endpoint_census": {
+    "files_referenced": 314,
+    "unique_payloads_read": 310,
+    "complete_candidate_views": 86,
+    "incomplete_candidate_groups_excluded": 4354,
+    "read_or_hash_errors": 0,
+    "all_declared_repeats_retained": true,
+    "views_not_independent_model_or_repeat_count": true
+  },
+  "best_legacy_single_head_raw_accuracy": {
+    "task": "4class",
+    "candidate": "native-gain-source_1",
+    "input_head_training": "original source_1 ownTRAIN human supervised head; fixed across every one of all720 images, no fold-head mixture",
+    "bank": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\verified_01\\comparison.json",
+      "sha256": "b2687e8f39a2f6e4411917d4406364c887ad78b17af37fcfcef4ded9fd6530dd",
+      "fields": {
+        "schema": "native_gain_K4_full_Wang_R1_bank_v1",
+        "status": "verified"
+      }
+    },
+    "endpoints": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-native-gain-20261102t134730z\\verified_01\\source_1_endpoints.jsonl",
+      "sha256": "b06e6b534e14e28593742a3c889dfc0653923d0374704c8ac9ab2b12961f4251",
+      "bytes": 891059
+    },
+    "raw_accuracy_MAE": 0.050386798658857465,
+    "choice_JSD": 0.07204321926955519,
+    "max_response_bias": 0.059027788388082494,
+    "ties": 0,
+    "timeouts": 41,
+    "actual_images": 720,
+    "actual_repeats": [
+      0
+    ],
+    "matched_same_head_fullgain": {
+      "raw_accuracy_MAE": 0.07911786987522279,
+      "choice_JSD": 0.054162495493204385,
+      "max_response_bias": 0.04930556616586028,
+      "ties": 0,
+      "timeouts": 0
+    },
+    "setting": {
+      "circuit": {
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "excitatory_tau_ms": 20.0,
+        "inhibition_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "w_minus": 0.8941176470588235,
+        "w_plus": 1.6
+      },
+      "contrast": 1.0,
+      "evidence_case": "source_1",
+      "gain": 8.0,
+      "id": "native-gain-source_1",
+      "input_compression": {
+        "contrast_fraction": 1.0,
+        "gain_fraction": 0.25
+      },
+      "mapping_sha256": "1a61eb185a030485e0344bbcbfd90dcbc48c0ca11caf3e22063a79418137b2ea",
+      "window_ms": 1000.0
+    },
+    "decision": {
+      "threshold_hz": 20,
+      "rule": "gated_sustained_same_winner",
+      "gate_fraction": 0,
+      "dwell_ms": 50
+    },
+    "prior_scientific_seal": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\NATIVE_GAIN_TRAIN_REVIEW_20261102.json",
+      "sha256": "ab8a27c5829a80bdd5439733cbb7d4240458e9fadf65148743a94d67c033f83e",
+      "bytes": 3887
+    },
+    "why_not_accepted": "Quartergain improves accuracy closeness while worsening choice-distribution JSD, response bias and omissions; 41/720 nondecisions. Old source and subject TRAIN gates0/5. This is a retrospective raw-accuracy minimum, not an all-endpoint human fit."
+  },
+  "legacy_K3_other_JSONL_minimum": {
+    "raw_accuracy_MAE": 0.10793001443001443,
+    "candidate": "hhc-subject_4-c0.25",
+    "actual_repeats": [
+      0
+    ],
+    "does_not_beat_current_tauE24_R1": true
+  },
+  "legacy_hosted_best_R3_K3": {
+    "independent_review": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\continuous_wang_20261116_v50\\hosted_review_v2_02\\3class\\review.json",
+      "sha256": "6e77c97902e5fb70a95947c0d2bf1de712808c735713da54a0153d4995fe7aa3",
+      "bytes": 197281
+    },
+    "object_path": "/measured_reports/1",
+    "raw_accuracy_MAE_on_common_filtered_humans": 0.10776952060285395,
+    "original_unfiltered_accuracy_MAE": 0.10793209876543503,
+    "parameters": {
+      "w_plus": 1.8549751519225537,
+      "inhibition_scale": 1.242947196122259,
+      "tau_nmda_ms": 81.78751561790705,
+      "background_scale": 0.9996754301786422,
+      "selective_recurrence_scale": 1.0,
+      "excitatory_tau_ms": 19.486701097488403,
+      "nmda_conductance_scale": 0.9669614942744373,
+      "inhibitory_tau_ms": 10.026269855499267,
+      "ampa_decay_ms": 2.0,
+      "gaba_decay_ms": 4.886333732604981,
+      "sensory_event_scale": 1.0,
+      "w_minus": 0.849122032013667,
+      "effective_w_plus": 1.8549751519225537,
+      "effective_w_minus": 0.849122032013667
+    },
+    "repeat_ids": [
+      0,
+      1,
+      2
+    ],
+    "native_paths": 1620,
+    "complete_coverage": true,
+    "native_controls_eligible": true,
+    "old_cost_not_compared_to_current_cost": true,
+    "old_guard_status": {
+      "choice_jsd": true,
+      "accuracy_mae": true,
+      "max_response_bias": false,
+      "tie_fraction": true,
+      "timeout_fraction": false
+    }
+  },
+  "legacy_JSONL_best_R3_W0": {
+    "raw_accuracy_MAE": 0.08984696050137227,
+    "candidate": "final-wang-4c-w1-1-92f32aa8d713",
+    "endpoints": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\final_wang_full_corpus_20261116\\W0_first_R3_ibrainbytes_result_02\\verified_R3\\candidate_R3.jsonl",
+      "sha256": "fafc58d0e55ea401ec4bc734a2d385dbec04d3eff64f727e193c56e6864ca965"
+    },
+    "repeats": [
+      0,
+      1,
+      2
+    ]
+  },
+  "confidence": {
+    "no_existing_quartergain_specific_observer": true,
+    "old_seal_explicitly_new_observer_fits_0": true,
+    "same_head_fullgain_parametric": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_link_observers_01\\source\\source_1\\pipeline\\parametric.json",
+      "sha256": "2e819c2a19fff12fb1325faa7cb7736b76c42d94ca0f57a6924a852789de2f86",
+      "bytes": 23708
+    },
+    "same_head_fullgain_histogram": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_link_observers_01\\source\\source_1\\pipeline\\histogram.json",
+      "sha256": "bea89f708a420a4219d26c467cdcdb0a24faf581bc38ccedc8592d997736029a",
+      "bytes": 59927
+    },
+    "fullgain_TRAIN_proof": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\native_link_observers_TRAIN_review_01\\TRAIN_verification.json",
+      "sha256": "781d28ab7b9ed7f0ed9a3b6f5cccdfd102a024ee376a431056407e4286683f38",
+      "bytes": 30268
+    },
+    "map_scope": "These observers were fitted for the same source1 head at FULL gain; transfer to quartergain can only be called frozen-map extrapolation, never a pre-existing calibrated quartergain fit.",
+    "parametric_formula": "mean64[100*expit(theta4+theta5*log1p(raw_gap)+theta6*quadrature(0)[:,2])]",
+    "parametric_noise_term_must_not_be_dropped": true,
+    "new_calibration_fits": 0,
+    "no_new_C_plots": true
+  },
+  "exclusions_and_limits": [
+    "Joint Conv3-Wang score families examined in the census contain only90K3 or120K4 images despite some full-fit foldernames, so not eligible for full540/720 comparisons.",
+    "Old selected source/subject OOF curves mix fold-specific heads/settings; not treated as one fixed model. Individual old heads are included only when the identical head was actually measured across all images.",
+    "This audit scores complete endpoint groups inside preserved files. Partial job shards were not newly merged into speculative full models; historical complete reference OOF/score records supply separate coverage but no new physical reconstruction claim.",
+    "Parents separate current290-bank/top-level record and missing-hash-score audits are required for an overall union. This report alone is not a universal archive-best certificate.",
+    "Only raw categorical Wang choices enter accuracy; no trained probabilistic choice decoder, no image oracle, no per-image fitted input and no selected favorable repeat slice.",
+    "Original joint costs, DT mappings and confidence observers differ between historical protocols; their published costs are not pooled or ranked as though identical."
+  ],
+  "CPU_seconds": 37.328125,
+  "wall_seconds": 42.844000000011874,
+  "new_fits": 0,
+  "new_native_runs": 0,
+  "no_API": true,
+  "accepted": false,
+  "goal_remains_paused": true
+}

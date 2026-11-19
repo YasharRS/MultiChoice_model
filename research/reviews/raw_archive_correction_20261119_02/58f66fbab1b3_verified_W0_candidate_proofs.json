@@ -1,0 +1,643 @@
+{
+  "schema": "saved_lower_W0_native_candidate_proof_recheck_v1",
+  "status": "passed",
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\best_raw_archive_missing_scores_01\\verify_lower_W0_candidates.py",
+    "sha256": "075fa1920880e3c1e22c7b88f0d543751f640fabfef56edc741c219a1b550e96",
+    "bytes": 7569
+  },
+  "results": [
+    {
+      "label": "lowest_complete_R1",
+      "independent_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_W0_post_R3_GP_R1_review_01.json",
+        "sha256": "4bb9813d8489ea2f9d9acb72ac069af660b87628125fba2408690a48edd5d9dd",
+        "bytes": 4252
+      },
+      "verified_bank": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\native_review_01\\verified_bank.json",
+        "sha256": "e15489bf06bdc982eaad0cf02b1e4f73d49fab7fbd475970c1884fbbc20b080b",
+        "bytes": 10325
+      },
+      "score": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\advance_01\\scores\\96520269f18530e3e8ffc85f459d0d3627c71045aaf5c200a668955b4412f00b.json",
+        "sha256": "3ca048b9b05420e6c141acf45b165d1ae42ccd7e2a23f451f7d08bffebfaf693",
+        "bytes": 20565
+      },
+      "endpoints": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\native_review_01\\endpoints_001.json",
+        "sha256": "3fd34862c84e05a626caec44f0d5829c6caca81c2503c5bc1d48feff175a807b"
+      },
+      "native_validation": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\native_review_01\\validation_001.json",
+        "sha256": "24f1a6af5c0dbd70021de7d9f384568b4819d726f88ed5c6e2ab20372fbb6f34"
+      },
+      "target": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\4class\\target.json",
+        "sha256": "79e9c16e2915a66f33e2304137449a0854498c16ed8a9357bbf4b688231b9b4e",
+        "bytes": 67875
+      },
+      "source_identity": {
+        "schema": "filtered_wang_native_identity_v1",
+        "task": "4class",
+        "package_sha256": "d300204249025b64c43676b810eff7a9ff1296030560f03f795d555ca13b5b38",
+        "request_sha256": "89d5615189a3c303bedb3ea98cb911df043cdd7f30cf13add8ab7409d9c434c5",
+        "geometry_sha256": "b8e988eddd8499b63cf0e590e1e3c6041600888cffa4d97cc593ff9d6ae22244",
+        "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+        "phase": "all",
+        "full_images": 720,
+        "executor_schema": "filtered_wang_intrinsic_execution_binding_v1",
+        "bridge_lock_sha256": "f9cfb586c1d7f32a9149ef0c727124028a0e069e0639a558000e1c96c9f257a9",
+        "selected_head_sha256": "85864481a13db182f66e40c4bc2fc8d4ef73a1cae2274e491c301e97e5ea591d",
+        "selected_reference_bank_sha256": "1ffc216e9138ca060ea07f4a9e1a9d6dff29dacdbc758d71f28d9cdad149c4cf",
+        "selected_class_gain_spec": {
+          "anchors": "unchanged_zero_vector",
+          "class_log_gains": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "clean_train_q95_fixed": true,
+          "controls": "unchanged_nominal_evidence",
+          "coordinates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dependent": "-sum(v)",
+          "global_gain_fixed": true,
+          "image_or_noise_normalization": false,
+          "multipliers": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "schema": "filtered_wang_post_frozen_class_scaling_v1",
+          "stage": "post_frozen_nonnegative_evidence_class_scaling"
+        },
+        "reference_mode": "retained_reference_after_bounded_no_gain",
+        "selected_reference_repeat_ids": [
+          0
+        ],
+        "reference_selected_physical_trial_identity": "df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f"
+      },
+      "intrinsic_parameters": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8872883092666811,
+        "effective_w_plus": 1.63869958082214,
+        "excitatory_tau_ms": 19.38892062753439,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 0.9818509117700159,
+        "inhibitory_tau_ms": 10.496287725865841,
+        "nmda_conductance_scale": 0.8705756446119527,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 115.0,
+        "w_minus": 0.8872883092666811,
+        "w_plus": 1.63869958082214
+      },
+      "class_gain_spec": {
+        "anchors": "unchanged_zero_vector",
+        "class_log_gains": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "clean_train_q95_fixed": true,
+        "controls": "unchanged_nominal_evidence",
+        "coordinates": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dependent": "-sum(v)",
+        "global_gain_fixed": true,
+        "image_or_noise_normalization": false,
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "schema": "filtered_wang_post_frozen_class_scaling_v1",
+        "stage": "post_frozen_nonnegative_evidence_class_scaling"
+      },
+      "actual_native_paths": 720,
+      "repeat_ids": [
+        0
+      ],
+      "full_images": 720,
+      "full_coverage": true,
+      "distinct_seed_slot_streams_per_image": 1,
+      "unique_master_seeds": [
+        2026110201
+      ],
+      "R3_is_rotated_slots_under_one_seed_not_three_independent_master_seeds": false,
+      "raw_choice_decoder_not_fitted": true,
+      "probabilistic_readout": false,
+      "source_input_synthetic": false,
+      "archived_selected_reference_replay_exact": true,
+      "strict_native_validation_bits": {
+        "kinetic_and_dual_gpu_replay_passed": true,
+        "runtime_schedule_and_parameters_verified": true,
+        "strict_25_hz_redecoded": true,
+        "seed_slot_and_full_coverage_verified": true,
+        "baseline_selected_replay_passed": true
+      },
+      "native_controls_eligible": true,
+      "scalar_raw_score_reconstruction": {
+        "accuracy_MAE": 0.08290383880825054,
+        "DT_MAE_s": 0.04636725543975162,
+        "J": 1.3506531796021424
+      },
+      "saved_metrics": {
+        "DT_mean_mae_s": 0.04636725543975162,
+        "accuracy_mae": 0.08290383880825054,
+        "choice_jsd": 0.06125308480503481,
+        "max_response_bias": 0.07667300101858925,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "failed_guards": [
+        "choice_jsd",
+        "max_response_bias"
+      ],
+      "HH_components_passed": false,
+      "R3_or_R10_promotion_qualified": false,
+      "accepted": false,
+      "raw_arrays_not_replayed_again_here": true,
+      "previous_independent_replay_attestation_checked_byte_exact": true
+    },
+    {
+      "label": "lowest_complete_R3",
+      "independent_review": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_W0_jointLP02_intrinsic_R3_02_review.json",
+        "sha256": "20d81a44967a8a0279a67c5b7b5d9919d47bfd6b68c9b91c96b60a465a5dff48",
+        "bytes": 17808
+      },
+      "verified_bank": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0n3h\\4class\\intrinsic_native_review_01\\verified_bank.json",
+        "sha256": "d48f78e0dfdc1f5e8294c58a679cae3f30d9d6418b9d4a154b8186908eea95b9",
+        "bytes": 10387
+      },
+      "score": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0n3h\\4class\\intrinsic_advance_01\\scores\\fe2543571a196a2dd26885c17df0c3cd83a56a19c1640dd1e402651b80b48536.json",
+        "sha256": "f215a6398120356f996c42b1d590489f5e8e8576c340edc7bee130951205dddb",
+        "bytes": 20734
+      },
+      "endpoints": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0n3h\\4class\\intrinsic_native_review_01\\endpoints_001.json",
+        "sha256": "14c655bec9970508f16a014436d519bcdf12088c3bf38159e7582a1f668649a6"
+      },
+      "native_validation": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0n3h\\4class\\intrinsic_native_review_01\\validation_001.json",
+        "sha256": "8bd1aa82ecc30d5c03a22075461db181b52ee6b221b3a7be5252209f134dbc0b"
+      },
+      "target": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\4class\\target.json",
+        "sha256": "79e9c16e2915a66f33e2304137449a0854498c16ed8a9357bbf4b688231b9b4e",
+        "bytes": 67875
+      },
+      "source_identity": {
+        "schema": "filtered_wang_native_identity_v1",
+        "task": "4class",
+        "package_sha256": "89a5efdbddb0d735c62fa48f47c733632f2fc8a9e500d6741442c1896a246684",
+        "request_sha256": "d920d894810c9ec13435853e4a2a395f8ddc76290c3aa5064e4ab9f10c94755e",
+        "geometry_sha256": "b8e988eddd8499b63cf0e590e1e3c6041600888cffa4d97cc593ff9d6ae22244",
+        "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+        "phase": "all",
+        "full_images": 720,
+        "executor_schema": "filtered_wang_intrinsic_execution_binding_v1",
+        "bridge_lock_sha256": "f9cfb586c1d7f32a9149ef0c727124028a0e069e0639a558000e1c96c9f257a9",
+        "selected_head_sha256": "85864481a13db182f66e40c4bc2fc8d4ef73a1cae2274e491c301e97e5ea591d",
+        "selected_reference_bank_sha256": "1ffc216e9138ca060ea07f4a9e1a9d6dff29dacdbc758d71f28d9cdad149c4cf",
+        "selected_class_gain_spec": {
+          "anchors": "unchanged_zero_vector",
+          "class_log_gains": [
+            0.0,
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "clean_train_q95_fixed": true,
+          "controls": "unchanged_nominal_evidence",
+          "coordinates": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dependent": "-sum(v)",
+          "global_gain_fixed": true,
+          "image_or_noise_normalization": false,
+          "multipliers": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "schema": "filtered_wang_post_frozen_class_scaling_v1",
+          "stage": "post_frozen_nonnegative_evidence_class_scaling"
+        },
+        "reference_mode": "retained_reference_after_bounded_no_gain",
+        "selected_reference_repeat_ids": [
+          0
+        ],
+        "reference_selected_physical_trial_identity": "df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f"
+      },
+      "intrinsic_parameters": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8852941176470588,
+        "effective_w_plus": 1.6500000000000001,
+        "excitatory_tau_ms": 19.915714285714284,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 1.05,
+        "inhibitory_tau_ms": 10.5,
+        "nmda_conductance_scale": 0.8705756446119527,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 115.0,
+        "w_minus": 0.8852941176470588,
+        "w_plus": 1.6500000000000001
+      },
+      "class_gain_spec": {
+        "anchors": "unchanged_zero_vector",
+        "class_log_gains": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "clean_train_q95_fixed": true,
+        "controls": "unchanged_nominal_evidence",
+        "coordinates": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dependent": "-sum(v)",
+        "global_gain_fixed": true,
+        "image_or_noise_normalization": false,
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "schema": "filtered_wang_post_frozen_class_scaling_v1",
+        "stage": "post_frozen_nonnegative_evidence_class_scaling"
+      },
+      "actual_native_paths": 2160,
+      "repeat_ids": [
+        0,
+        1,
+        2
+      ],
+      "full_images": 720,
+      "full_coverage": true,
+      "distinct_seed_slot_streams_per_image": 3,
+      "unique_master_seeds": [
+        2026110201
+      ],
+      "R3_is_rotated_slots_under_one_seed_not_three_independent_master_seeds": true,
+      "raw_choice_decoder_not_fitted": true,
+      "probabilistic_readout": false,
+      "source_input_synthetic": false,
+      "archived_selected_reference_replay_exact": true,
+      "strict_native_validation_bits": {
+        "kinetic_and_dual_gpu_replay_passed": true,
+        "runtime_schedule_and_parameters_verified": true,
+        "strict_25_hz_redecoded": true,
+        "seed_slot_and_full_coverage_verified": true,
+        "baseline_selected_replay_passed": true
+      },
+      "native_controls_eligible": true,
+      "scalar_raw_score_reconstruction": {
+        "accuracy_MAE": 0.08452024092465267,
+        "DT_MAE_s": 0.04415002563477174,
+        "J": 1.3769872877618827
+      },
+      "saved_metrics": {
+        "DT_mean_mae_s": 0.04415002563477174,
+        "accuracy_mae": 0.08452024092465267,
+        "choice_jsd": 0.05610201876164552,
+        "max_response_bias": 0.06880263064821887,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      },
+      "failed_guards": [
+        "max_response_bias"
+      ],
+      "HH_components_passed": false,
+      "R3_or_R10_promotion_qualified": false,
+      "accepted": false,
+      "raw_arrays_not_replayed_again_here": true,
+      "previous_independent_replay_attestation_checked_byte_exact": true
+    }
+  ],
+  "all_admitted_native_score_payloads": 48,
+  "per_repeat_diagnostic_score_payloads": 22,
+  "admitted_non_slice_score_payloads": 26,
+  "non_slice_task_counts": {
+    "3class": 12,
+    "4class": 14
+  },
+  "non_slice_candidates": [
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3j2\\3class\\intrinsic_advance_01\\scores\\85d2367f2365bcf32abb77e6b37297dbd1a8957705e94c1b41e6f525562d97f7.json",
+        "sha256": "a9a00c767edb777b77d2ae47cf5381feddf4b4936ed8988e94b60e50640a976c",
+        "bytes": 15337
+      },
+      "task": "3class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.10757263107263108,
+      "J": 1.3209146688282565
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_exploratory_R3_controller_01\\3class\\intrinsic_advance_01\\scores\\0a421880b05a05aeea1404ff63377401b780416b7d5b103e19f57725a1df4dc9.json",
+        "sha256": "4a9b9dba667d89c23d010796c58892183d0557c17d3e08228bd9354e1a03c5ab",
+        "bytes": 15499
+      },
+      "task": "3class",
+      "repeats": 3,
+      "same_filtered_human_accuracy_MAE": 0.10973312489979155,
+      "J": 1.347443981719026
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\YPK\\3class\\cost_and_next_request_01\\scores\\84de656d39cfc3e375f665de50415468ac3d080e2d29ef6237e456f350daf033.json",
+        "sha256": "981cd71d5221a42ebcc05f39299b356410d00099306601bbe9e7063d6b522f6c",
+        "bytes": 15210
+      },
+      "task": "3class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.11010173160173162,
+      "J": 1.351970207346921
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_exploratory_controller_01\\3class\\intrinsic_advance_01\\scores\\5947f4db658c779d967ec370628d8fbf93c24e53c7388f64e85e3c648d32d281.json",
+        "sha256": "86fc24fc95cafd7cb174b36c88ab06628b8fa8adc6678a7cd8d06ac3ac890dff",
+        "bytes": 15204
+      },
+      "task": "3class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.11158321308321309,
+      "J": 1.370161736186306
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3n3h\\3class\\intrinsic_advance_01\\scores\\a6c99b7f4b5d71fa475e287515f6d8c2e353cb8390454db7b089f0ec42883f51.json",
+        "sha256": "5323940d5d4880a4af1ea70ec067626f71aeac80c5ffce18fa37de51b822c595",
+        "bytes": 15526
+      },
+      "task": "3class",
+      "repeats": 3,
+      "same_filtered_human_accuracy_MAE": 0.11251090267756934,
+      "J": 1.3815530982928734
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3b\\3class\\intrinsic_advance_01\\scores\\a8e0d3eff0d3e2f3390c48bd2a25f844bd9e37f67bc9318194c82a359e07e907.json",
+        "sha256": "31467de0f8ce2039964e2c90937ab2964baf78502487ccb727b24cc9a206f3a0",
+        "bytes": 15509
+      },
+      "task": "3class",
+      "repeats": 3,
+      "same_filtered_human_accuracy_MAE": 0.11251090267756937,
+      "J": 1.3815530982928739
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\controller_02\\3class\\cost_and_next_request_01\\scores\\95c8d06516f0bd44e621a10d383574e1fa4da28ab4cc83e0a7962dfd6e1ad758.json",
+        "sha256": "66854f92125d48a8bbe9f8356713609252595b7e7090e100e3af92a845bd5cbc",
+        "bytes": 15212
+      },
+      "task": "3class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.11312818662818662,
+      "J": 1.3891329019759504
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_exploratory_R3_controller_01\\3class\\intrinsic_advance_01\\scores\\f10d4c592da17f2980b8a6a67a781133b919f5674758fe91b32ad91d7796d648.json",
+        "sha256": "19d574d81bc7dca85c1a926956563519e3dc66611083d0709a3749e460bddd37",
+        "bytes": 15404
+      },
+      "task": "3class",
+      "repeats": 3,
+      "same_filtered_human_accuracy_MAE": 0.11559732243065576,
+      "J": 1.4194521167082592
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_exploratory_controller_01\\3class\\intrinsic_advance_01\\scores\\f1bcf578ea7f8fd5961a9b968249cf81a868f3363a1a32fc78d7cc3c9e5c6cd8.json",
+        "sha256": "743ee1045cc54a49a3fbec1bfc19b006f523acfc3952a67dd1b6e96b093de7d4",
+        "bytes": 14951
+      },
+      "task": "3class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.11683189033189033,
+      "J": 1.4346117240744134
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_R3_controller_01\\3class\\cost_and_next_request_01\\scores\\78d7be05484598c626e70ff5b0cc6107b6e14c6a0efc0655b2d327f87026df9c.json",
+        "sha256": "dbe3a9a7f1b8630112c00bd10de58b1383e1daeecfef0d5189f73ed6610470e9",
+        "bytes": 15625
+      },
+      "task": "3class",
+      "repeats": 3,
+      "same_filtered_human_accuracy_MAE": 0.21411584094917427,
+      "J": 2.6291887845273707
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\controller_02\\3class\\cost_and_next_request_01\\scores\\df4054ab6cd8f9973050aec6309e07806c668f72cab39779b18bdc4f77501373.json",
+        "sha256": "7efe7bab676073032735cab3a4c336cc2b8a2f266485de1dfa525a4dbe734667",
+        "bytes": 15242
+      },
+      "task": "3class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.238490860990861,
+      "J": 2.9284965285604017
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\controller_02\\3class\\cost_and_next_request_01\\scores\\731e1ce5f80d08e20a37ac18a14b6c277aded8200e29100b71541053e42a78c7.json",
+        "sha256": "e4930bfe80cf2872540c59011f8f80cc30bf14dad612c7d271d4838c3bdb32c6",
+        "bytes": 15150
+      },
+      "task": "3class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.24127633477633476,
+      "J": 2.9627001465827645
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\advance_01\\scores\\96520269f18530e3e8ffc85f459d0d3627c71045aaf5c200a668955b4412f00b.json",
+        "sha256": "3ca048b9b05420e6c141acf45b165d1ae42ccd7e2a23f451f7d08bffebfaf693",
+        "bytes": 20565
+      },
+      "task": "4class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.08290383880825054,
+      "J": 1.3506531796021424
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0n3h\\4class\\intrinsic_advance_01\\scores\\fe2543571a196a2dd26885c17df0c3cd83a56a19c1640dd1e402651b80b48536.json",
+        "sha256": "f215a6398120356f996c42b1d590489f5e8e8576c340edc7bee130951205dddb",
+        "bytes": 20734
+      },
+      "task": "4class",
+      "repeats": 3,
+      "same_filtered_human_accuracy_MAE": 0.08452024092465267,
+      "J": 1.3769872877618827
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_intrinsic_R3_controller_02\\4class\\intrinsic_advance_01\\scores\\8cb472687d35b622ab72ad79327c0ec5affb9a4900a35226788d368cd35762ab.json",
+        "sha256": "903678e9718eb4cce6213a4187cb6d9507bbe7e8cd86dca03e7eae6c1a6cc58d",
+        "bytes": 20727
+      },
+      "task": "4class",
+      "repeats": 3,
+      "same_filtered_human_accuracy_MAE": 0.08590912981354157,
+      "J": 1.3996147947731166
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0j2\\4class\\intrinsic_advance_01\\scores\\58e81da320fc6307bf430dd897be58ef69e554aa94df24036ba0814d628744c6.json",
+        "sha256": "458ea05d11dda94b249ab375209067bb416b870657b8ea5520c61c37f7e7fc9c",
+        "bytes": 20583
+      },
+      "task": "4class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.08637209277650452,
+      "J": 1.4071572971101942
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W3b\\4class\\intrinsic_advance_01\\scores\\e875b1180a92eabc5b9d15fa12e3bf7ae6878bd860385dc4eca333753b1a0350.json",
+        "sha256": "042fe5fdd7ef8f41213a8e96d91c0a04ddd3a9746b2b1525c08f5f4fd0ca232b",
+        "bytes": 20694
+      },
+      "task": "4class",
+      "repeats": 3,
+      "same_filtered_human_accuracy_MAE": 0.08753214568655746,
+      "J": 1.426056652966244
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_intrinsic_controller_02\\4class\\intrinsic_advance_01\\scores\\4881ab8c39ca4059c594d1b822229c726e06ae78cf9d608fc225c90b75e49a5d.json",
+        "sha256": "4b1070dc0febbb36e67401dd2e101e2ed258f9df9efc36a0d698c735257e4fc2",
+        "bytes": 20543
+      },
+      "task": "4class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.08938399753840928,
+      "J": 1.456226662314555
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_intrinsic_R3_controller_02\\4class\\intrinsic_advance_01\\scores\\decbf5ad91db5f90f5ce432f4b5a104b85a776d9b465e88dd458b6c593035373.json",
+        "sha256": "665260b381520af44d23c01621bb4c6a857885b345d8369426976f5a4de060c6",
+        "bytes": 20710
+      },
+      "task": "4class",
+      "repeats": 3,
+      "same_filtered_human_accuracy_MAE": 0.09030992346433522,
+      "J": 1.471311666988711
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\controller_02\\4class\\cost_and_next_request_01\\scores\\4ecf4bbc5c07101be5cb8617e9ca30d851211989cda7f777f21733b249f4f570.json",
+        "sha256": "9583700f80a28d940e7c3103784b4b0978e0582bc6636284afbd35ef48e1dcbc",
+        "bytes": 20543
+      },
+      "task": "4class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.09216177531618708,
+      "J": 1.5014816763370222
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\controller_02\\4class\\cost_and_next_request_01\\scores\\64d088164f6dfc4bdfae5aa215154ce30a53aaa896d5b210588ad5a9259422b4.json",
+        "sha256": "2c638276565520ed14a42fcc7c8d2fe83e144bf5859e3d63e947542cc3b2ce97",
+        "bytes": 20553
+      },
+      "task": "4class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.09216177531618708,
+      "J": 1.5014816763370222
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\controller_02\\4class\\cost_and_next_request_01\\scores\\700620a34af6a7968ea2deda192b37bc6edbacee14e3608f164f0f0c2db2cac8.json",
+        "sha256": "a66b80c3e8562d4f1f6db8bc8e3f5f5b95d1e131b0dcd47c7dc186c8869ac364",
+        "bytes": 20475
+      },
+      "task": "4class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.09216177531618708,
+      "J": 1.5014816763370222
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_bottleneck_GP_finalizer_01\\advance_01\\scores\\9551659ac5c47867e3f2f5e38d7e9c916895d1fb417ff764edfb7fe9e0c3c199.json",
+        "sha256": "152d8462e4a36183b3fe80c75ec41fa1d40e1e1428ff3694d0e642d582c57ccf",
+        "bytes": 20414
+      },
+      "task": "4class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.09216177531618708,
+      "J": 1.5014816763370222
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_intrinsic_controller_02\\4class\\intrinsic_advance_01\\scores\\6f21653ba9abbe3fa6761b02f50c771f523f84d7f406f84d235692bc324a8279.json",
+        "sha256": "6d82c6f161e542a4515f4dcf8e0a6282fa6a508c410f77629119f04045c3d7c4",
+        "bytes": 20589
+      },
+      "task": "4class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.09355066420507596,
+      "J": 1.5241091833482558
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_next_controller_02\\4class\\cost_and_next_request_01\\scores\\1106f7cc15038979dabcb6e1bca8b41d75785fc082a8d35602269826009b9486.json",
+        "sha256": "3921e3bc5776ce1c867eb2b609c27940e4afaae94d21e2f7a851c7697b7314d3",
+        "bytes": 20581
+      },
+      "task": "4class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.09355066420507596,
+      "J": 1.5241091833482558
+    },
+    {
+      "source": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\controller_02\\4class\\cost_and_next_request_01\\scores\\8d11358c41ad82cebedb67d7051c324aca2cbec89c4bb145f4ef4d6451055ff2.json",
+        "sha256": "233e356c22a013b5874ef58ca82a0fe0245c7eb897fef4ee4ca909c5f25482fa",
+        "bytes": 20393
+      },
+      "task": "4class",
+      "repeats": 1,
+      "same_filtered_human_accuracy_MAE": 0.09887209277650452,
+      "J": 1.610804860211296
+    }
+  ],
+  "no_new_fits": true,
+  "no_new_native_runs": true,
+  "no_API": true,
+  "goal_remains_paused": true,
+  "accepted": false,
+  "CPU_seconds": 0.046875
+}

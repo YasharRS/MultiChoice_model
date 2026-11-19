@@ -1,0 +1,1781 @@
+{
+  "schema": "corrected_archive_raw_native_psychometric_confidence_values_v1",
+  "tasks": [
+    {
+      "task": "3class",
+      "classes": [
+        "cow",
+        "dog",
+        "horse"
+      ],
+      "images": 540,
+      "human_rows": 10785,
+      "people": 20,
+      "C1_images": 418,
+      "valid_C_rows": 8350,
+      "coverage": {
+        "reference": {
+          "full_native_images": 540,
+          "C1_images": 418,
+          "C1_unique_paths": 411,
+          "C1_undefined_paths": 7,
+          "C1_ties": 6,
+          "C1_timeouts": 1
+        },
+        "candidate": {
+          "full_native_images": 540,
+          "C1_images": 418,
+          "C1_unique_paths": 409,
+          "C1_undefined_paths": 9,
+          "C1_ties": 6,
+          "C1_timeouts": 3
+        }
+      },
+      "sources": {
+        "native_review": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_independent_review_02\\report.json",
+          "sha256": "32760de2d56a520e26ccd1a8657e7c537f0cd03150790e314463cbb1bf33d9c5",
+          "bytes": 6768
+        },
+        "native_bank": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_collector_recovery_02\\native_review_01\\verified_bank.json",
+          "sha256": "580b3131e97eccc80de513f5108ed49739552f6ede5f3940a64208bc86b7ac84",
+          "bytes": 15088
+        },
+        "target": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\3class\\target.json",
+          "sha256": "aee4efdbdb1f496f902249b5a6a94152c6c747b731899afc4bf26d162f07a1fc",
+          "bytes": 51312
+        },
+        "record_indices": {
+          "reference": 0,
+          "candidate": 1
+        },
+        "scores": {
+          "reference": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_collector_recovery_02\\native_review_01\\reference_score.json",
+            "sha256": "47b117eb39b850cfe495031d98b7f017c1f4f83539cca75ff43c37dba2a4c930",
+            "bytes": 15137
+          },
+          "candidate": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_collector_recovery_02\\native_review_01\\candidate_score.json",
+            "sha256": "2d0949434cd4839297a9969e423d4308c49e23f5e52087a664642677eb13a0a0",
+            "bytes": 15072
+          }
+        },
+        "frozen_maps": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\interim_R3_confidence_01\\3class_maps.json",
+          "sha256": "d3d5eaf9a50bf4d3f9cbcff915ded71bb3b436abccccb0ec9983bda125e83443",
+          "bytes": 6489
+        },
+        "model_label": "Shared half-rank-one connector + class gains + tauE24ms"
+      },
+      "model_label": "Shared half-rank-one connector + class gains + tauE24ms",
+      "frozen_maps": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\interim_R3_confidence_01\\3class_maps.json",
+        "sha256": "d3d5eaf9a50bf4d3f9cbcff915ded71bb3b436abccccb0ec9983bda125e83443",
+        "bytes": 6489
+      },
+      "confidence_MAE": {
+        "sigmoid": {
+          "reference": 10.445080741629647,
+          "candidate": 10.968295898669083
+        },
+        "histogram": {
+          "reference": 13.845228597202206,
+          "candidate": 13.595050423615993
+        }
+      },
+      "cells": [
+        {
+          "label": 0,
+          "stimulus_class": "Cow",
+          "noise_percent": 68,
+          "human_mean": [
+            62.638888888888886,
+            72.98037338078153,
+            72.98037338078153
+          ],
+          "human_SEM": [
+            4.584219301221246,
+            3.783903480520214,
+            3.783903480520214
+          ],
+          "reference": [
+            61.111111111111114,
+            68.49264253431006,
+            58.17071543612632
+          ],
+          "candidate": [
+            61.111111111111114,
+            71.07259263595378,
+            65.9212743118293
+          ],
+          "confidence_unique_paths": {
+            "reference": 32,
+            "candidate": 32
+          }
+        },
+        {
+          "label": 0,
+          "stimulus_class": "Cow",
+          "noise_percent": 74,
+          "human_mean": [
+            57.76190476190476,
+            71.75674371897625,
+            71.75674371897625
+          ],
+          "human_SEM": [
+            3.555728043614173,
+            3.5721049642925027,
+            3.5721049642925027
+          ],
+          "reference": [
+            50.0,
+            69.75717397970415,
+            61.99023947702106
+          ],
+          "candidate": [
+            52.77777777777778,
+            70.08982301009083,
+            63.51833155914524
+          ],
+          "confidence_unique_paths": {
+            "reference": 30,
+            "candidate": 31
+          }
+        },
+        {
+          "label": 0,
+          "stimulus_class": "Cow",
+          "noise_percent": 80,
+          "human_mean": [
+            50.97222222222222,
+            66.08297960426347,
+            66.08297960426347
+          ],
+          "human_SEM": [
+            3.7715968958651036,
+            4.061030958093063,
+            4.061030958093063
+          ],
+          "reference": [
+            58.333333333333336,
+            68.07391032833,
+            56.36487299605519
+          ],
+          "candidate": [
+            52.77777777777778,
+            70.57235973008162,
+            64.4865645724217
+          ],
+          "confidence_unique_paths": {
+            "reference": 29,
+            "candidate": 30
+          }
+        },
+        {
+          "label": 0,
+          "stimulus_class": "Cow",
+          "noise_percent": 86,
+          "human_mean": [
+            47.91666666666667,
+            59.24424142920858,
+            59.24424142920858
+          ],
+          "human_SEM": [
+            4.1538545710304975,
+            4.443889022977135,
+            4.443889022977135
+          ],
+          "reference": [
+            52.77777777777778,
+            65.92957261980548,
+            50.05324287377339
+          ],
+          "candidate": [
+            52.77777777777778,
+            67.14084069751044,
+            55.626926676376236
+          ],
+          "confidence_unique_paths": {
+            "reference": 22,
+            "candidate": 21
+          }
+        },
+        {
+          "label": 0,
+          "stimulus_class": "Cow",
+          "noise_percent": 92,
+          "human_mean": [
+            41.82720057720058,
+            44.984796038505586,
+            44.984796038505586
+          ],
+          "human_SEM": [
+            3.3718490199531943,
+            4.808682943517846,
+            4.808682943517846
+          ],
+          "reference": [
+            38.888888888888886,
+            76.18408502117798,
+            77.37139619125048
+          ],
+          "candidate": [
+            44.44444444444444,
+            74.45551615725444,
+            71.80527486801377
+          ],
+          "confidence_unique_paths": {
+            "reference": 14,
+            "candidate": 14
+          }
+        },
+        {
+          "label": 1,
+          "stimulus_class": "Dog",
+          "noise_percent": 68,
+          "human_mean": [
+            73.41666666666666,
+            79.05307313575841,
+            79.05307313575841
+          ],
+          "human_SEM": [
+            4.316143540138147,
+            3.149231980729241,
+            3.149231980729241
+          ],
+          "reference": [
+            66.66666666666667,
+            69.47408832392006,
+            62.11527791380989
+          ],
+          "candidate": [
+            63.888888888888886,
+            69.8939190762066,
+            63.68903904782803
+          ],
+          "confidence_unique_paths": {
+            "reference": 32,
+            "candidate": 33
+          }
+        },
+        {
+          "label": 1,
+          "stimulus_class": "Dog",
+          "noise_percent": 74,
+          "human_mean": [
+            72.46825396825398,
+            76.91237946513557,
+            76.91237946513557
+          ],
+          "human_SEM": [
+            4.361853824585022,
+            3.7473555728303043,
+            3.7473555728303043
+          ],
+          "reference": [
+            63.888888888888886,
+            73.98054536780448,
+            74.1965987594334
+          ],
+          "candidate": [
+            66.66666666666667,
+            74.46923428390694,
+            76.77844930474352
+          ],
+          "confidence_unique_paths": {
+            "reference": 34,
+            "candidate": 34
+          }
+        },
+        {
+          "label": 1,
+          "stimulus_class": "Dog",
+          "noise_percent": 80,
+          "human_mean": [
+            60.43650793650793,
+            71.76744024591139,
+            71.76744024591139
+          ],
+          "human_SEM": [
+            3.88142900343729,
+            4.179710971325083,
+            4.179710971325083
+          ],
+          "reference": [
+            41.666666666666664,
+            71.0454047379905,
+            64.45291193304614
+          ],
+          "candidate": [
+            50.0,
+            70.0104917757436,
+            61.15426389834345
+          ],
+          "confidence_unique_paths": {
+            "reference": 28,
+            "candidate": 27
+          }
+        },
+        {
+          "label": 1,
+          "stimulus_class": "Dog",
+          "noise_percent": 86,
+          "human_mean": [
+            49.07539682539682,
+            63.416902085131234,
+            63.416902085131234
+          ],
+          "human_SEM": [
+            3.018742177175656,
+            4.594695689210796,
+            4.594695689210796
+          ],
+          "reference": [
+            44.44444444444444,
+            72.13490328868825,
+            67.28477934708731
+          ],
+          "candidate": [
+            50.0,
+            75.18322647863293,
+            77.53442551556392
+          ],
+          "confidence_unique_paths": {
+            "reference": 26,
+            "candidate": 28
+          }
+        },
+        {
+          "label": 1,
+          "stimulus_class": "Dog",
+          "noise_percent": 92,
+          "human_mean": [
+            37.66269841269841,
+            45.22387603051644,
+            45.22387603051644
+          ],
+          "human_SEM": [
+            1.986744096872221,
+            4.862233861270471,
+            4.862233861270471
+          ],
+          "reference": [
+            30.555555555555557,
+            71.91302755904186,
+            65.11358216514957
+          ],
+          "candidate": [
+            38.888888888888886,
+            75.66978917582826,
+            75.61017177119427
+          ],
+          "confidence_unique_paths": {
+            "reference": 21,
+            "candidate": 19
+          }
+        },
+        {
+          "label": 2,
+          "stimulus_class": "Horse",
+          "noise_percent": 68,
+          "human_mean": [
+            73.01984126984127,
+            80.48496008788459,
+            80.48496008788459
+          ],
+          "human_SEM": [
+            3.1604240314571936,
+            2.7277983762918274,
+            2.7277983762918274
+          ],
+          "reference": [
+            41.666666666666664,
+            71.00760993415275,
+            65.00346273559019
+          ],
+          "candidate": [
+            38.888888888888886,
+            70.28441984463876,
+            62.624424146688945
+          ],
+          "confidence_unique_paths": {
+            "reference": 35,
+            "candidate": 34
+          }
+        },
+        {
+          "label": 2,
+          "stimulus_class": "Horse",
+          "noise_percent": 74,
+          "human_mean": [
+            67.77777777777779,
+            80.03180012199599,
+            80.03180012199599
+          ],
+          "human_SEM": [
+            4.151531967095299,
+            2.5589738393138823,
+            2.5589738393138823
+          ],
+          "reference": [
+            47.22222222222222,
+            72.06340367545532,
+            66.2262468461905
+          ],
+          "candidate": [
+            38.888888888888886,
+            71.80963005315171,
+            65.91556380353028
+          ],
+          "confidence_unique_paths": {
+            "reference": 33,
+            "candidate": 31
+          }
+        },
+        {
+          "label": 2,
+          "stimulus_class": "Horse",
+          "noise_percent": 80,
+          "human_mean": [
+            66.25,
+            76.63730012885244,
+            76.63730012885244
+          ],
+          "human_SEM": [
+            3.656790482674395,
+            3.1925999303184085,
+            3.1925999303184085
+          ],
+          "reference": [
+            47.22222222222222,
+            68.21382743445515,
+            57.511122281561484
+          ],
+          "candidate": [
+            36.111111111111114,
+            68.41981913280243,
+            57.92066382368801
+          ],
+          "confidence_unique_paths": {
+            "reference": 32,
+            "candidate": 32
+          }
+        },
+        {
+          "label": 2,
+          "stimulus_class": "Horse",
+          "noise_percent": 86,
+          "human_mean": [
+            59.30555555555556,
+            67.91688203968216,
+            67.91688203968216
+          ],
+          "human_SEM": [
+            3.8777775683238604,
+            4.1144935339692115,
+            4.1144935339692115
+          ],
+          "reference": [
+            66.66666666666667,
+            73.29541263856622,
+            71.584474350795
+          ],
+          "candidate": [
+            63.888888888888886,
+            75.77884093522614,
+            76.53085013240344
+          ],
+          "confidence_unique_paths": {
+            "reference": 23,
+            "candidate": 24
+          }
+        },
+        {
+          "label": 2,
+          "stimulus_class": "Horse",
+          "noise_percent": 92,
+          "human_mean": [
+            49.726190476190474,
+            45.187419373907964,
+            45.187419373907964
+          ],
+          "human_SEM": [
+            3.438809761012723,
+            4.575981887027078,
+            4.575981887027078
+          ],
+          "reference": [
+            61.111111111111114,
+            75.61302197254665,
+            74.18747240533348
+          ],
+          "candidate": [
+            55.55555555555556,
+            74.20682143391635,
+            71.85911946063436
+          ],
+          "confidence_unique_paths": {
+            "reference": 20,
+            "candidate": 19
+          }
+        }
+      ],
+      "pooled": [
+        {
+          "noise_percent": 68,
+          "human_mean": [
+            69.69179894179894,
+            77.50613553480818,
+            77.50613553480818
+          ],
+          "human_SEM": [
+            3.434748735037758,
+            3.099060974700095,
+            3.099060974700095
+          ],
+          "reference": [
+            56.48148148148149,
+            69.65811359746095,
+            61.763152028508806
+          ],
+          "candidate": [
+            54.629629629629626,
+            70.41697718559972,
+            64.07824583544875
+          ]
+        },
+        {
+          "noise_percent": 74,
+          "human_mean": [
+            66.00264550264549,
+            76.23364110203593,
+            76.23364110203593
+          ],
+          "human_SEM": [
+            3.4900270320836553,
+            3.1587698991745623,
+            3.1587698991745623
+          ],
+          "reference": [
+            53.7037037037037,
+            71.93370767432133,
+            67.47102836088165
+          ],
+          "candidate": [
+            52.77777777777778,
+            72.12289578238317,
+            68.737448222473
+          ]
+        },
+        {
+          "noise_percent": 80,
+          "human_mean": [
+            59.21957671957672,
+            71.49590665967577,
+            71.49590665967577
+          ],
+          "human_SEM": [
+            3.3240387382774848,
+            3.74730204371936,
+            3.74730204371936
+          ],
+          "reference": [
+            49.074074074074076,
+            69.11104750025855,
+            59.44296907022093
+          ],
+          "candidate": [
+            46.2962962962963,
+            69.66755687954254,
+            61.18716409815105
+          ]
+        },
+        {
+          "noise_percent": 86,
+          "human_mean": [
+            52.09920634920635,
+            63.52600851800732,
+            63.52600851800732
+          ],
+          "human_SEM": [
+            2.831003552455157,
+            4.218709125139671,
+            4.218709125139671
+          ],
+          "reference": [
+            54.629629629629626,
+            70.45329618235331,
+            62.97416552388523
+          ],
+          "candidate": [
+            55.55555555555555,
+            72.7009693704565,
+            69.8974007747812
+          ]
+        },
+        {
+          "noise_percent": 92,
+          "human_mean": [
+            43.07202982202982,
+            45.13203048097667,
+            45.13203048097667
+          ],
+          "human_SEM": [
+            1.852632904211246,
+            4.618737398742576,
+            4.618737398742576
+          ],
+          "reference": [
+            43.51851851851851,
+            74.57004485092216,
+            72.22415025391118
+          ],
+          "candidate": [
+            46.2962962962963,
+            74.77737558899967,
+            73.0915220332808
+          ]
+        }
+      ],
+      "metrics_order": [
+        "accuracy_percent",
+        "confidence_sigmoid_0_100",
+        "confidence_histogram_0_100"
+      ]
+    },
+    {
+      "task": "4class",
+      "classes": [
+        "car",
+        "cow",
+        "cup",
+        "pear"
+      ],
+      "images": 720,
+      "human_rows": 14324,
+      "people": 20,
+      "C1_images": 558,
+      "valid_C_rows": 11117,
+      "coverage": {
+        "reference": {
+          "full_native_images": 720,
+          "C1_images": 558,
+          "C1_unique_paths": 556,
+          "C1_undefined_paths": 2,
+          "C1_ties": 0,
+          "C1_timeouts": 2
+        },
+        "candidate": {
+          "full_native_images": 720,
+          "C1_images": 558,
+          "C1_unique_paths": 558,
+          "C1_undefined_paths": 0,
+          "C1_ties": 0,
+          "C1_timeouts": 0
+        }
+      },
+      "sources": {
+        "native_review": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\actual_W0_post_R3_GP_R1_review_01.json",
+          "sha256": "4bb9813d8489ea2f9d9acb72ac069af660b87628125fba2408690a48edd5d9dd",
+          "bytes": 4252
+        },
+        "native_bank": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\native_review_01\\verified_bank.json",
+          "sha256": "e15489bf06bdc982eaad0cf02b1e4f73d49fab7fbd475970c1884fbbc20b080b",
+          "bytes": 10325
+        },
+        "target": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\4class\\target.json",
+          "sha256": "79e9c16e2915a66f33e2304137449a0854498c16ed8a9357bbf4b688231b9b4e",
+          "bytes": 67875
+        },
+        "record_indices": {
+          "reference": 0,
+          "candidate": 1
+        },
+        "scores": {
+          "reference": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\4class\\baseline_score.json",
+            "sha256": "a66b80c3e8562d4f1f6db8bc8e3f5f5b95d1e131b0dcd47c7dc186c8869ac364",
+            "bytes": 20475
+          },
+          "candidate": {
+            "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_post_R3_GP_retry_finalizer_01\\advance_01\\scores\\96520269f18530e3e8ffc85f459d0d3627c71045aaf5c200a668955b4412f00b.json",
+            "sha256": "3ca048b9b05420e6c141acf45b165d1ae42ccd7e2a23f451f7d08bffebfaf693",
+            "bytes": 20565
+          }
+        },
+        "frozen_maps": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\interim_R3_confidence_01\\4class_maps.json",
+          "sha256": "f7bc94191cfdd5ebc33b56bd580a7df2f5a3815456718fed1f93e9525388505c",
+          "bytes": 5888
+        },
+        "model_label": "W0 GP physiological update; fixed W0 inputs and zero new class gains"
+      },
+      "model_label": "W0 GP physiological update; fixed W0 inputs and zero new class gains",
+      "frozen_maps": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\interim_R3_confidence_01\\4class_maps.json",
+        "sha256": "f7bc94191cfdd5ebc33b56bd580a7df2f5a3815456718fed1f93e9525388505c",
+        "bytes": 5888
+      },
+      "confidence_MAE": {
+        "sigmoid": {
+          "reference": 5.310473262365596,
+          "candidate": 5.78190018933409
+        },
+        "histogram": {
+          "reference": 5.443728605172326,
+          "candidate": 13.770935489061031
+        }
+      },
+      "cells": [
+        {
+          "label": 0,
+          "stimulus_class": "Car",
+          "noise_percent": 68,
+          "human_mean": [
+            98.6111111111111,
+            88.34492953808582,
+            88.34492953808582
+          ],
+          "human_SEM": [
+            0.9974789534161219,
+            2.6041573296125207,
+            2.6041573296125207
+          ],
+          "reference": [
+            97.22222222222223,
+            79.15267459156136,
+            81.44604006556473
+          ],
+          "candidate": [
+            91.66666666666667,
+            77.5579589962426,
+            68.14809487279518
+          ],
+          "confidence_unique_paths": {
+            "reference": 36,
+            "candidate": 36
+          }
+        },
+        {
+          "label": 0,
+          "stimulus_class": "Car",
+          "noise_percent": 74,
+          "human_mean": [
+            96.38492063492062,
+            86.26560138003659,
+            86.26560138003659
+          ],
+          "human_SEM": [
+            1.3228728362454192,
+            2.9681685943973704,
+            2.9681685943973704
+          ],
+          "reference": [
+            88.88888888888889,
+            78.91262328108712,
+            79.3817484896358
+          ],
+          "candidate": [
+            88.88888888888889,
+            75.29343639818015,
+            59.081374154921185
+          ],
+          "confidence_unique_paths": {
+            "reference": 35,
+            "candidate": 35
+          }
+        },
+        {
+          "label": 0,
+          "stimulus_class": "Car",
+          "noise_percent": 80,
+          "human_mean": [
+            94.80392156862744,
+            85.82258668540085,
+            85.82258668540085
+          ],
+          "human_SEM": [
+            1.1484254230120283,
+            2.9370870434059837,
+            2.9370870434059837
+          ],
+          "reference": [
+            88.88888888888889,
+            78.49171552242619,
+            75.19128374470817
+          ],
+          "candidate": [
+            83.33333333333333,
+            76.93984380332282,
+            58.8756761265847
+          ],
+          "confidence_unique_paths": {
+            "reference": 34,
+            "candidate": 34
+          }
+        },
+        {
+          "label": 0,
+          "stimulus_class": "Car",
+          "noise_percent": 86,
+          "human_mean": [
+            88.61391223155928,
+            82.05767638325976,
+            82.05767638325976
+          ],
+          "human_SEM": [
+            2.4717693477381526,
+            3.559493705170069,
+            3.559493705170069
+          ],
+          "reference": [
+            83.33333333333333,
+            79.46149229690003,
+            86.55707687574177
+          ],
+          "candidate": [
+            77.77777777777777,
+            78.403045370526,
+            77.06565183943185
+          ],
+          "confidence_unique_paths": {
+            "reference": 28,
+            "candidate": 28
+          }
+        },
+        {
+          "label": 0,
+          "stimulus_class": "Car",
+          "noise_percent": 92,
+          "human_mean": [
+            73.68487394957984,
+            72.27355086020324,
+            72.27355086020324
+          ],
+          "human_SEM": [
+            3.8909469755034154,
+            4.283105200901899,
+            4.283105200901899
+          ],
+          "reference": [
+            83.33333333333333,
+            79.00298646424777,
+            79.75440384567933
+          ],
+          "candidate": [
+            83.33333333333333,
+            77.13333581313242,
+            59.761065626379846
+          ],
+          "confidence_unique_paths": {
+            "reference": 19,
+            "candidate": 20
+          }
+        },
+        {
+          "label": 1,
+          "stimulus_class": "Cow",
+          "noise_percent": 68,
+          "human_mean": [
+            90.83333333333334,
+            79.27990928747548,
+            79.27990928747548
+          ],
+          "human_SEM": [
+            2.7785086757716866,
+            4.065769542052277,
+            4.065769542052277
+          ],
+          "reference": [
+            94.44444444444444,
+            79.36811715488746,
+            84.17536903813925
+          ],
+          "candidate": [
+            94.44444444444444,
+            77.94137446630769,
+            73.85672982781085
+          ],
+          "confidence_unique_paths": {
+            "reference": 35,
+            "candidate": 35
+          }
+        },
+        {
+          "label": 1,
+          "stimulus_class": "Cow",
+          "noise_percent": 74,
+          "human_mean": [
+            87.10410830999066,
+            76.76575646704433,
+            76.76575646704433
+          ],
+          "human_SEM": [
+            3.610348363022046,
+            4.024749441541741,
+            4.024749441541741
+          ],
+          "reference": [
+            100.0,
+            76.32105946678679,
+            78.12054952876466
+          ],
+          "candidate": [
+            97.22222222222223,
+            76.74239455948562,
+            66.65109023819183
+          ],
+          "confidence_unique_paths": {
+            "reference": 30,
+            "candidate": 30
+          }
+        },
+        {
+          "label": 1,
+          "stimulus_class": "Cow",
+          "noise_percent": 80,
+          "human_mean": [
+            82.98051948051948,
+            75.95169905688701,
+            75.95169905688701
+          ],
+          "human_SEM": [
+            4.48009263493849,
+            4.491166217548822,
+            4.491166217548822
+          ],
+          "reference": [
+            97.22222222222223,
+            77.93545787363065,
+            78.50494233735928
+          ],
+          "candidate": [
+            94.44444444444444,
+            77.05665516986475,
+            68.5541062274642
+          ],
+          "confidence_unique_paths": {
+            "reference": 24,
+            "candidate": 24
+          }
+        },
+        {
+          "label": 1,
+          "stimulus_class": "Cow",
+          "noise_percent": 86,
+          "human_mean": [
+            73.73809523809524,
+            73.48279416948576,
+            73.48279416948576
+          ],
+          "human_SEM": [
+            4.637157066213567,
+            4.773847288661149,
+            4.773847288661149
+          ],
+          "reference": [
+            88.88888888888889,
+            76.50896900864589,
+            72.80680065480095
+          ],
+          "candidate": [
+            86.11111111111111,
+            75.0845309370713,
+            64.80664132809494
+          ],
+          "confidence_unique_paths": {
+            "reference": 18,
+            "candidate": 18
+          }
+        },
+        {
+          "label": 1,
+          "stimulus_class": "Cow",
+          "noise_percent": 92,
+          "human_mean": [
+            57.355020796197266,
+            54.41333461885074,
+            54.41333461885074
+          ],
+          "human_SEM": [
+            4.7731516586393345,
+            5.153893941033549,
+            5.153893941033549
+          ],
+          "reference": [
+            80.55555555555556,
+            74.69905365447937,
+            69.6328039394363
+          ],
+          "candidate": [
+            69.44444444444444,
+            76.60170357493605,
+            62.41970173735887
+          ],
+          "confidence_unique_paths": {
+            "reference": 8,
+            "candidate": 8
+          }
+        },
+        {
+          "label": 2,
+          "stimulus_class": "Cup",
+          "noise_percent": 68,
+          "human_mean": [
+            93.54761904761905,
+            80.87639899123876,
+            80.87639899123876
+          ],
+          "human_SEM": [
+            2.2852247282747107,
+            3.3782458849849433,
+            3.3782458849849433
+          ],
+          "reference": [
+            97.22222222222223,
+            78.34212730055522,
+            75.50439438772754
+          ],
+          "candidate": [
+            91.66666666666667,
+            76.56634054277345,
+            63.25440526028367
+          ],
+          "confidence_unique_paths": {
+            "reference": 35,
+            "candidate": 35
+          }
+        },
+        {
+          "label": 2,
+          "stimulus_class": "Cup",
+          "noise_percent": 74,
+          "human_mean": [
+            91.43253968253967,
+            80.26218948028875,
+            80.26218948028875
+          ],
+          "human_SEM": [
+            3.1461257980827657,
+            3.5439073348210046,
+            3.5439073348210046
+          ],
+          "reference": [
+            91.66666666666667,
+            78.58911374335499,
+            71.69824872327763
+          ],
+          "candidate": [
+            86.11111111111111,
+            76.43156424164057,
+            58.38159104348065
+          ],
+          "confidence_unique_paths": {
+            "reference": 33,
+            "candidate": 33
+          }
+        },
+        {
+          "label": 2,
+          "stimulus_class": "Cup",
+          "noise_percent": 80,
+          "human_mean": [
+            88.71031746031746,
+            77.83456882900467,
+            77.83456882900467
+          ],
+          "human_SEM": [
+            3.3210722254144396,
+            3.771806306381194,
+            3.771806306381194
+          ],
+          "reference": [
+            91.66666666666667,
+            78.15422380834771,
+            75.20558905086803
+          ],
+          "candidate": [
+            86.11111111111111,
+            75.32428591402191,
+            63.09525824068357
+          ],
+          "confidence_unique_paths": {
+            "reference": 31,
+            "candidate": 31
+          }
+        },
+        {
+          "label": 2,
+          "stimulus_class": "Cup",
+          "noise_percent": 86,
+          "human_mean": [
+            83.71825396825396,
+            76.41270955666035,
+            76.41270955666035
+          ],
+          "human_SEM": [
+            4.025144720876729,
+            3.872254654226576,
+            3.872254654226576
+          ],
+          "reference": [
+            91.66666666666667,
+            77.68091328123424,
+            71.62779530505682
+          ],
+          "candidate": [
+            83.33333333333333,
+            77.60690864250306,
+            62.50341680793655
+          ],
+          "confidence_unique_paths": {
+            "reference": 29,
+            "candidate": 29
+          }
+        },
+        {
+          "label": 2,
+          "stimulus_class": "Cup",
+          "noise_percent": 92,
+          "human_mean": [
+            67.12091503267973,
+            65.00461018730657,
+            65.00461018730657
+          ],
+          "human_SEM": [
+            4.3260539743826945,
+            4.29498280211841,
+            4.29498280211841
+          ],
+          "reference": [
+            91.66666666666667,
+            78.01713118710556,
+            68.99416051164856
+          ],
+          "candidate": [
+            91.66666666666667,
+            74.81525697994795,
+            49.19413663087656
+          ],
+          "confidence_unique_paths": {
+            "reference": 15,
+            "candidate": 15
+          }
+        },
+        {
+          "label": 3,
+          "stimulus_class": "Pear",
+          "noise_percent": 68,
+          "human_mean": [
+            90.69444444444444,
+            82.78922778885553,
+            82.78922778885553
+          ],
+          "human_SEM": [
+            1.108824401317208,
+            2.6333713138570864,
+            2.6333713138570864
+          ],
+          "reference": [
+            94.44444444444444,
+            79.19269348863119,
+            83.04575741280196
+          ],
+          "candidate": [
+            94.44444444444444,
+            78.11540349501288,
+            72.70332841506776
+          ],
+          "confidence_unique_paths": {
+            "reference": 34,
+            "candidate": 34
+          }
+        },
+        {
+          "label": 3,
+          "stimulus_class": "Pear",
+          "noise_percent": 74,
+          "human_mean": [
+            88.72619047619047,
+            81.86910886632312,
+            81.86910886632312
+          ],
+          "human_SEM": [
+            1.0240616574123975,
+            2.9065460376979066,
+            2.9065460376979066
+          ],
+          "reference": [
+            94.44444444444444,
+            78.85679543002352,
+            77.99876445238247
+          ],
+          "candidate": [
+            91.66666666666667,
+            77.39570135672709,
+            65.9167108627725
+          ],
+          "confidence_unique_paths": {
+            "reference": 35,
+            "candidate": 36
+          }
+        },
+        {
+          "label": 3,
+          "stimulus_class": "Pear",
+          "noise_percent": 80,
+          "human_mean": [
+            86.2063492063492,
+            80.50910599752999,
+            80.50910599752999
+          ],
+          "human_SEM": [
+            2.232110414690441,
+            3.401879169699766,
+            3.401879169699766
+          ],
+          "reference": [
+            94.44444444444444,
+            78.48748905531255,
+            75.76849642382669
+          ],
+          "candidate": [
+            91.66666666666667,
+            77.2178057697972,
+            61.824088981051005
+          ],
+          "confidence_unique_paths": {
+            "reference": 33,
+            "candidate": 33
+          }
+        },
+        {
+          "label": 3,
+          "stimulus_class": "Pear",
+          "noise_percent": 86,
+          "human_mean": [
+            81.66666666666667,
+            74.26722329917428,
+            74.26722329917428
+          ],
+          "human_SEM": [
+            3.2708164591993127,
+            4.271275125599198,
+            4.271275125599198
+          ],
+          "reference": [
+            91.66666666666667,
+            78.3307433990172,
+            77.94331606762084
+          ],
+          "candidate": [
+            86.11111111111111,
+            76.98046775649051,
+            70.15488442276823
+          ],
+          "confidence_unique_paths": {
+            "reference": 30,
+            "candidate": 30
+          }
+        },
+        {
+          "label": 3,
+          "stimulus_class": "Pear",
+          "noise_percent": 92,
+          "human_mean": [
+            62.12662337662338,
+            63.11846488442268,
+            63.11846488442268
+          ],
+          "human_SEM": [
+            4.655537312849751,
+            4.475490869070636,
+            4.475490869070636
+          ],
+          "reference": [
+            80.55555555555556,
+            78.79593676376233,
+            73.01681318352836
+          ],
+          "candidate": [
+            80.55555555555556,
+            76.53562676522071,
+            51.947518139375894
+          ],
+          "confidence_unique_paths": {
+            "reference": 14,
+            "candidate": 14
+          }
+        }
+      ],
+      "pooled": [
+        {
+          "noise_percent": 68,
+          "human_mean": [
+            93.42162698412699,
+            82.82261640141391,
+            82.82261640141391
+          ],
+          "human_SEM": [
+            1.5083462452552396,
+            3.068257675076193,
+            3.068257675076193
+          ],
+          "reference": [
+            95.83333333333334,
+            79.01390313390881,
+            81.04289022605838
+          ],
+          "candidate": [
+            93.05555555555556,
+            77.54526937508416,
+            69.49063959398937
+          ]
+        },
+        {
+          "noise_percent": 74,
+          "human_mean": [
+            90.91193977591037,
+            81.2906640484232,
+            81.2906640484232
+          ],
+          "human_SEM": [
+            1.8383155316259416,
+            3.2107838451229944,
+            3.2107838451229944
+          ],
+          "reference": [
+            93.75,
+            78.16989798031311,
+            76.79982779851514
+          ],
+          "candidate": [
+            90.97222222222223,
+            76.46577413900836,
+            62.507691574841544
+          ]
+        },
+        {
+          "noise_percent": 80,
+          "human_mean": [
+            88.1752769289534,
+            80.02949014220563,
+            80.02949014220563
+          ],
+          "human_SEM": [
+            2.479561986138205,
+            3.4491331488621335,
+            3.4491331488621335
+          ],
+          "reference": [
+            93.05555555555556,
+            78.26722156492927,
+            76.16757788919054
+          ],
+          "candidate": [
+            88.88888888888889,
+            76.63464766425167,
+            63.08728239394587
+          ]
+        },
+        {
+          "noise_percent": 86,
+          "human_mean": [
+            81.93423202614379,
+            76.55510085214505,
+            76.55510085214505
+          ],
+          "human_SEM": [
+            3.1092504454235033,
+            3.890836759565714,
+            3.890836759565714
+          ],
+          "reference": [
+            88.88888888888889,
+            77.99552949644934,
+            77.2337472258051
+          ],
+          "candidate": [
+            83.33333333333333,
+            77.01873817664772,
+            68.6326485995579
+          ]
+        },
+        {
+          "noise_percent": 92,
+          "human_mean": [
+            65.07185828877006,
+            63.702490137695804,
+            63.702490137695804
+          ],
+          "human_SEM": [
+            3.5048959537376225,
+            4.27294259510536,
+            4.27294259510536
+          ],
+          "reference": [
+            84.02777777777777,
+            77.62877701739876,
+            72.84954537007314
+          ],
+          "candidate": [
+            81.25,
+            76.27148078330929,
+            55.83060553349779
+          ]
+        }
+      ],
+      "metrics_order": [
+        "accuracy_percent",
+        "confidence_sigmoid_0_100",
+        "confidence_histogram_0_100"
+      ]
+    }
+  ],
+  "axis_limits": [
+    {
+      "panel": "3-choice pooled",
+      "metric": "Choice accuracy",
+      "Y_min": 35,
+      "Y_max": 80,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "3-choice pooled",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 35,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "3-choice pooled",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 35,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "4-choice pooled",
+      "metric": "Choice accuracy",
+      "Y_min": 55,
+      "Y_max": 100.0,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "4-choice pooled",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 55,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "4-choice pooled",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 50,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Choice accuracy",
+      "Y_min": 35,
+      "Y_max": 75,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 35,
+      "Y_max": 85,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 35,
+      "Y_max": 85,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Dog",
+      "metric": "Choice accuracy",
+      "Y_min": 25,
+      "Y_max": 85,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Dog",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 35,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Dog",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 35,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Horse",
+      "metric": "Choice accuracy",
+      "Y_min": 30,
+      "Y_max": 85,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Horse",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 35,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Horse",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 35,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Car",
+      "metric": "Choice accuracy",
+      "Y_min": 65,
+      "Y_max": 100.0,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Car",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 60,
+      "Y_max": 95,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Car",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 55,
+      "Y_max": 95,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Choice accuracy",
+      "Y_min": 45,
+      "Y_max": 100.0,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 45,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 45,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cup",
+      "metric": "Choice accuracy",
+      "Y_min": 55,
+      "Y_max": 100.0,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cup",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 55,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cup",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 45,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Pear",
+      "metric": "Choice accuracy",
+      "Y_min": 50,
+      "Y_max": 100.0,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Pear",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 55,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Pear",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 45,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Choice accuracy",
+      "Y_min": 35,
+      "Y_max": 75,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 35,
+      "Y_max": 85,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 35,
+      "Y_max": 85,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Dog",
+      "metric": "Choice accuracy",
+      "Y_min": 25,
+      "Y_max": 85,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Dog",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 35,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Dog",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 35,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Horse",
+      "metric": "Choice accuracy",
+      "Y_min": 30,
+      "Y_max": 85,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Horse",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 35,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Horse",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 35,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Car",
+      "metric": "Choice accuracy",
+      "Y_min": 65,
+      "Y_max": 100.0,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Car",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 60,
+      "Y_max": 95,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Car",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 55,
+      "Y_max": 95,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Choice accuracy",
+      "Y_min": 45,
+      "Y_max": 100.0,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 45,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cow",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 45,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cup",
+      "metric": "Choice accuracy",
+      "Y_min": 55,
+      "Y_max": 100.0,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cup",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 55,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Cup",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 45,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Pear",
+      "metric": "Choice accuracy",
+      "Y_min": 50,
+      "Y_max": 100.0,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Pear",
+      "metric": "Confidence | fixed sigmoid",
+      "Y_min": 55,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    },
+    {
+      "panel": "Pear",
+      "metric": "Confidence | fixed histogram",
+      "Y_min": 45,
+      "Y_max": 90,
+      "all_curves_and_human_SEM_included": true
+    }
+  ],
+  "per_person_human_arrays_saved": false,
+  "all_families_shown_without_selection": true
+}
