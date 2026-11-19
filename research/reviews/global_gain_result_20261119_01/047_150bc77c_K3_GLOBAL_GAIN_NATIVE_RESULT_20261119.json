@@ -1,0 +1,112 @@
+{
+  "schema": "K3_global_sensory_gain_native_result_v1",
+  "recorded_at": "2026-11-19T02:46:32.539929+00:00",
+  "ref": "yasharkhiabanian/t11-globalgain-0ae1e35a2d17",
+  "version": 1,
+  "status": "COMPLETE_independently_reviewed_negative",
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_global_gain_independent_review_01\\report.json",
+    "sha256": "504337f6fe19165998553d36ec95716811ddb3293102d089fef669bbd5414c7b",
+    "bytes": 9018
+  },
+  "localization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_global_gain_change_localization_01\\report.json",
+    "sha256": "b3b3c57242de81cb3d30419f327d6138ff0e49e0de00c2f29becf0906737bf56",
+    "bytes": 13866
+  },
+  "confirmation_route": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\current_R1_routing_01\\K3_route_01.json",
+    "sha256": "19be2b47c1d48bc40646400a9a282e03e551c739327c9e25afd3d4602e8f98aa",
+    "bytes": 2668
+  },
+  "figures": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_global_gain_figures_01\\report.json",
+    "sha256": "26893fd59d60b096dc08f869945c5a53d652c17e4e00d06fca308a7af8f6d430",
+    "bytes": 2949
+  },
+  "reference": {
+    "J": 1.205693777724774,
+    "metrics": {
+      "accuracy_mae": 0.09818927368927369,
+      "DT_mean_mae_s": 0.042872566283758955,
+      "choice_jsd": 0.03358385987532895,
+      "max_response_bias": 0.05051659451659453,
+      "tie_fraction": 0.014814814814814815,
+      "timeout_fraction": 0.007407407407407408
+    }
+  },
+  "candidate": {
+    "J": 1.7266211999897383,
+    "metrics": {
+      "accuracy_mae": 0.1406125541125541,
+      "DT_mean_mae_s": 0.051644720479028086,
+      "choice_jsd": 0.042898700068111105,
+      "max_response_bias": 0.10422029822029821,
+      "tie_fraction": 0.005555555555555556,
+      "timeout_fraction": 0.012962962962962963
+    }
+  },
+  "reduction_J_percent": -43.20561587768908,
+  "cost_ancestry": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_global_gain_result_cost_ancestry_01.json",
+    "sha256": "860b30ec337687c76cc6ea2e6ebac2bf39b3b5d897db8999d5f32413fed5d62a",
+    "bytes": 1199
+  },
+  "cost_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_global_gain_finalizer_01\\native_review_01\\cost_ledger.json",
+    "sha256": "194a716e5a896f01ffc5c4d64eaaaee9dc88207979c3111f7ebecfbc2334d311",
+    "bytes": 1812
+  },
+  "native_device_seconds": 2524.409318930001,
+  "billed_wall_seconds": null,
+  "images_per_arm": 540,
+  "DATA_paths": 1080,
+  "actual_repeats": [
+    0
+  ],
+  "all_files_preserved": 370,
+  "inventory_bytes": 29027941,
+  "reference_array_comparisons": 351,
+  "changed_outcomes": 174,
+  "image_human_agreement_changes": {
+    "improved": 92,
+    "worse": 73,
+    "unchanged": 9,
+    "note": "Descriptive image-matched response-pool agreement only; undefined native responses receive no agreement credit, no response is imputed."
+  },
+  "within_image_unique_response_latency_shift": {
+    "images": 522,
+    "mean_s": 0.037672030651341,
+    "minimum_s": 0.021000000000000005,
+    "maximum_s": 0.15710000000000002,
+    "median_s": 0.031200000000000006,
+    "slower_images": 522,
+    "faster_images": 0
+  },
+  "signed_class_response_bias": {
+    "reference": [
+      0.03258080808080809,
+      -0.004286435786435784,
+      -0.05051659451659453
+    ],
+    "candidate": [
+      0.0122104377104377,
+      0.07349134199134201,
+      -0.10422029822029821
+    ]
+  },
+  "failed_point_guards": [
+    "accuracy_mae",
+    "choice_jsd",
+    "max_response_bias",
+    "timeout_fraction"
+  ],
+  "R3_promotion": false,
+  "interpretation": "Global DATA gain0.5 delays all522 common unique decisions but worsens cellwise accuracy/JSD/bias/timeouts. This is a lower-dose intervention, not mean-preserving variance. Do not infer all temporal/connection models fail or repeat unchanged gain0.5.",
+  "next_scope": "Select one limited shared connection-direction/causal-timing hypothesis only after exact archived-scope and bottleneck review; no blind scalar grid.",
+  "archive": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\reviews\\global_gain_result_20261119_01",
+  "human_image_witnesses_remain_local": true,
+  "accepted": false,
+  "final_identity_locked": false,
+  "goal_achieved": false
+}

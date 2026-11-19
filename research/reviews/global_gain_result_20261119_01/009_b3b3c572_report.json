@@ -1,0 +1,550 @@
+{
+  "schema": "actual_K3_global_gain_R1_change_localization_v1",
+  "status": "completed",
+  "created_at": "2026-11-19T02:39:15.556751+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_global_gain_01\\change_localization_registration_01.json",
+    "sha256": "9a9498aa17da7aeb38f5e11cc071514437ec6a813363fb2f1e59a156aa5b9645",
+    "bytes": 3868
+  },
+  "independent_native_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_global_gain_independent_review_01\\report.json",
+    "sha256": "504337f6fe19165998553d36ec95716811ddb3293102d089fef669bbd5414c7b",
+    "bytes": 9018
+  },
+  "coverage": {
+    "images": 540,
+    "paths": 1080,
+    "human_rows": 10785,
+    "people": 20,
+    "cells": 15
+  },
+  "changed_outcomes": 174,
+  "transitions": [
+    {
+      "before": "0",
+      "after": "1",
+      "count": 40
+    },
+    {
+      "before": "0",
+      "after": "2",
+      "count": 16
+    },
+    {
+      "before": "0",
+      "after": "tie",
+      "count": 2
+    },
+    {
+      "before": "1",
+      "after": "0",
+      "count": 16
+    },
+    {
+      "before": "1",
+      "after": "2",
+      "count": 21
+    },
+    {
+      "before": "1",
+      "after": "timeout",
+      "count": 1
+    },
+    {
+      "before": "2",
+      "after": "0",
+      "count": 30
+    },
+    {
+      "before": "2",
+      "after": "1",
+      "count": 37
+    },
+    {
+      "before": "2",
+      "after": "tie",
+      "count": 1
+    },
+    {
+      "before": "2",
+      "after": "timeout",
+      "count": 2
+    },
+    {
+      "before": "tie",
+      "after": "0",
+      "count": 1
+    },
+    {
+      "before": "tie",
+      "after": "1",
+      "count": 3
+    },
+    {
+      "before": "tie",
+      "after": "2",
+      "count": 4
+    }
+  ],
+  "human_image_agreement": {
+    "improved": 92,
+    "worse": 73,
+    "unchanged": 9,
+    "note": "Descriptive image-matched response-pool agreement only; undefined native responses receive no agreement credit, no response is imputed."
+  },
+  "signed_class_response_bias": {
+    "reference": [
+      0.03258080808080809,
+      -0.004286435786435784,
+      -0.05051659451659453
+    ],
+    "candidate": [
+      0.0122104377104377,
+      0.07349134199134201,
+      -0.10422029822029821
+    ]
+  },
+  "centered_negative_marginal_bias_not_a_cost_descent_direction": [
+    -0.018383277216610535,
+    -0.07966418149751485,
+    0.09804745871412537
+  ],
+  "descent_direction_is_not_native_gradient_or_optimized_weight": true,
+  "no_new_strength_or_parameter_selected": true,
+  "new_ties": 3,
+  "new_timeouts": 3,
+  "new_timeouts_by_true_class": {
+    "1": 1,
+    "2": 2
+  },
+  "unique_in_both_latency_shift": {
+    "images": 522,
+    "mean_s": 0.037672030651341,
+    "minimum_s": 0.021000000000000005,
+    "maximum_s": 0.15710000000000002,
+    "median_s": 0.031200000000000006,
+    "slower_images": 522,
+    "faster_images": 0
+  },
+  "cell_contributions": [
+    {
+      "label": 0,
+      "noise": 0.68,
+      "human_choice": [
+        0.6263888888888889,
+        0.18888888888888888,
+        0.18472222222222223
+      ],
+      "native_choice": {
+        "reference": [
+          0.6111111111111112,
+          0.2222222222222222,
+          0.16666666666666666
+        ],
+        "candidate": [
+          0.6666666666666666,
+          0.25,
+          0.08333333333333333
+        ]
+      },
+      "old_accuracy_error": 0.015277777777777724,
+      "new_accuracy_error": 0.040277777777777746,
+      "contribution_delta": 0.001666666666666668,
+      "changed_outcomes": 11,
+      "new_ties": 0,
+      "new_timeouts": 0
+    },
+    {
+      "label": 1,
+      "noise": 0.68,
+      "human_choice": [
+        0.13499999999999998,
+        0.7341666666666666,
+        0.13083333333333333
+      ],
+      "native_choice": {
+        "reference": [
+          0.16666666666666666,
+          0.6388888888888888,
+          0.19444444444444445
+        ],
+        "candidate": [
+          0.08333333333333333,
+          0.7222222222222222,
+          0.19444444444444445
+        ]
+      },
+      "old_accuracy_error": 0.0952777777777778,
+      "new_accuracy_error": 0.011944444444444424,
+      "contribution_delta": -0.005555555555555558,
+      "changed_outcomes": 10,
+      "new_ties": 0,
+      "new_timeouts": 0
+    },
+    {
+      "label": 2,
+      "noise": 0.68,
+      "human_choice": [
+        0.1432936507936508,
+        0.1265079365079365,
+        0.7301984126984127
+      ],
+      "native_choice": {
+        "reference": [
+          0.25,
+          0.3055555555555556,
+          0.3888888888888889
+        ],
+        "candidate": [
+          0.3055555555555556,
+          0.3055555555555556,
+          0.3888888888888889
+        ]
+      },
+      "old_accuracy_error": 0.3413095238095238,
+      "new_accuracy_error": 0.3413095238095238,
+      "contribution_delta": 0.0,
+      "changed_outcomes": 11,
+      "new_ties": 0,
+      "new_timeouts": 0
+    },
+    {
+      "label": 0,
+      "noise": 0.74,
+      "human_choice": [
+        0.5776190476190476,
+        0.20837301587301588,
+        0.2140079365079365
+      ],
+      "native_choice": {
+        "reference": [
+          0.5277777777777778,
+          0.25,
+          0.2222222222222222
+        ],
+        "candidate": [
+          0.4444444444444444,
+          0.3611111111111111,
+          0.16666666666666666
+        ]
+      },
+      "old_accuracy_error": 0.0498412698412698,
+      "new_accuracy_error": 0.13317460317460317,
+      "contribution_delta": 0.005555555555555558,
+      "changed_outcomes": 10,
+      "new_ties": 1,
+      "new_timeouts": 0
+    },
+    {
+      "label": 1,
+      "noise": 0.74,
+      "human_choice": [
+        0.13071428571428573,
+        0.7246825396825397,
+        0.1446031746031746
+      ],
+      "native_choice": {
+        "reference": [
+          0.1388888888888889,
+          0.6666666666666666,
+          0.19444444444444445
+        ],
+        "candidate": [
+          0.05555555555555555,
+          0.8055555555555556,
+          0.1388888888888889
+        ]
+      },
+      "old_accuracy_error": 0.058015873015873076,
+      "new_accuracy_error": 0.08087301587301587,
+      "contribution_delta": 0.00152380952380952,
+      "changed_outcomes": 9,
+      "new_ties": 0,
+      "new_timeouts": 0
+    },
+    {
+      "label": 2,
+      "noise": 0.74,
+      "human_choice": [
+        0.1472222222222222,
+        0.175,
+        0.6777777777777778
+      ],
+      "native_choice": {
+        "reference": [
+          0.25,
+          0.3055555555555556,
+          0.3888888888888889
+        ],
+        "candidate": [
+          0.16666666666666666,
+          0.3611111111111111,
+          0.4444444444444444
+        ]
+      },
+      "old_accuracy_error": 0.2888888888888889,
+      "new_accuracy_error": 0.2333333333333334,
+      "contribution_delta": -0.0037037037037037017,
+      "changed_outcomes": 19,
+      "new_ties": 1,
+      "new_timeouts": 0
+    },
+    {
+      "label": 0,
+      "noise": 0.8,
+      "human_choice": [
+        0.5097222222222222,
+        0.225,
+        0.2652777777777778
+      ],
+      "native_choice": {
+        "reference": [
+          0.5277777777777778,
+          0.2777777777777778,
+          0.19444444444444445
+        ],
+        "candidate": [
+          0.6388888888888888,
+          0.3055555555555556,
+          0.05555555555555555
+        ]
+      },
+      "old_accuracy_error": 0.018055555555555602,
+      "new_accuracy_error": 0.12916666666666665,
+      "contribution_delta": 0.007407407407407403,
+      "changed_outcomes": 13,
+      "new_ties": 0,
+      "new_timeouts": 0
+    },
+    {
+      "label": 1,
+      "noise": 0.8,
+      "human_choice": [
+        0.18817460317460316,
+        0.6043650793650793,
+        0.20746031746031743
+      ],
+      "native_choice": {
+        "reference": [
+          0.3611111111111111,
+          0.5,
+          0.1111111111111111
+        ],
+        "candidate": [
+          0.16666666666666666,
+          0.7222222222222222,
+          0.08333333333333333
+        ]
+      },
+      "old_accuracy_error": 0.10436507936507933,
+      "new_accuracy_error": 0.11785714285714288,
+      "contribution_delta": 0.0008994708994709037,
+      "changed_outcomes": 14,
+      "new_ties": 1,
+      "new_timeouts": 0
+    },
+    {
+      "label": 2,
+      "noise": 0.8,
+      "human_choice": [
+        0.18194444444444444,
+        0.15555555555555556,
+        0.6625
+      ],
+      "native_choice": {
+        "reference": [
+          0.4166666666666667,
+          0.2222222222222222,
+          0.3611111111111111
+        ],
+        "candidate": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      },
+      "old_accuracy_error": 0.3013888888888889,
+      "new_accuracy_error": 0.32916666666666666,
+      "contribution_delta": 0.0018518518518518526,
+      "changed_outcomes": 17,
+      "new_ties": 0,
+      "new_timeouts": 0
+    },
+    {
+      "label": 0,
+      "noise": 0.86,
+      "human_choice": [
+        0.4791666666666667,
+        0.24861111111111112,
+        0.27222222222222225
+      ],
+      "native_choice": {
+        "reference": [
+          0.5277777777777778,
+          0.1388888888888889,
+          0.3055555555555556
+        ],
+        "candidate": [
+          0.5,
+          0.3055555555555556,
+          0.19444444444444445
+        ]
+      },
+      "old_accuracy_error": 0.048611111111111105,
+      "new_accuracy_error": 0.020833333333333315,
+      "contribution_delta": -0.0018518518518518526,
+      "changed_outcomes": 13,
+      "new_ties": 0,
+      "new_timeouts": 0
+    },
+    {
+      "label": 1,
+      "noise": 0.86,
+      "human_choice": [
+        0.23777777777777778,
+        0.4907539682539682,
+        0.27146825396825397
+      ],
+      "native_choice": {
+        "reference": [
+          0.2777777777777778,
+          0.5,
+          0.2222222222222222
+        ],
+        "candidate": [
+          0.16666666666666666,
+          0.6944444444444444,
+          0.1388888888888889
+        ]
+      },
+      "old_accuracy_error": 0.00924603174603178,
+      "new_accuracy_error": 0.2036904761904762,
+      "contribution_delta": 0.01296296296296296,
+      "changed_outcomes": 8,
+      "new_ties": 0,
+      "new_timeouts": 0
+    },
+    {
+      "label": 2,
+      "noise": 0.86,
+      "human_choice": [
+        0.20416666666666666,
+        0.20277777777777778,
+        0.5930555555555556
+      ],
+      "native_choice": {
+        "reference": [
+          0.19444444444444445,
+          0.16666666666666666,
+          0.6388888888888888
+        ],
+        "candidate": [
+          0.19444444444444445,
+          0.2777777777777778,
+          0.5277777777777778
+        ]
+      },
+      "old_accuracy_error": 0.04583333333333328,
+      "new_accuracy_error": 0.06527777777777777,
+      "contribution_delta": 0.001296296296296299,
+      "changed_outcomes": 9,
+      "new_ties": 0,
+      "new_timeouts": 0
+    },
+    {
+      "label": 0,
+      "noise": 0.92,
+      "human_choice": [
+        0.4182720057720058,
+        0.2929076479076479,
+        0.2888203463203463
+      ],
+      "native_choice": {
+        "reference": [
+          0.4444444444444444,
+          0.1111111111111111,
+          0.4444444444444444
+        ],
+        "candidate": [
+          0.6388888888888888,
+          0.08333333333333333,
+          0.2777777777777778
+        ]
+      },
+      "old_accuracy_error": 0.026172438672438625,
+      "new_accuracy_error": 0.22061688311688304,
+      "contribution_delta": 0.01296296296296296,
+      "changed_outcomes": 11,
+      "new_ties": 0,
+      "new_timeouts": 0
+    },
+    {
+      "label": 1,
+      "noise": 0.92,
+      "human_choice": [
+        0.3113888888888889,
+        0.37662698412698414,
+        0.311984126984127
+      ],
+      "native_choice": {
+        "reference": [
+          0.19444444444444445,
+          0.3888888888888889,
+          0.3055555555555556
+        ],
+        "candidate": [
+          0.2222222222222222,
+          0.4444444444444444,
+          0.25
+        ]
+      },
+      "old_accuracy_error": 0.012261904761904752,
+      "new_accuracy_error": 0.06781746031746028,
+      "contribution_delta": 0.0037037037037037017,
+      "changed_outcomes": 8,
+      "new_ties": 0,
+      "new_timeouts": 1
+    },
+    {
+      "label": 2,
+      "noise": 0.92,
+      "human_choice": [
+        0.24821428571428572,
+        0.2545238095238095,
+        0.49726190476190474
+      ],
+      "native_choice": {
+        "reference": [
+          0.1388888888888889,
+          0.25,
+          0.5555555555555556
+        ],
+        "candidate": [
+          0.1388888888888889,
+          0.1388888888888889,
+          0.6111111111111112
+        ]
+      },
+      "old_accuracy_error": 0.05829365079365084,
+      "new_accuracy_error": 0.11384920634920642,
+      "contribution_delta": 0.003703703703703705,
+      "changed_outcomes": 11,
+      "new_ties": 0,
+      "new_timeouts": 2
+    }
+  ],
+  "accuracy_error_delta_verified": 0.04242328042328042,
+  "interpretation": "Only the global DATA gain changed from1 to0.5 at identical half-head, relative class strengths and tauE24. Lower sensory dose is not a mean-preserving variance control. Use measured within-image latency/response changes to localize this negative test; one R1 intervention is not a causal optimizer gradient or a conclusion about all timing or connection models.",
+  "no_API": true,
+  "no_new_fits": true,
+  "no_new_native_run": true,
+  "accepted": false,
+  "process_CPU_seconds": 0.234375,
+  "wall_seconds": 0.23399999999674037,
+  "private_changed_images": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_global_gain_change_localization_01\\private_changed_images.json",
+    "sha256": "9a82371be4120b742ac29ab46da23b23b01a17715cbae16b9f6e932c8d9f8508",
+    "bytes": 36951
+  }
+}

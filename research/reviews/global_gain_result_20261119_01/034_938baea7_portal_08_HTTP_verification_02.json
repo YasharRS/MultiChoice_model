@@ -1,0 +1,150 @@
+{
+  "schema": "local_reviewed_portal08_HTTP_verification_v1",
+  "status": "passed",
+  "pid": 13784,
+  "session": 33911,
+  "old_pid": 16420,
+  "old_process_confirmed_stopped": true,
+  "Kaggle_observers_untouched": true,
+  "checks": [
+    {
+      "path": "/?view=live",
+      "status": 200,
+      "bytes": 97582
+    },
+    {
+      "path": "/k3_global_gain_review.html",
+      "status": 200,
+      "bytes": 2074
+    },
+    {
+      "path": "/k3_global_gain_r1_pooled.svg",
+      "status": 200,
+      "bytes": 106029
+    },
+    {
+      "path": "/k3_global_gain_r1_by_class.svg",
+      "status": 200,
+      "bytes": 182185
+    }
+  ],
+  "rows": [
+    {
+      "id": "t11-globalgain-0ae1e35a2d17",
+      "ref": "yasharkhiabanian/t11-globalgain-0ae1e35a2d17",
+      "version": 1,
+      "status": "COMPLETE",
+      "checked_at": "2026-11-19T02:30:46.672077+00:00",
+      "source": "Retained official exact-v1 observation; refreshed by the unique backup controller",
+      "latest_only": false,
+      "url": "https://www.kaggle.com/code/yasharkhiabanian/t11-globalgain-0ae1e35a2d17",
+      "phase": "native_measurement",
+      "stage": "بررسی کامل؛ کاهش شدت ورودی، هزینه را۴۳٫۲٪ بیشتر کرد؛ پذیرفته نشد.",
+      "batches": {
+        "done": 54,
+        "total": 54,
+        "percent": 100.0,
+        "source": "independent_full_native_R1_review"
+      },
+      "gpu": {
+        "measured_at": "2026-11-19T02:25:33.631644+00:00",
+        "devices": [
+          {
+            "index": 0,
+            "name": "Tesla T4",
+            "utilization_percent": 90,
+            "memory_used_bytes": 495976448,
+            "memory_total_bytes": null
+          },
+          {
+            "index": 1,
+            "name": "Tesla T4",
+            "utilization_percent": 90,
+            "memory_used_bytes": 495976448,
+            "memory_total_bytes": null
+          }
+        ],
+        "age_seconds": 1128.4805989265442,
+        "fresh": false
+      },
+      "artifacts": {
+        "verified_files": 370,
+        "bytes": 29027941,
+        "available_files": 370,
+        "backup_complete": true
+      },
+      "logs": [],
+      "error": "",
+      "cli": null,
+      "scientific_review": {
+        "review": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_global_gain_independent_review_01\\report.json",
+          "sha256": "504337f6fe19165998553d36ec95716811ddb3293102d089fef669bbd5414c7b",
+          "bytes": 9018
+        },
+        "accepted": false,
+        "actual_R1_only": true,
+        "J_reduction_percent": -43.20561587768908,
+        "failed_guards": [
+          "accuracy_mae",
+          "choice_jsd",
+          "max_response_bias",
+          "timeout_fraction"
+        ],
+        "figures": "/k3_global_gain_review.html"
+      }
+    },
+    {
+      "id": "w0-sensory-varfix-fe47294e7cb8",
+      "ref": "yasharkhiabanian/w0-sensory-varfix-fe47294e7cb8",
+      "version": 1,
+      "status": "RUNNING",
+      "checked_at": "2026-11-19T02:43:06.066623+00:00",
+      "source": "Retained official exact-v1 observation; refreshed by the unique backup controller",
+      "latest_only": false,
+      "url": "https://www.kaggle.com/code/yasharkhiabanian/w0-sensory-varfix-fe47294e7cb8",
+      "phase": "native_measurement",
+      "stage": "شبیه‌سازی تصاویر؛ 46/72 دسته",
+      "batches": {
+        "done": 46,
+        "total": 72,
+        "percent": 63.888888888888886,
+        "source": "retained_exact_worker_log",
+        "cached_data_batches": 0,
+        "fresh_data_batches_done": 46
+      },
+      "gpu": {
+        "measured_at": "2026-11-19T02:42:54.465055+00:00",
+        "devices": [
+          {
+            "index": 0,
+            "name": "Tesla T4",
+            "utilization_percent": 91,
+            "memory_used_bytes": 514850816,
+            "memory_total_bytes": null
+          },
+          {
+            "index": 1,
+            "name": "Tesla T4",
+            "utilization_percent": 91,
+            "memory_used_bytes": 514850816,
+            "memory_total_bytes": null
+          }
+        ],
+        "age_seconds": 87.64718794822693,
+        "fresh": true
+      },
+      "artifacts": {
+        "verified_files": 0,
+        "bytes": 0,
+        "available_files": 0,
+        "backup_complete": false
+      },
+      "logs": [],
+      "error": "",
+      "cli": null
+    }
+  ],
+  "extra_Kaggle_calls": 0,
+  "previous_console_failure": "UTF8 result was received successfully but initial cp1252 stdout could not print the Persian stage; HTTP/server source unchanged."
+}
