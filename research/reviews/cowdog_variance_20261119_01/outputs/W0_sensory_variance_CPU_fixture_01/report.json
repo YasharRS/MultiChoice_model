@@ -1,0 +1,722 @@
+{
+  "schema": "sized_wang_kinetic_cpu_cuda_v1",
+  "config": {
+    "n_choices": 4,
+    "batch_size": 2,
+    "dt_ms": 0.1,
+    "duration_ms": 12.0,
+    "stim_on_ms": 1.0,
+    "stim_off_ms": 10.0,
+    "seed": 1729,
+    "total_neurons": 4000,
+    "n_e": 3200,
+    "n_i": 800,
+    "pool_size": 480,
+    "n_nonselective": 1280,
+    "w_plus": 1.6,
+    "w_minus": 0.8941176470588235,
+    "recurrent_delay_ms": 0.5,
+    "external_delay_ms": 0.0,
+    "method": "euler",
+    "precision": "float64",
+    "refractory_voltage": "integrates as in supplied script"
+  },
+  "full_neurons_per_replica": 4000,
+  "selective_neurons_per_choice": 480,
+  "batch_size": 2,
+  "source_sha256": {
+    "config.py": "1ec5050f70f25ae3e0aa340e9e3c4baa01323115165216c6458bbed2602ec9b3",
+    "model.py": "bcd032d457c26a211efb4eb558f4dd8794180cbd903ee4a78b9b0d5321d8520e",
+    "inputs.py": "6823d21b8f42ebc6fc4236f1eddb887ca87eb82f5ba54303f21f5c95f5382576",
+    "validation.py": "60af287bccb367d9010b8e33ff46c94b9fb306c4ab51994594d41fa619720551",
+    "tunable.py": "5b672c5ebf8f51f33b3ee0db40a859c8523aa6a685db3238e6a5e2ede896d8c3",
+    "extended.py": "0a4db66857fb362746af7d808ae686c2d4eac52ca854c6d244b6689cc55b5128",
+    "extended_validation.py": "302badc2c10000b3127a10cc1556b59a76e7543d445b7c0d1a8dfaddb389b761",
+    "nmda_charge.py": "9cb83fd57cafc6571084eccce38a71f99b8908edd208ac497bf7dda66a1ab319",
+    "nmda_conductance_graph.py": "a0627dbfe7bd1120924794c2065370e9f54f1337478fa090a2b4e6e4a9fb8800",
+    "synaptic_precision.py": "d7dccb78cefa5ce4e53c8e7a0fcaf3120c07bbe05dd36f0c8fe9a367da9e770e",
+    "synaptic_precision_graph.py": "458a2270b380f8f6eb85335b748cdafab87a3fd7f4f6de75f7b6f384604f7874",
+    "synaptic_precision_validation.py": "cc9e3d19f6135d087b0903c94ac0fdb951ee397f2fa7e0f61041faef98b68e3e",
+    "standalone_arguments.py": "723084895f16dd5cc3717a5776cdc40d116311c7a156b70a9055ca97feadc332",
+    "standalone_argument_readback.py": "1ae75e79c963183fc366a3d6f2c30084db8c875f0851aadf6957e689f5069363",
+    "sized_kinetic_validation.py": "a02be29fe233447a85ac24af63d5f2948135ad86de94847c729c11ebef0e3f03"
+  },
+  "cases": {
+    "default": {
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "cpu": {
+        "passed": true,
+        "recurrent_source_totals": {
+          "ae": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "ai": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "nme": {
+            "expected": 10.56,
+            "actual": 10.56,
+            "passed": true
+          },
+          "nmi": {
+            "expected": 10.4,
+            "actual": 10.4,
+            "passed": true
+          },
+          "gie": {
+            "expected": 20.8,
+            "actual": 20.8,
+            "passed": true
+          },
+          "gii": {
+            "expected": 20.0,
+            "actual": 20.0,
+            "passed": true
+          }
+        },
+        "refractory": {
+          "e": {
+            "spikes": 20,
+            "minimum_interval_ms": 1.9999999999999991,
+            "passed": true
+          },
+          "i": {
+            "spikes": 23,
+            "minimum_interval_ms": 1.0,
+            "passed": true
+          }
+        },
+        "nonzero_spikes_and_currents": true
+      }
+    },
+    "mixed_ab": {
+      "parameters": [
+        {
+          "w_plus": 1.45,
+          "inhibition_scale": 0.85,
+          "tau_nmda_ms": 85.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 0.9,
+          "inhibitory_tau_ms": 8.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.9205882352941177,
+          "effective_w_plus": 1.45,
+          "effective_w_minus": 0.9205882352941177
+        },
+        {
+          "w_plus": 1.8,
+          "inhibition_scale": 1.15,
+          "tau_nmda_ms": 115.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 22.0,
+          "nmda_conductance_scale": 1.1,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.5,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8588235294117648,
+          "effective_w_plus": 1.8,
+          "effective_w_minus": 0.8588235294117648
+        }
+      ],
+      "cpu": {
+        "passed": true,
+        "recurrent_source_totals": {
+          "ae": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "ai": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "nme": {
+            "expected": 10.56,
+            "actual": 10.56,
+            "passed": true
+          },
+          "nmi": {
+            "expected": 10.4,
+            "actual": 10.4,
+            "passed": true
+          },
+          "gie": {
+            "expected": 20.8,
+            "actual": 20.8,
+            "passed": true
+          },
+          "gii": {
+            "expected": 20.0,
+            "actual": 20.0,
+            "passed": true
+          }
+        },
+        "refractory": {
+          "e": {
+            "spikes": 20,
+            "minimum_interval_ms": 1.9999999999999991,
+            "passed": true
+          },
+          "i": {
+            "spikes": 61,
+            "minimum_interval_ms": 0.9999999999999982,
+            "passed": true
+          }
+        },
+        "nonzero_spikes_and_currents": true
+      },
+      "isolated_slot_0": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 0.0,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 0.0,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      },
+      "isolated_slot_1": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 0.0,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 0.0,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      }
+    },
+    "mixed_ba": {
+      "parameters": [
+        {
+          "w_plus": 1.8,
+          "inhibition_scale": 1.15,
+          "tau_nmda_ms": 115.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 22.0,
+          "nmda_conductance_scale": 1.1,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.5,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8588235294117648,
+          "effective_w_plus": 1.8,
+          "effective_w_minus": 0.8588235294117648
+        },
+        {
+          "w_plus": 1.45,
+          "inhibition_scale": 0.85,
+          "tau_nmda_ms": 85.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 0.9,
+          "inhibitory_tau_ms": 8.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.9205882352941177,
+          "effective_w_plus": 1.45,
+          "effective_w_minus": 0.9205882352941177
+        }
+      ],
+      "cpu": {
+        "passed": true,
+        "recurrent_source_totals": {
+          "ae": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "ai": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "nme": {
+            "expected": 10.56,
+            "actual": 10.56,
+            "passed": true
+          },
+          "nmi": {
+            "expected": 10.4,
+            "actual": 10.4,
+            "passed": true
+          },
+          "gie": {
+            "expected": 20.8,
+            "actual": 20.8,
+            "passed": true
+          },
+          "gii": {
+            "expected": 20.0,
+            "actual": 20.0,
+            "passed": true
+          }
+        },
+        "refractory": {
+          "e": {
+            "spikes": 20,
+            "minimum_interval_ms": 2.0,
+            "passed": true
+          },
+          "i": {
+            "spikes": 58,
+            "minimum_interval_ms": 0.9999999999999982,
+            "passed": true
+          }
+        },
+        "nonzero_spikes_and_currents": true
+      }
+    },
+    "variance_ab": {
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 115.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 0.8705756446119527,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 115.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 0.8705756446119527,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "cpu": {
+        "passed": true,
+        "recurrent_source_totals": {
+          "ae": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "ai": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "nme": {
+            "expected": 10.56,
+            "actual": 10.56,
+            "passed": true
+          },
+          "nmi": {
+            "expected": 10.4,
+            "actual": 10.4,
+            "passed": true
+          },
+          "gie": {
+            "expected": 20.8,
+            "actual": 20.8,
+            "passed": true
+          },
+          "gii": {
+            "expected": 20.0,
+            "actual": 20.0,
+            "passed": true
+          }
+        },
+        "refractory": {
+          "e": {
+            "spikes": 20,
+            "minimum_interval_ms": 1.9999999999999991,
+            "passed": true
+          },
+          "i": {
+            "spikes": 23,
+            "minimum_interval_ms": 1.0,
+            "passed": true
+          }
+        },
+        "nonzero_spikes_and_currents": true
+      },
+      "isolated_slot_0": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 0.0,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 0.0,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      },
+      "isolated_slot_1": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 0.0,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 0.0,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      }
+    },
+    "variance_ba": {
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 115.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 0.8705756446119527,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 115.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 0.8705756446119527,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "cpu": {
+        "passed": true,
+        "recurrent_source_totals": {
+          "ae": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "ai": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "nme": {
+            "expected": 10.56,
+            "actual": 10.56,
+            "passed": true
+          },
+          "nmi": {
+            "expected": 10.4,
+            "actual": 10.4,
+            "passed": true
+          },
+          "gie": {
+            "expected": 20.8,
+            "actual": 20.8,
+            "passed": true
+          },
+          "gii": {
+            "expected": 20.0,
+            "actual": 20.0,
+            "passed": true
+          }
+        },
+        "refractory": {
+          "e": {
+            "spikes": 20,
+            "minimum_interval_ms": 2.0,
+            "passed": true
+          },
+          "i": {
+            "spikes": 23,
+            "minimum_interval_ms": 1.0,
+            "passed": true
+          }
+        },
+        "nonzero_spikes_and_currents": true
+      },
+      "isolated_slot_0": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 0.0,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 0.0,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      },
+      "isolated_slot_1": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 0.0,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 0.0,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      }
+    },
+    "variance_pair": {
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 115.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 0.8705756446119527,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 115.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 0.8705756446119527,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "cpu": {
+        "passed": true,
+        "recurrent_source_totals": {
+          "ae": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "ai": {
+            "expected": 3.2,
+            "actual": 3.2,
+            "passed": true
+          },
+          "nme": {
+            "expected": 10.56,
+            "actual": 10.56,
+            "passed": true
+          },
+          "nmi": {
+            "expected": 10.4,
+            "actual": 10.4,
+            "passed": true
+          },
+          "gie": {
+            "expected": 20.8,
+            "actual": 20.8,
+            "passed": true
+          },
+          "gii": {
+            "expected": 20.0,
+            "actual": 20.0,
+            "passed": true
+          }
+        },
+        "refractory": {
+          "e": {
+            "spikes": 20,
+            "minimum_interval_ms": 2.0,
+            "passed": true
+          },
+          "i": {
+            "spikes": 23,
+            "minimum_interval_ms": 1.0,
+            "passed": true
+          }
+        },
+        "nonzero_spikes_and_currents": true
+      },
+      "isolated_slot_0": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 0.0,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 0.0,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      },
+      "isolated_slot_1": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 0.0,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 0.0,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      }
+    }
+  },
+  "passed": true,
+  "cpu_cuda_validated": false,
+  "wall_seconds": 16.219000000011874,
+  "artifacts": {
+    "cpu_default.npz": "f9defa401474bafb7d77cab2fbb42d1cc4c999d364ace8f44180abfe8e5df900",
+    "cpu_mixed_ab.npz": "a0ea8132a1448635b0e1d2129df0fda0fd73b5ac996ee36678a2dd87db1c067c",
+    "cpu_mixed_ab_isolated_0.npz": "f176063699c510e58f0f1eee1d2db31590297891caca01bb3e62f938de3f9d27",
+    "cpu_mixed_ab_isolated_1.npz": "a45417fd47ad65aa268ffdc6950f3927c4ec69eb156679666988424a4d9bc5de",
+    "cpu_mixed_ba.npz": "47c69fc8db2e16844ea6f3f28209ce2e47785b82009c23446aaa8a0eb7503eab",
+    "cpu_variance_ab.npz": "334f06b7bf174686efe4bdb9fb29fdd1388a6a3b7cfe981c47c61cd9beec60e9",
+    "cpu_variance_ab_isolated_0.npz": "5b43706cb071d26197b4259ffec6290936cd20dd13abf3765e5cdc9e6ac261db",
+    "cpu_variance_ab_isolated_1.npz": "d677fc2e23b84ea7e95c5af0529091d5fefc49fa53c9f8bcffd6c8b9c8275c60",
+    "cpu_variance_ba.npz": "75c62df8065e1ff033eec0293d3e1efc7d1e39ab3aaa360ae846adc21e037a08",
+    "cpu_variance_ba_isolated_0.npz": "1df6c555ee97b2c2e59bc36aa3e377172e9135bf07e061999b7e336418d7242c",
+    "cpu_variance_ba_isolated_1.npz": "5e0bf50c3a2b3dad98939f6f39c4a00e3c4354d95114111ca300080fb3f6e221",
+    "cpu_variance_pair.npz": "6205dc91af12be23eb100ce75aa06b6efaf0e1edc59b1329c83cd42d694ed732",
+    "cpu_variance_pair_isolated_0.npz": "1df6c555ee97b2c2e59bc36aa3e377172e9135bf07e061999b7e336418d7242c",
+    "cpu_variance_pair_isolated_1.npz": "d677fc2e23b84ea7e95c5af0529091d5fefc49fa53c9f8bcffd6c8b9c8275c60",
+    "fixture.npz": "f05d1b54bfdf67dddea54e773fea36ce95d8a78004ce737b544af95f900f802b"
+  }
+}

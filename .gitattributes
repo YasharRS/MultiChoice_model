@@ -1690,3 +1690,13 @@ research/K3_COW_DOG*.json -text whitespace=blank-at-eol,blank-at-eof,space-befor
 research/W0_NATIVE_FEEDBACK_RESULT_20261119.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 research/reviews/native_feedback_results_20261119_02/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 research/reproducibility_helpers/native_feedback_results_20261119_02/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve bound variance sources and reviewed native artifacts byte-exact.
+tools/*w0_sensory_variance*.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/K3_COW_DOG_NATIVE_RESULT_20261119.json -text
+research/W0_SENSORY_VARIANCE_NATIVE_EXECUTION_20261119.json -text
+research/reviews/cowdog_variance_20261119_01/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+research/reviews/cowdog_variance_20261119_01/**/*.svg -text -whitespace
+research/reproducibility_helpers/cowdog_variance_20261119_01/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+tools/research_portal_assets/k3_cowdog24p*.svg -text -whitespace
+tools/research_portal_assets/k3_cowdog24p_review.html -text

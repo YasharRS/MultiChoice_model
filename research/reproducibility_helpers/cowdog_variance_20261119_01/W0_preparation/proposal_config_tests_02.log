@@ -1,0 +1,17 @@
+.F..
+======================================================================
+FAIL: test_derived_geometry_round_trip (__main__.FixtureConfig.test_derived_geometry_round_trip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\YRS\Documents\ChatGPT\Multi alternative decision making project\output\filtered_wang_fit_20261118_01_independent\test_W0_variance_fixture_config_02.py", line 12, in test_derived_geometry_round_trip
+    value=self.config();self.assertEqual(review.fixture_config(value).to_dict(),value)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\YRS\Documents\ChatGPT\Multi alternative decision making project\output\filtered_wang_fit_20261118_01_independent\review_W0_variance_proposal_and_CPU_02.py", line 22, in fixture_config
+    assert cfg.to_dict()==value, 'Complete derived geometry and clock must round-trip exactly'
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: Complete derived geometry and clock must round-trip exactly
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+FAILED (failures=1)

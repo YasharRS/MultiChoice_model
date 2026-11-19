@@ -1,0 +1,62 @@
+{
+  "pid": 6756,
+  "status": "failure_preserved_no_retry",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_01\\proposal_review_registration_01.json",
+    "sha256": "43943aefc2030e3fc6e84abca813d8438dec17d3b502d1b0ae5dcf379c249a38",
+    "bytes": 4420
+  },
+  "started_at": "2026-11-19T00:37:11.463946+00:00",
+  "stages": [
+    {
+      "stage": "readonly_diagnostic",
+      "command": [
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\vision_runtime\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\review_W0_variance_proposal_and_CPU_01.py",
+        "--registration",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_01\\proposal_review_registration_01.json"
+      ],
+      "started_at": "2026-11-19T00:37:11.463946+00:00",
+      "watchdog_seconds": 180,
+      "stage_nonce": "337bd11bd2f2d2687707ab135cf61a7a733932f2e9c07eb7",
+      "log": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_sensory_variance_proposal_review_01_operational_01\\readonly_diagnostic.log",
+        "sha256": "dadfcdaed50be4c46ecff977981b8dc10dcbc966562d7df9aa7baea3ea4ccf1d",
+        "bytes": 673
+      },
+      "exit_code": 1,
+      "child_pid": 16120,
+      "launcher_pid": 16120,
+      "worker_pid": 23868,
+      "handle_observed": true,
+      "network_guard_directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_sensory_variance_proposal_review_01_operational_01\\readonly_diagnostic_network_guards",
+      "process_receipts_immutable": true,
+      "worker_parent_pid": 16120,
+      "worker_relation": "direct_child_of_launcher",
+      "worker_handle_observed": true,
+      "worker_already_exited_before_handle_capture": false,
+      "network_guard": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_sensory_variance_proposal_review_01_operational_01\\readonly_diagnostic_network_guards\\23868.json",
+        "sha256": "4dad81e0c4fd5a1a51286b9c7562011a0b32a04d46e0a18a92ccd04a7cf8ced0",
+        "bytes": 128
+      },
+      "launcher_exit_code": 1,
+      "worker_exit_code": 1,
+      "confirmed_exited": true,
+      "launcher_confirmed_exited": true,
+      "worker_confirmed_exited": true,
+      "finished_at": "2026-11-19T00:37:11.917638+00:00",
+      "status": "child_failure_or_handle_failure_preserved_no_retry",
+      "watchdog_expired": false,
+      "error": "AssertionError(('readonly_diagnostic', 'failed; log and partial output preserved; no rerun'))",
+      "cleanup_worker_pids": [
+        23868
+      ]
+    }
+  ],
+  "parent_holds_no_numerical_slot": true,
+  "accepted": false,
+  "error": "AssertionError(('readonly_diagnostic', 'failed; log and partial output preserved; no rerun'))",
+  "finished_at": "2026-11-19T00:37:11.917638+00:00"
+}

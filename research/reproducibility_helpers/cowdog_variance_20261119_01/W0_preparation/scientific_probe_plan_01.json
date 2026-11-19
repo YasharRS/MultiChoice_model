@@ -1,0 +1,121 @@
+{
+  "schema": "prospective_W0_sensory_event_variance_native_probe_v1",
+  "registered_at": "2026-11-19T00:33:06.044526+00:00",
+  "authority": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\FILTERED_NATIVE_MODEL_SCOPE_AUTHORIZATION_20261118.json",
+    "sha256": "c0254a09232842c9b6e9af03b71d506b82b4249bf04edd735ff43a5a827965af",
+    "bytes": 3313
+  },
+  "scientific_trigger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_feedback_vs_nominal_actual_02\\report.json",
+    "sha256": "b2b6646dfbfce4af78ebf64d3d1f1e20b4e982dec9316100fc0bab980cbb5ce1",
+    "bytes": 18661
+  },
+  "metadata_scope_audit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_sensory_variance_scope_01\\report.json",
+    "sha256": "10e69ec8e9378553930a0fc2446bf937fca272ebdcea7d46030c04d24587587b",
+    "bytes": 362119
+  },
+  "older_incumbent_precision_result": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\GOAL34_INCUMBENT_PRECISION_RESULT_20261105.json",
+    "sha256": "c0efef410f02fa3c761381b484fe8beb3714bccda26db2402b8d436c7ae86cd5",
+    "bytes": 11045
+  },
+  "older_2000neuron_20Hz_dwell_scope_not_current_4000_500ms_25Hz": true,
+  "old_positive_4class_R1_gain_not_assumed_to_transfer": true,
+  "question": "Can increased independent sensory event variance at fixed expected input reduce current W0 high-noise overaccuracy without worsening Car, response bias, ties or timeouts?",
+  "parameters_by_role": {
+    "reference": {
+      "w_plus": 1.6,
+      "inhibition_scale": 1.0,
+      "tau_nmda_ms": 115.0,
+      "background_scale": 1.0,
+      "selective_recurrence_scale": 1.0,
+      "excitatory_tau_ms": 20.0,
+      "nmda_conductance_scale": 0.8705756446119527,
+      "inhibitory_tau_ms": 10.0,
+      "ampa_decay_ms": 2.0,
+      "gaba_decay_ms": 5.0,
+      "sensory_event_scale": 1.0,
+      "w_minus": 0.8941176470588235,
+      "effective_w_plus": 1.6,
+      "effective_w_minus": 0.8941176470588235
+    },
+    "candidate": {
+      "w_plus": 1.6,
+      "inhibition_scale": 1.0,
+      "tau_nmda_ms": 115.0,
+      "background_scale": 1.0,
+      "selective_recurrence_scale": 1.0,
+      "excitatory_tau_ms": 20.0,
+      "nmda_conductance_scale": 0.8705756446119527,
+      "inhibitory_tau_ms": 10.0,
+      "ampa_decay_ms": 2.0,
+      "gaba_decay_ms": 5.0,
+      "sensory_event_scale": 1.5,
+      "w_minus": 0.8941176470588235,
+      "effective_w_plus": 1.6,
+      "effective_w_minus": 0.8941176470588235
+    }
+  },
+  "class_log_gains": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "event_amplitude_scale": 1.5,
+  "physical_sensory_rate_ratio": "1/1.5",
+  "expected_sensory_increment_unchanged": true,
+  "exact_finite_Bernoulli_variance_ratio": "(1.5-p)/(1-p) for0<p<1",
+  "background_unchanged": true,
+  "input_zeros_remain_zero": true,
+  "registered_points_only": [
+    1.0,
+    1.5
+  ],
+  "no_grid_or_unchanged_retry": true,
+  "head_sha256": "85864481a13db182f66e40c4bc2fc8d4ef73a1cae2274e491c301e97e5ea591d",
+  "evidence_sha256": "29675f044d6aa9be50e0462f48b02cf82bb8c35131cb16e76b47b0904a445bcd",
+  "geometry_sha256": "b8e988eddd8499b63cf0e590e1e3c6041600888cffa4d97cc593ff9d6ae22244",
+  "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+  "fixed_DT_offset_s": 0.40484409904298024,
+  "DT_slope": 1.0,
+  "planned_R1": {
+    "images_per_arm": 720,
+    "DATA_paths": 1440,
+    "batches": 72,
+    "repeat_ids": [
+      0
+    ],
+    "seed": 2026110201
+  },
+  "fixture": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\w0_sensory_variance_fixture.py",
+    "sha256": "d17b360c0c22d0e7fa3b850e5fdfa8cf313e5afaa2a3beb84525f1902e73ecbb",
+    "bytes": 4822
+  },
+  "mandatory_cases": [
+    "default",
+    "mixed_ab",
+    "mixed_ba",
+    "variance_ab",
+    "variance_ba",
+    "variance_pair"
+  ],
+  "isolation_cases": [
+    "mixed_ab",
+    "variance_ab",
+    "variance_ba",
+    "variance_pair"
+  ],
+  "CPU_CUDA_still_required": true,
+  "reference_array_replay_against_existing_retained_W0_required": true,
+  "all_five_original_guards": true,
+  "HH_limits_unchanged": true,
+  "new_model_is_not_PRIMARY4_history_extension": true,
+  "confidence_not_in_cost": true,
+  "remote_submissions": 0,
+  "accepted": false,
+  "final_identity_locked": false
+}
