@@ -1,0 +1,117 @@
+{
+  "schema": "one_K3_CowDog_shared_gain_identification_proposal_v1",
+  "registered_at": "2026-11-18T23:18:32.447268+00:00",
+  "authority": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\FILTERED_NATIVE_MODEL_SCOPE_AUTHORIZATION_20261118.json",
+    "sha256": "c0254a09232842c9b6e9af03b71d506b82b4249bf04edd735ff43a5a827965af",
+    "bytes": 3313
+  },
+  "negative_prior_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_gain24_independent_review_01\\report.json",
+    "sha256": "00f7593bed3c85cc18653375fadce7d69b87c57f9bebf4912e3fb3f1c8ee0d53",
+    "bytes": 8879
+  },
+  "negative_prior_localization": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_gain24_change_localization_01\\report.json",
+    "sha256": "26335a80a94876948f33666495f6a56b0eff4105470bb4280c9b763b0c142702",
+    "bytes": 13119
+  },
+  "fixed_tau24_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_half_tau24_independent_review_02\\report.json",
+    "sha256": "32760de2d56a520e26ccd1a8657e7c537f0cd03150790e314463cbb1bf33d9c5",
+    "bytes": 6768
+  },
+  "rationale": "The previous Cow/Horse-oriented perturbation shifted76 actual outcomes and reduced Dog responses. Measure one linearly independent Cow/Dog direction at the SAMEtauE24 center before estimating a two-dimensional input response. This is an identification point, not a measured descent direction or a repeated failed amplitude.",
+  "method": "One prespecified relative-log perturbation: reference[0,.05,-.05] to canonicalcoordinates[-.01,.06], dependentlast=-sum. Same vector for every image, class-noise cell and ordered time bin.",
+  "reference_log_gains": [
+    0.0,
+    0.05,
+    -0.05
+  ],
+  "candidate_log_gains": [
+    -0.01,
+    0.06,
+    -0.049999999999999996
+  ],
+  "changed_coordinates": "Cow decreases; Dog increases; Horse physical multiplier must be bit-identical before submission.",
+  "Horse_multiplier_bit_equality_required": true,
+  "earlier_direction_and_new_axis_not_collinear": true,
+  "parameters_by_role": {
+    "reference": {
+      "w_plus": 1.6,
+      "inhibition_scale": 1.0,
+      "tau_nmda_ms": 100.0,
+      "background_scale": 1.0,
+      "selective_recurrence_scale": 1.0,
+      "excitatory_tau_ms": 24.0,
+      "nmda_conductance_scale": 1.0,
+      "inhibitory_tau_ms": 10.0,
+      "ampa_decay_ms": 2.0,
+      "gaba_decay_ms": 5.0,
+      "sensory_event_scale": 1.0,
+      "w_minus": 0.8941176470588235,
+      "effective_w_plus": 1.6,
+      "effective_w_minus": 0.8941176470588235
+    },
+    "candidate": {
+      "w_plus": 1.6,
+      "inhibition_scale": 1.0,
+      "tau_nmda_ms": 100.0,
+      "background_scale": 1.0,
+      "selective_recurrence_scale": 1.0,
+      "excitatory_tau_ms": 24.0,
+      "nmda_conductance_scale": 1.0,
+      "inhibitory_tau_ms": 10.0,
+      "ampa_decay_ms": 2.0,
+      "gaba_decay_ms": 5.0,
+      "sensory_event_scale": 1.0,
+      "w_minus": 0.8941176470588235,
+      "effective_w_plus": 1.6,
+      "effective_w_minus": 0.8941176470588235
+    }
+  },
+  "original_half_head_and_frozen_causal_RFF256_unchanged": true,
+  "class_order": [
+    "Cow",
+    "Dog",
+    "Horse"
+  ],
+  "total_neurons": 3000,
+  "full_images_per_arm": 540,
+  "actual_repeats": [
+    0
+  ],
+  "masterseed": 2026110201,
+  "DATA_paths": 1080,
+  "current_half_head_remains_unqualified": true,
+  "current_tau24_point_already_failed_other_guards_and_is_not_a_final_model": true,
+  "score": "Original subject-balanced max(normalized accuracyMAE, normalized meanDTMAE), fixed offset. No fitted decision probabilities or free DT regression.",
+  "guards": [
+    "accuracy_mae",
+    "choice_jsd",
+    "max_response_bias",
+    "tie_fraction",
+    "timeout_fraction"
+  ],
+  "comparisons": [
+    "Fresh same-half tau24 reference",
+    "Original neutral R0",
+    "Same-half tau20 R0"
+  ],
+  "actual_improvement_unknown": true,
+  "predicted_native_score": null,
+  "no_new_target_or_observer_fit": true,
+  "no_per_image_or_noise_weights_or_normalization": true,
+  "no_fabricated_decisions": true,
+  "prior_costs_and_failed_run_retained": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_gain24_collector_recovery_01\\native_review_01\\cost_ledger.json",
+    "sha256": "c6709999b8a284889d6df93460456b015925b142b130ccbf60c3d1a72fe3f3e8",
+    "bytes": 1795
+  },
+  "local_CPU_fixture_reuse": "The complete six-case3000-neuron fixture source and all circuit parameter values are unchanged, including actualtau24/tau24; reuse the existing local receipt. Fresh CPU/CUDA/original raster/isolation/overlap gates remain mandatory on both remoteT4s.",
+  "scope": "Same-cohort adaptive identification; no qualification or independent-population claim.",
+  "technical_retry": false,
+  "parameter_grid": false,
+  "remote_submissions": 0,
+  "accepted": false
+}

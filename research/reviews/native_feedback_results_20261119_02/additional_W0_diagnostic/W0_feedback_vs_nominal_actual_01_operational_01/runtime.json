@@ -1,0 +1,62 @@
+{
+  "pid": 18360,
+  "status": "failure_preserved_no_retry",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_trust_feedback_01\\feedback_vs_nominal_registration_01.json",
+    "sha256": "e033d6839834667976f6e102c2e8326987e3994eff0287f79db750083d9b7adc",
+    "bytes": 6551
+  },
+  "started_at": "2026-11-19T00:13:16.552139+00:00",
+  "stages": [
+    {
+      "stage": "readonly_diagnostic",
+      "command": [
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\vision_runtime\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\compare_W0_feedback_to_nominal_archive_01.py",
+        "--registration",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_trust_feedback_01\\feedback_vs_nominal_registration_01.json"
+      ],
+      "started_at": "2026-11-19T00:13:16.552139+00:00",
+      "watchdog_seconds": 90,
+      "stage_nonce": "f95e985e0fce9d7680842015ace1e43dd4d187bb66834493",
+      "log": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_feedback_vs_nominal_actual_01_operational_01\\readonly_diagnostic.log",
+        "sha256": "b5c5c41fb7944f6058be0b94d343a1f9fa66c24b779c537daf4d55582c901ac3",
+        "bytes": 1227
+      },
+      "exit_code": 1,
+      "child_pid": 23636,
+      "launcher_pid": 23636,
+      "worker_pid": 14136,
+      "handle_observed": true,
+      "network_guard_directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_feedback_vs_nominal_actual_01_operational_01\\readonly_diagnostic_network_guards",
+      "process_receipts_immutable": true,
+      "worker_parent_pid": 23636,
+      "worker_relation": "direct_child_of_launcher",
+      "worker_handle_observed": true,
+      "worker_already_exited_before_handle_capture": false,
+      "network_guard": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_feedback_vs_nominal_actual_01_operational_01\\readonly_diagnostic_network_guards\\14136.json",
+        "sha256": "f9dfbc9f73deb73806d2b3d3b5772954f798065d0c80bf5c097483db6e63584a",
+        "bytes": 128
+      },
+      "launcher_exit_code": 1,
+      "worker_exit_code": 1,
+      "confirmed_exited": true,
+      "launcher_confirmed_exited": true,
+      "worker_confirmed_exited": true,
+      "finished_at": "2026-11-19T00:13:16.745038+00:00",
+      "status": "child_failure_or_handle_failure_preserved_no_retry",
+      "watchdog_expired": false,
+      "error": "AssertionError(('readonly_diagnostic', 'failed; log and partial output preserved; no rerun'))",
+      "cleanup_worker_pids": [
+        14136
+      ]
+    }
+  ],
+  "parent_holds_no_numerical_slot": true,
+  "accepted": false,
+  "error": "AssertionError(('readonly_diagnostic', 'failed; log and partial output preserved; no rerun'))",
+  "finished_at": "2026-11-19T00:13:16.747044+00:00"
+}

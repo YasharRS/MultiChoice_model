@@ -1,0 +1,72 @@
+{
+  "schema": "W0_native_feedback_independent_result_registration_v1",
+  "recorded_at": "2026-11-19T00:16:10.877595+00:00",
+  "ref": "yasharkhiabanian/w0-feedback-49a5b95f7961",
+  "version": 1,
+  "status": "COMPLETE",
+  "independent_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_native_feedback_independent_native_review_01\\report.json",
+    "sha256": "a81b12557eb306945aa5cd11fa7588c0b5091446a3a3cc123b019e03d2ff5b0c",
+    "bytes": 5052
+  },
+  "nominal_archive_comparison": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_feedback_vs_nominal_actual_02\\report.json",
+    "sha256": "b2b6646dfbfce4af78ebf64d3d1f1e20b4e982dec9316100fc0bab980cbb5ce1",
+    "bytes": 18661
+  },
+  "human_rows": 14324,
+  "images_per_arm": 720,
+  "actual_repeats": [
+    0
+  ],
+  "preserved_files": 402,
+  "scores": {
+    "reference": {
+      "J": 1.5014816763370222,
+      "metrics": {
+        "accuracy_mae": 0.09216177531618708,
+        "DT_mean_mae_s": 0.04390485367709976,
+        "choice_jsd": 0.05844219405956445,
+        "max_response_bias": 0.061395223240811474,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.002777777777777778
+      }
+    },
+    "candidate": {
+      "J": 1.4297848041214276,
+      "metrics": {
+        "accuracy_mae": 0.08776098166539341,
+        "DT_mean_mae_s": 0.044139516375512465,
+        "choice_jsd": 0.054700245199314976,
+        "max_response_bias": 0.06556188990747815,
+        "tie_fraction": 0.0,
+        "timeout_fraction": 0.0
+      }
+    }
+  },
+  "J_reduction_from_retained_reference_percent": 4.775074737542218,
+  "five_guards": {
+    "accuracy_mae": true,
+    "choice_jsd": true,
+    "max_response_bias": false,
+    "tie_fraction": true,
+    "timeout_fraction": true
+  },
+  "qualified_for_R3": false,
+  "new_class_strength_point_added_zero_raw_choice_changes_vs_archived_nominal": true,
+  "interpretation": "The retained-reference improvement is reproduced by the archived nominal NMDA setting. The small Cow/Pear rescaling adds no new raw choices at paired R0; it changes 599 latencies and 606 gaps. This is not a new best fit or an isolated learned-weight gain.",
+  "primary_failure": "max_response_bias",
+  "HH_accuracy_passed": false,
+  "native_device_seconds": 4190.287608941002,
+  "cost_ledger": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_native_feedback_finalizer_02\\native_review_01\\cost_ledger.json",
+    "sha256": "3eb399c9edbbfd382a245a646e5bf986465d7f454beb391e253af0c7d91be33f"
+  },
+  "numerical_review_CPU_seconds": 25.9375,
+  "additional_diagnostic_CPU_seconds": 0.171875,
+  "cost_ancestry_not_summed_again": true,
+  "billed_wall_seconds_unknown": true,
+  "confidence_not_fitted": true,
+  "accepted": false,
+  "final_identity_locked": false
+}

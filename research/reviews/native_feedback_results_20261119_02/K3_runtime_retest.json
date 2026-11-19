@@ -1,0 +1,83 @@
+{
+  "schema": "K3_exact_v1_runtime_retest_20261119_v1",
+  "checked_at": "2026-11-19T00:11:00.521035+00:00",
+  "deployment": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_cowdog24p_R1_01\\yasharkhiabanian\\t11-cowdog24p-7186ccf48ed9\\deployment.json",
+    "sha256": "acb53e766ccc909bcce8306940b83afda61ecc137180f97aac79fda5579a3447",
+    "bytes": 10967
+  },
+  "ref": "yasharkhiabanian/t11-cowdog24p-7186ccf48ed9",
+  "version": 1,
+  "official_status": "RUNNING",
+  "CUDA_12_8_93_two_distinct_T4_probe_passed": true,
+  "last_native_progress": {
+    "ref": "yasharkhiabanian/t11-cowdog24p-7186ccf48ed9",
+    "version_number": 1,
+    "task": "3class",
+    "measured_at": "2026-11-19T00:06:38.786781+00:00",
+    "phase": "fresh_technical_gates",
+    "trial": null,
+    "batches_done": 0,
+    "batches_total": 54,
+    "cached_data_batches": 0,
+    "fresh_data_batches_done": 0,
+    "native_acceptance_verified": false
+  },
+  "last_GPU_sample": {
+    "schema": "vision_gpu_telemetry_v1",
+    "ref": "yasharkhiabanian/t11-cowdog24p-7186ccf48ed9",
+    "version_number": 1,
+    "measured_at": "2026-11-19T00:06:38.785644+00:00",
+    "source": "notebook_nvidia_smi",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "utilization_percent": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": null
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "utilization_percent": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": null
+      }
+    ]
+  },
+  "simultaneous_nonzero_sample": {
+    "schema": "vision_gpu_telemetry_v1",
+    "ref": "yasharkhiabanian/t11-cowdog24p-7186ccf48ed9",
+    "version_number": 1,
+    "measured_at": "2026-11-19T00:03:37.714218+00:00",
+    "source": "notebook_nvidia_smi",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "utilization_percent": 28,
+        "memory_used_bytes": 273678336,
+        "memory_total_bytes": null
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "utilization_percent": 25,
+        "memory_used_bytes": 273678336,
+        "memory_total_bytes": null
+      }
+    ]
+  },
+  "GPU_sample_is_timestamped_historical_measurement": true,
+  "DATA_started": false,
+  "source_log": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_cowdog24p_R1_01\\yasharkhiabanian\\t11-cowdog24p-7186ccf48ed9\\artifact_backups\\t11-cowdog24p-7186ccf48ed9\\4545cf43e556\\v1\\live-log.json",
+    "sha256": "ba1c22fb98eda6afa084341e9c62c3e587ca90656050fe62f9f4c0177fd6501b",
+    "bytes": 20660
+  },
+  "accepted": false,
+  "source_only_fix_no_numeric_model_change": true,
+  "snapshot_not_live_gpu_claim": true,
+  "no_new_submission_in_this_retest": true
+}

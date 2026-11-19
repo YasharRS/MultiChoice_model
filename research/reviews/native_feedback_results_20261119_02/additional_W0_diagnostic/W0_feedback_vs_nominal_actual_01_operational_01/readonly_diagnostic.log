@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\YRS\Documents\ChatGPT\Multi alternative decision making project\output\filtered_wang_fit_20261118_01_independent\compare_W0_feedback_to_nominal_archive_01.py", line 92, in <module>
+    run(parser.parse_args().registration)
+  File "C:\Users\YRS\Documents\ChatGPT\Multi alternative decision making project\output\filtered_wang_fit_20261118_01_independent\compare_W0_feedback_to_nominal_archive_01.py", line 31, in run
+    with numerical_slot(destination.with_suffix('.lock'), Path(reg['coordination_root'])):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\YRS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Users\YRS\Documents\ChatGPT\Multi Alternative Decision-Making\Multichoice_goal38_restart\tools\monitor_intrinsic_filtered_wang.py", line 343, in numerical_slot
+    candidate = lock_factory(Path(coordination)/f"single_thread_CPU_slot_{index}")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'WindowsPath' object is not callable
