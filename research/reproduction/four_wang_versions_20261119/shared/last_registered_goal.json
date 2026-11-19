@@ -1,0 +1,151 @@
+{
+  "acceptance": {
+    "DT_normalized_max": 1,
+    "accuracy_normalized_max": 1,
+    "all_stimuli_required": true,
+    "both_tasks_required": true,
+    "final_actual_repeats_per_image": 10,
+    "guard_reference": "Noninferiority reviewed with paired R3/R10 uncertainty; no unexplained increase hidden by lower objective.",
+    "native_guard_metrics": [
+      "choice_jsd",
+      "max_response_bias",
+      "tie_fraction",
+      "timeout_fraction"
+    ],
+    "no_guarantee_of_zero_cost": true,
+    "plateau": "Two independently measured rounds without repeatable improvement trigger bottleneck review."
+  },
+  "achieved": false,
+  "authority": "Explicit user start instruction on 2026-11-18; selected DT3+C1 dataset and full-cohort reconstruction scope.",
+  "execution": {
+    "checkpoint_backup_required": true,
+    "gpu_required": true,
+    "initial_accounts": {
+      "3class": "hmohammadi03",
+      "4class": "barekati77"
+    },
+    "max_local_single_thread_fitters": 2,
+    "private_only": true,
+    "queued_reroute": "Only after cancellation or authoritative terminal confirmation of exact version; never duplicate active/ambiguous work.",
+    "raw_human_upload": false,
+    "real_quota_required": true,
+    "technical_retries": "Cause verified and preserving every failed attempt; no unchanged scientific failure retries."
+  },
+  "objective": {
+    "DT_slope": 1.0,
+    "RT_in_cost": false,
+    "confidence_in_cost": false,
+    "formula": "max(accuracy_MAE/mAccuracy, DT_mean_MAE_s/mDT)",
+    "native_choices_only": true,
+    "one_reference_offset_locked_per_task": true,
+    "weights": "equal class x noise cells"
+  },
+  "operation": {
+    "absolute_log_gain_bound": 0.25,
+    "class_scaling_stage": "after frozen evidence including existing t11 contrast",
+    "formula": "e_new[t,k]=e_frozen[t,k]*exp(u[k]); u=(v,-sum(v))",
+    "geometric_mean_gain": 1,
+    "initial_axis_step": 0.05,
+    "per_image_sum_preserved": false,
+    "pre_contrast_Conv3_weight_refit": false,
+    "q95_global_gain_and_input_clock_fixed": true
+  },
+  "prepared_run": {
+    "bytes": 4092,
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\prepared.json",
+    "sha256": "4a8d83368a8a46216b89a6be9c2b810c047052c21123997a0ceac21787ec9ead"
+  },
+  "priorities": [
+    "Post-frozen nonnegative evidence class strength: sum-zero log gains; full actual native circuits",
+    "Lock selected strength; tune membrane constants, recurrent excitation and inhibition with measured sensitivity and bounded local steps",
+    "Expand independent useful intrinsic parameters only with demonstrated actual native response",
+    "Promising/ambiguous R3 paired confirmation; final one identity/task R10 all images; matched confidence and uncertainty reporting"
+  ],
+  "readable_goal": {
+    "bytes": 5454,
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\FILTERED_NATIVE_WANG_GOAL_20261118_FA.txt",
+    "sha256": "23632702f84a76a040ba60b0bf104281dab96b14c90bfa6782296e59cf522110"
+  },
+  "reporting": {
+    "independent_population_validation": false,
+    "large_artifacts": "Local/private archive with hashes; compact source, aggregate reports and costs in Git.",
+    "scope": "descriptive reconstruction of the same filtered cohort",
+    "uncertainty": "human and neural repeat uncertainty separate"
+  },
+  "schema": "filtered_native_Wang_goal_20261118_v1",
+  "status": "active",
+  "tasks": {
+    "3class": {
+      "DT_offset_s": 0.59814051609296,
+      "baseline_score": {
+        "bytes": 15150,
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\3class\\baseline_score.json",
+        "sha256": "e4930bfe80cf2872540c59011f8f80cc30bf14dad612c7d271d4838c3bdb32c6"
+      },
+      "geometry_sha256": "a44ec5559471c35110c5d8715968687f153f611e418ba1e747af6df9d2a1794a",
+      "images": 540,
+      "margin_DT_s": 0.156621185006139,
+      "margin_accuracy": 0.08143798657944765,
+      "observations": 10785,
+      "parameters": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "excitatory_tau_ms": 20.0,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "nmda_conductance_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "w_minus": 0.8941176470588235,
+        "w_plus": 1.6
+      },
+      "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+      "reference_lock": {
+        "bytes": 3552,
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\3class\\reference_lock.json",
+        "sha256": "27f252b8371ede0694b814bd3b72cba415be5aa9fbf87af71317dd70dd612ad5"
+      },
+      "target_sha256": "d38c39da7f5831be6dcf9b3e357c789c1c3a924745e07caf273f3bdfc9f8e6f3"
+    },
+    "4class": {
+      "DT_offset_s": 0.40484409904298024,
+      "baseline_score": {
+        "bytes": 20475,
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\4class\\baseline_score.json",
+        "sha256": "a66b80c3e8562d4f1f6db8bc8e3f5f5b95d1e131b0dcd47c7dc186c8869ac364"
+      },
+      "geometry_sha256": "b8e988eddd8499b63cf0e590e1e3c6041600888cffa4d97cc593ff9d6ae22244",
+      "images": 720,
+      "margin_DT_s": 0.10453799040460847,
+      "margin_accuracy": 0.06138055280236431,
+      "observations": 14324,
+      "parameters": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "excitatory_tau_ms": 20.0,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "nmda_conductance_scale": 0.8705756446119527,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 115.0,
+        "w_minus": 0.8941176470588235,
+        "w_plus": 1.6
+      },
+      "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+      "reference_lock": {
+        "bytes": 3624,
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\4class\\reference_lock.json",
+        "sha256": "1522f1a579516c9e2cf6da0d07ab555a5fcf30b413d4c9da20dc25bc49eacaeb"
+      },
+      "target_sha256": "440ff661ece5e8f3d1bc9c1478b7b7695b90d7f11a30326c4feaf27cc79720b2"
+    }
+  }
+}

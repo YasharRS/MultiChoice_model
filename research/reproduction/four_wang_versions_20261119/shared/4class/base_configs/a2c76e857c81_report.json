@@ -1,0 +1,606 @@
+{
+  "schema": "goal34_exact_incumbent_variance_CPU_physics",
+  "status": "verified",
+  "passed": true,
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\GOAL34_INCUMBENT_PRECISION_INTERACTION_20261105_02.json",
+    "sha256": "01a0c5532c50968f30ef3c187d71adbcf61f2134a9fc1e171b5221cd15e5b11e"
+  },
+  "source_hashes": {
+    "config.py": "2728f258c09da7fc0c726b68ff655b6d2ad8a8d4859491a5143bcd696f5ffa25",
+    "model.py": "8b72aaa2c00b651b676c937bdd0763a2d4f9a389e011855877806e8042698821",
+    "inputs.py": "68313929aace7d81b725053128cb21b8fa9deb7b8cdd6f143fac91178fc32cb3",
+    "validation.py": "be5210113b38d9ba84c1293831d4950594f13d70a4d1c0ba689881f5e368b2ef",
+    "tunable.py": "5b672c5ebf8f51f33b3ee0db40a859c8523aa6a685db3238e6a5e2ede896d8c3",
+    "extended.py": "1a5b98ae00e827b117c21b1ff7f52d89716d3bce055dbaf16eaca63f783039a3",
+    "extended_validation.py": "302badc2c10000b3127a10cc1556b59a76e7543d445b7c0d1a8dfaddb389b761",
+    "nmda_charge.py": "9cb83fd57cafc6571084eccce38a71f99b8908edd208ac497bf7dda66a1ab319",
+    "nmda_conductance_graph.py": "a0627dbfe7bd1120924794c2065370e9f54f1337478fa090a2b4e6e4a9fb8800",
+    "synaptic_precision.py": "d7dccb78cefa5ce4e53c8e7a0fcaf3120c07bbe05dd36f0c8fe9a367da9e770e",
+    "synaptic_precision_graph.py": "a951d389441ebc00aba7c6999364b6ec42f4ade922329d2f8906302404c077a3",
+    "synaptic_precision_validation.py": "cc9e3d19f6135d087b0903c94ac0fdb951ee397f2fa7e0f61041faef98b68e3e",
+    "standalone_arguments.py": "723084895f16dd5cc3717a5776cdc40d116311c7a156b70a9055ca97feadc332",
+    "standalone_argument_readback.py": "1ae75e79c963183fc366a3d6f2c30084db8c875f0851aadf6957e689f5069363"
+  },
+  "tasks": {
+    "3class": {
+      "config": {
+        "n_choices": 3,
+        "batch_size": 2,
+        "dt_ms": 0.1,
+        "duration_ms": 10,
+        "stim_on_ms": 1,
+        "stim_off_ms": 9,
+        "seed": 1729
+      },
+      "fixture": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_precision_CPU_01\\3class\\fixture.npz",
+        "sha256": "adb086d3f394c834922eecc5f48eb75829b4ce61d24557e144f8f03b0d7dc09d"
+      },
+      "default": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_precision_CPU_01\\3class\\default.npz",
+        "sha256": "a99771cbea9db80b1f63226b3187fb09e94694ba9f7288a54c25162677b3f304"
+      },
+      "default_vs_original": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 1.1102230246251565e-16,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 5.551115123125783e-17,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      }
+    },
+    "4class": {
+      "config": {
+        "n_choices": 4,
+        "batch_size": 2,
+        "dt_ms": 0.1,
+        "duration_ms": 10,
+        "stim_on_ms": 1,
+        "stim_off_ms": 9,
+        "seed": 1729
+      },
+      "fixture": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_precision_CPU_01\\4class\\fixture.npz",
+        "sha256": "0d692835897091ddd1d8e0d0a0565d004fbe35fdc55a3d9283b563621f64aa8a"
+      },
+      "default": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_precision_CPU_01\\4class\\default.npz",
+        "sha256": "b7b579ff4ed369ea1d881ae4571bc0aea5dca847cf4995d217181ebcd22c87ac"
+      },
+      "default_vs_original": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 1.4210854715202004e-14,
+          "e_state_gea_max_abs": 1.1102230246251565e-16,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 5.551115123125783e-17,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "3class_ab",
+      "task": "3class",
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.64713821411132,
+          "background_scale": 0.9996754301786422,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 19.486701097488403,
+          "nmda_conductance_scale": 0.9953058230876922,
+          "inhibitory_tau_ms": 10.026269855499267,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.886333732604981,
+          "sensory_event_scale": 1.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.64713821411132,
+          "background_scale": 0.9996754301786422,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 19.486701097488403,
+          "nmda_conductance_scale": 0.9953058230876922,
+          "inhibitory_tau_ms": 10.026269855499267,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.886333732604981,
+          "sensory_event_scale": 2.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_precision_CPU_01\\3class\\3class_ab.npz",
+        "sha256": "81403c2e4ab7c31e101e91c15b0497dd122d7d6047aa931ef2e89d726d352180"
+      },
+      "checks": {
+        "0": {
+          "isolated": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 0.0,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 0.0,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 0.0,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 0.0
+            }
+          },
+          "dense": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 2.7755575615628914e-17,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 6.938893903907228e-18,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 1.3877787807814457e-17,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 1.734723475976807e-18
+            }
+          }
+        },
+        "1": {
+          "isolated": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 0.0,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 0.0,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 0.0,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 0.0
+            }
+          },
+          "dense": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 1.3877787807814457e-17,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 6.938893903907228e-18,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 1.3877787807814457e-17,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 1.734723475976807e-18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "3class_ba",
+      "task": "3class",
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.64713821411132,
+          "background_scale": 0.9996754301786422,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 19.486701097488403,
+          "nmda_conductance_scale": 0.9953058230876922,
+          "inhibitory_tau_ms": 10.026269855499267,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.886333732604981,
+          "sensory_event_scale": 2.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.64713821411132,
+          "background_scale": 0.9996754301786422,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 19.486701097488403,
+          "nmda_conductance_scale": 0.9953058230876922,
+          "inhibitory_tau_ms": 10.026269855499267,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.886333732604981,
+          "sensory_event_scale": 1.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_precision_CPU_01\\3class\\3class_ba.npz",
+        "sha256": "75c08a07b32a5ead155f210b8ea36b2fcf4fa3ad8ae490d10891505e9aed8457"
+      },
+      "checks": {
+        "0": {
+          "isolated": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 0.0,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 0.0,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 0.0,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 0.0
+            }
+          },
+          "dense": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 2.7755575615628914e-17,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 6.938893903907228e-18,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 1.3877787807814457e-17,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 1.734723475976807e-18
+            }
+          }
+        },
+        "1": {
+          "isolated": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 0.0,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 0.0,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 0.0,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 0.0
+            }
+          },
+          "dense": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 1.3877787807814457e-17,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 6.938893903907228e-18,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 1.3877787807814457e-17,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 1.734723475976807e-18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "4class_ab",
+      "task": "4class",
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 2.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_precision_CPU_01\\4class\\4class_ab.npz",
+        "sha256": "10646aa5dedc520e691bddc4296b03172fa72e40df4a5d9861b4cc4015d57e6f"
+      },
+      "checks": {
+        "0": {
+          "isolated": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 0.0,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 0.0,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 0.0,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 0.0
+            }
+          },
+          "dense": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 5.551115123125783e-17,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 6.938893903907228e-18,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 2.7755575615628914e-17,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 3.469446951953614e-18
+            }
+          }
+        },
+        "1": {
+          "isolated": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 0.0,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 0.0,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 0.0,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 0.0
+            }
+          },
+          "dense": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 1.3877787807814457e-17,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 6.938893903907228e-18,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 2.7755575615628914e-17,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 3.469446951953614e-18
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "4class_ba",
+      "task": "4class",
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 2.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.5,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v34\\incumbent_precision_CPU_01\\4class\\4class_ba.npz",
+        "sha256": "977dde62127dbd26c64ff99553091993bc0af827e5287434111e645b025a85b8"
+      },
+      "checks": {
+        "0": {
+          "isolated": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 0.0,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 0.0,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 0.0,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 0.0
+            }
+          },
+          "dense": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 5.551115123125783e-17,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 6.938893903907228e-18,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 2.7755575615628914e-17,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 3.469446951953614e-18
+            }
+          }
+        },
+        "1": {
+          "isolated": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 0.0,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 0.0,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 0.0,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 0.0
+            }
+          },
+          "dense": {
+            "passed": true,
+            "errors": [],
+            "measurements": {
+              "pool_times_ms_max_abs": 0.0,
+              "e_state_times_ms_max_abs": 0.0,
+              "e_state_V_mV_max_abs": 0.0,
+              "e_state_gea_max_abs": 1.3877787807814457e-17,
+              "e_state_gi_max_abs": 0.0,
+              "e_state_gen_max_abs": 6.938893903907228e-18,
+              "e_state_xpre_max_abs": 0.0,
+              "e_state_spre_max_abs": 0.0,
+              "i_state_times_ms_max_abs": 0.0,
+              "i_state_V_mV_max_abs": 0.0,
+              "i_state_gea_max_abs": 2.7755575615628914e-17,
+              "i_state_gi_max_abs": 0.0,
+              "i_state_gen_max_abs": 3.469446951953614e-18
+            }
+          }
+        }
+      }
+    }
+  ],
+  "full_neurons_per_replica": 2000,
+  "independent_replicas": 2,
+  "technical_pulses_not_behavioral_data": true,
+  "actual_process_seconds": 51.734375,
+  "wall_seconds": 53.92099999997299
+}

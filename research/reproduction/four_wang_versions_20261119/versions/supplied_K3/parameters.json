@@ -1,0 +1,103 @@
+{
+  "task": "3class",
+  "method": "Original t11 connector with shared class gains [1, exp(.05), exp(-.05)]. Working identity 15f76e... is composite, NOT the full rank-one experimental head.",
+  "selected_record_index": 1,
+  "selected_record_id": "focused_intrinsic_R1_step-beab17f2c5d3",
+  "physical_trial_identity": "1fb016cf166058defbc77635d8e5876536eae57281d12e56b6dd6a830a81580c",
+  "intrinsic_parameters": {
+    "ampa_decay_ms": 2.0,
+    "background_scale": 1.0,
+    "effective_w_minus": 0.8941176470588235,
+    "effective_w_plus": 1.6,
+    "excitatory_tau_ms": 20.253896103896103,
+    "gaba_decay_ms": 5.0,
+    "inhibition_scale": 1.013047077922078,
+    "inhibitory_tau_ms": 10.401948051948054,
+    "nmda_conductance_scale": 1.0,
+    "selective_recurrence_scale": 1.0,
+    "sensory_event_scale": 1.0,
+    "tau_nmda_ms": 100.0,
+    "w_minus": 0.8941176470588235,
+    "w_plus": 1.6
+  },
+  "class_gain_spec": {
+    "anchors": "unchanged_zero_vector",
+    "class_log_gains": [
+      0.0,
+      0.05,
+      -0.05
+    ],
+    "clean_train_q95_fixed": true,
+    "controls": "unchanged_nominal_evidence",
+    "coordinates": [
+      0.0,
+      0.05
+    ],
+    "dependent": "-sum(v)",
+    "global_gain_fixed": true,
+    "image_or_noise_normalization": false,
+    "multipliers": [
+      1.0,
+      1.0512710963760241,
+      0.951229424500714
+    ],
+    "schema": "filtered_wang_post_frozen_class_scaling_v1",
+    "stage": "post_frozen_nonnegative_evidence_class_scaling"
+  },
+  "repeat_ids": [
+    0
+  ],
+  "source_identity": {
+    "schema": "filtered_wang_native_identity_v1",
+    "task": "3class",
+    "package_sha256": "23a5c74a9b1d3a5e92111a1340f2ec93dfb2e34321de13b3ccec6231d8cdcf8e",
+    "request_sha256": "e3036f6e81670fbdbae7a24f2a80a5ef18983e4c78d739b3ac721e67336a27aa",
+    "geometry_sha256": "a44ec5559471c35110c5d8715968687f153f611e418ba1e747af6df9d2a1794a",
+    "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+    "phase": "all",
+    "full_images": 540,
+    "executor_schema": "filtered_wang_exploratory_execution_binding_v1",
+    "working_reference_sha256": "2c183915bc09799edd4931783a5182731a85b3503a0caf083cf86e37cc40292b",
+    "working_head_sha256": "15f76e88562f18fbaa26365875a1cf56d4544588d035c8d6dcc11a68e8396641",
+    "working_reference_bank_sha256": "6cf94bca63e0a9afca7dc9b18486b7bea538c1cf561503f2cc74a1bf3be4fd0d",
+    "exploratory_registration_sha256": "a21ff2956caaad12fc44b6cc288563b816ee948da0a4174ab9916dc9693f8073",
+    "working_class_gain_spec": {
+      "anchors": "unchanged_zero_vector",
+      "class_log_gains": [
+        0.0,
+        0.05,
+        -0.05
+      ],
+      "clean_train_q95_fixed": true,
+      "controls": "unchanged_nominal_evidence",
+      "coordinates": [
+        0.0,
+        0.05
+      ],
+      "dependent": "-sum(v)",
+      "global_gain_fixed": true,
+      "image_or_noise_normalization": false,
+      "multipliers": [
+        1.0,
+        1.0512710963760241,
+        0.951229424500714
+      ],
+      "schema": "filtered_wang_post_frozen_class_scaling_v1",
+      "stage": "post_frozen_nonnegative_evidence_class_scaling"
+    },
+    "working_reference_repeat_ids": [
+      0,
+      1,
+      2
+    ],
+    "reference_working_physical_trial_identity": "68998957cf0e1f5bdd377ea34b92f07895b4e96049489ed55eed8c75e1d71039",
+    "mode": "exploratory_verified_R3_fixed_head",
+    "head_noninferiority_qualified": false,
+    "admitted_for_exploration_only": true
+  },
+  "geometry_sha256": "a44ec5559471c35110c5d8715968687f153f611e418ba1e747af6df9d2a1794a",
+  "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+  "raw_circuit_choices": true,
+  "choice_decoder_fitted": false,
+  "accepted_final_fit": false
+}

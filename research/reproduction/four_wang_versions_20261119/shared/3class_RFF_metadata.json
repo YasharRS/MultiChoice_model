@@ -1,0 +1,58 @@
+{
+  "schema": "causal_cumulative_kernel_mapping_v1",
+  "classes": [
+    "cow",
+    "dog",
+    "horse"
+  ],
+  "representation": "regional_sum",
+  "gamma": 0.00019539748332419123,
+  "positive_scale95": 0.8100139739149754,
+  "fit_manifest": {
+    "protocol_sha256": "f3f0616353153c5a4d1c496124ca000edc81bf523ae6c309ac07492bafa63f3a",
+    "training_sources_sha256": "77228ba1c173702edd5096b0070db22055d72bff08606394e0bf57ead3da70fa",
+    "training_rows": 6732,
+    "provenance": {
+      "task": "3class",
+      "classes": [
+        "cow",
+        "dog",
+        "horse"
+      ],
+      "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+      "checkpoint_metadata_sha256": "4f0fe9f1615a41775a1a61f6c07f0ae68341fbd62742b53b5b721d4d4750441c",
+      "parameter_sha256": "66957485e25c1fa64fd783add9a826420401f26b9a024242b695ee7876ea08e3",
+      "profile": "gray_background",
+      "model_settings": {
+        "conv1_t": 5.0,
+        "conv2_t": 5.0,
+        "conv3_t": 10.0
+      },
+      "channel_threshold_sha256": "c5b035b856e8c3bf5bb830cac82ddc539fd831909a9a212fd2bfc0c29bd302a1",
+      "activation_sha256": "3405730d44f26ec33a0edc971d63feb8180fed7b5bcc9eb6a13b0cc1c120bbf7",
+      "case": "trained",
+      "representation": "regional_sum",
+      "proof_sha256": "94123d98c5f6323ec1e4bee26fe733df4717e021dc6ca8a9e948c9e4399410ad",
+      "threshold": 10.0,
+      "activation_settings": {
+        "conv1_t": 5.0,
+        "conv2_t": 5.0
+      },
+      "source_origin": "aahm18766/vision-cases-3c-20261031t201300z/1",
+      "identical_matched_pixels": true,
+      "input_audit_sha256": "c3a60083ee59dbb4895ee59917451af01c313ed00fdfaf93490023cd7ce26884",
+      "no_TEST_selection": true
+    },
+    "lambda_value": 0.0001,
+    "bandwidth_factor": 0.25,
+    "drive": "rectified_causal_cumulative_kernel_scores",
+    "human_fit_acceptance": false,
+    "test_used_for_selection": false
+  },
+  "seed": 0,
+  "family": "causal_cumulative_anchored_rff",
+  "zero_input_output": "exact_zero",
+  "temporal": true,
+  "bias": false,
+  "npz_sha256": "5ffa78db6547a7ff901ca5dfc5dcf4091ecf6da2a2b2f945a61b69ef8ea50d67"
+}

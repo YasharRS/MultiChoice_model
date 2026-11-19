@@ -1,0 +1,1110 @@
+{
+  "schema": "exact_protected_head_new_kinetic_CPU_fixtures_v30",
+  "status": "CPU_fixtures_ready_independent_review_and_CUDA_pending",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_model\\research\\JOINT_INTRINSIC_CPU_DESIGN_20261105_v32.json",
+    "sha256": "ac0fe72da9468951c79bd5faefadd866caeb91a12c685d3c28fa130e439c84fc"
+  },
+  "source_hashes": {
+    "config.py": "2728f258c09da7fc0c726b68ff655b6d2ad8a8d4859491a5143bcd696f5ffa25",
+    "model.py": "8b72aaa2c00b651b676c937bdd0763a2d4f9a389e011855877806e8042698821",
+    "inputs.py": "68313929aace7d81b725053128cb21b8fa9deb7b8cdd6f143fac91178fc32cb3",
+    "validation.py": "be5210113b38d9ba84c1293831d4950594f13d70a4d1c0ba689881f5e368b2ef",
+    "tunable.py": "5b672c5ebf8f51f33b3ee0db40a859c8523aa6a685db3238e6a5e2ede896d8c3",
+    "extended.py": "1a5b98ae00e827b117c21b1ff7f52d89716d3bce055dbaf16eaca63f783039a3",
+    "extended_validation.py": "302badc2c10000b3127a10cc1556b59a76e7543d445b7c0d1a8dfaddb389b761",
+    "nmda_charge.py": "9cb83fd57cafc6571084eccce38a71f99b8908edd208ac497bf7dda66a1ab319",
+    "nmda_conductance_graph.py": "a0627dbfe7bd1120924794c2065370e9f54f1337478fa090a2b4e6e4a9fb8800",
+    "synaptic_precision.py": "d7dccb78cefa5ce4e53c8e7a0fcaf3120c07bbe05dd36f0c8fe9a367da9e770e",
+    "synaptic_precision_graph.py": "a951d389441ebc00aba7c6999364b6ec42f4ade922329d2f8906302404c077a3",
+    "synaptic_precision_validation.py": "cc9e3d19f6135d087b0903c94ac0fdb951ee397f2fa7e0f61041faef98b68e3e",
+    "standalone_arguments.py": "723084895f16dd5cc3717a5776cdc40d116311c7a156b70a9055ca97feadc332",
+    "standalone_argument_readback.py": "1ae75e79c963183fc366a3d6f2c30084db8c875f0851aadf6957e689f5069363"
+  },
+  "tasks": {
+    "3class": {
+      "config": {
+        "n_choices": 3,
+        "batch_size": 2,
+        "dt_ms": 0.1,
+        "duration_ms": 10,
+        "stim_on_ms": 1,
+        "stim_off_ms": 9,
+        "seed": 1729
+      },
+      "fixture": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\fixture.npz",
+        "sha256": "adb086d3f394c834922eecc5f48eb75829b4ce61d24557e144f8f03b0d7dc09d"
+      },
+      "original": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\original.npz",
+        "sha256": "6c7a84c1e6370c56b7bad08bf1019bb962b35d29f0c4198939bfb43705a13b37"
+      },
+      "default": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\default.npz",
+        "sha256": "a99771cbea9db80b1f63226b3187fb09e94694ba9f7288a54c25162677b3f304"
+      },
+      "default_vs_original": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 1.1102230246251565e-16,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 5.551115123125783e-17,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      }
+    },
+    "4class": {
+      "config": {
+        "n_choices": 4,
+        "batch_size": 2,
+        "dt_ms": 0.1,
+        "duration_ms": 10,
+        "stim_on_ms": 1,
+        "stim_off_ms": 9,
+        "seed": 1729
+      },
+      "fixture": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\fixture.npz",
+        "sha256": "0d692835897091ddd1d8e0d0a0565d004fbe35fdc55a3d9283b563621f64aa8a"
+      },
+      "original": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\original.npz",
+        "sha256": "bee339cc76195bfd0023ccb7cccfcd7350701c0a12a5b511a830a0707fe1dc24"
+      },
+      "default": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\default.npz",
+        "sha256": "b7b579ff4ed369ea1d881ae4571bc0aea5dca847cf4995d217181ebcd22c87ac"
+      },
+      "default_vs_original": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 1.4210854715202004e-14,
+          "e_state_gea_max_abs": 1.1102230246251565e-16,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 0.0,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 5.551115123125783e-17,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 0.0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "K3_joint_low_ab",
+      "task": "3class",
+      "point": {
+        "id": "K3_joint_low",
+        "task": "3class",
+        "changed": {
+          "tau_nmda_ms": 80.0,
+          "nmda_conductance_scale": 0.85,
+          "excitatory_tau_ms": 16.0,
+          "inhibitory_tau_ms": 8.0,
+          "background_scale": 0.975,
+          "gaba_decay_ms": 4.0
+        }
+      },
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 80.0,
+          "background_scale": 0.975,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 16.0,
+          "nmda_conductance_scale": 0.85,
+          "inhibitory_tau_ms": 8.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_low_ab.npz",
+        "sha256": "90c5340a1159c9e046ad48be09bf27195c1231390405a6d889e6328860b1f0de"
+      },
+      "isolated": {
+        "0": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_low_ab_slot0.npz",
+          "sha256": "47545fde23b0e830b7cfbd4f38e21fb706c8a57b5a7d45916b985510d5e6553c"
+        },
+        "1": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_low_ab_slot1.npz",
+          "sha256": "d55a3e593ba577a7fa29bb4e14c51a9d80cc221d087cf87bc22a186eb4152a95"
+        }
+      },
+      "parameter_vectors": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_low_ab_parameter_vectors.npz",
+        "sha256": "5063598ad8dfac05bfa827e6bb45460bba3a7cec4781ed5bc58c32cff176ecb7"
+      },
+      "dense": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_low_ab_dense.npz",
+        "sha256": "7ecb23e03522e0018b657f0e480b4ba522f1498d99c79390702fe89cd2131682"
+      },
+      "dense_check": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 1.3877787807814457e-17,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 5.204170427930421e-18,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 1.3877787807814457e-17,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 1.734723475976807e-18
+        }
+      },
+      "isolated_checks": {
+        "0": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        },
+        "1": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        }
+      },
+      "sensitivity_field": "i_state_V_mV",
+      "changed_parameter_enters_state": true,
+      "passed": true
+    },
+    {
+      "id": "K3_joint_low_ba",
+      "task": "3class",
+      "point": {
+        "id": "K3_joint_low",
+        "task": "3class",
+        "changed": {
+          "tau_nmda_ms": 80.0,
+          "nmda_conductance_scale": 0.85,
+          "excitatory_tau_ms": 16.0,
+          "inhibitory_tau_ms": 8.0,
+          "background_scale": 0.975,
+          "gaba_decay_ms": 4.0
+        }
+      },
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 80.0,
+          "background_scale": 0.975,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 16.0,
+          "nmda_conductance_scale": 0.85,
+          "inhibitory_tau_ms": 8.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_low_ba.npz",
+        "sha256": "384e154292c56b5cf8f423ef3b117b2371b4ffa03fe3fb59329f5723f534489f"
+      },
+      "isolated": {
+        "0": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_low_ba_slot0.npz",
+          "sha256": "683fa1d938e05b33009c4a9cc6066cd341dc8e790a81c2bf42e35814e1843689"
+        },
+        "1": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_low_ba_slot1.npz",
+          "sha256": "2e2164723fed664b5362168cd2414efa3c003c831132bb228f8ecbf63b2a499f"
+        }
+      },
+      "parameter_vectors": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_low_ba_parameter_vectors.npz",
+        "sha256": "5d69a7e8f709a1534264219a94c0e36590dd137b07ede854c808fc2a82c3d6cc"
+      },
+      "dense": null,
+      "dense_check": null,
+      "isolated_checks": {
+        "0": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        },
+        "1": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        }
+      },
+      "sensitivity_field": "i_state_V_mV",
+      "changed_parameter_enters_state": true,
+      "passed": true
+    },
+    {
+      "id": "K3_joint_high_ab",
+      "task": "3class",
+      "point": {
+        "id": "K3_joint_high",
+        "task": "3class",
+        "changed": {
+          "tau_nmda_ms": 120.0,
+          "nmda_conductance_scale": 1.15,
+          "excitatory_tau_ms": 24.0,
+          "inhibitory_tau_ms": 12.0,
+          "background_scale": 1.025,
+          "gaba_decay_ms": 6.0
+        }
+      },
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 120.0,
+          "background_scale": 1.025,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 24.0,
+          "nmda_conductance_scale": 1.15,
+          "inhibitory_tau_ms": 12.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 6.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_high_ab.npz",
+        "sha256": "1e851072b09e9999bbd213330de1a147fe1a46b4626575cdf500fb95c150857c"
+      },
+      "isolated": {
+        "0": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_high_ab_slot0.npz",
+          "sha256": "47545fde23b0e830b7cfbd4f38e21fb706c8a57b5a7d45916b985510d5e6553c"
+        },
+        "1": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_high_ab_slot1.npz",
+          "sha256": "38640cc708b666881a10c148035f836fa0b049bd67ecce0c57521e8d3174abba"
+        }
+      },
+      "parameter_vectors": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_high_ab_parameter_vectors.npz",
+        "sha256": "5eb14709c509611a1a1bf7f90581beada6c4d6a4ed7e844b44e13a1df61608bc"
+      },
+      "dense": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_high_ab_dense.npz",
+        "sha256": "14d2a0225af91d503be5af6cdc2bba16aaf0eb05aa13527380c5f4a65f6253c1"
+      },
+      "dense_check": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 1.3877787807814457e-17,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 3.469446951953614e-18,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 1.3877787807814457e-17,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 3.469446951953614e-18
+        }
+      },
+      "isolated_checks": {
+        "0": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        },
+        "1": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        }
+      },
+      "sensitivity_field": "i_state_V_mV",
+      "changed_parameter_enters_state": true,
+      "passed": true
+    },
+    {
+      "id": "K3_joint_high_ba",
+      "task": "3class",
+      "point": {
+        "id": "K3_joint_high",
+        "task": "3class",
+        "changed": {
+          "tau_nmda_ms": 120.0,
+          "nmda_conductance_scale": 1.15,
+          "excitatory_tau_ms": 24.0,
+          "inhibitory_tau_ms": 12.0,
+          "background_scale": 1.025,
+          "gaba_decay_ms": 6.0
+        }
+      },
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 120.0,
+          "background_scale": 1.025,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 24.0,
+          "nmda_conductance_scale": 1.15,
+          "inhibitory_tau_ms": 12.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 6.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_high_ba.npz",
+        "sha256": "a0c90529aa1ee3f13a2e7a9830535779138d038eae9930b8315cd639f51ff6d5"
+      },
+      "isolated": {
+        "0": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_high_ba_slot0.npz",
+          "sha256": "af5aa1449d6ebb42886e4ebc3a7113cc265ec4f720d9ca3db395fac5e49aeb11"
+        },
+        "1": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_high_ba_slot1.npz",
+          "sha256": "2e2164723fed664b5362168cd2414efa3c003c831132bb228f8ecbf63b2a499f"
+        }
+      },
+      "parameter_vectors": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\3class\\K3_joint_high_ba_parameter_vectors.npz",
+        "sha256": "88fc081d373cecfe233969761005e7e6e23ecfe739edbc3304536f8add7b3a18"
+      },
+      "dense": null,
+      "dense_check": null,
+      "isolated_checks": {
+        "0": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        },
+        "1": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        }
+      },
+      "sensitivity_field": "i_state_V_mV",
+      "changed_parameter_enters_state": true,
+      "passed": true
+    },
+    {
+      "id": "K4_joint_low_ab",
+      "task": "4class",
+      "point": {
+        "id": "K4_joint_low",
+        "task": "4class",
+        "changed": {
+          "tau_nmda_ms": 80.0,
+          "nmda_conductance_scale": 0.85,
+          "excitatory_tau_ms": 16.0,
+          "inhibitory_tau_ms": 8.0,
+          "background_scale": 0.975,
+          "gaba_decay_ms": 4.0
+        }
+      },
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 80.0,
+          "background_scale": 0.975,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 16.0,
+          "nmda_conductance_scale": 0.85,
+          "inhibitory_tau_ms": 8.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_low_ab.npz",
+        "sha256": "cbda6d5cb48ba5977bf21e58b7d2c90531f1944d99ae708f9bbb920bd4d03cea"
+      },
+      "isolated": {
+        "0": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_low_ab_slot0.npz",
+          "sha256": "ae7ded90d9327d93201188ed885d6c3725402495dcdad6f89df3a5bf0dc81432"
+        },
+        "1": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_low_ab_slot1.npz",
+          "sha256": "0e14a40549dfc72c458fcdfce3259e4b5f9d5b46e60ffd3bb62a0214d08c4e71"
+        }
+      },
+      "parameter_vectors": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_low_ab_parameter_vectors.npz",
+        "sha256": "77927f135fe0b735673e5b5fee4aaf253332ea42390b52fdfa7b45f24370c400"
+      },
+      "dense": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_low_ab_dense.npz",
+        "sha256": "5c515327cfa18bf7e8351e24eae3747aa6aa098b1eaade2e84ba6b863bb2352f"
+      },
+      "dense_check": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 1.3877787807814457e-17,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 6.938893903907228e-18,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 2.7755575615628914e-17,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 3.469446951953614e-18
+        }
+      },
+      "isolated_checks": {
+        "0": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        },
+        "1": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        }
+      },
+      "sensitivity_field": "i_state_V_mV",
+      "changed_parameter_enters_state": true,
+      "passed": true
+    },
+    {
+      "id": "K4_joint_low_ba",
+      "task": "4class",
+      "point": {
+        "id": "K4_joint_low",
+        "task": "4class",
+        "changed": {
+          "tau_nmda_ms": 80.0,
+          "nmda_conductance_scale": 0.85,
+          "excitatory_tau_ms": 16.0,
+          "inhibitory_tau_ms": 8.0,
+          "background_scale": 0.975,
+          "gaba_decay_ms": 4.0
+        }
+      },
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 80.0,
+          "background_scale": 0.975,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 16.0,
+          "nmda_conductance_scale": 0.85,
+          "inhibitory_tau_ms": 8.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 4.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_low_ba.npz",
+        "sha256": "b741be1b5ef88dd27c362ed632c7dd0764611f07f335955f96772352d085b562"
+      },
+      "isolated": {
+        "0": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_low_ba_slot0.npz",
+          "sha256": "523286f3f177204d594997c202ebd9c71739a98d3dc375bd235e77fcb1a2dac7"
+        },
+        "1": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_low_ba_slot1.npz",
+          "sha256": "99c4820fb533a68ab7477b692ba9769a8b10fbc7cc1bc0b4fa27c0f84951c688"
+        }
+      },
+      "parameter_vectors": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_low_ba_parameter_vectors.npz",
+        "sha256": "81a86c0a5fd6efa92b37b716305988863af2ed39db70435cc95c446222cd56cd"
+      },
+      "dense": null,
+      "dense_check": null,
+      "isolated_checks": {
+        "0": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        },
+        "1": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        }
+      },
+      "sensitivity_field": "i_state_V_mV",
+      "changed_parameter_enters_state": true,
+      "passed": true
+    },
+    {
+      "id": "K4_joint_high_ab",
+      "task": "4class",
+      "point": {
+        "id": "K4_joint_high",
+        "task": "4class",
+        "changed": {
+          "tau_nmda_ms": 120.0,
+          "nmda_conductance_scale": 1.15,
+          "excitatory_tau_ms": 24.0,
+          "inhibitory_tau_ms": 12.0,
+          "background_scale": 1.025,
+          "gaba_decay_ms": 6.0
+        }
+      },
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 120.0,
+          "background_scale": 1.025,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 24.0,
+          "nmda_conductance_scale": 1.15,
+          "inhibitory_tau_ms": 12.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 6.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_high_ab.npz",
+        "sha256": "a7fc241dd286bc1063e890de148c508d5b9fa07525d7017a1b3678c6f830e16a"
+      },
+      "isolated": {
+        "0": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_high_ab_slot0.npz",
+          "sha256": "ae7ded90d9327d93201188ed885d6c3725402495dcdad6f89df3a5bf0dc81432"
+        },
+        "1": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_high_ab_slot1.npz",
+          "sha256": "2ab84aeb88cc8a7f695766ad83f21a540d62c7bc221dd6b643defa1935402d8c"
+        }
+      },
+      "parameter_vectors": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_high_ab_parameter_vectors.npz",
+        "sha256": "6de530d4744a9a2581a82e289eccd5c3fe5e5e93ef40af5946a0f59c22cf71d1"
+      },
+      "dense": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_high_ab_dense.npz",
+        "sha256": "e95f622f5dde84542d8a26735381f4f9616c2a17e76cbde3cd9201880bb53201"
+      },
+      "dense_check": {
+        "passed": true,
+        "errors": [],
+        "measurements": {
+          "pool_times_ms_max_abs": 0.0,
+          "e_state_times_ms_max_abs": 0.0,
+          "e_state_V_mV_max_abs": 0.0,
+          "e_state_gea_max_abs": 1.3877787807814457e-17,
+          "e_state_gi_max_abs": 0.0,
+          "e_state_gen_max_abs": 6.938893903907228e-18,
+          "e_state_xpre_max_abs": 0.0,
+          "e_state_spre_max_abs": 0.0,
+          "i_state_times_ms_max_abs": 0.0,
+          "i_state_V_mV_max_abs": 0.0,
+          "i_state_gea_max_abs": 2.7755575615628914e-17,
+          "i_state_gi_max_abs": 0.0,
+          "i_state_gen_max_abs": 3.469446951953614e-18
+        }
+      },
+      "isolated_checks": {
+        "0": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        },
+        "1": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        }
+      },
+      "sensitivity_field": "i_state_V_mV",
+      "changed_parameter_enters_state": true,
+      "passed": true
+    },
+    {
+      "id": "K4_joint_high_ba",
+      "task": "4class",
+      "point": {
+        "id": "K4_joint_high",
+        "task": "4class",
+        "changed": {
+          "tau_nmda_ms": 120.0,
+          "nmda_conductance_scale": 1.15,
+          "excitatory_tau_ms": 24.0,
+          "inhibitory_tau_ms": 12.0,
+          "background_scale": 1.025,
+          "gaba_decay_ms": 6.0
+        }
+      },
+      "parameters": [
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 120.0,
+          "background_scale": 1.025,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 24.0,
+          "nmda_conductance_scale": 1.15,
+          "inhibitory_tau_ms": 12.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 6.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        },
+        {
+          "w_plus": 1.6,
+          "inhibition_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "background_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "excitatory_tau_ms": 20.0,
+          "nmda_conductance_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "ampa_decay_ms": 2.0,
+          "gaba_decay_ms": 5.0,
+          "sensory_event_scale": 1.0,
+          "w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "effective_w_minus": 0.8941176470588235
+        }
+      ],
+      "snapshot": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_high_ba.npz",
+        "sha256": "3db486d95cf1e19bd281ce263552cfe01528750d29d67b8f7c42da16e296b80e"
+      },
+      "isolated": {
+        "0": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_high_ba_slot0.npz",
+          "sha256": "3c70052c1c2c8fa69b218679d107ebbcf7b536454e0d8fcc59b4c2a5f4e07de3"
+        },
+        "1": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_high_ba_slot1.npz",
+          "sha256": "99c4820fb533a68ab7477b692ba9769a8b10fbc7cc1bc0b4fa27c0f84951c688"
+        }
+      },
+      "parameter_vectors": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261105_v32\\joint_intrinsic_CPU_01\\4class\\K4_joint_high_ba_parameter_vectors.npz",
+        "sha256": "4c4ee1a0e1e68c78514f6183e2b0e21dad12675c9b9cd955e1b518b8291714dc"
+      },
+      "dense": null,
+      "dense_check": null,
+      "isolated_checks": {
+        "0": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        },
+        "1": {
+          "passed": true,
+          "errors": [],
+          "measurements": {
+            "pool_times_ms_max_abs": 0.0,
+            "e_state_times_ms_max_abs": 0.0,
+            "e_state_V_mV_max_abs": 0.0,
+            "e_state_gea_max_abs": 0.0,
+            "e_state_gi_max_abs": 0.0,
+            "e_state_gen_max_abs": 0.0,
+            "e_state_xpre_max_abs": 0.0,
+            "e_state_spre_max_abs": 0.0,
+            "i_state_times_ms_max_abs": 0.0,
+            "i_state_V_mV_max_abs": 0.0,
+            "i_state_gea_max_abs": 0.0,
+            "i_state_gi_max_abs": 0.0,
+            "i_state_gen_max_abs": 0.0
+          }
+        }
+      },
+      "sensitivity_field": "i_state_V_mV",
+      "changed_parameter_enters_state": true,
+      "passed": true
+    }
+  ],
+  "full_neurons_per_replica": 2000,
+  "replicas": 2,
+  "dt_ms": 0.1,
+  "dtype": "float64",
+  "technical_replays_not_behavioral_data": true,
+  "new_Kaggle_jobs": 0,
+  "human_fit_evaluated": false,
+  "goal_complete": false,
+  "actual_process_seconds": 40.703125,
+  "wall_seconds": 41.5
+}

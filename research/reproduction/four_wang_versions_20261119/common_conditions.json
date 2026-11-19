@@ -1,0 +1,107 @@
+{
+  "numerics": {
+    "dt_ms": 0.1,
+    "integration_duration_ms": 3000,
+    "method": "Euler",
+    "dtype": "float64",
+    "recurrent_delay_ms": 0.5,
+    "sensory_delay_ms": 0.0,
+    "E_refractory_ms": 2.0,
+    "I_refractory_ms": 1.0,
+    "voltage_integrates_during_refractory": true
+  },
+  "sensory_protocol": {
+    "onset_ms": 50,
+    "offset_ms": 550,
+    "duration_ms": 500,
+    "bins": 30,
+    "rate_dose": "preserve_expected_events",
+    "image_evidence_tick_compensation": true,
+    "controls_keep_declared_Hz": true,
+    "per_image_or_noise_normalization": false
+  },
+  "configuration_precedence": "Frozen native_protocol overrides legacy capsule base_job fields (20Hz, dwell50ms, 1050ms). Actual execution is >25Hz, no dwell, sensory50-550ms.",
+  "input_scaling": {
+    "3class": {
+      "global_gain": 16.0,
+      "contrast": 0.25,
+      "gain_hz": 596.4574827747628,
+      "human_head_static_q95": 1.0730018794008156
+    },
+    "4class": {
+      "global_gain": 8.0,
+      "contrast": 1.0,
+      "gain_hz": 283.06957658674565,
+      "visual_head_static_q95": 1.1304641207245285
+    },
+    "stage_order": "Frozen image evidence is already after ReLU and frozen contrast. Apply registered shared class gains once, then gainHz and per-bin event-preserving tick compensation. Do not repeat ReLU/contrast normalization.",
+    "latest_K3_working_class_scaling_already_applied": false,
+    "latest_K3_future_DATA_scaling_application_count_required": 1,
+    "distinct_RFF_visual_base_positive_scale95": "Preserved in mapping metadata; not interchangeable with selected-head static_q95."
+  },
+  "decision": {
+    "rule": "first_strict_threshold_crossing",
+    "threshold_hz": 25,
+    "rate_window_ms": 50,
+    "causal_rate_window": true,
+    "dwell_ms": 0,
+    "ties_and_timeouts_remain_accuracy_errors": true
+  },
+  "geometry": {
+    "3class": {
+      "N": 3000,
+      "NE": 2400,
+      "NI": 600,
+      "selective_pool_size_each": 360,
+      "NS": 1320
+    },
+    "4class": {
+      "N": 4000,
+      "NE": 3200,
+      "NI": 800,
+      "selective_pool_size_each": 480,
+      "NS": 1280
+    }
+  },
+  "DT": {
+    "slope": 1.0,
+    "offset_s": {
+      "3class": 0.59814051609296,
+      "4class": 0.40484409904298024
+    },
+    "offset_frozen_on_reference": true
+  },
+  "confidence": {
+    "raw_predictor": "winner_rate_minus_strongest_rival_at_decision",
+    "primary_family": "sigmoid",
+    "secondary_family": "histogram",
+    "reference_only_frozen_maps": true,
+    "sigmoid_formula": "100 * sigmoid(intercept + slope * log1p(gap_hz))",
+    "histogram_formula": "clamped linear interpolation using frozen x/y knots",
+    "aggregation_order": "map each available unique-decision path, then average",
+    "refitted_for_these_comparisons": false,
+    "outside_cost_and_choice_selection": true
+  },
+  "cost": {
+    "formula": "max(MAE_accuracy/m_accuracy, MAE_mean_DT/m_DT)",
+    "cell_weight": "equal class x noise",
+    "confidence_in_cost": false,
+    "RT_in_cost": false,
+    "last_registered_acceptance": "both normalized errors <= 1, R10 for one locked identity, choice/bias/tie/timeout noninferiority",
+    "app_goal_cleared": true
+  },
+  "environment_recorded": {
+    "Python": "3.13.16",
+    "Brian2": "2.10.1",
+    "Brian2CUDA": "1.0b1",
+    "CUDA": "12.8.93",
+    "g++": "13.3.0",
+    "GPU": "Tesla T4 x2",
+    "driver": "580.178.04",
+    "BoTorch": "0.18.1",
+    "GPyTorch": "1.15.2",
+    "linear_operator": "0.6.1"
+  },
+  "seed_warning": "Keep full paired plan and circuit slots. W0 repeat slots share masterseed2026110201; they are not ten independent masterseeds.",
+  "model_training": "Same frozen SNN checkpoints across each task's two versions; no Conv3 retraining in these four comparisons. K3j2 composite head identity is not a full rank-one experiment."
+}

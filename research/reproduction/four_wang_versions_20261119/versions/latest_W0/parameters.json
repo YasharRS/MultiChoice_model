@@ -1,0 +1,104 @@
+{
+  "task": "4class",
+  "method": "Same W0 connector and input as supplied_W0; different physiological Wang parameter point.",
+  "selected_record_index": 1,
+  "selected_record_id": "intrinsic_Bayesian_R1_step-fd3fc0a4f9fc",
+  "physical_trial_identity": "5593b6a099e2c093f3d06d1e58a8fdcd3bce5c150a71f4cd07bd113eb5875e6c",
+  "intrinsic_parameters": {
+    "ampa_decay_ms": 2.0,
+    "background_scale": 1.0,
+    "effective_w_minus": 0.8872883092666811,
+    "effective_w_plus": 1.63869958082214,
+    "excitatory_tau_ms": 19.38892062753439,
+    "gaba_decay_ms": 5.0,
+    "inhibition_scale": 0.9818509117700159,
+    "inhibitory_tau_ms": 10.496287725865841,
+    "nmda_conductance_scale": 0.8705756446119527,
+    "selective_recurrence_scale": 1.0,
+    "sensory_event_scale": 1.0,
+    "tau_nmda_ms": 115.0,
+    "w_minus": 0.8872883092666811,
+    "w_plus": 1.63869958082214
+  },
+  "class_gain_spec": {
+    "anchors": "unchanged_zero_vector",
+    "class_log_gains": [
+      0.0,
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "clean_train_q95_fixed": true,
+    "controls": "unchanged_nominal_evidence",
+    "coordinates": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dependent": "-sum(v)",
+    "global_gain_fixed": true,
+    "image_or_noise_normalization": false,
+    "multipliers": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "schema": "filtered_wang_post_frozen_class_scaling_v1",
+    "stage": "post_frozen_nonnegative_evidence_class_scaling"
+  },
+  "repeat_ids": [
+    0
+  ],
+  "source_identity": {
+    "schema": "filtered_wang_native_identity_v1",
+    "task": "4class",
+    "package_sha256": "d300204249025b64c43676b810eff7a9ff1296030560f03f795d555ca13b5b38",
+    "request_sha256": "89d5615189a3c303bedb3ea98cb911df043cdd7f30cf13add8ab7409d9c434c5",
+    "geometry_sha256": "b8e988eddd8499b63cf0e590e1e3c6041600888cffa4d97cc593ff9d6ae22244",
+    "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+    "phase": "all",
+    "full_images": 720,
+    "executor_schema": "filtered_wang_intrinsic_execution_binding_v1",
+    "bridge_lock_sha256": "f9cfb586c1d7f32a9149ef0c727124028a0e069e0639a558000e1c96c9f257a9",
+    "selected_head_sha256": "85864481a13db182f66e40c4bc2fc8d4ef73a1cae2274e491c301e97e5ea591d",
+    "selected_reference_bank_sha256": "1ffc216e9138ca060ea07f4a9e1a9d6dff29dacdbc758d71f28d9cdad149c4cf",
+    "selected_class_gain_spec": {
+      "anchors": "unchanged_zero_vector",
+      "class_log_gains": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "clean_train_q95_fixed": true,
+      "controls": "unchanged_nominal_evidence",
+      "coordinates": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dependent": "-sum(v)",
+      "global_gain_fixed": true,
+      "image_or_noise_normalization": false,
+      "multipliers": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "schema": "filtered_wang_post_frozen_class_scaling_v1",
+      "stage": "post_frozen_nonnegative_evidence_class_scaling"
+    },
+    "reference_mode": "retained_reference_after_bounded_no_gain",
+    "selected_reference_repeat_ids": [
+      0
+    ],
+    "reference_selected_physical_trial_identity": "df75da130b7bd234434a8134dec7e723b9776cac63fc83c83aed25dd4e9b882f"
+  },
+  "geometry_sha256": "b8e988eddd8499b63cf0e590e1e3c6041600888cffa4d97cc593ff9d6ae22244",
+  "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+  "raw_circuit_choices": true,
+  "choice_decoder_fitted": false,
+  "accepted_final_fit": false
+}

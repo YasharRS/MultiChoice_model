@@ -1,0 +1,125 @@
+{
+  "admitted_for_exploration_only": true,
+  "base_bridge_sha256": "9506e75dee5b07623b66fcde7646c6b8a285ff5203bb350a0c99e801ed1f8591",
+  "base_evidence_sha256": "c19f5eeaa1ccffc70590ff37f0ab030d61d41593ac922f40011fb306192d298d",
+  "baseline_bank_sha256": "560994e3074f3a3dd7d433dc742afd6286504d81cd84961e3639aef1b8b9412c",
+  "exploratory_registration_sha256": "a21ff2956caaad12fc44b6cc288563b816ee948da0a4174ab9916dc9693f8073",
+  "filtered_target_file_sha256": "aee4efdbdb1f496f902249b5a6a94152c6c747b731899afc4bf26d162f07a1fc",
+  "filtered_target_sha256": "d38c39da7f5831be6dcf9b3e357c789c1c3a924745e07caf273f3bdfc9f8e6f3",
+  "head_noninferiority_qualified": false,
+  "mode": "exploratory_verified_R3_fixed_head",
+  "paired_plan_sha256": "dc83516adf387fa1c19c65c769f9be82ad03b8d1c45c1a60c57e1df473ef8add",
+  "phase": "all",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\wa_dt500_pos_probe_01\\registration.json",
+    "sha256": "41f97e06ccba9a0efc1be61459a3969102138eb4c30eed04ced4ba3cc3cf15d4"
+  },
+  "schema": "filtered_wang_exploratory_native_requests_v1",
+  "scope": "filtered_DT3_C1_full_cohort_fit",
+  "task": "3class",
+  "trials": [
+    {
+      "class_gain_spec": {
+        "anchors": "unchanged_zero_vector",
+        "class_log_gains": [
+          0.0,
+          0.05,
+          -0.05
+        ],
+        "clean_train_q95_fixed": true,
+        "controls": "unchanged_nominal_evidence",
+        "coordinates": [
+          0.0,
+          0.05
+        ],
+        "dependent": "-sum(v)",
+        "global_gain_fixed": true,
+        "image_or_noise_normalization": false,
+        "multipliers": [
+          1.0,
+          1.0512710963760241,
+          0.951229424500714
+        ],
+        "schema": "filtered_wang_post_frozen_class_scaling_v1",
+        "stage": "post_frozen_nonnegative_evidence_class_scaling"
+      },
+      "id": "reference-working-head",
+      "parameters": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "excitatory_tau_ms": 20.0,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "nmda_conductance_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "w_minus": 0.8941176470588235,
+        "w_plus": 1.6
+      },
+      "repeat_ids": [
+        0
+      ],
+      "threshold_hz": 25.0,
+      "thresholds_hz": [
+        25.0
+      ]
+    },
+    {
+      "class_gain_spec": {
+        "anchors": "unchanged_zero_vector",
+        "class_log_gains": [
+          0.0,
+          0.05,
+          -0.05
+        ],
+        "clean_train_q95_fixed": true,
+        "controls": "unchanged_nominal_evidence",
+        "coordinates": [
+          0.0,
+          0.05
+        ],
+        "dependent": "-sum(v)",
+        "global_gain_fixed": true,
+        "image_or_noise_normalization": false,
+        "multipliers": [
+          1.0,
+          1.0512710963760241,
+          0.951229424500714
+        ],
+        "schema": "filtered_wang_post_frozen_class_scaling_v1",
+        "stage": "post_frozen_nonnegative_evidence_class_scaling"
+      },
+      "id": "focused_intrinsic_R1_step-beab17f2c5d3",
+      "parameters": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "excitatory_tau_ms": 20.253896103896103,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 1.013047077922078,
+        "inhibitory_tau_ms": 10.401948051948054,
+        "nmda_conductance_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "w_minus": 0.8941176470588235,
+        "w_plus": 1.6
+      },
+      "repeat_ids": [
+        0
+      ],
+      "threshold_hz": 25.0,
+      "thresholds_hz": [
+        25.0
+      ]
+    }
+  ],
+  "working_head_sha256": "15f76e88562f18fbaa26365875a1cf56d4544588d035c8d6dcc11a68e8396641",
+  "working_reference_bank_sha256": "6cf94bca63e0a9afca7dc9b18486b7bea538c1cf561503f2cc74a1bf3be4fd0d",
+  "working_reference_sha256": "2c183915bc09799edd4931783a5182731a85b3503a0caf083cf86e37cc40292b"
+}

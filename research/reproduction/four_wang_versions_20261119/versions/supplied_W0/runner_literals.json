@@ -1,0 +1,71 @@
+{
+  "PAYLOAD": "W0_wang_fit_v50_input.bin",
+  "PAYLOAD_SHA256": "4cb272f465253c6ecc6d3bb7f6c6d269cb7aa165aa72f16ab895daff664892f3",
+  "RESUME_FROM": "",
+  "TASK": "4class",
+  "GEOMETRY_SHA256": "b8e988eddd8499b63cf0e590e1e3c6041600888cffa4d97cc593ff9d6ae22244",
+  "PACKAGE_SHA256": "d0f2eae4d348e963201b5ad950ae8e4ba8b3ad8c79ce9baac5d46b6da4840193",
+  "OVERLAY_SHA256": {
+    "decision/config.py": "1ec5050f70f25ae3e0aa340e9e3c4baa01323115165216c6458bbed2602ec9b3",
+    "decision/synaptic_precision_graph.py": "458a2270b380f8f6eb85335b748cdafab87a3fd7f4f6de75f7b6f384604f7874",
+    "decision/sized_kinetic_validation.py": "bef1cd659e00edf60ed3882e129279b55f28fd82a3de1411d8cb51fe7847f774",
+    "behavioral/research/roshan_native_protocol.py": "c4a42b3c269ba9d1f2128247000c8c1c7bfec161c495458f868991dc6deb1265",
+    "behavioral/research/wang_accuracy_dt_stage.py": "d83c0adebdee0636cfb314d3908fff0df2306c5b23c9d03e57a7027f67ef5614",
+    "behavioral/research/control_eligibility.py": "3074a899efedf8dbd742de6e1b617569c02587b17037ae29fcfe68b8659ea184",
+    "tools/final_wang_kaggle_gpu.py": "7038a47fa6fadf3f445f5f805278a76f186aa7f3b3b4ef90ad2626fe1ce418b4",
+    "tools/staged_wang_native_runner.py": "e480f38424b24b0e007154f56a85c0f46d593751896ac5fce27c04fcdfdb2688",
+    "tools/accuracy_dt_wang_hosted_entry.py": "18307c637ed894fec52968ce92564a233c83b2fefd7c7df6817fdeff84ff5366",
+    "tools/wang_staged_cache.py": "b5bd81254f0fc7168592ce9b0f093f1235eb5e8021134cf860cfcb22c07414a8",
+    "tools/filtered_wang_native.py": "f41cfb8ffdf50e4375284d5d1e9d21709ab1c7bb3ea5ffa81b175120d702b63b",
+    "tools/adaptive_filtered_wang_hosted_entry.py": "aac0b40ad37c49acfd1f8183f093fb917d24f164038702083fc9a467dfe60f0e",
+    "tools/intrinsic_filtered_wang_native.py": "afbf113a5f9a8f22f356b3ec1716cd182c0992ffe2bbe5330cf94c6b4d5a81ac",
+    "tools/intrinsic_filtered_wang_hosted_entry.py": "3dd9a0ee0e4ac09cc303bda3cbbafb50de7cc8c8c7273f5435222bc5e6ac1a03",
+    "base_job.json": "5b84c46ca06bcdd3cadec21b407992e72ef7fb26e7c5a9dea7fc25bc186b36d6",
+    "paired_plan.json": "96b8a95e4521ac5ebf6b00ee8588097c7eb776321510fc2afb8d1423973e1d5e",
+    "accuracy_dt_native_request.json": "65a647d65164d1a176f18454ebea6cc47f1ff579b36aada3f5f6b66ac4db761e",
+    "adaptive_execution_binding.json": "30b1870012776d810b4a80ffef7b3fbb97a26e2442a543b3ad46805b6ddc731b"
+  },
+  "observed_overlay": {},
+  "CUDA_REDIST": "https://developer.download.nvidia.com/compute/cuda/redist/",
+  "CUDA_VERSION": "12.8.93",
+  "CUDA_ARCHIVES": [
+    [
+      "cuda_nvcc",
+      "12.8.93",
+      79015464,
+      "9961b3484b6b71314063709a4f9529654f96782ad39e72bf1e00f070db8210d3"
+    ],
+    [
+      "cuda_cudart",
+      "12.8.90",
+      1354240,
+      "8d566b5fe745c46842dc16945cf36686227536decd2302c372be86da37faca68"
+    ],
+    [
+      "cuda_cccl",
+      "12.8.90",
+      928524,
+      "0740e9e01e4f15e17c5ab8d68bba4f8ec0eb6b84edccba4ac45112d2d2174e4b"
+    ],
+    [
+      "libcurand",
+      "10.3.9.90",
+      88606668,
+      "32a5ec30be446c1b7228d1bc502b2f029cc8b59a5e362c70d960754fa646778b"
+    ],
+    [
+      "cuda_profiler_api",
+      "12.8.90",
+      16180,
+      "f97b3779e909caa5edf56606432ec1dd3173a5d3d503ef39f367467dbdb006b7"
+    ]
+  ],
+  "CUDA_SMOKE": "\n#include <cuda_runtime.h>\n#include <cuda_profiler_api.h>\n#include <curand.h>\n#include <curand_kernel.h>\n#include <thrust/device_vector.h>\n#include <cstdio>\n\n__global__ void probe(int *value) { *value = 128; }\n\nint main() {\n    int n = 0, runtime = 0, version = 0, host = 0;\n    char pci[64] = {};\n    int *device = nullptr;\n    if (cudaGetDeviceCount(&n) != cudaSuccess || n != 1) return 2;\n    if (cudaRuntimeGetVersion(&runtime) != cudaSuccess || runtime != 12080) return 3;\n    if (curandGetVersion(&version) != CURAND_STATUS_SUCCESS) return 4;\n    if (cudaDeviceGetPCIBusId(pci, sizeof pci, 0) != cudaSuccess) return 5;\n    if (cudaMalloc(&device, sizeof host) != cudaSuccess) return 6;\n    probe<<<1, 1>>>(device);\n    if (cudaMemcpy(&host, device, sizeof host, cudaMemcpyDeviceToHost) != cudaSuccess || host != 128) return 7;\n    if (cudaFree(device) != cudaSuccess) return 8;\n    std::printf(\"%s %d %d\\n\", pci, runtime, version);\n}\n",
+  "packages": [
+    "brian2==2.10.1",
+    "brian2cuda==1.0b1",
+    "botorch==0.18.1",
+    "gpytorch==1.15.2",
+    "linear_operator==0.6.1"
+  ]
+}

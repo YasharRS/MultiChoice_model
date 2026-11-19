@@ -1,0 +1,19 @@
+{
+  "schema": "user_selected_combined_DT3_C1_preprocessing_v1",
+  "user_selection": "DT:method3 whole-trial DT-trigger removal;confidence:method1 Roshan-inspired confidence-image screen,for both tasks.",
+  "status": "Selected after retrospective six-method comparison;not prospective preregistration.",
+  "source_sha256": "590c2c6d5cca779476997af94557e560766297ae6a45e1f734850b3336c6ef45",
+  "DT_operation": "Drop the entire original row for the exact frozen15/76method3 DTflags. Retain every measured value and original row order/identity of remaining trials.",
+  "C_operation": "On remaining rows,apply the exact frozen RoshanCimage mask122/162;valid_C=False for Cscreened rows only. Preserve numerical confidence values for audit,raw validity flags and all other remaining endpoints.",
+  "ordering": "Apply the previously fixed DT and C masks;no new threshold,variance reranking,confidence-map fit or model-residual-based exclusions. Fixed-mask operations commute.",
+  "timing_rule": "Previously frozen participant-by-task upper log(t)>Q3+3IQR,positive finite original DT,linear quantiles,pooling classes/noises,no iteration/no generic150ms lower cutoff.",
+  "Roshan_scope": "Quota adaptation:22.5% highest across-human Cvariance images from original data,round-half-up122/540 and162/720,stable index tie break,Cendpointonly. It is not a global removal of these images or recovery of an unreported numeric variance threshold.",
+  "expected_retained_rows": {"3class": 10785,"4class": 14324},
+  "expected_valid_C_rows": {"3class": 8350,"4class": 11117},
+  "expected_C_masked_retained_rows": {"3class": 2435,"4class": 3207},
+  "source_coverage": "20participants/task,all540/720images remain forchoice/DT/RT;418/558images remain for confidence.",
+  "derived_flags": "Preserve raw_valid_C/raw_valid_joint;update valid_C and valid_joint consistently. Append explicit preprocessing provenance;do not modify measured values or source identifiers.",
+  "margins": "Reuse unchanged whole-DT choice/JSD/accuracy/DT/RT targets and200draw margins. Recompute combined C means and200 common-source/independent-person Cdraws with originalseeds3003475188/3791137992 and masksfixed.",
+  "storage": "Two separate local CSVs,one per task,inside NTFS-compressed directory;no raw human data/thresholds/exclusionIDs committed. Preserve original canonical CSV.",
+  "fitting_handoff": "New dataset/target identities are required. Old scores/objective histories cannot be mixed with this target. Endpoint-aware loaders must respect valid_C without deleting valid choice/DT/RT rows. Native C comparisons must use the matching frozen image mask. No fitting or GPU submission is started by preprocessing."
+}

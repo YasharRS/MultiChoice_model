@@ -1,0 +1,60 @@
+{
+  "schema": "causal_cumulative_kernel_mapping_v1",
+  "classes": [
+    "car",
+    "cow",
+    "cup",
+    "pear"
+  ],
+  "representation": "regional_sum",
+  "gamma": 0.0011953802881932022,
+  "positive_scale95": 1.1304641207245285,
+  "fit_manifest": {
+    "protocol_sha256": "092a11017ef41a491e5e8eb99ab6d88cf8329d068b0da6ca5fd8f56027382d74",
+    "training_sources_sha256": "5a1ccd19a4d344183e28782d32005f772fefd2d3d7895f2a5da6696bff771b78",
+    "training_rows": 8976,
+    "provenance": {
+      "task": "4class",
+      "classes": [
+        "car",
+        "cow",
+        "cup",
+        "pear"
+      ],
+      "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+      "checkpoint_metadata_sha256": "cd709aa28454255c89f0d98d3398ba3ea30de870204e3de05bc95a051da97d6c",
+      "parameter_sha256": "df8096ac5974d5ee28740a47d879b0a25129a8e6526819ffbdc592f1600c2b1b",
+      "profile": "gray_background",
+      "model_settings": {
+        "conv1_t": 5.0,
+        "conv2_t": 5.0,
+        "conv3_t": 2.0
+      },
+      "channel_threshold_sha256": "28df293fdd3fae95fcbc226fb882db6e533bc8b272446409626db0c0a7e6c210",
+      "activation_sha256": "d143fcb9806fe7d400f166c154051544cf743bd691fdc700c640167f5c4666e2",
+      "case": "trained",
+      "representation": "regional_sum",
+      "proof_sha256": "a79fa5996a670e2a91acf1bc824bc82cc2ca5341e5e2c9c1c0357f54cab01b98",
+      "threshold": 2.0,
+      "activation_settings": {
+        "conv1_t": 5.0,
+        "conv2_t": 5.0
+      },
+      "source_origin": "yasharrshahir/vision-cases-4c-20261031t201300z/1",
+      "identical_matched_pixels": true,
+      "input_audit_sha256": "ef4090ecdbe835a05e06cd2a9dc5a2b468759f094ec2ebcae508b9f0033d10bd",
+      "no_TEST_selection": true
+    },
+    "lambda_value": 0.0001,
+    "bandwidth_factor": 1.0,
+    "drive": "rectified_causal_cumulative_kernel_scores",
+    "human_fit_acceptance": false,
+    "test_used_for_selection": false
+  },
+  "seed": 0,
+  "family": "causal_cumulative_anchored_rff",
+  "zero_input_output": "exact_zero",
+  "temporal": true,
+  "bias": false,
+  "npz_sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+}

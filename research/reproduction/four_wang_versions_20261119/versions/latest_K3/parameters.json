@@ -1,0 +1,66 @@
+{
+  "task": "3class",
+  "method": "Base connector plus half-amplitude shared rank-one correction; same class gains; excitatory membrane time constant 24 ms. Half correction does NOT mean halving all weights.",
+  "selected_record_index": 1,
+  "selected_record_id": null,
+  "physical_trial_identity": "5d421a1ed337f8c39e75e549fdf9b2176a647a4f2a340400dec7b0ce5d6ce151",
+  "intrinsic_parameters": {
+    "w_plus": 1.6,
+    "inhibition_scale": 1.0,
+    "tau_nmda_ms": 100.0,
+    "background_scale": 1.0,
+    "selective_recurrence_scale": 1.0,
+    "excitatory_tau_ms": 24.0,
+    "nmda_conductance_scale": 1.0,
+    "inhibitory_tau_ms": 10.0,
+    "ampa_decay_ms": 2.0,
+    "gaba_decay_ms": 5.0,
+    "sensory_event_scale": 1.0,
+    "w_minus": 0.8941176470588235,
+    "effective_w_plus": 1.6,
+    "effective_w_minus": 0.8941176470588235
+  },
+  "class_gain_spec": {
+    "anchors": "unchanged_zero_vector",
+    "class_log_gains": [
+      0.0,
+      0.05,
+      -0.05
+    ],
+    "clean_train_q95_fixed": true,
+    "controls": "unchanged_nominal_evidence",
+    "coordinates": [
+      0.0,
+      0.05
+    ],
+    "dependent": "-sum(v)",
+    "global_gain_fixed": true,
+    "image_or_noise_normalization": false,
+    "multipliers": [
+      1.0,
+      1.0512710963760241,
+      0.951229424500714
+    ],
+    "schema": "filtered_wang_post_frozen_class_scaling_v1",
+    "stage": "post_frozen_nonnegative_evidence_class_scaling"
+  },
+  "repeat_ids": [
+    0
+  ],
+  "source_identity": {
+    "schema": "fixed_half_K3_timing_native_stage_identity_v1",
+    "task": "3class",
+    "package_sha256": "5ddb53f752784ff21a31a9e136eb841034d39651489b9043c37f64fc5dcaef6e",
+    "request_sha256": "e5d74932159835f6fd71ee5adde74cf314c4d03eee6e3bf483f709254a2b8b75",
+    "phase": "all",
+    "full_images": 540,
+    "input_identity_sha256": "7466d0a1bd51b44c32b263ad907e07aac594668006983e6f5bbc01b5944d48de",
+    "geometry_sha256": "a44ec5559471c35110c5d8715968687f153f611e418ba1e747af6df9d2a1794a",
+    "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f"
+  },
+  "geometry_sha256": "a44ec5559471c35110c5d8715968687f153f611e418ba1e747af6df9d2a1794a",
+  "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+  "raw_circuit_choices": true,
+  "choice_decoder_fitted": false,
+  "accepted_final_fit": false
+}

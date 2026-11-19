@@ -1,0 +1,459 @@
+{
+  "schema": "relocated_six_intrinsic_CPU_fixture_index_v32",
+  "original_report": {
+    "relative_path": "report.json",
+    "sha256": "745dd28dafbec14724853c96d57d9e5a694b525b51aa8cbf1cece97796c3ed4e"
+  },
+  "source_hashes": {
+    "config.py": "2728f258c09da7fc0c726b68ff655b6d2ad8a8d4859491a5143bcd696f5ffa25",
+    "model.py": "8b72aaa2c00b651b676c937bdd0763a2d4f9a389e011855877806e8042698821",
+    "inputs.py": "68313929aace7d81b725053128cb21b8fa9deb7b8cdd6f143fac91178fc32cb3",
+    "validation.py": "be5210113b38d9ba84c1293831d4950594f13d70a4d1c0ba689881f5e368b2ef",
+    "tunable.py": "5b672c5ebf8f51f33b3ee0db40a859c8523aa6a685db3238e6a5e2ede896d8c3",
+    "extended.py": "1a5b98ae00e827b117c21b1ff7f52d89716d3bce055dbaf16eaca63f783039a3",
+    "extended_validation.py": "302badc2c10000b3127a10cc1556b59a76e7543d445b7c0d1a8dfaddb389b761",
+    "nmda_charge.py": "9cb83fd57cafc6571084eccce38a71f99b8908edd208ac497bf7dda66a1ab319",
+    "nmda_conductance_graph.py": "a0627dbfe7bd1120924794c2065370e9f54f1337478fa090a2b4e6e4a9fb8800",
+    "synaptic_precision.py": "d7dccb78cefa5ce4e53c8e7a0fcaf3120c07bbe05dd36f0c8fe9a367da9e770e",
+    "synaptic_precision_graph.py": "a951d389441ebc00aba7c6999364b6ec42f4ade922329d2f8906302404c077a3",
+    "synaptic_precision_validation.py": "cc9e3d19f6135d087b0903c94ac0fdb951ee397f2fa7e0f61041faef98b68e3e",
+    "standalone_arguments.py": "723084895f16dd5cc3717a5776cdc40d116311c7a156b70a9055ca97feadc332",
+    "standalone_argument_readback.py": "1ae75e79c963183fc366a3d6f2c30084db8c875f0851aadf6957e689f5069363"
+  },
+  "tasks": {
+    "3": {
+      "config": {
+        "n_choices": 3,
+        "batch_size": 2,
+        "dt_ms": 0.1,
+        "duration_ms": 10,
+        "stim_on_ms": 1,
+        "stim_off_ms": 9,
+        "seed": 1729
+      },
+      "fixture": {
+        "relative_path": "3class/fixture.npz",
+        "sha256": "adb086d3f394c834922eecc5f48eb75829b4ce61d24557e144f8f03b0d7dc09d"
+      },
+      "cases": {
+        "default": {
+          "parameters": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ],
+          "snapshot": {
+            "relative_path": "3class/default.npz",
+            "sha256": "a99771cbea9db80b1f63226b3187fb09e94694ba9f7288a54c25162677b3f304"
+          }
+        },
+        "K3_joint_low_ab": {
+          "parameters": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 80.0,
+              "background_scale": 0.975,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 16.0,
+              "nmda_conductance_scale": 0.85,
+              "inhibitory_tau_ms": 8.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 4.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ],
+          "snapshot": {
+            "relative_path": "3class/K3_joint_low_ab.npz",
+            "sha256": "90c5340a1159c9e046ad48be09bf27195c1231390405a6d889e6328860b1f0de"
+          }
+        },
+        "K3_joint_low_ba": {
+          "parameters": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 80.0,
+              "background_scale": 0.975,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 16.0,
+              "nmda_conductance_scale": 0.85,
+              "inhibitory_tau_ms": 8.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 4.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ],
+          "snapshot": {
+            "relative_path": "3class/K3_joint_low_ba.npz",
+            "sha256": "384e154292c56b5cf8f423ef3b117b2371b4ffa03fe3fb59329f5723f534489f"
+          }
+        },
+        "K3_joint_high_ab": {
+          "parameters": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 120.0,
+              "background_scale": 1.025,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 24.0,
+              "nmda_conductance_scale": 1.15,
+              "inhibitory_tau_ms": 12.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 6.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ],
+          "snapshot": {
+            "relative_path": "3class/K3_joint_high_ab.npz",
+            "sha256": "1e851072b09e9999bbd213330de1a147fe1a46b4626575cdf500fb95c150857c"
+          }
+        },
+        "K3_joint_high_ba": {
+          "parameters": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 120.0,
+              "background_scale": 1.025,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 24.0,
+              "nmda_conductance_scale": 1.15,
+              "inhibitory_tau_ms": 12.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 6.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ],
+          "snapshot": {
+            "relative_path": "3class/K3_joint_high_ba.npz",
+            "sha256": "a0c90529aa1ee3f13a2e7a9830535779138d038eae9930b8315cd639f51ff6d5"
+          }
+        }
+      }
+    },
+    "4": {
+      "config": {
+        "n_choices": 4,
+        "batch_size": 2,
+        "dt_ms": 0.1,
+        "duration_ms": 10,
+        "stim_on_ms": 1,
+        "stim_off_ms": 9,
+        "seed": 1729
+      },
+      "fixture": {
+        "relative_path": "4class/fixture.npz",
+        "sha256": "0d692835897091ddd1d8e0d0a0565d004fbe35fdc55a3d9283b563621f64aa8a"
+      },
+      "cases": {
+        "default": {
+          "parameters": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ],
+          "snapshot": {
+            "relative_path": "4class/default.npz",
+            "sha256": "b7b579ff4ed369ea1d881ae4571bc0aea5dca847cf4995d217181ebcd22c87ac"
+          }
+        },
+        "K4_joint_low_ab": {
+          "parameters": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 80.0,
+              "background_scale": 0.975,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 16.0,
+              "nmda_conductance_scale": 0.85,
+              "inhibitory_tau_ms": 8.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 4.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ],
+          "snapshot": {
+            "relative_path": "4class/K4_joint_low_ab.npz",
+            "sha256": "cbda6d5cb48ba5977bf21e58b7d2c90531f1944d99ae708f9bbb920bd4d03cea"
+          }
+        },
+        "K4_joint_low_ba": {
+          "parameters": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 80.0,
+              "background_scale": 0.975,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 16.0,
+              "nmda_conductance_scale": 0.85,
+              "inhibitory_tau_ms": 8.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 4.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ],
+          "snapshot": {
+            "relative_path": "4class/K4_joint_low_ba.npz",
+            "sha256": "b741be1b5ef88dd27c362ed632c7dd0764611f07f335955f96772352d085b562"
+          }
+        },
+        "K4_joint_high_ab": {
+          "parameters": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 120.0,
+              "background_scale": 1.025,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 24.0,
+              "nmda_conductance_scale": 1.15,
+              "inhibitory_tau_ms": 12.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 6.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ],
+          "snapshot": {
+            "relative_path": "4class/K4_joint_high_ab.npz",
+            "sha256": "a7fc241dd286bc1063e890de148c508d5b9fa07525d7017a1b3678c6f830e16a"
+          }
+        },
+        "K4_joint_high_ba": {
+          "parameters": [
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 120.0,
+              "background_scale": 1.025,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 24.0,
+              "nmda_conductance_scale": 1.15,
+              "inhibitory_tau_ms": 12.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 6.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            },
+            {
+              "w_plus": 1.6,
+              "inhibition_scale": 1.0,
+              "tau_nmda_ms": 100.0,
+              "background_scale": 1.0,
+              "selective_recurrence_scale": 1.0,
+              "excitatory_tau_ms": 20.0,
+              "nmda_conductance_scale": 1.0,
+              "inhibitory_tau_ms": 10.0,
+              "ampa_decay_ms": 2.0,
+              "gaba_decay_ms": 5.0,
+              "sensory_event_scale": 1.0,
+              "w_minus": 0.8941176470588235,
+              "effective_w_plus": 1.6,
+              "effective_w_minus": 0.8941176470588235
+            }
+          ],
+          "snapshot": {
+            "relative_path": "4class/K4_joint_high_ba.npz",
+            "sha256": "3db486d95cf1e19bd281ce263552cfe01528750d29d67b8f7c42da16e296b80e"
+          }
+        }
+      }
+    }
+  }
+}
