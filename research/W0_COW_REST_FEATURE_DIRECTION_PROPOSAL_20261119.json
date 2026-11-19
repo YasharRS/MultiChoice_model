@@ -1,0 +1,63 @@
+{
+  "schema": "single_W0_CowRest_native_residual_direction_proposal_v1",
+  "recorded_at": "2026-11-19T04:18:49.204742+00:00",
+  "scope_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_CowRest_feature_01\\scope_review_01.json",
+    "sha256": "7685949b42afb3e265664679b9982f6f2cdde0e5a4f34c14764a4825578e3566",
+    "bytes": 2630
+  },
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_CowRest_feature_01\\fit_registration_01.json",
+    "sha256": "2a62b2310c9786d4135a2e803210b140248b230faceeadc3a6a56b832dda3b19",
+    "bytes": 12945
+  },
+  "scope_authority": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\FILTERED_NATIVE_MODEL_SCOPE_AUTHORIZATION_20261118.json",
+    "sha256": "c0254a09232842c9b6e9af03b71d506b82b4249bf04edd735ff43a5a827965af",
+    "bytes": 3313
+  },
+  "method": {
+    "schema": "W0_CowRest_actual_native_shared_residual_method_v1",
+    "class_order": [
+      "car",
+      "cow",
+      "cup",
+      "pear"
+    ],
+    "fixed_class_contrast": [
+      -1.0,
+      3.0,
+      -1.0,
+      -1.0
+    ],
+    "target": "((available-person human choice fractions)-(three actual reference native choice fractions)) dot b / (b dot b)",
+    "native_reference": "theta0 actual original paired R3; ties/timeouts have zero class-contrast contribution",
+    "all_images_including_zero_residuals": true,
+    "no_class_noise_or_image_target_mask": true,
+    "early_bins": 6,
+    "feature_summary": "mean first six original causal RFF bins",
+    "projection": "Euclidean orthogonal complement of original output-head column span",
+    "ridge_lambda": "trace(Xtrain.T@Xtrain)/256",
+    "intercept": false,
+    "gate": "aggregate held-source MSE strictly below zero and ownTRAIN mean, and >=4/5 folds likewise; tolerance1e-12",
+    "minimum_qualified_folds": 4,
+    "action_fraction": 0.05,
+    "head_Frobenius_fraction": 0.05,
+    "scale": "one minimum scale satisfying early/full preactivation and head-norm bounds; no grid",
+    "full_cohort_fit_only_after_grouped_gate": true,
+    "frozen_SNN_RFF_q95_contrast_intrinsics_DT_mapping": true,
+    "no_probabilities_in_native_input": true,
+    "no_per_image_weights": true,
+    "no_native_improvement_claim": true
+  },
+  "all_images": 720,
+  "human_rows": 14324,
+  "actual_parent_R3_paths": 2160,
+  "prior_closed_negatives_remain_closed": true,
+  "full_Wang_cost_only_after_actual_GPU": true,
+  "failed_gate_policy": "Preserve all five systems and targets, no full-cohort refit or export. No post-hoc contrast/window/regularization grid.",
+  "pass_policy": "Independently replay target/normal equations, then evaluate physical evidence action and opportunity without retuning. A subsequent unique native comparison is required.",
+  "new_fits": 0,
+  "new_native_runs": 0,
+  "accepted": false
+}

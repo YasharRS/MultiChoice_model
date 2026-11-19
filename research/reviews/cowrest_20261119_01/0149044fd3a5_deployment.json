@@ -1,0 +1,187 @@
+{
+  "schema": "wang_accuracy_dt_private_deployment_v1",
+  "task": "4class",
+  "phase": "all",
+  "preflight": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\wa_dt500_pos_probe_01\\preflight.json",
+    "sha256": "dd12521cb7b5e1b228a067a0a136a401ca032d7ca911372ae428c80955fd51e5"
+  },
+  "status": "exact_private_v1",
+  "job": {
+    "job": "w0-cowrest-533dfceaa9c9",
+    "task": "4class",
+    "account": "yasharkhiabanian",
+    "profile": "yasharkhiabanian",
+    "credential_store": "os_keychain",
+    "kernel_slug": "yasharkhiabanian/w0-cowrest-533dfceaa9c9",
+    "directory": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_CowRest_feature_R1_02\\yasharkhiabanian\\w0-cowrest-533dfceaa9c9",
+    "notebook_sha256": "74548c82202a1d286ab99b272c7c4db5d7ed6f55e46176ae5b8cc74cce608983",
+    "expected_version_number": 1,
+    "expected_input_versions": {
+      "w0-wang-v50-4cb272f46525": {
+        "owner": "yasharkhiabanian",
+        "version": 1
+      }
+    }
+  },
+  "notebook": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_CowRest_feature_R1_02\\yasharkhiabanian\\w0-cowrest-533dfceaa9c9\\fit.ipynb",
+    "sha256": "74548c82202a1d286ab99b272c7c4db5d7ed6f55e46176ae5b8cc74cce608983"
+  },
+  "dataset": {
+    "ref": "yasharkhiabanian/w0-wang-v50-4cb272f46525",
+    "version": 1,
+    "is_private": true
+  },
+  "original_payload": {
+    "remote_name": "W0_wang_fit_v50_input.bin",
+    "bytes": 2756538,
+    "sha256": "4cb272f465253c6ecc6d3bb7f6c6d269cb7aa165aa72f16ab895daff664892f3"
+  },
+  "plan": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_CowRest_feature_R1_02\\yasharkhiabanian\\w0-cowrest-533dfceaa9c9\\paired_plan.json",
+    "sha256": "96b8a95e4521ac5ebf6b00ee8588097c7eb776321510fc2afb8d1423973e1d5e"
+  },
+  "package_sha256": "9d8f9e683a9f9e24ff00cc7548d7786aabcda29ab394320ab15404b45ebcd9dc",
+  "source_fingerprint": "310c23a07064b23dae19e19915047d0da215c0d3c6e4165845e7e6a2a4676188",
+  "parents": [],
+  "request": {
+    "schema": "shared_W0_CowRest_connector_native_request_v1",
+    "task": "4class",
+    "mode": "bounded_shared_rank_one_W0_CowRest_R1",
+    "accepted": false,
+    "repeat_ids": [
+      0
+    ],
+    "roles": [
+      "reference",
+      "candidate"
+    ],
+    "input_identity": {
+      "schema": "prospective_shared_W0_CowRest_rank_one_native_input_identity_v1",
+      "task": "4class",
+      "base_head": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c",
+      "basis": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c",
+      "feature_array": "d885049d97048c13861792001290759aef0c46d95d97d818aaa202284feb5a38",
+      "direction": "ac7aa1819f0e9a303c6d0c8711fdde889ef41faeaeab9865ee79347456756457",
+      "candidate_head": "915688549b70ada95e277d6b35e91a380e6facc83040961466565007b66c16b8",
+      "candidate_evidence": "cadf3558e44e3321070be894cdc2014aabb6beefe25666fe83e37c4c560f30f9",
+      "original_technical_evidence": "29675f044d6aa9be50e0462f48b02cf82bb8c35131cb16e76b47b0904a445bcd",
+      "candidate_evidence_canonical_float64_C_order_sha256": "83fc3ec043202a4df56cca890b225e55177a9fcf4af6ba9787de456a1596258d",
+      "candidate_head_canonical_float64_C_order_sha256": "8bc386024d27ded378c0d5bf1ea726f26d4779e51bcd105c2777d6813b7fd16d",
+      "original_index_canonical_int64_sha256": "be9fafd689274905ca4bab801d9a136254ab74358f0ef10eafb50b9806905660",
+      "paired_plan": "96b8a95e4521ac5ebf6b00ee8588097c7eb776321510fc2afb8d1423973e1d5e",
+      "class_gain_spec": {
+        "schema": "filtered_wang_post_frozen_class_scaling_v1",
+        "stage": "post_frozen_nonnegative_evidence_class_scaling",
+        "coordinates": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class_log_gains": [
+          0.0,
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "multipliers": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "dependent": "-sum(v)",
+        "controls": "unchanged_nominal_evidence",
+        "anchors": "unchanged_zero_vector",
+        "global_gain_fixed": true,
+        "clean_train_q95_fixed": true,
+        "image_or_noise_normalization": false
+      },
+      "intrinsic_parameters": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "excitatory_tau_ms": 20.0,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "nmda_conductance_scale": 0.8705756446119527,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 115.0,
+        "w_minus": 0.8941176470588235,
+        "w_plus": 1.6
+      },
+      "geometry": {
+        "center": {
+          "ampa_decay_ms": 2.0,
+          "background_scale": 1.0,
+          "effective_w_minus": 0.8941176470588235,
+          "effective_w_plus": 1.6,
+          "excitatory_tau_ms": 20.0,
+          "gaba_decay_ms": 5.0,
+          "inhibition_scale": 1.0,
+          "inhibitory_tau_ms": 10.0,
+          "nmda_conductance_scale": 1.0,
+          "selective_recurrence_scale": 1.0,
+          "sensory_event_scale": 1.0,
+          "tau_nmda_ms": 100.0,
+          "w_minus": 0.8941176470588235,
+          "w_plus": 1.6
+        },
+        "geometry_sha256": "b8e988eddd8499b63cf0e590e1e3c6041600888cffa4d97cc593ff9d6ae22244",
+        "schema": "sized_wang_native_geometry_v1",
+        "task": "4class",
+        "total_neurons": 4000
+      },
+      "native_protocol": {
+        "decision_rule": "first_strict_threshold_crossing",
+        "positive_control": "preferred_240_hz_rivals_40_hz",
+        "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+        "rate_dose": "preserve_expected_events",
+        "rate_window_ms": 50.0,
+        "schema": "roshan_wang_native_protocol_v1",
+        "stimulus_duration_ms": 500.0,
+        "stimulus_onset_ms": 50.0,
+        "threshold_hz": 25.0
+      },
+      "static_q95": 1.1304641207245285,
+      "global_gain": 8.0,
+      "gain_hz": 283.06957658674565,
+      "contrast": 1.0,
+      "DT_slope": 1.0,
+      "DT_offset_s": 0.40484409904298024,
+      "supervision_scope": "human_behavior_DT3_C1_full_cohort_actual_native_R3_Cow_vs_rest_residual",
+      "training_rule": "source_grouped_fixed_ridge_then_full_cohort_bounded_rank_one",
+      "human_target_data_uploaded": false,
+      "reference_evidence_origin": "byte_exact_original_capsule_DATA",
+      "frozen_visual_model_changed": false
+    },
+    "input_identity_sha256": "ffa953f69eabb9146a90bdecd2597b1d35ff306eea40d1645ee8aaf6156ee11d",
+    "paired_plan_sha256": "96b8a95e4521ac5ebf6b00ee8588097c7eb776321510fc2afb8d1423973e1d5e",
+    "geometry_sha256": "b8e988eddd8499b63cf0e590e1e3c6041600888cffa4d97cc593ff9d6ae22244",
+    "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+    "registration_sha256": "228cd80d0dfea1f415ea00e71968422667cf4aabfacca8233f63c1a7e504e2c8",
+    "ref": "yasharkhiabanian/w0-cowrest-533dfceaa9c9",
+    "version_number": 1
+  },
+  "request_content_sha256": "97bc0f9feee5691fb5d7cc78978fbc0e04a6df32839720a1eb95224a242dd71e",
+  "submission_admitted": false,
+  "submission": {
+    "ref": "yasharkhiabanian/w0-cowrest-533dfceaa9c9",
+    "url": "https://www.kaggle.com/code/yasharkhiabanian/w0-cowrest-533dfceaa9c9",
+    "version_number": 1,
+    "kernel_id": 145912154,
+    "machine_shape": "NvidiaTeslaT4",
+    "request_sha256": "ff8a166f42ad3a573691433d4d4036b37a1225f6a4eaa5c40518eb4f7054fb79",
+    "source_fingerprint": "310c23a07064b23dae19e19915047d0da215c0d3c6e4165845e7e6a2a4676188",
+    "submitted_at": "2026-11-19T04:51:08.270258+00:00",
+    "status": "RUNNING",
+    "failure_message": "",
+    "checked_at": "2026-11-19T04:51:13.110978+00:00",
+    "parent_sources": []
+  },
+  "error": null
+}

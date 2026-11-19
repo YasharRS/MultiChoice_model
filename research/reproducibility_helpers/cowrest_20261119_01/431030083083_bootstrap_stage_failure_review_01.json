@@ -1,0 +1,36 @@
+{
+  "schema": "W0_CowRest_local_bootstrap_stage_failure_review_v1",
+  "recorded_at": "2026-11-19T04:34:45.707566+00:00",
+  "failed_runtime": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_native_preparation_01_operational_01\\runtime.json",
+    "sha256": "133568f673c333fdc76125cd4bce21f128633211510a9f5aae1af81ba436dd0e",
+    "bytes": 3161
+  },
+  "failed_log": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_native_preparation_01_operational_01\\readonly_diagnostic.log",
+    "sha256": "e1d0e8c8810464551be138d5049da2697ca1a0200adf4f427d46af48e1062bea",
+    "bytes": 1583
+  },
+  "failed_builder": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\prepare_shared_W0_CowRest_wang.py",
+    "sha256": "99160840083983e5fc887c2d5d6aa037fba9800c54c794c3a5d3595e7b26ec56",
+    "bytes": 10688
+  },
+  "failed_bootstrap": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\W0_CowRest_bootstrap.py",
+    "sha256": "7b4084aa28a14cb026971df83d3ad5df849358a003ec4db17d1edb74f28b76b4",
+    "bytes": 1085
+  },
+  "failed_wrapper": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_CowRest_feature_01\\prepare_native_packet_01.py",
+    "sha256": "0427e0b44d6e92fffcd8afce3ca2ced3135a6936ff0db8856360fa2ce7622c0b",
+    "bytes": 6088
+  },
+  "demonstrated_cause": "Optional recommended field is in the rendered notebook code, not in the outer constructor source. The first local guard correctly stopped at count0 before producing a notebook or any API/GPU submission.",
+  "correction": "New bootstrap_v2 follows the existing verified half-head implementation: render full authenticated lossless source in RAM, change exactly one optional display accessor, then write/validate the notebook. New builder/wrapper/registration/output preserve the original attempt.",
+  "model_arrays_and_numeric_code_unchanged": true,
+  "no_new_fits": true,
+  "no_API": true,
+  "no_new_native_run": true,
+  "accepted": false
+}

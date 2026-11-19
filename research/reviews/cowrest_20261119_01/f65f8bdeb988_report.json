@@ -1,0 +1,241 @@
+{
+  "schema": "W0_CowRest_shared_native_residual_fit_result_v1",
+  "status": "qualified_local_association_only",
+  "recorded_at": "2026-11-19T04:19:03.665808+00:00",
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\tools\\fit_shared_W0_cow_native_residual.py",
+    "sha256": "5fad131f31377bb2c64cf7b61a5e03934ee4c7e4e6b9b2fda8cc3f7df7fc26c6",
+    "bytes": 13480
+  },
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_CowRest_feature_01\\fit_registration_01.json",
+    "sha256": "2a62b2310c9786d4135a2e803210b140248b230faceeadc3a6a56b832dda3b19",
+    "bytes": 12945
+  },
+  "method": {
+    "schema": "W0_CowRest_actual_native_shared_residual_method_v1",
+    "class_order": [
+      "car",
+      "cow",
+      "cup",
+      "pear"
+    ],
+    "fixed_class_contrast": [
+      -1.0,
+      3.0,
+      -1.0,
+      -1.0
+    ],
+    "target": "((available-person human choice fractions)-(three actual reference native choice fractions)) dot b / (b dot b)",
+    "native_reference": "theta0 actual original paired R3; ties/timeouts have zero class-contrast contribution",
+    "all_images_including_zero_residuals": true,
+    "no_class_noise_or_image_target_mask": true,
+    "early_bins": 6,
+    "feature_summary": "mean first six original causal RFF bins",
+    "projection": "Euclidean orthogonal complement of original output-head column span",
+    "ridge_lambda": "trace(Xtrain.T@Xtrain)/256",
+    "intercept": false,
+    "gate": "aggregate held-source MSE strictly below zero and ownTRAIN mean, and >=4/5 folds likewise; tolerance1e-12",
+    "minimum_qualified_folds": 4,
+    "action_fraction": 0.05,
+    "head_Frobenius_fraction": 0.05,
+    "scale": "one minimum scale satisfying early/full preactivation and head-norm bounds; no grid",
+    "full_cohort_fit_only_after_grouped_gate": true,
+    "frozen_SNN_RFF_q95_contrast_intrinsics_DT_mapping": true,
+    "no_probabilities_in_native_input": true,
+    "no_per_image_weights": true,
+    "no_native_improvement_claim": true
+  },
+  "scores": {
+    "direction": {
+      "MSE": 0.007805051397466175,
+      "MAE": 0.05257255337732265
+    },
+    "zero": {
+      "MSE": 0.008627890226643547,
+      "MAE": 0.04727636993718865
+    },
+    "trainmean": {
+      "MSE": 0.008193849821521253,
+      "MAE": 0.057121197923501815
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train_images": 560,
+      "held_images": 160,
+      "lambda_ridge": 1.3979277094673495,
+      "scores": {
+        "direction": {
+          "MSE": 0.006104541943422121,
+          "MAE": 0.04873446163124614
+        },
+        "zero": {
+          "MSE": 0.006404177246845183,
+          "MAE": 0.03994334795321637
+        },
+        "trainmean": {
+          "MSE": 0.006209590541360148,
+          "MAE": 0.05200474275967697
+        }
+      },
+      "qualified": true
+    },
+    {
+      "fold": 1,
+      "train_images": 580,
+      "held_images": 140,
+      "lambda_ridge": 1.4349616232187086,
+      "scores": {
+        "direction": {
+          "MSE": 0.008781856582745506,
+          "MAE": 0.05355753625773574
+        },
+        "zero": {
+          "MSE": 0.009650055328379429,
+          "MAE": 0.0499561403508772
+        },
+        "trainmean": {
+          "MSE": 0.008987345453088255,
+          "MAE": 0.05746959592467759
+        }
+      },
+      "qualified": true
+    },
+    {
+      "fold": 2,
+      "train_images": 580,
+      "held_images": 140,
+      "lambda_ridge": 1.4452563860961605,
+      "scores": {
+        "direction": {
+          "MSE": 0.008195699793826181,
+          "MAE": 0.051906066005207585
+        },
+        "zero": {
+          "MSE": 0.009982299193402608,
+          "MAE": 0.0521031746031746
+        },
+        "trainmean": {
+          "MSE": 0.00911246846347306,
+          "MAE": 0.059664822976982695
+        }
+      },
+      "qualified": true
+    },
+    {
+      "fold": 3,
+      "train_images": 580,
+      "held_images": 140,
+      "lambda_ridge": 1.4491213998667853,
+      "scores": {
+        "direction": {
+          "MSE": 0.005399204334210723,
+          "MAE": 0.04479800948158742
+        },
+        "zero": {
+          "MSE": 0.006296647442192225,
+          "MAE": 0.03777568922305764
+        },
+        "trainmean": {
+          "MSE": 0.006117216701592401,
+          "MAE": 0.049674353508291795
+        }
+      },
+      "qualified": true
+    },
+    {
+      "fold": 4,
+      "train_images": 580,
+      "held_images": 140,
+      "lambda_ridge": 1.431614692287135,
+      "scores": {
+        "direction": {
+          "MSE": 0.010786884255132637,
+          "MAE": 0.06441499233170447
+        },
+        "zero": {
+          "MSE": 0.011123945205226625,
+          "MAE": 0.05765107212475632
+        },
+        "trainmean": {
+          "MSE": 0.010826093559543991,
+          "MAE": 0.06752339661414071
+        }
+      },
+      "qualified": true
+    }
+  ],
+  "qualified_folds": 5,
+  "qualified": true,
+  "coverage": {
+    "images": 720,
+    "human_rows": 14324,
+    "people": 20,
+    "native_paths": 2160,
+    "rows_per_image": [
+      18,
+      20
+    ],
+    "undefined_native_paths_kept": 4,
+    "no_confidence_mask_in_choice_target": true,
+    "all_images_including_zero_residuals": true
+  },
+  "base_head": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\iterative_human_fit\\20261031t201300z\\frozen_case_capsules\\4class-trained\\mapping.npz",
+    "sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+  },
+  "feature_array": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\pooled_human_fit_20261101\\human_spike_bridge_inputs_01\\4class\\frozen_phi.npy",
+    "sha256": "d885049d97048c13861792001290759aef0c46d95d97d818aaa202284feb5a38"
+  },
+  "basis": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\kaggle_parallel_vision\\20261031t201300z-current-r10-20261101t213001z\\4class_portable\\evidence_inputs\\mapping.npz",
+    "sha256": "03ab44a8d98c7a2e80d1847a450060a20842b4130fb01264c744c8b1fd7bc14c"
+  },
+  "original_native_record": "reference-selected-head",
+  "original_native_endpoints": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0n3h\\4class\\intrinsic_native_review_01\\endpoints_000.json",
+    "sha256": "ff436eb4fb19ae1d1a05569216474a868f24ee4917983b5225c52873829c4a5a"
+  },
+  "candidate_head": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_shared_direction_fit_01\\candidate_shared_head.npy",
+    "sha256": "915688549b70ada95e277d6b35e91a380e6facc83040961466565007b66c16b8",
+    "bytes": 8320
+  },
+  "candidate_evidence": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_shared_direction_fit_01\\candidate_DATA_evidence.npy",
+    "sha256": "cadf3558e44e3321070be894cdc2014aabb6beefe25666fe83e37c4c560f30f9",
+    "bytes": 691328
+  },
+  "bounds": {
+    "scale": 0.16436549507081707,
+    "early_limit": 0.0702759944640945,
+    "full_limit": 0.07399493087452487,
+    "head_norm_limit": 0.8751229869185869,
+    "actual_early": 0.07027599446409451,
+    "actual_full": 0.07027599446409451,
+    "actual_head_norm": 0.22143757118096033,
+    "max_scheduled_step_probability": 0.0830473150617394
+  },
+  "final_fit": {
+    "lambda_ridge": 1.7897204527340347,
+    "unscaled_normal_equation_max_error": 1.3322676295501878e-15
+  },
+  "private_fit": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\W0_CowRest_shared_direction_fit_01\\private_fit_replay.npz",
+    "sha256": "9bb0a766def03f3702fb5f123dcd6fef6121a3b1e89894ef50798700efa34a5f",
+    "bytes": 31225
+  },
+  "new_fits": 6,
+  "CPU_process_seconds": 0.640625,
+  "wall_seconds": 0.6559999999881256,
+  "max_numerical_workers": 2,
+  "threads": 1,
+  "source_folds_are_conditional_adaptive_internal": true,
+  "no_API": true,
+  "new_native_runs": 0,
+  "no_native_cost_or_acceptance_claimed": true,
+  "accepted": false
+}
