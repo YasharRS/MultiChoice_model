@@ -1,0 +1,57 @@
+{
+  "schema": "one_W0_independent_review_runtime_v1",
+  "pid": 23436,
+  "started_at": "2026-11-19T02:03:25.329547+00:00",
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_fix_01\\independent_review_controller_registration_01.json",
+    "sha256": "9407f6c79efe6e6107c75a8f1aa7e12f0c7ce8fd85fad90f27a1bb43e806eb3a",
+    "bytes": 1619
+  },
+  "status": "independent_review_failure_preserved_no_retry",
+  "parent_holds_no_numerical_slot": true,
+  "children": [
+    {
+      "name": "register",
+      "command": [
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\vision_runtime\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_fix_01\\register_actual_result_review_01.py"
+      ],
+      "started_at": "2026-11-19T03:03:27.642352+00:00",
+      "pid": 22100,
+      "status": "terminal",
+      "handle_confirmed_live_at": "2026-11-19T03:03:27.658207+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-11-19T03:03:32.660790+00:00"
+    },
+    {
+      "name": "independent_review",
+      "command": [
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\work\\vision_runtime\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\run_registered_readonly_diagnostic_01.py",
+        "--registration",
+        "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_fix_01\\actual_result_review_registration_01.json"
+      ],
+      "started_at": "2026-11-19T03:03:32.662795+00:00",
+      "pid": 9792,
+      "status": "terminal",
+      "handle_confirmed_live_at": "2026-11-19T03:03:32.670672+00:00",
+      "exit_code": 1,
+      "finished_at": "2026-11-19T03:03:37.672558+00:00"
+    }
+  ],
+  "accepted": false,
+  "submissions": 0,
+  "checked_at": "2026-11-19T03:03:27.642352+00:00",
+  "original_collector_status": "native_R1_bank_scored_pending_independent_review",
+  "original_collector_pid": 24476,
+  "original_collector_handle_live": false,
+  "terminal_review_registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\W0_sensory_variance_fix_01\\actual_result_review_registration_01.json",
+    "sha256": "a764e82cc9b5504f03f5ce74b94be36098b6c0f46d5ed2df83f66c30e74881ca",
+    "bytes": 12881
+  },
+  "error": "AssertionError(('independent_review', 1))",
+  "finished_at": "2026-11-19T03:03:37.672558+00:00"
+}

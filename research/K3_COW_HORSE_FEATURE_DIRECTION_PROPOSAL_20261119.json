@@ -1,0 +1,41 @@
+{
+  "schema": "prospective_K3_feature_dependent_CowHorse_shared_direction_v1",
+  "recorded_at": "2026-11-19T02:56:21.070854+00:00",
+  "status": "registered_before_new_fit",
+  "method": {
+    "fixed_class_contrast": [
+      -1.0,
+      0.0,
+      1.0
+    ],
+    "early_bins": 6,
+    "all_bins": 30,
+    "action_fraction": 0.05,
+    "feature_summary": "Mean of first six causal feature bins; same256-dimensional zero-anchored RFF. No new temporal window search.",
+    "projection": "Orthogonal complement of current half-head column span",
+    "ridge_strength": "trace(X_train.T @ X_train)/256; one fixed relative strength1, no intercept",
+    "target": "Per-image mean selected human(Horse-Cow) minus actual tau24/reference repeat0(Horse-Cow). Ties/timeouts contribute zero contrast, remain invalid native outcomes.",
+    "qualification": "Original five source-grouped folds; aggregate residual MSE strictly below BOTH null0 and ownTRAIN-mean intercept. No independent population or native improvement inferred.",
+    "bound": "One common coefficient vector a; Wnew=Whalf+a*b.T. Both first6 and full30 pre-rectification action maxima <=5% of corresponding frozen global maxima. No per-image strength.",
+    "native_contract": "Same basehalf-head/tauE24/classgains [0,.05,-.05]/globalgain1/500ms schedule/readout/fixedDT. Candidate ReLU+contrast may alter Dog rate although Dog head column stays exact.",
+    "new_fits": "5 grouped Ridge systems; sixth full-cohort solve only if proxy qualified. All coefficients/predictions retained locally for independent normal-equation replay.",
+    "next": "No GPU until independent full fit/evidence review and immutable packet/CPU-CUDA/source/quota/storage preflight. Subsequent cost uses only actual Wang choices/DT and all guards."
+  },
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_CowHorse_feature_01\\fit_registration_01.json",
+    "sha256": "fa4c5fb659ee0b294bb5679ddd8531155666a5f5ec58ba8885ac1c2b0f3b8fef",
+    "bytes": 9278
+  },
+  "metadata_scope_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\K3_CowHorse_feature_01\\scope_review_01.json",
+    "sha256": "34e9933be99cf4d4d7213bfb3707edcfbf8992c2fe87ef89f930ed075b4c8911",
+    "bytes": 258617
+  },
+  "reason": "Two static class-strength directions and global-dose attenuation failed. Current tau24 head has Cow over-response and Horse under-response; correction must depend on visual features shared across images rather than globally favoring one class.",
+  "base_head_status": "Exploratory unqualified half-head; no final/native acceptance asserted.",
+  "SNN_RFF_clean_scale_and_protocol_fixed": true,
+  "only_new_shared_weight_direction": true,
+  "private_human_residuals_stay_local": true,
+  "native_runs": 0,
+  "accepted": false
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "local_K3_CowHorse_pair_native_input_export_v1",
+  "recorded_at": "2026-11-19T03:04:35.327896+00:00",
+  "identity": {
+    "schema": "two_distinct_human_supervised_K3_CowHorse_input_identities_v1",
+    "task": "3class",
+    "roles": {
+      "reference": {
+        "head_file_sha256": "584fe0554e74815aa493f34ed3079ec05b5772e2f2a8afcd3be0d0ea18578010",
+        "evidence_file_sha256": "506fe51a8b62e0a83bd03851e327b5dd8a9992d997be899f3837e7a2211e3d74",
+        "head_canonical_sha256": "b13d32e5edf2b22306909f43bcde3e18b793b34cd560f3a0370c818149934e66",
+        "evidence_canonical_sha256": "f59f7bf5bd7ccc04b78fdbcc93fa850dd590265cfb929d0df1edf5d8e02a6276"
+      },
+      "candidate": {
+        "head_file_sha256": "02da0eab732e70341b66961b46965a90cb82612154e82cd23de8309aab3d5ee3",
+        "evidence_file_sha256": "1ef6aa3933bb8a374744cf9b783581d70ca619622f78465fcd03518e737dc333",
+        "head_canonical_sha256": "2688bcc0661854a076954b518cf3340afa3227985b435a24ff531a34f8c35153",
+        "evidence_canonical_sha256": "51495f5ecf94bf5e14ef4e1581955f6ae0d89d4d2f6576ef4a251c2456a606dd"
+      }
+    },
+    "canonical_half_base_input_identity": "7466d0a1bd51b44c32b263ad907e07aac594668006983e6f5bbc01b5944d48de",
+    "basis": "5ffa78db6547a7ff901ca5dfc5dcf4091ecf6da2a2b2f945a61b69ef8ea50d67",
+    "feature_array": "7b1e0188b1ee8a74292cafeafbe7d6566f64ceb7aa9d9a0d5e83a64b735f1316",
+    "new_direction_review_sha256": "507d23784b91d69e20d13b4f9aeef5615e5a4a1c6c5d468af8cce4ed5f3f4b18",
+    "new_direction_training_scope": "Shared rank-one Horse-Cow direction fit to same-cohort human-minus-native choice residuals; no per-image weights.",
+    "base_training_scope": "Previously human-TRAIN-supervised t11 head plus fixed half Dog-Horse rank-one correction; remains exploratory/unqualified.",
+    "source_capsule_sha256": "ea1d9ea97b32b33866ea390dacff4f4c0f91a06eaf71982e968cae21e5836b7d",
+    "static_q95": 1.0730018794008156,
+    "gain_hz": 596.4574827747628,
+    "global_gain": 16.0,
+    "global_DATA_multiplier": 1.0,
+    "contrast": 0.25,
+    "class_log_gains": [
+      0.0,
+      0.05,
+      -0.05
+    ],
+    "intrinsic_parameters": {
+      "w_plus": 1.6,
+      "inhibition_scale": 1.0,
+      "tau_nmda_ms": 100.0,
+      "background_scale": 1.0,
+      "selective_recurrence_scale": 1.0,
+      "excitatory_tau_ms": 24.0,
+      "nmda_conductance_scale": 1.0,
+      "inhibitory_tau_ms": 10.0,
+      "ampa_decay_ms": 2.0,
+      "gaba_decay_ms": 5.0,
+      "sensory_event_scale": 1.0,
+      "w_minus": 0.8941176470588235,
+      "effective_w_plus": 1.6,
+      "effective_w_minus": 0.8941176470588235
+    },
+    "geometry": {
+      "center": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "excitatory_tau_ms": 20.0,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "nmda_conductance_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "w_minus": 0.8941176470588235,
+        "w_plus": 1.6
+      },
+      "geometry_sha256": "a44ec5559471c35110c5d8715968687f153f611e418ba1e747af6df9d2a1794a",
+      "schema": "sized_wang_native_geometry_v1",
+      "task": "3class",
+      "total_neurons": 3000
+    },
+    "native_protocol": {
+      "decision_rule": "first_strict_threshold_crossing",
+      "positive_control": "preferred_240_hz_rivals_40_hz",
+      "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+      "rate_dose": "preserve_expected_events",
+      "rate_window_ms": 50.0,
+      "schema": "roshan_wang_native_protocol_v1",
+      "stimulus_duration_ms": 500.0,
+      "stimulus_onset_ms": 50.0,
+      "threshold_hz": 25.0
+    },
+    "DT_slope": 1.0,
+    "DT_offset_s": 0.59814051609296,
+    "original_index_order_sha256": "5abd87dd8f22d8c636fd07bde2e1de3303027bc4ac6a0e36acd86e3dad68a21c",
+    "original_technical_evidence": "c19f5eeaa1ccffc70590ff37f0ab030d61d41593ac922f40011fb306192d298d"
+  },
+  "input_pair_identity_sha256": "94b084c2d17d9378c9272de6426f1239f0c7ee01c10bcc4781a9de6e2d439aee",
+  "payloads": {
+    "reference_head": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_rank_one_half_preparation_01\\inputs\\candidate_shared_head.npy",
+      "sha256": "584fe0554e74815aa493f34ed3079ec05b5772e2f2a8afcd3be0d0ea18578010",
+      "bytes": 6272
+    },
+    "reference_evidence": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_rank_one_half_preparation_01\\inputs\\candidate_DATA_evidence.npy",
+      "sha256": "506fe51a8b62e0a83bd03851e327b5dd8a9992d997be899f3837e7a2211e3d74",
+      "bytes": 388928
+    },
+    "candidate_head": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_CowHorse_shared_direction_fit_01\\candidate_shared_head.npy",
+      "sha256": "02da0eab732e70341b66961b46965a90cb82612154e82cd23de8309aab3d5ee3",
+      "bytes": 6272
+    },
+    "candidate_evidence": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_CowHorse_shared_direction_fit_01\\candidate_DATA_evidence.npy",
+      "sha256": "1ef6aa3933bb8a374744cf9b783581d70ca619622f78465fcd03518e737dc333",
+      "bytes": 388928
+    },
+    "original_technical_evidence": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\shared_K3_rank_one_half_preparation_01\\inputs\\original_technical_evidence.npz",
+      "sha256": "c19f5eeaa1ccffc70590ff37f0ab030d61d41593ac922f40011fb306192d298d",
+      "bytes": 358088
+    }
+  },
+  "independent_fit_review": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\K3_CowHorse_shared_direction_independent_review_01\\report.json",
+    "sha256": "507d23784b91d69e20d13b4f9aeef5615e5a4a1c6c5d468af8cce4ed5f3f4b18",
+    "bytes": 3845
+  },
+  "source": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01_independent\\export_K3_CowHorse_pair_inputs_01.py",
+    "sha256": "ab1f609c0cd50207b2b146529a8d20960544b87db9043cdbd650cb846788c46e",
+    "bytes": 6165
+  },
+  "raw_human_rows_target_counts_or_individuals_in_new_export": false,
+  "per_image_fitted_parameters": false,
+  "nominal_controls_and_technical_anchors_keep_original_inputs": true,
+  "physical_native_improvement_verified": false,
+  "uploads": 0,
+  "native_submissions": 0,
+  "accepted": false
+}
