@@ -387,3 +387,8 @@ is notebook JSON despite its `.py` suffix; the MC-project file is a Jupytext
 Python export.
 
 Later Kaggle changes are not part of either original GitHub commit.
+
+
+## Conv3 choice readouts and Poisson inputs — 2026-11-20
+
+The complete [chat study archive](research/reviews/conv3_choice_input_studies_20261120_01/README.md) includes nine studies, all neuron pools and weights, per-image readouts, figures, frozen Conv3 events, code, negative results and interpretation corrections. [Persian review](research/reviews/conv3_choice_input_studies_20261120_01/REVIEW_FA.txt); [current index](research/CURRENT_CONV3_INPUT_STUDIES.json). Only Poisson is selected; native Wang calibration for these readouts remains pending.

@@ -1,0 +1,2682 @@
+{
+  "identity": {
+    "optimizer_sha256": "b3b720eb0c6d397132e698e0027ee5800afdf8636ff7bfc0676bd0e356bc2683",
+    "candidate_code_sha256": "1be77b29dee31744eca4d0ef33b4a7ad7d7669ababdc5b6fe2f3c2b518384bc9",
+    "activity_sha256": "4a224620c09edfcf0c52b5c3aa6eeb7624bb69b37cd4d231698fa24f49344b96",
+    "target_sha256": "8a9b86e076170e868b890a41b1182ad0f1487b41fe8a01f776e9b72a589b33eb"
+  },
+  "result": {
+    "name": "uniform_gradient_top_4",
+    "cross_entropy": 0.624573372653643,
+    "supports": [
+      [
+        1978,
+        1979,
+        3619,
+        3662,
+        4709,
+        5092,
+        5792,
+        8386,
+        9143,
+        10772,
+        10786,
+        10811,
+        10872,
+        11926,
+        14002,
+        17828,
+        21373,
+        22540,
+        24545,
+        25201,
+        25701,
+        27174,
+        33306,
+        33307,
+        33308,
+        33309,
+        33402
+      ],
+      [
+        1948,
+        1950,
+        2047,
+        2494,
+        2673,
+        2685,
+        2696,
+        3166,
+        3361,
+        4349,
+        6309,
+        6710,
+        7852,
+        14710,
+        14712,
+        15900,
+        15901,
+        17695,
+        18791,
+        18845,
+        21531,
+        24796,
+        24873
+      ],
+      [
+        406,
+        486,
+        516,
+        705,
+        1636,
+        1646,
+        1687,
+        1697,
+        1762,
+        2157,
+        2183,
+        2233,
+        2501,
+        2506,
+        3256,
+        4220,
+        4529,
+        6262,
+        6394,
+        7087,
+        7100,
+        7103,
+        7104,
+        7257,
+        7638,
+        8375,
+        8382,
+        10206,
+        10499,
+        10519,
+        13902,
+        14372,
+        14478,
+        17131,
+        18941,
+        19963,
+        20120,
+        20273,
+        20276,
+        20737,
+        20738
+      ],
+      [
+        577,
+        1719,
+        3286,
+        4499,
+        6718,
+        6730,
+        6840,
+        7654,
+        12879,
+        14773,
+        17122,
+        17131,
+        19163,
+        20584,
+        20613,
+        21060,
+        23127,
+        24076,
+        27410,
+        27718,
+        27889,
+        28432,
+        28602,
+        28611,
+        30035,
+        31125,
+        37096,
+        37443,
+        43033,
+        45185,
+        51838,
+        52662,
+        53105,
+        53108,
+        54134
+      ]
+    ],
+    "trace": [
+      {
+        "action": "initial",
+        "cross_entropy": 0.9567909220958152,
+        "counts": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 4978,
+        "cross_entropy": 0.9013970827420504,
+        "counts": [
+          4,
+          5,
+          4,
+          4
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 35275,
+        "cross_entropy": 0.8730332520493324,
+        "counts": [
+          4,
+          5,
+          4,
+          5
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 6643,
+        "cross_entropy": 0.8534333563931543,
+        "counts": [
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 76095,
+        "cross_entropy": 0.8389528418208032,
+        "counts": [
+          4,
+          6,
+          5,
+          5
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 75092,
+        "cross_entropy": 0.8225055376034108,
+        "counts": [
+          5,
+          6,
+          5,
+          5
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 6613,
+        "cross_entropy": 0.8058164338964313,
+        "counts": [
+          5,
+          6,
+          6,
+          5
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 71771,
+        "cross_entropy": 0.7871484622524975,
+        "counts": [
+          5,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 46784,
+        "cross_entropy": 0.777863860811646,
+        "counts": [
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 1,
+        "neuron_id_0": 87749,
+        "cross_entropy": 0.7716686098668372,
+        "counts": [
+          6,
+          5,
+          6,
+          6
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 0,
+        "neuron_id_0": 71969,
+        "cross_entropy": 0.761659630734302,
+        "counts": [
+          5,
+          5,
+          6,
+          6
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 12597,
+        "cross_entropy": 0.7544262030985872,
+        "counts": [
+          6,
+          5,
+          6,
+          6
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 25154,
+        "cross_entropy": 0.7483245979934275,
+        "counts": [
+          6,
+          5,
+          7,
+          6
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 12118,
+        "cross_entropy": 0.7415362381991292,
+        "counts": [
+          6,
+          6,
+          7,
+          6
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 15491,
+        "cross_entropy": 0.7358946679875099,
+        "counts": [
+          6,
+          6,
+          7,
+          7
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 3,
+        "neuron_id_0": 51967,
+        "cross_entropy": 0.7293442391322659,
+        "counts": [
+          6,
+          6,
+          7,
+          6
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 87305,
+        "cross_entropy": 0.7263273743986922,
+        "counts": [
+          7,
+          6,
+          7,
+          6
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 64769,
+        "cross_entropy": 0.7242274204464348,
+        "counts": [
+          8,
+          6,
+          7,
+          6
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 1777,
+        "cross_entropy": 0.7198982706637039,
+        "counts": [
+          8,
+          6,
+          8,
+          6
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 47695,
+        "cross_entropy": 0.7182761780684913,
+        "counts": [
+          8,
+          6,
+          8,
+          7
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 50341,
+        "cross_entropy": 0.7157078265340157,
+        "counts": [
+          8,
+          6,
+          9,
+          7
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 87509,
+        "cross_entropy": 0.7141200146816655,
+        "counts": [
+          9,
+          6,
+          9,
+          7
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 11490,
+        "cross_entropy": 0.7127577433289154,
+        "counts": [
+          9,
+          7,
+          9,
+          7
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 6759,
+        "cross_entropy": 0.7112027072530435,
+        "counts": [
+          9,
+          7,
+          10,
+          7
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 21563,
+        "cross_entropy": 0.7096646826225493,
+        "counts": [
+          9,
+          7,
+          10,
+          8
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 24752,
+        "cross_entropy": 0.7055458573339821,
+        "counts": [
+          9,
+          7,
+          11,
+          8
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 46709,
+        "cross_entropy": 0.6983213703717254,
+        "counts": [
+          10,
+          7,
+          11,
+          8
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 0,
+        "neuron_id_0": 6509,
+        "cross_entropy": 0.6909296624528547,
+        "counts": [
+          9,
+          7,
+          11,
+          8
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 87304,
+        "cross_entropy": 0.6896828145536801,
+        "counts": [
+          10,
+          7,
+          11,
+          8
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 43634,
+        "cross_entropy": 0.6884865305977259,
+        "counts": [
+          10,
+          7,
+          12,
+          8
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 66390,
+        "cross_entropy": 0.6873559342738771,
+        "counts": [
+          10,
+          8,
+          12,
+          8
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 87310,
+        "cross_entropy": 0.6862276803678173,
+        "counts": [
+          11,
+          8,
+          12,
+          8
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 62521,
+        "cross_entropy": 0.6852969249757217,
+        "counts": [
+          11,
+          9,
+          12,
+          8
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 9781,
+        "cross_entropy": 0.6845160010019664,
+        "counts": [
+          11,
+          10,
+          12,
+          8
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 87308,
+        "cross_entropy": 0.6837519336648485,
+        "counts": [
+          11,
+          10,
+          12,
+          9
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 3,
+        "neuron_id_0": 1087,
+        "cross_entropy": 0.6828363152421316,
+        "counts": [
+          11,
+          10,
+          12,
+          8
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 47440,
+        "cross_entropy": 0.680967265623719,
+        "counts": [
+          11,
+          10,
+          12,
+          9
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 87309,
+        "cross_entropy": 0.6804052193163326,
+        "counts": [
+          12,
+          10,
+          12,
+          9
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 9751,
+        "cross_entropy": 0.6798516222369184,
+        "counts": [
+          12,
+          11,
+          12,
+          9
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 7404,
+        "cross_entropy": 0.6793974268022077,
+        "counts": [
+          12,
+          11,
+          12,
+          10
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 6807,
+        "cross_entropy": 0.6789835970291366,
+        "counts": [
+          12,
+          11,
+          13,
+          10
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 61608,
+        "cross_entropy": 0.6785767816534433,
+        "counts": [
+          12,
+          11,
+          14,
+          10
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 43409,
+        "cross_entropy": 0.6776659130563973,
+        "counts": [
+          12,
+          11,
+          14,
+          11
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 5158,
+        "cross_entropy": 0.6771081072854608,
+        "counts": [
+          13,
+          11,
+          14,
+          11
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 52422,
+        "cross_entropy": 0.6759877853558061,
+        "counts": [
+          13,
+          12,
+          14,
+          11
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 1,
+        "neuron_id_0": 20909,
+        "cross_entropy": 0.6733226193719639,
+        "counts": [
+          13,
+          11,
+          14,
+          11
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 6972,
+        "cross_entropy": 0.6717533986152524,
+        "counts": [
+          13,
+          11,
+          15,
+          11
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 12809,
+        "cross_entropy": 0.6704465047261546,
+        "counts": [
+          13,
+          11,
+          15,
+          12
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 56219,
+        "cross_entropy": 0.6699598763184522,
+        "counts": [
+          13,
+          12,
+          15,
+          12
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 28636,
+        "cross_entropy": 0.6695794112092238,
+        "counts": [
+          13,
+          12,
+          15,
+          13
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 31245,
+        "cross_entropy": 0.6691768505209217,
+        "counts": [
+          14,
+          12,
+          15,
+          13
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 31245,
+        "cross_entropy": 0.6686541471950211,
+        "counts": [
+          14,
+          12,
+          16,
+          13
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 28741,
+        "cross_entropy": 0.6682999704645248,
+        "counts": [
+          15,
+          12,
+          16,
+          13
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 6790,
+        "cross_entropy": 0.6679540583083534,
+        "counts": [
+          15,
+          13,
+          16,
+          13
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 59070,
+        "cross_entropy": 0.667670761156568,
+        "counts": [
+          16,
+          13,
+          16,
+          13
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 10097,
+        "cross_entropy": 0.66677650442309,
+        "counts": [
+          16,
+          13,
+          17,
+          13
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 30366,
+        "cross_entropy": 0.6662245224040062,
+        "counts": [
+          16,
+          13,
+          17,
+          14
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 28636,
+        "cross_entropy": 0.6658417738578227,
+        "counts": [
+          16,
+          13,
+          18,
+          14
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 28636,
+        "cross_entropy": 0.6654280013374165,
+        "counts": [
+          17,
+          13,
+          18,
+          14
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 6774,
+        "cross_entropy": 0.6649561573398532,
+        "counts": [
+          17,
+          14,
+          18,
+          14
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 6774,
+        "cross_entropy": 0.6626396597708013,
+        "counts": [
+          17,
+          14,
+          19,
+          14
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 24254,
+        "cross_entropy": 0.6623548750504481,
+        "counts": [
+          17,
+          15,
+          19,
+          14
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 5173,
+        "cross_entropy": 0.6620497913275704,
+        "counts": [
+          18,
+          15,
+          19,
+          14
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 25169,
+        "cross_entropy": 0.6613799428449073,
+        "counts": [
+          18,
+          15,
+          20,
+          14
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 28681,
+        "cross_entropy": 0.6611336884194913,
+        "counts": [
+          18,
+          15,
+          21,
+          14
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 28621,
+        "cross_entropy": 0.6609384695485899,
+        "counts": [
+          19,
+          15,
+          21,
+          14
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 85934,
+        "cross_entropy": 0.6607897010895901,
+        "counts": [
+          19,
+          15,
+          22,
+          14
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 86605,
+        "cross_entropy": 0.6606167450951159,
+        "counts": [
+          19,
+          15,
+          22,
+          15
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 9721,
+        "cross_entropy": 0.6604805526996399,
+        "counts": [
+          20,
+          15,
+          22,
+          15
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 52424,
+        "cross_entropy": 0.6602759341988129,
+        "counts": [
+          20,
+          16,
+          22,
+          15
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 24268,
+        "cross_entropy": 0.6600324386903512,
+        "counts": [
+          21,
+          16,
+          22,
+          15
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 46334,
+        "cross_entropy": 0.6599048874160782,
+        "counts": [
+          21,
+          16,
+          22,
+          16
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 89084,
+        "cross_entropy": 0.6597804780977482,
+        "counts": [
+          21,
+          16,
+          23,
+          16
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 89084,
+        "cross_entropy": 0.6596491073560782,
+        "counts": [
+          21,
+          16,
+          23,
+          17
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 2894,
+        "cross_entropy": 0.6595474558323232,
+        "counts": [
+          21,
+          16,
+          24,
+          17
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 28621,
+        "cross_entropy": 0.6594462667391987,
+        "counts": [
+          21,
+          16,
+          24,
+          18
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 6568,
+        "cross_entropy": 0.6593558576475786,
+        "counts": [
+          21,
+          16,
+          25,
+          18
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 9796,
+        "cross_entropy": 0.6592779511512301,
+        "counts": [
+          21,
+          17,
+          25,
+          18
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 9796,
+        "cross_entropy": 0.659106402654975,
+        "counts": [
+          21,
+          17,
+          26,
+          18
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 2894,
+        "cross_entropy": 0.6590473079669357,
+        "counts": [
+          21,
+          17,
+          26,
+          19
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 28711,
+        "cross_entropy": 0.658994702038518,
+        "counts": [
+          21,
+          17,
+          27,
+          19
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 28606,
+        "cross_entropy": 0.6589493709348574,
+        "counts": [
+          21,
+          18,
+          27,
+          19
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 86999,
+        "cross_entropy": 0.6589149958047552,
+        "counts": [
+          21,
+          19,
+          27,
+          19
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 8862,
+        "cross_entropy": 0.6588817217703451,
+        "counts": [
+          21,
+          19,
+          28,
+          19
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 2907,
+        "cross_entropy": 0.6588565944037881,
+        "counts": [
+          21,
+          19,
+          28,
+          20
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 11640,
+        "cross_entropy": 0.658831519153601,
+        "counts": [
+          21,
+          19,
+          28,
+          21
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 42508,
+        "cross_entropy": 0.6588077934471414,
+        "counts": [
+          21,
+          19,
+          29,
+          21
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 87302,
+        "cross_entropy": 0.6587840677406817,
+        "counts": [
+          21,
+          19,
+          30,
+          21
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 8762,
+        "cross_entropy": 0.6587616687674129,
+        "counts": [
+          21,
+          19,
+          31,
+          21
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 1793,
+        "cross_entropy": 0.6587454750638456,
+        "counts": [
+          21,
+          19,
+          32,
+          21
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 11428,
+        "cross_entropy": 0.6587224290343273,
+        "counts": [
+          21,
+          19,
+          32,
+          22
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 74416,
+        "cross_entropy": 0.6587101510060397,
+        "counts": [
+          21,
+          19,
+          32,
+          23
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 11908,
+        "cross_entropy": 0.6586999934481077,
+        "counts": [
+          21,
+          19,
+          33,
+          23
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 28606,
+        "cross_entropy": 0.6586953012988955,
+        "counts": [
+          21,
+          19,
+          34,
+          23
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 1066,
+        "cross_entropy": 0.6586951132620935,
+        "counts": [
+          21,
+          19,
+          34,
+          24
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 34592,
+        "cross_entropy": 0.658695044080814,
+        "counts": [
+          21,
+          19,
+          34,
+          25
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 38868,
+        "cross_entropy": 0.6586950186295765,
+        "counts": [
+          21,
+          19,
+          34,
+          26
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 46322,
+        "cross_entropy": 0.6586950092664722,
+        "counts": [
+          21,
+          19,
+          34,
+          27
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 46548,
+        "cross_entropy": 0.6586950058219626,
+        "counts": [
+          21,
+          19,
+          34,
+          28
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 51946,
+        "cross_entropy": 0.6586950045547962,
+        "counts": [
+          21,
+          19,
+          34,
+          29
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 71042,
+        "cross_entropy": 0.6586950040886316,
+        "counts": [
+          21,
+          19,
+          34,
+          30
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 18228,
+        "option": 2,
+        "neuron_id_0": 2212,
+        "cross_entropy": 0.6510720486865458,
+        "counts": [
+          21,
+          19,
+          34,
+          30
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 87305,
+        "cross_entropy": 0.6501839090267737,
+        "counts": [
+          21,
+          19,
+          35,
+          30
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 15479,
+        "cross_entropy": 0.6498777570452924,
+        "counts": [
+          22,
+          19,
+          35,
+          30
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 22934,
+        "cross_entropy": 0.6495198728244306,
+        "counts": [
+          22,
+          20,
+          35,
+          30
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 22934,
+        "cross_entropy": 0.6492544259654209,
+        "counts": [
+          22,
+          20,
+          36,
+          30
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 32129,
+        "cross_entropy": 0.6486517827565944,
+        "counts": [
+          22,
+          20,
+          36,
+          31
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 56219,
+        "cross_entropy": 0.6485147113738727,
+        "counts": [
+          23,
+          20,
+          36,
+          31
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 28591,
+        "cross_entropy": 0.6484763834075473,
+        "counts": [
+          23,
+          20,
+          37,
+          31
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 28591,
+        "cross_entropy": 0.6484541063238116,
+        "counts": [
+          24,
+          20,
+          37,
+          31
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 2018,
+        "cross_entropy": 0.6484438678041545,
+        "counts": [
+          24,
+          20,
+          38,
+          31
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 45851,
+        "cross_entropy": 0.6484213738683495,
+        "counts": [
+          24,
+          20,
+          38,
+          32
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 37533,
+        "cross_entropy": 0.6484201801478542,
+        "counts": [
+          24,
+          20,
+          38,
+          33
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 6613,
+        "option": 2,
+        "neuron_id_0": 8580,
+        "cross_entropy": 0.6464573919877309,
+        "counts": [
+          24,
+          20,
+          38,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 34376,
+        "cross_entropy": 0.6457675778637545,
+        "counts": [
+          24,
+          20,
+          39,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 28576,
+        "cross_entropy": 0.6456579629108391,
+        "counts": [
+          24,
+          20,
+          40,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 61607,
+        "cross_entropy": 0.6455639812099266,
+        "counts": [
+          24,
+          20,
+          40,
+          34
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 1793,
+        "cross_entropy": 0.6455107954541945,
+        "counts": [
+          24,
+          20,
+          39,
+          34
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 28696,
+        "cross_entropy": 0.6454775807779976,
+        "counts": [
+          24,
+          20,
+          40,
+          34
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 28606,
+        "cross_entropy": 0.6454503031603813,
+        "counts": [
+          24,
+          20,
+          39,
+          34
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 3,
+        "neuron_id_0": 37533,
+        "cross_entropy": 0.6454475723365827,
+        "counts": [
+          24,
+          20,
+          39,
+          33
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 0,
+        "neuron_id_0": 28621,
+        "cross_entropy": 0.6454457430028482,
+        "counts": [
+          23,
+          20,
+          39,
+          33
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 1,
+        "removed_neuron_id_0": 4978,
+        "option": 1,
+        "neuron_id_0": 7080,
+        "cross_entropy": 0.6443138999138359,
+        "counts": [
+          23,
+          20,
+          39,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 9781,
+        "cross_entropy": 0.6441441634665982,
+        "counts": [
+          23,
+          20,
+          39,
+          34
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 28576,
+        "cross_entropy": 0.6439780343455044,
+        "counts": [
+          23,
+          21,
+          39,
+          34
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 37533,
+        "cross_entropy": 0.6439718171453809,
+        "counts": [
+          23,
+          21,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 0,
+        "removed_neuron_id_0": 75092,
+        "option": 0,
+        "neuron_id_0": 36825,
+        "cross_entropy": 0.6426309543457158,
+        "counts": [
+          23,
+          21,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 28576,
+        "cross_entropy": 0.6424125278482726,
+        "counts": [
+          24,
+          21,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 1,
+        "neuron_id_0": 28606,
+        "cross_entropy": 0.6423205857202486,
+        "counts": [
+          24,
+          20,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 28621,
+        "cross_entropy": 0.642241801174462,
+        "counts": [
+          25,
+          20,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 24768,
+        "option": 2,
+        "neuron_id_0": 18230,
+        "cross_entropy": 0.6406769898496412,
+        "counts": [
+          25,
+          20,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 0,
+        "removed_neuron_id_0": 46709,
+        "option": 0,
+        "neuron_id_0": 67875,
+        "cross_entropy": 0.6393122774432489,
+        "counts": [
+          25,
+          20,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 0,
+        "neuron_id_0": 28636,
+        "cross_entropy": 0.6389196896056919,
+        "counts": [
+          24,
+          20,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 1,
+        "neuron_id_0": 84793,
+        "cross_entropy": 0.637964376971935,
+        "counts": [
+          24,
+          19,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 28636,
+        "cross_entropy": 0.637273069999316,
+        "counts": [
+          24,
+          19,
+          38,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 8845,
+        "cross_entropy": 0.6366649041428136,
+        "counts": [
+          24,
+          20,
+          38,
+          35
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 28591,
+        "cross_entropy": 0.6366412237599373,
+        "counts": [
+          24,
+          20,
+          37,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 56204,
+        "cross_entropy": 0.6366270393438658,
+        "counts": [
+          24,
+          21,
+          37,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 22258,
+        "cross_entropy": 0.6363184923411296,
+        "counts": [
+          25,
+          21,
+          37,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 12824,
+        "cross_entropy": 0.6358257592669837,
+        "counts": [
+          25,
+          21,
+          38,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 34560,
+        "cross_entropy": 0.6351843693703663,
+        "counts": [
+          25,
+          21,
+          38,
+          36
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 3,
+        "neuron_id_0": 37533,
+        "cross_entropy": 0.6351183406043557,
+        "counts": [
+          25,
+          21,
+          38,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 87523,
+        "cross_entropy": 0.6350454774191011,
+        "counts": [
+          25,
+          21,
+          38,
+          36
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 28606,
+        "cross_entropy": 0.6350207307447382,
+        "counts": [
+          25,
+          22,
+          38,
+          36
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 47683,
+        "cross_entropy": 0.6349982368943616,
+        "counts": [
+          25,
+          22,
+          38,
+          37
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 28530,
+        "cross_entropy": 0.634980643241187,
+        "counts": [
+          25,
+          22,
+          39,
+          37
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 0,
+        "neuron_id_0": 28621,
+        "cross_entropy": 0.6349734307115003,
+        "counts": [
+          24,
+          22,
+          39,
+          37
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 3,
+        "neuron_id_0": 74416,
+        "cross_entropy": 0.6349699193359213,
+        "counts": [
+          24,
+          22,
+          39,
+          36
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 3,
+        "removed_neuron_id_0": 15491,
+        "option": 3,
+        "neuron_id_0": 40492,
+        "cross_entropy": 0.6346370985447158,
+        "counts": [
+          24,
+          22,
+          39,
+          36
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 72751,
+        "cross_entropy": 0.6342927365727024,
+        "counts": [
+          24,
+          22,
+          40,
+          36
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 3,
+        "neuron_id_0": 87523,
+        "cross_entropy": 0.6339867966682917,
+        "counts": [
+          24,
+          22,
+          40,
+          35
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 28530,
+        "cross_entropy": 0.6339507957686396,
+        "counts": [
+          24,
+          22,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 9811,
+        "cross_entropy": 0.6339407159413375,
+        "counts": [
+          25,
+          22,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 9811,
+        "cross_entropy": 0.6337312706592954,
+        "counts": [
+          25,
+          22,
+          40,
+          35
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 6807,
+        "cross_entropy": 0.6337255824682907,
+        "counts": [
+          25,
+          22,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 74416,
+        "cross_entropy": 0.6337207786266822,
+        "counts": [
+          25,
+          22,
+          39,
+          36
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 3,
+        "removed_neuron_id_0": 9413,
+        "option": 3,
+        "neuron_id_0": 24506,
+        "cross_entropy": 0.6327656617734363,
+        "counts": [
+          25,
+          22,
+          39,
+          36
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 3,
+        "neuron_id_0": 43409,
+        "cross_entropy": 0.6324106026729059,
+        "counts": [
+          25,
+          22,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 85257,
+        "cross_entropy": 0.6317865550651506,
+        "counts": [
+          25,
+          22,
+          39,
+          36
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 3,
+        "neuron_id_0": 9781,
+        "cross_entropy": 0.6315606092718373,
+        "counts": [
+          25,
+          22,
+          39,
+          35
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 3,
+        "neuron_id_0": 2907,
+        "cross_entropy": 0.631505039332064,
+        "counts": [
+          25,
+          22,
+          39,
+          34
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 25154,
+        "option": 2,
+        "neuron_id_0": 6688,
+        "cross_entropy": 0.6309020835371458,
+        "counts": [
+          25,
+          22,
+          39,
+          34
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 28606,
+        "cross_entropy": 0.6308781498626391,
+        "counts": [
+          25,
+          22,
+          40,
+          34
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 3,
+        "removed_neuron_id_0": 30366,
+        "option": 3,
+        "neuron_id_0": 11427,
+        "cross_entropy": 0.6306417838548656,
+        "counts": [
+          25,
+          22,
+          40,
+          34
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 3,
+        "neuron_id_0": 11428,
+        "cross_entropy": 0.6305862139150923,
+        "counts": [
+          25,
+          22,
+          40,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 1347,
+        "cross_entropy": 0.6305858120557617,
+        "counts": [
+          25,
+          22,
+          40,
+          34
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 10097,
+        "option": 2,
+        "neuron_id_0": 8770,
+        "cross_entropy": 0.6302129738259418,
+        "counts": [
+          25,
+          22,
+          40,
+          34
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 3,
+        "neuron_id_0": 1347,
+        "cross_entropy": 0.6301400734867022,
+        "counts": [
+          25,
+          22,
+          40,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 28530,
+        "cross_entropy": 0.6301224798335275,
+        "counts": [
+          25,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 3,
+        "removed_neuron_id_0": 35275,
+        "option": 3,
+        "neuron_id_0": 35274,
+        "cross_entropy": 0.6297706717859135,
+        "counts": [
+          25,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 2949,
+        "option": 2,
+        "neuron_id_0": 6756,
+        "cross_entropy": 0.6294635929308364,
+        "counts": [
+          25,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 28576,
+        "cross_entropy": 0.6294449650580504,
+        "counts": [
+          25,
+          22,
+          40,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 89083,
+        "cross_entropy": 0.6293419529382364,
+        "counts": [
+          25,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 11908,
+        "cross_entropy": 0.6292609323540532,
+        "counts": [
+          25,
+          22,
+          40,
+          33
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 50341,
+        "option": 2,
+        "neuron_id_0": 9360,
+        "cross_entropy": 0.62900698114582,
+        "counts": [
+          25,
+          22,
+          40,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 43693,
+        "cross_entropy": 0.6287601947507112,
+        "counts": [
+          25,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 22934,
+        "option": 2,
+        "neuron_id_0": 25154,
+        "cross_entropy": 0.6285411655674596,
+        "counts": [
+          25,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 55337,
+        "cross_entropy": 0.6285401087770186,
+        "counts": [
+          26,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 66585,
+        "cross_entropy": 0.6281756376024655,
+        "counts": [
+          26,
+          23,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 39780,
+        "cross_entropy": 0.6280866586063703,
+        "counts": [
+          26,
+          23,
+          42,
+          33
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 1,
+        "neuron_id_0": 28606,
+        "cross_entropy": 0.6280070481570925,
+        "counts": [
+          26,
+          22,
+          42,
+          33
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 28530,
+        "cross_entropy": 0.6279710472574404,
+        "counts": [
+          26,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 0,
+        "removed_neuron_id_0": 55337,
+        "option": 0,
+        "neuron_id_0": 66585,
+        "cross_entropy": 0.6269042751514422,
+        "counts": [
+          26,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 28606,
+        "cross_entropy": 0.6267933050794909,
+        "counts": [
+          26,
+          23,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 1,
+        "removed_neuron_id_0": 20908,
+        "option": 1,
+        "neuron_id_0": 15749,
+        "cross_entropy": 0.6267053489519546,
+        "counts": [
+          26,
+          23,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 1,
+        "neuron_id_0": 28606,
+        "cross_entropy": 0.6265123122284781,
+        "counts": [
+          26,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 6756,
+        "option": 2,
+        "neuron_id_0": 58753,
+        "cross_entropy": 0.6264165543231162,
+        "counts": [
+          26,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 0,
+        "neuron_id_0": 28621,
+        "cross_entropy": 0.6263079994492012,
+        "counts": [
+          27,
+          22,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 66377,
+        "cross_entropy": 0.6262923551863463,
+        "counts": [
+          27,
+          22,
+          42,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 28636,
+        "cross_entropy": 0.6262854153463503,
+        "counts": [
+          27,
+          22,
+          43,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 1,
+        "neuron_id_0": 87308,
+        "cross_entropy": 0.6262714363227111,
+        "counts": [
+          27,
+          23,
+          43,
+          33
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 24752,
+        "option": 2,
+        "neuron_id_0": 24753,
+        "cross_entropy": 0.6258554845795717,
+        "counts": [
+          27,
+          23,
+          43,
+          33
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 43693,
+        "cross_entropy": 0.6255287683806346,
+        "counts": [
+          27,
+          23,
+          42,
+          33
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 66377,
+        "cross_entropy": 0.6253877812478187,
+        "counts": [
+          27,
+          23,
+          41,
+          33
+        ]
+      },
+      {
+        "action": "remove",
+        "option": 2,
+        "neuron_id_0": 28606,
+        "cross_entropy": 0.625352806452522,
+        "counts": [
+          27,
+          23,
+          40,
+          33
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 3,
+        "removed_neuron_id_0": 38889,
+        "option": 3,
+        "neuron_id_0": 50156,
+        "cross_entropy": 0.6251962512534334,
+        "counts": [
+          27,
+          23,
+          40,
+          33
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 87305,
+        "cross_entropy": 0.625117530999856,
+        "counts": [
+          27,
+          23,
+          40,
+          34
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 3,
+        "removed_neuron_id_0": 46334,
+        "option": 3,
+        "neuron_id_0": 5382,
+        "cross_entropy": 0.624953342997973,
+        "counts": [
+          27,
+          23,
+          40,
+          34
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 8770,
+        "option": 2,
+        "neuron_id_0": 34349,
+        "cross_entropy": 0.6249209862706332,
+        "counts": [
+          27,
+          23,
+          40,
+          34
+        ]
+      },
+      {
+        "action": "add",
+        "option": 2,
+        "neuron_id_0": 43693,
+        "cross_entropy": 0.6248819685960076,
+        "counts": [
+          27,
+          23,
+          41,
+          34
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 25154,
+        "option": 2,
+        "neuron_id_0": 86619,
+        "cross_entropy": 0.6248477620864888,
+        "counts": [
+          27,
+          23,
+          41,
+          34
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 9360,
+        "option": 2,
+        "neuron_id_0": 60946,
+        "cross_entropy": 0.6246325395237377,
+        "counts": [
+          27,
+          23,
+          41,
+          34
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 3,
+        "removed_neuron_id_0": 71771,
+        "option": 3,
+        "neuron_id_0": 62069,
+        "cross_entropy": 0.62460021806018,
+        "counts": [
+          27,
+          23,
+          41,
+          34
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 39780,
+        "option": 2,
+        "neuron_id_0": 80988,
+        "cross_entropy": 0.62459850459713,
+        "counts": [
+          27,
+          23,
+          41,
+          34
+        ]
+      },
+      {
+        "action": "add",
+        "option": 3,
+        "neuron_id_0": 11441,
+        "cross_entropy": 0.6245791955678078,
+        "counts": [
+          27,
+          23,
+          41,
+          35
+        ]
+      },
+      {
+        "action": "swap",
+        "removed_option": 2,
+        "removed_neuron_id_0": 6688,
+        "option": 2,
+        "neuron_id_0": 29428,
+        "cross_entropy": 0.624573372653643,
+        "counts": [
+          27,
+          23,
+          41,
+          35
+        ]
+      }
+    ],
+    "audit": {
+      "best_add_remove_loss_delta": 5.463641930855998e-11,
+      "best_swap_loss_delta": -5.204170427930421e-18,
+      "no_improving_single_add_remove_or_swap": true,
+      "total_size_cap_reached": false,
+      "tolerance": 1e-10
+    },
+    "elapsed_s": 46.56300000002375
+  }
+}

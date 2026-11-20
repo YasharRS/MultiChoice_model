@@ -1,0 +1,726 @@
+{
+  "status": "complete_verified",
+  "task": "3class",
+  "lambda_fraction": 0.05,
+  "objective": "Lowest all-image human-choice cross entropy among the predeclared tested regularization fractions.",
+  "interpretation": "Best tested empirical match on all requested images; descriptive fit, with same-fraction held recipe scores reported separately. The validation-selected refit remains in the parent directory.",
+  "full_data_metrics": {
+    "image_cross_entropy_nats": 0.8600359078851539,
+    "image_human_entropy_nats": 0.8485394154173976,
+    "image_KL_nats": 0.011496492467756303,
+    "image_probability_Brier": 0.0032975610278687313,
+    "class_noise_mean_JSD_bits": 0.0005471433617063616,
+    "class_noise_accuracy_MAE_pp": 2.236879071898573,
+    "hard_choice_agreement_with_humans": 0.6079775828460039,
+    "agreement_with_human_modal_option": 0.9629629629629629,
+    "predicted_correct_probability": 0.557699435401872,
+    "human_accuracy": 0.5800682261208577,
+    "empirical_best_hard_agreement": 0.6082553606237817,
+    "cells": [
+      {
+        "class_name": "cow",
+        "noise_percent": 68,
+        "images": 36,
+        "JSD_bits": 0.0007280941854662261,
+        "human_accuracy": 0.6263888888888887,
+        "predicted_correct_probability": 0.5991258219917133,
+        "accuracy_error_pp": 2.726306689717539,
+        "hard_agreement_with_humans": 0.6458333333333333,
+        "cross_entropy_nats": 0.8077577410532384,
+        "Brier": 0.004964965573923786,
+        "human_choice": [
+          0.6263888888888887,
+          0.18888888888888883,
+          0.1847222222222222
+        ],
+        "predicted_choice": [
+          0.5991258219917133,
+          0.19298067732385232,
+          0.20789350068443452
+        ]
+      },
+      {
+        "class_name": "dog",
+        "noise_percent": 68,
+        "images": 36,
+        "JSD_bits": 0.0011325546753905853,
+        "human_accuracy": 0.7341374269005847,
+        "predicted_correct_probability": 0.6996605754330726,
+        "accuracy_error_pp": 3.4476851467512115,
+        "hard_agreement_with_humans": 0.7341374269005849,
+        "cross_entropy_nats": 0.702216446705791,
+        "Brier": 0.0054120001003907245,
+        "human_choice": [
+          0.1350877192982456,
+          0.7341374269005847,
+          0.1307748538011696
+        ],
+        "predicted_choice": [
+          0.14680618035056328,
+          0.6996605754330726,
+          0.15353324421636386
+        ]
+      },
+      {
+        "class_name": "horse",
+        "noise_percent": 68,
+        "images": 36,
+        "JSD_bits": 0.002001909669504631,
+        "human_accuracy": 0.7298976608187134,
+        "predicted_correct_probability": 0.6839679944801875,
+        "accuracy_error_pp": 4.5929666338525905,
+        "hard_agreement_with_humans": 0.7465643274853799,
+        "cross_entropy_nats": 0.652608661462401,
+        "Brier": 0.006549759700630441,
+        "human_choice": [
+          0.14334795321637428,
+          0.1267543859649122,
+          0.7298976608187134
+        ],
+        "predicted_choice": [
+          0.15889251032654983,
+          0.15713949519326273,
+          0.6839679944801875
+        ]
+      },
+      {
+        "class_name": "cow",
+        "noise_percent": 74,
+        "images": 36,
+        "JSD_bits": 0.0005678758483927716,
+        "human_accuracy": 0.5769736842105263,
+        "predicted_correct_probability": 0.5501367836790746,
+        "accuracy_error_pp": 2.6836900531451713,
+        "hard_agreement_with_humans": 0.6047514619883041,
+        "cross_entropy_nats": 0.8719345424531341,
+        "Brier": 0.003902170676601509,
+        "human_choice": [
+          0.5769736842105263,
+          0.2085526315789474,
+          0.21447368421052632
+        ],
+        "predicted_choice": [
+          0.5501367836790746,
+          0.2167278551053968,
+          0.23313536121552852
+        ]
+      },
+      {
+        "class_name": "dog",
+        "noise_percent": 74,
+        "images": 36,
+        "JSD_bits": 0.0007510576851352046,
+        "human_accuracy": 0.724561403508772,
+        "predicted_correct_probability": 0.6953157593412312,
+        "accuracy_error_pp": 2.924564416754072,
+        "hard_agreement_with_humans": 0.724561403508772,
+        "cross_entropy_nats": 0.7139244428019743,
+        "Brier": 0.004006721475507087,
+        "human_choice": [
+          0.1307748538011696,
+          0.724561403508772,
+          0.14466374269005844
+        ],
+        "predicted_choice": [
+          0.14376878433800233,
+          0.6953157593412312,
+          0.1609154563207667
+        ]
+      },
+      {
+        "class_name": "horse",
+        "noise_percent": 74,
+        "images": 36,
+        "JSD_bits": 0.0009889602214399578,
+        "human_accuracy": 0.6777777777777777,
+        "predicted_correct_probability": 0.6428643861917247,
+        "accuracy_error_pp": 3.4913391586053,
+        "hard_agreement_with_humans": 0.6916666666666668,
+        "cross_entropy_nats": 0.7460340881697518,
+        "Brier": 0.004768176596735282,
+        "human_choice": [
+          0.1472222222222222,
+          0.17499999999999996,
+          0.6777777777777777
+        ],
+        "predicted_choice": [
+          0.1610652126756566,
+          0.19607040113261875,
+          0.6428643861917247
+        ]
+      },
+      {
+        "class_name": "cow",
+        "noise_percent": 80,
+        "images": 36,
+        "JSD_bits": 0.0002516206873890984,
+        "human_accuracy": 0.5097222222222223,
+        "predicted_correct_probability": 0.4916832841783556,
+        "accuracy_error_pp": 1.8038938043866692,
+        "hard_agreement_with_humans": 0.5541666666666667,
+        "cross_entropy_nats": 0.9311295012026309,
+        "Brier": 0.002667417238637644,
+        "human_choice": [
+          0.5097222222222223,
+          0.22499999999999998,
+          0.2652777777777778
+        ],
+        "predicted_choice": [
+          0.4916832841783556,
+          0.22981197884201265,
+          0.2785047369796317
+        ]
+      },
+      {
+        "class_name": "dog",
+        "noise_percent": 80,
+        "images": 36,
+        "JSD_bits": 0.00035625877595485075,
+        "human_accuracy": 0.6043859649122807,
+        "predicted_correct_probability": 0.5829806733843336,
+        "accuracy_error_pp": 2.1405291527947123,
+        "hard_agreement_with_humans": 0.6196637426900584,
+        "cross_entropy_nats": 0.8624299220394912,
+        "Brier": 0.0030501046952661833,
+        "human_choice": [
+          0.18837719298245617,
+          0.6043859649122807,
+          0.20723684210526316
+        ],
+        "predicted_choice": [
+          0.19572275098132694,
+          0.5829806733843336,
+          0.2212965756343395
+        ]
+      },
+      {
+        "class_name": "horse",
+        "noise_percent": 80,
+        "images": 36,
+        "JSD_bits": 0.0006202414208983056,
+        "human_accuracy": 0.6625,
+        "predicted_correct_probability": 0.6352132703649587,
+        "accuracy_error_pp": 2.7286729635041307,
+        "hard_agreement_with_humans": 0.6722222222222222,
+        "cross_entropy_nats": 0.78136344159951,
+        "Brier": 0.0038686328626718423,
+        "human_choice": [
+          0.1819444444444444,
+          0.15555555555555556,
+          0.6625
+        ],
+        "predicted_choice": [
+          0.19263772731300574,
+          0.17214900232203562,
+          0.6352132703649587
+        ]
+      },
+      {
+        "class_name": "cow",
+        "noise_percent": 86,
+        "images": 36,
+        "JSD_bits": 0.00016073923023457136,
+        "human_accuracy": 0.4791666666666667,
+        "predicted_correct_probability": 0.4651817542484325,
+        "accuracy_error_pp": 1.3984912418234186,
+        "hard_agreement_with_humans": 0.5249999999999999,
+        "cross_entropy_nats": 0.9760175891930827,
+        "Brier": 0.001669667484981526,
+        "human_choice": [
+          0.4791666666666667,
+          0.2486111111111111,
+          0.2722222222222222
+        ],
+        "predicted_choice": [
+          0.4651817542484325,
+          0.2514919762348395,
+          0.28332626951672796
+        ]
+      },
+      {
+        "class_name": "dog",
+        "noise_percent": 86,
+        "images": 36,
+        "JSD_bits": 0.00015326417328848864,
+        "human_accuracy": 0.49086257309941533,
+        "predicted_correct_probability": 0.4767646155673536,
+        "accuracy_error_pp": 1.4097957532061722,
+        "hard_agreement_with_humans": 0.5172514619883041,
+        "cross_entropy_nats": 0.9699561695143044,
+        "Brier": 0.002481581510612436,
+        "human_choice": [
+          0.23808479532163743,
+          0.49086257309941533,
+          0.2710526315789475
+        ],
+        "predicted_choice": [
+          0.242007621078945,
+          0.4767646155673536,
+          0.28122776335370153
+        ]
+      },
+      {
+        "class_name": "horse",
+        "noise_percent": 86,
+        "images": 36,
+        "JSD_bits": 0.0003363997269285278,
+        "human_accuracy": 0.5930555555555554,
+        "predicted_correct_probability": 0.571776334210971,
+        "accuracy_error_pp": 2.1279221344584487,
+        "hard_agreement_with_humans": 0.6041666666666666,
+        "cross_entropy_nats": 0.8748230683285567,
+        "Brier": 0.0024405689088291996,
+        "human_choice": [
+          0.20416666666666664,
+          0.20277777777777778,
+          0.5930555555555554
+        ],
+        "predicted_choice": [
+          0.21422873893608652,
+          0.21399492685294277,
+          0.571776334210971
+        ]
+      },
+      {
+        "class_name": "cow",
+        "noise_percent": 92,
+        "images": 36,
+        "JSD_bits": 2.0549307591973867e-05,
+        "human_accuracy": 0.41776315789473695,
+        "predicted_correct_probability": 0.41361043626001925,
+        "accuracy_error_pp": 0.4152721634717693,
+        "hard_agreement_with_humans": 0.4873538011695906,
+        "cross_entropy_nats": 1.0147749217937203,
+        "Brier": 0.0006061580062973275,
+        "human_choice": [
+          0.41776315789473695,
+          0.2933479532163743,
+          0.288888888888889
+        ],
+        "predicted_choice": [
+          0.41361043626001925,
+          0.2929265068900126,
+          0.29346305684996804
+        ]
+      },
+      {
+        "class_name": "dog",
+        "noise_percent": 92,
+        "images": 36,
+        "JSD_bits": 4.200163841140565e-05,
+        "human_accuracy": 0.3767543859649123,
+        "predicted_correct_probability": 0.3716382495316936,
+        "accuracy_error_pp": 0.5116136433218677,
+        "hard_agreement_with_humans": 0.4562134502923976,
+        "cross_entropy_nats": 1.035080807054769,
+        "Brier": 0.0013829204547928754,
+        "human_choice": [
+          0.3114766081871345,
+          0.3767543859649123,
+          0.3117690058479532
+        ],
+        "predicted_choice": [
+          0.3096625135827902,
+          0.3716382495316936,
+          0.31869923688551616
+        ]
+      },
+      {
+        "class_name": "horse",
+        "noise_percent": 92,
+        "images": 36,
+        "JSD_bits": 9.562317956882555e-05,
+        "human_accuracy": 0.4970760233918129,
+        "predicted_correct_probability": 0.48557159216495765,
+        "accuracy_error_pp": 1.1504431226855238,
+        "hard_agreement_with_humans": 0.5361111111111111,
+        "cross_entropy_nats": 0.9604872749049537,
+        "Brier": 0.0016925701321531027,
+        "human_choice": [
+          0.24795321637426904,
+          0.25497076023391824,
+          0.4970760233918129
+        ],
+        "predicted_choice": [
+          0.2539200474023941,
+          0.26050836043264824,
+          0.48557159216495765
+        ]
+      }
+    ]
+  },
+  "fixed_fraction_held_metrics": {
+    "image_cross_entropy_nats": 1.0754174462385253,
+    "image_human_entropy_nats": 0.8485394154173976,
+    "image_KL_nats": 0.22687803082112767,
+    "image_probability_Brier": 0.14512534990594972,
+    "class_noise_mean_JSD_bits": 0.02680021012247189,
+    "class_noise_accuracy_MAE_pp": 17.345162699881822,
+    "hard_choice_agreement_with_humans": 0.4360964912280702,
+    "agreement_with_human_modal_option": 0.5092592592592593,
+    "predicted_correct_probability": 0.40661659912203946,
+    "human_accuracy": 0.5800682261208577,
+    "empirical_best_hard_agreement": 0.6082553606237817,
+    "cells": [
+      {
+        "class_name": "cow",
+        "noise_percent": 68,
+        "images": 36,
+        "JSD_bits": 0.04168132396046581,
+        "human_accuracy": 0.6263888888888887,
+        "predicted_correct_probability": 0.39313240729222043,
+        "accuracy_error_pp": 23.325648159666823,
+        "hard_agreement_with_humans": 0.37916666666666665,
+        "cross_entropy_nats": 1.134953429023459,
+        "Brier": 0.22170623025983335,
+        "human_choice": [
+          0.6263888888888887,
+          0.18888888888888883,
+          0.1847222222222222
+        ],
+        "predicted_choice": [
+          0.39313240729222043,
+          0.25935192690595005,
+          0.34751566580182963
+        ]
+      },
+      {
+        "class_name": "dog",
+        "noise_percent": 68,
+        "images": 36,
+        "JSD_bits": 0.06395660132258507,
+        "human_accuracy": 0.7341374269005847,
+        "predicted_correct_probability": 0.4494152445105889,
+        "accuracy_error_pp": 28.47221823899958,
+        "hard_agreement_with_humans": 0.4845760233918128,
+        "cross_entropy_nats": 1.0836109407243393,
+        "Brier": 0.2559742423172251,
+        "human_choice": [
+          0.1350877192982456,
+          0.7341374269005847,
+          0.1307748538011696
+        ],
+        "predicted_choice": [
+          0.22663039813895067,
+          0.4494152445105889,
+          0.3239543573504604
+        ]
+      },
+      {
+        "class_name": "horse",
+        "noise_percent": 68,
+        "images": 36,
+        "JSD_bits": 0.05349694519879013,
+        "human_accuracy": 0.7298976608187134,
+        "predicted_correct_probability": 0.46930923129680135,
+        "accuracy_error_pp": 26.058842952191206,
+        "hard_agreement_with_humans": 0.5090643274853802,
+        "cross_entropy_nats": 1.006347064672922,
+        "Brier": 0.23409260148517103,
+        "human_choice": [
+          0.14334795321637428,
+          0.1267543859649122,
+          0.7298976608187134
+        ],
+        "predicted_choice": [
+          0.23787086777708882,
+          0.2928199009261097,
+          0.46930923129680135
+        ]
+      },
+      {
+        "class_name": "cow",
+        "noise_percent": 74,
+        "images": 36,
+        "JSD_bits": 0.03454759756019225,
+        "human_accuracy": 0.5769736842105263,
+        "predicted_correct_probability": 0.35973951993215825,
+        "accuracy_error_pp": 21.723416427836806,
+        "hard_agreement_with_humans": 0.35752923976608186,
+        "cross_entropy_nats": 1.1345251540869024,
+        "Brier": 0.1824523882737903,
+        "human_choice": [
+          0.5769736842105263,
+          0.2085526315789474,
+          0.21447368421052632
+        ],
+        "predicted_choice": [
+          0.35973951993215825,
+          0.30563011328031836,
+          0.33463036678752334
+        ]
+      },
+      {
+        "class_name": "dog",
+        "noise_percent": 74,
+        "images": 36,
+        "JSD_bits": 0.02710785719934454,
+        "human_accuracy": 0.724561403508772,
+        "predicted_correct_probability": 0.5386650980577169,
+        "accuracy_error_pp": 18.589630545105507,
+        "hard_agreement_with_humans": 0.6440058479532162,
+        "cross_entropy_nats": 0.9084885579813918,
+        "Brier": 0.12179695315978051,
+        "human_choice": [
+          0.1307748538011696,
+          0.724561403508772,
+          0.14466374269005844
+        ],
+        "predicted_choice": [
+          0.20962994477582136,
+          0.5386650980577169,
+          0.2517049571664617
+        ]
+      },
+      {
+        "class_name": "horse",
+        "noise_percent": 74,
+        "images": 36,
+        "JSD_bits": 0.051833519975265356,
+        "human_accuracy": 0.6777777777777777,
+        "predicted_correct_probability": 0.41282368014828646,
+        "accuracy_error_pp": 26.495409762949123,
+        "hard_agreement_with_humans": 0.4819444444444445,
+        "cross_entropy_nats": 1.03445640849827,
+        "Brier": 0.1929561900605303,
+        "human_choice": [
+          0.1472222222222222,
+          0.17499999999999996,
+          0.6777777777777777
+        ],
+        "predicted_choice": [
+          0.2559717657867559,
+          0.3312045540649577,
+          0.41282368014828646
+        ]
+      },
+      {
+        "class_name": "cow",
+        "noise_percent": 80,
+        "images": 36,
+        "JSD_bits": 0.014422083411332332,
+        "human_accuracy": 0.5097222222222223,
+        "predicted_correct_probability": 0.3707167863964498,
+        "accuracy_error_pp": 13.900543582577251,
+        "hard_agreement_with_humans": 0.3486111111111111,
+        "cross_entropy_nats": 1.1441872323632953,
+        "Brier": 0.14618177594988288,
+        "human_choice": [
+          0.5097222222222223,
+          0.22499999999999998,
+          0.2652777777777778
+        ],
+        "predicted_choice": [
+          0.3707167863964498,
+          0.2736670328656793,
+          0.35561618073787105
+        ]
+      },
+      {
+        "class_name": "dog",
+        "noise_percent": 80,
+        "images": 36,
+        "JSD_bits": 0.020688843753754228,
+        "human_accuracy": 0.6043859649122807,
+        "predicted_correct_probability": 0.4383494966797429,
+        "accuracy_error_pp": 16.603646823253783,
+        "hard_agreement_with_humans": 0.49108187134502923,
+        "cross_entropy_nats": 1.0472915477905766,
+        "Brier": 0.12473590749113884,
+        "human_choice": [
+          0.18837719298245617,
+          0.6043859649122807,
+          0.20723684210526316
+        ],
+        "predicted_choice": [
+          0.24237993446982906,
+          0.4383494966797429,
+          0.31927056885042804
+        ]
+      },
+      {
+        "class_name": "horse",
+        "noise_percent": 80,
+        "images": 36,
+        "JSD_bits": 0.03185947460586975,
+        "human_accuracy": 0.6625,
+        "predicted_correct_probability": 0.45621453442691756,
+        "accuracy_error_pp": 20.62854655730824,
+        "hard_agreement_with_humans": 0.4902777777777778,
+        "cross_entropy_nats": 1.030624109564747,
+        "Brier": 0.1708982015587937,
+        "human_choice": [
+          0.1819444444444444,
+          0.15555555555555556,
+          0.6625
+        ],
+        "predicted_choice": [
+          0.27135953286575243,
+          0.2724259327073301,
+          0.45621453442691756
+        ]
+      },
+      {
+        "class_name": "cow",
+        "noise_percent": 86,
+        "images": 36,
+        "JSD_bits": 0.011561948905663862,
+        "human_accuracy": 0.4791666666666667,
+        "predicted_correct_probability": 0.35589361206167613,
+        "accuracy_error_pp": 12.327305460499055,
+        "hard_agreement_with_humans": 0.375,
+        "cross_entropy_nats": 1.1191530965541072,
+        "Brier": 0.09806617965592009,
+        "human_choice": [
+          0.4791666666666667,
+          0.2486111111111111,
+          0.2722222222222222
+        ],
+        "predicted_choice": [
+          0.35589361206167613,
+          0.29135891430522576,
+          0.35274747363309816
+        ]
+      },
+      {
+        "class_name": "dog",
+        "noise_percent": 86,
+        "images": 36,
+        "JSD_bits": 0.010432900427216056,
+        "human_accuracy": 0.49086257309941533,
+        "predicted_correct_probability": 0.37672298713793617,
+        "accuracy_error_pp": 11.413958596147916,
+        "hard_agreement_with_humans": 0.3710526315789474,
+        "cross_entropy_nats": 1.1292860249052548,
+        "Brier": 0.10494332450525995,
+        "human_choice": [
+          0.23808479532163743,
+          0.49086257309941533,
+          0.2710526315789475
+        ],
+        "predicted_choice": [
+          0.2631512369819955,
+          0.37672298713793617,
+          0.3601257758800684
+        ]
+      },
+      {
+        "class_name": "horse",
+        "noise_percent": 86,
+        "images": 36,
+        "JSD_bits": 0.024051095382173242,
+        "human_accuracy": 0.5930555555555554,
+        "predicted_correct_probability": 0.41132790924577867,
+        "accuracy_error_pp": 18.172764630977678,
+        "hard_agreement_with_humans": 0.5152777777777778,
+        "cross_entropy_nats": 1.0521774006425255,
+        "Brier": 0.12320162773280477,
+        "human_choice": [
+          0.20416666666666664,
+          0.20277777777777778,
+          0.5930555555555554
+        ],
+        "predicted_choice": [
+          0.3050909862590514,
+          0.2835811044951698,
+          0.41132790924577867
+        ]
+      },
+      {
+        "class_name": "cow",
+        "noise_percent": 92,
+        "images": 36,
+        "JSD_bits": 0.003204604861353801,
+        "human_accuracy": 0.41776315789473695,
+        "predicted_correct_probability": 0.3655267034188014,
+        "accuracy_error_pp": 5.223645447593555,
+        "hard_agreement_with_humans": 0.3714181286549708,
+        "cross_entropy_nats": 1.101828337760331,
+        "Brier": 0.0594692069972274,
+        "human_choice": [
+          0.41776315789473695,
+          0.2933479532163743,
+          0.288888888888889
+        ],
+        "predicted_choice": [
+          0.3655267034188014,
+          0.2873631806469772,
+          0.34711011593422136
+        ]
+      },
+      {
+        "class_name": "dog",
+        "noise_percent": 92,
+        "images": 36,
+        "JSD_bits": 0.003415089393272075,
+        "human_accuracy": 0.3767543859649123,
+        "predicted_correct_probability": 0.31927541241426416,
+        "accuracy_error_pp": 5.747897355064813,
+        "hard_agreement_with_humans": 0.3156432748538012,
+        "cross_entropy_nats": 1.1280827873225416,
+        "Brier": 0.06127383402133245,
+        "human_choice": [
+          0.3114766081871345,
+          0.3767543859649123,
+          0.3117690058479532
+        ],
+        "predicted_choice": [
+          0.31235752871869754,
+          0.31927541241426416,
+          0.36836705886703824
+        ]
+      },
+      {
+        "class_name": "horse",
+        "noise_percent": 92,
+        "images": 36,
+        "JSD_bits": 0.009743265879799817,
+        "human_accuracy": 0.4970760233918129,
+        "predicted_correct_probability": 0.38213636381125254,
+        "accuracy_error_pp": 11.493965958056036,
+        "hard_agreement_with_humans": 0.4067982456140351,
+        "cross_entropy_nats": 1.0762496016872125,
+        "Brier": 0.07913158512055528,
+        "human_choice": [
+          0.24795321637426904,
+          0.25497076023391824,
+          0.4970760233918129
+        ],
+        "predicted_choice": [
+          0.29776175004726363,
+          0.3201018861414837,
+          0.38213636381125254
+        ]
+      }
+    ],
+    "held_trial_cross_entropy_nats": 1.0922088690112948
+  },
+  "union_neuron_counts": {
+    "cow": 382,
+    "dog": 411,
+    "horse": 377
+  },
+  "neuron_counts_by_noise": {
+    "cow": [
+      74,
+      85,
+      89,
+      74,
+      86
+    ],
+    "dog": [
+      70,
+      77,
+      81,
+      92,
+      107
+    ],
+    "horse": [
+      69,
+      70,
+      74,
+      80,
+      96
+    ]
+  }
+}

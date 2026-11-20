@@ -1,0 +1,4536 @@
+{
+  "schema": "human_choice_supervised_conv3_pool_search_v1",
+  "status": "complete_verified",
+  "task": "4class",
+  "classes": [
+    "car",
+    "cow",
+    "cup",
+    "pear"
+  ],
+  "images": 720,
+  "participants": 20,
+  "choice_observations": 14324,
+  "criterion": "Human choice cross entropy only",
+  "full_refit": {
+    "chosen_lambda_fraction": 0.05,
+    "mean_inner_choice_cross_entropy_nats": {
+      "0.65": 1.1434483031106653,
+      "0.2": 0.8864899014103876,
+      "0.05": 0.8414955466053938
+    },
+    "chosen_full_data_metrics": {
+      "image_cross_entropy_nats": 0.5249814590338903,
+      "image_human_entropy_nats": 0.4270940430344837,
+      "image_KL_nats": 0.09788741599940659,
+      "image_probability_Brier": 0.02214778356550534,
+      "class_noise_mean_JSD_bits": 0.011830860539533614,
+      "class_noise_accuracy_MAE_pp": 6.67875079034633,
+      "hard_choice_agreement_with_humans": 0.845004873294347,
+      "agreement_with_human_modal_option": 0.9875,
+      "predicted_correct_probability": 0.77206604960141,
+      "human_accuracy": 0.8388535575048733,
+      "empirical_best_hard_agreement": 0.8465582358674464,
+      "cells": [
+        {
+          "class_name": "car",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.03744824291146425,
+          "human_accuracy": 0.9861111111111112,
+          "predicted_correct_probability": 0.8797932811626308,
+          "accuracy_error_pp": 10.631782994848038,
+          "hard_agreement_with_humans": 0.9861111111111113,
+          "cross_entropy_nats": 0.18614920259941603,
+          "Brier": 0.03460071984737927,
+          "human_choice": [
+            0.9861111111111112,
+            0.005555555555555556,
+            0.005555555555555556,
+            0.002777777777777778
+          ],
+          "predicted_choice": [
+            0.8797932811626308,
+            0.05817924699130207,
+            0.03130803171566791,
+            0.03071944013039916
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.020961931538556203,
+          "human_accuracy": 0.907716049382716,
+          "predicted_correct_probability": 0.7942301147856443,
+          "accuracy_error_pp": 11.348593459707168,
+          "hard_agreement_with_humans": 0.907716049382716,
+          "cross_entropy_nats": 0.43241715563317834,
+          "Brier": 0.029170015366524273,
+          "human_choice": [
+            0.028086419753086418,
+            0.907716049382716,
+            0.030709876543209877,
+            0.03348765432098766
+          ],
+          "predicted_choice": [
+            0.08452259130642387,
+            0.7942301147856443,
+            0.07436040295769031,
+            0.046886890950241344
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.00649289296711222,
+          "human_accuracy": 0.9358918128654969,
+          "predicted_correct_probability": 0.8823609913445069,
+          "accuracy_error_pp": 5.3530821520990095,
+          "hard_agreement_with_humans": 0.9358918128654969,
+          "cross_entropy_nats": 0.30253224423189756,
+          "Brier": 0.01138423026160541,
+          "human_choice": [
+            0.025146198830409364,
+            0.01666666666666667,
+            0.9358918128654969,
+            0.022295321637426906
+          ],
+          "predicted_choice": [
+            0.04874437971185671,
+            0.0334753400700871,
+            0.8823609913445069,
+            0.03541928887354927
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.020910036120882915,
+          "human_accuracy": 0.9069444444444444,
+          "predicted_correct_probability": 0.8524794869244023,
+          "accuracy_error_pp": 5.4464957520042105,
+          "hard_agreement_with_humans": 0.9124999999999999,
+          "cross_entropy_nats": 0.28155438725795023,
+          "Brier": 0.018609565082838425,
+          "human_choice": [
+            0.0041666666666666675,
+            0.01111111111111111,
+            0.07777777777777778,
+            0.9069444444444444
+          ],
+          "predicted_choice": [
+            0.030450108327990905,
+            0.05516480364982239,
+            0.06190560109778463,
+            0.8524794869244023
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.027712149381872574,
+          "human_accuracy": 0.9636695906432747,
+          "predicted_correct_probability": 0.8576085906486413,
+          "accuracy_error_pp": 10.606099999463348,
+          "hard_agreement_with_humans": 0.963669590643275,
+          "cross_entropy_nats": 0.2685280853433681,
+          "Brier": 0.03619495709022325,
+          "human_choice": [
+            0.9636695906432747,
+            0.0125,
+            0.018274853801169593,
+            0.005555555555555556
+          ],
+          "predicted_choice": [
+            0.8576085906486413,
+            0.05881181909037671,
+            0.04880092446705509,
+            0.03477866579392694
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.01299725779286178,
+          "human_accuracy": 0.8711744639376215,
+          "predicted_correct_probability": 0.7703223404135197,
+          "accuracy_error_pp": 10.085212352410188,
+          "hard_agreement_with_humans": 0.8711744639376218,
+          "cross_entropy_nats": 0.524309448107894,
+          "Brier": 0.025682222703581826,
+          "human_choice": [
+            0.0518437296946069,
+            0.8711744639376215,
+            0.043274853801169605,
+            0.033706952566601694
+          ],
+          "predicted_choice": [
+            0.10092844540974061,
+            0.7703223404135197,
+            0.07952169867435632,
+            0.04922751550238339
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.004945527874720717,
+          "human_accuracy": 0.9147660818713449,
+          "predicted_correct_probability": 0.8674867646408727,
+          "accuracy_error_pp": 4.727931723047218,
+          "hard_agreement_with_humans": 0.914766081871345,
+          "cross_entropy_nats": 0.3800543694103002,
+          "Brier": 0.012958524857730167,
+          "human_choice": [
+            0.0293859649122807,
+            0.019517543859649124,
+            0.9147660818713449,
+            0.03633040935672516
+          ],
+          "predicted_choice": [
+            0.04678775067257222,
+            0.04045376066323006,
+            0.8674867646408727,
+            0.04527172402332485
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.019098548527574512,
+          "human_accuracy": 0.886769005847953,
+          "predicted_correct_probability": 0.8330840336676555,
+          "accuracy_error_pp": 5.368497218029756,
+          "hard_agreement_with_humans": 0.9062134502923976,
+          "cross_entropy_nats": 0.31251842079051984,
+          "Brier": 0.021061502307223895,
+          "human_choice": [
+            0.012646198830409357,
+            0.009722222222222222,
+            0.0908625730994152,
+            0.886769005847953
+          ],
+          "predicted_choice": [
+            0.052220846140435234,
+            0.04332635610264471,
+            0.07136876408926462,
+            0.8330840336676555
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.02159942072475536,
+          "human_accuracy": 0.9486111111111111,
+          "predicted_correct_probability": 0.8500102444830016,
+          "accuracy_error_pp": 9.860086662810952,
+          "hard_agreement_with_humans": 0.9486111111111111,
+          "cross_entropy_nats": 0.3086470983765475,
+          "Brier": 0.0336247067092698,
+          "human_choice": [
+            0.9486111111111111,
+            0.013888888888888888,
+            0.02638888888888889,
+            0.01111111111111111
+          ],
+          "predicted_choice": [
+            0.8500102444830016,
+            0.055908702732658196,
+            0.05308256349841689,
+            0.04099848928592336
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.012496527287438889,
+          "human_accuracy": 0.8287524366471732,
+          "predicted_correct_probability": 0.7331310787588962,
+          "accuracy_error_pp": 9.562135788827709,
+          "hard_agreement_with_humans": 0.8287524366471734,
+          "cross_entropy_nats": 0.6282174483853049,
+          "Brier": 0.024755107264296732,
+          "human_choice": [
+            0.041894087069525666,
+            0.8287524366471732,
+            0.06479857050032489,
+            0.06455490578297593
+          ],
+          "predicted_choice": [
+            0.09060878012781708,
+            0.7331310787588962,
+            0.106490427043104,
+            0.06976971407018256
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.0040531630721744975,
+          "human_accuracy": 0.8867690058479529,
+          "predicted_correct_probability": 0.8377353678405132,
+          "accuracy_error_pp": 4.903363800743977,
+          "hard_agreement_with_humans": 0.8867690058479532,
+          "cross_entropy_nats": 0.4468025879468478,
+          "Brier": 0.015438093762510584,
+          "human_choice": [
+            0.03209064327485381,
+            0.03070175438596492,
+            0.8867690058479529,
+            0.05043859649122808
+          ],
+          "predicted_choice": [
+            0.05186564884556784,
+            0.04819162700346052,
+            0.8377353678405132,
+            0.06220735631045856
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.013095492253702724,
+          "human_accuracy": 0.8614035087719297,
+          "predicted_correct_probability": 0.8145325158755191,
+          "accuracy_error_pp": 4.687099289641061,
+          "hard_agreement_with_humans": 0.8896198830409356,
+          "cross_entropy_nats": 0.3757199823281686,
+          "Brier": 0.017690907786601984,
+          "human_choice": [
+            0.01666666666666667,
+            0.019517543859649124,
+            0.1024122807017544,
+            0.8614035087719297
+          ],
+          "predicted_choice": [
+            0.04677790510651265,
+            0.0556291892244077,
+            0.08306038979356069,
+            0.8145325158755191
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.009439104518802628,
+          "human_accuracy": 0.8858187134502923,
+          "predicted_correct_probability": 0.8038882359886004,
+          "accuracy_error_pp": 8.19304774616919,
+          "hard_agreement_with_humans": 0.8858187134502924,
+          "cross_entropy_nats": 0.45989537460210056,
+          "Brier": 0.024563902230440974,
+          "human_choice": [
+            0.8858187134502923,
+            0.040643274853801176,
+            0.04532163742690058,
+            0.028216374269005848
+          ],
+          "predicted_choice": [
+            0.8038882359886004,
+            0.07190244189140081,
+            0.07189904294291902,
+            0.05231027917707979
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.005814722874822147,
+          "human_accuracy": 0.7371345029239768,
+          "predicted_correct_probability": 0.6598886796010344,
+          "accuracy_error_pp": 7.724582332294238,
+          "hard_agreement_with_humans": 0.7274122807017545,
+          "cross_entropy_nats": 0.821329925536961,
+          "Brier": 0.026265758588162005,
+          "human_choice": [
+            0.08633040935672516,
+            0.7371345029239768,
+            0.09919590643274852,
+            0.07733918128654971
+          ],
+          "predicted_choice": [
+            0.12758174345789056,
+            0.6598886796010344,
+            0.12703748432224546,
+            0.08549209261882956
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.001812267434734943,
+          "human_accuracy": 0.8375730994152045,
+          "predicted_correct_probability": 0.7993020545636179,
+          "accuracy_error_pp": 3.827104485158661,
+          "hard_agreement_with_humans": 0.8375730994152046,
+          "cross_entropy_nats": 0.5620362657900632,
+          "Brier": 0.0141376209362028,
+          "human_choice": [
+            0.06440058479532164,
+            0.03201754385964913,
+            0.8375730994152045,
+            0.06600877192982456
+          ],
+          "predicted_choice": [
+            0.08190404600830022,
+            0.04029940132863952,
+            0.7993020545636179,
+            0.07849449809944253
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.00871952665936629,
+          "human_accuracy": 0.8169590643274852,
+          "predicted_correct_probability": 0.7722265430521547,
+          "accuracy_error_pp": 4.473252127533057,
+          "hard_agreement_with_humans": 0.8489035087719299,
+          "cross_entropy_nats": 0.5184745922034989,
+          "Brier": 0.021800858406637577,
+          "human_choice": [
+            0.02960526315789474,
+            0.029239766081871343,
+            0.12419590643274853,
+            0.8169590643274852
+          ],
+          "predicted_choice": [
+            0.05278095005271663,
+            0.06694453877056884,
+            0.1080479681245598,
+            0.7722265430521547
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.0038235956345642804,
+          "human_accuracy": 0.7384502923976606,
+          "predicted_correct_probability": 0.6729489168250594,
+          "accuracy_error_pp": 6.550137557260117,
+          "hard_agreement_with_humans": 0.7592836257309942,
+          "cross_entropy_nats": 0.7339056433742285,
+          "Brier": 0.022561632120650734,
+          "human_choice": [
+            0.7384502923976606,
+            0.11915204678362572,
+            0.08640350877192984,
+            0.05599415204678363
+          ],
+          "predicted_choice": [
+            0.6729489168250594,
+            0.14247016053917153,
+            0.11348857756698107,
+            0.07109234506878803
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.0018772591462985946,
+          "human_accuracy": 0.5723684210526316,
+          "predicted_correct_probability": 0.5325092073519445,
+          "accuracy_error_pp": 3.9859213700687124,
+          "hard_agreement_with_humans": 0.5808479532163743,
+          "cross_entropy_nats": 1.0520249528040062,
+          "Brier": 0.014561960025043254,
+          "human_choice": [
+            0.1306286549707602,
+            0.5723684210526316,
+            0.18559941520467838,
+            0.11140350877192981
+          ],
+          "predicted_choice": [
+            0.16321611369987532,
+            0.5325092073519445,
+            0.18726112679405904,
+            0.117013552154121
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.0012521937196825147,
+          "human_accuracy": 0.6707439896036387,
+          "predicted_correct_probability": 0.6480385974325666,
+          "accuracy_error_pp": 2.2705392171072036,
+          "hard_agreement_with_humans": 0.6707439896036387,
+          "cross_entropy_nats": 0.9450835996532673,
+          "Brier": 0.01924205060380316,
+          "human_choice": [
+            0.1196799870045484,
+            0.10701754385964914,
+            0.6707439896036387,
+            0.10255847953216374
+          ],
+          "predicted_choice": [
+            0.13448516496999355,
+            0.09592550517571946,
+            0.6480385974325666,
+            0.12155073242172033
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.00206735034928424,
+          "human_accuracy": 0.6194444444444444,
+          "predicted_correct_probability": 0.5797439466674167,
+          "accuracy_error_pp": 3.9700497777027666,
+          "hard_agreement_with_humans": 0.6377192982456141,
+          "cross_entropy_nats": 0.9594283963022865,
+          "Brier": 0.01865133535938067,
+          "human_choice": [
+            0.08603801169590643,
+            0.13472222222222222,
+            0.15979532163742688,
+            0.6194444444444444
+          ],
+          "predicted_choice": [
+            0.10414676986363308,
+            0.16235536481134966,
+            0.15375391865760057,
+            0.5797439466674167
+          ]
+        }
+      ]
+    },
+    "all_full_data_candidates": {
+      "0.65": {
+        "image_cross_entropy_nats": 1.0585340447624108,
+        "image_human_entropy_nats": 0.4270940430344837,
+        "image_KL_nats": 0.6314400017279271,
+        "image_probability_Brier": 0.33262224203589574,
+        "class_noise_mean_JSD_bits": 0.19444022403880168,
+        "class_noise_accuracy_MAE_pp": 45.770640635095624,
+        "hard_choice_agreement_with_humans": 0.7284649122807016,
+        "agreement_with_human_modal_option": 0.8083333333333333,
+        "predicted_correct_probability": 0.38114715115391706,
+        "human_accuracy": 0.8388535575048733,
+        "empirical_best_hard_agreement": 0.8465582358674464,
+        "cells": [
+          {
+            "class_name": "car",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.35129868462391955,
+            "human_accuracy": 0.9861111111111112,
+            "predicted_correct_probability": 0.400434760887662,
+            "accuracy_error_pp": 58.56763502234492,
+            "hard_agreement_with_humans": 0.8194444444444444,
+            "cross_entropy_nats": 0.9548425315513731,
+            "Brier": 0.4729179170619556,
+            "human_choice": [
+              0.9861111111111112,
+              0.005555555555555556,
+              0.005555555555555556,
+              0.002777777777777778
+            ],
+            "predicted_choice": [
+              0.400434760887662,
+              0.22469822294652525,
+              0.18831985195582593,
+              0.1865471642099867
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.28587311170073665,
+            "human_accuracy": 0.907716049382716,
+            "predicted_correct_probability": 0.3237030305993156,
+            "accuracy_error_pp": 58.40130187834004,
+            "hard_agreement_with_humans": 0.604320987654321,
+            "cross_entropy_nats": 1.1676175007752985,
+            "Brier": 0.4735666483498502,
+            "human_choice": [
+              0.028086419753086418,
+              0.907716049382716,
+              0.030709876543209877,
+              0.03348765432098766
+            ],
+            "predicted_choice": [
+              0.2572588708442898,
+              0.3237030305993156,
+              0.2268219490438835,
+              0.19221614951251115
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.21755700883850743,
+            "human_accuracy": 0.9358918128654969,
+            "predicted_correct_probability": 0.4560357330027607,
+            "accuracy_error_pp": 47.98560798627363,
+            "hard_agreement_with_humans": 0.9358918128654969,
+            "cross_entropy_nats": 0.8500430793104823,
+            "Brier": 0.32425336272214156,
+            "human_choice": [
+              0.025146198830409364,
+              0.01666666666666667,
+              0.9358918128654969,
+              0.022295321637426906
+            ],
+            "predicted_choice": [
+              0.19800039821348642,
+              0.17443616242567747,
+              0.4560357330027607,
+              0.17152770635807552
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.2463912381206767,
+            "human_accuracy": 0.9069444444444444,
+            "predicted_correct_probability": 0.41521421269623565,
+            "accuracy_error_pp": 49.17302317482088,
+            "hard_agreement_with_humans": 0.8194444444444444,
+            "cross_entropy_nats": 0.9370045027510658,
+            "Brier": 0.37483055050577296,
+            "human_choice": [
+              0.0041666666666666675,
+              0.01111111111111111,
+              0.07777777777777778,
+              0.9069444444444444
+            ],
+            "predicted_choice": [
+              0.18781634717194673,
+              0.21821196051241926,
+              0.17875747961939834,
+              0.41521421269623565
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.2995127545559222,
+            "human_accuracy": 0.9636695906432747,
+            "predicted_correct_probability": 0.40831832705376847,
+            "accuracy_error_pp": 55.53512635895063,
+            "hard_agreement_with_humans": 0.8595029239766081,
+            "cross_entropy_nats": 0.9642290458283193,
+            "Brier": 0.4352900782930049,
+            "human_choice": [
+              0.9636695906432747,
+              0.0125,
+              0.018274853801169593,
+              0.005555555555555556
+            ],
+            "predicted_choice": [
+              0.40831832705376847,
+              0.20159742685558518,
+              0.2011562476345901,
+              0.1889279984560563
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.23597757503462907,
+            "human_accuracy": 0.8711744639376215,
+            "predicted_correct_probability": 0.33018176271024663,
+            "accuracy_error_pp": 54.099270122737494,
+            "hard_agreement_with_humans": 0.5771686159844054,
+            "cross_entropy_nats": 1.1598811632428507,
+            "Brier": 0.4136907360839061,
+            "human_choice": [
+              0.0518437296946069,
+              0.8711744639376215,
+              0.043274853801169605,
+              0.033706952566601694
+            ],
+            "predicted_choice": [
+              0.2543394994474301,
+              0.33018176271024663,
+              0.23454469738087738,
+              0.1809340404614458
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.1977404519426839,
+            "human_accuracy": 0.9147660818713449,
+            "predicted_correct_probability": 0.44875676337914083,
+            "accuracy_error_pp": 46.60093184922041,
+            "hard_agreement_with_humans": 0.914766081871345,
+            "cross_entropy_nats": 0.8868425136533366,
+            "Brier": 0.3123342463633711,
+            "human_choice": [
+              0.0293859649122807,
+              0.019517543859649124,
+              0.9147660818713449,
+              0.03633040935672516
+            ],
+            "predicted_choice": [
+              0.19011727590112185,
+              0.18156998840555913,
+              0.44875676337914083,
+              0.1795559723141783
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.22528361357158924,
+            "human_accuracy": 0.886769005847953,
+            "predicted_correct_probability": 0.4129439222434572,
+            "accuracy_error_pp": 47.382508360449584,
+            "hard_agreement_with_humans": 0.848611111111111,
+            "cross_entropy_nats": 0.9466727333280303,
+            "Brier": 0.36877553281365777,
+            "human_choice": [
+              0.012646198830409357,
+              0.009722222222222222,
+              0.0908625730994152,
+              0.886769005847953
+            ],
+            "predicted_choice": [
+              0.2047703969000851,
+              0.19956502723281472,
+              0.1827206536236427,
+              0.4129439222434572
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.279813003718093,
+            "human_accuracy": 0.9486111111111111,
+            "predicted_correct_probability": 0.4015499312312101,
+            "accuracy_error_pp": 54.7061179879901,
+            "hard_agreement_with_humans": 0.8194444444444444,
+            "cross_entropy_nats": 0.9806883917356974,
+            "Brier": 0.42227083740563587,
+            "human_choice": [
+              0.9486111111111111,
+              0.013888888888888888,
+              0.02638888888888889,
+              0.01111111111111111
+            ],
+            "predicted_choice": [
+              0.4015499312312101,
+              0.1914736510589402,
+              0.20555819678700069,
+              0.20141822092284897
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.21075417458221327,
+            "human_accuracy": 0.8287524366471732,
+            "predicted_correct_probability": 0.31310402267967413,
+            "accuracy_error_pp": 51.564841396749905,
+            "hard_agreement_with_humans": 0.583365821962313,
+            "cross_entropy_nats": 1.2193985500429645,
+            "Brier": 0.3839984274205782,
+            "human_choice": [
+              0.041894087069525666,
+              0.8287524366471732,
+              0.06479857050032489,
+              0.06455490578297593
+            ],
+            "predicted_choice": [
+              0.24925375454399465,
+              0.31310402267967413,
+              0.25048078241301197,
+              0.1871614403633193
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.17216012511169587,
+            "human_accuracy": 0.8867690058479529,
+            "predicted_correct_probability": 0.44137465818868526,
+            "accuracy_error_pp": 44.539434765926764,
+            "hard_agreement_with_humans": 0.8867690058479532,
+            "cross_entropy_nats": 0.9131318243633955,
+            "Brier": 0.2910769964978751,
+            "human_choice": [
+              0.03209064327485381,
+              0.03070175438596492,
+              0.8867690058479529,
+              0.05043859649122808
+            ],
+            "predicted_choice": [
+              0.1900054228911826,
+              0.16852398967619964,
+              0.44137465818868526,
+              0.20009592924393255
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.20713295079842436,
+            "human_accuracy": 0.8614035087719297,
+            "predicted_correct_probability": 0.398832546318448,
+            "accuracy_error_pp": 46.25709624534817,
+            "hard_agreement_with_humans": 0.8207602339181286,
+            "cross_entropy_nats": 0.9798291777820949,
+            "Brier": 0.36040807125220214,
+            "human_choice": [
+              0.01666666666666667,
+              0.019517543859649124,
+              0.1024122807017544,
+              0.8614035087719297
+            ],
+            "predicted_choice": [
+              0.19845339544428164,
+              0.21975896714419807,
+              0.18295509109307231,
+              0.398832546318448
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.19860962438748356,
+            "human_accuracy": 0.8858187134502923,
+            "predicted_correct_probability": 0.4018010483061914,
+            "accuracy_error_pp": 48.40176651441009,
+            "hard_agreement_with_humans": 0.7705409356725146,
+            "cross_entropy_nats": 1.0081499317954885,
+            "Brier": 0.35043156936007075,
+            "human_choice": [
+              0.8858187134502923,
+              0.040643274853801176,
+              0.04532163742690058,
+              0.028216374269005848
+            ],
+            "predicted_choice": [
+              0.4018010483061914,
+              0.18902446695482217,
+              0.207554444362625,
+              0.20162004037636147
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.1573630257291732,
+            "human_accuracy": 0.7371345029239768,
+            "predicted_correct_probability": 0.27919775587581275,
+            "accuracy_error_pp": 45.793674704816404,
+            "hard_agreement_with_humans": 0.347953216374269,
+            "cross_entropy_nats": 1.3163167385025398,
+            "Brier": 0.32027717508844045,
+            "human_choice": [
+              0.08633040935672516,
+              0.7371345029239768,
+              0.09919590643274852,
+              0.07733918128654971
+            ],
+            "predicted_choice": [
+              0.2573976654150151,
+              0.27919775587581275,
+              0.26072162552323136,
+              0.20268295318594076
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.13112564756421688,
+            "human_accuracy": 0.8375730994152045,
+            "predicted_correct_probability": 0.4391504908457429,
+            "accuracy_error_pp": 39.84226085694616,
+            "hard_agreement_with_humans": 0.8375730994152046,
+            "cross_entropy_nats": 0.9632956901610688,
+            "Brier": 0.24924544195167803,
+            "human_choice": [
+              0.06440058479532164,
+              0.03201754385964913,
+              0.8375730994152045,
+              0.06600877192982456
+            ],
+            "predicted_choice": [
+              0.20553849883452247,
+              0.15780138397614116,
+              0.4391504908457429,
+              0.19750962634359348
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.171468046357842,
+            "human_accuracy": 0.8169590643274852,
+            "predicted_correct_probability": 0.3867107835379255,
+            "accuracy_error_pp": 43.02482807895597,
+            "hard_agreement_with_humans": 0.8058479532163744,
+            "cross_entropy_nats": 1.0468003347167278,
+            "Brier": 0.3272437469325082,
+            "human_choice": [
+              0.02960526315789474,
+              0.029239766081871343,
+              0.12419590643274853,
+              0.8169590643274852
+            ],
+            "predicted_choice": [
+              0.20141775438392068,
+              0.21301149800585686,
+              0.19885996407229703,
+              0.3867107835379255
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.1103295328176235,
+            "human_accuracy": 0.7384502923976606,
+            "predicted_correct_probability": 0.3618519084510198,
+            "accuracy_error_pp": 37.65983839466408,
+            "hard_agreement_with_humans": 0.7051169590643275,
+            "cross_entropy_nats": 1.1403207321394206,
+            "Brier": 0.2613648968283775,
+            "human_choice": [
+              0.7384502923976606,
+              0.11915204678362572,
+              0.08640350877192984,
+              0.05599415204678363
+            ],
+            "predicted_choice": [
+              0.3618519084510198,
+              0.2178677754274936,
+              0.22972543990133357,
+              0.19055487622015302
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.06608967853190037,
+            "human_accuracy": 0.5723684210526316,
+            "predicted_correct_probability": 0.2826500026809816,
+            "accuracy_error_pp": 28.971841837165,
+            "hard_agreement_with_humans": 0.3671783625730994,
+            "cross_entropy_nats": 1.3275439707568006,
+            "Brier": 0.16972916473573155,
+            "human_choice": [
+              0.1306286549707602,
+              0.5723684210526316,
+              0.18559941520467838,
+              0.11140350877192981
+            ],
+            "predicted_choice": [
+              0.27376209974664706,
+              0.2826500026809816,
+              0.2534678314544291,
+              0.19012006611794227
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.053513220260688193,
+            "human_accuracy": 0.6707439896036387,
+            "predicted_correct_probability": 0.40106420481400046,
+            "accuracy_error_pp": 26.967978478963822,
+            "hard_agreement_with_humans": 0.655466211825861,
+            "cross_entropy_nats": 1.1451603692069152,
+            "Brier": 0.1407602901295466,
+            "human_choice": [
+              0.1196799870045484,
+              0.10701754385964914,
+              0.6707439896036387,
+              0.10255847953216374
+            ],
+            "predicted_choice": [
+              0.22544886080679927,
+              0.18482848313911437,
+              0.40106420481400046,
+              0.18865845124008607
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.07081101252801517,
+            "human_accuracy": 0.6194444444444444,
+            "predicted_correct_probability": 0.32006715757606097,
+            "accuracy_error_pp": 29.937728686838337,
+            "hard_agreement_with_humans": 0.5901315789473685,
+            "cross_entropy_nats": 1.2629121136043457,
+            "Brier": 0.1999791509216109,
+            "human_choice": [
+              0.08603801169590643,
+              0.13472222222222222,
+              0.15979532163742688,
+              0.6194444444444444
+            ],
+            "predicted_choice": [
+              0.2137340775756851,
+              0.2479140241770436,
+              0.2182847406712104,
+              0.32006715757606097
+            ]
+          }
+        ]
+      },
+      "0.2": {
+        "image_cross_entropy_nats": 0.6820069798813921,
+        "image_human_entropy_nats": 0.4270940430344837,
+        "image_KL_nats": 0.25491293684690847,
+        "image_probability_Brier": 0.10415534496556064,
+        "class_noise_mean_JSD_bits": 0.05900773620192693,
+        "class_noise_accuracy_MAE_pp": 20.504679406110746,
+        "hard_choice_agreement_with_humans": 0.8221686159844055,
+        "agreement_with_human_modal_option": 0.9458333333333333,
+        "predicted_correct_probability": 0.6338067634437657,
+        "human_accuracy": 0.8388535575048733,
+        "empirical_best_hard_agreement": 0.8465582358674464,
+        "cells": [
+          {
+            "class_name": "car",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.13719598862351215,
+            "human_accuracy": 0.9861111111111112,
+            "predicted_correct_probability": 0.6945117569491092,
+            "accuracy_error_pp": 29.1599354162002,
+            "hard_agreement_with_humans": 0.9347222222222222,
+            "cross_entropy_nats": 0.4437781032498071,
+            "Brier": 0.17383302545301893,
+            "human_choice": [
+              0.9861111111111112,
+              0.005555555555555556,
+              0.005555555555555556,
+              0.002777777777777778
+            ],
+            "predicted_choice": [
+              0.6945117569491092,
+              0.1385855216466945,
+              0.08366638879226622,
+              0.0832363326119301
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.11007283688874168,
+            "human_accuracy": 0.907716049382716,
+            "predicted_correct_probability": 0.5814858723185852,
+            "accuracy_error_pp": 32.62301770641308,
+            "hard_agreement_with_humans": 0.8674382716049381,
+            "cross_entropy_nats": 0.6862336923802742,
+            "Brier": 0.18226863242471186,
+            "human_choice": [
+              0.028086419753086418,
+              0.907716049382716,
+              0.030709876543209877,
+              0.03348765432098766
+            ],
+            "predicted_choice": [
+              0.181989841781818,
+              0.5814858723185852,
+              0.1374825282444747,
+              0.09904175765512213
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.04713641337208817,
+            "human_accuracy": 0.9358918128654969,
+            "predicted_correct_probability": 0.7578522275347246,
+            "accuracy_error_pp": 17.803958533077235,
+            "hard_agreement_with_humans": 0.9358918128654969,
+            "cross_entropy_nats": 0.41776858550443513,
+            "Brier": 0.05907619534337513,
+            "human_choice": [
+              0.025146198830409364,
+              0.01666666666666667,
+              0.9358918128654969,
+              0.022295321637426906
+            ],
+            "predicted_choice": [
+              0.09024397694639319,
+              0.08197398495464665,
+              0.7578522275347246,
+              0.06992981056423549
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.08358402923249245,
+            "human_accuracy": 0.9069444444444444,
+            "predicted_correct_probability": 0.7132973348707262,
+            "accuracy_error_pp": 19.364710957371823,
+            "hard_agreement_with_humans": 0.8833333333333333,
+            "cross_entropy_nats": 0.4766701334076535,
+            "Brier": 0.09788805384700527,
+            "human_choice": [
+              0.0041666666666666675,
+              0.01111111111111111,
+              0.07777777777777778,
+              0.9069444444444444
+            ],
+            "predicted_choice": [
+              0.0767647984088168,
+              0.1390039685476498,
+              0.07093389817280693,
+              0.7132973348707262
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.11116226180950063,
+            "human_accuracy": 0.9636695906432747,
+            "predicted_correct_probability": 0.6836801919762289,
+            "accuracy_error_pp": 27.998939866704585,
+            "hard_agreement_with_humans": 0.910891812865497,
+            "cross_entropy_nats": 0.5146254706988093,
+            "Brier": 0.17429324442785582,
+            "human_choice": [
+              0.9636695906432747,
+              0.0125,
+              0.018274853801169593,
+              0.005555555555555556
+            ],
+            "predicted_choice": [
+              0.6836801919762289,
+              0.1299466949724218,
+              0.10007716541456307,
+              0.08629594763678636
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.07799453128291159,
+            "human_accuracy": 0.8711744639376215,
+            "predicted_correct_probability": 0.5849758786281032,
+            "accuracy_error_pp": 28.619858530951838,
+            "hard_agreement_with_humans": 0.855896686159844,
+            "cross_entropy_nats": 0.7209677587336063,
+            "Brier": 0.14241615300107469,
+            "human_choice": [
+              0.0518437296946069,
+              0.8711744639376215,
+              0.043274853801169605,
+              0.033706952566601694
+            ],
+            "predicted_choice": [
+              0.18416858077748707,
+              0.5849758786281032,
+              0.1400316559747449,
+              0.09082388461966467
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.040916532516161785,
+            "human_accuracy": 0.9147660818713449,
+            "predicted_correct_probability": 0.7438386341808864,
+            "accuracy_error_pp": 17.092744769045854,
+            "hard_agreement_with_humans": 0.914766081871345,
+            "cross_entropy_nats": 0.4882434499531328,
+            "Brier": 0.060796618802217636,
+            "human_choice": [
+              0.0293859649122807,
+              0.019517543859649124,
+              0.9147660818713449,
+              0.03633040935672516
+            ],
+            "predicted_choice": [
+              0.08778374435817103,
+              0.09107497645338362,
+              0.7438386341808864,
+              0.07730264500755907
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.0701279512670613,
+            "human_accuracy": 0.886769005847953,
+            "predicted_correct_probability": 0.7079394723276068,
+            "accuracy_error_pp": 17.882953352034626,
+            "hard_agreement_with_humans": 0.852046783625731,
+            "cross_entropy_nats": 0.49554871431454317,
+            "Brier": 0.09930193892571998,
+            "human_choice": [
+              0.012646198830409357,
+              0.009722222222222222,
+              0.0908625730994152,
+              0.886769005847953
+            ],
+            "predicted_choice": [
+              0.10191292301311113,
+              0.10691667677630513,
+              0.08323092788297706,
+              0.7079394723276068
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.0965566240876464,
+            "human_accuracy": 0.9486111111111111,
+            "predicted_correct_probability": 0.6793505932783231,
+            "accuracy_error_pp": 26.926051783278794,
+            "hard_agreement_with_humans": 0.9249999999999999,
+            "cross_entropy_nats": 0.5219752397557608,
+            "Brier": 0.1503211599563098,
+            "human_choice": [
+              0.9486111111111111,
+              0.013888888888888888,
+              0.02638888888888889,
+              0.01111111111111111
+            ],
+            "predicted_choice": [
+              0.6793505932783231,
+              0.1230062309242635,
+              0.10718345076561453,
+              0.09045972503179861
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.07468341603717478,
+            "human_accuracy": 0.8287524366471732,
+            "predicted_correct_probability": 0.5473558017462128,
+            "accuracy_error_pp": 28.139663490096044,
+            "hard_agreement_with_humans": 0.8065302144249511,
+            "cross_entropy_nats": 0.8247044218467251,
+            "Brier": 0.1409897253900608,
+            "human_choice": [
+              0.041894087069525666,
+              0.8287524366471732,
+              0.06479857050032489,
+              0.06455490578297593
+            ],
+            "predicted_choice": [
+              0.178911348866118,
+              0.5473558017462128,
+              0.16842330038080552,
+              0.10530954900686369
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.03368997939628628,
+            "human_accuracy": 0.8867690058479529,
+            "predicted_correct_probability": 0.7201407752804488,
+            "accuracy_error_pp": 16.66282305675041,
+            "hard_agreement_with_humans": 0.8867690058479532,
+            "cross_entropy_nats": 0.532967933422505,
+            "Brier": 0.05635066728446409,
+            "human_choice": [
+              0.03209064327485381,
+              0.03070175438596492,
+              0.8867690058479529,
+              0.05043859649122808
+            ],
+            "predicted_choice": [
+              0.08869777057599115,
+              0.09316906445987604,
+              0.7201407752804488,
+              0.09799238968368407
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.06070955142081287,
+            "human_accuracy": 0.8614035087719297,
+            "predicted_correct_probability": 0.6937464138358297,
+            "accuracy_error_pp": 16.765709493610004,
+            "hard_agreement_with_humans": 0.8513157894736841,
+            "cross_entropy_nats": 0.5443101893480656,
+            "Brier": 0.09252966763926965,
+            "human_choice": [
+              0.01666666666666667,
+              0.019517543859649124,
+              0.1024122807017544,
+              0.8614035087719297
+            ],
+            "predicted_choice": [
+              0.0923028185457903,
+              0.12932951628428419,
+              0.08462125133409587,
+              0.6937464138358297
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.05679652630702344,
+            "human_accuracy": 0.8858187134502923,
+            "predicted_correct_probability": 0.6555576155274258,
+            "accuracy_error_pp": 23.026109792286654,
+            "hard_agreement_with_humans": 0.8372076023391812,
+            "cross_entropy_nats": 0.6317063451046643,
+            "Brier": 0.12198837195565398,
+            "human_choice": [
+              0.8858187134502923,
+              0.040643274853801176,
+              0.04532163742690058,
+              0.028216374269005848
+            ],
+            "predicted_choice": [
+              0.6555576155274258,
+              0.12448558686324877,
+              0.11530243252205868,
+              0.10465436508726682
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.04515995034763217,
+            "human_accuracy": 0.7371345029239768,
+            "predicted_correct_probability": 0.4995675495908881,
+            "accuracy_error_pp": 23.756695333308862,
+            "hard_agreement_with_humans": 0.72046783625731,
+            "cross_entropy_nats": 0.9713011787316209,
+            "Brier": 0.11600492282853951,
+            "human_choice": [
+              0.08633040935672516,
+              0.7371345029239768,
+              0.09919590643274852,
+              0.07733918128654971
+            ],
+            "predicted_choice": [
+              0.1980304448844295,
+              0.4995675495908881,
+              0.1820457454818641,
+              0.12035626004281813
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.021966175460849533,
+            "human_accuracy": 0.8375730994152045,
+            "predicted_correct_probability": 0.6961981857907262,
+            "accuracy_error_pp": 14.137491362447829,
+            "hard_agreement_with_humans": 0.8375730994152046,
+            "cross_entropy_nats": 0.6446979121001629,
+            "Brier": 0.050126155207460964,
+            "human_choice": [
+              0.06440058479532164,
+              0.03201754385964913,
+              0.8375730994152045,
+              0.06600877192982456
+            ],
+            "predicted_choice": [
+              0.11056825170135168,
+              0.08596005023221426,
+              0.6961981857907262,
+              0.10727351227570786
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.04623021635929003,
+            "human_accuracy": 0.8169590643274852,
+            "predicted_correct_probability": 0.6562392693515255,
+            "accuracy_error_pp": 16.07197949759597,
+            "hard_agreement_with_humans": 0.8114035087719299,
+            "cross_entropy_nats": 0.6736351774825731,
+            "Brier": 0.09635599386885874,
+            "human_choice": [
+              0.02960526315789474,
+              0.029239766081871343,
+              0.12419590643274853,
+              0.8169590643274852
+            ],
+            "predicted_choice": [
+              0.10199867931314782,
+              0.12902188649525034,
+              0.11274016484007629,
+              0.6562392693515255
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.02691750500169339,
+            "human_accuracy": 0.7384502923976606,
+            "predicted_correct_probability": 0.5569969961541036,
+            "accuracy_error_pp": 18.1453296243557,
+            "hard_agreement_with_humans": 0.7509502923976608,
+            "cross_entropy_nats": 0.8626702101307376,
+            "Brier": 0.09251275860197812,
+            "human_choice": [
+              0.7384502923976606,
+              0.11915204678362572,
+              0.08640350877192984,
+              0.05599415204678363
+            ],
+            "predicted_choice": [
+              0.5569969961541036,
+              0.18019833271777191,
+              0.15249404000802452,
+              0.11031063112009973
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.018958897599460407,
+            "human_accuracy": 0.5723684210526316,
+            "predicted_correct_probability": 0.42461959658978427,
+            "accuracy_error_pp": 14.774882446284737,
+            "hard_agreement_with_humans": 0.5695175438596491,
+            "cross_entropy_nats": 1.155255319689676,
+            "Brier": 0.06881363784328545,
+            "human_choice": [
+              0.1306286549707602,
+              0.5723684210526316,
+              0.18559941520467838,
+              0.11140350877192981
+            ],
+            "predicted_choice": [
+              0.22595985319789247,
+              0.42461959658978427,
+              0.20852117432641176,
+              0.14089937588591142
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.00676170773742383,
+            "human_accuracy": 0.6707439896036387,
+            "predicted_correct_probability": 0.5789933484902897,
+            "accuracy_error_pp": 9.175064111334896,
+            "hard_agreement_with_humans": 0.6707439896036387,
+            "cross_entropy_nats": 0.9880341930298678,
+            "Brier": 0.0411356909566412,
+            "human_choice": [
+              0.1196799870045484,
+              0.10701754385964914,
+              0.6707439896036387,
+              0.10255847953216374
+            ],
+            "predicted_choice": [
+              0.15810524149619684,
+              0.12449867455252162,
+              0.5789933484902897,
+              0.13840273546099183
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.013533629290775694,
+            "human_accuracy": 0.6194444444444444,
+            "predicted_correct_probability": 0.4997877544537863,
+            "accuracy_error_pp": 11.965668999065803,
+            "hard_agreement_with_humans": 0.6209064327485381,
+            "cross_entropy_nats": 1.045045568743223,
+            "Brier": 0.0661042855537109,
+            "human_choice": [
+              0.08603801169590643,
+              0.13472222222222222,
+              0.15979532163742688,
+              0.6194444444444444
+            ],
+            "predicted_choice": [
+              0.13373457092446964,
+              0.2039437772054098,
+              0.16253389741633428,
+              0.4997877544537863
+            ]
+          }
+        ]
+      },
+      "0.05": {
+        "image_cross_entropy_nats": 0.5249814590338903,
+        "image_human_entropy_nats": 0.4270940430344837,
+        "image_KL_nats": 0.09788741599940659,
+        "image_probability_Brier": 0.02214778356550534,
+        "class_noise_mean_JSD_bits": 0.011830860539533614,
+        "class_noise_accuracy_MAE_pp": 6.67875079034633,
+        "hard_choice_agreement_with_humans": 0.845004873294347,
+        "agreement_with_human_modal_option": 0.9875,
+        "predicted_correct_probability": 0.77206604960141,
+        "human_accuracy": 0.8388535575048733,
+        "empirical_best_hard_agreement": 0.8465582358674464,
+        "cells": [
+          {
+            "class_name": "car",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.03744824291146425,
+            "human_accuracy": 0.9861111111111112,
+            "predicted_correct_probability": 0.8797932811626308,
+            "accuracy_error_pp": 10.631782994848038,
+            "hard_agreement_with_humans": 0.9861111111111113,
+            "cross_entropy_nats": 0.18614920259941603,
+            "Brier": 0.03460071984737927,
+            "human_choice": [
+              0.9861111111111112,
+              0.005555555555555556,
+              0.005555555555555556,
+              0.002777777777777778
+            ],
+            "predicted_choice": [
+              0.8797932811626308,
+              0.05817924699130207,
+              0.03130803171566791,
+              0.03071944013039916
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.020961931538556203,
+            "human_accuracy": 0.907716049382716,
+            "predicted_correct_probability": 0.7942301147856443,
+            "accuracy_error_pp": 11.348593459707168,
+            "hard_agreement_with_humans": 0.907716049382716,
+            "cross_entropy_nats": 0.43241715563317834,
+            "Brier": 0.029170015366524273,
+            "human_choice": [
+              0.028086419753086418,
+              0.907716049382716,
+              0.030709876543209877,
+              0.03348765432098766
+            ],
+            "predicted_choice": [
+              0.08452259130642387,
+              0.7942301147856443,
+              0.07436040295769031,
+              0.046886890950241344
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.00649289296711222,
+            "human_accuracy": 0.9358918128654969,
+            "predicted_correct_probability": 0.8823609913445069,
+            "accuracy_error_pp": 5.3530821520990095,
+            "hard_agreement_with_humans": 0.9358918128654969,
+            "cross_entropy_nats": 0.30253224423189756,
+            "Brier": 0.01138423026160541,
+            "human_choice": [
+              0.025146198830409364,
+              0.01666666666666667,
+              0.9358918128654969,
+              0.022295321637426906
+            ],
+            "predicted_choice": [
+              0.04874437971185671,
+              0.0334753400700871,
+              0.8823609913445069,
+              0.03541928887354927
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 68,
+            "images": 36,
+            "JSD_bits": 0.020910036120882915,
+            "human_accuracy": 0.9069444444444444,
+            "predicted_correct_probability": 0.8524794869244023,
+            "accuracy_error_pp": 5.4464957520042105,
+            "hard_agreement_with_humans": 0.9124999999999999,
+            "cross_entropy_nats": 0.28155438725795023,
+            "Brier": 0.018609565082838425,
+            "human_choice": [
+              0.0041666666666666675,
+              0.01111111111111111,
+              0.07777777777777778,
+              0.9069444444444444
+            ],
+            "predicted_choice": [
+              0.030450108327990905,
+              0.05516480364982239,
+              0.06190560109778463,
+              0.8524794869244023
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.027712149381872574,
+            "human_accuracy": 0.9636695906432747,
+            "predicted_correct_probability": 0.8576085906486413,
+            "accuracy_error_pp": 10.606099999463348,
+            "hard_agreement_with_humans": 0.963669590643275,
+            "cross_entropy_nats": 0.2685280853433681,
+            "Brier": 0.03619495709022325,
+            "human_choice": [
+              0.9636695906432747,
+              0.0125,
+              0.018274853801169593,
+              0.005555555555555556
+            ],
+            "predicted_choice": [
+              0.8576085906486413,
+              0.05881181909037671,
+              0.04880092446705509,
+              0.03477866579392694
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.01299725779286178,
+            "human_accuracy": 0.8711744639376215,
+            "predicted_correct_probability": 0.7703223404135197,
+            "accuracy_error_pp": 10.085212352410188,
+            "hard_agreement_with_humans": 0.8711744639376218,
+            "cross_entropy_nats": 0.524309448107894,
+            "Brier": 0.025682222703581826,
+            "human_choice": [
+              0.0518437296946069,
+              0.8711744639376215,
+              0.043274853801169605,
+              0.033706952566601694
+            ],
+            "predicted_choice": [
+              0.10092844540974061,
+              0.7703223404135197,
+              0.07952169867435632,
+              0.04922751550238339
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.004945527874720717,
+            "human_accuracy": 0.9147660818713449,
+            "predicted_correct_probability": 0.8674867646408727,
+            "accuracy_error_pp": 4.727931723047218,
+            "hard_agreement_with_humans": 0.914766081871345,
+            "cross_entropy_nats": 0.3800543694103002,
+            "Brier": 0.012958524857730167,
+            "human_choice": [
+              0.0293859649122807,
+              0.019517543859649124,
+              0.9147660818713449,
+              0.03633040935672516
+            ],
+            "predicted_choice": [
+              0.04678775067257222,
+              0.04045376066323006,
+              0.8674867646408727,
+              0.04527172402332485
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 74,
+            "images": 36,
+            "JSD_bits": 0.019098548527574512,
+            "human_accuracy": 0.886769005847953,
+            "predicted_correct_probability": 0.8330840336676555,
+            "accuracy_error_pp": 5.368497218029756,
+            "hard_agreement_with_humans": 0.9062134502923976,
+            "cross_entropy_nats": 0.31251842079051984,
+            "Brier": 0.021061502307223895,
+            "human_choice": [
+              0.012646198830409357,
+              0.009722222222222222,
+              0.0908625730994152,
+              0.886769005847953
+            ],
+            "predicted_choice": [
+              0.052220846140435234,
+              0.04332635610264471,
+              0.07136876408926462,
+              0.8330840336676555
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.02159942072475536,
+            "human_accuracy": 0.9486111111111111,
+            "predicted_correct_probability": 0.8500102444830016,
+            "accuracy_error_pp": 9.860086662810952,
+            "hard_agreement_with_humans": 0.9486111111111111,
+            "cross_entropy_nats": 0.3086470983765475,
+            "Brier": 0.0336247067092698,
+            "human_choice": [
+              0.9486111111111111,
+              0.013888888888888888,
+              0.02638888888888889,
+              0.01111111111111111
+            ],
+            "predicted_choice": [
+              0.8500102444830016,
+              0.055908702732658196,
+              0.05308256349841689,
+              0.04099848928592336
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.012496527287438889,
+            "human_accuracy": 0.8287524366471732,
+            "predicted_correct_probability": 0.7331310787588962,
+            "accuracy_error_pp": 9.562135788827709,
+            "hard_agreement_with_humans": 0.8287524366471734,
+            "cross_entropy_nats": 0.6282174483853049,
+            "Brier": 0.024755107264296732,
+            "human_choice": [
+              0.041894087069525666,
+              0.8287524366471732,
+              0.06479857050032489,
+              0.06455490578297593
+            ],
+            "predicted_choice": [
+              0.09060878012781708,
+              0.7331310787588962,
+              0.106490427043104,
+              0.06976971407018256
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.0040531630721744975,
+            "human_accuracy": 0.8867690058479529,
+            "predicted_correct_probability": 0.8377353678405132,
+            "accuracy_error_pp": 4.903363800743977,
+            "hard_agreement_with_humans": 0.8867690058479532,
+            "cross_entropy_nats": 0.4468025879468478,
+            "Brier": 0.015438093762510584,
+            "human_choice": [
+              0.03209064327485381,
+              0.03070175438596492,
+              0.8867690058479529,
+              0.05043859649122808
+            ],
+            "predicted_choice": [
+              0.05186564884556784,
+              0.04819162700346052,
+              0.8377353678405132,
+              0.06220735631045856
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 80,
+            "images": 36,
+            "JSD_bits": 0.013095492253702724,
+            "human_accuracy": 0.8614035087719297,
+            "predicted_correct_probability": 0.8145325158755191,
+            "accuracy_error_pp": 4.687099289641061,
+            "hard_agreement_with_humans": 0.8896198830409356,
+            "cross_entropy_nats": 0.3757199823281686,
+            "Brier": 0.017690907786601984,
+            "human_choice": [
+              0.01666666666666667,
+              0.019517543859649124,
+              0.1024122807017544,
+              0.8614035087719297
+            ],
+            "predicted_choice": [
+              0.04677790510651265,
+              0.0556291892244077,
+              0.08306038979356069,
+              0.8145325158755191
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.009439104518802628,
+            "human_accuracy": 0.8858187134502923,
+            "predicted_correct_probability": 0.8038882359886004,
+            "accuracy_error_pp": 8.19304774616919,
+            "hard_agreement_with_humans": 0.8858187134502924,
+            "cross_entropy_nats": 0.45989537460210056,
+            "Brier": 0.024563902230440974,
+            "human_choice": [
+              0.8858187134502923,
+              0.040643274853801176,
+              0.04532163742690058,
+              0.028216374269005848
+            ],
+            "predicted_choice": [
+              0.8038882359886004,
+              0.07190244189140081,
+              0.07189904294291902,
+              0.05231027917707979
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.005814722874822147,
+            "human_accuracy": 0.7371345029239768,
+            "predicted_correct_probability": 0.6598886796010344,
+            "accuracy_error_pp": 7.724582332294238,
+            "hard_agreement_with_humans": 0.7274122807017545,
+            "cross_entropy_nats": 0.821329925536961,
+            "Brier": 0.026265758588162005,
+            "human_choice": [
+              0.08633040935672516,
+              0.7371345029239768,
+              0.09919590643274852,
+              0.07733918128654971
+            ],
+            "predicted_choice": [
+              0.12758174345789056,
+              0.6598886796010344,
+              0.12703748432224546,
+              0.08549209261882956
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.001812267434734943,
+            "human_accuracy": 0.8375730994152045,
+            "predicted_correct_probability": 0.7993020545636179,
+            "accuracy_error_pp": 3.827104485158661,
+            "hard_agreement_with_humans": 0.8375730994152046,
+            "cross_entropy_nats": 0.5620362657900632,
+            "Brier": 0.0141376209362028,
+            "human_choice": [
+              0.06440058479532164,
+              0.03201754385964913,
+              0.8375730994152045,
+              0.06600877192982456
+            ],
+            "predicted_choice": [
+              0.08190404600830022,
+              0.04029940132863952,
+              0.7993020545636179,
+              0.07849449809944253
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 86,
+            "images": 36,
+            "JSD_bits": 0.00871952665936629,
+            "human_accuracy": 0.8169590643274852,
+            "predicted_correct_probability": 0.7722265430521547,
+            "accuracy_error_pp": 4.473252127533057,
+            "hard_agreement_with_humans": 0.8489035087719299,
+            "cross_entropy_nats": 0.5184745922034989,
+            "Brier": 0.021800858406637577,
+            "human_choice": [
+              0.02960526315789474,
+              0.029239766081871343,
+              0.12419590643274853,
+              0.8169590643274852
+            ],
+            "predicted_choice": [
+              0.05278095005271663,
+              0.06694453877056884,
+              0.1080479681245598,
+              0.7722265430521547
+            ]
+          },
+          {
+            "class_name": "car",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.0038235956345642804,
+            "human_accuracy": 0.7384502923976606,
+            "predicted_correct_probability": 0.6729489168250594,
+            "accuracy_error_pp": 6.550137557260117,
+            "hard_agreement_with_humans": 0.7592836257309942,
+            "cross_entropy_nats": 0.7339056433742285,
+            "Brier": 0.022561632120650734,
+            "human_choice": [
+              0.7384502923976606,
+              0.11915204678362572,
+              0.08640350877192984,
+              0.05599415204678363
+            ],
+            "predicted_choice": [
+              0.6729489168250594,
+              0.14247016053917153,
+              0.11348857756698107,
+              0.07109234506878803
+            ]
+          },
+          {
+            "class_name": "cow",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.0018772591462985946,
+            "human_accuracy": 0.5723684210526316,
+            "predicted_correct_probability": 0.5325092073519445,
+            "accuracy_error_pp": 3.9859213700687124,
+            "hard_agreement_with_humans": 0.5808479532163743,
+            "cross_entropy_nats": 1.0520249528040062,
+            "Brier": 0.014561960025043254,
+            "human_choice": [
+              0.1306286549707602,
+              0.5723684210526316,
+              0.18559941520467838,
+              0.11140350877192981
+            ],
+            "predicted_choice": [
+              0.16321611369987532,
+              0.5325092073519445,
+              0.18726112679405904,
+              0.117013552154121
+            ]
+          },
+          {
+            "class_name": "cup",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.0012521937196825147,
+            "human_accuracy": 0.6707439896036387,
+            "predicted_correct_probability": 0.6480385974325666,
+            "accuracy_error_pp": 2.2705392171072036,
+            "hard_agreement_with_humans": 0.6707439896036387,
+            "cross_entropy_nats": 0.9450835996532673,
+            "Brier": 0.01924205060380316,
+            "human_choice": [
+              0.1196799870045484,
+              0.10701754385964914,
+              0.6707439896036387,
+              0.10255847953216374
+            ],
+            "predicted_choice": [
+              0.13448516496999355,
+              0.09592550517571946,
+              0.6480385974325666,
+              0.12155073242172033
+            ]
+          },
+          {
+            "class_name": "pear",
+            "noise_percent": 92,
+            "images": 36,
+            "JSD_bits": 0.00206735034928424,
+            "human_accuracy": 0.6194444444444444,
+            "predicted_correct_probability": 0.5797439466674167,
+            "accuracy_error_pp": 3.9700497777027666,
+            "hard_agreement_with_humans": 0.6377192982456141,
+            "cross_entropy_nats": 0.9594283963022865,
+            "Brier": 0.01865133535938067,
+            "human_choice": [
+              0.08603801169590643,
+              0.13472222222222222,
+              0.15979532163742688,
+              0.6194444444444444
+            ],
+            "predicted_choice": [
+              0.10414676986363308,
+              0.16235536481134966,
+              0.15375391865760057,
+              0.5797439466674167
+            ]
+          }
+        ]
+      }
+    },
+    "neuron_counts_by_noise": {
+      "car": [
+        47,
+        43,
+        38,
+        45,
+        64
+      ],
+      "cow": [
+        46,
+        35,
+        49,
+        40,
+        55
+      ],
+      "cup": [
+        42,
+        55,
+        49,
+        59,
+        74
+      ],
+      "pear": [
+        63,
+        40,
+        57,
+        63,
+        82
+      ]
+    },
+    "union_neuron_counts": {
+      "car": 200,
+      "cow": 200,
+      "cup": 226,
+      "pear": 277
+    },
+    "full_data_best_empirical_candidate": "0.05",
+    "interpretation": "All 540/720 images and all available human choices refit the released pools. Penalty selected by mean inner-validation choice loss; full-data fit is descriptive."
+  },
+  "held_results": {
+    "nested_selected": {
+      "image_cross_entropy_nats": 0.8024747682381091,
+      "image_human_entropy_nats": 0.4270940430344837,
+      "image_KL_nats": 0.3753807252036255,
+      "image_probability_Brier": 0.1852029872659694,
+      "class_noise_mean_JSD_bits": 0.06379162234846723,
+      "class_noise_accuracy_MAE_pp": 21.33453337215129,
+      "hard_choice_agreement_with_humans": 0.695168534762833,
+      "agreement_with_human_modal_option": 0.775,
+      "predicted_correct_probability": 0.6255082237833602,
+      "human_accuracy": 0.8388535575048733,
+      "empirical_best_hard_agreement": 0.8465582358674464,
+      "cells": [
+        {
+          "class_name": "car",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.10702045559324969,
+          "human_accuracy": 0.9861111111111112,
+          "predicted_correct_probability": 0.7456296751777246,
+          "accuracy_error_pp": 24.048143593338654,
+          "hard_agreement_with_humans": 0.7958333333333334,
+          "cross_entropy_nats": 0.4563045024318253,
+          "Brier": 0.19709312973294763,
+          "human_choice": [
+            0.9861111111111112,
+            0.005555555555555556,
+            0.005555555555555556,
+            0.002777777777777778
+          ],
+          "predicted_choice": [
+            0.7456296751777246,
+            0.10694495245280512,
+            0.0781837820632926,
+            0.06924159030617788
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.15774936483805405,
+          "human_accuracy": 0.907716049382716,
+          "predicted_correct_probability": 0.5058592596224027,
+          "accuracy_error_pp": 40.185678976031326,
+          "hard_agreement_with_humans": 0.5646604938271604,
+          "cross_entropy_nats": 1.0416800789824838,
+          "Brier": 0.4037191334851239,
+          "human_choice": [
+            0.028086419753086418,
+            0.907716049382716,
+            0.030709876543209877,
+            0.03348765432098766
+          ],
+          "predicted_choice": [
+            0.2543118055914533,
+            0.5058592596224027,
+            0.15178328802707383,
+            0.08804564675907013
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.053262760457256635,
+          "human_accuracy": 0.9358918128654969,
+          "predicted_correct_probability": 0.7503125133524227,
+          "accuracy_error_pp": 18.55792995130743,
+          "hard_agreement_with_humans": 0.885891812865497,
+          "cross_entropy_nats": 0.48723845120085585,
+          "Brier": 0.11775460635294627,
+          "human_choice": [
+            0.025146198830409364,
+            0.01666666666666667,
+            0.9358918128654969,
+            0.022295321637426906
+          ],
+          "predicted_choice": [
+            0.0790878845068071,
+            0.11663986218560193,
+            0.7503125133524227,
+            0.053959739955168284
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.06827457867889623,
+          "human_accuracy": 0.9069444444444444,
+          "predicted_correct_probability": 0.744830722392843,
+          "accuracy_error_pp": 16.211372205160146,
+          "hard_agreement_with_humans": 0.7888888888888889,
+          "cross_entropy_nats": 0.5235955558950453,
+          "Brier": 0.13936538689327332,
+          "human_choice": [
+            0.0041666666666666675,
+            0.01111111111111111,
+            0.07777777777777778,
+            0.9069444444444444
+          ],
+          "predicted_choice": [
+            0.06909491460992939,
+            0.11791959244241285,
+            0.06815477055481489,
+            0.744830722392843
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.09754771292730259,
+          "human_accuracy": 0.9636695906432747,
+          "predicted_correct_probability": 0.7066577749122476,
+          "accuracy_error_pp": 25.701181573102716,
+          "hard_agreement_with_humans": 0.7817251461988304,
+          "cross_entropy_nats": 0.6158565239222239,
+          "Brier": 0.23667259179265474,
+          "human_choice": [
+            0.9636695906432747,
+            0.0125,
+            0.018274853801169593,
+            0.005555555555555556
+          ],
+          "predicted_choice": [
+            0.7066577749122476,
+            0.11165024081131393,
+            0.11123919707562302,
+            0.07045278720081578
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.12249559876751652,
+          "human_accuracy": 0.8711744639376215,
+          "predicted_correct_probability": 0.5021315837092057,
+          "accuracy_error_pp": 36.904288022841584,
+          "hard_agreement_with_humans": 0.5338937621832358,
+          "cross_entropy_nats": 0.9686123176641322,
+          "Brier": 0.3268742939157977,
+          "human_choice": [
+            0.0518437296946069,
+            0.8711744639376215,
+            0.043274853801169605,
+            0.033706952566601694
+          ],
+          "predicted_choice": [
+            0.2651253141398777,
+            0.5021315837092057,
+            0.13809588995692126,
+            0.09464721219399508
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.04348205038236015,
+          "human_accuracy": 0.9147660818713449,
+          "predicted_correct_probability": 0.7445084751871813,
+          "accuracy_error_pp": 17.025760668416357,
+          "hard_agreement_with_humans": 0.8439327485380116,
+          "cross_entropy_nats": 0.5848493516574689,
+          "Brier": 0.12445042189316727,
+          "human_choice": [
+            0.0293859649122807,
+            0.019517543859649124,
+            0.9147660818713449,
+            0.03633040935672516
+          ],
+          "predicted_choice": [
+            0.08655887980527377,
+            0.10745754224892931,
+            0.7445084751871813,
+            0.061475102758615376
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.058121082448933645,
+          "human_accuracy": 0.886769005847953,
+          "predicted_correct_probability": 0.7533245822390214,
+          "accuracy_error_pp": 13.344442360893161,
+          "hard_agreement_with_humans": 0.8388888888888889,
+          "cross_entropy_nats": 0.5085063092085937,
+          "Brier": 0.1251820588115201,
+          "human_choice": [
+            0.012646198830409357,
+            0.009722222222222222,
+            0.0908625730994152,
+            0.886769005847953
+          ],
+          "predicted_choice": [
+            0.09873604719983628,
+            0.08560810596159142,
+            0.062331264599550885,
+            0.7533245822390214
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.08266284221249218,
+          "human_accuracy": 0.9486111111111111,
+          "predicted_correct_probability": 0.7035349109002165,
+          "accuracy_error_pp": 24.50762002108946,
+          "hard_agreement_with_humans": 0.8055555555555556,
+          "cross_entropy_nats": 0.5944381519383355,
+          "Brier": 0.20089410141504904,
+          "human_choice": [
+            0.9486111111111111,
+            0.013888888888888888,
+            0.02638888888888889,
+            0.01111111111111111
+          ],
+          "predicted_choice": [
+            0.7035349109002165,
+            0.0985348411273644,
+            0.12241463736182319,
+            0.07551561061059585
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.1126332136203974,
+          "human_accuracy": 0.8287524366471732,
+          "predicted_correct_probability": 0.4795741970805931,
+          "accuracy_error_pp": 34.91782395665801,
+          "hard_agreement_with_humans": 0.5276397011046133,
+          "cross_entropy_nats": 1.0550358747368216,
+          "Brier": 0.29676768862692593,
+          "human_choice": [
+            0.041894087069525666,
+            0.8287524366471732,
+            0.06479857050032489,
+            0.06455490578297593
+          ],
+          "predicted_choice": [
+            0.243732565953867,
+            0.4795741970805931,
+            0.17259528662062285,
+            0.104097950344917
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.040420151368569024,
+          "human_accuracy": 0.8867690058479529,
+          "predicted_correct_probability": 0.7133569086712916,
+          "accuracy_error_pp": 17.34120971766613,
+          "hard_agreement_with_humans": 0.7687134502923976,
+          "cross_entropy_nats": 0.6539464440227857,
+          "Brier": 0.1513052954759712,
+          "human_choice": [
+            0.03209064327485381,
+            0.03070175438596492,
+            0.8867690058479529,
+            0.05043859649122808
+          ],
+          "predicted_choice": [
+            0.0704536033674517,
+            0.1357380589626462,
+            0.7133569086712916,
+            0.08045142899861035
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.04021714229363616,
+          "human_accuracy": 0.8614035087719297,
+          "predicted_correct_probability": 0.7511456499276759,
+          "accuracy_error_pp": 11.025785884425387,
+          "hard_agreement_with_humans": 0.8235380116959065,
+          "cross_entropy_nats": 0.5453410153660104,
+          "Brier": 0.10424180099228614,
+          "human_choice": [
+            0.01666666666666667,
+            0.019517543859649124,
+            0.1024122807017544,
+            0.8614035087719297
+          ],
+          "predicted_choice": [
+            0.0777538334551494,
+            0.09722017360461677,
+            0.07388034301255791,
+            0.7511456499276759
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.0480009787629823,
+          "human_accuracy": 0.8858187134502923,
+          "predicted_correct_probability": 0.6792815174259945,
+          "accuracy_error_pp": 20.653719602429778,
+          "hard_agreement_with_humans": 0.7608187134502924,
+          "cross_entropy_nats": 0.6664049088225122,
+          "Brier": 0.15199503459043984,
+          "human_choice": [
+            0.8858187134502923,
+            0.040643274853801176,
+            0.04532163742690058,
+            0.028216374269005848
+          ],
+          "predicted_choice": [
+            0.6792815174259945,
+            0.121830593831674,
+            0.09771143599011506,
+            0.10117645275221668
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.08590521913392823,
+          "human_accuracy": 0.7371345029239768,
+          "predicted_correct_probability": 0.4015746485324587,
+          "accuracy_error_pp": 33.555985439151804,
+          "hard_agreement_with_humans": 0.4165204678362573,
+          "cross_entropy_nats": 1.3083948477900182,
+          "Brier": 0.32383641017128745,
+          "human_choice": [
+            0.08633040935672516,
+            0.7371345029239768,
+            0.09919590643274852,
+            0.07733918128654971
+          ],
+          "predicted_choice": [
+            0.2140784499554025,
+            0.4015746485324587,
+            0.24483365218488823,
+            0.13951324932725057
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.03771076272207582,
+          "human_accuracy": 0.8375730994152045,
+          "predicted_correct_probability": 0.6549211131478345,
+          "accuracy_error_pp": 18.265198626737,
+          "hard_agreement_with_humans": 0.7236842105263157,
+          "cross_entropy_nats": 0.799149766003711,
+          "Brier": 0.14945789133539236,
+          "human_choice": [
+            0.06440058479532164,
+            0.03201754385964913,
+            0.8375730994152045,
+            0.06600877192982456
+          ],
+          "predicted_choice": [
+            0.11708647701467657,
+            0.12430229532998993,
+            0.6549211131478345,
+            0.10369011450749886
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.03745744206486334,
+          "human_accuracy": 0.8169590643274852,
+          "predicted_correct_probability": 0.680741308084754,
+          "accuracy_error_pp": 13.621775624273125,
+          "hard_agreement_with_humans": 0.7836257309941521,
+          "cross_entropy_nats": 0.7533433005713995,
+          "Brier": 0.1347635242126331,
+          "human_choice": [
+            0.02960526315789474,
+            0.029239766081871343,
+            0.12419590643274853,
+            0.8169590643274852
+          ],
+          "predicted_choice": [
+            0.09078206198365694,
+            0.11867369134724787,
+            0.1098029385843412,
+            0.680741308084754
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.030159344094947624,
+          "human_accuracy": 0.7384502923976606,
+          "predicted_correct_probability": 0.5445444318566925,
+          "accuracy_error_pp": 19.390586054096804,
+          "hard_agreement_with_humans": 0.6467836257309941,
+          "cross_entropy_nats": 0.963052484948927,
+          "Brier": 0.1537323711234411,
+          "human_choice": [
+            0.7384502923976606,
+            0.11915204678362572,
+            0.08640350877192984,
+            0.05599415204678363
+          ],
+          "predicted_choice": [
+            0.5445444318566925,
+            0.18915321454697506,
+            0.16262250260305283,
+            0.10367985099327964
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.03218823673390324,
+          "human_accuracy": 0.5723684210526316,
+          "predicted_correct_probability": 0.37042715327408826,
+          "accuracy_error_pp": 20.194126777854336,
+          "hard_agreement_with_humans": 0.3888157894736841,
+          "cross_entropy_nats": 1.3202094971925808,
+          "Brier": 0.16353524341450398,
+          "human_choice": [
+            0.1306286549707602,
+            0.5723684210526316,
+            0.18559941520467838,
+            0.11140350877192981
+          ],
+          "predicted_choice": [
+            0.24129181953119852,
+            0.37042715327408826,
+            0.24022429437423864,
+            0.1480567328204745
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.007397725725027224,
+          "human_accuracy": 0.6707439896036387,
+          "predicted_correct_probability": 0.5730472925744667,
+          "accuracy_error_pp": 9.769669702917195,
+          "hard_agreement_with_humans": 0.6325860948667965,
+          "cross_entropy_nats": 1.0657969142408454,
+          "Brier": 0.08431052250442746,
+          "human_choice": [
+            0.1196799870045484,
+            0.10701754385964914,
+            0.6707439896036387,
+            0.10255847953216374
+          ],
+          "predicted_choice": [
+            0.16141014408727108,
+            0.13627445497507779,
+            0.5730472925744667,
+            0.1292681083631845
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.013125784142952365,
+          "human_accuracy": 0.6194444444444444,
+          "predicted_correct_probability": 0.5047607575980894,
+          "accuracy_error_pp": 11.4683686846355,
+          "hard_agreement_with_humans": 0.591374269005848,
+          "cross_entropy_nats": 1.1377390681656068,
+          "Brier": 0.11810823857959936,
+          "human_choice": [
+            0.08603801169590643,
+            0.13472222222222222,
+            0.15979532163742688,
+            0.6194444444444444
+          ],
+          "predicted_choice": [
+            0.13460886670337693,
+            0.20294407963981634,
+            0.15768629605871726,
+            0.5047607575980894
+          ]
+        }
+      ],
+      "held_trial_cross_entropy_nats": 0.8147438704053485
+    },
+    "known_noise_prior": {
+      "image_cross_entropy_nats": 1.3868046373881906,
+      "image_human_entropy_nats": 0.4270940430344837,
+      "image_KL_nats": 0.959710594353707,
+      "image_probability_Brier": 0.5207779022685102,
+      "class_noise_mean_JSD_bits": 0.3005505336197407,
+      "class_noise_accuracy_MAE_pp": 58.979399401633394,
+      "hard_choice_agreement_with_humans": 0.26019899285250164,
+      "agreement_with_human_modal_option": 0.2638888888888889,
+      "predicted_correct_probability": 0.24905956348853925,
+      "human_accuracy": 0.8388535575048733,
+      "empirical_best_hard_agreement": 0.8465582358674464,
+      "cells": [
+        {
+          "class_name": "car",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.4896873656394693,
+          "human_accuracy": 0.9861111111111112,
+          "predicted_correct_probability": 0.2603606995065211,
+          "accuracy_error_pp": 72.57504116045901,
+          "hard_agreement_with_humans": 0.38055555555555554,
+          "cross_entropy_nats": 1.3466036145407774,
+          "Brier": 0.7045147320870012,
+          "human_choice": [
+            0.9861111111111112,
+            0.005555555555555556,
+            0.005555555555555556,
+            0.002777777777777778
+          ],
+          "predicted_choice": [
+            0.2603606995065211,
+            0.2356327967232259,
+            0.26233113776771216,
+            0.24167536600254078
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.37191445700603293,
+          "human_accuracy": 0.907716049382716,
+          "predicted_correct_probability": 0.23345331494673077,
+          "accuracy_error_pp": 67.42627344359853,
+          "hard_agreement_with_humans": 0.03225308641975309,
+          "cross_entropy_nats": 1.4467266100609137,
+          "Brier": 0.6179806970426365,
+          "human_choice": [
+            0.028086419753086418,
+            0.907716049382716,
+            0.030709876543209877,
+            0.03348765432098766
+          ],
+          "predicted_choice": [
+            0.26230452262859305,
+            0.23345331494673077,
+            0.26348655989417735,
+            0.24075560253049874
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.38539200305104904,
+          "human_accuracy": 0.9358918128654969,
+          "predicted_correct_probability": 0.26189621834622656,
+          "accuracy_error_pp": 67.39955945192703,
+          "hard_agreement_with_humans": 0.5501461988304093,
+          "cross_entropy_nats": 1.343894582346845,
+          "Brier": 0.6157233301502781,
+          "human_choice": [
+            0.025146198830409364,
+            0.01666666666666667,
+            0.9358918128654969,
+            0.022295321637426906
+          ],
+          "predicted_choice": [
+            0.2604570095497236,
+            0.23560927637464374,
+            0.26189621834622656,
+            0.24203749572940594
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.3964792001769229,
+          "human_accuracy": 0.9069444444444444,
+          "predicted_correct_probability": 0.2389506370611906,
+          "accuracy_error_pp": 66.79938073832538,
+          "hard_agreement_with_humans": 0.036111111111111115,
+          "cross_entropy_nats": 1.4237233451045033,
+          "Brier": 0.6582866111750997,
+          "human_choice": [
+            0.0041666666666666675,
+            0.01111111111111111,
+            0.07777777777777778,
+            0.9069444444444444
+          ],
+          "predicted_choice": [
+            0.2622401189113759,
+            0.23513506863012212,
+            0.2636741753973113,
+            0.2389506370611906
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.43545304754001085,
+          "human_accuracy": 0.9636695906432747,
+          "predicted_correct_probability": 0.2639756883026781,
+          "accuracy_error_pp": 69.96939023405966,
+          "hard_agreement_with_humans": 0.3775584795321637,
+          "cross_entropy_nats": 1.334660597629611,
+          "Brier": 0.6581992613331656,
+          "human_choice": [
+            0.9636695906432747,
+            0.0125,
+            0.018274853801169593,
+            0.005555555555555556
+          ],
+          "predicted_choice": [
+            0.2639756883026781,
+            0.2285753346172107,
+            0.26657887580404543,
+            0.24087010127606595
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.3307164676889348,
+          "human_accuracy": 0.8711744639376215,
+          "predicted_correct_probability": 0.2265705578032478,
+          "accuracy_error_pp": 64.46039061343738,
+          "hard_agreement_with_humans": 0.034868421052631576,
+          "cross_entropy_nats": 1.4672777718331307,
+          "Brier": 0.5734488100316403,
+          "human_choice": [
+            0.0518437296946069,
+            0.8711744639376215,
+            0.043274853801169605,
+            0.033706952566601694
+          ],
+          "predicted_choice": [
+            0.2655509615042076,
+            0.2265705578032478,
+            0.2679519328098776,
+            0.23992654788266707
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.3494672980453273,
+          "human_accuracy": 0.9147660818713449,
+          "predicted_correct_probability": 0.266227631414008,
+          "accuracy_error_pp": 64.85384504573368,
+          "hard_agreement_with_humans": 0.541154970760234,
+          "cross_entropy_nats": 1.330318105966826,
+          "Brier": 0.5756942667369594,
+          "human_choice": [
+            0.0293859649122807,
+            0.019517543859649124,
+            0.9147660818713449,
+            0.03633040935672516
+          ],
+          "predicted_choice": [
+            0.26412199920406065,
+            0.2284608701389977,
+            0.266227631414008,
+            0.24118949924293379
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.3678609491903008,
+          "human_accuracy": 0.886769005847953,
+          "predicted_correct_probability": 0.2385504159635087,
+          "accuracy_error_pp": 64.82185898844443,
+          "hard_agreement_with_humans": 0.0584795321637427,
+          "cross_entropy_nats": 1.4209838284246277,
+          "Brier": 0.6456780416033426,
+          "human_choice": [
+            0.012646198830409357,
+            0.009722222222222222,
+            0.0908625730994152,
+            0.886769005847953
+          ],
+          "predicted_choice": [
+            0.2658602691240891,
+            0.22787609424952096,
+            0.2677132206628813,
+            0.2385504159635087
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.4111571871159301,
+          "human_accuracy": 0.9486111111111111,
+          "predicted_correct_probability": 0.2595555995353094,
+          "accuracy_error_pp": 68.90555115758016,
+          "hard_agreement_with_humans": 0.026388888888888892,
+          "cross_entropy_nats": 1.3499864499224534,
+          "Brier": 0.6445082800764205,
+          "human_choice": [
+            0.9486111111111111,
+            0.013888888888888888,
+            0.02638888888888889,
+            0.01111111111111111
+          ],
+          "predicted_choice": [
+            0.2595555995353094,
+            0.22340423030588713,
+            0.2698338185996571,
+            0.24720635155914636
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.2881427022928072,
+          "human_accuracy": 0.8287524366471732,
+          "predicted_correct_probability": 0.22188610026895386,
+          "accuracy_error_pp": 60.68663363782194,
+          "hard_agreement_with_humans": 0.06479857050032489,
+          "cross_entropy_nats": 1.4780992126327896,
+          "Brier": 0.5163717466476314,
+          "human_choice": [
+            0.041894087069525666,
+            0.8287524366471732,
+            0.06479857050032489,
+            0.06455490578297593
+          ],
+          "predicted_choice": [
+            0.26082502086239956,
+            0.22188610026895386,
+            0.27121007273599884,
+            0.24607880613264785
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.30880388025025274,
+          "human_accuracy": 0.8867690058479529,
+          "predicted_correct_probability": 0.2696163240297025,
+          "accuracy_error_pp": 61.715268181825046,
+          "hard_agreement_with_humans": 0.8867690058479532,
+          "cross_entropy_nats": 1.3230522963742843,
+          "Brier": 0.5318157766403241,
+          "human_choice": [
+            0.03209064327485381,
+            0.03070175438596492,
+            0.8867690058479529,
+            0.05043859649122808
+          ],
+          "predicted_choice": [
+            0.25950883495053606,
+            0.22338098360511985,
+            0.2696163240297025,
+            0.2474938574146416
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.3251264547384814,
+          "human_accuracy": 0.8614035087719297,
+          "predicted_correct_probability": 0.24525891100854624,
+          "accuracy_error_pp": 61.61445977633835,
+          "hard_agreement_with_humans": 0.10241228070175439,
+          "cross_entropy_nats": 1.3953245552658218,
+          "Brier": 0.6016063802793711,
+          "human_choice": [
+            0.01666666666666667,
+            0.019517543859649124,
+            0.1024122807017544,
+            0.8614035087719297
+          ],
+          "predicted_choice": [
+            0.26085577469193466,
+            0.22317706295484452,
+            0.27070825134467463,
+            0.24525891100854624
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.3105386526039267,
+          "human_accuracy": 0.8858187134502923,
+          "predicted_correct_probability": 0.266291428315218,
+          "accuracy_error_pp": 61.952728513507424,
+          "hard_agreement_with_humans": 0.045321637426900575,
+          "cross_entropy_nats": 1.3341539868262329,
+          "Brier": 0.5449856036319659,
+          "human_choice": [
+            0.8858187134502923,
+            0.040643274853801176,
+            0.04532163742690058,
+            0.028216374269005848
+          ],
+          "predicted_choice": [
+            0.266291428315218,
+            0.2101665795162974,
+            0.27642183876998366,
+            0.24712015339850113
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.21320079323716742,
+          "human_accuracy": 0.7371345029239768,
+          "predicted_correct_probability": 0.20857949154800873,
+          "accuracy_error_pp": 52.855501137596804,
+          "hard_agreement_with_humans": 0.09919590643274852,
+          "cross_entropy_nats": 1.5043178081579567,
+          "Brier": 0.4084152930785991,
+          "human_choice": [
+            0.08633040935672516,
+            0.7371345029239768,
+            0.09919590643274852,
+            0.07733918128654971
+          ],
+          "predicted_choice": [
+            0.26684393976890913,
+            0.20857949154800873,
+            0.27773374734413214,
+            0.24684282133894994
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.2479562826912137,
+          "human_accuracy": 0.8375730994152045,
+          "predicted_correct_probability": 0.2760086547815231,
+          "accuracy_error_pp": 56.15644446336814,
+          "hard_agreement_with_humans": 0.8375730994152046,
+          "cross_entropy_nats": 1.3065614849540332,
+          "Brier": 0.45253421236804225,
+          "human_choice": [
+            0.06440058479532164,
+            0.03201754385964913,
+            0.8375730994152045,
+            0.06600877192982456
+          ],
+          "predicted_choice": [
+            0.266226799506636,
+            0.21027347759520873,
+            0.2760086547815231,
+            0.24749106811663235
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.272750599195239,
+          "human_accuracy": 0.8169590643274852,
+          "predicted_correct_probability": 0.2457595393011912,
+          "accuracy_error_pp": 57.1199525026294,
+          "hard_agreement_with_humans": 0.12419590643274854,
+          "cross_entropy_nats": 1.3903222105346014,
+          "Brier": 0.5269012641831452,
+          "human_choice": [
+            0.02960526315789474,
+            0.029239766081871343,
+            0.12419590643274853,
+            0.8169590643274852
+          ],
+          "predicted_choice": [
+            0.26799537528627076,
+            0.20885453326713285,
+            0.2773905521454052,
+            0.2457595393011912
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.17160742374598187,
+          "human_accuracy": 0.7384502923976606,
+          "predicted_correct_probability": 0.26873659113607734,
+          "accuracy_error_pp": 46.97137012615833,
+          "hard_agreement_with_humans": 0.29766081871345024,
+          "cross_entropy_nats": 1.3426701408573216,
+          "Brier": 0.376963854901684,
+          "human_choice": [
+            0.7384502923976606,
+            0.11915204678362572,
+            0.08640350877192984,
+            0.05599415204678363
+          ],
+          "predicted_choice": [
+            0.26873659113607734,
+            0.23321859230023273,
+            0.27593722504631657,
+            0.2221075915173729
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.09077806189604998,
+          "human_accuracy": 0.5723684210526316,
+          "predicted_correct_probability": 0.23288344725806848,
+          "accuracy_error_pp": 33.94849737945631,
+          "hard_agreement_with_humans": 0.16125730994152046,
+          "cross_entropy_nats": 1.4137376354406088,
+          "Brier": 0.21190601727080213,
+          "human_choice": [
+            0.1306286549707602,
+            0.5723684210526316,
+            0.18559941520467838,
+            0.11140350877192981
+          ],
+          "predicted_choice": [
+            0.2681165702653012,
+            0.23288344725806848,
+            0.27685416552530345,
+            0.22214581695132654
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.11624484673125252,
+          "human_accuracy": 0.6707439896036387,
+          "predicted_correct_probability": 0.2754724173533633,
+          "accuracy_error_pp": 39.52715722502754,
+          "hard_agreement_with_humans": 0.4215480831708902,
+          "cross_entropy_nats": 1.333395034697459,
+          "Brier": 0.2520256011511233,
+          "human_choice": [
+            0.1196799870045484,
+            0.10701754385964914,
+            0.6707439896036387,
+            0.10255847953216374
+          ],
+          "predicted_choice": [
+            0.26855804257838745,
+            0.23362470786462192,
+            0.2754724173533633,
+            0.22234483220362694
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.12773299955846373,
+          "human_accuracy": 0.6194444444444444,
+          "predicted_correct_probability": 0.22115760189071115,
+          "accuracy_error_pp": 39.82868425537332,
+          "hard_agreement_with_humans": 0.12573099415204678,
+          "cross_entropy_nats": 1.450283476193014,
+          "Brier": 0.2979982649809706,
+          "human_choice": [
+            0.08603801169590643,
+            0.13472222222222222,
+            0.15979532163742688,
+            0.6194444444444444
+          ],
+          "predicted_choice": [
+            0.26990776980004494,
+            0.2328897184798232,
+            0.27604490982942026,
+            0.22115760189071115
+          ]
+        }
+      ],
+      "held_trial_cross_entropy_nats": 1.3879646851972898
+    },
+    "lambda_0.65": {
+      "image_cross_entropy_nats": 1.1366578594497352,
+      "image_human_entropy_nats": 0.4270940430344837,
+      "image_KL_nats": 0.7095638164152516,
+      "image_probability_Brier": 0.37869233168958566,
+      "class_noise_mean_JSD_bits": 0.21650861522693937,
+      "class_noise_accuracy_MAE_pp": 48.87539485449384,
+      "hard_choice_agreement_with_humans": 0.638712231968811,
+      "agreement_with_human_modal_option": 0.7013888888888888,
+      "predicted_correct_probability": 0.3500996089599348,
+      "human_accuracy": 0.8388535575048733,
+      "empirical_best_hard_agreement": 0.8465582358674464,
+      "cells": [
+        {
+          "class_name": "car",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.3749546306014298,
+          "human_accuracy": 0.9861111111111112,
+          "predicted_correct_probability": 0.3740791320475598,
+          "accuracy_error_pp": 61.203197906355136,
+          "hard_agreement_with_humans": 0.7375,
+          "cross_entropy_nats": 1.047284704701534,
+          "Brier": 0.524695405902881,
+          "human_choice": [
+            0.9861111111111112,
+            0.005555555555555556,
+            0.005555555555555556,
+            0.002777777777777778
+          ],
+          "predicted_choice": [
+            0.3740791320475598,
+            0.23751204262783665,
+            0.1935744500210245,
+            0.1948343753035791
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.31301687663712796,
+          "human_accuracy": 0.907716049382716,
+          "predicted_correct_probability": 0.29363513500890126,
+          "accuracy_error_pp": 61.40809143738147,
+          "hard_agreement_with_humans": 0.4598765432098766,
+          "cross_entropy_nats": 1.2650933769293853,
+          "Brier": 0.5287548592164355,
+          "human_choice": [
+            0.028086419753086418,
+            0.907716049382716,
+            0.030709876543209877,
+            0.03348765432098766
+          ],
+          "predicted_choice": [
+            0.2728622077089986,
+            0.29363513500890126,
+            0.23413266106707806,
+            0.1993699962150221
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.24792165085551546,
+          "human_accuracy": 0.9358918128654969,
+          "predicted_correct_probability": 0.4160033862217769,
+          "accuracy_error_pp": 51.988842664372,
+          "hard_agreement_with_humans": 0.8581140350877193,
+          "cross_entropy_nats": 0.9417385925799509,
+          "Brier": 0.3825617138768763,
+          "human_choice": [
+            0.025146198830409364,
+            0.01666666666666667,
+            0.9358918128654969,
+            0.022295321637426906
+          ],
+          "predicted_choice": [
+            0.2017256360602516,
+            0.20256657173020728,
+            0.4160033862217769,
+            0.1797044059877643
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.2661464756240899,
+          "human_accuracy": 0.9069444444444444,
+          "predicted_correct_probability": 0.386973763061235,
+          "accuracy_error_pp": 51.99706813832095,
+          "hard_agreement_with_humans": 0.7597222222222223,
+          "cross_entropy_nats": 1.0129124743820102,
+          "Brier": 0.41965429151293593,
+          "human_choice": [
+            0.0041666666666666675,
+            0.01111111111111111,
+            0.07777777777777778,
+            0.9069444444444444
+          ],
+          "predicted_choice": [
+            0.1961873808188677,
+            0.22187908996299668,
+            0.19495976615690064,
+            0.386973763061235
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.3260611182398644,
+          "human_accuracy": 0.9636695906432747,
+          "predicted_correct_probability": 0.37710688516921465,
+          "accuracy_error_pp": 58.65627054740601,
+          "hard_agreement_with_humans": 0.7220029239766083,
+          "cross_entropy_nats": 1.0482253561340527,
+          "Brier": 0.48696153920952806,
+          "human_choice": [
+            0.9636695906432747,
+            0.0125,
+            0.018274853801169593,
+            0.005555555555555556
+          ],
+          "predicted_choice": [
+            0.37710688516921465,
+            0.2218851096421448,
+            0.20841445890220023,
+            0.19259354628644043
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.270507145526797,
+          "human_accuracy": 0.8711744639376215,
+          "predicted_correct_probability": 0.2892869040752258,
+          "accuracy_error_pp": 58.188755986239585,
+          "hard_agreement_with_humans": 0.49939083820662766,
+          "cross_entropy_nats": 1.2787321976225035,
+          "Brier": 0.48152882283158277,
+          "human_choice": [
+            0.0518437296946069,
+            0.8711744639376215,
+            0.043274853801169605,
+            0.033706952566601694
+          ],
+          "predicted_choice": [
+            0.26390392924179124,
+            0.2892869040752258,
+            0.25369722514203885,
+            0.1931119415409441
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.23020461374991738,
+          "human_accuracy": 0.9147660818713449,
+          "predicted_correct_probability": 0.4040614906012383,
+          "accuracy_error_pp": 51.07045912701066,
+          "hard_agreement_with_humans": 0.8869883040935673,
+          "cross_entropy_nats": 0.984889555844425,
+          "Brier": 0.37496190455330924,
+          "human_choice": [
+            0.0293859649122807,
+            0.019517543859649124,
+            0.9147660818713449,
+            0.03633040935672516
+          ],
+          "predicted_choice": [
+            0.20249778498499027,
+            0.19696616151408095,
+            0.4040614906012383,
+            0.1964745628996904
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.2436753219806769,
+          "human_accuracy": 0.886769005847953,
+          "predicted_correct_probability": 0.38513018467384047,
+          "accuracy_error_pp": 50.16388211741125,
+          "hard_agreement_with_humans": 0.8013888888888888,
+          "cross_entropy_nats": 1.0150457533818904,
+          "Brier": 0.41129533801974216,
+          "human_choice": [
+            0.012646198830409357,
+            0.009722222222222222,
+            0.0908625730994152,
+            0.886769005847953
+          ],
+          "predicted_choice": [
+            0.20711952370399153,
+            0.2083132205854098,
+            0.19943707103675823,
+            0.38513018467384047
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.30419739161286835,
+          "human_accuracy": 0.9486111111111111,
+          "predicted_correct_probability": 0.3721000228219514,
+          "accuracy_error_pp": 57.651108828915966,
+          "hard_agreement_with_humans": 0.7375,
+          "cross_entropy_nats": 1.072550541702884,
+          "Brier": 0.47300139396644053,
+          "human_choice": [
+            0.9486111111111111,
+            0.013888888888888888,
+            0.02638888888888889,
+            0.01111111111111111
+          ],
+          "predicted_choice": [
+            0.3721000228219514,
+            0.2102167270820229,
+            0.2191764841645166,
+            0.1985067659315091
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.23990569955546948,
+          "human_accuracy": 0.8287524366471732,
+          "predicted_correct_probability": 0.2771112776167702,
+          "accuracy_error_pp": 55.16411590304031,
+          "hard_agreement_with_humans": 0.33516894087069526,
+          "cross_entropy_nats": 1.3236524010291872,
+          "Brier": 0.4440767618909296,
+          "human_choice": [
+            0.041894087069525666,
+            0.8287524366471732,
+            0.06479857050032489,
+            0.06455490578297593
+          ],
+          "predicted_choice": [
+            0.2603171757006453,
+            0.2771112776167702,
+            0.26823124641090845,
+            0.19434030027167606
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.19729263954765738,
+          "human_accuracy": 0.8867690058479529,
+          "predicted_correct_probability": 0.4055004124738092,
+          "accuracy_error_pp": 48.12685933741437,
+          "hard_agreement_with_humans": 0.8339912280701754,
+          "cross_entropy_nats": 0.993187053710574,
+          "Brier": 0.3408478685220919,
+          "human_choice": [
+            0.03209064327485381,
+            0.03070175438596492,
+            0.8867690058479529,
+            0.05043859649122808
+          ],
+          "predicted_choice": [
+            0.20079586126752205,
+            0.1921098632333657,
+            0.4055004124738092,
+            0.20159386302530308
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.23330675754515132,
+          "human_accuracy": 0.8614035087719297,
+          "predicted_correct_probability": 0.3593785032035954,
+          "accuracy_error_pp": 50.20250055683344,
+          "hard_agreement_with_humans": 0.7235380116959065,
+          "cross_entropy_nats": 1.0755017379368712,
+          "Brier": 0.4196781102704312,
+          "human_choice": [
+            0.01666666666666667,
+            0.019517543859649124,
+            0.1024122807017544,
+            0.8614035087719297
+          ],
+          "predicted_choice": [
+            0.2059670866328511,
+            0.2304835518907626,
+            0.20417085827279094,
+            0.3593785032035954
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.2121496724487878,
+          "human_accuracy": 0.8858187134502923,
+          "predicted_correct_probability": 0.38336170161963257,
+          "accuracy_error_pp": 50.245701183065975,
+          "hard_agreement_with_humans": 0.6955409356725145,
+          "cross_entropy_nats": 1.0590421589344379,
+          "Brier": 0.3802859087300677,
+          "human_choice": [
+            0.8858187134502923,
+            0.040643274853801176,
+            0.04532163742690058,
+            0.028216374269005848
+          ],
+          "predicted_choice": [
+            0.38336170161963257,
+            0.19261936476726038,
+            0.21358022909785987,
+            0.21043870451524727
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.18229361029343838,
+          "human_accuracy": 0.7371345029239768,
+          "predicted_correct_probability": 0.2456166368393767,
+          "accuracy_error_pp": 49.15178660846,
+          "hard_agreement_with_humans": 0.25285087719298244,
+          "cross_entropy_nats": 1.4114847978843108,
+          "Brier": 0.36848794731662554,
+          "human_choice": [
+            0.08633040935672516,
+            0.7371345029239768,
+            0.09919590643274852,
+            0.07733918128654971
+          ],
+          "predicted_choice": [
+            0.2645130657648292,
+            0.2456166368393767,
+            0.2768402276482489,
+            0.21303006974754518
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.15450826998531486,
+          "human_accuracy": 0.8375730994152045,
+          "predicted_correct_probability": 0.4015136801588314,
+          "accuracy_error_pp": 43.60594192563732,
+          "hard_agreement_with_humans": 0.770906432748538,
+          "cross_entropy_nats": 1.0366740357966688,
+          "Brier": 0.29629541553718675,
+          "human_choice": [
+            0.06440058479532164,
+            0.03201754385964913,
+            0.8375730994152045,
+            0.06600877192982456
+          ],
+          "predicted_choice": [
+            0.21761942844921078,
+            0.1727204525472562,
+            0.4015136801588314,
+            0.20814643884470166
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.19154502407297372,
+          "human_accuracy": 0.8169590643274852,
+          "predicted_correct_probability": 0.35378479171554333,
+          "accuracy_error_pp": 46.31742726119419,
+          "hard_agreement_with_humans": 0.6447368421052632,
+          "cross_entropy_nats": 1.1225365389871789,
+          "Brier": 0.37303120614173746,
+          "human_choice": [
+            0.02960526315789474,
+            0.029239766081871343,
+            0.12419590643274853,
+            0.8169590643274852
+          ],
+          "predicted_choice": [
+            0.21609162776869806,
+            0.21286964037401282,
+            0.2172539401417457,
+            0.35378479171554333
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.11764307603929797,
+          "human_accuracy": 0.7384502923976606,
+          "predicted_correct_probability": 0.34887347313776185,
+          "accuracy_error_pp": 38.957681925989874,
+          "hard_agreement_with_humans": 0.6940058479532163,
+          "cross_entropy_nats": 1.1763255486712518,
+          "Brier": 0.2823078791427635,
+          "human_choice": [
+            0.7384502923976606,
+            0.11915204678362572,
+            0.08640350877192984,
+            0.05599415204678363
+          ],
+          "predicted_choice": [
+            0.34887347313776185,
+            0.22335390530534477,
+            0.23250864602052138,
+            0.19526397553637204
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.07990232925948922,
+          "human_accuracy": 0.5723684210526316,
+          "predicted_correct_probability": 0.25541141444447857,
+          "accuracy_error_pp": 31.695700660815305,
+          "hard_agreement_with_humans": 0.22002923976608185,
+          "cross_entropy_nats": 1.3836077146981327,
+          "Brier": 0.19947895917475683,
+          "human_choice": [
+            0.1306286549707602,
+            0.5723684210526316,
+            0.18559941520467838,
+            0.11140350877192981
+          ],
+          "predicted_choice": [
+            0.2864926373500609,
+            0.25541141444447857,
+            0.2586873027106843,
+            0.1994086454947762
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.06464917538356314,
+          "human_accuracy": 0.6707439896036387,
+          "predicted_correct_probability": 0.3740220814685048,
+          "accuracy_error_pp": 29.67219081351339,
+          "hard_agreement_with_humans": 0.6423083170890188,
+          "cross_entropy_nats": 1.1778128474264293,
+          "Brier": 0.16168427355371173,
+          "human_choice": [
+            0.1196799870045484,
+            0.10701754385964914,
+            0.6707439896036387,
+            0.10255847953216374
+          ],
+          "predicted_choice": [
+            0.23352536010979813,
+            0.19914602640154355,
+            0.3740220814685048,
+            0.19330653202015363
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.08029082557935784,
+          "human_accuracy": 0.6194444444444444,
+          "predicted_correct_probability": 0.2990413028394482,
+          "accuracy_error_pp": 32.04031416049962,
+          "hard_agreement_with_humans": 0.4986842105263158,
+          "cross_entropy_nats": 1.3068598006410257,
+          "Brier": 0.2242570344216786,
+          "human_choice": [
+            0.08603801169590643,
+            0.13472222222222222,
+            0.15979532163742688,
+            0.6194444444444444
+          ],
+          "predicted_choice": [
+            0.21747661496501472,
+            0.253372554490177,
+            0.2301095277053601,
+            0.2990413028394482
+          ]
+        }
+      ],
+      "held_trial_cross_entropy_nats": 1.1382456446631228
+    },
+    "lambda_0.2": {
+      "image_cross_entropy_nats": 0.8702659777192521,
+      "image_human_entropy_nats": 0.4270940430344837,
+      "image_KL_nats": 0.4431719346847684,
+      "image_probability_Brier": 0.2196454326912269,
+      "class_noise_mean_JSD_bits": 0.1031283174520184,
+      "class_noise_accuracy_MAE_pp": 30.019091026538735,
+      "hard_choice_agreement_with_humans": 0.6710002436647173,
+      "agreement_with_human_modal_option": 0.7416666666666667,
+      "predicted_correct_probability": 0.538662647239486,
+      "human_accuracy": 0.8388535575048733,
+      "empirical_best_hard_agreement": 0.8465582358674464,
+      "cells": [
+        {
+          "class_name": "car",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.18213311730762072,
+          "human_accuracy": 0.9861111111111112,
+          "predicted_correct_probability": 0.6232455385176527,
+          "accuracy_error_pp": 36.28655725934584,
+          "hard_agreement_with_humans": 0.7402777777777777,
+          "cross_entropy_nats": 0.6535676075298489,
+          "Brier": 0.2929277894699574,
+          "human_choice": [
+            0.9861111111111112,
+            0.005555555555555556,
+            0.005555555555555556,
+            0.002777777777777778
+          ],
+          "predicted_choice": [
+            0.6232455385176527,
+            0.1611853845395364,
+            0.10939449903749285,
+            0.10617457790531787
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.2077767318188645,
+          "human_accuracy": 0.907716049382716,
+          "predicted_correct_probability": 0.42559421363081945,
+          "accuracy_error_pp": 48.212183575189655,
+          "hard_agreement_with_humans": 0.5445987654320987,
+          "cross_entropy_nats": 1.0538283367517518,
+          "Brier": 0.41358100099123285,
+          "human_choice": [
+            0.028086419753086418,
+            0.907716049382716,
+            0.030709876543209877,
+            0.03348765432098766
+          ],
+          "predicted_choice": [
+            0.25741468845647925,
+            0.42559421363081945,
+            0.18717552018878358,
+            0.1298155777239179
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.10169862999585358,
+          "human_accuracy": 0.9358918128654969,
+          "predicted_correct_probability": 0.6465675941409448,
+          "accuracy_error_pp": 28.932421872455215,
+          "hard_agreement_with_humans": 0.8581140350877193,
+          "cross_entropy_nats": 0.5740772017918019,
+          "Brier": 0.15722834322864582,
+          "human_choice": [
+            0.025146198830409364,
+            0.01666666666666667,
+            0.9358918128654969,
+            0.022295321637426906
+          ],
+          "predicted_choice": [
+            0.11246053911326873,
+            0.15621521639527505,
+            0.6465675941409448,
+            0.08475665035051133
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.12150140422903428,
+          "human_accuracy": 0.9069444444444444,
+          "predicted_correct_probability": 0.632472539246787,
+          "accuracy_error_pp": 27.44719051976574,
+          "hard_agreement_with_humans": 0.7708333333333334,
+          "cross_entropy_nats": 0.6389599893872735,
+          "Brier": 0.19607119959512115,
+          "human_choice": [
+            0.0041666666666666675,
+            0.01111111111111111,
+            0.07777777777777778,
+            0.9069444444444444
+          ],
+          "predicted_choice": [
+            0.10928958140883842,
+            0.16815750515624953,
+            0.09008037418812496,
+            0.632472539246787
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.159834826723118,
+          "human_accuracy": 0.9636695906432747,
+          "predicted_correct_probability": 0.6013037092469978,
+          "accuracy_error_pp": 36.23658813962769,
+          "hard_agreement_with_humans": 0.6983918128654971,
+          "cross_entropy_nats": 0.7028298899057694,
+          "Brier": 0.2858543315468295,
+          "human_choice": [
+            0.9636695906432747,
+            0.0125,
+            0.018274853801169593,
+            0.005555555555555556
+          ],
+          "predicted_choice": [
+            0.6013037092469978,
+            0.1710789947710717,
+            0.1256129050668041,
+            0.10200439091512649
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.1609491881405412,
+          "human_accuracy": 0.8711744639376215,
+          "predicted_correct_probability": 0.4349424058750657,
+          "accuracy_error_pp": 43.623205806255584,
+          "hard_agreement_with_humans": 0.5257797270955166,
+          "cross_entropy_nats": 1.0221861541068247,
+          "Brier": 0.34174385350571534,
+          "human_choice": [
+            0.0518437296946069,
+            0.8711744639376215,
+            0.043274853801169605,
+            0.033706952566601694
+          ],
+          "predicted_choice": [
+            0.25849784749976507,
+            0.4349424058750657,
+            0.18500274676547926,
+            0.12155699985968996
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.08729525356153504,
+          "human_accuracy": 0.9147660818713449,
+          "predicted_correct_probability": 0.6417257941469939,
+          "accuracy_error_pp": 27.304028772435096,
+          "hard_agreement_with_humans": 0.8703216374269006,
+          "cross_entropy_nats": 0.6469047821457301,
+          "Brier": 0.1570801073413975,
+          "human_choice": [
+            0.0293859649122807,
+            0.019517543859649124,
+            0.9147660818713449,
+            0.03633040935672516
+          ],
+          "predicted_choice": [
+            0.11435199534414446,
+            0.14985163124965784,
+            0.6417257941469939,
+            0.09407057925920363
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.10055168918179369,
+          "human_accuracy": 0.886769005847953,
+          "predicted_correct_probability": 0.6387941338625126,
+          "accuracy_error_pp": 24.797487198544044,
+          "hard_agreement_with_humans": 0.7847222222222222,
+          "cross_entropy_nats": 0.6426823215018049,
+          "Brier": 0.18726032375893661,
+          "human_choice": [
+            0.012646198830409357,
+            0.009722222222222222,
+            0.0908625730994152,
+            0.886769005847953
+          ],
+          "predicted_choice": [
+            0.12956652501921562,
+            0.13241654675033032,
+            0.09922279436794129,
+            0.6387941338625126
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.1395771885061539,
+          "human_accuracy": 0.9486111111111111,
+          "predicted_correct_probability": 0.6017295629476388,
+          "accuracy_error_pp": 34.68815481634723,
+          "hard_agreement_with_humans": 0.7291666666666666,
+          "cross_entropy_nats": 0.7482351124314622,
+          "Brier": 0.27716056750814816,
+          "human_choice": [
+            0.9486111111111111,
+            0.013888888888888888,
+            0.02638888888888889,
+            0.01111111111111111
+          ],
+          "predicted_choice": [
+            0.6017295629476388,
+            0.1576724901584261,
+            0.1422171114167278,
+            0.09838083547720743
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.1499092243406307,
+          "human_accuracy": 0.8287524366471732,
+          "predicted_correct_probability": 0.4107032247562598,
+          "accuracy_error_pp": 41.804921189091345,
+          "hard_agreement_with_humans": 0.4931367771280051,
+          "cross_entropy_nats": 1.116650561209054,
+          "Brier": 0.3292415699764411,
+          "human_choice": [
+            0.041894087069525666,
+            0.8287524366471732,
+            0.06479857050032489,
+            0.06455490578297593
+          ],
+          "predicted_choice": [
+            0.26142869580969325,
+            0.4107032247562598,
+            0.20474703186703203,
+            0.12312104756701488
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.0756381855553073,
+          "human_accuracy": 0.8867690058479529,
+          "predicted_correct_probability": 0.6211117131295304,
+          "accuracy_error_pp": 26.565729271842255,
+          "hard_agreement_with_humans": 0.75,
+          "cross_entropy_nats": 0.6979193867882267,
+          "Brier": 0.16562027665894336,
+          "human_choice": [
+            0.03209064327485381,
+            0.03070175438596492,
+            0.8867690058479529,
+            0.05043859649122808
+          ],
+          "predicted_choice": [
+            0.11126672026453346,
+            0.15797973387093894,
+            0.6211117131295304,
+            0.10964183273499715
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.08661340160558742,
+          "human_accuracy": 0.8614035087719297,
+          "predicted_correct_probability": 0.6265699139023524,
+          "accuracy_error_pp": 23.483359486957735,
+          "hard_agreement_with_humans": 0.8443713450292397,
+          "cross_entropy_nats": 0.6510861004828215,
+          "Brier": 0.15630840406350277,
+          "human_choice": [
+            0.01666666666666667,
+            0.019517543859649124,
+            0.1024122807017544,
+            0.8614035087719297
+          ],
+          "predicted_choice": [
+            0.11601279025691388,
+            0.15468481318279562,
+            0.10273248265793808,
+            0.6265699139023524
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.09502827037288143,
+          "human_accuracy": 0.8858187134502923,
+          "predicted_correct_probability": 0.5734303964274947,
+          "accuracy_error_pp": 31.238831702279757,
+          "hard_agreement_with_humans": 0.6760964912280703,
+          "cross_entropy_nats": 0.8088732009937634,
+          "Brier": 0.2329832447566658,
+          "human_choice": [
+            0.8858187134502923,
+            0.040643274853801176,
+            0.04532163742690058,
+            0.028216374269005848
+          ],
+          "predicted_choice": [
+            0.5734303964274947,
+            0.16053035135107574,
+            0.1300900036772471,
+            0.13594924854418242
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.11919437948781524,
+          "human_accuracy": 0.7371345029239768,
+          "predicted_correct_probability": 0.34112626235913024,
+          "accuracy_error_pp": 39.600824056484655,
+          "hard_agreement_with_humans": 0.42156432748538014,
+          "cross_entropy_nats": 1.307086986708086,
+          "Brier": 0.3197224962214195,
+          "human_choice": [
+            0.08633040935672516,
+            0.7371345029239768,
+            0.09919590643274852,
+            0.07733918128654971
+          ],
+          "predicted_choice": [
+            0.2609618907140621,
+            0.34112626235913024,
+            0.24896022285443062,
+            0.148951624072377
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.056185937941084604,
+          "human_accuracy": 0.8375730994152045,
+          "predicted_correct_probability": 0.6021885185869932,
+          "accuracy_error_pp": 23.538458082821133,
+          "hard_agreement_with_humans": 0.7514619883040935,
+          "cross_entropy_nats": 0.7922588897632239,
+          "Brier": 0.14555986030328721,
+          "human_choice": [
+            0.06440058479532164,
+            0.03201754385964913,
+            0.8375730994152045,
+            0.06600877192982456
+          ],
+          "predicted_choice": [
+            0.13483590931386052,
+            0.14240126895760238,
+            0.6021885185869932,
+            0.1205743031415441
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.07310492793897526,
+          "human_accuracy": 0.8169590643274852,
+          "predicted_correct_probability": 0.5823582575226878,
+          "accuracy_error_pp": 23.460080680479745,
+          "hard_agreement_with_humans": 0.7322368421052632,
+          "cross_entropy_nats": 0.7998056554301072,
+          "Brier": 0.17025837026792043,
+          "human_choice": [
+            0.02960526315789474,
+            0.029239766081871343,
+            0.12419590643274853,
+            0.8169590643274852
+          ],
+          "predicted_choice": [
+            0.1324767399598301,
+            0.15322510497394695,
+            0.13193989754353538,
+            0.5823582575226878
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.049050676979291746,
+          "human_accuracy": 0.7384502923976606,
+          "predicted_correct_probability": 0.48944713672759643,
+          "accuracy_error_pp": 24.900315567006416,
+          "hard_agreement_with_humans": 0.6787280701754387,
+          "cross_entropy_nats": 0.9990018081065687,
+          "Brier": 0.1760230197946228,
+          "human_choice": [
+            0.7384502923976606,
+            0.11915204678362572,
+            0.08640350877192984,
+            0.05599415204678363
+          ],
+          "predicted_choice": [
+            0.48944713672759643,
+            0.20023952119047614,
+            0.17690274843746667,
+            0.13341059364446053
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.05246935578787103,
+          "human_accuracy": 0.5723684210526316,
+          "predicted_correct_probability": 0.3189619685838936,
+          "accuracy_error_pp": 25.340645246873805,
+          "hard_agreement_with_humans": 0.3316520467836257,
+          "cross_entropy_nats": 1.3323452273573597,
+          "Brier": 0.17212837417981552,
+          "human_choice": [
+            0.1306286549707602,
+            0.5723684210526316,
+            0.18559941520467838,
+            0.11140350877192981
+          ],
+          "predicted_choice": [
+            0.28198375961980104,
+            0.3189619685838936,
+            0.23806328500136184,
+            0.16099098679494367
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.01611007346872969,
+          "human_accuracy": 0.6707439896036387,
+          "predicted_correct_probability": 0.5247733365002117,
+          "accuracy_error_pp": 14.597065310342694,
+          "hard_agreement_with_humans": 0.6325860948667965,
+          "cross_entropy_nats": 1.0528458553142706,
+          "Brier": 0.08010764132348099,
+          "human_choice": [
+            0.1196799870045484,
+            0.10701754385964914,
+            0.6707439896036387,
+            0.10255847953216374
+          ],
+          "predicted_choice": [
+            0.17926673145101943,
+            0.14987636964376677,
+            0.5247733365002117,
+            0.1460835624050021
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.027943886097678734,
+          "human_accuracy": 0.6194444444444444,
+          "predicted_correct_probability": 0.4362067246781537,
+          "accuracy_error_pp": 18.323771976629068,
+          "hard_agreement_with_humans": 0.5859649122807018,
+          "cross_entropy_nats": 1.1641744866792947,
+          "Brier": 0.13604787933245444,
+          "human_choice": [
+            0.08603801169590643,
+            0.13472222222222222,
+            0.15979532163742688,
+            0.6194444444444444
+          ],
+          "predicted_choice": [
+            0.15243246782321054,
+            0.23067428868745873,
+            0.18068651881117692,
+            0.4362067246781537
+          ]
+        }
+      ],
+      "held_trial_cross_entropy_nats": 0.8749881695648194
+    },
+    "lambda_0.05": {
+      "image_cross_entropy_nats": 0.8024747682381091,
+      "image_human_entropy_nats": 0.4270940430344837,
+      "image_KL_nats": 0.3753807252036255,
+      "image_probability_Brier": 0.1852029872659694,
+      "class_noise_mean_JSD_bits": 0.06379162234846723,
+      "class_noise_accuracy_MAE_pp": 21.33453337215129,
+      "hard_choice_agreement_with_humans": 0.695168534762833,
+      "agreement_with_human_modal_option": 0.775,
+      "predicted_correct_probability": 0.6255082237833602,
+      "human_accuracy": 0.8388535575048733,
+      "empirical_best_hard_agreement": 0.8465582358674464,
+      "cells": [
+        {
+          "class_name": "car",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.10702045559324969,
+          "human_accuracy": 0.9861111111111112,
+          "predicted_correct_probability": 0.7456296751777246,
+          "accuracy_error_pp": 24.048143593338654,
+          "hard_agreement_with_humans": 0.7958333333333334,
+          "cross_entropy_nats": 0.4563045024318253,
+          "Brier": 0.19709312973294763,
+          "human_choice": [
+            0.9861111111111112,
+            0.005555555555555556,
+            0.005555555555555556,
+            0.002777777777777778
+          ],
+          "predicted_choice": [
+            0.7456296751777246,
+            0.10694495245280512,
+            0.0781837820632926,
+            0.06924159030617788
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.15774936483805405,
+          "human_accuracy": 0.907716049382716,
+          "predicted_correct_probability": 0.5058592596224027,
+          "accuracy_error_pp": 40.185678976031326,
+          "hard_agreement_with_humans": 0.5646604938271604,
+          "cross_entropy_nats": 1.0416800789824838,
+          "Brier": 0.4037191334851239,
+          "human_choice": [
+            0.028086419753086418,
+            0.907716049382716,
+            0.030709876543209877,
+            0.03348765432098766
+          ],
+          "predicted_choice": [
+            0.2543118055914533,
+            0.5058592596224027,
+            0.15178328802707383,
+            0.08804564675907013
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.053262760457256635,
+          "human_accuracy": 0.9358918128654969,
+          "predicted_correct_probability": 0.7503125133524227,
+          "accuracy_error_pp": 18.55792995130743,
+          "hard_agreement_with_humans": 0.885891812865497,
+          "cross_entropy_nats": 0.48723845120085585,
+          "Brier": 0.11775460635294627,
+          "human_choice": [
+            0.025146198830409364,
+            0.01666666666666667,
+            0.9358918128654969,
+            0.022295321637426906
+          ],
+          "predicted_choice": [
+            0.0790878845068071,
+            0.11663986218560193,
+            0.7503125133524227,
+            0.053959739955168284
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 68,
+          "images": 36,
+          "JSD_bits": 0.06827457867889623,
+          "human_accuracy": 0.9069444444444444,
+          "predicted_correct_probability": 0.744830722392843,
+          "accuracy_error_pp": 16.211372205160146,
+          "hard_agreement_with_humans": 0.7888888888888889,
+          "cross_entropy_nats": 0.5235955558950453,
+          "Brier": 0.13936538689327332,
+          "human_choice": [
+            0.0041666666666666675,
+            0.01111111111111111,
+            0.07777777777777778,
+            0.9069444444444444
+          ],
+          "predicted_choice": [
+            0.06909491460992939,
+            0.11791959244241285,
+            0.06815477055481489,
+            0.744830722392843
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.09754771292730259,
+          "human_accuracy": 0.9636695906432747,
+          "predicted_correct_probability": 0.7066577749122476,
+          "accuracy_error_pp": 25.701181573102716,
+          "hard_agreement_with_humans": 0.7817251461988304,
+          "cross_entropy_nats": 0.6158565239222239,
+          "Brier": 0.23667259179265474,
+          "human_choice": [
+            0.9636695906432747,
+            0.0125,
+            0.018274853801169593,
+            0.005555555555555556
+          ],
+          "predicted_choice": [
+            0.7066577749122476,
+            0.11165024081131393,
+            0.11123919707562302,
+            0.07045278720081578
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.12249559876751652,
+          "human_accuracy": 0.8711744639376215,
+          "predicted_correct_probability": 0.5021315837092057,
+          "accuracy_error_pp": 36.904288022841584,
+          "hard_agreement_with_humans": 0.5338937621832358,
+          "cross_entropy_nats": 0.9686123176641322,
+          "Brier": 0.3268742939157977,
+          "human_choice": [
+            0.0518437296946069,
+            0.8711744639376215,
+            0.043274853801169605,
+            0.033706952566601694
+          ],
+          "predicted_choice": [
+            0.2651253141398777,
+            0.5021315837092057,
+            0.13809588995692126,
+            0.09464721219399508
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.04348205038236015,
+          "human_accuracy": 0.9147660818713449,
+          "predicted_correct_probability": 0.7445084751871813,
+          "accuracy_error_pp": 17.025760668416357,
+          "hard_agreement_with_humans": 0.8439327485380116,
+          "cross_entropy_nats": 0.5848493516574689,
+          "Brier": 0.12445042189316727,
+          "human_choice": [
+            0.0293859649122807,
+            0.019517543859649124,
+            0.9147660818713449,
+            0.03633040935672516
+          ],
+          "predicted_choice": [
+            0.08655887980527377,
+            0.10745754224892931,
+            0.7445084751871813,
+            0.061475102758615376
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 74,
+          "images": 36,
+          "JSD_bits": 0.058121082448933645,
+          "human_accuracy": 0.886769005847953,
+          "predicted_correct_probability": 0.7533245822390214,
+          "accuracy_error_pp": 13.344442360893161,
+          "hard_agreement_with_humans": 0.8388888888888889,
+          "cross_entropy_nats": 0.5085063092085937,
+          "Brier": 0.1251820588115201,
+          "human_choice": [
+            0.012646198830409357,
+            0.009722222222222222,
+            0.0908625730994152,
+            0.886769005847953
+          ],
+          "predicted_choice": [
+            0.09873604719983628,
+            0.08560810596159142,
+            0.062331264599550885,
+            0.7533245822390214
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.08266284221249218,
+          "human_accuracy": 0.9486111111111111,
+          "predicted_correct_probability": 0.7035349109002165,
+          "accuracy_error_pp": 24.50762002108946,
+          "hard_agreement_with_humans": 0.8055555555555556,
+          "cross_entropy_nats": 0.5944381519383355,
+          "Brier": 0.20089410141504904,
+          "human_choice": [
+            0.9486111111111111,
+            0.013888888888888888,
+            0.02638888888888889,
+            0.01111111111111111
+          ],
+          "predicted_choice": [
+            0.7035349109002165,
+            0.0985348411273644,
+            0.12241463736182319,
+            0.07551561061059585
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.1126332136203974,
+          "human_accuracy": 0.8287524366471732,
+          "predicted_correct_probability": 0.4795741970805931,
+          "accuracy_error_pp": 34.91782395665801,
+          "hard_agreement_with_humans": 0.5276397011046133,
+          "cross_entropy_nats": 1.0550358747368216,
+          "Brier": 0.29676768862692593,
+          "human_choice": [
+            0.041894087069525666,
+            0.8287524366471732,
+            0.06479857050032489,
+            0.06455490578297593
+          ],
+          "predicted_choice": [
+            0.243732565953867,
+            0.4795741970805931,
+            0.17259528662062285,
+            0.104097950344917
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.040420151368569024,
+          "human_accuracy": 0.8867690058479529,
+          "predicted_correct_probability": 0.7133569086712916,
+          "accuracy_error_pp": 17.34120971766613,
+          "hard_agreement_with_humans": 0.7687134502923976,
+          "cross_entropy_nats": 0.6539464440227857,
+          "Brier": 0.1513052954759712,
+          "human_choice": [
+            0.03209064327485381,
+            0.03070175438596492,
+            0.8867690058479529,
+            0.05043859649122808
+          ],
+          "predicted_choice": [
+            0.0704536033674517,
+            0.1357380589626462,
+            0.7133569086712916,
+            0.08045142899861035
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 80,
+          "images": 36,
+          "JSD_bits": 0.04021714229363616,
+          "human_accuracy": 0.8614035087719297,
+          "predicted_correct_probability": 0.7511456499276759,
+          "accuracy_error_pp": 11.025785884425387,
+          "hard_agreement_with_humans": 0.8235380116959065,
+          "cross_entropy_nats": 0.5453410153660104,
+          "Brier": 0.10424180099228614,
+          "human_choice": [
+            0.01666666666666667,
+            0.019517543859649124,
+            0.1024122807017544,
+            0.8614035087719297
+          ],
+          "predicted_choice": [
+            0.0777538334551494,
+            0.09722017360461677,
+            0.07388034301255791,
+            0.7511456499276759
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.0480009787629823,
+          "human_accuracy": 0.8858187134502923,
+          "predicted_correct_probability": 0.6792815174259945,
+          "accuracy_error_pp": 20.653719602429778,
+          "hard_agreement_with_humans": 0.7608187134502924,
+          "cross_entropy_nats": 0.6664049088225122,
+          "Brier": 0.15199503459043984,
+          "human_choice": [
+            0.8858187134502923,
+            0.040643274853801176,
+            0.04532163742690058,
+            0.028216374269005848
+          ],
+          "predicted_choice": [
+            0.6792815174259945,
+            0.121830593831674,
+            0.09771143599011506,
+            0.10117645275221668
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.08590521913392823,
+          "human_accuracy": 0.7371345029239768,
+          "predicted_correct_probability": 0.4015746485324587,
+          "accuracy_error_pp": 33.555985439151804,
+          "hard_agreement_with_humans": 0.4165204678362573,
+          "cross_entropy_nats": 1.3083948477900182,
+          "Brier": 0.32383641017128745,
+          "human_choice": [
+            0.08633040935672516,
+            0.7371345029239768,
+            0.09919590643274852,
+            0.07733918128654971
+          ],
+          "predicted_choice": [
+            0.2140784499554025,
+            0.4015746485324587,
+            0.24483365218488823,
+            0.13951324932725057
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.03771076272207582,
+          "human_accuracy": 0.8375730994152045,
+          "predicted_correct_probability": 0.6549211131478345,
+          "accuracy_error_pp": 18.265198626737,
+          "hard_agreement_with_humans": 0.7236842105263157,
+          "cross_entropy_nats": 0.799149766003711,
+          "Brier": 0.14945789133539236,
+          "human_choice": [
+            0.06440058479532164,
+            0.03201754385964913,
+            0.8375730994152045,
+            0.06600877192982456
+          ],
+          "predicted_choice": [
+            0.11708647701467657,
+            0.12430229532998993,
+            0.6549211131478345,
+            0.10369011450749886
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 86,
+          "images": 36,
+          "JSD_bits": 0.03745744206486334,
+          "human_accuracy": 0.8169590643274852,
+          "predicted_correct_probability": 0.680741308084754,
+          "accuracy_error_pp": 13.621775624273125,
+          "hard_agreement_with_humans": 0.7836257309941521,
+          "cross_entropy_nats": 0.7533433005713995,
+          "Brier": 0.1347635242126331,
+          "human_choice": [
+            0.02960526315789474,
+            0.029239766081871343,
+            0.12419590643274853,
+            0.8169590643274852
+          ],
+          "predicted_choice": [
+            0.09078206198365694,
+            0.11867369134724787,
+            0.1098029385843412,
+            0.680741308084754
+          ]
+        },
+        {
+          "class_name": "car",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.030159344094947624,
+          "human_accuracy": 0.7384502923976606,
+          "predicted_correct_probability": 0.5445444318566925,
+          "accuracy_error_pp": 19.390586054096804,
+          "hard_agreement_with_humans": 0.6467836257309941,
+          "cross_entropy_nats": 0.963052484948927,
+          "Brier": 0.1537323711234411,
+          "human_choice": [
+            0.7384502923976606,
+            0.11915204678362572,
+            0.08640350877192984,
+            0.05599415204678363
+          ],
+          "predicted_choice": [
+            0.5445444318566925,
+            0.18915321454697506,
+            0.16262250260305283,
+            0.10367985099327964
+          ]
+        },
+        {
+          "class_name": "cow",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.03218823673390324,
+          "human_accuracy": 0.5723684210526316,
+          "predicted_correct_probability": 0.37042715327408826,
+          "accuracy_error_pp": 20.194126777854336,
+          "hard_agreement_with_humans": 0.3888157894736841,
+          "cross_entropy_nats": 1.3202094971925808,
+          "Brier": 0.16353524341450398,
+          "human_choice": [
+            0.1306286549707602,
+            0.5723684210526316,
+            0.18559941520467838,
+            0.11140350877192981
+          ],
+          "predicted_choice": [
+            0.24129181953119852,
+            0.37042715327408826,
+            0.24022429437423864,
+            0.1480567328204745
+          ]
+        },
+        {
+          "class_name": "cup",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.007397725725027224,
+          "human_accuracy": 0.6707439896036387,
+          "predicted_correct_probability": 0.5730472925744667,
+          "accuracy_error_pp": 9.769669702917195,
+          "hard_agreement_with_humans": 0.6325860948667965,
+          "cross_entropy_nats": 1.0657969142408454,
+          "Brier": 0.08431052250442746,
+          "human_choice": [
+            0.1196799870045484,
+            0.10701754385964914,
+            0.6707439896036387,
+            0.10255847953216374
+          ],
+          "predicted_choice": [
+            0.16141014408727108,
+            0.13627445497507779,
+            0.5730472925744667,
+            0.1292681083631845
+          ]
+        },
+        {
+          "class_name": "pear",
+          "noise_percent": 92,
+          "images": 36,
+          "JSD_bits": 0.013125784142952365,
+          "human_accuracy": 0.6194444444444444,
+          "predicted_correct_probability": 0.5047607575980894,
+          "accuracy_error_pp": 11.4683686846355,
+          "hard_agreement_with_humans": 0.591374269005848,
+          "cross_entropy_nats": 1.1377390681656068,
+          "Brier": 0.11810823857959936,
+          "human_choice": [
+            0.08603801169590643,
+            0.13472222222222222,
+            0.15979532163742688,
+            0.6194444444444444
+          ],
+          "predicted_choice": [
+            0.13460886670337693,
+            0.20294407963981634,
+            0.15768629605871726,
+            0.5047607575980894
+          ]
+        }
+      ],
+      "held_trial_cross_entropy_nats": 0.8147438704053485
+    }
+  },
+  "uncertainty": {
+    "draws": 1000,
+    "held_cross_entropy_improvement_over_noise_prior_95_percent": [
+      0.503036113924813,
+      0.6638668771516656
+    ],
+    "method": "Paired physical-object bootstrap within class on saved crossed predictions; conditional on fitted models and cohort, no refitting."
+  },
+  "elapsed_s": 494.7030000000377,
+  "analysis_code_sha256": "7fe80067f983d29052c9b1f377ad8424731ab8498d5406543c7cc0dd73b85efa",
+  "optimizer_code_sha256": "75ac50ce8dcd6f538e1d17b3bc40e53bc2a4c1d7d7e508b2dd2a48097a8e4607"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "selected_conv3_pool_input_behavior_diagnostic_v1",
+  "date": "2026-11-20",
+  "source_pools": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01",
+  "arms": [
+    "delivered_specific",
+    "delivered_union",
+    "object_held_specific"
+  ],
+  "primary_arm": "object_held_specific",
+  "human_dataset": "Current user-selected DT3+C1, endpoint-valid choice/DT/RT, no new exclusion or transformation of measured values.",
+  "current_mapping": "Each pool's first events divided by pool size, then by physical bin duration: nu_Hz=1000*(count/pool_size)/width_ms. No learned class gain, per-image normalization, or behavior-dependent gain.",
+  "physical_clock": "Original 30 ordered latency bins mapped to the project's 50..550ms input window with rounded 0.1ms ticks. This is an explicit time-mapping assumption, not a measured Conv3 millisecond clock.",
+  "synapse": {
+    "tau_AMPA_ms": 2.0,
+    "jump": 0.084,
+    "dt_ms": 0.1,
+    "units": "Normalized isolated expected AMPA state; no membrane voltage or current in pA.",
+    "integration": "Exact Euler expectation and exact within-bin geometric sum, checked against tick-by-tick recurrence."
+  },
+  "direct_choice": "Strict largest integrated AMPA input, ties unresolved; compare leader with human choice frequencies and confusion patterns. Relative input shares are diagnostic shares, not calibrated behavioral probabilities.",
+  "raw_timing": "Correlate prespecified input winner-margin, total charge, temporal centroid and half-charge time with mean human DT/RT; report all features, both Pearson/Spearman, and within class/noise associations.",
+  "time_probe": "Separate fixed-ridge exploratory decoder on input features only. Choice fractions projected to simplex; positive log-DT/log(RT-DT), TRAIN smearing, RT=DT+post. Not native Wang timing.",
+  "ridge_penalty": 1.0,
+  "outer_validation": "5 original pool-selection object folds crossed with 5 held participant groups, 25 fits per task. Pool selection uses outer TRAIN objects only; the same fold-selected pools generate TRAIN and held inputs. No human labels enter neuron selection.",
+  "probe_controls": [
+    "TRAIN global mean",
+    "TRAIN known-noise mean"
+  ],
+  "noise_controlled_probe": "Separate input-plus-noise probe: subtract TRAIN noise-specific feature and transformed-target means, ridge-fit current residuals, restore noise target offsets, and apply TRAIN per-noise time smearing. Noise offsets are unpenalized; no held targets enter them.",
+  "weighting": "Direct metrics: equal images with available-person means. Probe metrics: equal images, each image averaged over its five held-participant groups. All probe arms and controls use identical observed groups.",
+  "frozen_snn_history": "The frozen SNN saw other views of these physical objects; object holdout concerns pool selection and diagnostic readout only.",
+  "delivered_arms_scope": "Delivered specific and union pools were selected from all requested TEST labels and are descriptive only.",
+  "pairing_limitation": "All task/source/class/noise/image-index metadata verified; exact random-noise pixel identity of the human presentation versus current image bytes is not independently established.",
+  "uncertainty": "1000 object-within-class and participant bootstrap draws, conditional on fixed fitted predictions; 200 random half-participant splits describe human consistency, not a corrected ceiling.",
+  "privacy": "Raw human rows and participant identifiers stay local and are not exported in the report. Image-level outputs contain aggregates only.",
+  "no_new_SNN_training": true,
+  "new_Wang_simulations": 0,
+  "active_fits_or_currents_changed": false
+}

@@ -1,0 +1,89 @@
+{
+  "mode": "same_support_refit_weights_and_bias_CE",
+  "metrics": {
+    "probability_Pearson_r": 0.9552870696476583,
+    "cross_entropy_nats": 0.5895364858957644,
+    "Brier": 0.05116084489187507,
+    "uniform_tie_choice_agreement_percent": 83.58455165692008,
+    "tied_images": 0,
+    "neural_input_Pearson_r": 0.5201614444802476,
+    "bias_augmented_logit_Pearson_r": 0.5440557441213801,
+    "bias_centered": [
+      0.0413387301937118,
+      -0.7923697331122599,
+      0.6839080736057385,
+      0.06712292931280961
+    ],
+    "zero_event_choice_probability": [
+      0.22925712744240187,
+      0.09959736790737735,
+      0.43590029862745805,
+      0.23524520602276275
+    ],
+    "by_noise": [
+      {
+        "noise_percent": 68,
+        "images": 144,
+        "probability_Pearson_r": 0.9647047254865645,
+        "cross_entropy_nats": 0.3841093363811726,
+        "Brier": 0.06315027220342603,
+        "uniform_tie_choice_agreement_percent": 92.72214100064977
+      },
+      {
+        "noise_percent": 74,
+        "images": 144,
+        "probability_Pearson_r": 0.9680265359369098,
+        "cross_entropy_nats": 0.42880703620590055,
+        "Brier": 0.05024779286612405,
+        "uniform_tie_choice_agreement_percent": 90.4928118908382
+      },
+      {
+        "noise_percent": 80,
+        "images": 144,
+        "probability_Pearson_r": 0.9675696713590219,
+        "cross_entropy_nats": 0.4867954395692331,
+        "Brier": 0.0444365088818509,
+        "uniform_tie_choice_agreement_percent": 88.27729044834308
+      },
+      {
+        "noise_percent": 86,
+        "images": 144,
+        "probability_Pearson_r": 0.961877449251827,
+        "cross_entropy_nats": 0.6339786270750223,
+        "Brier": 0.039206088817705695,
+        "uniform_tie_choice_agreement_percent": 82.56213450292398
+      },
+      {
+        "noise_percent": 92,
+        "images": 144,
+        "probability_Pearson_r": 0.893193798392645,
+        "cross_entropy_nats": 1.013991990247493,
+        "Brier": 0.058763561690268674,
+        "uniform_tie_choice_agreement_percent": 63.86838044184535
+      }
+    ],
+    "by_option": [
+      {
+        "option": "car",
+        "probability_Pearson_r": 0.9510794523515688
+      },
+      {
+        "option": "cow",
+        "probability_Pearson_r": 0.940075196478647
+      },
+      {
+        "option": "cup",
+        "probability_Pearson_r": 0.9580425524432206
+      },
+      {
+        "option": "pear",
+        "probability_Pearson_r": 0.9724999483862471
+      }
+    ]
+  },
+  "weights_refitted": true,
+  "bias_fit_criterion": "CE",
+  "fixed_neuron_supports": true,
+  "bias_applied_once_per_image": true,
+  "bias_temporal_current_schedule_not_defined": true
+}

@@ -1,0 +1,83 @@
+{
+  "mode": "fixed_previous_weights_bias_CE",
+  "metrics": {
+    "probability_Pearson_r": 0.9252595865713239,
+    "cross_entropy_nats": 0.9008041550006758,
+    "Brier": 0.025936757682750746,
+    "uniform_tie_choice_agreement_percent": 59.77729044834309,
+    "tied_images": 0,
+    "neural_input_Pearson_r": 0.34885298178155927,
+    "bias_augmented_logit_Pearson_r": 0.34907793736638254,
+    "bias_centered": [
+      -0.007175730164054179,
+      0.005421783217019717,
+      0.001753946947034463
+    ],
+    "zero_event_choice_probability": [
+      0.3309453571832522,
+      0.33514081644197513,
+      0.3339138263747726
+    ],
+    "by_noise": [
+      {
+        "noise_percent": 68,
+        "images": 108,
+        "probability_Pearson_r": 0.9540552495534478,
+        "cross_entropy_nats": 0.7828074240509624,
+        "Brier": 0.03794275314595614,
+        "uniform_tie_choice_agreement_percent": 70.42153996101366
+      },
+      {
+        "noise_percent": 74,
+        "images": 108,
+        "probability_Pearson_r": 0.9599707471938739,
+        "cross_entropy_nats": 0.8162868759418991,
+        "Brier": 0.023938431088225083,
+        "uniform_tie_choice_agreement_percent": 67.08820662768031
+      },
+      {
+        "noise_percent": 80,
+        "images": 108,
+        "probability_Pearson_r": 0.9384632162984365,
+        "cross_entropy_nats": 0.8908947786779629,
+        "Brier": 0.020857029872887716,
+        "uniform_tie_choice_agreement_percent": 60.840643274853804
+      },
+      {
+        "noise_percent": 86,
+        "images": 108,
+        "probability_Pearson_r": 0.8893478462408091,
+        "cross_entropy_nats": 0.9740815239128168,
+        "Brier": 0.022833751131078453,
+        "uniform_tie_choice_agreement_percent": 53.90838206627681
+      },
+      {
+        "noise_percent": 92,
+        "images": 108,
+        "probability_Pearson_r": 0.7958277345568304,
+        "cross_entropy_nats": 1.0399501724197375,
+        "Brier": 0.024111823175606326,
+        "uniform_tie_choice_agreement_percent": 46.62768031189085
+      }
+    ],
+    "by_option": [
+      {
+        "option": "cow",
+        "probability_Pearson_r": 0.9256456861809494
+      },
+      {
+        "option": "dog",
+        "probability_Pearson_r": 0.9279544888342363
+      },
+      {
+        "option": "horse",
+        "probability_Pearson_r": 0.9207937742639662
+      }
+    ]
+  },
+  "weights_refitted": false,
+  "bias_fit_criterion": "CE",
+  "fixed_neuron_supports": true,
+  "bias_applied_once_per_image": true,
+  "bias_temporal_current_schedule_not_defined": true
+}

@@ -1,0 +1,100 @@
+{
+  "status": "complete_verified",
+  "task": "4class",
+  "images": 720,
+  "metrics": {
+    "probability_Pearson_r": 0.9679720514464117,
+    "input_Pearson_r": 0.37814080467877215,
+    "cross_entropy_nats": 0.5645900704291066,
+    "human_entropy_nats": 0.4270940430344837,
+    "KL_nats": 0.1374960273946229,
+    "Brier": 0.032808838017538054,
+    "strict_choice_agreement": 0.7990253411306043,
+    "uniform_tie_choice_agreement": 0.8314187378167642,
+    "tied_images": 60,
+    "mean_class_noise_JSD_bits": 0.005015837466389781,
+    "empirical_best_deterministic_agreement": 0.8465582358674464,
+    "by_noise": [
+      {
+        "noise_percent": 68,
+        "images": 144,
+        "probability_Pearson_r": 0.9820898849467866,
+        "input_Pearson_r": 0.4911343672119913,
+        "cross_entropy_nats": 0.2916037738289398,
+        "Brier": 0.024967748372637613,
+        "uniform_tie_choice_agreement": 0.9286102988953867
+      },
+      {
+        "noise_percent": 74,
+        "images": 144,
+        "probability_Pearson_r": 0.9802887084931107,
+        "input_Pearson_r": 0.47653279848633384,
+        "cross_entropy_nats": 0.37980643244670204,
+        "Brier": 0.02453953396038945,
+        "uniform_tie_choice_agreement": 0.9082084551656919
+      },
+      {
+        "noise_percent": 80,
+        "images": 144,
+        "probability_Pearson_r": 0.9782303057799936,
+        "input_Pearson_r": 0.4486827260911575,
+        "cross_entropy_nats": 0.465587327149948,
+        "Brier": 0.024742804268959015,
+        "uniform_tie_choice_agreement": 0.8815667641325535
+      },
+      {
+        "noise_percent": 86,
+        "images": 144,
+        "probability_Pearson_r": 0.9704579917893367,
+        "input_Pearson_r": 0.37293995263541263,
+        "cross_entropy_nats": 0.6222350304661819,
+        "Brier": 0.02829560505767283,
+        "uniform_tie_choice_agreement": 0.8132766812865496
+      },
+      {
+        "noise_percent": 92,
+        "images": 144,
+        "probability_Pearson_r": 0.8992858188572025,
+        "input_Pearson_r": 0.2443630874530843,
+        "cross_entropy_nats": 1.063717788253761,
+        "Brier": 0.061498498428031345,
+        "uniform_tie_choice_agreement": 0.6254314896036388
+      }
+    ],
+    "by_option": [
+      {
+        "option": "car",
+        "probability_Pearson_r": 0.9716289533896636,
+        "input_Pearson_r": 0.28858001325295035
+      },
+      {
+        "option": "cow",
+        "probability_Pearson_r": 0.9524810760463914,
+        "input_Pearson_r": 0.1780498692724874
+      },
+      {
+        "option": "cup",
+        "probability_Pearson_r": 0.9651807945469469,
+        "input_Pearson_r": 0.5592074849450048
+      },
+      {
+        "option": "pear",
+        "probability_Pearson_r": 0.9801476533337863,
+        "input_Pearson_r": 0.4333067388298653
+      }
+    ]
+  },
+  "selection_criterion": "Largest probability Pearson r among completed unit-weight Softmax cross-entropy search endpoints; separate from minimum-cross-entropy selection.",
+  "source_search": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\pure_softmax_choice_20261120_01\\compound_search\\4class\\search_starts\\compound_refinement_of_best_expanded.json",
+  "source_search_sha256": "e779f830dfd6806ccc80fbe1e0b7439c6e8eb6e4d49d18db999507f5680c7f86",
+  "source_family": "compound_search",
+  "source_start": "compound_refinement_of_best_expanded",
+  "coefficients": 1,
+  "bias": 0,
+  "temperature": 1,
+  "no_fitted_gain_or_normalization": true,
+  "fixed_pools_across_noise_levels": true,
+  "all_image_runtime_replay_verified": true,
+  "no_new_fitting_performed": true,
+  "global_combinatorial_optimum_not_claimed": true
+}

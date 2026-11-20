@@ -1,0 +1,142 @@
+{
+  "schema": "conv3_chat_study_archive_v1",
+  "date": "2026-11-20",
+  "studies": [
+    {
+      "id": "S01",
+      "title": "Noise-specific Conv3 neuron selection",
+      "title_fa": "انتخاب نورون سلکتیو جداگانه برای هر نویز",
+      "objective": "class selectivity / worst-rival AUC",
+      "status": "completed_archived",
+      "results": "output/conv3_noise_specific_test_20261120_01",
+      "code": "work/conv3_noise_specific_test_20261120_01",
+      "images": {
+        "3class": 540,
+        "4class": 720
+      },
+      "readme": "output/conv3_noise_specific_test_20261120_01/report_fa.html"
+    },
+    {
+      "id": "S02",
+      "title": "Direct input choice/DT/RT diagnostics",
+      "title_fa": "بررسی جریان و ارتباط با انتخاب، DT و RT",
+      "objective": "largest isolated AMPA input; timing probes separate from Wang",
+      "status": "completed_archived",
+      "results": "output/conv3_pool_behavior_20261120_01",
+      "code": "work/conv3_pool_behavior_20261120_01",
+      "images": {
+        "3class": 540,
+        "4class": 720
+      },
+      "readme": "output/conv3_pool_behavior_20261120_01/report_fa.html"
+    },
+    {
+      "id": "S03",
+      "title": "Human-choice weighted readouts",
+      "title_fa": "خوانش وزن‌دار و بایاس بر اساس انتخاب انسان",
+      "objective": "human-target Softmax cross entropy; full-data primary and historical held diagnostics",
+      "status": "completed_archived",
+      "results": "output/human_choice_conv3_20261120_01",
+      "code": "work/human_choice_conv3_20261120_01",
+      "images": {
+        "3class": 540,
+        "4class": 720
+      },
+      "readme": "output/human_choice_conv3_20261120_01/report_fa.html"
+    },
+    {
+      "id": "S04",
+      "title": "All-option/all-group competition and zero-bias refit",
+      "title_fa": "رقابت همهٔ گروه‌ها و خوانش وزن‌دار بدون بایاس",
+      "objective": "shared positive weights, zero bias, Softmax; no noise routing",
+      "status": "completed_archived",
+      "results": "output/noise_group_competition_20261120_01",
+      "code": "work/noise_group_competition_20261120_01",
+      "images": {
+        "3class": 540,
+        "4class": 720
+      },
+      "readme": "output/noise_group_competition_20261120_01/report_fa.html"
+    },
+    {
+      "id": "S05",
+      "title": "Direct Pearson pure neuron reselection",
+      "title_fa": "بازانتخاب مستقیم بدون Softmax",
+      "objective": "raw input Pearson with human choice fractions; unit weights and weighted same-support control",
+      "status": "completed_archived",
+      "results": "output/pure_choice_reselection_20261120_01",
+      "code": "work/pure_choice_reselection_20261120_01",
+      "images": {
+        "3class": 540,
+        "4class": 720
+      },
+      "readme": "output/pure_choice_reselection_20261120_01/README_FA.txt"
+    },
+    {
+      "id": "S06",
+      "title": "Softmax-specific unit-weight reselection",
+      "title_fa": "بازانتخاب خالص برای Softmax",
+      "objective": "minimum cross entropy primary; highest-r alternative kept separately",
+      "status": "completed_archived",
+      "results": "output/pure_softmax_choice_20261120_01",
+      "code": "work/pure_softmax_choice_20261120_01",
+      "images": {
+        "3class": 540,
+        "4class": 720
+      },
+      "readme": "output/pure_softmax_choice_20261120_01/README_FA.txt"
+    },
+    {
+      "id": "S07",
+      "title": "Bias addition and joint weight/bias refits",
+      "title_fa": "افزودن بایاس و بازبرازش مشترک",
+      "objective": "fixed-weight bias CE/Pearson; same-support zero-bias and joint controls",
+      "status": "completed_archived",
+      "results": "output/weighted_bias_ablation_20261120_01",
+      "code": "work/weighted_bias_ablation_20261120_01",
+      "images": {
+        "3class": 540,
+        "4class": 720
+      },
+      "readme": "output/weighted_bias_ablation_20261120_01/README_FA.txt"
+    },
+    {
+      "id": "S08",
+      "title": "Weighted current psychometric and chronometric overlays",
+      "title_fa": "نمودار جریان وزن‌دار و همپوشانی رفتاری",
+      "objective": "analytic external AMPA; Softmax choices; standardized timing shapes, not predicted DT/RT",
+      "status": "completed_archived",
+      "results": "output/weighted_input_behavior_20261120_01",
+      "code": "work/weighted_input_behavior_20261120_01",
+      "images": {
+        "3class": 540,
+        "4class": 720
+      },
+      "readme": "output/weighted_input_behavior_20261120_01/README_FA.txt"
+    },
+    {
+      "id": "S09",
+      "title": "Poisson-only versus Gaussian-Poisson",
+      "title_fa": "مقایسهٔ فقط پواسون و گاوسی–پواسون",
+      "objective": "4096 repeats/image at mu0=1; 512 at other gains; matched-mean control; M=1 and 360/480",
+      "status": "completed_archived",
+      "results": "output/poisson_input_comparison_20261120_01",
+      "code": "work/poisson_input_comparison_20261120_01",
+      "images": {
+        "3class": 540,
+        "4class": 720
+      },
+      "readme": "output/poisson_input_comparison_20261120_01/README_FA.txt"
+    }
+  ],
+  "decisions_and_corrections": [
+    "saved_results/conv3_poisson_only_20261120_01/decision.json",
+    "saved_results/conv3_poisson_readout_diagnosis_20261120_01/diagnosis.json",
+    "saved_results/conv3_poisson_readout_diagnosis_20261120_01/direct_readout_history.json"
+  ],
+  "current_state": "current_state.json",
+  "access_helper": "study_access.py",
+  "individual_human_trials_included": false,
+  "behavioral_data_scope": "image-level choice fractions and timing means; aggregate subject summaries only",
+  "raw_stimulus_pixels_independently_verified_against_historical_human_noise": false
+}

@@ -1,0 +1,15 @@
+{
+  "raw_input_r": "Pearson of summed first-event scores vs human image-option choice fractions, with all images/options flattened. No Softmax. Scale/offset agreement is not established by r.",
+  "softmax_probability_r": "Pearson of Softmax probabilities vs human image-option fractions. Separate from raw-input and winner-frequency r.",
+  "Poisson_leader_frequency_r": "Pearson of repeated largest full-window input-count option frequencies vs human fractions. Ties split uniformly. Not Wang choices.",
+  "hard_choice_agreement": "Mean probability that a deterministic input winner agrees with a randomly sampled human response. Not classification accuracy against true labels.",
+  "classification_accuracy": "Fraction choosing the true stimulus class, or expected correct probability. Human and readout accuracies use the declared aggregation.",
+  "Brier": "Mean image-wise sum of squared option-probability errors against human fractions; lower is better.",
+  "class_noise_MAE_pp": "Equal class-by-noise mean absolute accuracy difference, in percentage points. Distinct from five-noise-mean MAE and signed global difference.",
+  "timing_overlays": "S08 five-noise curves are separately standardized shapes; DT/RT are observed human values, not native predictions. S02 ridge timing probes are separate diagnostics.",
+  "Gaussian_comparison": "Sigma=4 Hz after gain, refreshed each 16.6/16.7-ms visual bin; rate shared within an option, conditional spikes independent. Empty visual bins remain zero. Rectification increases mean; matched-mean Poisson isolates variance.",
+  "native_clock": "0.1-ms Bernoulli source clock, aggregate Binomial(M*W,lambda*dt); M=360/480 for the population comparison. No Wang network was built.",
+  "physical_rates": "mu0 * weighted events / actual visual-bin seconds, in Hz per selective neuron; apply once, no old connector duration compensation.",
+  "current_amplitude": "Isolated normalized external AMPA state, tau=2 ms, jump=.084; not membrane pA or recurrent Wang activity.",
+  "selection_optimality": "Best combinations found under declared searches; no proof of a global combinatorial optimum."
+}

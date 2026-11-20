@@ -1,0 +1,117 @@
+{
+  "schema": "noise_specific_conv3_selection_delivery_v1",
+  "status": "complete_verified",
+  "date": "2026-11-20",
+  "tasks": [
+    "3class",
+    "4class"
+  ],
+  "original_test_images": {
+    "three_class": 540,
+    "four_class": 720
+  },
+  "noise_percent": [
+    68,
+    74,
+    80,
+    86,
+    92
+  ],
+  "class_noise_pool_counts": {
+    "3class": 15,
+    "4class": 20
+  },
+  "union_neuron_counts": {
+    "3class": {
+      "cow": 159,
+      "dog": 97,
+      "horse": 221
+    },
+    "4class": {
+      "car": 126,
+      "cow": 119,
+      "cup": 19,
+      "pear": 89
+    }
+  },
+  "total_class_noise_memberships": 927,
+  "includes_best_single_neuron_at_every_noise": true,
+  "exhaustive_single_neuron_scan": 90000,
+  "conditional_additions": "All distinct positive class-selective event patterns, without a shortlist.",
+  "selection_optimality": "Best found under the documented forward and swap search; no global combinatorial optimum claim.",
+  "full_inference_source": "Previously completed, verified GPU archive for all 1260 original TEST images.",
+  "fresh_full_inference_this_analysis": false,
+  "original_image_bytes_and_spatial_to_pooled_parity_rechecked": true,
+  "checkpoint_and_saved_activation_unchanged": true,
+  "selected_on_test": true,
+  "object_held_validation": "Full selection rerun in five physical-object folds, separately for every class/noise.",
+  "frozen_visual_model_history": "Previously saw other views of these objects; validation concerns pool selection only.",
+  "union_overlap_between_classes": {
+    "3class": [
+      {
+        "classes": [
+          "cow",
+          "horse"
+        ],
+        "shared_neuron_ids_0": [
+          27371,
+          87471
+        ]
+      }
+    ],
+    "4class": [
+      {
+        "classes": [
+          "car",
+          "cow"
+        ],
+        "shared_neuron_ids_0": [
+          28636,
+          28651
+        ]
+      },
+      {
+        "classes": [
+          "car",
+          "pear"
+        ],
+        "shared_neuron_ids_0": [
+          87304,
+          87508
+        ]
+      },
+      {
+        "classes": [
+          "cow",
+          "pear"
+        ],
+        "shared_neuron_ids_0": [
+          87308
+        ]
+      }
+    ]
+  },
+  "overlap_interpretation": "Class preference can change with noise, so final unions may share physical neurons across classes.",
+  "report": "report_fa.html",
+  "selected_neuron_files": [
+    "3class/selected_neurons.csv",
+    "4class/selected_neurons.csv"
+  ],
+  "weights_files": [
+    "3class/pool_weights.npz",
+    "4class/pool_weights.npz"
+  ],
+  "validation": {
+    "formula_and_direct_AUC": "passed",
+    "all_released_masks_reconstruct_saved_activity": "passed",
+    "report_links_exist": true,
+    "neuron_detail_sections": 35,
+    "figure_vector_font_size_and_visual_QA": "passed"
+  },
+  "source_code_sha256": {
+    "selection": "491d6d8bec01dd763b97c791d12a732d0909f2dd5ec4c67c106ab0c23678a5ed",
+    "application": "014b2058210410cf4207730bc0ad061d4d94b7087b4131f878713bdce25b8326",
+    "report": "3230f51abc85c3a530b812c26117779b631f14b2957a2912cdc3c69d363a9176",
+    "finalizer": "a0ca6e44192475dda89e710109244522c889715c1f8f773587a775a85eebfef7"
+  }
+}

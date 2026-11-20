@@ -1,0 +1,5404 @@
+[
+  {
+    "class_id": 0,
+    "class_name": "car",
+    "noise": 0.68,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 39,
+    "best_single_neuron": {
+      "neuron_id_0": 20879,
+      "neuron_id_1": 20880,
+      "channel_0": 92,
+      "row_0": 11,
+      "column_0": 14,
+      "channel_1": 93,
+      "row_1": 12,
+      "column_1": 15
+    },
+    "neuron_ids_0": [
+      20879,
+      26474,
+      87509,
+      28636,
+      28591,
+      26235,
+      84763,
+      21497,
+      21794,
+      87508,
+      40428,
+      16577,
+      2312,
+      207,
+      1726,
+      21099,
+      7366,
+      27976,
+      26670,
+      21779,
+      66809,
+      61997,
+      191,
+      52723,
+      7530,
+      33630,
+      26417,
+      50881,
+      1710,
+      7335,
+      30525,
+      69000,
+      512,
+      18599,
+      36394,
+      39916,
+      40605,
+      44249,
+      63389
+    ],
+    "equal_weight_per_neuron": 0.02564102564102564,
+    "metrics": {
+      "worst_rival_auc": 0.8939043209876543,
+      "mean_rival_auc": 0.9645061728395062,
+      "auc_by_rival": {
+        "cow": 1.0,
+        "cup": 0.8939043209876543,
+        "pear": 0.9996141975308642
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.8653846153846154,
+        "cow": 0.5933048433048435,
+        "cup": 0.7051282051282053,
+        "pear": 0.638888888888889
+      },
+      "own_minus_strongest_rival_mean": 0.16025641025641013
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.7222222222222222,
+      "mean_rival_auc": 0.7731481481481483,
+      "auc_by_rival": {
+        "cow": 0.7222222222222222,
+        "cup": 0.7222222222222222,
+        "pear": 0.875
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.75,
+        "cow": 0.3055555555555556,
+        "cup": 0.3055555555555556,
+        "pear": 0.0
+      },
+      "own_minus_strongest_rival_mean": 0.4444444444444444
+    },
+    "eligible_positive_neurons": 6522,
+    "distinct_positive_activity_patterns": 2769,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 20879,
+        "size": 1,
+        "worst_rival_auc": 0.7222222222222222,
+        "mean_rival_auc": 0.7731481481481483
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6499,
+        "size": 2,
+        "worst_rival_auc": 0.78125,
+        "mean_rival_auc": 0.8136574074074074
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 13696,
+        "size": 3,
+        "worst_rival_auc": 0.8094135802469136,
+        "mean_rival_auc": 0.8445216049382717
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26474,
+        "size": 4,
+        "worst_rival_auc": 0.8317901234567902,
+        "mean_rival_auc": 0.880272633744856
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 76709,
+        "size": 5,
+        "worst_rival_auc": 0.845679012345679,
+        "mean_rival_auc": 0.8784722222222223
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87509,
+        "size": 6,
+        "worst_rival_auc": 0.8549382716049383,
+        "mean_rival_auc": 0.8846450617283951
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 28636,
+        "size": 7,
+        "worst_rival_auc": 0.8634259259259259,
+        "mean_rival_auc": 0.893261316872428
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 67909,
+        "size": 8,
+        "worst_rival_auc": 0.8684413580246914,
+        "mean_rival_auc": 0.9025205761316872
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 28591,
+        "size": 9,
+        "worst_rival_auc": 0.873070987654321,
+        "mean_rival_auc": 0.9050925925925926
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26235,
+        "size": 10,
+        "worst_rival_auc": 0.8761574074074074,
+        "mean_rival_auc": 0.9178240740740741
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84763,
+        "size": 11,
+        "worst_rival_auc": 0.8850308641975309,
+        "mean_rival_auc": 0.9142232510288065
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 27384,
+        "size": 12,
+        "worst_rival_auc": 0.8869598765432098,
+        "mean_rival_auc": 0.9187242798353908
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 82276,
+        "size": 13,
+        "worst_rival_auc": 0.8885030864197531,
+        "mean_rival_auc": 0.9220679012345677
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21497,
+        "size": 14,
+        "worst_rival_auc": 0.8888888888888888,
+        "mean_rival_auc": 0.9315843621399177
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21794,
+        "size": 15,
+        "worst_rival_auc": 0.8896604938271605,
+        "mean_rival_auc": 0.9254115226337448
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 56204,
+        "size": 16,
+        "worst_rival_auc": 0.8904320987654321,
+        "mean_rival_auc": 0.9251543209876543
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87508,
+        "size": 17,
+        "worst_rival_auc": 0.8912037037037037,
+        "mean_rival_auc": 0.9246399176954733
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 40428,
+        "size": 18,
+        "worst_rival_auc": 0.8915895061728395,
+        "mean_rival_auc": 0.9305555555555555
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 16577,
+        "size": 19,
+        "worst_rival_auc": 0.8915895061728395,
+        "mean_rival_auc": 0.9355709876543209
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 2312,
+        "size": 20,
+        "worst_rival_auc": 0.8915895061728395,
+        "mean_rival_auc": 0.9402006172839507
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 207,
+        "size": 21,
+        "worst_rival_auc": 0.8915895061728395,
+        "mean_rival_auc": 0.9445730452674898
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1726,
+        "size": 22,
+        "worst_rival_auc": 0.8915895061728395,
+        "mean_rival_auc": 0.9488168724279835
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21099,
+        "size": 23,
+        "worst_rival_auc": 0.8915895061728395,
+        "mean_rival_auc": 0.9520318930041153
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 7366,
+        "size": 24,
+        "worst_rival_auc": 0.8915895061728395,
+        "mean_rival_auc": 0.9539609053497943
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 27976,
+        "size": 25,
+        "worst_rival_auc": 0.8915895061728395,
+        "mean_rival_auc": 0.9555041152263374
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26670,
+        "size": 26,
+        "worst_rival_auc": 0.8915895061728395,
+        "mean_rival_auc": 0.9569187242798355
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21779,
+        "size": 27,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9534465020576132
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 66809,
+        "size": 28,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9560185185185185
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 61997,
+        "size": 29,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9573045267489713
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 191,
+        "size": 30,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9584619341563786
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 52723,
+        "size": 31,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9593621399176956
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 7530,
+        "size": 32,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9600051440329218
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 33630,
+        "size": 33,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9606481481481483
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26417,
+        "size": 34,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9611625514403292
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 50881,
+        "size": 35,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9616769547325102
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1710,
+        "size": 36,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9619341563786007
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 7335,
+        "size": 37,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9621913580246914
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 30525,
+        "size": 38,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9624485596707819
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 69000,
+        "size": 39,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9627057613168724
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 512,
+        "size": 40,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9628343621399177
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1712,
+        "size": 41,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9629629629629629
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 7351,
+        "size": 42,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9630915637860081
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 18599,
+        "size": 43,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9632201646090536
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 36394,
+        "size": 44,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9633487654320988
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 39916,
+        "size": 45,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.963477366255144
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 40605,
+        "size": 46,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9636059670781894
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 44249,
+        "size": 47,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9637345679012346
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 63389,
+        "size": 48,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9638631687242798
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 82276,
+        "size": 47,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9638631687242798
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 27384,
+        "size": 46,
+        "worst_rival_auc": 0.8919753086419753,
+        "mean_rival_auc": 0.9638631687242798
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 13696,
+        "size": 45,
+        "worst_rival_auc": 0.8931327160493827,
+        "mean_rival_auc": 0.9642489711934156
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 7351,
+        "size": 44,
+        "worst_rival_auc": 0.8931327160493827,
+        "mean_rival_auc": 0.9642489711934156
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 56204,
+        "size": 43,
+        "worst_rival_auc": 0.8939043209876543,
+        "mean_rival_auc": 0.9645061728395062
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 76709,
+        "size": 42,
+        "worst_rival_auc": 0.8939043209876543,
+        "mean_rival_auc": 0.9645061728395062
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 6499,
+        "size": 41,
+        "worst_rival_auc": 0.8939043209876543,
+        "mean_rival_auc": 0.9645061728395062
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 1712,
+        "size": 40,
+        "worst_rival_auc": 0.8939043209876543,
+        "mean_rival_auc": 0.9645061728395062
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 67909,
+        "size": 39,
+        "worst_rival_auc": 0.8939043209876543,
+        "mean_rival_auc": 0.9645061728395062
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "cow": 0.876953125,
+        "cup": 0.7452107279693486,
+        "pear": 0.9416342412451362
+      },
+      "worst_rival_auc": 0.7452107279693486,
+      "mean_rival_auc": 0.8545993647381614,
+      "fold_pool_sizes": [
+        38,
+        53,
+        33,
+        49,
+        40
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 1,
+    "class_name": "cow",
+    "noise": 0.68,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 35,
+    "best_single_neuron": {
+      "neuron_id_0": 20908,
+      "neuron_id_1": 20909,
+      "channel_0": 92,
+      "row_0": 13,
+      "column_0": 13,
+      "channel_1": 93,
+      "row_1": 14,
+      "column_1": 14
+    },
+    "neuron_ids_0": [
+      20908,
+      52854,
+      12119,
+      87308,
+      6790,
+      87749,
+      26511,
+      26344,
+      66390,
+      26328,
+      1779,
+      7081,
+      84793,
+      1778,
+      26703,
+      52409,
+      86606,
+      16948,
+      5746,
+      12569,
+      59123,
+      2852,
+      29210,
+      12118,
+      1590,
+      10339,
+      1702,
+      11176,
+      81826,
+      87373,
+      26117,
+      44,
+      3302,
+      12040,
+      39758
+    ],
+    "equal_weight_per_neuron": 0.02857142857142857,
+    "metrics": {
+      "worst_rival_auc": 0.7847222222222222,
+      "mean_rival_auc": 0.8269032921810698,
+      "auc_by_rival": {
+        "car": 0.8368055555555556,
+        "cup": 0.7847222222222222,
+        "pear": 0.8591820987654321
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.5253968253968256,
+        "cow": 0.6920634920634922,
+        "cup": 0.5873015873015874,
+        "pear": 0.5841269841269842
+      },
+      "own_minus_strongest_rival_mean": 0.10476190476190472
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.5972222222222222,
+      "mean_rival_auc": 0.638888888888889,
+      "auc_by_rival": {
+        "car": 0.625,
+        "cup": 0.5972222222222222,
+        "pear": 0.6944444444444444
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.16666666666666666,
+        "cow": 0.4166666666666667,
+        "cup": 0.2222222222222222,
+        "pear": 0.027777777777777776
+      },
+      "own_minus_strongest_rival_mean": 0.19444444444444448
+    },
+    "eligible_positive_neurons": 1092,
+    "distinct_positive_activity_patterns": 254,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 20908,
+        "size": 1,
+        "worst_rival_auc": 0.5972222222222222,
+        "mean_rival_auc": 0.638888888888889
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 52854,
+        "size": 2,
+        "worst_rival_auc": 0.6875,
+        "mean_rival_auc": 0.7119341563786009
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 12119,
+        "size": 3,
+        "worst_rival_auc": 0.7229938271604939,
+        "mean_rival_auc": 0.7366255144032922
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 71991,
+        "size": 4,
+        "worst_rival_auc": 0.7353395061728395,
+        "mean_rival_auc": 0.7515432098765432
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87308,
+        "size": 5,
+        "worst_rival_auc": 0.7453703703703703,
+        "mean_rival_auc": 0.7620884773662552
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6790,
+        "size": 6,
+        "worst_rival_auc": 0.7554012345679012,
+        "mean_rival_auc": 0.772633744855967
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87749,
+        "size": 7,
+        "worst_rival_auc": 0.7627314814814815,
+        "mean_rival_auc": 0.7672325102880659
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26511,
+        "size": 8,
+        "worst_rival_auc": 0.7677469135802469,
+        "mean_rival_auc": 0.7772633744855967
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26344,
+        "size": 9,
+        "worst_rival_auc": 0.7704475308641975,
+        "mean_rival_auc": 0.7821502057613169
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 20909,
+        "size": 10,
+        "worst_rival_auc": 0.7719907407407407,
+        "mean_rival_auc": 0.7815072016460906
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21808,
+        "size": 11,
+        "worst_rival_auc": 0.7735339506172839,
+        "mean_rival_auc": 0.7763631687242798
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 66390,
+        "size": 12,
+        "worst_rival_auc": 0.7743055555555556,
+        "mean_rival_auc": 0.7770061728395062
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26328,
+        "size": 13,
+        "worst_rival_auc": 0.7746913580246914,
+        "mean_rival_auc": 0.7817644032921812
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1779,
+        "size": 14,
+        "worst_rival_auc": 0.7750771604938271,
+        "mean_rival_auc": 0.7820216049382717
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 7081,
+        "size": 15,
+        "worst_rival_auc": 0.7750771604938271,
+        "mean_rival_auc": 0.7908950617283951
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84793,
+        "size": 16,
+        "worst_rival_auc": 0.7754629629629629,
+        "mean_rival_auc": 0.7888374485596708
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1778,
+        "size": 17,
+        "worst_rival_auc": 0.7758487654320988,
+        "mean_rival_auc": 0.7892232510288065
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26703,
+        "size": 18,
+        "worst_rival_auc": 0.7758487654320988,
+        "mean_rival_auc": 0.7980967078189299
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 52409,
+        "size": 19,
+        "worst_rival_auc": 0.7785493827160493,
+        "mean_rival_auc": 0.7924382716049383
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 86606,
+        "size": 20,
+        "worst_rival_auc": 0.7789351851851852,
+        "mean_rival_auc": 0.7897376543209876
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 16948,
+        "size": 21,
+        "worst_rival_auc": 0.7789351851851852,
+        "mean_rival_auc": 0.7964248971193415
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 5746,
+        "size": 22,
+        "worst_rival_auc": 0.7789351851851852,
+        "mean_rival_auc": 0.8028549382716049
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 12569,
+        "size": 23,
+        "worst_rival_auc": 0.78125,
+        "mean_rival_auc": 0.7980967078189299
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 59123,
+        "size": 24,
+        "worst_rival_auc": 0.7816358024691358,
+        "mean_rival_auc": 0.7987397119341564
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 2852,
+        "size": 25,
+        "worst_rival_auc": 0.7816358024691358,
+        "mean_rival_auc": 0.8041409465020576
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 29210,
+        "size": 26,
+        "worst_rival_auc": 0.7816358024691358,
+        "mean_rival_auc": 0.8092849794238682
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 12118,
+        "size": 27,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.8050411522633745
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1590,
+        "size": 28,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.8108281893004116
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 10339,
+        "size": 29,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.8152006172839507
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1702,
+        "size": 30,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.8191872427983539
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 11176,
+        "size": 31,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.8212448559670782
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 81826,
+        "size": 32,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.8231738683127573
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87373,
+        "size": 33,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.8239454732510288
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26117,
+        "size": 34,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.8243312757201647
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 44,
+        "size": 35,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.8245884773662552
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 3302,
+        "size": 36,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.8247170781893004
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 12040,
+        "size": 37,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.8248456790123456
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 39758,
+        "size": 38,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.824974279835391
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 21808,
+        "size": 37,
+        "worst_rival_auc": 0.7847222222222222,
+        "mean_rival_auc": 0.8260030864197531
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 20909,
+        "size": 36,
+        "worst_rival_auc": 0.7847222222222222,
+        "mean_rival_auc": 0.8269032921810698
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 71991,
+        "size": 35,
+        "worst_rival_auc": 0.7847222222222222,
+        "mean_rival_auc": 0.8269032921810698
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.67578125,
+        "cup": 0.453125,
+        "pear": 0.5662878787878788
+      },
+      "worst_rival_auc": 0.453125,
+      "mean_rival_auc": 0.5650647095959597,
+      "fold_pool_sizes": [
+        32,
+        31,
+        30,
+        34,
+        22
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 2,
+    "class_name": "cup",
+    "noise": 0.68,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 4,
+    "best_single_neuron": {
+      "neuron_id_0": 20082,
+      "neuron_id_1": 20083,
+      "channel_0": 89,
+      "row_0": 3,
+      "column_0": 12,
+      "channel_1": 90,
+      "row_1": 4,
+      "column_1": 13
+    },
+    "neuron_ids_0": [
+      20082,
+      24782,
+      2949,
+      55128
+    ],
+    "equal_weight_per_neuron": 0.25,
+    "metrics": {
+      "worst_rival_auc": 1.0,
+      "mean_rival_auc": 1.0,
+      "auc_by_rival": {
+        "car": 1.0,
+        "cow": 1.0,
+        "pear": 1.0
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.11805555555555555,
+        "cow": 0.2569444444444444,
+        "cup": 0.9791666666666666,
+        "pear": 0.0763888888888889
+      },
+      "own_minus_strongest_rival_mean": 0.7222222222222222
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.8888888888888888,
+      "mean_rival_auc": 0.9305555555555555,
+      "auc_by_rival": {
+        "car": 0.9444444444444444,
+        "cow": 0.9583333333333334,
+        "pear": 0.8888888888888888
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.08333333333333333,
+        "cow": 0.05555555555555555,
+        "cup": 0.9722222222222222,
+        "pear": 0.19444444444444445
+      },
+      "own_minus_strongest_rival_mean": 0.7777777777777778
+    },
+    "eligible_positive_neurons": 9902,
+    "distinct_positive_activity_patterns": 4451,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 20082,
+        "size": 1,
+        "worst_rival_auc": 0.8888888888888888,
+        "mean_rival_auc": 0.9305555555555555
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 24782,
+        "size": 2,
+        "worst_rival_auc": 0.9922839506172839,
+        "mean_rival_auc": 0.9953703703703703
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 2949,
+        "size": 3,
+        "worst_rival_auc": 0.9984567901234568,
+        "mean_rival_auc": 0.9989711934156379
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55128,
+        "size": 4,
+        "worst_rival_auc": 1.0,
+        "mean_rival_auc": 1.0
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.9559386973180076,
+        "cow": 0.994140625,
+        "pear": 0.9588235294117647
+      },
+      "worst_rival_auc": 0.9559386973180076,
+      "mean_rival_auc": 0.9696342839099241,
+      "fold_pool_sizes": [
+        4,
+        4,
+        2,
+        2,
+        4
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 3,
+    "class_name": "pear",
+    "noise": 0.68,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 14,
+    "best_single_neuron": {
+      "neuron_id_0": 1085,
+      "neuron_id_1": 1086,
+      "channel_0": 4,
+      "row_0": 12,
+      "column_0": 5,
+      "channel_1": 5,
+      "row_1": 13,
+      "column_1": 6
+    },
+    "neuron_ids_0": [
+      1085,
+      55347,
+      55341,
+      87312,
+      13921,
+      87523,
+      27371,
+      87306,
+      55345,
+      73559,
+      55340,
+      1742,
+      25137,
+      1730
+    ],
+    "equal_weight_per_neuron": 0.07142857142857142,
+    "metrics": {
+      "worst_rival_auc": 0.9884259259259259,
+      "mean_rival_auc": 0.9954989711934156,
+      "auc_by_rival": {
+        "car": 0.998070987654321,
+        "cow": 1.0,
+        "cup": 0.9884259259259259
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.2718253968253968,
+        "cow": 0.2361111111111111,
+        "cup": 0.2698412698412698,
+        "pear": 0.5694444444444444
+      },
+      "own_minus_strongest_rival_mean": 0.2976190476190476
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.7777777777777778,
+      "mean_rival_auc": 0.7962962962962963,
+      "auc_by_rival": {
+        "car": 0.8055555555555556,
+        "cow": 0.8055555555555556,
+        "cup": 0.7777777777777778
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.0,
+        "cow": 0.0,
+        "cup": 0.05555555555555555,
+        "pear": 0.6111111111111112
+      },
+      "own_minus_strongest_rival_mean": 0.5555555555555556
+    },
+    "eligible_positive_neurons": 12826,
+    "distinct_positive_activity_patterns": 5581,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 1085,
+        "size": 1,
+        "worst_rival_auc": 0.7777777777777778,
+        "mean_rival_auc": 0.7962962962962963
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1758,
+        "size": 2,
+        "worst_rival_auc": 0.8479938271604939,
+        "mean_rival_auc": 0.8935185185185185
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55347,
+        "size": 3,
+        "worst_rival_auc": 0.8966049382716049,
+        "mean_rival_auc": 0.9179526748971193
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55341,
+        "size": 4,
+        "worst_rival_auc": 0.9170524691358025,
+        "mean_rival_auc": 0.9269547325102881
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87312,
+        "size": 5,
+        "worst_rival_auc": 0.9324845679012346,
+        "mean_rival_auc": 0.9440586419753085
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 13921,
+        "size": 6,
+        "worst_rival_auc": 0.9440586419753086,
+        "mean_rival_auc": 0.9537037037037037
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87523,
+        "size": 7,
+        "worst_rival_auc": 0.9544753086419753,
+        "mean_rival_auc": 0.963477366255144
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 27371,
+        "size": 8,
+        "worst_rival_auc": 0.9656635802469136,
+        "mean_rival_auc": 0.9738940329218106
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87306,
+        "size": 9,
+        "worst_rival_auc": 0.9722222222222222,
+        "mean_rival_auc": 0.9767232510288065
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 34811,
+        "size": 10,
+        "worst_rival_auc": 0.9753086419753086,
+        "mean_rival_auc": 0.979809670781893
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 17291,
+        "size": 11,
+        "worst_rival_auc": 0.9760802469135802,
+        "mean_rival_auc": 0.9837962962962963
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55345,
+        "size": 12,
+        "worst_rival_auc": 0.9807098765432098,
+        "mean_rival_auc": 0.9837962962962963
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 73559,
+        "size": 13,
+        "worst_rival_auc": 0.9814814814814815,
+        "mean_rival_auc": 0.9886831275720165
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55340,
+        "size": 14,
+        "worst_rival_auc": 0.9837962962962963,
+        "mean_rival_auc": 0.9899691358024691
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1742,
+        "size": 15,
+        "worst_rival_auc": 0.9861111111111112,
+        "mean_rival_auc": 0.992283950617284
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 25137,
+        "size": 16,
+        "worst_rival_auc": 0.9861111111111112,
+        "mean_rival_auc": 0.9945987654320988
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 17291,
+        "size": 15,
+        "worst_rival_auc": 0.9884259259259259,
+        "mean_rival_auc": 0.9948559670781894
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 34811,
+        "size": 14,
+        "worst_rival_auc": 0.9884259259259259,
+        "mean_rival_auc": 0.9948559670781894
+      },
+      {
+        "action": "conditional_swap",
+        "removed_neuron_id_0": 1758,
+        "neuron_id_0": 1730,
+        "size": 14,
+        "worst_rival_auc": 0.9884259259259259,
+        "mean_rival_auc": 0.9954989711934156
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.9007782101167315,
+        "cow": 0.9393939393939394,
+        "cup": 0.8156862745098039
+      },
+      "worst_rival_auc": 0.8156862745098039,
+      "mean_rival_auc": 0.8852861413401584,
+      "fold_pool_sizes": [
+        13,
+        16,
+        14,
+        17,
+        15
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 0,
+    "class_name": "car",
+    "noise": 0.74,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 27,
+    "best_single_neuron": {
+      "neuron_id_0": 71758,
+      "neuron_id_1": 71759,
+      "channel_0": 318,
+      "row_0": 13,
+      "column_0": 13,
+      "channel_1": 319,
+      "row_1": 14,
+      "column_1": 14
+    },
+    "neuron_ids_0": [
+      71758,
+      9721,
+      87304,
+      46200,
+      76709,
+      87303,
+      3143,
+      9841,
+      24857,
+      30934,
+      852,
+      21779,
+      40429,
+      56219,
+      1712,
+      16562,
+      84763,
+      26490,
+      84778,
+      67397,
+      193,
+      18599,
+      191,
+      838,
+      1397,
+      3630,
+      39916
+    ],
+    "equal_weight_per_neuron": 0.037037037037037035,
+    "metrics": {
+      "worst_rival_auc": 0.902391975308642,
+      "mean_rival_auc": 0.9664351851851851,
+      "auc_by_rival": {
+        "cow": 1.0,
+        "cup": 0.902391975308642,
+        "pear": 0.9969135802469136
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.7170781893004113,
+        "cow": 0.47119341563786016,
+        "cup": 0.5318930041152263,
+        "pear": 0.5164609053497944
+      },
+      "own_minus_strongest_rival_mean": 0.185185185185185
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.7222222222222222,
+      "mean_rival_auc": 0.7777777777777778,
+      "auc_by_rival": {
+        "cow": 0.75,
+        "cup": 0.7222222222222222,
+        "pear": 0.8611111111111112
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.7222222222222222,
+        "cow": 0.2222222222222222,
+        "cup": 0.2777777777777778,
+        "pear": 0.0
+      },
+      "own_minus_strongest_rival_mean": 0.4444444444444444
+    },
+    "eligible_positive_neurons": 6264,
+    "distinct_positive_activity_patterns": 2939,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 71758,
+        "size": 1,
+        "worst_rival_auc": 0.7222222222222222,
+        "mean_rival_auc": 0.7777777777777778
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6499,
+        "size": 2,
+        "worst_rival_auc": 0.7824074074074074,
+        "mean_rival_auc": 0.831275720164609
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 76694,
+        "size": 3,
+        "worst_rival_auc": 0.8229166666666666,
+        "mean_rival_auc": 0.8374485596707819
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 9721,
+        "size": 4,
+        "worst_rival_auc": 0.8422067901234568,
+        "mean_rival_auc": 0.8590534979423868
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87304,
+        "size": 5,
+        "worst_rival_auc": 0.8568672839506173,
+        "mean_rival_auc": 0.8773148148148149
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 46200,
+        "size": 6,
+        "worst_rival_auc": 0.8680555555555556,
+        "mean_rival_auc": 0.9027777777777778
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 76709,
+        "size": 7,
+        "worst_rival_auc": 0.8842592592592593,
+        "mean_rival_auc": 0.9040637860082305
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87303,
+        "size": 8,
+        "worst_rival_auc": 0.8877314814814815,
+        "mean_rival_auc": 0.9059927983539094
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 3143,
+        "size": 9,
+        "worst_rival_auc": 0.8900462962962963,
+        "mean_rival_auc": 0.9144804526748972
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 9841,
+        "size": 10,
+        "worst_rival_auc": 0.8912037037037037,
+        "mean_rival_auc": 0.9152520576131687
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 24857,
+        "size": 11,
+        "worst_rival_auc": 0.8912037037037037,
+        "mean_rival_auc": 0.9299125514403292
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 30934,
+        "size": 12,
+        "worst_rival_auc": 0.8912037037037037,
+        "mean_rival_auc": 0.9426440329218106
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 852,
+        "size": 13,
+        "worst_rival_auc": 0.8912037037037037,
+        "mean_rival_auc": 0.9506172839506174
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21779,
+        "size": 14,
+        "worst_rival_auc": 0.8923611111111112,
+        "mean_rival_auc": 0.9414866255144033
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 40429,
+        "size": 15,
+        "worst_rival_auc": 0.8946759259259259,
+        "mean_rival_auc": 0.9476594650205761
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 56219,
+        "size": 16,
+        "worst_rival_auc": 0.8966049382716049,
+        "mean_rival_auc": 0.9480452674897119
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1712,
+        "size": 17,
+        "worst_rival_auc": 0.8966049382716049,
+        "mean_rival_auc": 0.9529320987654321
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 16562,
+        "size": 18,
+        "worst_rival_auc": 0.8966049382716049,
+        "mean_rival_auc": 0.956275720164609
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 8476,
+        "size": 19,
+        "worst_rival_auc": 0.8966049382716049,
+        "mean_rival_auc": 0.9585905349794238
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84763,
+        "size": 20,
+        "worst_rival_auc": 0.8969907407407407,
+        "mean_rival_auc": 0.9528034979423868
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26490,
+        "size": 21,
+        "worst_rival_auc": 0.8981481481481481,
+        "mean_rival_auc": 0.9555041152263374
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84778,
+        "size": 22,
+        "worst_rival_auc": 0.9008487654320988,
+        "mean_rival_auc": 0.9506172839506174
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 67397,
+        "size": 23,
+        "worst_rival_auc": 0.9008487654320988,
+        "mean_rival_auc": 0.9564043209876543
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 193,
+        "size": 24,
+        "worst_rival_auc": 0.9008487654320988,
+        "mean_rival_auc": 0.9597479423868313
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 18599,
+        "size": 25,
+        "worst_rival_auc": 0.9008487654320988,
+        "mean_rival_auc": 0.9618055555555555
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 191,
+        "size": 26,
+        "worst_rival_auc": 0.9008487654320988,
+        "mean_rival_auc": 0.9633487654320988
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 838,
+        "size": 27,
+        "worst_rival_auc": 0.9008487654320988,
+        "mean_rival_auc": 0.964377572016461
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1397,
+        "size": 28,
+        "worst_rival_auc": 0.9008487654320988,
+        "mean_rival_auc": 0.964891975308642
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 3630,
+        "size": 29,
+        "worst_rival_auc": 0.9008487654320988,
+        "mean_rival_auc": 0.965406378600823
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 39916,
+        "size": 30,
+        "worst_rival_auc": 0.9008487654320988,
+        "mean_rival_auc": 0.9659207818930042
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 76694,
+        "size": 29,
+        "worst_rival_auc": 0.902391975308642,
+        "mean_rival_auc": 0.9664351851851851
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 6499,
+        "size": 28,
+        "worst_rival_auc": 0.902391975308642,
+        "mean_rival_auc": 0.9664351851851851
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 8476,
+        "size": 27,
+        "worst_rival_auc": 0.902391975308642,
+        "mean_rival_auc": 0.9664351851851851
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "cow": 0.8828125,
+        "cup": 0.7911877394636015,
+        "pear": 0.9124513618677043
+      },
+      "worst_rival_auc": 0.7911877394636015,
+      "mean_rival_auc": 0.8621505337771019,
+      "fold_pool_sizes": [
+        59,
+        22,
+        20,
+        24,
+        20
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 1,
+    "class_name": "cow",
+    "noise": 0.74,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 27,
+    "best_single_neuron": {
+      "neuron_id_0": 76722,
+      "neuron_id_1": 76723,
+      "channel_0": 340,
+      "row_0": 14,
+      "column_0": 12,
+      "channel_1": 341,
+      "row_1": 15,
+      "column_1": 13
+    },
+    "neuron_ids_0": [
+      76722,
+      30574,
+      26345,
+      84793,
+      26328,
+      18650,
+      28636,
+      9796,
+      66390,
+      9781,
+      7578,
+      9751,
+      62808,
+      7081,
+      51907,
+      59054,
+      1577,
+      1590,
+      4878,
+      6861,
+      12041,
+      13846,
+      51906,
+      52332,
+      86530,
+      1779,
+      6790
+    ],
+    "equal_weight_per_neuron": 0.037037037037037035,
+    "metrics": {
+      "worst_rival_auc": 0.7901234567901234,
+      "mean_rival_auc": 0.8765432098765432,
+      "auc_by_rival": {
+        "car": 0.9182098765432098,
+        "cup": 0.7901234567901234,
+        "pear": 0.9212962962962963
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.5349794238683127,
+        "cow": 0.6995884773662551,
+        "cup": 0.6213991769547325,
+        "pear": 0.6080246913580248
+      },
+      "own_minus_strongest_rival_mean": 0.07818930041152261
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.5694444444444444,
+      "mean_rival_auc": 0.625,
+      "auc_by_rival": {
+        "car": 0.5972222222222222,
+        "cup": 0.5694444444444444,
+        "pear": 0.7083333333333334
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.25,
+        "cow": 0.4444444444444444,
+        "cup": 0.3055555555555556,
+        "pear": 0.027777777777777776
+      },
+      "own_minus_strongest_rival_mean": 0.13888888888888884
+    },
+    "eligible_positive_neurons": 1948,
+    "distinct_positive_activity_patterns": 286,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 76722,
+        "size": 1,
+        "worst_rival_auc": 0.5694444444444444,
+        "mean_rival_auc": 0.625
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 30574,
+        "size": 2,
+        "worst_rival_auc": 0.6589506172839507,
+        "mean_rival_auc": 0.7175925925925926
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26345,
+        "size": 3,
+        "worst_rival_auc": 0.7037037037037037,
+        "mean_rival_auc": 0.7350823045267489
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84793,
+        "size": 4,
+        "worst_rival_auc": 0.7222222222222222,
+        "mean_rival_auc": 0.7425411522633745
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26328,
+        "size": 5,
+        "worst_rival_auc": 0.7376543209876543,
+        "mean_rival_auc": 0.7579732510288065
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 18650,
+        "size": 6,
+        "worst_rival_auc": 0.7530864197530864,
+        "mean_rival_auc": 0.772119341563786
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 28636,
+        "size": 7,
+        "worst_rival_auc": 0.7608024691358025,
+        "mean_rival_auc": 0.7806069958847738
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 9796,
+        "size": 8,
+        "worst_rival_auc": 0.7685185185185185,
+        "mean_rival_auc": 0.7888374485596708
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 66390,
+        "size": 9,
+        "worst_rival_auc": 0.7762345679012346,
+        "mean_rival_auc": 0.7970679012345679
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 9781,
+        "size": 10,
+        "worst_rival_auc": 0.7808641975308642,
+        "mean_rival_auc": 0.7992541152263374
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 7578,
+        "size": 11,
+        "worst_rival_auc": 0.7870370370370371,
+        "mean_rival_auc": 0.8074845679012346
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 9751,
+        "size": 12,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8094135802469135
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 62808,
+        "size": 13,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8279320987654321
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 7081,
+        "size": 14,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.84130658436214
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 51907,
+        "size": 15,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8535236625514404
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 59054,
+        "size": 16,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8576388888888888
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1577,
+        "size": 17,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8596965020576132
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1590,
+        "size": 18,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8617541152263374
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 4878,
+        "size": 19,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8638117283950617
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6861,
+        "size": 20,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.865869341563786
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 12041,
+        "size": 21,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8679269547325102
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 13846,
+        "size": 22,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8699845679012346
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 51906,
+        "size": 23,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8720421810699589
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 52332,
+        "size": 24,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8740997942386831
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 86530,
+        "size": 25,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8761574074074074
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1779,
+        "size": 26,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8764146090534979
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6790,
+        "size": 27,
+        "worst_rival_auc": 0.7901234567901234,
+        "mean_rival_auc": 0.8765432098765432
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.751953125,
+        "cup": 0.49609375,
+        "pear": 0.6950757575757576
+      },
+      "worst_rival_auc": 0.49609375,
+      "mean_rival_auc": 0.6477075441919192,
+      "fold_pool_sizes": [
+        25,
+        20,
+        17,
+        27,
+        21
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 2,
+    "class_name": "cup",
+    "noise": 0.74,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 4,
+    "best_single_neuron": {
+      "neuron_id_0": 27916,
+      "neuron_id_1": 27917,
+      "channel_0": 124,
+      "row_0": 1,
+      "column_0": 1,
+      "channel_1": 125,
+      "row_1": 2,
+      "column_1": 2
+    },
+    "neuron_ids_0": [
+      27916,
+      58736,
+      466,
+      204
+    ],
+    "equal_weight_per_neuron": 0.25,
+    "metrics": {
+      "worst_rival_auc": 1.0,
+      "mean_rival_auc": 1.0,
+      "auc_by_rival": {
+        "car": 1.0,
+        "cow": 1.0,
+        "pear": 1.0
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.3263888888888889,
+        "cow": 0.3402777777777778,
+        "cup": 0.9444444444444444,
+        "pear": 0.22916666666666666
+      },
+      "own_minus_strongest_rival_mean": 0.6041666666666666
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.9027777777777778,
+      "mean_rival_auc": 0.9305555555555557,
+      "auc_by_rival": {
+        "car": 0.9305555555555556,
+        "cow": 0.9027777777777778,
+        "pear": 0.9583333333333334
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.1111111111111111,
+        "cow": 0.16666666666666666,
+        "cup": 0.9722222222222222,
+        "pear": 0.05555555555555555
+      },
+      "own_minus_strongest_rival_mean": 0.8055555555555556
+    },
+    "eligible_positive_neurons": 9129,
+    "distinct_positive_activity_patterns": 4584,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 27916,
+        "size": 1,
+        "worst_rival_auc": 0.9027777777777778,
+        "mean_rival_auc": 0.9305555555555557
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 58736,
+        "size": 2,
+        "worst_rival_auc": 0.9837962962962963,
+        "mean_rival_auc": 0.9917695473251028
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 466,
+        "size": 3,
+        "worst_rival_auc": 0.9972993827160493,
+        "mean_rival_auc": 0.9985853909465021
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 204,
+        "size": 4,
+        "worst_rival_auc": 1.0,
+        "mean_rival_auc": 1.0
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.9425287356321839,
+        "cow": 0.978515625,
+        "pear": 0.9372549019607843
+      },
+      "worst_rival_auc": 0.9372549019607843,
+      "mean_rival_auc": 0.9527664208643228,
+      "fold_pool_sizes": [
+        4,
+        4,
+        2,
+        4,
+        3
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 3,
+    "class_name": "pear",
+    "noise": 0.74,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 23,
+    "best_single_neuron": {
+      "neuron_id_0": 4266,
+      "neuron_id_1": 4267,
+      "channel_0": 18,
+      "row_0": 14,
+      "column_0": 6,
+      "channel_1": 19,
+      "row_1": 15,
+      "column_1": 7
+    },
+    "neuron_ids_0": [
+      4266,
+      35274,
+      55345,
+      55349,
+      87524,
+      1339,
+      52856,
+      83187,
+      87523,
+      64254,
+      66380,
+      50592,
+      87311,
+      87508,
+      89084,
+      87306,
+      41141,
+      87501,
+      19992,
+      15454,
+      15438,
+      17946,
+      48996
+    ],
+    "equal_weight_per_neuron": 0.043478260869565216,
+    "metrics": {
+      "worst_rival_auc": 0.9691358024691358,
+      "mean_rival_auc": 0.9889403292181069,
+      "auc_by_rival": {
+        "car": 0.9976851851851852,
+        "cow": 1.0,
+        "cup": 0.9691358024691358
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.3031400966183575,
+        "cow": 0.3429951690821256,
+        "cup": 0.4190821256038647,
+        "pear": 0.6533816425120773
+      },
+      "own_minus_strongest_rival_mean": 0.2342995169082126
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.7638888888888888,
+      "mean_rival_auc": 0.7916666666666666,
+      "auc_by_rival": {
+        "car": 0.8055555555555556,
+        "cow": 0.8055555555555556,
+        "cup": 0.7638888888888888
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.0,
+        "cow": 0.0,
+        "cup": 0.08333333333333333,
+        "pear": 0.6111111111111112
+      },
+      "own_minus_strongest_rival_mean": 0.5277777777777778
+    },
+    "eligible_positive_neurons": 14167,
+    "distinct_positive_activity_patterns": 6387,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 4266,
+        "size": 1,
+        "worst_rival_auc": 0.7638888888888888,
+        "mean_rival_auc": 0.7916666666666666
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 35274,
+        "size": 2,
+        "worst_rival_auc": 0.8341049382716049,
+        "mean_rival_auc": 0.9248971193415638
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55345,
+        "size": 3,
+        "worst_rival_auc": 0.8885030864197531,
+        "mean_rival_auc": 0.9291409465020576
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55349,
+        "size": 4,
+        "worst_rival_auc": 0.9174382716049383,
+        "mean_rival_auc": 0.940843621399177
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87524,
+        "size": 5,
+        "worst_rival_auc": 0.9378858024691358,
+        "mean_rival_auc": 0.9537037037037037
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1339,
+        "size": 6,
+        "worst_rival_auc": 0.9452160493827161,
+        "mean_rival_auc": 0.9598765432098766
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 52856,
+        "size": 7,
+        "worst_rival_auc": 0.9502314814814815,
+        "mean_rival_auc": 0.9618055555555555
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 83187,
+        "size": 8,
+        "worst_rival_auc": 0.9544753086419753,
+        "mean_rival_auc": 0.9674639917695473
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87523,
+        "size": 9,
+        "worst_rival_auc": 0.9579475308641975,
+        "mean_rival_auc": 0.9681069958847736
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 64254,
+        "size": 10,
+        "worst_rival_auc": 0.9618055555555556,
+        "mean_rival_auc": 0.9693930041152262
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 66380,
+        "size": 11,
+        "worst_rival_auc": 0.9645061728395061,
+        "mean_rival_auc": 0.9717078189300411
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 50592,
+        "size": 12,
+        "worst_rival_auc": 0.964891975308642,
+        "mean_rival_auc": 0.9762088477366255
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87311,
+        "size": 13,
+        "worst_rival_auc": 0.9656635802469136,
+        "mean_rival_auc": 0.9776234567901234
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87508,
+        "size": 14,
+        "worst_rival_auc": 0.9664351851851852,
+        "mean_rival_auc": 0.9782664609053499
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 89084,
+        "size": 15,
+        "worst_rival_auc": 0.9672067901234568,
+        "mean_rival_auc": 0.9789094650205761
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87306,
+        "size": 16,
+        "worst_rival_auc": 0.9679783950617284,
+        "mean_rival_auc": 0.9781378600823046
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 41141,
+        "size": 17,
+        "worst_rival_auc": 0.9683641975308642,
+        "mean_rival_auc": 0.9801954732510288
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87501,
+        "size": 18,
+        "worst_rival_auc": 0.96875,
+        "mean_rival_auc": 0.9810956790123457
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 19992,
+        "size": 19,
+        "worst_rival_auc": 0.9691358024691358,
+        "mean_rival_auc": 0.981738683127572
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 15454,
+        "size": 20,
+        "worst_rival_auc": 0.9691358024691358,
+        "mean_rival_auc": 0.986111111111111
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 15438,
+        "size": 21,
+        "worst_rival_auc": 0.9691358024691358,
+        "mean_rival_auc": 0.98804012345679
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 17946,
+        "size": 22,
+        "worst_rival_auc": 0.9691358024691358,
+        "mean_rival_auc": 0.9885545267489712
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 48996,
+        "size": 23,
+        "worst_rival_auc": 0.9691358024691358,
+        "mean_rival_auc": 0.9889403292181069
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.9571984435797666,
+        "cow": 0.9337121212121212,
+        "cup": 0.8588235294117647
+      },
+      "worst_rival_auc": 0.8588235294117647,
+      "mean_rival_auc": 0.9165780314012175,
+      "fold_pool_sizes": [
+        20,
+        19,
+        26,
+        15,
+        22
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 0,
+    "class_name": "car",
+    "noise": 0.8,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 20,
+    "best_single_neuron": {
+      "neuron_id_0": 56174,
+      "neuron_id_1": 56175,
+      "channel_0": 249,
+      "row_0": 9,
+      "column_0": 14,
+      "channel_1": 250,
+      "row_1": 10,
+      "column_1": 15
+    },
+    "neuron_ids_0": [
+      56174,
+      7366,
+      87227,
+      84763,
+      76709,
+      28741,
+      67876,
+      10288,
+      30934,
+      5085,
+      16309,
+      37619,
+      2147,
+      31951,
+      40414,
+      2517,
+      27350,
+      28651,
+      27962,
+      39946
+    ],
+    "equal_weight_per_neuron": 0.05,
+    "metrics": {
+      "worst_rival_auc": 0.8734567901234568,
+      "mean_rival_auc": 0.9539609053497943,
+      "auc_by_rival": {
+        "cow": 0.996141975308642,
+        "cup": 0.8734567901234568,
+        "pear": 0.9922839506172839
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.836111111111111,
+        "cow": 0.5333333333333332,
+        "cup": 0.6541666666666667,
+        "pear": 0.598611111111111
+      },
+      "own_minus_strongest_rival_mean": 0.18194444444444435
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.7222222222222222,
+      "mean_rival_auc": 0.763888888888889,
+      "auc_by_rival": {
+        "cow": 0.7222222222222222,
+        "cup": 0.7361111111111112,
+        "pear": 0.8333333333333334
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.6666666666666666,
+        "cow": 0.2222222222222222,
+        "cup": 0.19444444444444445,
+        "pear": 0.0
+      },
+      "own_minus_strongest_rival_mean": 0.4444444444444444
+    },
+    "eligible_positive_neurons": 7806,
+    "distinct_positive_activity_patterns": 3640,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 56174,
+        "size": 1,
+        "worst_rival_auc": 0.7222222222222222,
+        "mean_rival_auc": 0.763888888888889
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 7366,
+        "size": 2,
+        "worst_rival_auc": 0.8055555555555556,
+        "mean_rival_auc": 0.8287037037037037
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87227,
+        "size": 3,
+        "worst_rival_auc": 0.8240740740740741,
+        "mean_rival_auc": 0.8703703703703703
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84763,
+        "size": 4,
+        "worst_rival_auc": 0.8499228395061729,
+        "mean_rival_auc": 0.8704989711934156
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 76709,
+        "size": 5,
+        "worst_rival_auc": 0.8591820987654321,
+        "mean_rival_auc": 0.866383744855967
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 28741,
+        "size": 6,
+        "worst_rival_auc": 0.8676697530864198,
+        "mean_rival_auc": 0.8751286008230452
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 67876,
+        "size": 7,
+        "worst_rival_auc": 0.8715277777777778,
+        "mean_rival_auc": 0.8917181069958847
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 10288,
+        "size": 8,
+        "worst_rival_auc": 0.8715277777777778,
+        "mean_rival_auc": 0.9084362139917695
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 30934,
+        "size": 9,
+        "worst_rival_auc": 0.8715277777777778,
+        "mean_rival_auc": 0.9198816872427983
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 5085,
+        "size": 10,
+        "worst_rival_auc": 0.8715277777777778,
+        "mean_rival_auc": 0.928883744855967
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 16309,
+        "size": 11,
+        "worst_rival_auc": 0.8715277777777778,
+        "mean_rival_auc": 0.9340277777777778
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 37619,
+        "size": 12,
+        "worst_rival_auc": 0.8715277777777778,
+        "mean_rival_auc": 0.9391718106995884
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 2147,
+        "size": 13,
+        "worst_rival_auc": 0.8715277777777778,
+        "mean_rival_auc": 0.9430298353909464
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 31951,
+        "size": 14,
+        "worst_rival_auc": 0.8715277777777778,
+        "mean_rival_auc": 0.9468878600823046
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 40414,
+        "size": 15,
+        "worst_rival_auc": 0.8715277777777778,
+        "mean_rival_auc": 0.94945987654321
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 2517,
+        "size": 16,
+        "worst_rival_auc": 0.8715277777777778,
+        "mean_rival_auc": 0.9507458847736626
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 27350,
+        "size": 17,
+        "worst_rival_auc": 0.8715277777777778,
+        "mean_rival_auc": 0.9520318930041153
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 28651,
+        "size": 18,
+        "worst_rival_auc": 0.8734567901234568,
+        "mean_rival_auc": 0.951388888888889
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 27962,
+        "size": 19,
+        "worst_rival_auc": 0.8734567901234568,
+        "mean_rival_auc": 0.9526748971193416
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 39946,
+        "size": 20,
+        "worst_rival_auc": 0.8734567901234568,
+        "mean_rival_auc": 0.9539609053497943
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "cow": 0.86328125,
+        "cup": 0.7509578544061303,
+        "pear": 0.877431906614786
+      },
+      "worst_rival_auc": 0.7509578544061303,
+      "mean_rival_auc": 0.8305570036736388,
+      "fold_pool_sizes": [
+        20,
+        37,
+        16,
+        26,
+        36
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 1,
+    "class_name": "cow",
+    "noise": 0.8,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 23,
+    "best_single_neuron": {
+      "neuron_id_0": 76722,
+      "neuron_id_1": 76723,
+      "channel_0": 340,
+      "row_0": 14,
+      "column_0": 12,
+      "channel_1": 341,
+      "row_1": 15,
+      "column_1": 13
+    },
+    "neuron_ids_0": [
+      76722,
+      10339,
+      26344,
+      65386,
+      84793,
+      28576,
+      29661,
+      1596,
+      6908,
+      20909,
+      18652,
+      21809,
+      11475,
+      28606,
+      45991,
+      4171,
+      46281,
+      22394,
+      2745,
+      110,
+      2820,
+      26330,
+      59053
+    ],
+    "equal_weight_per_neuron": 0.043478260869565216,
+    "metrics": {
+      "worst_rival_auc": 0.7854938271604939,
+      "mean_rival_auc": 0.8541666666666666,
+      "auc_by_rival": {
+        "car": 0.9116512345679012,
+        "cup": 0.7854938271604939,
+        "pear": 0.8653549382716049
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.5821256038647342,
+        "cow": 0.7427536231884058,
+        "cup": 0.646135265700483,
+        "pear": 0.6328502415458936
+      },
+      "own_minus_strongest_rival_mean": 0.0966183574879228
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.5972222222222222,
+      "mean_rival_auc": 0.638888888888889,
+      "auc_by_rival": {
+        "car": 0.625,
+        "cup": 0.5972222222222222,
+        "pear": 0.6944444444444444
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.19444444444444445,
+        "cow": 0.4444444444444444,
+        "cup": 0.25,
+        "pear": 0.05555555555555555
+      },
+      "own_minus_strongest_rival_mean": 0.19444444444444442
+    },
+    "eligible_positive_neurons": 1535,
+    "distinct_positive_activity_patterns": 365,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 76722,
+        "size": 1,
+        "worst_rival_auc": 0.5972222222222222,
+        "mean_rival_auc": 0.638888888888889
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 10339,
+        "size": 2,
+        "worst_rival_auc": 0.6574074074074074,
+        "mean_rival_auc": 0.7263374485596708
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26344,
+        "size": 3,
+        "worst_rival_auc": 0.7021604938271605,
+        "mean_rival_auc": 0.7463991769547326
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 65386,
+        "size": 4,
+        "worst_rival_auc": 0.7253086419753086,
+        "mean_rival_auc": 0.7566872427983539
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84793,
+        "size": 5,
+        "worst_rival_auc": 0.7388117283950617,
+        "mean_rival_auc": 0.7602880658436214
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 28576,
+        "size": 6,
+        "worst_rival_auc": 0.7476851851851852,
+        "mean_rival_auc": 0.7694187242798355
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 29661,
+        "size": 7,
+        "worst_rival_auc": 0.7550154320987654,
+        "mean_rival_auc": 0.7767489711934156
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1596,
+        "size": 8,
+        "worst_rival_auc": 0.7623456790123457,
+        "mean_rival_auc": 0.7816358024691358
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6908,
+        "size": 9,
+        "worst_rival_auc": 0.7696759259259259,
+        "mean_rival_auc": 0.7840792181069959
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 20909,
+        "size": 10,
+        "worst_rival_auc": 0.7727623456790124,
+        "mean_rival_auc": 0.7791923868312757
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 66585,
+        "size": 11,
+        "worst_rival_auc": 0.7739197530864198,
+        "mean_rival_auc": 0.7883230452674898
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 18652,
+        "size": 12,
+        "worst_rival_auc": 0.7766203703703703,
+        "mean_rival_auc": 0.7899948559670782
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21809,
+        "size": 13,
+        "worst_rival_auc": 0.7800925925925926,
+        "mean_rival_auc": 0.7916666666666666
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 11475,
+        "size": 14,
+        "worst_rival_auc": 0.78125,
+        "mean_rival_auc": 0.7991255144032922
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 28606,
+        "size": 15,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.7997685185185185
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 45991,
+        "size": 16,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.8190586419753085
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 4171,
+        "size": 17,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.8280606995884773
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 46281,
+        "size": 18,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.8370627572016461
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 22394,
+        "size": 19,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.8428497942386831
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 2745,
+        "size": 20,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.8479938271604938
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 110,
+        "size": 21,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.8499228395061729
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 2820,
+        "size": 22,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.851851851851852
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 10590,
+        "size": 23,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.8537808641975309
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26330,
+        "size": 24,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.8557098765432097
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 59053,
+        "size": 25,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.8576388888888888
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 71002,
+        "size": 26,
+        "worst_rival_auc": 0.7820216049382716,
+        "mean_rival_auc": 0.8595679012345679
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 66585,
+        "size": 25,
+        "worst_rival_auc": 0.7854938271604939,
+        "mean_rival_auc": 0.8541666666666666
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 71002,
+        "size": 24,
+        "worst_rival_auc": 0.7854938271604939,
+        "mean_rival_auc": 0.8541666666666666
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 10590,
+        "size": 23,
+        "worst_rival_auc": 0.7854938271604939,
+        "mean_rival_auc": 0.8541666666666666
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.73828125,
+        "cup": 0.49609375,
+        "pear": 0.6420454545454546
+      },
+      "worst_rival_auc": 0.49609375,
+      "mean_rival_auc": 0.6254734848484849,
+      "fold_pool_sizes": [
+        20,
+        23,
+        31,
+        24,
+        20
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 2,
+    "class_name": "cup",
+    "noise": 0.8,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 3,
+    "best_single_neuron": {
+      "neuron_id_0": 27916,
+      "neuron_id_1": 27917,
+      "channel_0": 124,
+      "row_0": 1,
+      "column_0": 1,
+      "channel_1": 125,
+      "row_1": 2,
+      "column_1": 2
+    },
+    "neuron_ids_0": [
+      27916,
+      58735,
+      66378
+    ],
+    "equal_weight_per_neuron": 0.3333333333333333,
+    "metrics": {
+      "worst_rival_auc": 1.0,
+      "mean_rival_auc": 1.0,
+      "auc_by_rival": {
+        "car": 1.0,
+        "cow": 1.0,
+        "pear": 1.0
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.09259259259259259,
+        "cow": 0.16666666666666663,
+        "cup": 0.7129629629629631,
+        "pear": 0.1111111111111111
+      },
+      "own_minus_strongest_rival_mean": 0.5462962962962965
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.9027777777777778,
+      "mean_rival_auc": 0.9351851851851852,
+      "auc_by_rival": {
+        "car": 0.9444444444444444,
+        "cow": 0.9027777777777778,
+        "pear": 0.9583333333333334
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.08333333333333333,
+        "cow": 0.16666666666666666,
+        "cup": 0.9722222222222222,
+        "pear": 0.05555555555555555
+      },
+      "own_minus_strongest_rival_mean": 0.8055555555555556
+    },
+    "eligible_positive_neurons": 11011,
+    "distinct_positive_activity_patterns": 4967,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 27916,
+        "size": 1,
+        "worst_rival_auc": 0.9027777777777778,
+        "mean_rival_auc": 0.9351851851851852
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 58735,
+        "size": 2,
+        "worst_rival_auc": 0.9930555555555556,
+        "mean_rival_auc": 0.9948559670781894
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 66378,
+        "size": 3,
+        "worst_rival_auc": 1.0,
+        "mean_rival_auc": 1.0
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.9693486590038314,
+        "cow": 0.990234375,
+        "pear": 0.9823529411764705
+      },
+      "worst_rival_auc": 0.9693486590038314,
+      "mean_rival_auc": 0.9806453250601006,
+      "fold_pool_sizes": [
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 3,
+    "class_name": "pear",
+    "noise": 0.8,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 32,
+    "best_single_neuron": {
+      "neuron_id_0": 1086,
+      "neuron_id_1": 1087,
+      "channel_0": 4,
+      "row_0": 12,
+      "column_0": 6,
+      "channel_1": 5,
+      "row_1": 13,
+      "column_1": 7
+    },
+    "neuron_ids_0": [
+      1086,
+      16599,
+      55347,
+      87524,
+      55342,
+      68113,
+      85940,
+      55346,
+      55340,
+      65420,
+      55349,
+      55344,
+      47383,
+      87308,
+      62053,
+      11432,
+      87523,
+      71982,
+      49452,
+      18882,
+      430,
+      35255,
+      4873,
+      4334,
+      6491,
+      6939,
+      1339,
+      2911,
+      3564,
+      6940,
+      42514,
+      87508
+    ],
+    "equal_weight_per_neuron": 0.03125,
+    "metrics": {
+      "worst_rival_auc": 0.9560185185185185,
+      "mean_rival_auc": 0.9801954732510288,
+      "auc_by_rival": {
+        "car": 0.9845679012345679,
+        "cow": 1.0,
+        "cup": 0.9560185185185185
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.3854166666666667,
+        "cow": 0.2890625,
+        "cup": 0.3958333333333333,
+        "pear": 0.6822916666666666
+      },
+      "own_minus_strongest_rival_mean": 0.2864583333333333
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.7222222222222222,
+      "mean_rival_auc": 0.75,
+      "auc_by_rival": {
+        "car": 0.7638888888888888,
+        "cow": 0.7638888888888888,
+        "cup": 0.7222222222222222
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.0,
+        "cow": 0.0,
+        "cup": 0.08333333333333333,
+        "pear": 0.5277777777777778
+      },
+      "own_minus_strongest_rival_mean": 0.4444444444444445
+    },
+    "eligible_positive_neurons": 14544,
+    "distinct_positive_activity_patterns": 6572,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 1086,
+        "size": 1,
+        "worst_rival_auc": 0.7222222222222222,
+        "mean_rival_auc": 0.75
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 16599,
+        "size": 2,
+        "worst_rival_auc": 0.8140432098765432,
+        "mean_rival_auc": 0.8461934156378601
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55347,
+        "size": 3,
+        "worst_rival_auc": 0.8734567901234568,
+        "mean_rival_auc": 0.8855452674897119
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87524,
+        "size": 4,
+        "worst_rival_auc": 0.8923611111111112,
+        "mean_rival_auc": 0.8994341563786009
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55342,
+        "size": 5,
+        "worst_rival_auc": 0.9047067901234568,
+        "mean_rival_auc": 0.9188528806584362
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 68113,
+        "size": 6,
+        "worst_rival_auc": 0.9143518518518519,
+        "mean_rival_auc": 0.9413580246913581
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 85940,
+        "size": 7,
+        "worst_rival_auc": 0.9232253086419753,
+        "mean_rival_auc": 0.9472736625514404
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55346,
+        "size": 8,
+        "worst_rival_auc": 0.9309413580246914,
+        "mean_rival_auc": 0.940843621399177
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55340,
+        "size": 9,
+        "worst_rival_auc": 0.9363425925925926,
+        "mean_rival_auc": 0.942772633744856
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 65420,
+        "size": 10,
+        "worst_rival_auc": 0.9398148148148148,
+        "mean_rival_auc": 0.9508744855967078
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55349,
+        "size": 11,
+        "worst_rival_auc": 0.9429012345679012,
+        "mean_rival_auc": 0.9522890946502057
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55344,
+        "size": 12,
+        "worst_rival_auc": 0.9467592592592593,
+        "mean_rival_auc": 0.9510030864197532
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 47383,
+        "size": 13,
+        "worst_rival_auc": 0.9498456790123457,
+        "mean_rival_auc": 0.955761316872428
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87308,
+        "size": 14,
+        "worst_rival_auc": 0.9521604938271605,
+        "mean_rival_auc": 0.9573045267489713
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 62053,
+        "size": 15,
+        "worst_rival_auc": 0.9537037037037037,
+        "mean_rival_auc": 0.9647633744855968
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 11432,
+        "size": 16,
+        "worst_rival_auc": 0.9548611111111112,
+        "mean_rival_auc": 0.9660493827160495
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87523,
+        "size": 17,
+        "worst_rival_auc": 0.9552469135802469,
+        "mean_rival_auc": 0.965406378600823
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 71982,
+        "size": 18,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9697788065843622
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 49452,
+        "size": 19,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.972093621399177
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 18882,
+        "size": 20,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9738940329218106
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 430,
+        "size": 21,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9751800411522634
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 35255,
+        "size": 22,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9762088477366255
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 4873,
+        "size": 23,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9769804526748972
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 4334,
+        "size": 24,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9774948559670782
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6491,
+        "size": 25,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9780092592592592
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6939,
+        "size": 26,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9785236625514404
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1339,
+        "size": 27,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9790380658436214
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 2911,
+        "size": 28,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9794238683127573
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 3564,
+        "size": 29,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9796810699588477
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6940,
+        "size": 30,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9799382716049383
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 42514,
+        "size": 31,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9800668724279835
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87508,
+        "size": 32,
+        "worst_rival_auc": 0.9560185185185185,
+        "mean_rival_auc": 0.9801954732510288
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.8735408560311284,
+        "cow": 0.9185606060606061,
+        "cup": 0.7941176470588235
+      },
+      "worst_rival_auc": 0.7941176470588235,
+      "mean_rival_auc": 0.8620730363835193,
+      "fold_pool_sizes": [
+        20,
+        14,
+        29,
+        26,
+        23
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 0,
+    "class_name": "car",
+    "noise": 0.86,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 34,
+    "best_single_neuron": {
+      "neuron_id_0": 71758,
+      "neuron_id_1": 71759,
+      "channel_0": 318,
+      "row_0": 13,
+      "column_0": 13,
+      "channel_1": 319,
+      "row_1": 14,
+      "column_1": 14
+    },
+    "neuron_ids_0": [
+      71758,
+      52841,
+      76709,
+      87309,
+      84763,
+      87228,
+      71969,
+      84778,
+      28666,
+      9826,
+      84509,
+      26463,
+      71913,
+      2417,
+      19028,
+      3532,
+      32655,
+      70547,
+      21794,
+      19027,
+      145,
+      146,
+      160,
+      5850,
+      17276,
+      87719,
+      24454,
+      161,
+      18573,
+      27962,
+      61520,
+      71918,
+      87491,
+      71919
+    ],
+    "equal_weight_per_neuron": 0.029411764705882353,
+    "metrics": {
+      "worst_rival_auc": 0.8479938271604939,
+      "mean_rival_auc": 0.9420010288065844,
+      "auc_by_rival": {
+        "cow": 0.9918981481481481,
+        "cup": 0.8479938271604939,
+        "pear": 0.9861111111111112
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.8014705882352939,
+        "cow": 0.545751633986928,
+        "cup": 0.6160130718954249,
+        "pear": 0.6225490196078431
+      },
+      "own_minus_strongest_rival_mean": 0.1789215686274508
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.7222222222222222,
+      "mean_rival_auc": 0.7870370370370371,
+      "auc_by_rival": {
+        "cow": 0.8055555555555556,
+        "cup": 0.7222222222222222,
+        "pear": 0.8333333333333334
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.6666666666666666,
+        "cow": 0.05555555555555555,
+        "cup": 0.2222222222222222,
+        "pear": 0.0
+      },
+      "own_minus_strongest_rival_mean": 0.4444444444444444
+    },
+    "eligible_positive_neurons": 8655,
+    "distinct_positive_activity_patterns": 4019,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 71758,
+        "size": 1,
+        "worst_rival_auc": 0.7222222222222222,
+        "mean_rival_auc": 0.7870370370370371
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 52841,
+        "size": 2,
+        "worst_rival_auc": 0.7916666666666666,
+        "mean_rival_auc": 0.8333333333333334
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 76709,
+        "size": 3,
+        "worst_rival_auc": 0.8159722222222222,
+        "mean_rival_auc": 0.8341049382716049
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87309,
+        "size": 4,
+        "worst_rival_auc": 0.8252314814814815,
+        "mean_rival_auc": 0.8450360082304527
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 36150,
+        "size": 5,
+        "worst_rival_auc": 0.8294753086419753,
+        "mean_rival_auc": 0.8704989711934156
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84763,
+        "size": 6,
+        "worst_rival_auc": 0.8348765432098766,
+        "mean_rival_auc": 0.8598251028806585
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87228,
+        "size": 7,
+        "worst_rival_auc": 0.8391203703703703,
+        "mean_rival_auc": 0.8753858024691358
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 71969,
+        "size": 8,
+        "worst_rival_auc": 0.8402777777777778,
+        "mean_rival_auc": 0.8752572016460906
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84778,
+        "size": 9,
+        "worst_rival_auc": 0.8422067901234568,
+        "mean_rival_auc": 0.8675411522633745
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 28666,
+        "size": 10,
+        "worst_rival_auc": 0.8425925925925926,
+        "mean_rival_auc": 0.8681841563786009
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 9826,
+        "size": 11,
+        "worst_rival_auc": 0.8429783950617284,
+        "mean_rival_auc": 0.8688271604938271
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84509,
+        "size": 12,
+        "worst_rival_auc": 0.8429783950617284,
+        "mean_rival_auc": 0.8881172839506174
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 26463,
+        "size": 13,
+        "worst_rival_auc": 0.8429783950617284,
+        "mean_rival_auc": 0.8972479423868313
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 71913,
+        "size": 14,
+        "worst_rival_auc": 0.8429783950617284,
+        "mean_rival_auc": 0.9054783950617283
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 2417,
+        "size": 15,
+        "worst_rival_auc": 0.8429783950617284,
+        "mean_rival_auc": 0.9121656378600823
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 19028,
+        "size": 16,
+        "worst_rival_auc": 0.8429783950617284,
+        "mean_rival_auc": 0.9180812757201645
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 3532,
+        "size": 17,
+        "worst_rival_auc": 0.8429783950617284,
+        "mean_rival_auc": 0.9219393004115227
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 32655,
+        "size": 18,
+        "worst_rival_auc": 0.8429783950617284,
+        "mean_rival_auc": 0.9257973251028807
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 70547,
+        "size": 19,
+        "worst_rival_auc": 0.8429783950617284,
+        "mean_rival_auc": 0.9283693415637861
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21794,
+        "size": 20,
+        "worst_rival_auc": 0.845679012345679,
+        "mean_rival_auc": 0.9248971193415638
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 19027,
+        "size": 21,
+        "worst_rival_auc": 0.845679012345679,
+        "mean_rival_auc": 0.9287551440329218
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 145,
+        "size": 22,
+        "worst_rival_auc": 0.845679012345679,
+        "mean_rival_auc": 0.9300411522633745
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 146,
+        "size": 23,
+        "worst_rival_auc": 0.845679012345679,
+        "mean_rival_auc": 0.9315843621399177
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 160,
+        "size": 24,
+        "worst_rival_auc": 0.845679012345679,
+        "mean_rival_auc": 0.9328703703703702
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 5850,
+        "size": 25,
+        "worst_rival_auc": 0.845679012345679,
+        "mean_rival_auc": 0.934156378600823
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 17276,
+        "size": 26,
+        "worst_rival_auc": 0.845679012345679,
+        "mean_rival_auc": 0.9354423868312757
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87719,
+        "size": 27,
+        "worst_rival_auc": 0.8479938271604939,
+        "mean_rival_auc": 0.9310699588477366
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 24454,
+        "size": 28,
+        "worst_rival_auc": 0.8479938271604939,
+        "mean_rival_auc": 0.9345421810699589
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 161,
+        "size": 29,
+        "worst_rival_auc": 0.8479938271604939,
+        "mean_rival_auc": 0.9356995884773663
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 18573,
+        "size": 30,
+        "worst_rival_auc": 0.8479938271604939,
+        "mean_rival_auc": 0.9368569958847738
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 27962,
+        "size": 31,
+        "worst_rival_auc": 0.8479938271604939,
+        "mean_rival_auc": 0.9380144032921812
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 61520,
+        "size": 32,
+        "worst_rival_auc": 0.8479938271604939,
+        "mean_rival_auc": 0.9390432098765432
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 71918,
+        "size": 33,
+        "worst_rival_auc": 0.8479938271604939,
+        "mean_rival_auc": 0.9404578189300411
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87491,
+        "size": 34,
+        "worst_rival_auc": 0.8479938271604939,
+        "mean_rival_auc": 0.9414866255144033
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 71919,
+        "size": 35,
+        "worst_rival_auc": 0.8479938271604939,
+        "mean_rival_auc": 0.9420010288065844
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 36150,
+        "size": 34,
+        "worst_rival_auc": 0.8479938271604939,
+        "mean_rival_auc": 0.9420010288065844
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "cow": 0.83984375,
+        "cup": 0.7318007662835249,
+        "pear": 0.8287937743190662
+      },
+      "worst_rival_auc": 0.7318007662835249,
+      "mean_rival_auc": 0.8001460968675304,
+      "fold_pool_sizes": [
+        25,
+        20,
+        27,
+        21,
+        27
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 1,
+    "class_name": "cow",
+    "noise": 0.86,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 22,
+    "best_single_neuron": {
+      "neuron_id_0": 84793,
+      "neuron_id_1": 84794,
+      "channel_0": 376,
+      "row_0": 12,
+      "column_0": 13,
+      "channel_1": 377,
+      "row_1": 13,
+      "column_1": 14
+    },
+    "neuron_ids_0": [
+      84793,
+      110,
+      771,
+      36212,
+      12026,
+      38937,
+      52409,
+      17087,
+      11523,
+      63357,
+      18651,
+      21809,
+      6407,
+      4736,
+      13627,
+      127,
+      20790,
+      53189,
+      12002,
+      48845,
+      13841,
+      29147
+    ],
+    "equal_weight_per_neuron": 0.045454545454545456,
+    "metrics": {
+      "worst_rival_auc": 0.7608024691358025,
+      "mean_rival_auc": 0.8252314814814815,
+      "auc_by_rival": {
+        "car": 0.9259259259259259,
+        "cup": 0.7608024691358025,
+        "pear": 0.7889660493827161
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.6666666666666667,
+        "cow": 0.8775252525252525,
+        "cup": 0.7853535353535354,
+        "pear": 0.7777777777777779
+      },
+      "own_minus_strongest_rival_mean": 0.09217171717171713
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.5694444444444444,
+      "mean_rival_auc": 0.5694444444444444,
+      "auc_by_rival": {
+        "car": 0.5694444444444444,
+        "cup": 0.5694444444444444,
+        "pear": 0.5694444444444444
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.0,
+        "cow": 0.1388888888888889,
+        "cup": 0.0,
+        "pear": 0.0
+      },
+      "own_minus_strongest_rival_mean": 0.1388888888888889
+    },
+    "eligible_positive_neurons": 1797,
+    "distinct_positive_activity_patterns": 392,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 84793,
+        "size": 1,
+        "worst_rival_auc": 0.5694444444444444,
+        "mean_rival_auc": 0.5694444444444444
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 110,
+        "size": 2,
+        "worst_rival_auc": 0.6053240740740741,
+        "mean_rival_auc": 0.6611368312757202
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 771,
+        "size": 3,
+        "worst_rival_auc": 0.6531635802469136,
+        "mean_rival_auc": 0.7049897119341564
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1594,
+        "size": 4,
+        "worst_rival_auc": 0.6890432098765432,
+        "mean_rival_auc": 0.7289094650205762
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 36212,
+        "size": 5,
+        "worst_rival_auc": 0.7129629629629629,
+        "mean_rival_auc": 0.7528292181069958
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 12026,
+        "size": 6,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.768775720164609
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 38937,
+        "size": 7,
+        "worst_rival_auc": 0.7368827160493827,
+        "mean_rival_auc": 0.7767489711934156
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 52409,
+        "size": 8,
+        "worst_rival_auc": 0.7411265432098766,
+        "mean_rival_auc": 0.7831790123456791
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 47608,
+        "size": 9,
+        "worst_rival_auc": 0.7426697530864198,
+        "mean_rival_auc": 0.7758487654320988
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 17087,
+        "size": 10,
+        "worst_rival_auc": 0.7442129629629629,
+        "mean_rival_auc": 0.7806069958847736
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 11523,
+        "size": 11,
+        "worst_rival_auc": 0.7449845679012346,
+        "mean_rival_auc": 0.7957818930041153
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 63357,
+        "size": 12,
+        "worst_rival_auc": 0.7457561728395061,
+        "mean_rival_auc": 0.7962962962962963
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 18651,
+        "size": 13,
+        "worst_rival_auc": 0.7465277777777778,
+        "mean_rival_auc": 0.7979681069958847
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21809,
+        "size": 14,
+        "worst_rival_auc": 0.753858024691358,
+        "mean_rival_auc": 0.800025720164609
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6407,
+        "size": 15,
+        "worst_rival_auc": 0.753858024691358,
+        "mean_rival_auc": 0.8058127572016461
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 4736,
+        "size": 16,
+        "worst_rival_auc": 0.753858024691358,
+        "mean_rival_auc": 0.8100565843621399
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 13627,
+        "size": 17,
+        "worst_rival_auc": 0.753858024691358,
+        "mean_rival_auc": 0.8137860082304527
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 127,
+        "size": 18,
+        "worst_rival_auc": 0.753858024691358,
+        "mean_rival_auc": 0.816358024691358
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 20790,
+        "size": 19,
+        "worst_rival_auc": 0.753858024691358,
+        "mean_rival_auc": 0.8173868312757202
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 53189,
+        "size": 20,
+        "worst_rival_auc": 0.753858024691358,
+        "mean_rival_auc": 0.8184156378600823
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 12002,
+        "size": 21,
+        "worst_rival_auc": 0.753858024691358,
+        "mean_rival_auc": 0.8189300411522634
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 29147,
+        "size": 22,
+        "worst_rival_auc": 0.753858024691358,
+        "mean_rival_auc": 0.8194444444444443
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 48845,
+        "size": 23,
+        "worst_rival_auc": 0.753858024691358,
+        "mean_rival_auc": 0.8199588477366255
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 47608,
+        "size": 22,
+        "worst_rival_auc": 0.7581018518518519,
+        "mean_rival_auc": 0.8270318930041153
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 1594,
+        "size": 21,
+        "worst_rival_auc": 0.7581018518518519,
+        "mean_rival_auc": 0.8270318930041153
+      },
+      {
+        "action": "conditional_swap",
+        "removed_neuron_id_0": 29147,
+        "neuron_id_0": 13841,
+        "size": 21,
+        "worst_rival_auc": 0.7608024691358025,
+        "mean_rival_auc": 0.8248456790123457
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 29147,
+        "size": 22,
+        "worst_rival_auc": 0.7608024691358025,
+        "mean_rival_auc": 0.8252314814814815
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.703125,
+        "cup": 0.40625,
+        "pear": 0.5776515151515151
+      },
+      "worst_rival_auc": 0.40625,
+      "mean_rival_auc": 0.5623421717171717,
+      "fold_pool_sizes": [
+        11,
+        11,
+        26,
+        25,
+        18
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 2,
+    "class_name": "cup",
+    "noise": 0.86,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 3,
+    "best_single_neuron": {
+      "neuron_id_0": 16876,
+      "neuron_id_1": 16877,
+      "channel_0": 75,
+      "row_0": 0,
+      "column_0": 1,
+      "channel_1": 76,
+      "row_1": 1,
+      "column_1": 2
+    },
+    "neuron_ids_0": [
+      16876,
+      6756,
+      36000
+    ],
+    "equal_weight_per_neuron": 0.3333333333333333,
+    "metrics": {
+      "worst_rival_auc": 1.0,
+      "mean_rival_auc": 1.0,
+      "auc_by_rival": {
+        "car": 1.0,
+        "cow": 1.0,
+        "pear": 1.0
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.06481481481481481,
+        "cow": 0.14814814814814814,
+        "cup": 0.8888888888888888,
+        "pear": 0.046296296296296294
+      },
+      "own_minus_strongest_rival_mean": 0.7407407407407407
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.9166666666666666,
+      "mean_rival_auc": 0.9351851851851851,
+      "auc_by_rival": {
+        "car": 0.9583333333333334,
+        "cow": 0.9166666666666666,
+        "pear": 0.9305555555555556
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.08333333333333333,
+        "cow": 0.16666666666666666,
+        "cup": 1.0,
+        "pear": 0.1388888888888889
+      },
+      "own_minus_strongest_rival_mean": 0.8333333333333334
+    },
+    "eligible_positive_neurons": 12915,
+    "distinct_positive_activity_patterns": 6179,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 16876,
+        "size": 1,
+        "worst_rival_auc": 0.9166666666666666,
+        "mean_rival_auc": 0.9351851851851851
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6756,
+        "size": 2,
+        "worst_rival_auc": 0.9938271604938271,
+        "mean_rival_auc": 0.9963991769547326
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 36000,
+        "size": 3,
+        "worst_rival_auc": 1.0,
+        "mean_rival_auc": 1.0
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.9616858237547893,
+        "cow": 0.99609375,
+        "pear": 0.9431372549019608
+      },
+      "worst_rival_auc": 0.9431372549019608,
+      "mean_rival_auc": 0.9669722762189167,
+      "fold_pool_sizes": [
+        4,
+        4,
+        3,
+        4,
+        2
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 3,
+    "class_name": "pear",
+    "noise": 0.86,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 20,
+    "best_single_neuron": {
+      "neuron_id_0": 1087,
+      "neuron_id_1": 1088,
+      "channel_0": 4,
+      "row_0": 12,
+      "column_0": 7,
+      "channel_1": 5,
+      "row_1": 13,
+      "column_1": 8
+    },
+    "neuron_ids_0": [
+      1087,
+      55349,
+      62050,
+      87523,
+      85264,
+      52856,
+      87524,
+      84790,
+      11920,
+      87508,
+      72640,
+      49452,
+      82504,
+      1028,
+      55340,
+      10757,
+      61608,
+      46347,
+      11915,
+      162
+    ],
+    "equal_weight_per_neuron": 0.05,
+    "metrics": {
+      "worst_rival_auc": 0.9344135802469136,
+      "mean_rival_auc": 0.9742798353909464,
+      "auc_by_rival": {
+        "car": 0.9884259259259259,
+        "cow": 1.0,
+        "cup": 0.9344135802469136
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.2555555555555555,
+        "cow": 0.2416666666666667,
+        "cup": 0.29583333333333334,
+        "pear": 0.5680555555555555
+      },
+      "own_minus_strongest_rival_mean": 0.2722222222222222
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.7083333333333334,
+      "mean_rival_auc": 0.7361111111111112,
+      "auc_by_rival": {
+        "car": 0.75,
+        "cow": 0.75,
+        "cup": 0.7083333333333334
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.0,
+        "cow": 0.0,
+        "cup": 0.08333333333333333,
+        "pear": 0.5
+      },
+      "own_minus_strongest_rival_mean": 0.4166666666666667
+    },
+    "eligible_positive_neurons": 16377,
+    "distinct_positive_activity_patterns": 8169,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 1087,
+        "size": 1,
+        "worst_rival_auc": 0.7083333333333334,
+        "mean_rival_auc": 0.7361111111111112
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55349,
+        "size": 2,
+        "worst_rival_auc": 0.8132716049382716,
+        "mean_rival_auc": 0.8505658436213993
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 62050,
+        "size": 3,
+        "worst_rival_auc": 0.8568672839506173,
+        "mean_rival_auc": 0.8969907407407408
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55344,
+        "size": 4,
+        "worst_rival_auc": 0.8877314814814815,
+        "mean_rival_auc": 0.9107510288065844
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87523,
+        "size": 5,
+        "worst_rival_auc": 0.9020061728395061,
+        "mean_rival_auc": 0.9153806584362139
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 85264,
+        "size": 6,
+        "worst_rival_auc": 0.9108796296296297,
+        "mean_rival_auc": 0.9221965020576132
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 52856,
+        "size": 7,
+        "worst_rival_auc": 0.9197530864197531,
+        "mean_rival_auc": 0.9423868312757202
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87524,
+        "size": 8,
+        "worst_rival_auc": 0.9236111111111112,
+        "mean_rival_auc": 0.9395576131687243
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84790,
+        "size": 9,
+        "worst_rival_auc": 0.9251543209876543,
+        "mean_rival_auc": 0.9489454732510287
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 11920,
+        "size": 10,
+        "worst_rival_auc": 0.9266975308641975,
+        "mean_rival_auc": 0.950488683127572
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87508,
+        "size": 11,
+        "worst_rival_auc": 0.9274691358024691,
+        "mean_rival_auc": 0.9479166666666666
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 72640,
+        "size": 12,
+        "worst_rival_auc": 0.9274691358024691,
+        "mean_rival_auc": 0.9571759259259259
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 49452,
+        "size": 13,
+        "worst_rival_auc": 0.9274691358024691,
+        "mean_rival_auc": 0.9628343621399177
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 76014,
+        "size": 14,
+        "worst_rival_auc": 0.9274691358024691,
+        "mean_rival_auc": 0.9672067901234568
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 52844,
+        "size": 15,
+        "worst_rival_auc": 0.9274691358024691,
+        "mean_rival_auc": 0.9696502057613169
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 82504,
+        "size": 16,
+        "worst_rival_auc": 0.9274691358024691,
+        "mean_rival_auc": 0.9711934156378601
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1028,
+        "size": 17,
+        "worst_rival_auc": 0.9274691358024691,
+        "mean_rival_auc": 0.9722222222222222
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55340,
+        "size": 18,
+        "worst_rival_auc": 0.9274691358024691,
+        "mean_rival_auc": 0.9728652263374485
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 10757,
+        "size": 19,
+        "worst_rival_auc": 0.9290123456790124,
+        "mean_rival_auc": 0.9733796296296297
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 61608,
+        "size": 20,
+        "worst_rival_auc": 0.9293981481481481,
+        "mean_rival_auc": 0.9735082304526749
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 55344,
+        "size": 19,
+        "worst_rival_auc": 0.9328703703703703,
+        "mean_rival_auc": 0.9737654320987654
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 52844,
+        "size": 18,
+        "worst_rival_auc": 0.9328703703703703,
+        "mean_rival_auc": 0.9737654320987654
+      },
+      {
+        "action": "conditional_swap",
+        "removed_neuron_id_0": 76014,
+        "neuron_id_0": 46347,
+        "size": 18,
+        "worst_rival_auc": 0.9340277777777778,
+        "mean_rival_auc": 0.9736368312757202
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 11915,
+        "size": 19,
+        "worst_rival_auc": 0.9344135802469136,
+        "mean_rival_auc": 0.9737654320987654
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 162,
+        "size": 20,
+        "worst_rival_auc": 0.9344135802469136,
+        "mean_rival_auc": 0.9742798353909464
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.9027237354085603,
+        "cow": 0.9337121212121212,
+        "cup": 0.7862745098039216
+      },
+      "worst_rival_auc": 0.7862745098039216,
+      "mean_rival_auc": 0.8742367888082011,
+      "fold_pool_sizes": [
+        27,
+        17,
+        13,
+        20,
+        16
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 0,
+    "class_name": "car",
+    "noise": 0.92,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 23,
+    "best_single_neuron": {
+      "neuron_id_0": 21778,
+      "neuron_id_1": 21779,
+      "channel_0": 96,
+      "row_0": 11,
+      "column_0": 13,
+      "channel_1": 97,
+      "row_1": 12,
+      "column_1": 14
+    },
+    "neuron_ids_0": [
+      21778,
+      6930,
+      80056,
+      21764,
+      70099,
+      76709,
+      59085,
+      21794,
+      40991,
+      21724,
+      12506,
+      30941,
+      63354,
+      3111,
+      5299,
+      7502,
+      50524,
+      65825,
+      81131,
+      504,
+      906,
+      907,
+      908
+    ],
+    "equal_weight_per_neuron": 0.043478260869565216,
+    "metrics": {
+      "worst_rival_auc": 0.7839506172839507,
+      "mean_rival_auc": 0.8595679012345679,
+      "auc_by_rival": {
+        "cow": 0.9456018518518519,
+        "cup": 0.7839506172839507,
+        "pear": 0.8491512345679012
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.8309178743961353,
+        "cow": 0.6545893719806763,
+        "cup": 0.6751207729468598,
+        "pear": 0.7379227053140098
+      },
+      "own_minus_strongest_rival_mean": 0.09299516908212546
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.6388888888888888,
+      "mean_rival_auc": 0.6805555555555555,
+      "auc_by_rival": {
+        "cow": 0.6666666666666666,
+        "cup": 0.6388888888888888,
+        "pear": 0.7361111111111112
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.4722222222222222,
+        "cow": 0.1388888888888889,
+        "cup": 0.19444444444444445,
+        "pear": 0.0
+      },
+      "own_minus_strongest_rival_mean": 0.2777777777777778
+    },
+    "eligible_positive_neurons": 6820,
+    "distinct_positive_activity_patterns": 3258,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 21778,
+        "size": 1,
+        "worst_rival_auc": 0.6388888888888888,
+        "mean_rival_auc": 0.6805555555555555
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6930,
+        "size": 2,
+        "worst_rival_auc": 0.7326388888888888,
+        "mean_rival_auc": 0.7457561728395062
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 80056,
+        "size": 3,
+        "worst_rival_auc": 0.7546296296296297,
+        "mean_rival_auc": 0.7799639917695473
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21764,
+        "size": 4,
+        "worst_rival_auc": 0.7662037037037037,
+        "mean_rival_auc": 0.7915380658436214
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 70099,
+        "size": 5,
+        "worst_rival_auc": 0.779320987654321,
+        "mean_rival_auc": 0.8090277777777777
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 76709,
+        "size": 6,
+        "worst_rival_auc": 0.783179012345679,
+        "mean_rival_auc": 0.811085390946502
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 59085,
+        "size": 7,
+        "worst_rival_auc": 0.7835648148148148,
+        "mean_rival_auc": 0.8117283950617283
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21794,
+        "size": 8,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8104423868312757
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 40991,
+        "size": 9,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8191872427983539
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21724,
+        "size": 10,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8253600823045267
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 12506,
+        "size": 11,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8297325102880658
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 30941,
+        "size": 12,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8341049382716049
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 63354,
+        "size": 13,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.838477366255144
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 3111,
+        "size": 14,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8406635802469137
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 5299,
+        "size": 15,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8428497942386831
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 7502,
+        "size": 16,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8450360082304527
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 50524,
+        "size": 17,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8472222222222222
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 65825,
+        "size": 18,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8494084362139916
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 81131,
+        "size": 19,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8515946502057613
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 504,
+        "size": 20,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.852366255144033
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 906,
+        "size": 21,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8540380658436214
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 907,
+        "size": 22,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8573816872427984
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 908,
+        "size": 23,
+        "worst_rival_auc": 0.7839506172839507,
+        "mean_rival_auc": 0.8595679012345679
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "cow": 0.75,
+        "cup": 0.6609195402298851,
+        "pear": 0.6789883268482491
+      },
+      "worst_rival_auc": 0.6609195402298851,
+      "mean_rival_auc": 0.6966359556927113,
+      "fold_pool_sizes": [
+        34,
+        19,
+        27,
+        29,
+        22
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 1,
+    "class_name": "cow",
+    "noise": 0.92,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 30,
+    "best_single_neuron": {
+      "neuron_id_0": 80025,
+      "neuron_id_1": 80026,
+      "channel_0": 355,
+      "row_0": 10,
+      "column_0": 0,
+      "channel_1": 356,
+      "row_1": 11,
+      "column_1": 1
+    },
+    "neuron_ids_0": [
+      80025,
+      84793,
+      40606,
+      51890,
+      12569,
+      28651,
+      6876,
+      52953,
+      11934,
+      38129,
+      58883,
+      21711,
+      63338,
+      1779,
+      37652,
+      68004,
+      7928,
+      89402,
+      38298,
+      73843,
+      75034,
+      32662,
+      34926,
+      10248,
+      515,
+      29790,
+      52220,
+      9591,
+      23716,
+      29805
+    ],
+    "equal_weight_per_neuron": 0.03333333333333333,
+    "metrics": {
+      "worst_rival_auc": 0.7256944444444444,
+      "mean_rival_auc": 0.7793209876543209,
+      "auc_by_rival": {
+        "car": 0.8796296296296297,
+        "cup": 0.7256944444444444,
+        "pear": 0.7326388888888888
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.7490740740740741,
+        "cow": 0.8703703703703705,
+        "cup": 0.774074074074074,
+        "pear": 0.8037037037037038
+      },
+      "own_minus_strongest_rival_mean": 0.06666666666666665
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.5694444444444444,
+      "mean_rival_auc": 0.5925925925925926,
+      "auc_by_rival": {
+        "car": 0.6388888888888888,
+        "cup": 0.5694444444444444,
+        "pear": 0.5694444444444444
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.6944444444444444,
+        "cow": 0.9722222222222222,
+        "cup": 0.8333333333333334,
+        "pear": 0.8333333333333334
+      },
+      "own_minus_strongest_rival_mean": 0.13888888888888884
+    },
+    "eligible_positive_neurons": 1972,
+    "distinct_positive_activity_patterns": 693,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 80025,
+        "size": 1,
+        "worst_rival_auc": 0.5694444444444444,
+        "mean_rival_auc": 0.5925925925925926
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 84793,
+        "size": 2,
+        "worst_rival_auc": 0.6157407407407407,
+        "mean_rival_auc": 0.6363168724279835
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 40606,
+        "size": 3,
+        "worst_rival_auc": 0.6396604938271605,
+        "mean_rival_auc": 0.6532921810699589
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 81779,
+        "size": 4,
+        "worst_rival_auc": 0.6616512345679012,
+        "mean_rival_auc": 0.6782407407407408
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 51890,
+        "size": 5,
+        "worst_rival_auc": 0.6851851851851852,
+        "mean_rival_auc": 0.7303240740740741
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 12569,
+        "size": 6,
+        "worst_rival_auc": 0.6929012345679012,
+        "mean_rival_auc": 0.7295524691358025
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 28651,
+        "size": 7,
+        "worst_rival_auc": 0.6998456790123457,
+        "mean_rival_auc": 0.7291666666666666
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6876,
+        "size": 8,
+        "worst_rival_auc": 0.7033179012345679,
+        "mean_rival_auc": 0.7409979423868313
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 52953,
+        "size": 9,
+        "worst_rival_auc": 0.71875,
+        "mean_rival_auc": 0.7546296296296297
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 11934,
+        "size": 10,
+        "worst_rival_auc": 0.720679012345679,
+        "mean_rival_auc": 0.7595164609053496
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 38129,
+        "size": 11,
+        "worst_rival_auc": 0.7210648148148148,
+        "mean_rival_auc": 0.7680041152263374
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 80026,
+        "size": 12,
+        "worst_rival_auc": 0.7218364197530864,
+        "mean_rival_auc": 0.768775720164609
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 58883,
+        "size": 13,
+        "worst_rival_auc": 0.722608024691358,
+        "mean_rival_auc": 0.7690329218106996
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 21711,
+        "size": 14,
+        "worst_rival_auc": 0.7229938271604939,
+        "mean_rival_auc": 0.7728909465020576
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 63338,
+        "size": 15,
+        "worst_rival_auc": 0.7233796296296297,
+        "mean_rival_auc": 0.7736625514403292
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1779,
+        "size": 16,
+        "worst_rival_auc": 0.7237654320987654,
+        "mean_rival_auc": 0.7741769547325102
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 37652,
+        "size": 17,
+        "worst_rival_auc": 0.7241512345679012,
+        "mean_rival_auc": 0.7744341563786009
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 68004,
+        "size": 18,
+        "worst_rival_auc": 0.7245370370370371,
+        "mean_rival_auc": 0.7746913580246914
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 7928,
+        "size": 19,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7748199588477367
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 89402,
+        "size": 20,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7762345679012346
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 38298,
+        "size": 21,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7773919753086419
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 73843,
+        "size": 22,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7780349794238682
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 75034,
+        "size": 23,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7786779835390947
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 32662,
+        "size": 24,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7791923868312757
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 34926,
+        "size": 25,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7797067901234568
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 10232,
+        "size": 26,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7800925925925926
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 10248,
+        "size": 27,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7804783950617283
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 515,
+        "size": 28,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.780735596707819
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 3007,
+        "size": 29,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7809927983539096
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 20791,
+        "size": 30,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.78125
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 29790,
+        "size": 31,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7815072016460904
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 52220,
+        "size": 32,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.781764403292181
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 9591,
+        "size": 33,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7818930041152264
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 9592,
+        "size": 34,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7820216049382717
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 12020,
+        "size": 35,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7821502057613169
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 17193,
+        "size": 36,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7822788065843622
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 23716,
+        "size": 37,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7824074074074074
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 29805,
+        "size": 38,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7825360082304527
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 32701,
+        "size": 39,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7826646090534979
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 80026,
+        "size": 38,
+        "worst_rival_auc": 0.7249228395061729,
+        "mean_rival_auc": 0.7826646090534979
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 81779,
+        "size": 37,
+        "worst_rival_auc": 0.7256944444444444,
+        "mean_rival_auc": 0.7793209876543209
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 32701,
+        "size": 36,
+        "worst_rival_auc": 0.7256944444444444,
+        "mean_rival_auc": 0.7793209876543209
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 17193,
+        "size": 35,
+        "worst_rival_auc": 0.7256944444444444,
+        "mean_rival_auc": 0.7793209876543209
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 12020,
+        "size": 34,
+        "worst_rival_auc": 0.7256944444444444,
+        "mean_rival_auc": 0.7793209876543209
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 9592,
+        "size": 33,
+        "worst_rival_auc": 0.7256944444444444,
+        "mean_rival_auc": 0.7793209876543209
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 20791,
+        "size": 32,
+        "worst_rival_auc": 0.7256944444444444,
+        "mean_rival_auc": 0.7793209876543209
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 3007,
+        "size": 31,
+        "worst_rival_auc": 0.7256944444444444,
+        "mean_rival_auc": 0.7793209876543209
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 10232,
+        "size": 30,
+        "worst_rival_auc": 0.7256944444444444,
+        "mean_rival_auc": 0.7793209876543209
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.650390625,
+        "cup": 0.291015625,
+        "pear": 0.42803030303030304
+      },
+      "worst_rival_auc": 0.291015625,
+      "mean_rival_auc": 0.456478851010101,
+      "fold_pool_sizes": [
+        20,
+        19,
+        43,
+        29,
+        22
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 2,
+    "class_name": "cup",
+    "noise": 0.92,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 7,
+    "best_single_neuron": {
+      "neuron_id_0": 24768,
+      "neuron_id_1": 24769,
+      "channel_0": 110,
+      "row_0": 1,
+      "column_0": 3,
+      "channel_1": 111,
+      "row_1": 2,
+      "column_1": 4
+    },
+    "neuron_ids_0": [
+      24768,
+      16886,
+      34905,
+      24792,
+      2949,
+      23988,
+      72781
+    ],
+    "equal_weight_per_neuron": 0.14285714285714285,
+    "metrics": {
+      "worst_rival_auc": 1.0,
+      "mean_rival_auc": 1.0,
+      "auc_by_rival": {
+        "car": 1.0,
+        "cow": 1.0,
+        "pear": 1.0
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.13492063492063494,
+        "cow": 0.2579365079365079,
+        "cup": 0.8888888888888888,
+        "pear": 0.24999999999999994
+      },
+      "own_minus_strongest_rival_mean": 0.6309523809523809
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.9027777777777778,
+      "mean_rival_auc": 0.9398148148148149,
+      "auc_by_rival": {
+        "car": 0.9583333333333334,
+        "cow": 0.9027777777777778,
+        "pear": 0.9583333333333334
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.0,
+        "cow": 0.1111111111111111,
+        "cup": 0.9166666666666666,
+        "pear": 0.0
+      },
+      "own_minus_strongest_rival_mean": 0.8055555555555556
+    },
+    "eligible_positive_neurons": 19604,
+    "distinct_positive_activity_patterns": 9172,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 24768,
+        "size": 1,
+        "worst_rival_auc": 0.9027777777777778,
+        "mean_rival_auc": 0.9398148148148149
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 16886,
+        "size": 2,
+        "worst_rival_auc": 0.9791666666666666,
+        "mean_rival_auc": 0.9845679012345679
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 34905,
+        "size": 3,
+        "worst_rival_auc": 0.9907407407407407,
+        "mean_rival_auc": 0.9945987654320988
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 24792,
+        "size": 4,
+        "worst_rival_auc": 0.9930555555555556,
+        "mean_rival_auc": 0.9976851851851851
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 468,
+        "size": 5,
+        "worst_rival_auc": 0.9976851851851852,
+        "mean_rival_auc": 0.9992283950617283
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 2949,
+        "size": 6,
+        "worst_rival_auc": 0.9988425925925926,
+        "mean_rival_auc": 0.9992283950617283
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 23988,
+        "size": 7,
+        "worst_rival_auc": 0.9992283950617284,
+        "mean_rival_auc": 0.999485596707819
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 72781,
+        "size": 8,
+        "worst_rival_auc": 1.0,
+        "mean_rival_auc": 1.0
+      },
+      {
+        "action": "remove_redundant",
+        "neuron_id_0": 468,
+        "size": 7,
+        "worst_rival_auc": 1.0,
+        "mean_rival_auc": 1.0
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.9444444444444444,
+        "cow": 0.970703125,
+        "pear": 0.9019607843137255
+      },
+      "worst_rival_auc": 0.9019607843137255,
+      "mean_rival_auc": 0.93903611791939,
+      "fold_pool_sizes": [
+        4,
+        6,
+        7,
+        5,
+        3
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  },
+  {
+    "class_id": 3,
+    "class_name": "pear",
+    "noise": 0.92,
+    "n_images": 144,
+    "n_own_images": 36,
+    "neuron_count": 26,
+    "best_single_neuron": {
+      "neuron_id_0": 7373,
+      "neuron_id_1": 7374,
+      "channel_0": 32,
+      "row_0": 11,
+      "column_0": 8,
+      "channel_1": 33,
+      "row_1": 12,
+      "column_1": 9
+    },
+    "neuron_ids_0": [
+      7373,
+      1087,
+      87523,
+      87524,
+      55345,
+      23824,
+      10757,
+      72142,
+      62050,
+      1346,
+      87508,
+      55344,
+      62052,
+      13921,
+      1091,
+      87304,
+      7383,
+      24247,
+      62049,
+      49451,
+      6954,
+      72557,
+      87454,
+      20411,
+      51910,
+      51911
+    ],
+    "equal_weight_per_neuron": 0.038461538461538464,
+    "metrics": {
+      "worst_rival_auc": 0.8653549382716049,
+      "mean_rival_auc": 0.9520318930041153,
+      "auc_by_rival": {
+        "car": 0.9907407407407407,
+        "cow": 1.0,
+        "cup": 0.8653549382716049
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.31196581196581197,
+        "cow": 0.25641025641025644,
+        "cup": 0.40491452991452986,
+        "pear": 0.6410256410256411
+      },
+      "own_minus_strongest_rival_mean": 0.23611111111111122
+    },
+    "best_single_metrics": {
+      "worst_rival_auc": 0.7083333333333334,
+      "mean_rival_auc": 0.7407407407407408,
+      "auc_by_rival": {
+        "car": 0.8055555555555556,
+        "cow": 0.7083333333333334,
+        "cup": 0.7083333333333334
+      },
+      "mean_fraction_by_image_class": {
+        "car": 0.3333333333333333,
+        "cow": 0.5277777777777778,
+        "cup": 0.5277777777777778,
+        "pear": 0.9444444444444444
+      },
+      "own_minus_strongest_rival_mean": 0.41666666666666663
+    },
+    "eligible_positive_neurons": 27504,
+    "distinct_positive_activity_patterns": 13943,
+    "no_improving_single_addition_in_entire_positive_layer": true,
+    "size_cap_reached": false,
+    "search_trace": [
+      {
+        "action": "best_single_neuron",
+        "neuron_id_0": 7373,
+        "size": 1,
+        "worst_rival_auc": 0.7083333333333334,
+        "mean_rival_auc": 0.7407407407407408
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1087,
+        "size": 2,
+        "worst_rival_auc": 0.7569444444444444,
+        "mean_rival_auc": 0.804783950617284
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87523,
+        "size": 3,
+        "worst_rival_auc": 0.7878086419753086,
+        "mean_rival_auc": 0.838991769547325
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87524,
+        "size": 4,
+        "worst_rival_auc": 0.8059413580246914,
+        "mean_rival_auc": 0.8549382716049383
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55345,
+        "size": 5,
+        "worst_rival_auc": 0.8225308641975309,
+        "mean_rival_auc": 0.8526234567901234
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 23824,
+        "size": 6,
+        "worst_rival_auc": 0.8341049382716049,
+        "mean_rival_auc": 0.8796296296296297
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 10757,
+        "size": 7,
+        "worst_rival_auc": 0.8414351851851852,
+        "mean_rival_auc": 0.8840020576131687
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 72142,
+        "size": 8,
+        "worst_rival_auc": 0.8460648148148148,
+        "mean_rival_auc": 0.8966049382716049
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 62050,
+        "size": 9,
+        "worst_rival_auc": 0.8506944444444444,
+        "mean_rival_auc": 0.9223251028806585
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1346,
+        "size": 10,
+        "worst_rival_auc": 0.8541666666666666,
+        "mean_rival_auc": 0.9238683127572016
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87508,
+        "size": 11,
+        "worst_rival_auc": 0.8572530864197531,
+        "mean_rival_auc": 0.9251543209876543
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 55344,
+        "size": 12,
+        "worst_rival_auc": 0.8607253086419753,
+        "mean_rival_auc": 0.9220679012345677
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 62052,
+        "size": 13,
+        "worst_rival_auc": 0.8622685185185185,
+        "mean_rival_auc": 0.933641975308642
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 13921,
+        "size": 14,
+        "worst_rival_auc": 0.8626543209876543,
+        "mean_rival_auc": 0.9340277777777777
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 1091,
+        "size": 15,
+        "worst_rival_auc": 0.8630401234567902,
+        "mean_rival_auc": 0.9344135802469135
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87304,
+        "size": 16,
+        "worst_rival_auc": 0.8634259259259259,
+        "mean_rival_auc": 0.9346707818930041
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 7383,
+        "size": 17,
+        "worst_rival_auc": 0.8634259259259259,
+        "mean_rival_auc": 0.9411008230452675
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 24247,
+        "size": 18,
+        "worst_rival_auc": 0.8645833333333334,
+        "mean_rival_auc": 0.938914609053498
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 62049,
+        "size": 19,
+        "worst_rival_auc": 0.8653549382716049,
+        "mean_rival_auc": 0.9417438271604938
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 49451,
+        "size": 20,
+        "worst_rival_auc": 0.8653549382716049,
+        "mean_rival_auc": 0.9440586419753086
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 6954,
+        "size": 21,
+        "worst_rival_auc": 0.8653549382716049,
+        "mean_rival_auc": 0.9458590534979424
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 72557,
+        "size": 22,
+        "worst_rival_auc": 0.8653549382716049,
+        "mean_rival_auc": 0.9476594650205761
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 87454,
+        "size": 23,
+        "worst_rival_auc": 0.8653549382716049,
+        "mean_rival_auc": 0.949974279835391
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 20411,
+        "size": 24,
+        "worst_rival_auc": 0.8653549382716049,
+        "mean_rival_auc": 0.9507458847736626
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 51910,
+        "size": 25,
+        "worst_rival_auc": 0.8653549382716049,
+        "mean_rival_auc": 0.9515174897119341
+      },
+      {
+        "action": "conditional_add",
+        "neuron_id_0": 51911,
+        "size": 26,
+        "worst_rival_auc": 0.8653549382716049,
+        "mean_rival_auc": 0.9520318930041153
+      }
+    ],
+    "held_object_diagnostic": {
+      "folds": 5,
+      "weighted_within_fold_pair_auc_by_rival": {
+        "car": 0.9241245136186771,
+        "cow": 0.9318181818181818,
+        "cup": 0.6980392156862745
+      },
+      "worst_rival_auc": 0.6980392156862745,
+      "mean_rival_auc": 0.8513273037077113,
+      "fold_pool_sizes": [
+        21,
+        20,
+        16,
+        17,
+        26
+      ],
+      "selection_recomputed_in_every_fold": true,
+      "interpretation": "Held objects for pool selection only; the frozen SNN previously saw other views of these objects."
+    }
+  }
+]

@@ -1,0 +1,142 @@
+{
+  "status": "verified",
+  "recorded_at_utc": "2026-11-20T15:36:00.946822+00:00",
+  "issue": "A Softmax-trained score was evaluated using the largest population spike-count option, a different choice law.",
+  "optimization": "Positive, zero-bias sparse weights optimized with human-target Softmax cross-entropy plus L2; not trained through the Poisson argmax or Wang dynamics.",
+  "count_noise": "Independent afferents average away Poisson variability; pool-mean variance is exactly the single-afferent variance divided by M on the same finite clock.",
+  "calibration": "High Pearson correlation does not guarantee accurate probability scale or psychometric accuracy. Even the original Softmax underestimates some human low-noise accuracies.",
+  "data_integrity": "Expected Poisson per-neuron counts equal original trained scores; human target arrays identical. Thus the readout mismatch is present without any change to the selected neurons or mean input.",
+  "selected_mode_remains": "poisson_only",
+  "input_parameters_changed": false,
+  "training_code": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\noise_group_competition_20261120_01\\compare_group_readouts.py",
+    "sha256": "05e16ebbc83d385bc99963a27eb4df801cad0ccb23ffa86c93bb72ba71990f6c"
+  },
+  "comparison_code": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\poisson_input_comparison_20261120_01\\compare_inputs.py",
+    "sha256": "d7f67f5fb04c58bd4e3d028c104168fa88bdb6f9bae66fb5da47dbfc4b4d4864"
+  },
+  "sources_sha256": {
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\poisson_input_comparison_20261120_01\\3class\\mu0_1_statistics.npz": "f5943f1b7e7da3d751e1af7bfae6af2200ed2848ba3ca86c3d65dfe1f160fa9c",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\poisson_input_comparison_20261120_01\\4class\\mu0_1_statistics.npz": "f03679b7b293c8316573b1b4dc9c54da110c0376b78e04b8dd35f8e6fea1a0a1"
+  },
+  "variance_checks": [
+    {
+      "task": "3class",
+      "afferents_per_option": 360,
+      "exact_count_variance_reduction": 360,
+      "relative_standard_deviation_reduction": 18.973665961010276,
+      "deterministic_leader_retention": 0.9644605848524306
+    },
+    {
+      "task": "4class",
+      "afferents_per_option": 480,
+      "exact_count_variance_reduction": 480,
+      "relative_standard_deviation_reduction": 21.908902300206645,
+      "deterministic_leader_retention": 0.9929339938693577
+    }
+  ],
+  "metrics": [
+    {
+      "task": "3class",
+      "readout": "trained_softmax",
+      "images": 540,
+      "population_size": 360,
+      "human_correct_percent": 58.00682261208577,
+      "predicted_correct_percent": 54.23350334230974,
+      "signed_global_accuracy_error_pp": -3.773319269776032,
+      "class_noise_accuracy_MAE_pp": 4.711453005662145,
+      "probability_Pearson_r": 0.9253732610979233,
+      "multiclass_Brier": 0.025927980936387224
+    },
+    {
+      "task": "3class",
+      "readout": "poisson_population_softmax",
+      "images": 540,
+      "population_size": 360,
+      "human_correct_percent": 58.00682261208577,
+      "predicted_correct_percent": 54.156221743138,
+      "signed_global_accuracy_error_pp": -3.8506008689477733,
+      "class_noise_accuracy_MAE_pp": 4.772009608431998,
+      "probability_Pearson_r": 0.9253478402066677,
+      "multiclass_Brier": 0.02605141585765932
+    },
+    {
+      "task": "3class",
+      "readout": "poisson_population_leader",
+      "images": 540,
+      "population_size": 360,
+      "human_correct_percent": 58.00682261208577,
+      "predicted_correct_percent": 83.98001211660879,
+      "signed_global_accuracy_error_pp": 25.97318950452302,
+      "class_noise_accuracy_MAE_pp": 25.973189504523024,
+      "probability_Pearson_r": 0.8271322771063173,
+      "multiclass_Brier": 0.25413110577307374
+    },
+    {
+      "task": "3class",
+      "readout": "deterministic_largest_score",
+      "images": 540,
+      "population_size": 360,
+      "human_correct_percent": 58.00682261208577,
+      "predicted_correct_percent": 84.81481481481481,
+      "signed_global_accuracy_error_pp": 26.807992202729036,
+      "class_noise_accuracy_MAE_pp": 26.807992202729043,
+      "probability_Pearson_r": 0.799812434233184,
+      "multiclass_Brier": 0.30204057658766803
+    },
+    {
+      "task": "4class",
+      "readout": "trained_softmax",
+      "images": 720,
+      "population_size": 480,
+      "human_correct_percent": 83.88535575048734,
+      "predicted_correct_percent": 74.64061324433028,
+      "signed_global_accuracy_error_pp": -9.244742506157056,
+      "class_noise_accuracy_MAE_pp": 9.71478570536041,
+      "probability_Pearson_r": 0.9542858703515178,
+      "multiclass_Brier": 0.052266859959812624
+    },
+    {
+      "task": "4class",
+      "readout": "poisson_population_softmax",
+      "images": 720,
+      "population_size": 480,
+      "human_correct_percent": 83.88535575048734,
+      "predicted_correct_percent": 74.56024006365189,
+      "signed_global_accuracy_error_pp": -9.325115686835439,
+      "class_noise_accuracy_MAE_pp": 9.775531911860979,
+      "probability_Pearson_r": 0.9542001160721094,
+      "multiclass_Brier": 0.052480994183263144
+    },
+    {
+      "task": "4class",
+      "readout": "poisson_population_leader",
+      "images": 720,
+      "population_size": 480,
+      "human_correct_percent": 83.88535575048734,
+      "predicted_correct_percent": 96.95743136935764,
+      "signed_global_accuracy_error_pp": 13.072075618870304,
+      "class_noise_accuracy_MAE_pp": 13.210964507759199,
+      "probability_Pearson_r": 0.9430803648551552,
+      "multiclass_Brier": 0.0900650478918197
+    },
+    {
+      "task": "4class",
+      "readout": "deterministic_largest_score",
+      "images": 720,
+      "population_size": 480,
+      "human_correct_percent": 83.88535575048734,
+      "predicted_correct_percent": 96.94444444444444,
+      "signed_global_accuracy_error_pp": 13.059088693957111,
+      "class_noise_accuracy_MAE_pp": 13.197977582846004,
+      "probability_Pearson_r": 0.9367595609012457,
+      "multiclass_Brier": 0.099923924122902
+    }
+  ],
+  "next_step": "Use one declared choice mechanism for training and evaluation. For Wang, calibrate using actual circuit choices (gain first, fixed head); input Softmax r is only a diagnostic. Report absolute class-by-noise accuracy error and full choice-distribution error, not r alone. No guarantee that mu0 alone suffices.",
+  "new_samples": 0,
+  "new_Wang_builds": 0,
+  "new_Wang_runs": 0,
+  "model_fits": 0
+}

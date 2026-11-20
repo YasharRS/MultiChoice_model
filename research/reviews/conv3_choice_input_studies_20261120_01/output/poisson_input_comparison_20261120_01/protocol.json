@@ -1,0 +1,35 @@
+{
+  "modes": [
+    "poisson_only",
+    "gaussian_poisson",
+    "mean_matched_poisson"
+  ],
+  "primary_mu0": 1,
+  "sigma_hz": 4,
+  "Gaussian_refresh": "independent per image/repetition/option/16.6-or-16.7-ms visual bin; shared within each option population",
+  "Poisson_sources": "conditional independent sources per target neuron; exact 0.1-ms Bernoulli clock",
+  "zero_gate": "entirely empty visual bins; padded slots; all times outside 50..550 ms; nonselective population sensory drive",
+  "dt_ms": 0.1,
+  "duration_ms": 3000,
+  "stimulus_on_ms": 50,
+  "stimulus_off_ms": 550,
+  "original_neurons_and_weights_frozen": true,
+  "per_noise_model_selection": false,
+  "bias": 0,
+  "gains": [
+    0.25,
+    0.5,
+    1,
+    2,
+    4
+  ],
+  "primary_repeats": 4096,
+  "other_gain_repeats": 512,
+  "mean_matched_control": "deterministic exact mean of zero-rectified Gaussian plus native independent Poisson sources",
+  "native_network_executed": false,
+  "native_gain_calibrated": false,
+  "physical_conversion": "mu0 * weighted_first_event / visual_bin_seconds -> already physical Hz per target neuron; apply exactly once",
+  "target_policy": "unchanged controller/background/decision thresholds; no network was constructed",
+  "source_of_sigma": "user-requested comparison at 4 Hz, not fitted as a physiological estimate",
+  "finite_clock_note": "native PoissonGroup emits at most one spike per neuron/tick; aggregate Binomial sampling reproduces this, rather than continuous-Poisson multi-event ticks"
+}

@@ -1,0 +1,51 @@
+{
+  "recorded_at_utc": "2026-11-20T15:42:05.959063+00:00",
+  "clarification": "Direct no-Softmax neuron selection was completed earlier; the recent Poisson comparison used the different shared weighted Softmax-trained branch.",
+  "tasks": {
+    "3class": {
+      "images": 540,
+      "source_report": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\pure_choice_reselection_20261120_01\\3class\\report.json",
+      "source_report_sha256": "35371824ded0f7a28b5ed9dd100b691d9aaeb6cc166c5775e05b4563ff480376",
+      "objective": "Pearson between image-option summed first-event input and human image-option choice fractions; no Softmax.",
+      "scope": "All original 540/720 images, all five noise levels together; same fixed option-specific pools for every noise.",
+      "selected_counts": {
+        "cow": 27,
+        "dog": 87,
+        "horse": 82
+      },
+      "pure_raw_input_Pearson_r": 0.6573685954656813,
+      "weighted_same_support_raw_input_Pearson_r": 0.6731649543179875,
+      "old_weighted_Softmax_support_raw_input_Pearson_r": 0.3488529817815591,
+      "pool_file": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\pure_choice_reselection_20261120_01\\3class\\pure_pools.npz",
+      "pool_file_sha256": "8bdf3d78c9f8d969fe6615093411a1f71bcba373b46233da7395933c58ad84d3",
+      "directly_optimized_through_Poisson_choice": false
+    },
+    "4class": {
+      "images": 720,
+      "source_report": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\pure_choice_reselection_20261120_01\\4class\\report.json",
+      "source_report_sha256": "5605e688db8387e4d058127f3b441d3ea060761a9cf62c3b3732fa3e40e29bdd",
+      "objective": "Pearson between image-option summed first-event input and human image-option choice fractions; no Softmax.",
+      "scope": "All original 540/720 images, all five noise levels together; same fixed option-specific pools for every noise.",
+      "selected_counts": {
+        "car": 18,
+        "cow": 24,
+        "cup": 31,
+        "pear": 25
+      },
+      "pure_raw_input_Pearson_r": 0.6955702023069843,
+      "weighted_same_support_raw_input_Pearson_r": 0.7016872375528281,
+      "old_weighted_Softmax_support_raw_input_Pearson_r": 0.5457662501968513,
+      "pool_file": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\pure_choice_reselection_20261120_01\\4class\\pure_pools.npz",
+      "pool_file_sha256": "545a7ccd9af6528783d54e2848c0ce8fa95f83ae5f6969ad602be992e8649076",
+      "directly_optimized_through_Poisson_choice": false
+    }
+  },
+  "metric_definition": "Pearson across raw summed first-spike inputs for every image x option versus human choice fractions; no Softmax, fitted bias or pool-size normalization in the direct pure branch.",
+  "limitation": "Direct input correlation is not a fit of Poisson winner probabilities or Wang decisions, and does not by itself establish psychometric calibration.",
+  "selected_mode_unchanged": "poisson_only",
+  "model_switch_performed": false,
+  "proposed_comparison": "Apply the same Poisson protocol to the direct-Pearson pure and weighted-same-support branches, then compare absolute psychometric errors and full choice distributions alongside correlation. This comparison has not been run.",
+  "new_Poisson_samples": 0,
+  "new_Wang_runs": 0,
+  "model_fits": 0
+}

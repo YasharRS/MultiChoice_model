@@ -1,0 +1,42 @@
+{
+  "schema": "human_choice_supervised_conv3_pool_search_v1",
+  "date": "2026-11-20",
+  "objective": "Only human choices: minimize held soft-label multinomial cross entropy, including all valid wrong and uncommon choices.",
+  "all_images": {
+    "three_class": 540,
+    "four_class": 720
+  },
+  "noise_levels": [
+    0.68,
+    0.74,
+    0.8,
+    0.86,
+    0.92
+  ],
+  "spatial_neurons_per_image": 90000,
+  "features": "Binary first-event presence over all 30 Conv3 ordered bins; no DT/RT/confidence features or targets.",
+  "human_selectivity": "P(neuron event|human chose c) must exceed P(event|human chose every rival), estimated with fractional human choice counts on TRAIN images/people only.",
+  "candidates": "Scan all 90000 spatial neurons; discard constant responses and exact TRAIN-pattern duplicates; retain deterministic lowest-ID representative.",
+  "model": "Per-noise nonnegative weighted neuron pools plus class bias; softmax maps competing pool inputs to choice probabilities. Biases shifted by one common constant so exported inputs are nonnegative.",
+  "optimizer": "Convex soft-label multinomial elastic net; exact analytic gradients; growing active set; all eligible features checked against KKT after optimization.",
+  "l2_penalty": 0.001,
+  "l1_fraction_grid": [
+    0.65,
+    0.2,
+    0.05
+  ],
+  "l1_scale": "Each option's maximum positive null gradient, learned on TRAIN choices only",
+  "KKT_tolerance": 1e-05,
+  "full_refit": "Refit all noise-specific pools on all available choices for all requested images. Choose regularization by mean inner-validation CE over outer splits; retain all tested full-data alternatives separately.",
+  "validation": "5 original physical-object folds crossed with 5 participant groups: every image/participant receives held predictions. Three further object/participant splits per outer split choose regularization; reselect neurons in every inner and outer fit.",
+  "selection_tie_break": "For equal inner cross entropy at 1e-10 resolution, use stronger regularization.",
+  "labels": "True object classes are used only for fold stratification, metadata matching and evaluation; they are not choice targets or runtime inputs.",
+  "runtime": "Input: first-event bins, pinned visual-model identity, and nominal noise. No human responses or true image labels at inference.",
+  "data_policy": "Use current immutable DT3+C1 choice-valid rows; no new exclusions or DT/RT/confidence objective. Historical cleaning masks remain as previously approved.",
+  "interpretation": "Choice-supervised pools and their probability readout; no claim of a global optimum over all unrestricted neuron combinations or native Wang behavior.",
+  "frozen_visual_history": "The frozen SNN saw other views of these physical objects; validation holds objects from pool selection and human-choice fitting only.",
+  "pairing": "Task/source/noise/index metadata exactly matched; exact random-noise pixel identity of historical human presentations remains unestablished.",
+  "no_SNN_training": true,
+  "new_Wang_simulations": 0,
+  "protected_prior_results_unchanged": true
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "human_choice_selective_neuron_pool_delivery_v1",
+  "status": "complete_verified",
+  "date": "2026-11-20",
+  "tasks": {
+    "3class": {
+      "images": 540,
+      "participants": 20,
+      "choice_observations": 10785,
+      "full_match_choice_agreement": 0.6079775828460039,
+      "empirical_maximum_constant_image_response_agreement": 0.6082553606237817,
+      "full_match_Brier": 0.0032975610278687313,
+      "full_match_class_noise_JSD_bits": 0.0005471433617063616,
+      "nested_held_choice_agreement": 0.4164571150097466,
+      "fixed_full_match_fraction_held_choice_agreement": 0.4360964912280702,
+      "full_match_neuron_counts_by_noise": {
+        "cow": [
+          74,
+          85,
+          89,
+          74,
+          86
+        ],
+        "dog": [
+          70,
+          77,
+          81,
+          92,
+          107
+        ],
+        "horse": [
+          69,
+          70,
+          74,
+          80,
+          96
+        ]
+      },
+      "union_neuron_counts": {
+        "cow": 382,
+        "dog": 411,
+        "horse": 377
+      }
+    },
+    "4class": {
+      "images": 720,
+      "participants": 20,
+      "choice_observations": 14324,
+      "full_match_choice_agreement": 0.845004873294347,
+      "empirical_maximum_constant_image_response_agreement": 0.8465582358674464,
+      "full_match_Brier": 0.022147783565505338,
+      "full_match_class_noise_JSD_bits": 0.011830860539533607,
+      "nested_held_choice_agreement": 0.695168534762833,
+      "fixed_full_match_fraction_held_choice_agreement": 0.695168534762833,
+      "full_match_neuron_counts_by_noise": {
+        "car": [
+          47,
+          43,
+          38,
+          45,
+          64
+        ],
+        "cow": [
+          46,
+          35,
+          49,
+          40,
+          55
+        ],
+        "cup": [
+          42,
+          55,
+          49,
+          59,
+          74
+        ],
+        "pear": [
+          63,
+          40,
+          57,
+          63,
+          82
+        ]
+      },
+      "union_neuron_counts": {
+        "car": 200,
+        "cow": 200,
+        "cup": 226,
+        "pear": 277
+      }
+    }
+  },
+  "objective": "Human choices only",
+  "all_requested_images_used_for_final_refits": true,
+  "all_90000_neurons_scanned": true,
+  "choices_including_errors_used": true,
+  "DT_RT_confidence_used_as_features_targets_or_selection_criteria": false,
+  "full_and_held_evaluation_scopes_distinguished": true,
+  "nonnegative_neuron_weights": true,
+  "inference_requires_true_class_or_human_response": false,
+  "inference_requires_nominal_noise": true,
+  "immutable_current_cleaning_masks_reused_without_new_exclusions": true,
+  "new_SNN_training": false,
+  "new_Wang_simulations": 0,
+  "previous_results_and_active_inputs_unchanged": true,
+  "default_requested_full_image_models": {
+    "3class": "3class/full_match/choice_pool_weights.npz",
+    "4class": "4class/full_match/choice_pool_weights.npz"
+  },
+  "validation_selected_full_image_models": {
+    "3class": "3class/choice_pool_weights.npz",
+    "4class": "4class/choice_pool_weights.npz"
+  },
+  "independent_numerical_and_application_checks": "passed",
+  "figure_QA": "passed",
+  "report_links": "passed",
+  "source_sha256": {
+    "apply_choice_pools.py": "367561902e315d0f40c6c2862fa501a3208c6c06da09672f5e24134c18ad9199",
+    "build_report.py": "a4b4fd95da70180be25ece7f9041d75e67dc7c0d7a7b81fbbced8619cdff0762",
+    "choice_optimizer.py": "75ac50ce8dcd6f538e1d17b3bc40e53bc2a4c1d7d7e508b2dd2a48097a8e4607",
+    "compare_previous_pools.py": "cb813882bd6b49a847f6d58c8d0193fcc891058017a909e9e1de502e419c8c90",
+    "export_full_match.py": "6aaab68986629c9bcaac1bce76ee42b39b11b4061628197f154155654a3dc966",
+    "finalize_delivery.py": "423344956a6720b62fb3a0d90154948192d1fc6256893d6ba2055ce8aa06eaed",
+    "independent_choice_review.py": "55030d18446e68ca4002593edfff4da3e2b2501c5993324ef299484e06dda139",
+    "run_choice_search.py": "7fe80067f983d29052c9b1f377ad8424731ab8498d5406543c7cc0dd73b85efa"
+  }
+}

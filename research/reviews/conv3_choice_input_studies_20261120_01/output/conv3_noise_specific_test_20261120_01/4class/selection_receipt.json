@@ -1,0 +1,116 @@
+{
+  "schema": "conv3_noise_specific_test_pool_selection_v1",
+  "status": "complete_verified",
+  "task": "4class",
+  "model_case": "frozen_trained_K8_with_saved_channel_thresholds",
+  "classes": [
+    "car",
+    "cow",
+    "cup",
+    "pear"
+  ],
+  "original_noisy_test_images": 720,
+  "noise_levels": [
+    0.68,
+    0.74,
+    0.8,
+    0.86,
+    0.92
+  ],
+  "n_class_noise_pools": 20,
+  "union_neuron_counts": {
+    "car": 126,
+    "cow": 119,
+    "cup": 19,
+    "pear": 89
+  },
+  "all_original_image_sha256_verified": true,
+  "all_spatial_rows_match_archived_gpu_pooled_counts": true,
+  "all_neurons_searched": 90000,
+  "selection_uses_requested_test_labels": true,
+  "delivered_pool_performance": "descriptive_in_sample_TEST_selection",
+  "validation": "Five physical-object folds rerun the identical complete pool-selection algorithm; no held labels enter selection.",
+  "frozen_snn_object_history": "Frozen SNN previously saw other views of these physical objects.",
+  "main_objective": "Lexicographically maximize minimum pairwise class-vs-rival AUROC, then mean pairwise AUROC.",
+  "pooling": "Equal nonnegative weights, first-event presence over 30 ordered latency bins.",
+  "search": "All 90000 neurons ranked; positive worst-rival-margin candidates deduplicated by event pattern; exact all-candidate conditional forward AUC; prune; two swap rounds over four leave-one-out removal candidates.",
+  "optimality": "Best found under the stated greedy/swap search; global combinatorial optimality is not claimed.",
+  "maximum_pool_size_guard": 128,
+  "any_size_cap_reached": false,
+  "all_full_layer_single_addition_audits_passed": true,
+  "union_contains_best_single_for_every_noise": true,
+  "noise_specific_readout_requires_noise_level": true,
+  "uniform_union_does_not_require_noise_level": true,
+  "snn_training": false,
+  "wang_simulated": false,
+  "human_behavior_used": false,
+  "response_units": "Fraction of selected neurons emitting one first event; temporal bins are not milliseconds and counts are not Hz.",
+  "formula_check": "Passed random unequal-class-size comparisons against brute-force pair concordance.",
+  "scipy_sklearn_auc_recheck": "Every full-data final pool checked against sklearn.metrics.roc_auc_score.",
+  "mask_activity_reconstruction": "All released per-noise masks reproduce exported temporal response fractions.",
+  "input_provenance_sha256": "e1763fd3a08676279226fcb5c4a1d295e04de1610bf410aafaf6d705f41ba740",
+  "code_sha256": "491d6d8bec01dd763b97c791d12a732d0909f2dd5ec4c67c106ab0c23678a5ed",
+  "files": [
+    {
+      "name": "all_test_images.csv",
+      "sha256": "3af7b4bd0fa05e7a42c2870af218231db84901e73c90bc5aa0b81e62769bd06e",
+      "bytes": 212351
+    },
+    {
+      "name": "class_unions.json",
+      "sha256": "561ee28105b06a3e98a1661765a0a9b63c2b1a0d498488af6e955c315fb27135",
+      "bytes": 119029
+    },
+    {
+      "name": "held_object_fold_metrics.csv",
+      "sha256": "d799fab2a98853d19f9d4efe8b4ad21418ad7ee92b20d1e7585d899528568d88",
+      "bytes": 9335
+    },
+    {
+      "name": "held_object_memberships.json",
+      "sha256": "80a2608ad70833d4e8f41a0eb6120b1fc1c756ca47f444ebf2dc82ab2542db97",
+      "bytes": 2292
+    },
+    {
+      "name": "held_object_models.json",
+      "sha256": "da25552776915d1b95516c5d0339e2bb4db6f4ae3f3fc59926f0bb26f3b28345",
+      "bytes": 86012
+    },
+    {
+      "name": "input_provenance.json",
+      "sha256": "e1763fd3a08676279226fcb5c4a1d295e04de1610bf410aafaf6d705f41ba740",
+      "bytes": 2109
+    },
+    {
+      "name": "noise_summary.csv",
+      "sha256": "6fdbeb8cc6e772dbba94aef955d1edf564f07f100d3b15afb8e074f4c721affa",
+      "bytes": 3315
+    },
+    {
+      "name": "per_noise_pools.json",
+      "sha256": "e116da5e413146db1719c87eacc9bcc27fbeaeea4e34d09c2c0eace0b553bc03",
+      "bytes": 149637
+    },
+    {
+      "name": "pool_activity_all_test.npz",
+      "sha256": "8b35fef2f203e6968b02c4a3af2b1be64f2b4195930a9d6932adb84fe29c373e",
+      "bytes": 137881
+    },
+    {
+      "name": "pool_weights.npz",
+      "sha256": "579b3894ee9c90e185805963ae654a0259cc43ce9e59ff5b410768d2cc58e117",
+      "bytes": 4764
+    },
+    {
+      "name": "selected_neurons.csv",
+      "sha256": "8f8b3ed07eda409b87ba990047d8a8c7b7caec20afe364e531eec01c8b67c2df",
+      "bytes": 72147
+    },
+    {
+      "name": "uniform_union_summary.csv",
+      "sha256": "7d660dd0f2ea0939e3c827b2aa0e48fdee54f278b9089b17eded5368e336361b",
+      "bytes": 1216
+    }
+  ],
+  "elapsed_s": 18.40600000001723
+}

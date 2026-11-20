@@ -1,0 +1,931 @@
+{
+  "schema": "selected_conv3_pool_input_behavior_diagnostic_v1",
+  "status": "complete_verified",
+  "protocol": {
+    "schema": "selected_conv3_pool_input_behavior_diagnostic_v1",
+    "date": "2026-11-20",
+    "source_pools": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01",
+    "arms": [
+      "delivered_specific",
+      "delivered_union",
+      "object_held_specific"
+    ],
+    "primary_arm": "object_held_specific",
+    "human_dataset": "Current user-selected DT3+C1, endpoint-valid choice/DT/RT, no new exclusion or transformation of measured values.",
+    "current_mapping": "Each pool's first events divided by pool size, then by physical bin duration: nu_Hz=1000*(count/pool_size)/width_ms. No learned class gain, per-image normalization, or behavior-dependent gain.",
+    "physical_clock": "Original 30 ordered latency bins mapped to the project's 50..550ms input window with rounded 0.1ms ticks. This is an explicit time-mapping assumption, not a measured Conv3 millisecond clock.",
+    "synapse": {
+      "tau_AMPA_ms": 2.0,
+      "jump": 0.084,
+      "dt_ms": 0.1,
+      "units": "Normalized isolated expected AMPA state; no membrane voltage or current in pA.",
+      "integration": "Exact Euler expectation and exact within-bin geometric sum, checked against tick-by-tick recurrence."
+    },
+    "direct_choice": "Strict largest integrated AMPA input, ties unresolved; compare leader with human choice frequencies and confusion patterns. Relative input shares are diagnostic shares, not calibrated behavioral probabilities.",
+    "raw_timing": "Correlate prespecified input winner-margin, total charge, temporal centroid and half-charge time with mean human DT/RT; report all features, both Pearson/Spearman, and within class/noise associations.",
+    "time_probe": "Separate fixed-ridge exploratory decoder on input features only. Choice fractions projected to simplex; positive log-DT/log(RT-DT), TRAIN smearing, RT=DT+post. Not native Wang timing.",
+    "ridge_penalty": 1.0,
+    "outer_validation": "5 original pool-selection object folds crossed with 5 held participant groups, 25 fits per task. Pool selection uses outer TRAIN objects only; the same fold-selected pools generate TRAIN and held inputs. No human labels enter neuron selection.",
+    "probe_controls": [
+      "TRAIN global mean",
+      "TRAIN known-noise mean"
+    ],
+    "noise_controlled_probe": "Separate input-plus-noise probe: subtract TRAIN noise-specific feature and transformed-target means, ridge-fit current residuals, restore noise target offsets, and apply TRAIN per-noise time smearing. Noise offsets are unpenalized; no held targets enter them.",
+    "weighting": "Direct metrics: equal images with available-person means. Probe metrics: equal images, each image averaged over its five held-participant groups. All probe arms and controls use identical observed groups.",
+    "frozen_snn_history": "The frozen SNN saw other views of these physical objects; object holdout concerns pool selection and diagnostic readout only.",
+    "delivered_arms_scope": "Delivered specific and union pools were selected from all requested TEST labels and are descriptive only.",
+    "pairing_limitation": "All task/source/class/noise/image-index metadata verified; exact random-noise pixel identity of the human presentation versus current image bytes is not independently established.",
+    "uncertainty": "1000 object-within-class and participant bootstrap draws, conditional on fixed fitted predictions; 200 random half-participant splits describe human consistency, not a corrected ceiling.",
+    "privacy": "Raw human rows and participant identifiers stay local and are not exported in the report. Image-level outputs contain aggregates only.",
+    "no_new_SNN_training": true,
+    "new_Wang_simulations": 0,
+    "active_fits_or_currents_changed": false
+  },
+  "tasks": {
+    "3class": {
+      "classes": [
+        "cow",
+        "dog",
+        "horse"
+      ],
+      "images": 540,
+      "participants": 20,
+      "observations": 10785,
+      "minimum_observations_per_image": 19,
+      "maximum_observations_per_image": 20,
+      "direct": [
+        {
+          "task": "3class",
+          "arm": "delivered_specific",
+          "images": 540,
+          "input_leader_accuracy": 0.7111111111111111,
+          "human_accuracy": 0.5800682261208577,
+          "agreement_with_human_choices": 0.4746637426900585,
+          "agreement_with_unique_human_majority": 0.6404715127701375,
+          "human_majority_ties": 31,
+          "input_leader_ties": 9,
+          "chance_agreement": 0.3333333333333333,
+          "accuracy_pattern_MAE_pp": 34.183235867446385,
+          "confusion_jsd_bits": 0.23854094516521487,
+          "input_share_vs_human_fraction_Brier": 0.16119636165224455,
+          "input_margin_vs_human_accuracy_Pearson_r": -0.0740824408520629,
+          "input_margin_vs_human_accuracy_within_class_noise_r": -0.0824469189141347,
+          "input_margin_vs_human_accuracy_within_fold_class_noise_r": -0.07211715809745387,
+          "winner_margin_vs_DT_Pearson_r": 0.30743523458439187,
+          "winner_margin_vs_RT_Pearson_r": 0.2544170430371182,
+          "winner_margin_vs_DT_within_class_noise_r": 0.04726839943573361,
+          "winner_margin_vs_RT_within_class_noise_r": 0.05122945385917288
+        },
+        {
+          "task": "3class",
+          "arm": "delivered_union",
+          "images": 540,
+          "input_leader_accuracy": 0.6148148148148148,
+          "human_accuracy": 0.5800682261208577,
+          "agreement_with_human_choices": 0.41621345029239765,
+          "agreement_with_unique_human_majority": 0.5324165029469549,
+          "human_majority_ties": 31,
+          "input_leader_ties": 0,
+          "chance_agreement": 0.3333333333333333,
+          "accuracy_pattern_MAE_pp": 30.52729044834308,
+          "confusion_jsd_bits": 0.20647520463426752,
+          "input_share_vs_human_fraction_Brier": 0.1450771315570249,
+          "input_margin_vs_human_accuracy_Pearson_r": -0.2605332885601297,
+          "input_margin_vs_human_accuracy_within_class_noise_r": -0.11207003427265357,
+          "input_margin_vs_human_accuracy_within_fold_class_noise_r": -0.07375134411851182,
+          "winner_margin_vs_DT_Pearson_r": 0.1442096479321016,
+          "winner_margin_vs_RT_Pearson_r": 0.15030555911814122,
+          "winner_margin_vs_DT_within_class_noise_r": -0.08819986285162207,
+          "winner_margin_vs_RT_within_class_noise_r": -0.06277673711773164
+        },
+        {
+          "task": "3class",
+          "arm": "object_held_specific",
+          "images": 540,
+          "input_leader_accuracy": 0.4777777777777778,
+          "human_accuracy": 0.5800682261208577,
+          "agreement_with_human_choices": 0.36869395711500974,
+          "agreement_with_unique_human_majority": 0.4400785854616896,
+          "human_majority_ties": 31,
+          "input_leader_ties": 11,
+          "chance_agreement": 0.3333333333333333,
+          "accuracy_pattern_MAE_pp": 31.354775828460035,
+          "confusion_jsd_bits": 0.1562567685357406,
+          "input_share_vs_human_fraction_Brier": 0.17748550335558672,
+          "input_margin_vs_human_accuracy_Pearson_r": -0.10620514558972134,
+          "input_margin_vs_human_accuracy_within_class_noise_r": -0.08571153617995694,
+          "input_margin_vs_human_accuracy_within_fold_class_noise_r": -0.0795566688762256,
+          "winner_margin_vs_DT_Pearson_r": 0.12434217068904843,
+          "winner_margin_vs_RT_Pearson_r": 0.11845560700496316,
+          "winner_margin_vs_DT_within_class_noise_r": 0.008099152021656938,
+          "winner_margin_vs_RT_within_class_noise_r": 0.0166158250459129
+        }
+      ],
+      "probe": {
+        "input_probe": {
+          "choice_image_Brier": 0.1573064756629184,
+          "choice_cell_JSD_bits": 0.04334240971771588,
+          "choice_cell_accuracy_MAE_pp": 21.818171935593583,
+          "DT": {
+            "image_MAE_s": 0.10038391726622942,
+            "image_RMSE_s": 0.12845197065850963,
+            "image_Pearson_r": 0.28255547324221647,
+            "image_Spearman_r": 0.29179455347926436,
+            "image_R2": 0.06260460831931625,
+            "cell_MAE_s": 0.0406724112328646,
+            "R2_relative_to_noise_only": -0.16868492778054578
+          },
+          "RT": {
+            "image_MAE_s": 0.17188645079446999,
+            "image_RMSE_s": 0.22804368139217507,
+            "image_Pearson_r": 0.2227277253156906,
+            "image_Spearman_r": 0.2607694508935597,
+            "image_R2": 0.038944299997977105,
+            "cell_MAE_s": 0.06605201856314953,
+            "R2_relative_to_noise_only": -0.10508064215015378
+          },
+          "choice_Brier_improvement_over_noise_only": 0.005717341998668385
+        },
+        "input_plus_noise_probe": {
+          "choice_image_Brier": 0.15684521924549122,
+          "choice_cell_JSD_bits": 0.04177987654616371,
+          "choice_cell_accuracy_MAE_pp": 21.374802478076095,
+          "DT": {
+            "image_MAE_s": 0.09469088097924043,
+            "image_RMSE_s": 0.12017871120468646,
+            "image_Pearson_r": 0.4289036974204297,
+            "image_Spearman_r": 0.442130078940219,
+            "image_R2": 0.1794664258608185,
+            "cell_MAE_s": 0.022310989720643833,
+            "R2_relative_to_noise_only": -0.022989049599488
+          },
+          "RT": {
+            "image_MAE_s": 0.16610162937373407,
+            "image_RMSE_s": 0.21798914123797652,
+            "image_Pearson_r": 0.35285843877428696,
+            "image_Spearman_r": 0.3881584718130797,
+            "image_R2": 0.12182272775506486,
+            "cell_MAE_s": 0.03548859624537316,
+            "R2_relative_to_noise_only": -0.009781955335222303
+          },
+          "choice_Brier_improvement_over_noise_only": 0.006178598416095554
+        },
+        "global_mean": {
+          "choice_image_Brier": 0.1633460816054855,
+          "choice_cell_JSD_bits": 0.05367722971213025,
+          "choice_cell_accuracy_MAE_pp": 24.736509840513868,
+          "DT": {
+            "image_MAE_s": 0.10629133342896024,
+            "image_RMSE_s": 0.13280830435322655,
+            "image_Pearson_r": -0.059687085472126034,
+            "image_Spearman_r": -0.05621013624720346,
+            "image_R2": -0.0020554050761458775,
+            "cell_MAE_s": 0.057469771184046385
+          },
+          "RT": {
+            "image_MAE_s": 0.17727846372299924,
+            "image_RMSE_s": 0.23281755903545634,
+            "image_Pearson_r": -0.05741047790047564,
+            "image_Spearman_r": -0.040903142654590295,
+            "image_R2": -0.0017144422774277857,
+            "cell_MAE_s": 0.09045638009264281
+          }
+        },
+        "known_noise_mean": {
+          "choice_image_Brier": 0.16302381766158677,
+          "choice_cell_JSD_bits": 0.05323768827698817,
+          "choice_cell_accuracy_MAE_pp": 24.736509840513865,
+          "DT": {
+            "image_MAE_s": 0.09409981033152132,
+            "image_RMSE_s": 0.11882068448731947,
+            "image_Pearson_r": 0.4450397353298479,
+            "image_Spearman_r": 0.4258588004415063,
+            "image_R2": 0.19790580900115218,
+            "cell_MAE_s": 0.02145914391751591
+          },
+          "RT": {
+            "image_MAE_s": 0.1645539848065183,
+            "image_RMSE_s": 0.2169307199894063,
+            "image_Pearson_r": 0.3614748795052123,
+            "image_Spearman_r": 0.3708265650506442,
+            "image_R2": 0.13032980278063855,
+            "cell_MAE_s": 0.03799275801188841
+          }
+        }
+      },
+      "uncertainty": {
+        "conditional_fixed_predictions_object_and_participant_bootstrap_95_percent": {
+          "delivered_specific": {
+            "agreement": [
+              0.4300891149893082,
+              0.523501718488376
+            ],
+            "choice_r": [
+              -0.17241505522823036,
+              0.04994445435252472
+            ],
+            "DT_r": [
+              0.13858901594360454,
+              0.3756133971803485
+            ],
+            "RT_r": [
+              0.0896171984108026,
+              0.3228264150859432
+            ]
+          },
+          "delivered_union": {
+            "agreement": [
+              0.36911600212652845,
+              0.4655045561483641
+            ],
+            "choice_r": [
+              -0.36144418046689336,
+              -0.10209625034868362
+            ],
+            "DT_r": [
+              0.0024802910170511347,
+              0.23190590835363017
+            ],
+            "RT_r": [
+              0.0206371893958368,
+              0.22004614230338407
+            ]
+          },
+          "object_held_specific": {
+            "agreement": [
+              0.33193079125392017,
+              0.40849090120122306
+            ],
+            "choice_r": [
+              -0.20376019906139392,
+              0.023480205683721188
+            ],
+            "DT_r": [
+              0.023529864966134156,
+              0.18102439276561938
+            ],
+            "RT_r": [
+              0.01144674152577362,
+              0.18187855827182262
+            ]
+          }
+        },
+        "bootstrap_draws": 1000,
+        "conditioning": "Neuron pools fixed to each saved arm; these intervals do not refit the pools or readout.",
+        "human_half_to_half_consistency": {
+          "choice_accuracy": {
+            "median_r": 0.5868044649940944,
+            "split_percentiles_2_5_97_5": [
+              0.5378290774435601,
+              0.6274089514942538
+            ]
+          },
+          "DT": {
+            "median_r": 0.32307272675825516,
+            "split_percentiles_2_5_97_5": [
+              0.2729467912274366,
+              0.39753614313121727
+            ]
+          },
+          "RT": {
+            "median_r": 0.2633047980142023,
+            "split_percentiles_2_5_97_5": [
+              0.20667071997298322,
+              0.33435147791135145
+            ]
+          }
+        },
+        "human_consistency_splits": 200,
+        "probe_increment_over_known_noise": {
+          "draws": 1000,
+          "method": "Paired object-within-class and held-participant-group bootstrap, conditional on the 25 saved fitted models and five participant groups; no retraining.",
+          "intervals_95_percent": {
+            "DT": {
+              "MAE_improvement_s": [
+                -0.0027975394546001036,
+                0.002076125967786241
+              ],
+              "relative_R2": [
+                -0.08484489110777538,
+                0.02478974307343341
+              ]
+            },
+            "RT": {
+              "MAE_improvement_s": [
+                -0.0033520446548080513,
+                0.003431853076335259
+              ],
+              "relative_R2": [
+                -0.03312343459934936,
+                0.02161527495480331
+              ]
+            }
+          }
+        }
+      },
+      "current_range": {
+        "equivalent_rate_max_hz": 43.54926510615133,
+        "normalized_AMPA_state_max": 0.007314882956900512
+      },
+      "human_means": {
+        "accuracy": 0.5800682261208577,
+        "DT_s": 0.6785248892361381,
+        "RT_s": 1.618761832199847,
+        "different_person_same_image_choice_agreement": 0.47031838856400254
+      }
+    },
+    "4class": {
+      "classes": [
+        "car",
+        "cow",
+        "cup",
+        "pear"
+      ],
+      "images": 720,
+      "participants": 20,
+      "observations": 14324,
+      "minimum_observations_per_image": 18,
+      "maximum_observations_per_image": 20,
+      "direct": [
+        {
+          "task": "4class",
+          "arm": "delivered_specific",
+          "images": 720,
+          "input_leader_accuracy": 0.7333333333333333,
+          "human_accuracy": 0.8388535575048733,
+          "agreement_with_human_choices": 0.6389887914230019,
+          "agreement_with_unique_human_majority": 0.724233983286908,
+          "human_majority_ties": 2,
+          "input_leader_ties": 2,
+          "chance_agreement": 0.25,
+          "accuracy_pattern_MAE_pp": 24.06753573749188,
+          "confusion_jsd_bits": 0.17855930284868846,
+          "input_share_vs_human_fraction_Brier": 0.3863703501732045,
+          "input_margin_vs_human_accuracy_Pearson_r": 0.14246295043950555,
+          "input_margin_vs_human_accuracy_within_class_noise_r": 0.07558129087221094,
+          "input_margin_vs_human_accuracy_within_fold_class_noise_r": 0.10869763900124285,
+          "winner_margin_vs_DT_Pearson_r": -0.03159881510493405,
+          "winner_margin_vs_RT_Pearson_r": -0.036240424276967304,
+          "winner_margin_vs_DT_within_class_noise_r": 0.031636268186991875,
+          "winner_margin_vs_RT_within_class_noise_r": -0.007489338644534942
+        },
+        {
+          "task": "4class",
+          "arm": "delivered_union",
+          "images": 720,
+          "input_leader_accuracy": 0.7555555555555555,
+          "human_accuracy": 0.8388535575048733,
+          "agreement_with_human_choices": 0.6520662768031189,
+          "agreement_with_unique_human_majority": 0.7493036211699164,
+          "human_majority_ties": 2,
+          "input_leader_ties": 0,
+          "chance_agreement": 0.25,
+          "accuracy_pattern_MAE_pp": 22.90850389863548,
+          "confusion_jsd_bits": 0.16370680412024144,
+          "input_share_vs_human_fraction_Brier": 0.40698932826308304,
+          "input_margin_vs_human_accuracy_Pearson_r": 0.018989729364605502,
+          "input_margin_vs_human_accuracy_within_class_noise_r": 0.12380160127277885,
+          "input_margin_vs_human_accuracy_within_fold_class_noise_r": 0.1496487990892916,
+          "winner_margin_vs_DT_Pearson_r": 0.17652941547590642,
+          "winner_margin_vs_RT_Pearson_r": 0.12085270464718187,
+          "winner_margin_vs_DT_within_class_noise_r": -0.011085124174795388,
+          "winner_margin_vs_RT_within_class_noise_r": -0.0451061277959655
+        },
+        {
+          "task": "4class",
+          "arm": "object_held_specific",
+          "images": 720,
+          "input_leader_accuracy": 0.6458333333333334,
+          "human_accuracy": 0.8388535575048733,
+          "agreement_with_human_choices": 0.5736444119558155,
+          "agreement_with_unique_human_majority": 0.6420612813370473,
+          "human_majority_ties": 2,
+          "input_leader_ties": 14,
+          "chance_agreement": 0.25,
+          "accuracy_pattern_MAE_pp": 23.151437621832347,
+          "confusion_jsd_bits": 0.16040833957464357,
+          "input_share_vs_human_fraction_Brier": 0.40963543800644214,
+          "input_margin_vs_human_accuracy_Pearson_r": 0.2170704890997072,
+          "input_margin_vs_human_accuracy_within_class_noise_r": 0.1511277283062505,
+          "input_margin_vs_human_accuracy_within_fold_class_noise_r": 0.166693849565826,
+          "winner_margin_vs_DT_Pearson_r": -0.06282792194535736,
+          "winner_margin_vs_RT_Pearson_r": -0.048523415537736946,
+          "winner_margin_vs_DT_within_class_noise_r": -0.017925787825256903,
+          "winner_margin_vs_RT_within_class_noise_r": -0.02151187686969224
+        }
+      ],
+      "probe": {
+        "input_probe": {
+          "choice_image_Brier": 0.3407923361211905,
+          "choice_cell_JSD_bits": 0.1720774756989474,
+          "choice_cell_accuracy_MAE_pp": 41.567267364793395,
+          "DT": {
+            "image_MAE_s": 0.08625695036801137,
+            "image_RMSE_s": 0.11254039825333563,
+            "image_Pearson_r": 0.28947755639116063,
+            "image_Spearman_r": 0.3113331944441765,
+            "image_R2": 0.08135477639233546,
+            "cell_MAE_s": 0.04297703227198275,
+            "R2_relative_to_noise_only": -0.18738393657884722
+          },
+          "RT": {
+            "image_MAE_s": 0.16390442735629923,
+            "image_RMSE_s": 0.21655792404785967,
+            "image_Pearson_r": 0.2333476786067368,
+            "image_Spearman_r": 0.2610707839585596,
+            "image_R2": 0.05244334948930596,
+            "cell_MAE_s": 0.06716636180903514,
+            "R2_relative_to_noise_only": -0.10696978309577054
+          },
+          "choice_Brier_improvement_over_noise_only": 0.1801261239619268
+        },
+        "input_plus_noise_probe": {
+          "choice_image_Brier": 0.32659307588518666,
+          "choice_cell_JSD_bits": 0.16285753478913836,
+          "choice_cell_accuracy_MAE_pp": 40.422692922573916,
+          "DT": {
+            "image_MAE_s": 0.07702133596507908,
+            "image_RMSE_s": 0.10215209678245767,
+            "image_Pearson_r": 0.4936088253911903,
+            "image_Spearman_r": 0.5068681009544127,
+            "image_R2": 0.2431226711227923,
+            "cell_MAE_s": 0.020521492421695042,
+            "R2_relative_to_noise_only": 0.021707228019812286
+          },
+          "RT": {
+            "image_MAE_s": 0.15383929235573765,
+            "image_RMSE_s": 0.20551307051775905,
+            "image_Pearson_r": 0.3840849201440635,
+            "image_Spearman_r": 0.4069125004742164,
+            "image_R2": 0.14663284994346182,
+            "cell_MAE_s": 0.03814717189089334,
+            "R2_relative_to_noise_only": 0.0030657813545884594
+          },
+          "choice_Brier_improvement_over_noise_only": 0.1943253841979306
+        },
+        "global_mean": {
+          "choice_image_Brier": 0.5207602829090451,
+          "choice_cell_JSD_bits": 0.3007406216541159,
+          "choice_cell_accuracy_MAE_pp": 58.97568652011324,
+          "DT": {
+            "image_MAE_s": 0.09150359383503345,
+            "image_RMSE_s": 0.11775443179235719,
+            "image_Pearson_r": -0.09860753714164724,
+            "image_Spearman_r": -0.10768709758205827,
+            "image_R2": -0.005739363548751708,
+            "cell_MAE_s": 0.053788726162898495
+          },
+          "RT": {
+            "image_MAE_s": 0.1712745210108395,
+            "image_RMSE_s": 0.22296037491570853,
+            "image_Pearson_r": -0.0878768377506937,
+            "image_Spearman_r": -0.09705115047925712,
+            "image_R2": -0.004413166079941799,
+            "cell_MAE_s": 0.08582236578710989
+          }
+        },
+        "known_noise_mean": {
+          "choice_image_Brier": 0.5209184600831173,
+          "choice_cell_JSD_bits": 0.30056647707547735,
+          "choice_cell_accuracy_MAE_pp": 58.97568652011324,
+          "DT": {
+            "image_MAE_s": 0.07824241219528447,
+            "image_RMSE_s": 0.10327919947629002,
+            "image_Pearson_r": 0.4760606987023951,
+            "image_Spearman_r": 0.4645050104614701,
+            "image_R2": 0.22632840540649946,
+            "cell_MAE_s": 0.025231775615534125
+          },
+          "RT": {
+            "image_MAE_s": 0.15448926916542732,
+            "image_RMSE_s": 0.2058288258008842,
+            "image_Pearson_r": 0.37985985576428755,
+            "image_Spearman_r": 0.38106668431014146,
+            "image_R2": 0.1440085673696161,
+            "cell_MAE_s": 0.044332164346339895
+          }
+        }
+      },
+      "uncertainty": {
+        "conditional_fixed_predictions_object_and_participant_bootstrap_95_percent": {
+          "delivered_specific": {
+            "agreement": [
+              0.5908278607047943,
+              0.6910445012800515
+            ],
+            "choice_r": [
+              0.023115749581059553,
+              0.2359478727215318
+            ],
+            "DT_r": [
+              -0.10920932203909145,
+              0.06333016704065188
+            ],
+            "RT_r": [
+              -0.11514717959628759,
+              0.0617002116732218
+            ]
+          },
+          "delivered_union": {
+            "agreement": [
+              0.5921906633067718,
+              0.7147930987881486
+            ],
+            "choice_r": [
+              -0.118152251112825,
+              0.14931485629082536
+            ],
+            "DT_r": [
+              0.06416432047299432,
+              0.26291721066031193
+            ],
+            "RT_r": [
+              0.023614758985033797,
+              0.1948144899397993
+            ]
+          },
+          "object_held_specific": {
+            "agreement": [
+              0.5075270097983007,
+              0.6385819863589862
+            ],
+            "choice_r": [
+              0.10405576729787108,
+              0.31041422936889784
+            ],
+            "DT_r": [
+              -0.12924414176342314,
+              0.02817888154133389
+            ],
+            "RT_r": [
+              -0.11503138629376812,
+              0.026660019311603673
+            ]
+          }
+        },
+        "bootstrap_draws": 1000,
+        "conditioning": "Neuron pools fixed to each saved arm; these intervals do not refit the pools or readout.",
+        "human_half_to_half_consistency": {
+          "choice_accuracy": {
+            "median_r": 0.7626647691517092,
+            "split_percentiles_2_5_97_5": [
+              0.7186922446155432,
+              0.790079296994427
+            ]
+          },
+          "DT": {
+            "median_r": 0.46326730528669513,
+            "split_percentiles_2_5_97_5": [
+              0.3937188925757821,
+              0.5177305419114498
+            ]
+          },
+          "RT": {
+            "median_r": 0.44212290989466596,
+            "split_percentiles_2_5_97_5": [
+              0.3605726665958344,
+              0.5095229444017261
+            ]
+          }
+        },
+        "human_consistency_splits": 200,
+        "probe_increment_over_known_noise": {
+          "draws": 1000,
+          "method": "Paired object-within-class and held-participant-group bootstrap, conditional on the 25 saved fitted models and five participant groups; no retraining.",
+          "intervals_95_percent": {
+            "DT": {
+              "MAE_improvement_s": [
+                -0.0011088081504051657,
+                0.0028937592569206728
+              ],
+              "relative_R2": [
+                -0.019565405227652443,
+                0.05226806442576736
+              ]
+            },
+            "RT": {
+              "MAE_improvement_s": [
+                -0.0029111351113011094,
+                0.0033205800645878304
+              ],
+              "relative_R2": [
+                -0.023697051158790828,
+                0.026301981184166837
+              ]
+            }
+          }
+        }
+      },
+      "current_range": {
+        "equivalent_rate_max_hz": 60.24096385542168,
+        "normalized_AMPA_state_max": 0.010118452751923149
+      },
+      "human_means": {
+        "accuracy": 0.8388535575048733,
+        "DT_s": 0.5337686201254682,
+        "RT_s": 1.4101524143678459,
+        "different_person_same_image_choice_agreement": 0.7583114035087719
+      }
+    }
+  },
+  "sources": [
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\behavioral_DT3_C1_20261118_01\\dataset_manifest.json",
+      "sha256": "2a3f91847a1c645a5dd18306d7f31520b8d9797321dd65cc276760b715c1e804",
+      "bytes": 5413
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\delivery_manifest.json",
+      "sha256": "5abad4881a98448f59f6a7be45d55587f42358494887420766d8a924ada04645",
+      "bytes": 7116
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\all_test_images.csv",
+      "sha256": "7f8974d30f2bb83874a695f837dc2fe1a4a8b344e7d7c4ae17650491d054f1e8",
+      "bytes": 165092
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\class_unions.json",
+      "sha256": "956d3535bd425e1de43ae45fde4ea19848084e429c211212acf3a40731de621f",
+      "bytes": 151409
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\held_object_fold_metrics.csv",
+      "sha256": "4ce76718495cf17710d994248333ba850527e16c7e1e12dc106c6176afd6939c",
+      "bytes": 6758
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\held_object_memberships.json",
+      "sha256": "a0ab41ff9b5e8c5f837284b2c8f3b86373057acfd1412b01c7a1fb74d233698e",
+      "bytes": 1739
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\held_object_models.json",
+      "sha256": "46d2eb87d67119a7edf8f1e485005552e0a515defee07f2c5aec47fa29396959",
+      "bytes": 64392
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\input_provenance.json",
+      "sha256": "a27969d24fd019f5963723350db9df42e43b64e36fd731d28688cf0c9e3fdfaa",
+      "bytes": 2097
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\noise_summary.csv",
+      "sha256": "30e638a7f4261746b86719b0040b87a52b2f2c253d14fefadd0f7ec30e2e8610",
+      "bytes": 2566
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\per_noise_pools.json",
+      "sha256": "9928bead7f87af3b6fc6e2f39f821574957fb441b80d369f34920ac472a300df",
+      "bytes": 159962
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\pool_activity_all_test.npz",
+      "sha256": "4f0c4bd539f3906bed3b6849b2605979110c5c6cd8ac541888d470f5f5b7c7c3",
+      "bytes": 98476
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\pool_weights.npz",
+      "sha256": "3c883a87c35ddd951eba2a7cc64e0807daa22b921cbfb1529517101d9a086796",
+      "bytes": 4770
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\selected_neurons.csv",
+      "sha256": "f7a01818dd24e1aaeb405bc4acfebde5c00161aff613857cc1736bbf550c973c",
+      "bytes": 85776
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\selection_receipt.json",
+      "sha256": "732578710f3b3c299cedad0e9ecc0bf0397299974bb5fd2037266a528b5c8439",
+      "bytes": 4562
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\uniform_union_summary.csv",
+      "sha256": "31f435bbe8fe10677b9a8ad0defcd89b33e843e4b50c8f3ea39278277bbe1867",
+      "bytes": 970
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\all_test_images.csv",
+      "sha256": "3af7b4bd0fa05e7a42c2870af218231db84901e73c90bc5aa0b81e62769bd06e",
+      "bytes": 212351
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\class_unions.json",
+      "sha256": "561ee28105b06a3e98a1661765a0a9b63c2b1a0d498488af6e955c315fb27135",
+      "bytes": 119029
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\held_object_fold_metrics.csv",
+      "sha256": "d799fab2a98853d19f9d4efe8b4ad21418ad7ee92b20d1e7585d899528568d88",
+      "bytes": 9335
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\held_object_memberships.json",
+      "sha256": "80a2608ad70833d4e8f41a0eb6120b1fc1c756ca47f444ebf2dc82ab2542db97",
+      "bytes": 2292
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\held_object_models.json",
+      "sha256": "da25552776915d1b95516c5d0339e2bb4db6f4ae3f3fc59926f0bb26f3b28345",
+      "bytes": 86012
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\input_provenance.json",
+      "sha256": "e1763fd3a08676279226fcb5c4a1d295e04de1610bf410aafaf6d705f41ba740",
+      "bytes": 2109
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\noise_summary.csv",
+      "sha256": "6fdbeb8cc6e772dbba94aef955d1edf564f07f100d3b15afb8e074f4c721affa",
+      "bytes": 3315
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\per_noise_pools.json",
+      "sha256": "e116da5e413146db1719c87eacc9bcc27fbeaeea4e34d09c2c0eace0b553bc03",
+      "bytes": 149637
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\pool_activity_all_test.npz",
+      "sha256": "8b35fef2f203e6968b02c4a3af2b1be64f2b4195930a9d6932adb84fe29c373e",
+      "bytes": 137881
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\pool_weights.npz",
+      "sha256": "579b3894ee9c90e185805963ae654a0259cc43ce9e59ff5b410768d2cc58e117",
+      "bytes": 4764
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\selected_neurons.csv",
+      "sha256": "8f8b3ed07eda409b87ba990047d8a8c7b7caec20afe364e531eec01c8b67c2df",
+      "bytes": 72147
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\selection_receipt.json",
+      "sha256": "719fbc62a286ce2d39de133483f14ed9fbb4d6fb446c8e568c45757ec3dfbeaa",
+      "bytes": 4590
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\uniform_union_summary.csv",
+      "sha256": "7d660dd0f2ea0939e3c827b2aa0e48fdee54f278b9089b17eded5368e336361b",
+      "bytes": 1216
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\analysis_receipt.json",
+      "sha256": "8d7016b1c64ee1282cf4b3ec11cb7b2e75219f759812d53da13c0d3c988a5387",
+      "bytes": 3277
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\application_validation.json",
+      "sha256": "dcebf3bf01b88922372b5ac7bcad545f46636242b0fd4fddc32c2b8c35dbc475",
+      "bytes": 861
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\apply_pool_weights.py",
+      "sha256": "014b2058210410cf4207730bc0ad061d4d94b7087b4131f878713bdce25b8326",
+      "bytes": 4747
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\class_union_neurons.csv",
+      "sha256": "05cc78414ea96b327f3eadb407fe8ef68964a0ba20ea12a35b718b7a527b093f",
+      "bytes": 37708
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\figure_QA.json",
+      "sha256": "3edfcd7e125db6b1113bd00a48228dd74bbcc7c5ce7411c2ac6ac3898b1a2522",
+      "bytes": 709
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\figure_specification.json",
+      "sha256": "f230a76689337712ac7cd7e74daf877ac77d127511ebbd9ad39484810826c7a4",
+      "bytes": 1270
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\local_cpu_benchmark.json",
+      "sha256": "6f6873c7fb280c6f5175d8037f949c6647855b2197c6fe8fd755bbb53eccf8c7",
+      "bytes": 421
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\provenance\\build_delivery.py",
+      "sha256": "3230f51abc85c3a530b812c26117779b631f14b2957a2912cdc3c69d363a9176",
+      "bytes": 20852
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\provenance\\finalize_delivery.py",
+      "sha256": "a0ca6e44192475dda89e710109244522c889715c1f8f773587a775a85eebfef7",
+      "bytes": 6879
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\provenance\\replay_all_test.py",
+      "sha256": "65f00439602d2caf1145661cab41a164f63d4cb9dd475b9c9cf3a7d6a91bad3d",
+      "bytes": 8560
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\provenance\\select_noise_pools.py",
+      "sha256": "491d6d8bec01dd763b97c791d12a732d0909f2dd5ec4c67c106ab0c23678a5ed",
+      "bytes": 29017
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\report_fa.html",
+      "sha256": "452aaf47746cc7a34afc0cf7c3fd8829188c4856c6af66ea3f64a91b98d17de1",
+      "bytes": 94850
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\selectivity_comparison.pdf",
+      "sha256": "7ce4c76ae1a349453deafb73d78fe74a5e606e373979718a92e2c2b808bba8ea",
+      "bytes": 59142
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\selectivity_comparison.png",
+      "sha256": "596f86ec6df092d27ed0170e3935fbf52ddaff787e47704cd0764db2a8c22bf0",
+      "bytes": 493799
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\selectivity_comparison.svg",
+      "sha256": "3ea487fddc47b7a7a62652805befefe9b5b8c60170f693f193313d526fe8ed02",
+      "bytes": 123436
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\summary_all_classes.csv",
+      "sha256": "093ee7db46547e05c005c1f328f276c1884d91610226caf954fed5b4cd8ab935",
+      "bytes": 2779
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\input_provenance.json",
+      "sha256": "a27969d24fd019f5963723350db9df42e43b64e36fd731d28688cf0c9e3fdfaa",
+      "bytes": 2097
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\joint_conv3_wang_20261114_v3\\conv3_first_bin_3class.npz",
+      "sha256": "1b7b87b9f01faad89277c313a1a9165801d59fb1771f604ebeef1e7d9e341c85",
+      "bytes": 14087401
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\pool_activity_all_test.npz",
+      "sha256": "4f0c4bd539f3906bed3b6849b2605979110c5c6cd8ac541888d470f5f5b7c7c3",
+      "bytes": 98476
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\per_noise_pools.json",
+      "sha256": "9928bead7f87af3b6fc6e2f39f821574957fb441b80d369f34920ac472a300df",
+      "bytes": 159962
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\class_unions.json",
+      "sha256": "956d3535bd425e1de43ae45fde4ea19848084e429c211212acf3a40731de621f",
+      "bytes": 151409
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\3class\\held_object_models.json",
+      "sha256": "46d2eb87d67119a7edf8f1e485005552e0a515defee07f2c5aec47fa29396959",
+      "bytes": 64392
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\behavioral_DT3_C1_20261118_01\\data\\behavioral_3class_DT3_C1.csv",
+      "sha256": "166b67604ec195cfd03978bab0f7bafc2518a9de29aa5927e2f02567e2319317",
+      "bytes": 10132604
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\input_provenance.json",
+      "sha256": "e1763fd3a08676279226fcb5c4a1d295e04de1610bf410aafaf6d705f41ba740",
+      "bytes": 2109
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\joint_conv3_wang_20261114_v3\\conv3_first_bin_4class.npz",
+      "sha256": "4a224620c09edfcf0c52b5c3aa6eeb7624bb69b37cd4d231698fa24f49344b96",
+      "bytes": 13354623
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\pool_activity_all_test.npz",
+      "sha256": "8b35fef2f203e6968b02c4a3af2b1be64f2b4195930a9d6932adb84fe29c373e",
+      "bytes": 137881
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\per_noise_pools.json",
+      "sha256": "e116da5e413146db1719c87eacc9bcc27fbeaeea4e34d09c2c0eace0b553bc03",
+      "bytes": 149637
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\class_unions.json",
+      "sha256": "561ee28105b06a3e98a1661765a0a9b63c2b1a0d498488af6e955c315fb27135",
+      "bytes": 119029
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\conv3_noise_specific_test_20261120_01\\4class\\held_object_models.json",
+      "sha256": "da25552776915d1b95516c5d0339e2bb4db6f4ae3f3fc59926f0bb26f3b28345",
+      "bytes": 86012
+    },
+    {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\behavioral_DT3_C1_20261118_01\\data\\behavioral_4class_DT3_C1.csv",
+      "sha256": "fc04402311b6998e835ea032c7b06f78773c20e69cc02afe53b0df99ecd879eb",
+      "bytes": 12074679
+    }
+  ],
+  "numerical_validation": {
+    "AMPA_integral_vs_tick_recurrence": "passed",
+    "released_full_pool_reconstruction": "passed",
+    "held_pool_response_reconstruction": "passed",
+    "original_input_manifest_hashes": "passed",
+    "human_metadata_and_endpoint_coverage": "passed"
+  },
+  "code_sha256": "547efa4f83f603387af235e6012af6e238ea09b246ba52d224f03d01a611764b"
+}

@@ -1,0 +1,553 @@
+{
+  "status": "complete_verified",
+  "task": "3class",
+  "images": 540,
+  "classes": [
+    "cow",
+    "dog",
+    "horse"
+  ],
+  "metrics": {
+    "previous_weighted_Softmax_zero_bias": {
+      "probability_Pearson_r": 0.9253732610979236,
+      "input_Pearson_r": 0.34885298178155927,
+      "cross_entropy_nats": 0.9008155058237896,
+      "human_entropy_nats": 0.8485394154173976,
+      "KL_nats": 0.05227609040639192,
+      "Brier": 0.02592798093638722,
+      "strict_choice_agreement": 0.5974025341130605,
+      "uniform_tie_choice_agreement": 0.5974025341130605,
+      "tied_images": 0,
+      "mean_class_noise_JSD_bits": 0.003275487769300141,
+      "empirical_best_deterministic_agreement": 0.6082553606237817,
+      "by_noise": [
+        {
+          "noise_percent": 68,
+          "images": 108,
+          "probability_Pearson_r": 0.9542507858267456,
+          "input_Pearson_r": 0.5368543223324616,
+          "cross_entropy_nats": 0.782786294205803,
+          "Brier": 0.037921798068252244,
+          "uniform_tie_choice_agreement": 0.7042153996101367
+        },
+        {
+          "noise_percent": 74,
+          "images": 108,
+          "probability_Pearson_r": 0.9599634143190381,
+          "input_Pearson_r": 0.5248656057467949,
+          "cross_entropy_nats": 0.8164037472159204,
+          "Brier": 0.023989285937972785,
+          "uniform_tie_choice_agreement": 0.6708820662768031
+        },
+        {
+          "noise_percent": 80,
+          "images": 108,
+          "probability_Pearson_r": 0.938608865807343,
+          "input_Pearson_r": 0.45485973414359204,
+          "cross_entropy_nats": 0.8908838494821762,
+          "Brier": 0.020834571362638242,
+          "uniform_tie_choice_agreement": 0.608406432748538
+        },
+        {
+          "noise_percent": 86,
+          "images": 108,
+          "probability_Pearson_r": 0.8895130052456449,
+          "input_Pearson_r": 0.3404428197931601,
+          "cross_entropy_nats": 0.9740537264930984,
+          "Brier": 0.022799252129062683,
+          "uniform_tie_choice_agreement": 0.539083820662768
+        },
+        {
+          "noise_percent": 92,
+          "images": 108,
+          "probability_Pearson_r": 0.7959711522626906,
+          "input_Pearson_r": 0.22103889853098183,
+          "cross_entropy_nats": 1.0399499117219497,
+          "Brier": 0.024094997184010133,
+          "uniform_tie_choice_agreement": 0.4644249512670566
+        }
+      ],
+      "by_option": [
+        {
+          "option": "cow",
+          "probability_Pearson_r": 0.9256849791577264,
+          "input_Pearson_r": 0.2749647787110171
+        },
+        {
+          "option": "dog",
+          "probability_Pearson_r": 0.9279730838224673,
+          "input_Pearson_r": 0.5059818452820857
+        },
+        {
+          "option": "horse",
+          "probability_Pearson_r": 0.9208696114374394,
+          "input_Pearson_r": 0.23485641611983984
+        }
+      ]
+    },
+    "previous_weighted_support_equal_sum_zero_bias": {
+      "probability_Pearson_r": 0.7383604339760104,
+      "input_Pearson_r": 0.3473516454975067,
+      "cross_entropy_nats": 5.234025857428494,
+      "human_entropy_nats": 0.8485394154173976,
+      "KL_nats": 4.385486442011096,
+      "Brier": 0.29482612708244027,
+      "strict_choice_agreement": 0.5478021442495127,
+      "uniform_tie_choice_agreement": 0.5654004223521767,
+      "tied_images": 25,
+      "mean_class_noise_JSD_bits": 0.06939061179911603,
+      "empirical_best_deterministic_agreement": 0.6082553606237817,
+      "by_noise": [
+        {
+          "noise_percent": 68,
+          "images": 108,
+          "probability_Pearson_r": 0.8042602638614782,
+          "input_Pearson_r": 0.5357705787957989,
+          "cross_entropy_nats": 4.329360862133218,
+          "Brier": 0.22790012875877008,
+          "uniform_tie_choice_agreement": 0.6516081871345031
+        },
+        {
+          "noise_percent": 74,
+          "images": 108,
+          "probability_Pearson_r": 0.8147574932543704,
+          "input_Pearson_r": 0.5276903213938842,
+          "cross_entropy_nats": 4.800860223531391,
+          "Brier": 0.22686664823549807,
+          "uniform_tie_choice_agreement": 0.6356968810916179
+        },
+        {
+          "noise_percent": 80,
+          "images": 108,
+          "probability_Pearson_r": 0.7600701987501743,
+          "input_Pearson_r": 0.45134389056486224,
+          "cross_entropy_nats": 5.505332620221123,
+          "Brier": 0.28591835179829705,
+          "uniform_tie_choice_agreement": 0.576693469785575
+        },
+        {
+          "noise_percent": 86,
+          "images": 108,
+          "probability_Pearson_r": 0.7062574113675425,
+          "input_Pearson_r": 0.334230497758583,
+          "cross_entropy_nats": 6.058677021559793,
+          "Brier": 0.3327916835014012,
+          "uniform_tie_choice_agreement": 0.5113832033788174
+        },
+        {
+          "noise_percent": 92,
+          "images": 108,
+          "probability_Pearson_r": 0.6062692198044952,
+          "input_Pearson_r": 0.22286669923359215,
+          "cross_entropy_nats": 5.475898559696948,
+          "Brier": 0.4006538231182351,
+          "uniform_tie_choice_agreement": 0.45162037037037034
+        }
+      ],
+      "by_option": [
+        {
+          "option": "cow",
+          "probability_Pearson_r": 0.6842548243240593,
+          "input_Pearson_r": 0.2695987239769318
+        },
+        {
+          "option": "dog",
+          "probability_Pearson_r": 0.7628584626629832,
+          "input_Pearson_r": 0.5134633812694204
+        },
+        {
+          "option": "horse",
+          "probability_Pearson_r": 0.7772222361641413,
+          "input_Pearson_r": 0.20499877184314302
+        }
+      ]
+    },
+    "previous_Pearson_selected_pure_zero_bias": {
+      "probability_Pearson_r": 0.7880838536136552,
+      "input_Pearson_r": 0.6573685954656812,
+      "cross_entropy_nats": 1.7756492106524469,
+      "human_entropy_nats": 0.8485394154173976,
+      "KL_nats": 0.9271097952350492,
+      "Brier": 0.18261373457288071,
+      "strict_choice_agreement": 0.5185038986354776,
+      "uniform_tie_choice_agreement": 0.5648156270305393,
+      "tied_images": 67,
+      "mean_class_noise_JSD_bits": 0.0451099369214766,
+      "empirical_best_deterministic_agreement": 0.6082553606237817,
+      "by_noise": [
+        {
+          "noise_percent": 68,
+          "images": 108,
+          "probability_Pearson_r": 0.8385886674238903,
+          "input_Pearson_r": 0.7315814318124657,
+          "cross_entropy_nats": 1.6044482955736579,
+          "Brier": 0.15097639770696827,
+          "uniform_tie_choice_agreement": 0.648659844054581
+        },
+        {
+          "noise_percent": 74,
+          "images": 108,
+          "probability_Pearson_r": 0.8894600977514232,
+          "input_Pearson_r": 0.7457688696345263,
+          "cross_entropy_nats": 1.683608527315108,
+          "Brier": 0.13023783894257532,
+          "uniform_tie_choice_agreement": 0.6532894736842104
+        },
+        {
+          "noise_percent": 80,
+          "images": 108,
+          "probability_Pearson_r": 0.8529948770933218,
+          "input_Pearson_r": 0.7225631747123894,
+          "cross_entropy_nats": 1.893100580995704,
+          "Brier": 0.15905302032674384,
+          "uniform_tie_choice_agreement": 0.5991471734892788
+        },
+        {
+          "noise_percent": 86,
+          "images": 108,
+          "probability_Pearson_r": 0.7514011432662683,
+          "input_Pearson_r": 0.6357621669343608,
+          "cross_entropy_nats": 1.8359614060936258,
+          "Brier": 0.20092430269268416,
+          "uniform_tie_choice_agreement": 0.5096085120207927
+        },
+        {
+          "noise_percent": 92,
+          "images": 108,
+          "probability_Pearson_r": 0.47670821446749334,
+          "input_Pearson_r": 0.42990083079965635,
+          "cross_entropy_nats": 1.86112724328414,
+          "Brier": 0.271877113195432,
+          "uniform_tie_choice_agreement": 0.4133731319038336
+        }
+      ],
+      "by_option": [
+        {
+          "option": "cow",
+          "probability_Pearson_r": 0.7727493111298356,
+          "input_Pearson_r": 0.5325356759964991
+        },
+        {
+          "option": "dog",
+          "probability_Pearson_r": 0.798343722335364,
+          "input_Pearson_r": 0.7873670514682067
+        },
+        {
+          "option": "horse",
+          "probability_Pearson_r": 0.786107619696234,
+          "input_Pearson_r": 0.5970178867009902
+        }
+      ]
+    },
+    "new_Softmax_selected_pure_zero_bias": {
+      "probability_Pearson_r": 0.8079403571863821,
+      "input_Pearson_r": 0.40607386539702855,
+      "cross_entropy_nats": 0.949745968804709,
+      "human_entropy_nats": 0.8485394154173976,
+      "KL_nats": 0.10120655338731133,
+      "Brier": 0.0574499435205674,
+      "strict_choice_agreement": 0.3706432748538012,
+      "uniform_tie_choice_agreement": 0.5286712150747239,
+      "tied_images": 242,
+      "mean_class_noise_JSD_bits": 0.003535301946677251,
+      "empirical_best_deterministic_agreement": 0.6082553606237817,
+      "by_noise": [
+        {
+          "noise_percent": 68,
+          "images": 108,
+          "probability_Pearson_r": 0.8590549810030814,
+          "input_Pearson_r": 0.4120830087161732,
+          "cross_entropy_nats": 0.8263135646832014,
+          "Brier": 0.0676834787019017,
+          "uniform_tie_choice_agreement": 0.6252802144249514
+        },
+        {
+          "noise_percent": 74,
+          "images": 108,
+          "probability_Pearson_r": 0.8668852361233519,
+          "input_Pearson_r": 0.4806228917902047,
+          "cross_entropy_nats": 0.863449143597367,
+          "Brier": 0.054845299741678795,
+          "uniform_tie_choice_agreement": 0.6053321962313192
+        },
+        {
+          "noise_percent": 80,
+          "images": 108,
+          "probability_Pearson_r": 0.826363214892739,
+          "input_Pearson_r": 0.4416893540615529,
+          "cross_entropy_nats": 0.9408840533086009,
+          "Brier": 0.05259622323282828,
+          "uniform_tie_choice_agreement": 0.547616146848603
+        },
+        {
+          "noise_percent": 86,
+          "images": 108,
+          "probability_Pearson_r": 0.7445053418749802,
+          "input_Pearson_r": 0.45519705805329813,
+          "cross_entropy_nats": 1.0227865511341623,
+          "Brier": 0.051948138080013494,
+          "uniform_tie_choice_agreement": 0.4776640675763482
+        },
+        {
+          "noise_percent": 92,
+          "images": 108,
+          "probability_Pearson_r": 0.45610668656252124,
+          "input_Pearson_r": 0.27065510521967945,
+          "cross_entropy_nats": 1.0952965313002136,
+          "Brier": 0.06017657784641469,
+          "uniform_tie_choice_agreement": 0.3874634502923977
+        }
+      ],
+      "by_option": [
+        {
+          "option": "cow",
+          "probability_Pearson_r": 0.7654877368833357,
+          "input_Pearson_r": 0.20990302260858298
+        },
+        {
+          "option": "dog",
+          "probability_Pearson_r": 0.8329373931800096,
+          "input_Pearson_r": 0.5904788947592006
+        },
+        {
+          "option": "horse",
+          "probability_Pearson_r": 0.8105071629668948,
+          "input_Pearson_r": 0.348212455703181
+        }
+      ]
+    },
+    "same_new_support_weighted_Softmax_zero_bias": {
+      "probability_Pearson_r": 0.8187892003846968,
+      "input_Pearson_r": 0.4165075375308427,
+      "cross_entropy_nats": 0.9423636320655616,
+      "human_entropy_nats": 0.8485394154173976,
+      "KL_nats": 0.09382421664816398,
+      "Brier": 0.05391324681432484,
+      "strict_choice_agreement": 0.4359649122807018,
+      "uniform_tie_choice_agreement": 0.5378167641325536,
+      "tied_images": 165,
+      "mean_class_noise_JSD_bits": 0.0049124131164397355,
+      "empirical_best_deterministic_agreement": 0.6082553606237817,
+      "by_noise": [
+        {
+          "noise_percent": 68,
+          "images": 108,
+          "probability_Pearson_r": 0.8718482815133961,
+          "input_Pearson_r": 0.4304005402406537,
+          "cross_entropy_nats": 0.8165245575103344,
+          "Brier": 0.062883349458732,
+          "uniform_tie_choice_agreement": 0.6427956465237167
+        },
+        {
+          "noise_percent": 74,
+          "images": 108,
+          "probability_Pearson_r": 0.8807466977731813,
+          "input_Pearson_r": 0.498375758842045,
+          "cross_entropy_nats": 0.8530900799868426,
+          "Brier": 0.04985414284943968,
+          "uniform_tie_choice_agreement": 0.6194525666016893
+        },
+        {
+          "noise_percent": 80,
+          "images": 108,
+          "probability_Pearson_r": 0.8221747974355526,
+          "input_Pearson_r": 0.4407924752248424,
+          "cross_entropy_nats": 0.940987795775594,
+          "Brier": 0.0536768527283091,
+          "uniform_tie_choice_agreement": 0.5554093567251461
+        },
+        {
+          "noise_percent": 86,
+          "images": 108,
+          "probability_Pearson_r": 0.7429461160449471,
+          "input_Pearson_r": 0.45223907290143994,
+          "cross_entropy_nats": 1.0165796574335932,
+          "Brier": 0.049345498601426147,
+          "uniform_tie_choice_agreement": 0.4821393762183235
+        },
+        {
+          "noise_percent": 92,
+          "images": 108,
+          "probability_Pearson_r": 0.4701811181922572,
+          "input_Pearson_r": 0.27262326437328294,
+          "cross_entropy_nats": 1.0846360696214428,
+          "Brier": 0.0538063904337173,
+          "uniform_tie_choice_agreement": 0.3892868745938922
+        }
+      ],
+      "by_option": [
+        {
+          "option": "cow",
+          "probability_Pearson_r": 0.7772027084627448,
+          "input_Pearson_r": 0.20950258154989482
+        },
+        {
+          "option": "dog",
+          "probability_Pearson_r": 0.8451823991654414,
+          "input_Pearson_r": 0.5805257120977731
+        },
+        {
+          "option": "horse",
+          "probability_Pearson_r": 0.8212117260824362,
+          "input_Pearson_r": 0.37974026287882456
+        }
+      ]
+    }
+  },
+  "selected_counts": {
+    "cow": 26,
+    "dog": 42,
+    "horse": 36
+  },
+  "best_search_start": "uniform_gradient_top_1",
+  "optimization_audit": {
+    "best_add_remove_loss_delta": 6.29828521737981e-07,
+    "best_swap_loss_delta": -6.071532165918825e-18,
+    "no_improving_single_add_remove_or_swap": true,
+    "total_size_cap_reached": false,
+    "tolerance": 1e-10
+  },
+  "tested_starts": [
+    {
+      "name": "uniform_gradient_top_1",
+      "cross_entropy": 0.949745968804709,
+      "counts": [
+        26,
+        42,
+        36
+      ]
+    },
+    {
+      "name": "uniform_gradient_top_4",
+      "cross_entropy": 0.954069022193113,
+      "counts": [
+        25,
+        43,
+        39
+      ]
+    },
+    {
+      "name": "uniform_gradient_top_16",
+      "cross_entropy": 0.9580296366605896,
+      "counts": [
+        30,
+        36,
+        36
+      ]
+    },
+    {
+      "name": "uniform_gradient_top_64",
+      "cross_entropy": 0.9571726576409784,
+      "counts": [
+        38,
+        50,
+        50
+      ]
+    },
+    {
+      "name": "random_top512_20261120",
+      "cross_entropy": 0.9610077660724095,
+      "counts": [
+        43,
+        49,
+        41
+      ]
+    },
+    {
+      "name": "random_top512_20261121",
+      "cross_entropy": 0.9551662705881852,
+      "counts": [
+        39,
+        46,
+        44
+      ]
+    },
+    {
+      "name": "random_top512_20261122",
+      "cross_entropy": 0.9633153827489199,
+      "counts": [
+        30,
+        39,
+        38
+      ]
+    },
+    {
+      "name": "converged_strict_global_Softmax",
+      "cross_entropy": 0.9531528180212606,
+      "counts": [
+        19,
+        30,
+        34
+      ]
+    },
+    {
+      "name": "rounded_weighted_reference_3112026",
+      "cross_entropy": 0.9727470867462704,
+      "counts": [
+        33,
+        52,
+        55
+      ]
+    },
+    {
+      "name": "rounded_weighted_reference_3112027",
+      "cross_entropy": 0.9563468391538893,
+      "counts": [
+        40,
+        49,
+        49
+      ]
+    },
+    {
+      "name": "rounded_weighted_reference_3112028",
+      "cross_entropy": 0.9718727092355179,
+      "counts": [
+        41,
+        54,
+        53
+      ]
+    }
+  ],
+  "objective": "Mean Softmax cross entropy against the empirical human choice fraction per image; fixed temperature 1.",
+  "pure_coefficients": 1,
+  "pure_bias": 0,
+  "fitted_gain_or_temperature": false,
+  "pool_size_normalization": false,
+  "fixed_pool_for_all_noise_levels": true,
+  "nominal_noise_required_at_inference": false,
+  "choice_only_targets": true,
+  "DT_RT_confidence_targets_used": false,
+  "fit_scope": "All original images and available human choices; no new holdout requirement.",
+  "all_spatial_neurons_scanned": 90000,
+  "candidate_counts": {
+    "cow": 46429,
+    "dog": 65716,
+    "horse": 37129
+  },
+  "eligibility_same_as_previous_pure_Pearson_selection": false,
+  "eligibility": "Globally or at least one noise-level human-choice selective; same final pool at all noises.",
+  "retains_every_old_weighted_neuron_as_candidate": true,
+  "duplicate_activity_patterns_preserved": true,
+  "constant_activity_candidates_excluded": true,
+  "global_combinatorial_optimum_not_claimed": true,
+  "maximum_total_pool_size": 4096,
+  "secondary_weighted_refit_is_separate": true,
+  "no_new_SNN_Wang_or_Gaussian_Poisson_run": true,
+  "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+  "activation_sha256": "3405730d44f26ec33a0edc971d63feb8180fed7b5bcc9eb6a13b0cc1c120bbf7",
+  "old_sources_unchanged": true,
+  "original_source_sha256": {
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\noise_group_competition_20261120_01\\3class\\report.json": "598670452f3672e63a0e186cc3852a230275837dedad813ffac8c53373b7a625",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\noise_group_competition_20261120_01\\3class\\pooled_zero_bias_pools.json": "6448fde3249f212f88c4f2743b22c8bfd3cbf6319e8978589cb418be7b8cf913",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\noise_group_competition_20261120_01\\3class\\pooled_zero_bias_input.npz": "03813ab10168db4f45918e5c522298b70549dd7b529376178b3016496b2c6178",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\noise_group_competition_20261120_01\\3class\\all_image_comparison.npz": "d95c4bd327fd789cba2e9f21751b446beb5faaeeb5e81036bd4d4bd166ff30b0",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\pure_choice_reselection_20261120_01\\3class\\pure_pools.json": "8ed4bd4a3aafb9a5ccfda0fd56bc1f0027328b40c6024038b665957cb5507310",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\joint_conv3_wang_20261114_v3\\conv3_first_bin_3class.npz": "1b7b87b9f01faad89277c313a1a9165801d59fb1771f604ebeef1e7d9e341c85",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\behavioral_DT3_C1_20261118_01\\data\\behavioral_3class_DT3_C1.csv": "166b67604ec195cfd03978bab0f7bafc2518a9de29aa5927e2f02567e2319317",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\pure_softmax_choice_20261120_01\\3class\\pure_softmax_pools.json": "4d92f60b26a20c9f8a175ffc6a74a7b50e794f5ef4a8783a36d1208628009453"
+  },
+  "optimizer_sha256": "b3b720eb0c6d397132e698e0027ee5800afdf8636ff7bfc0676bd0e356bc2683",
+  "candidate_code_sha256": "1be77b29dee31744eca4d0ef33b4a7ad7d7669ababdc5b6fe2f3c2b518384bc9",
+  "runner_sha256": "f6e0b69b05f3c3914b14f26dfdfc5bd72aa204bb42093437fabbb699962b474a",
+  "runtime_s": 346.4219999999623
+}

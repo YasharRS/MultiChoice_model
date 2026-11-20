@@ -1,0 +1,94 @@
+{
+  "status": "complete_verified",
+  "tasks": [
+    {
+      "task": "3class",
+      "images": 540,
+      "subjects": 20,
+      "human_choice_rows": 10785,
+      "raw_human_targets_verified": true,
+      "all_image_runtime_replay_exact": true,
+      "probability_formula_independently_verified": true,
+      "temporal_events_exact": true,
+      "all_coefficients_one": true,
+      "bias_zero": true,
+      "temperature_one": true,
+      "selectivity_in_global_or_a_noise_stratum_verified": true,
+      "silent_input_zero_drive_uniform_probability": true,
+      "foreign_visual_identities_rejected": true,
+      "all_original_source_hashes_unchanged": true,
+      "all_candidate_local_audit_passed": true
+    },
+    {
+      "task": "4class",
+      "images": 720,
+      "subjects": 20,
+      "human_choice_rows": 14324,
+      "raw_human_targets_verified": true,
+      "all_image_runtime_replay_exact": true,
+      "probability_formula_independently_verified": true,
+      "temporal_events_exact": true,
+      "all_coefficients_one": true,
+      "bias_zero": true,
+      "temperature_one": true,
+      "selectivity_in_global_or_a_noise_stratum_verified": true,
+      "silent_input_zero_drive_uniform_probability": true,
+      "foreign_visual_identities_rejected": true,
+      "all_original_source_hashes_unchanged": true,
+      "all_candidate_local_audit_passed": true
+    }
+  ],
+  "primary_models": {
+    "3class": {
+      "primary_model": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\pure_softmax_choice_20261120_01\\primary\\3class\\pure_softmax_pools.npz",
+      "source_folder": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\pure_softmax_choice_20261120_01\\compound_search\\3class",
+      "selected_counts": {
+        "cow": 28,
+        "dog": 50,
+        "horse": 42
+      },
+      "common_physical_neurons_across_all_option_pools": 0,
+      "selection_criterion": "Lowest all-image human-choice cross entropy after Softmax; all coefficients 1, bias 0, temperature 1.",
+      "no_noise_input": true,
+      "global_optimum_not_claimed": true
+    },
+    "4class": {
+      "primary_model": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\pure_softmax_choice_20261120_01\\primary\\4class\\pure_softmax_pools.npz",
+      "source_folder": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\pure_softmax_choice_20261120_01\\compound_search\\4class",
+      "selected_counts": {
+        "car": 36,
+        "cow": 31,
+        "cup": 48,
+        "pear": 40
+      },
+      "common_physical_neurons_across_all_option_pools": 0,
+      "selection_criterion": "Lowest all-image human-choice cross entropy after Softmax; all coefficients 1, bias 0, temperature 1.",
+      "no_noise_input": true,
+      "global_optimum_not_claimed": true
+    }
+  },
+  "pure_coefficients": 1,
+  "pure_bias": 0,
+  "fixed_softmax_temperature": 1,
+  "no_fitted_gain": true,
+  "all_original_images_used": true,
+  "no_new_holdout_requirement": true,
+  "Gaussian_Poisson_Wang_not_run": true,
+  "no_DT_RT_confidence_targets": true,
+  "highest_probability_correlation_export": [
+    {
+      "task": "3class",
+      "images": 540,
+      "probability_Pearson_r": 0.8706858454304515,
+      "cross_entropy_nats": 1.0360089685860507,
+      "all_image_runtime_replay_exact": true
+    },
+    {
+      "task": "4class",
+      "images": 720,
+      "probability_Pearson_r": 0.9679720514464117,
+      "cross_entropy_nats": 0.5645900704291066,
+      "all_image_runtime_replay_exact": true
+    }
+  ]
+}

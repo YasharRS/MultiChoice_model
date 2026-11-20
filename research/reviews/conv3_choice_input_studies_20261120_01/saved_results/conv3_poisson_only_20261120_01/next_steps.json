@@ -1,0 +1,71 @@
+{
+  "schema": "proposed_poisson_only_native_next_steps_v1",
+  "decision_id": "conv3_positive_weight_zero_bias_poisson_only_20261120_01",
+  "status": "proposal_not_launched",
+  "execution_started": false,
+  "remote_jobs_launched": 0,
+  "objective": "Calibrate the selected physical Poisson input against native Wang choices, while preserving the fixed Conv3 neurons and weights.",
+  "invariant": "No Gaussian, no bias, no new class/noise-specific neuron groups, no extra gains or duration conversion.",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "balanced_native_pilot",
+      "status": "proposed",
+      "scope": "Balanced subset covering every class and all five noise levels in both tasks; full physical timeline remains 3000 ms.",
+      "proposed_images_per_class_noise": 4,
+      "task_images": {
+        "3class": 60,
+        "4class": 80
+      },
+      "independent_neural_repeats_per_image": 3,
+      "parameter_to_vary": "one shared positive mu0 per task, identical for all images/classes/noises within that task",
+      "starting_gain_grid": [
+        0.25,
+        0.5,
+        1,
+        2,
+        4
+      ],
+      "allow_range_extension_only_if_required": true,
+      "other_parameters": "Use one explicitly declared native baseline and one fixed decision threshold during gain comparison; keep circuit, background, geometry, offsets and confidence mappings fixed.",
+      "checks": [
+        "native rate delivery matches saved packet exactly once",
+        "numerical stability",
+        "stimulus sensitivity",
+        "premature decisions",
+        "ties and timeouts",
+        "per-option decisions",
+        "seed independence"
+      ],
+      "selection_warning": "This pilot diagnoses operation and gain range; it does not accept a full behavioral fit."
+    },
+    {
+      "stage": 2,
+      "name": "all_image_choice_comparison",
+      "status": "proposed",
+      "scope": "All 540 and 720 images; at least three actual independent neural repeats for each shortlisted gain identity.",
+      "outputs": [
+        "per-image choice fractions and full confusion",
+        "accuracy and choice bias by class and noise",
+        "equally weighted class-by-noise accuracy MAE",
+        "full human choice-distribution Brier and Pearson r",
+        "ties/timeouts and Monte Carlo uncertainty"
+      ],
+      "optimization_scope": "choices first; no new neuron/weight training and no DT/RT fitting"
+    },
+    {
+      "stage": 3,
+      "name": "confirm_one_frozen_identity_per_task",
+      "status": "proposed",
+      "scope": "At least 10 actual independent native neural repeats per image for the final candidate, retaining all images and required circuit controls.",
+      "rule": "Global decision-threshold fitting, if later needed, follows the existing registered policy and is attributed separately from mu0 changes; no class/noise-specific thresholds.",
+      "limitation": "A choice-only result is not joint choice+DT acceptance. Final joint acceptance/stopping remains governed by the unchanged FIT_POLICY_CURRENT policy; no confidence or RT fit is implied."
+    }
+  ],
+  "reason_for_next_stage": "Input statistics and interface are ready; only actual native dynamics can establish the useful mu0 and circuit choice quality.",
+  "existing_fit_policy_pointer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\FIT_POLICY_CURRENT.json",
+    "sha256": "92e7ef3d3ba8cef6d86ab76e0e8037a41655708bd82463003d9027dcb6198428",
+    "bytes": 1136
+  }
+}

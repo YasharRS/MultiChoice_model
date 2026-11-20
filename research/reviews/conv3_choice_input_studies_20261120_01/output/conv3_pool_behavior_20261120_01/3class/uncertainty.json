@@ -1,0 +1,110 @@
+{
+  "conditional_fixed_predictions_object_and_participant_bootstrap_95_percent": {
+    "delivered_specific": {
+      "agreement": [
+        0.4300891149893082,
+        0.523501718488376
+      ],
+      "choice_r": [
+        -0.17241505522823036,
+        0.04994445435252472
+      ],
+      "DT_r": [
+        0.13858901594360454,
+        0.3756133971803485
+      ],
+      "RT_r": [
+        0.0896171984108026,
+        0.3228264150859432
+      ]
+    },
+    "delivered_union": {
+      "agreement": [
+        0.36911600212652845,
+        0.4655045561483641
+      ],
+      "choice_r": [
+        -0.36144418046689336,
+        -0.10209625034868362
+      ],
+      "DT_r": [
+        0.0024802910170511347,
+        0.23190590835363017
+      ],
+      "RT_r": [
+        0.0206371893958368,
+        0.22004614230338407
+      ]
+    },
+    "object_held_specific": {
+      "agreement": [
+        0.33193079125392017,
+        0.40849090120122306
+      ],
+      "choice_r": [
+        -0.20376019906139392,
+        0.023480205683721188
+      ],
+      "DT_r": [
+        0.023529864966134156,
+        0.18102439276561938
+      ],
+      "RT_r": [
+        0.01144674152577362,
+        0.18187855827182262
+      ]
+    }
+  },
+  "bootstrap_draws": 1000,
+  "conditioning": "Neuron pools fixed to each saved arm; these intervals do not refit the pools or readout.",
+  "human_half_to_half_consistency": {
+    "choice_accuracy": {
+      "median_r": 0.5868044649940944,
+      "split_percentiles_2_5_97_5": [
+        0.5378290774435601,
+        0.6274089514942538
+      ]
+    },
+    "DT": {
+      "median_r": 0.32307272675825516,
+      "split_percentiles_2_5_97_5": [
+        0.2729467912274366,
+        0.39753614313121727
+      ]
+    },
+    "RT": {
+      "median_r": 0.2633047980142023,
+      "split_percentiles_2_5_97_5": [
+        0.20667071997298322,
+        0.33435147791135145
+      ]
+    }
+  },
+  "human_consistency_splits": 200,
+  "probe_increment_over_known_noise": {
+    "draws": 1000,
+    "method": "Paired object-within-class and held-participant-group bootstrap, conditional on the 25 saved fitted models and five participant groups; no retraining.",
+    "intervals_95_percent": {
+      "DT": {
+        "MAE_improvement_s": [
+          -0.0027975394546001036,
+          0.002076125967786241
+        ],
+        "relative_R2": [
+          -0.08484489110777538,
+          0.02478974307343341
+        ]
+      },
+      "RT": {
+        "MAE_improvement_s": [
+          -0.0033520446548080513,
+          0.003431853076335259
+        ],
+        "relative_R2": [
+          -0.03312343459934936,
+          0.02161527495480331
+        ]
+      }
+    }
+  }
+}
