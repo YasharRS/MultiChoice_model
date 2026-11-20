@@ -1,0 +1,389 @@
+{
+  "schema": "frozen_input_time_horizon_resolution_and_duration_limits_v1",
+  "date": "2026-11-20",
+  "meanings": {
+    "vision_steps": "Current S1 uses 30 ordered latency bins, explicitly not milliseconds. Re-encoding at 60 bins and re-extracting Conv3 is a new, unmeasured representation intervention.",
+    "native_Wang_dt_ms": 0.1,
+    "prefix_comparison": "Integrate different fractions of the same existing 500ms stream, not a counterfactual new presentation-duration experiment.",
+    "refinement": "Split each existing bin into equal-or-nearest-grid subintervals with identical per-channel rates and preserve every original boundary.",
+    "stretch": "Stretch all existing bin widths by factor two, preserving either total expected events or per-bin rates; no new visual extraction.",
+    "human_reference": "Unchanged observed human cohort; no human exposure-duration manipulation was measured."
+  },
+  "tasks": {
+    "3class": {
+      "input_identity": "7466d0a1bd51b44c32b263ad907e07aac594668006983e6f5bbc01b5944d48de",
+      "observed_horizons": [
+        {
+          "horizon_ms": 50,
+          "difficulty_Pearson_r": 0.04200895497833347,
+          "difficulty_within_class_noise_Pearson_r": -0.054350089445502264,
+          "accuracy_pattern_MAE_pp": 14.204353054353055,
+          "input_leading_fraction": 0.4462962962962963
+        },
+        {
+          "horizon_ms": 100,
+          "difficulty_Pearson_r": 0.11492606305409778,
+          "difficulty_within_class_noise_Pearson_r": 0.02189236643031193,
+          "accuracy_pattern_MAE_pp": 13.277898027898027,
+          "input_leading_fraction": 0.6111111111111112
+        },
+        {
+          "horizon_ms": 150,
+          "difficulty_Pearson_r": 0.19594445850650655,
+          "difficulty_within_class_noise_Pearson_r": 0.11783959200391204,
+          "accuracy_pattern_MAE_pp": 12.737445887445885,
+          "input_leading_fraction": 0.6685185185185185
+        },
+        {
+          "horizon_ms": 200,
+          "difficulty_Pearson_r": 0.2214425844864229,
+          "difficulty_within_class_noise_Pearson_r": 0.17304543883927045,
+          "accuracy_pattern_MAE_pp": 14.58929773929774,
+          "input_leading_fraction": 0.6981481481481482
+        },
+        {
+          "horizon_ms": 250,
+          "difficulty_Pearson_r": 0.24315195901259323,
+          "difficulty_within_class_noise_Pearson_r": 0.21384184483959787,
+          "accuracy_pattern_MAE_pp": 15.885594035594032,
+          "input_leading_fraction": 0.7111111111111111
+        },
+        {
+          "horizon_ms": 300,
+          "difficulty_Pearson_r": 0.26382595500672873,
+          "difficulty_within_class_noise_Pearson_r": 0.24683816898774757,
+          "accuracy_pattern_MAE_pp": 17.922631072631066,
+          "input_leading_fraction": 0.7277777777777777
+        },
+        {
+          "horizon_ms": 350,
+          "difficulty_Pearson_r": 0.27614163029449723,
+          "difficulty_within_class_noise_Pearson_r": 0.2671214346663964,
+          "accuracy_pattern_MAE_pp": 18.144853294853295,
+          "input_leading_fraction": 0.7314814814814815
+        },
+        {
+          "horizon_ms": 400,
+          "difficulty_Pearson_r": 0.28223727093103224,
+          "difficulty_within_class_noise_Pearson_r": 0.27813363491143445,
+          "accuracy_pattern_MAE_pp": 18.700408850408845,
+          "input_leading_fraction": 0.737037037037037
+        },
+        {
+          "horizon_ms": 450,
+          "difficulty_Pearson_r": 0.28682733186615866,
+          "difficulty_within_class_noise_Pearson_r": 0.28516880174083814,
+          "accuracy_pattern_MAE_pp": 18.51522366522366,
+          "input_leading_fraction": 0.7388888888888889
+        },
+        {
+          "horizon_ms": 500,
+          "difficulty_Pearson_r": 0.2996915268953841,
+          "difficulty_within_class_noise_Pearson_r": 0.2953903307520553,
+          "accuracy_pattern_MAE_pp": 19.070779220779215,
+          "input_leading_fraction": 0.7444444444444445
+        }
+      ],
+      "change_100_to_500": {
+        "delta_r": 0.1847654638412863,
+        "accuracy_MAE_change_pp": 5.792881192881188,
+        "accuracy_MAE_relative_change_percent": 43.62799880455353
+      },
+      "class_accuracy_error_changes": {
+        "cow": {
+          "MAE_100_ms_pp": 12.840836940836946,
+          "MAE_500_ms_pp": 16.109956709956712,
+          "MAE_change_pp": 3.269119769119767
+        },
+        "dog": {
+          "MAE_100_ms_pp": 11.388095238095234,
+          "MAE_500_ms_pp": 31.38809523809523,
+          "MAE_change_pp": 19.999999999999993
+        },
+        "horse": {
+          "MAE_100_ms_pp": 15.604761904761904,
+          "MAE_500_ms_pp": 9.714285714285705,
+          "MAE_change_pp": -5.8904761904762
+        }
+      },
+      "pure_refinement_of_same_30_piecewise_constant_bins": {
+        "60": {
+          "100": {
+            "max_abs_expected_mean_rate_difference_hz": 2.2737367544323206e-13,
+            "max_abs_normalized_margin_difference": 2.0925101928970236e-16,
+            "changed_channel_leaders": 0
+          },
+          "500": {
+            "max_abs_expected_mean_rate_difference_hz": 7.958078640513122e-13,
+            "max_abs_normalized_margin_difference": 5.551115123125783e-16,
+            "changed_channel_leaders": 0
+          }
+        },
+        "120": {
+          "100": {
+            "max_abs_expected_mean_rate_difference_hz": 3.410605131648481e-13,
+            "max_abs_normalized_margin_difference": 2.2898349882893854e-16,
+            "changed_channel_leaders": 0
+          },
+          "500": {
+            "max_abs_expected_mean_rate_difference_hz": 1.2505552149377763e-12,
+            "max_abs_normalized_margin_difference": 7.077671781985373e-16,
+            "changed_channel_leaders": 0
+          }
+        }
+      },
+      "pure_500_to_1000_time_stretch_of_same_evidence": {
+        "preserve_events": {
+          "duration_ms": 1000,
+          "max_abs_normalized_margin_difference": 0.0,
+          "changed_full_stream_channel_leaders": 0,
+          "native_Wang_response_measured": false
+        },
+        "preserve_rate_double_events": {
+          "duration_ms": 1000,
+          "max_abs_normalized_margin_difference": 0.0,
+          "changed_full_stream_channel_leaders": 0,
+          "native_Wang_response_measured": false
+        }
+      },
+      "existing_delayed_native_readout_diagnostic": {
+        "baseline_MAE_accuracy_pp_DT_ms_Cpoints": [
+          9.578186628186627,
+          43.27251769210009,
+          10.62907142817558
+        ],
+        "best_joint_delay_ms": 0.0,
+        "best_joint_MAE_accuracy_pp_DT_ms_Cpoints": [
+          9.578186628186627,
+          43.27251769210009,
+          10.62907142817558
+        ],
+        "any_nominal_eligible_primary_point_gate_passed": false,
+        "scope": "Existing frozen reference paths, local delayed threshold readout plus threshold scan; not a longer presentation or altered native dynamics."
+      }
+    },
+    "4class": {
+      "input_identity": "85864481a13db182f66e40c4bc2fc8d4ef73a1cae2274e491c301e97e5ea591d",
+      "observed_horizons": [
+        {
+          "horizon_ms": 50,
+          "difficulty_Pearson_r": 0.08543520895361058,
+          "difficulty_within_class_noise_Pearson_r": 0.06516866116924193,
+          "accuracy_pattern_MAE_pp": 37.375209023003144,
+          "input_leading_fraction": 0.4652777777777778
+        },
+        {
+          "horizon_ms": 100,
+          "difficulty_Pearson_r": 0.28618464710998415,
+          "difficulty_within_class_noise_Pearson_r": 0.2528075157253201,
+          "accuracy_pattern_MAE_pp": 8.307468593498005,
+          "input_leading_fraction": 0.8041666666666667
+        },
+        {
+          "horizon_ms": 150,
+          "difficulty_Pearson_r": 0.33468992235384676,
+          "difficulty_within_class_noise_Pearson_r": 0.2934267500305821,
+          "accuracy_pattern_MAE_pp": 9.077288642729815,
+          "input_leading_fraction": 0.8819444444444444
+        },
+        {
+          "horizon_ms": 200,
+          "difficulty_Pearson_r": 0.3295474637394281,
+          "difficulty_within_class_noise_Pearson_r": 0.29419683383325107,
+          "accuracy_pattern_MAE_pp": 9.91062197606315,
+          "input_leading_fraction": 0.8986111111111111
+        },
+        {
+          "horizon_ms": 250,
+          "difficulty_Pearson_r": 0.32665593050543673,
+          "difficulty_within_class_noise_Pearson_r": 0.289203943393306,
+          "accuracy_pattern_MAE_pp": 10.049510864952039,
+          "input_leading_fraction": 0.9111111111111111
+        },
+        {
+          "horizon_ms": 300,
+          "difficulty_Pearson_r": 0.32703311614366926,
+          "difficulty_within_class_noise_Pearson_r": 0.2869042238759513,
+          "accuracy_pattern_MAE_pp": 11.021733087174258,
+          "input_leading_fraction": 0.9263888888888889
+        },
+        {
+          "horizon_ms": 350,
+          "difficulty_Pearson_r": 0.3246740894101162,
+          "difficulty_within_class_noise_Pearson_r": 0.28662744473910734,
+          "accuracy_pattern_MAE_pp": 10.327288642729815,
+          "input_leading_fraction": 0.9291666666666667
+        },
+        {
+          "horizon_ms": 400,
+          "difficulty_Pearson_r": 0.32237118913344087,
+          "difficulty_within_class_noise_Pearson_r": 0.2864092167497049,
+          "accuracy_pattern_MAE_pp": 10.354786308462778,
+          "input_leading_fraction": 0.9375
+        },
+        {
+          "horizon_ms": 450,
+          "difficulty_Pearson_r": 0.3205211171296061,
+          "difficulty_within_class_noise_Pearson_r": 0.28654255275454255,
+          "accuracy_pattern_MAE_pp": 11.18811964179611,
+          "input_leading_fraction": 0.9458333333333333
+        },
+        {
+          "horizon_ms": 500,
+          "difficulty_Pearson_r": 0.3194714029761639,
+          "difficulty_within_class_noise_Pearson_r": 0.2862982635258207,
+          "accuracy_pattern_MAE_pp": 11.327008530684997,
+          "input_leading_fraction": 0.9472222222222222
+        }
+      ],
+      "change_100_to_500": {
+        "delta_r": 0.03328675586617974,
+        "accuracy_MAE_change_pp": 3.019539937186993,
+        "accuracy_MAE_relative_change_percent": 36.34729283900384
+      },
+      "class_accuracy_error_changes": {
+        "car": {
+          "MAE_100_ms_pp": 20.41974789915966,
+          "MAE_500_ms_pp": 3.278011204481788,
+          "MAE_change_pp": -17.14173669467787
+        },
+        "cow": {
+          "MAE_100_ms_pp": 4.539792886851708,
+          "MAE_500_ms_pp": 14.93111790170613,
+          "MAE_change_pp": 10.391325014854424
+        },
+        "cup": {
+          "MAE_100_ms_pp": 2.932166199813262,
+          "MAE_500_ms_pp": 11.205182072829132,
+          "MAE_change_pp": 8.27301587301587
+        },
+        "pear": {
+          "MAE_100_ms_pp": 5.338167388167386,
+          "MAE_500_ms_pp": 15.89372294372294,
+          "MAE_change_pp": 10.555555555555554
+        }
+      },
+      "pure_refinement_of_same_30_piecewise_constant_bins": {
+        "60": {
+          "100": {
+            "max_abs_expected_mean_rate_difference_hz": 1.1368683772161603e-13,
+            "max_abs_normalized_margin_difference": 2.7755575615628914e-16,
+            "changed_channel_leaders": 0
+          },
+          "500": {
+            "max_abs_expected_mean_rate_difference_hz": 4.547473508864641e-13,
+            "max_abs_normalized_margin_difference": 4.996003610813204e-16,
+            "changed_channel_leaders": 0
+          }
+        },
+        "120": {
+          "100": {
+            "max_abs_expected_mean_rate_difference_hz": 1.4210854715202004e-13,
+            "max_abs_normalized_margin_difference": 3.0791341698588326e-16,
+            "changed_channel_leaders": 0
+          },
+          "500": {
+            "max_abs_expected_mean_rate_difference_hz": 5.684341886080801e-13,
+            "max_abs_normalized_margin_difference": 9.992007221626409e-16,
+            "changed_channel_leaders": 0
+          }
+        }
+      },
+      "pure_500_to_1000_time_stretch_of_same_evidence": {
+        "preserve_events": {
+          "duration_ms": 1000,
+          "max_abs_normalized_margin_difference": 0.0,
+          "changed_full_stream_channel_leaders": 0,
+          "native_Wang_response_measured": false
+        },
+        "preserve_rate_double_events": {
+          "duration_ms": 1000,
+          "max_abs_normalized_margin_difference": 0.0,
+          "changed_full_stream_channel_leaders": 0,
+          "native_Wang_response_measured": false
+        }
+      },
+      "existing_delayed_native_readout_diagnostic": {
+        "baseline_MAE_accuracy_pp_DT_ms_Cpoints": [
+          8.151494991936163,
+          46.15489432864052,
+          5.678965631283304
+        ],
+        "best_joint_delay_ms": 100.0,
+        "best_joint_MAE_accuracy_pp_DT_ms_Cpoints": [
+          8.130860071301244,
+          46.824326641933936,
+          6.618571287297073
+        ],
+        "any_nominal_eligible_primary_point_gate_passed": false,
+        "scope": "Existing frozen reference paths, local delayed threshold readout plus threshold scan; not a longer presentation or altered native dynamics."
+      }
+    }
+  },
+  "limits": [
+    "Existing prefix associations and grid maxima are descriptive, not held-out time selection or causal changes in native fit.",
+    "Zero change under pure resampling/stretch refers to full-stream normalized-margin and channel-leader diagnostics, not to nonlinear Wang dynamics.",
+    "True new SNN extraction with more bins, additional evidence after 500ms, and new human display durations have no measured improvement here.",
+    "No extrapolation of correlation beyond observed 500ms is justified."
+  ],
+  "new_fits": 0,
+  "new_neural_simulations": 0,
+  "sources": [
+    {
+      "local_source": "local_project/output/input_stream_quality_20261119_01/report.json",
+      "original_sha256": "300e31b455c4b707f496c86f90ab2757a33199a7deb784d00d51d050490c076b"
+    },
+    {
+      "local_source": "local_project/output/filtered_wang_fit_20261118_01/frozen_input_connector_lineage_01.json",
+      "original_sha256": "fc72f2935e2beae572f51a294676afbf4de070e0c29f3785c83792743abd20e5"
+    },
+    {
+      "local_source": "local_project/output/filtered_wang_fit_20261118_01/K3_CrossingCredit_pair_input_export_01/export_manifest.json",
+      "original_sha256": "7f756a1419a6774ab29e4aced41df8bb4ffd67bcd20aed5c1f4f8ea4026bdd70"
+    },
+    {
+      "local_source": "local_project/output/fit_repair_20261119_01/delayed_readout_probe_01/report.json",
+      "original_sha256": "d839bf620a0ec9a1dd41eca3b0272ee261cabbae99359c26039ccd79fef98cbb"
+    },
+    {
+      "local_source": "model_repository/vision/preprocessing.py",
+      "original_sha256": "0923a435dbb6f73aa6be8a76ca1c45f33b7a6bd42bf405b31c4415d0ca106e6c"
+    },
+    {
+      "local_source": "model_repository/decision/config.py",
+      "original_sha256": "1ec5050f70f25ae3e0aa340e9e3c4baa01323115165216c6458bbed2602ec9b3"
+    },
+    {
+      "local_source": "local_project/work/input_time_horizon_20261120_01/analyze.py",
+      "original_sha256": "8d164e043695f3466edbe76bc7213ba97fc2e48ccec2a0cc2331b98bf22be199"
+    },
+    {
+      "local_source": "private_local/evidence.npz",
+      "original_sha256": "6277ac7e6bb9308e4207ac30b36b55f2d33315331827ca9c7ae5a9632c0487d0"
+    },
+    {
+      "local_source": "private_local/t11_wang_fit_v50_input.bin",
+      "original_sha256": "ea1d9ea97b32b33866ea390dacff4f4c0f91a06eaf71982e968cae21e5836b7d"
+    },
+    {
+      "local_source": "local_project/output/filtered_wang_fit_20261118_01/shared_K3_rank_one_half_preparation_01/inputs/candidate_DATA_evidence.npy",
+      "original_sha256": "506fe51a8b62e0a83bd03851e327b5dd8a9992d997be899f3837e7a2211e3d74"
+    },
+    {
+      "local_source": "private_local/test_noisy.npz",
+      "original_sha256": "420627fd9bbcf5cfc7e01387966ca08ec6ecdb4387a59b5331cea4bfaaf336bc"
+    },
+    {
+      "local_source": "private_local/W0_wang_fit_v50_input.bin",
+      "original_sha256": "4cb272f465253c6ecc6d3bb7f6c6d269cb7aa165aa72f16ab895daff664892f3"
+    }
+  ],
+  "publication": {
+    "date": "2026-11-20",
+    "original_local_report": "output/input_time_horizon_20261120_01/report.json",
+    "original_report_sha256": "9e0acf9c6e9c9186d627cb9976583d019ae8e79f23334c3b9d3462bb9657adda",
+    "transformation": "Absolute source paths replaced by logical local_source labels; original source fingerprints retained as original_sha256. All scientific numbers preserved.",
+    "individual_human_records_included": false,
+    "local_sources_shipped_with_package": false
+  }
+}

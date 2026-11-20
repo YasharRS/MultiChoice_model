@@ -1,0 +1,68 @@
+{
+  "schema": "input_Wang_human_similarity_time_review_20261120_v1",
+  "date": "2026-11-20",
+  "declared_status": "documented_descriptive_review_not_final_fit_acceptance",
+  "scope": "Frozen selected-reference sensory inputs, observed human DT3+C1 aggregates, existing R1 interventions, and exact diagnostic time refinements.",
+  "readable_review": "research/reviews/input_wang_human_similarity_20261120_01/REVIEW_FA.md",
+  "english_summary": "research/reviews/input_wang_human_similarity_20261120_01/README.md",
+  "manifest": {
+    "path": "research/reviews/input_wang_human_similarity_20261120_01/manifest.json",
+    "sha256": "dac85f4340048dc51b3ca5bcd788e91888255ee3ea25adbc52d4659e98083985"
+  },
+  "verification": {
+    "path": "research/reviews/input_wang_human_similarity_20261120_01/verification.json",
+    "sha256": "cf9f6eefd563a7cd4adbe393f4fb05f3d68db756a1f8af839a751c15310feb8c",
+    "status": "passed"
+  },
+  "source_code_base_commit": "d6bf626b852544160c0f9520035a0e1eb5b8f928",
+  "target_branch": "codex/goal38-prototype-restart-20261111",
+  "dataset": {
+    "3class": {
+      "participants": 20,
+      "images": 540,
+      "observations": 10785
+    },
+    "4class": {
+      "participants": 20,
+      "images": 720,
+      "observations": 14324
+    },
+    "unique_class_noise_cells": 35,
+    "fixed_horizons_ms": [
+      100,
+      500
+    ]
+  },
+  "findings": [
+    "The measured normalized evidence summary has limited and uneven human-behavior associations; this is not a ceiling on all information in the inputs.",
+    "Early Horse and Car weakness, excessive Dog separability and weak noise-dependent degradation are the main observed input mismatches.",
+    "Pear has strong relative difficulty associations but excessive accuracy, especially at high noise.",
+    "More accumulated existing evidence improves some correlations and classes while worsening overall input accuracy MAE.",
+    "Pure subdivision or time stretching preserves the tested input diagnostics; native response changes and re-encoded longer visual sequences are unmeasured.",
+    "Specific circuit and threshold changes can pass the numerical R1 K3 primary gate with unchanged inputs; causal percentages and final acceptance remain unidentified."
+  ],
+  "active_fit_policy_changed": false,
+  "new_fits": 0,
+  "new_neural_simulations": 0,
+  "new_remote_neural_submissions": 0,
+  "human_fit_accepted": false,
+  "next_experiments_proposed_only": true,
+  "original_local_report_fingerprints": [
+    {
+      "local_source": "output/input_wang_attribution_20261120_01/report.json",
+      "original_sha256": "98ef29fcddda9ea59a899d9d4b2843e0a6e5be85a5615304bcf5a78ef56125f3"
+    },
+    {
+      "local_source": "output/input_class_noise_20261120_01/report.json",
+      "original_sha256": "91313303f43120551e7e1aed0512eb4d786f92ba8cd0662a43e7073dec567a03"
+    },
+    {
+      "local_source": "output/input_time_horizon_20261120_01/report.json",
+      "original_sha256": "9e0acf9c6e9c9186d627cb9976583d019ae8e79f23334c3b9d3462bb9657adda"
+    },
+    {
+      "local_source": "output/fit_repair_20261119_01/K3_confidence_repair_diagnostic_01/point_summary.json",
+      "original_sha256": "43e9fa134f3446579adec54c97c5d3c1fa91dc047a7ab88eda557ab610f61e31"
+    }
+  ]
+}

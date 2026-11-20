@@ -1,0 +1,99 @@
+{
+  "schema": "K3_primary_robust_point_with_new_time_confidence_diagnostic_v1",
+  "source": {
+    "local_source": "local_project/output/fit_repair_20261119_01/K3_confidence_repair_diagnostic_01/report.json",
+    "original_sha256": "a06ae6aab5926bf2cf0f952ba1d20eb73b5a4411de64de9fc768f662352ccf5b",
+    "bytes": 55222
+  },
+  "theta_hz": 51.77777777777778,
+  "frozen_map_MAE_accuracy_pp_DT_ms_Cpoints": [
+    6.615752765752765,
+    44.26027042248516,
+    13.519430878921241
+  ],
+  "new_full_fit_MAE_accuracy_pp_DT_ms_Cpoints": [
+    6.615752765752765,
+    44.26027042248516,
+    6.862812805952427
+  ],
+  "new_conditional_CV_MAE_accuracy_pp_DT_ms_Cpoints": [
+    6.615752765752765,
+    44.26027042248516,
+    6.911050057235589
+  ],
+  "normalized_full_fit": [
+    0.8123669363189255,
+    0.28259440394829294,
+    0.7563878438433228
+  ],
+  "normalized_conditional_CV": [
+    0.8123669363189255,
+    0.28259440394829294,
+    0.7617043330909026
+  ],
+  "J2": 0.8123669363189255,
+  "J3_full_fit": 0.8123669363189255,
+  "J3_conditional_CV": 0.8123669363189255,
+  "primary_point_fit": true,
+  "confidence_below_diagnostic_scale": true,
+  "all_coefficient_fits_converged": true,
+  "time_only_boundary_in_all_fits": true,
+  "held_folds_beating_train_constant_MSE": 5,
+  "guard_deltas_due_to_confidence_calibration": {
+    "choice_jsd": 0.0,
+    "max_response_bias": 0.0,
+    "tie_fraction": 0.0,
+    "timeout_fraction": 0.0
+  },
+  "raw_point_guard_deltas_vs_old_current": {
+    "accuracy_mae": {
+      "old_current": 0.09578186628186627,
+      "new_point": 0.06615752765752765,
+      "delta": -0.029624338624338623
+    },
+    "DT_mean_mae_s": {
+      "old_current": 0.043272517692100054,
+      "new_point": 0.04426027042248516,
+      "delta": 0.000987752730385108
+    },
+    "choice_jsd": {
+      "old_current": 0.03409546059537057,
+      "new_point": 0.023302993336606685,
+      "delta": -0.010792467258763889
+    },
+    "max_response_bias": {
+      "old_current": 0.05236844636844637,
+      "new_point": 0.05977585377585378,
+      "delta": 0.007407407407407411
+    },
+    "tie_fraction": {
+      "old_current": 0.018518518518518517,
+      "new_point": 0.007407407407407408,
+      "delta": -0.01111111111111111
+    },
+    "timeout_fraction": {
+      "old_current": 0.007407407407407408,
+      "new_point": 0.011111111111111112,
+      "delta": 0.003703703703703704
+    }
+  },
+  "coverage": {
+    "full_human_C1_images": 418,
+    "full_human_C1_rows": 8350,
+    "native_defined_C1_images": 410,
+    "represented_human_C1_rows": 8190
+  },
+  "empirical_readout_kind": "Shared task-specific neural-time-only confidence mapping, not gap-derived confidence.",
+  "conditional_CV_only": true,
+  "independent_joint_model_validation": false,
+  "accepted_final_fit": false,
+  "active_policy_changed": false,
+  "publication": {
+    "date": "2026-11-20",
+    "original_local_report": "output/fit_repair_20261119_01/K3_confidence_repair_diagnostic_01/point_summary.json",
+    "original_report_sha256": "43e9fa134f3446579adec54c97c5d3c1fa91dc047a7ab88eda557ab610f61e31",
+    "transformation": "Absolute source paths replaced by logical local_source labels; original source fingerprints retained as original_sha256. All scientific numbers preserved.",
+    "individual_human_records_included": false,
+    "local_sources_shipped_with_package": false
+  }
+}

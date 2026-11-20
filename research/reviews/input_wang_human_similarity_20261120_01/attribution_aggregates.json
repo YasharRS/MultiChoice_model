@@ -1,0 +1,816 @@
+{
+  "schema": "frozen_input_Wang_human_choice_DT_RT_attribution_audit_v1",
+  "date": "2026-11-20",
+  "scope": "Current selected reference sensory streams and existing R1 paths; human DT3+C1 cohort. Later candidate arms are separate existing experiments.",
+  "clock_definitions": {
+    "human_DT": "From the post-mask response-stage timer to first sampled mouse distance greater than decisionRadius.",
+    "human_RT": "From the same timer to sampled button press inside a valid confidence arc; includes response execution and confidence reporting.",
+    "image_onset_RT_available": false,
+    "RT_minus_DT_is_pure_nondecision_time": false,
+    "model_DT": "Native threshold crossing latency plus the already frozen common task offset.",
+    "model_RT": "No corresponding click/movement/confidence-report timing model in this fit."
+  },
+  "method": "Pearson correlations of available-person image means with exact-duration expected sensory rates at fixed 100/500ms; within-cell correlations remove class-by-noise means. No new decoder or parameter fit.",
+  "uncertainty": "1000 bootstrap samples of physical objects within class, carrying all views and noise siblings; recompute within-cell means in each sample. Conditional on frozen input, observed human image means, and one native repeat; excludes participant and circuit-repeat uncertainty.",
+  "feature_note": "True-class margin uses ground truth only as an audit diagnostic. Winner gap is label-free; neither correlation is a fitted timing prediction or percentage similarity.",
+  "limits": [
+    "Random-noise mask pixel identity between model and humans has not been established.",
+    "Current cohort informed previous head/parameter/threshold selection; this is not independent whole-pipeline validation.",
+    "Native latency comparisons exclude ties and timeouts; registered DT score and its mean slope retain their original handling.",
+    "No factorial interaction arm and independent repetition series are available here; effects of limited interventions do not identify percentages of all fit error."
+  ],
+  "noise_percent": [
+    68,
+    74,
+    80,
+    86,
+    92
+  ],
+  "tasks": {
+    "3class": {
+      "input_identity": "7466d0a1bd51b44c32b263ad907e07aac594668006983e6f5bbc01b5944d48de",
+      "classes": [
+        "cow",
+        "dog",
+        "horse"
+      ],
+      "images": 540,
+      "physical_objects": 29,
+      "human_valid_observations": {
+        "choice": 10785,
+        "DT": 10785,
+        "RT": 10785
+      },
+      "human_pooled_by_noise": {
+        "DT_ms": [
+          607.8759695155323,
+          630.54676986406,
+          669.2698824335408,
+          704.3301994285076,
+          779.4363294570201
+        ],
+        "RT_ms": [
+          1505.7420399650118,
+          1560.0593836708422,
+          1606.4815692738787,
+          1657.061368933477,
+          1761.9637954274413
+        ]
+      },
+      "human_slowdown_68_to_92_ms": {
+        "DT": 171.56035994148772,
+        "RT": 256.2217554624294
+      },
+      "input_evidence_correlations": {
+        "100": {
+          "true_class_minus_best_rival_over_total": {
+            "accuracy": {
+              "n_images": 540,
+              "Pearson_r": 0.11492606305409774,
+              "Pearson_r_CI95_object_bootstrap": [
+                0.028329509639709347,
+                0.19861541653476025
+              ],
+              "within_class_noise_Pearson_r": 0.021892366430311887,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.07312114410735512,
+                0.11670246493683471
+              ]
+            },
+            "DT": {
+              "n_images": 540,
+              "Pearson_r": -0.16973455308313878,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.24806611250079535,
+                -0.08429393679146463
+              ],
+              "within_class_noise_Pearson_r": -0.0918371242027422,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.19064388300682236,
+                0.002686326308212589
+              ]
+            },
+            "RT": {
+              "n_images": 540,
+              "Pearson_r": -0.13943097090783194,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.21169382461377081,
+                -0.06325911578352697
+              ],
+              "within_class_noise_Pearson_r": -0.07530677724426102,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.17114039167670536,
+                0.005988519930745988
+              ]
+            }
+          },
+          "winner_minus_runner_up_over_total": {
+            "accuracy": {
+              "n_images": 540,
+              "Pearson_r": -0.04586990752328038,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.10296453162580442,
+                0.011095841639182615
+              ],
+              "within_class_noise_Pearson_r": 0.011881553262472332,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.05296538795456762,
+                0.07757576336129655
+              ]
+            },
+            "DT": {
+              "n_images": 540,
+              "Pearson_r": 0.11691665035381289,
+              "Pearson_r_CI95_object_bootstrap": [
+                0.027516019366362634,
+                0.18781085161016717
+              ],
+              "within_class_noise_Pearson_r": 0.06559501742759012,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.020185791025967917,
+                0.13029326253755485
+              ]
+            },
+            "RT": {
+              "n_images": 540,
+              "Pearson_r": 0.07963331817781738,
+              "Pearson_r_CI95_object_bootstrap": [
+                0.01492503071762818,
+                0.13813278163931866
+              ],
+              "within_class_noise_Pearson_r": 0.029449967748504415,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.04231834918036054,
+                0.09700389662702029
+              ]
+            }
+          }
+        },
+        "500": {
+          "true_class_minus_best_rival_over_total": {
+            "accuracy": {
+              "n_images": 540,
+              "Pearson_r": 0.29969152689538403,
+              "Pearson_r_CI95_object_bootstrap": [
+                0.19828511163939275,
+                0.39606095854117557
+              ],
+              "within_class_noise_Pearson_r": 0.2953903307520553,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                0.17849024126046611,
+                0.4061893246447127
+              ]
+            },
+            "DT": {
+              "n_images": 540,
+              "Pearson_r": -0.19567973393777036,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.2902251632345674,
+                -0.09846224041692989
+              ],
+              "within_class_noise_Pearson_r": -0.20120892237793198,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.3044965405779979,
+                -0.10577642445626742
+              ]
+            },
+            "RT": {
+              "n_images": 540,
+              "Pearson_r": -0.1819994744662083,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.2755839594149819,
+                -0.09387958986479183
+              ],
+              "within_class_noise_Pearson_r": -0.1673008484400138,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.26594776182717633,
+                -0.06907517507722558
+              ]
+            }
+          },
+          "winner_minus_runner_up_over_total": {
+            "accuracy": {
+              "n_images": 540,
+              "Pearson_r": 0.34918320143149356,
+              "Pearson_r_CI95_object_bootstrap": [
+                0.25873110716236725,
+                0.44214754661132505
+              ],
+              "within_class_noise_Pearson_r": 0.28317202381326617,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                0.1715415449083715,
+                0.3985874988164371
+              ]
+            },
+            "DT": {
+              "n_images": 540,
+              "Pearson_r": -0.19449443826920368,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.2849367100218792,
+                -0.10911080357469612
+              ],
+              "within_class_noise_Pearson_r": -0.1233203267120871,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.22794147008433815,
+                -0.023392172351064985
+              ]
+            },
+            "RT": {
+              "n_images": 540,
+              "Pearson_r": -0.18087842594457695,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.26927210540543467,
+                -0.09984077832649581
+              ],
+              "within_class_noise_Pearson_r": -0.10543855326525947,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.22262143305375903,
+                0.005698998773373309
+              ]
+            }
+          }
+        }
+      },
+      "model_threshold_hz": 27.944444444444443,
+      "model_pooled_DT_ms": [
+        658.5028410229321,
+        661.8447395601247,
+        667.732658950103,
+        682.9756748231187,
+        729.2909518228075
+      ],
+      "model_DT_slowdown_68_to_92_ms": 70.78811079987543,
+      "native_unique_latency_vs_human_image_means": {
+        "DT": {
+          "n_images": 526,
+          "Pearson_r": 0.2923872009101683,
+          "Pearson_r_CI95_object_bootstrap": [
+            0.2248273496333829,
+            0.3607353584596667
+          ],
+          "within_class_noise_Pearson_r": 0.13583794906229713,
+          "within_class_noise_r_CI95_object_bootstrap": [
+            0.051026325022400905,
+            0.23034236065536948
+          ]
+        },
+        "RT": {
+          "n_images": 526,
+          "Pearson_r": 0.2194802248900921,
+          "Pearson_r_CI95_object_bootstrap": [
+            0.15234744967288016,
+            0.29375848936628285
+          ],
+          "within_class_noise_Pearson_r": 0.07165386152674295,
+          "within_class_noise_r_CI95_object_bootstrap": [
+            -0.00086279181257793,
+            0.1516445897594358
+          ]
+        }
+      },
+      "human_image_DT_vs_RT": {
+        "n_images": 540,
+        "Pearson_r": 0.7721046347078625,
+        "Pearson_r_CI95_object_bootstrap": [
+          0.6827606210580348,
+          0.8398673088654359
+        ],
+        "within_class_noise_Pearson_r": 0.7192494332493744,
+        "within_class_noise_r_CI95_object_bootstrap": [
+          0.6118172491725428,
+          0.8031692007530512
+        ]
+      },
+      "mean_valid_pair_RT_minus_DT_ms": 940.1351193697539,
+      "native_RT_prediction_exists": false
+    },
+    "4class": {
+      "input_identity": "85864481a13db182f66e40c4bc2fc8d4ef73a1cae2274e491c301e97e5ea591d",
+      "classes": [
+        "car",
+        "cow",
+        "cup",
+        "pear"
+      ],
+      "images": 720,
+      "physical_objects": 39,
+      "human_valid_observations": {
+        "choice": 14324,
+        "DT": 14324,
+        "RT": 14324
+      },
+      "human_pooled_by_noise": {
+        "DT_ms": [
+          469.00853191351234,
+          498.49406997230426,
+          518.9403888855609,
+          545.5727094713081,
+          638.6384676843198
+        ],
+        "RT_ms": [
+          1316.622879384531,
+          1352.7438308100686,
+          1375.1662459818117,
+          1441.4617763297827,
+          1566.694456101852
+        ]
+      },
+      "human_slowdown_68_to_92_ms": {
+        "DT": 169.6299357708075,
+        "RT": 250.07157671732102
+      },
+      "input_evidence_correlations": {
+        "100": {
+          "true_class_minus_best_rival_over_total": {
+            "accuracy": {
+              "n_images": 720,
+              "Pearson_r": 0.2861846471099842,
+              "Pearson_r_CI95_object_bootstrap": [
+                0.19716454158541702,
+                0.3731392593316523
+              ],
+              "within_class_noise_Pearson_r": 0.2528075157253201,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                0.13837582486731115,
+                0.3471489424772088
+              ]
+            },
+            "DT": {
+              "n_images": 720,
+              "Pearson_r": -0.26549493208377006,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.33550019458024744,
+                -0.19433002841242125
+              ],
+              "within_class_noise_Pearson_r": -0.22256022981469564,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.3000802251730146,
+                -0.12794283340907414
+              ]
+            },
+            "RT": {
+              "n_images": 720,
+              "Pearson_r": -0.19311703727031657,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.2650481495687557,
+                -0.11958490169611391
+              ],
+              "within_class_noise_Pearson_r": -0.14550010471550537,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.2266489537204091,
+                -0.054192039407919626
+              ]
+            }
+          },
+          "winner_minus_runner_up_over_total": {
+            "accuracy": {
+              "n_images": 720,
+              "Pearson_r": 0.22604558468347982,
+              "Pearson_r_CI95_object_bootstrap": [
+                0.16164879596210238,
+                0.29766414669235197
+              ],
+              "within_class_noise_Pearson_r": 0.2157386757495535,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                0.1408783730236487,
+                0.2924835771656682
+              ]
+            },
+            "DT": {
+              "n_images": 720,
+              "Pearson_r": -0.21431405018505462,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.2847139244520377,
+                -0.13993802526158314
+              ],
+              "within_class_noise_Pearson_r": -0.1849493157405698,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.2680405420724314,
+                -0.09321893303894635
+              ]
+            },
+            "RT": {
+              "n_images": 720,
+              "Pearson_r": -0.20804371959680454,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.2770304031088681,
+                -0.14412234168659213
+              ],
+              "within_class_noise_Pearson_r": -0.1787257272671569,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.25375426323103073,
+                -0.09283137591365856
+              ]
+            }
+          }
+        },
+        "500": {
+          "true_class_minus_best_rival_over_total": {
+            "accuracy": {
+              "n_images": 720,
+              "Pearson_r": 0.3194714029761639,
+              "Pearson_r_CI95_object_bootstrap": [
+                0.20240203801015205,
+                0.4396027685054083
+              ],
+              "within_class_noise_Pearson_r": 0.2862982635258208,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                0.13160234975086316,
+                0.4120690299757054
+              ]
+            },
+            "DT": {
+              "n_images": 720,
+              "Pearson_r": -0.2878094081860287,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.371536820946119,
+                -0.19828493866030875
+              ],
+              "within_class_noise_Pearson_r": -0.2470588279133939,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.3344467204967133,
+                -0.14315156158631553
+              ]
+            },
+            "RT": {
+              "n_images": 720,
+              "Pearson_r": -0.2535672572958442,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.32729587153645456,
+                -0.16958117561158167
+              ],
+              "within_class_noise_Pearson_r": -0.21038054036108592,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.29250310079224084,
+                -0.11306697830737415
+              ]
+            }
+          },
+          "winner_minus_runner_up_over_total": {
+            "accuracy": {
+              "n_images": 720,
+              "Pearson_r": 0.35301970680738726,
+              "Pearson_r_CI95_object_bootstrap": [
+                0.22119803084401368,
+                0.469775272642826
+              ],
+              "within_class_noise_Pearson_r": 0.3279540263641918,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                0.1674083508664491,
+                0.4546619776290088
+              ]
+            },
+            "DT": {
+              "n_images": 720,
+              "Pearson_r": -0.257667332859157,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.3540402241931661,
+                -0.16173350661043662
+              ],
+              "within_class_noise_Pearson_r": -0.2184663271555319,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.32000968067545926,
+                -0.10077822428489729
+              ]
+            },
+            "RT": {
+              "n_images": 720,
+              "Pearson_r": -0.23501070494386697,
+              "Pearson_r_CI95_object_bootstrap": [
+                -0.326180410522189,
+                -0.14171831674238172
+              ],
+              "within_class_noise_Pearson_r": -0.1961208815472003,
+              "within_class_noise_r_CI95_object_bootstrap": [
+                -0.2952558082132123,
+                -0.0910105104423089
+              ]
+            }
+          }
+        }
+      },
+      "model_threshold_hz": 26.208333333333332,
+      "model_pooled_DT_ms": [
+        508.51284904298024,
+        508.9475712652025,
+        508.3815990429802,
+        523.690626820758,
+        551.717015709647
+      ],
+      "model_DT_slowdown_68_to_92_ms": 43.20416666666671,
+      "native_unique_latency_vs_human_image_means": {
+        "DT": {
+          "n_images": 720,
+          "Pearson_r": 0.293442822919841,
+          "Pearson_r_CI95_object_bootstrap": [
+            0.2005448837511166,
+            0.392059563899881
+          ],
+          "within_class_noise_Pearson_r": 0.1879727759468379,
+          "within_class_noise_r_CI95_object_bootstrap": [
+            0.0907162674679562,
+            0.2718706281358304
+          ]
+        },
+        "RT": {
+          "n_images": 720,
+          "Pearson_r": 0.23413861864068658,
+          "Pearson_r_CI95_object_bootstrap": [
+            0.14349982068258427,
+            0.331022979911302
+          ],
+          "within_class_noise_Pearson_r": 0.1405621796480103,
+          "within_class_noise_r_CI95_object_bootstrap": [
+            0.03834378042361222,
+            0.22740710323082394
+          ]
+        }
+      },
+      "human_image_DT_vs_RT": {
+        "n_images": 720,
+        "Pearson_r": 0.8202361902469532,
+        "Pearson_r_CI95_object_bootstrap": [
+          0.7783657167313789,
+          0.857520827208859
+        ],
+        "within_class_noise_Pearson_r": 0.769899509834979,
+        "within_class_noise_r_CI95_object_bootstrap": [
+          0.7201147838419393,
+          0.8151749421776676
+        ]
+      },
+      "mean_valid_pair_RT_minus_DT_ms": 876.0511302743397,
+      "native_RT_prediction_exists": false
+    }
+  },
+  "existing_K3_interventions": {
+    "K3_hybrid": {
+      "baseline": {
+        "MAE_accuracy_pp_DT_ms_Cpoints": [
+          9.578186628186627,
+          43.27251769210005,
+          10.62907142817558
+        ],
+        "J2": 1.1761325433607732
+      },
+      "fixed_threshold_effect": {
+        "MAE_delta_accuracy_pp_DT_ms_Cpoints": [
+          0.7407407407407423,
+          0.026563958916874242,
+          0.32704680112604123
+        ],
+        "J2_delta": 0.09095764419692598,
+        "J3_delta": 0.09095764419692598,
+        "Horse_MAE_accuracy_pp_delta": 0.0,
+        "closer_to_primary_fit_limit": false,
+        "Horse_target_improved": false,
+        "all_nominal_controls_eligible": true,
+        "current_reference_raw_reproduced_exactly": true,
+        "paired_seed_and_slot_complete": true,
+        "native_guard_deltas": {
+          "choice_jsd": {
+            "reference": 0.03409546059537057,
+            "candidate": 0.030138728298026454,
+            "delta": -0.003956732297344119
+          },
+          "max_response_bias": {
+            "reference": 0.05236844636844637,
+            "candidate": 0.04310918710918711,
+            "delta": -0.009259259259259259
+          },
+          "tie_fraction": {
+            "reference": 0.018518518518518517,
+            "candidate": 0.007407407407407408,
+            "delta": -0.01111111111111111
+          },
+          "timeout_fraction": {
+            "reference": 0.007407407407407408,
+            "candidate": 0.007407407407407408,
+            "delta": 0.0
+          }
+        },
+        "point_estimate_worsenings": [
+          "choice_MAE",
+          "DT_MAE",
+          "confidence_MAE"
+        ],
+        "changed_choices": 20,
+        "promising_R1_screen_only": false,
+        "next_step": "Paired actual R3 and explicit native-guard uncertainty/tradeoff review if promising; preserve negative outcomes before a new intervention.",
+        "final_fit_accepted": false
+      },
+      "posthoc_minimum_choice_error_from_existing_scan": {
+        "theta_Hz": "51.77777777777778",
+        "eligible": "True",
+        "J3": "1.4900498471452788",
+        "choice_MAE_pp": "6.615752765752765",
+        "DT_MAE_ms": "44.260270422485185",
+        "C_MAE_points": "13.519430878921241",
+        "primary_point_fit": "True",
+        "confidence_defined_paths": "410"
+      },
+      "primary_feasible_J3_best": {
+        "threshold_hz": 36.77777777777778,
+        "MAE_accuracy_pp_DT_ms_Cpoints": [
+          7.914405964405966,
+          44.016807141213036,
+          11.90271938827826
+        ],
+        "J2": 0.9718322243496269,
+        "metrics": {
+          "accuracy_mae": 0.07914405964405966,
+          "DT_mean_mae_s": 0.04401680714121303,
+          "confidence_MAE_points": 11.90271938827826,
+          "choice_jsd": 0.03016466889557271,
+          "max_response_bias": 0.05607215007215006,
+          "tie_fraction": 0.014814814814814815,
+          "timeout_fraction": 0.007407407407407408
+        }
+      },
+      "primary_passing_eligible_intervals": 273,
+      "causal_percentage_share_identified": false
+    },
+    "K3_inhibition": {
+      "baseline": {
+        "MAE_accuracy_pp_DT_ms_Cpoints": [
+          9.578186628186627,
+          43.27251769210005,
+          10.62907142817558
+        ],
+        "J2": 1.1761325433607732
+      },
+      "fixed_threshold_effect": {
+        "MAE_delta_accuracy_pp_DT_ms_Cpoints": [
+          -0.3888888888888875,
+          0.19733551198260812,
+          0.41401344366959236
+        ],
+        "J2_delta": -0.04775276320338584,
+        "J3_delta": 0.04098577120974478,
+        "Horse_MAE_accuracy_pp_delta": -2.3888888888888857,
+        "closer_to_primary_fit_limit": true,
+        "Horse_target_improved": true,
+        "all_nominal_controls_eligible": true,
+        "current_reference_raw_reproduced_exactly": true,
+        "paired_seed_and_slot_complete": true,
+        "native_guard_deltas": {
+          "choice_jsd": {
+            "reference": 0.03409546059537057,
+            "candidate": 0.02908529049100111,
+            "delta": -0.005010170104369462
+          },
+          "max_response_bias": {
+            "reference": 0.05236844636844637,
+            "candidate": 0.06347955747955747,
+            "delta": 0.0111111111111111
+          },
+          "tie_fraction": {
+            "reference": 0.018518518518518517,
+            "candidate": 0.011111111111111112,
+            "delta": -0.007407407407407406
+          },
+          "timeout_fraction": {
+            "reference": 0.007407407407407408,
+            "candidate": 0.007407407407407408,
+            "delta": 0.0
+          }
+        },
+        "point_estimate_worsenings": [
+          "max_response_bias",
+          "DT_MAE",
+          "confidence_MAE"
+        ],
+        "changed_choices": 19,
+        "promising_R1_screen_only": true,
+        "next_step": "Paired actual R3 and explicit native-guard uncertainty/tradeoff review if promising; preserve negative outcomes before a new intervention.",
+        "final_fit_accepted": false
+      },
+      "posthoc_minimum_choice_error_from_existing_scan": {
+        "theta_Hz": "53.111111111111114",
+        "eligible": "True",
+        "J3": "1.525807034111931",
+        "choice_MAE_pp": "7.7104617604617625",
+        "DT_MAE_ms": "44.37697248512846",
+        "C_MAE_points": "13.843860842486873",
+        "primary_point_fit": "True",
+        "confidence_defined_paths": "411"
+      },
+      "primary_feasible_J3_best": {
+        "threshold_hz": 44.77777777777778,
+        "MAE_accuracy_pp_DT_ms_Cpoints": [
+          8.133742183742184,
+          44.38640018651204,
+          13.192578574071128
+        ],
+        "J2": 0.9987651371767683,
+        "metrics": {
+          "accuracy_mae": 0.08133742183742183,
+          "DT_mean_mae_s": 0.04438640018651204,
+          "confidence_MAE_points": 13.192578574071128,
+          "choice_jsd": 0.029012958147029592,
+          "max_response_bias": 0.07273881673881676,
+          "tie_fraction": 0.009259259259259259,
+          "timeout_fraction": 0.009259259259259259
+        }
+      },
+      "primary_passing_eligible_intervals": 18,
+      "causal_percentage_share_identified": false
+    }
+  },
+  "new_fits": 0,
+  "new_neural_simulations": 0,
+  "accepted_final_fit": false,
+  "sources": [
+    {
+      "local_source": "local_project/output/input_stream_quality_20261119_01/report.json",
+      "original_sha256": "300e31b455c4b707f496c86f90ab2757a33199a7deb784d00d51d050490c076b"
+    },
+    {
+      "local_source": "local_project/saved_results/behavioral_fit_review_20261119_01/best_fit_with_errorbars/plot_values.json",
+      "original_sha256": "b6afda96fd982e2042b0126b3a26f547206d2e1b80aedaa2c115b3db8be4c40c"
+    },
+    {
+      "local_source": "local_project/output/filtered_wang_fit_20261118_01/frozen_input_connector_lineage_01.json",
+      "original_sha256": "fc72f2935e2beae572f51a294676afbf4de070e0c29f3785c83792743abd20e5"
+    },
+    {
+      "local_source": "local_project/output/filtered_wang_fit_20261118_01/K3_CrossingCredit_pair_input_export_01/export_manifest.json",
+      "original_sha256": "7f756a1419a6774ab29e4aced41df8bb4ffd67bcd20aed5c1f4f8ea4026bdd70"
+    },
+    {
+      "local_source": "local_project/output/fit_repair_20261119_01/threshold_fit_joint_01/report.json",
+      "original_sha256": "a971cb3f4e7de7ef5874790a74d410497dc9de5dc79b60151eb103f698b79c8b"
+    },
+    {
+      "local_source": "private_local/evidence.npz",
+      "original_sha256": "6277ac7e6bb9308e4207ac30b36b55f2d33315331827ca9c7ae5a9632c0487d0"
+    },
+    {
+      "local_source": "private_local/t11_wang_fit_v50_input.bin",
+      "original_sha256": "ea1d9ea97b32b33866ea390dacff4f4c0f91a06eaf71982e968cae21e5836b7d"
+    },
+    {
+      "local_source": "local_project/output/filtered_wang_fit_20261118_01/shared_K3_rank_one_half_preparation_01/inputs/candidate_DATA_evidence.npy",
+      "original_sha256": "506fe51a8b62e0a83bd03851e327b5dd8a9992d997be899f3837e7a2211e3d74",
+      "bytes": 388928
+    },
+    {
+      "bytes": 10132604,
+      "local_source": "local_project/output/behavioral_DT3_C1_20261118_01/data/behavioral_3class_DT3_C1.csv",
+      "original_sha256": "166b67604ec195cfd03978bab0f7bafc2518a9de29aa5927e2f02567e2319317"
+    },
+    {
+      "local_source": "local_project/output/fit_repair_20261119_01/threshold_fit_joint_01/3class_selected_endpoints.json",
+      "original_sha256": "11c99989223ef5f346bc3e480f5b2a38a4d0203327aa74fdcb0832b3259e7d81"
+    },
+    {
+      "local_source": "private_local/test_noisy.npz",
+      "original_sha256": "420627fd9bbcf5cfc7e01387966ca08ec6ecdb4387a59b5331cea4bfaaf336bc"
+    },
+    {
+      "local_source": "private_local/W0_wang_fit_v50_input.bin",
+      "original_sha256": "4cb272f465253c6ecc6d3bb7f6c6d269cb7aa165aa72f16ab895daff664892f3"
+    },
+    {
+      "bytes": 12074679,
+      "local_source": "local_project/output/behavioral_DT3_C1_20261118_01/data/behavioral_4class_DT3_C1.csv",
+      "original_sha256": "fc04402311b6998e835ea032c7b06f78773c20e69cc02afe53b0df99ecd879eb"
+    },
+    {
+      "local_source": "local_project/output/fit_repair_20261119_01/threshold_fit_joint_01/4class_selected_endpoints.json",
+      "original_sha256": "db2b5b9ec922f70aa65fdf4f240817fc8ba30717bf8d4bf9289061c3bd27aa9f"
+    },
+    {
+      "local_source": "local_project/output/fit_repair_20261119_01/K3_hybrid_theta_refinement_01/report.json",
+      "original_sha256": "6dfdf29d249e58cf4966dc8e323c7d269cb12c7094b51814292a9373c800bb7c"
+    },
+    {
+      "local_source": "local_project/output/fit_repair_20261119_01/K3_hybrid_theta_refinement_01/all_thresholds.csv",
+      "original_sha256": "c1e20741d737680baadd0e932adeaf1d68bb9a264698d1b121cbb55fbc0c0867"
+    },
+    {
+      "local_source": "local_project/output/fit_repair_20261119_01/K3_inhibition_theta_refinement_01/report.json",
+      "original_sha256": "9c643ef2997db0f5db3a4a2b1da1ebf501c1ad5b71546309e8b7a9401c345e55"
+    },
+    {
+      "local_source": "local_project/output/fit_repair_20261119_01/K3_inhibition_theta_refinement_01/all_thresholds.csv",
+      "original_sha256": "58417e73eeb8de336ba37340f16433465f633896c1746ab9c65568cb3f024d48"
+    },
+    {
+      "local_source": "model_repository/behavioral/contract.py",
+      "original_sha256": "9cf56a55ef9ac3ac090121a389bd5b79c507fbb4234793f5a9c809b8e01411d8"
+    },
+    {
+      "local_source": "local_project/work/input_wang_attribution_20261120_01/audit.py",
+      "original_sha256": "c9008e8eb8bf6b75d52b08dc6b33b1c63a314fb9b2027ba62e7f72c72877ef29"
+    }
+  ],
+  "publication": {
+    "date": "2026-11-20",
+    "original_local_report": "output/input_wang_attribution_20261120_01/report.json",
+    "original_report_sha256": "98ef29fcddda9ea59a899d9d4b2843e0a6e5be85a5615304bcf5a78ef56125f3",
+    "transformation": "Absolute source paths replaced by logical local_source labels; original source fingerprints retained as original_sha256. All scientific numbers preserved.",
+    "individual_human_records_included": false,
+    "local_sources_shipped_with_package": false
+  }
+}
