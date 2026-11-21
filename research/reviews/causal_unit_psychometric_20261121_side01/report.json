@@ -1,0 +1,1137 @@
+{
+  "status": "complete",
+  "all_images": 1260,
+  "class_noise_cells": 35,
+  "tasks": {
+    "3class": {
+      "status": "complete",
+      "task": "3class",
+      "images": 540,
+      "classes": [
+        "cow",
+        "dog",
+        "horse"
+      ],
+      "selected_start": 2,
+      "selected_counts": [
+        89,
+        112,
+        159
+      ],
+      "unique_neurons": 358,
+      "metrics": {
+        "weighted_causal_reference": {
+          "MSE": 2.034419213397487e-25,
+          "MAE_pp": 3.8083980413716745e-11,
+          "RMSE_pp": 4.510453650573839e-11,
+          "max_error_pp": 8.717471189356729e-11,
+          "means": [
+            0.6263888888892681,
+            0.5771905424196552,
+            0.5097222222226683,
+            0.4791666666666614,
+            0.41759776536343274,
+            0.7339832869089498,
+            0.7246175243392171,
+            0.6044568245122915,
+            0.4909596662034202,
+            0.37691237830308827,
+            0.7301808066753765,
+            0.6777777777784852,
+            0.6625000000007565,
+            0.5930555555552776,
+            0.4972144846798376
+          ],
+          "signed_errors_pp": [
+            3.792521852119535e-11,
+            -3.7259084706420253e-11,
+            4.460876112943879e-11,
+            -5.273559366969494e-13,
+            3.0425661989852415e-11,
+            8.717471189356729e-11,
+            -1.4310774787418268e-11,
+            -2.432498646953718e-11,
+            3.603783937933258e-11,
+            -1.1063372440389685e-11,
+            -5.622169396701793e-11,
+            7.074341112911497e-11,
+            7.565059689795817e-11,
+            -2.779998453661392e-11,
+            1.7186252421197423e-11
+          ],
+          "Pearson_r_class_noise": 1.0
+        },
+        "unit_drop_no_reselection": {
+          "MSE": 0.01848055114461813,
+          "MAE_pp": 10.015966082881974,
+          "RMSE_pp": 13.594319087257784,
+          "max_error_pp": 26.900846457101252,
+          "means": [
+            0.6267004428727128,
+            0.5962776935571102,
+            0.5977030812547901,
+            0.6471394815976468,
+            0.686606229934141,
+            0.7649668554362582,
+            0.7499989133946912,
+            0.7912679134450094,
+            0.7488430393981192,
+            0.5784882499241474,
+            0.7235370560452641,
+            0.6755637618263197,
+            0.6894850739038529,
+            0.7042322457698879,
+            0.6055937314241832
+          ],
+          "signed_errors_pp": [
+            0.031155398382387567,
+            1.908715113708248,
+            8.79808590325679,
+            16.79728149309801,
+            26.900846457101252,
+            3.0983568528180183,
+            2.538138905533094,
+            18.681108893247455,
+            25.788337319505946,
+            20.15758716209485,
+            -0.6643750630674683,
+            -0.22140159514580926,
+            2.6985073903852963,
+            11.11766902143323,
+            10.837924674451743
+          ],
+          "Pearson_r_class_noise": 0.5429974413121106
+        },
+        "unit_reselected": {
+          "MSE": 1.6520585113854295e-09,
+          "MAE_pp": 0.003437671795797348,
+          "RMSE_pp": 0.004064552264869317,
+          "max_error_pp": 0.007736415312709077,
+          "means": [
+            0.6263771069819731,
+            0.5772144876012449,
+            0.5096448580690951,
+            0.47920819689935396,
+            0.4176466057279659,
+            0.7340200744628379,
+            0.7246258091655716,
+            0.6044725483360281,
+            0.4910183674747558,
+            0.3769044314310014,
+            0.7301566811670459,
+            0.6778231252522423,
+            0.6624954159814425,
+            0.5930024285973066,
+            0.4972720453017286
+          ],
+          "signed_errors_pp": [
+            -0.0011781906915753204,
+            0.002394518121717759,
+            -0.007736415312709077,
+            0.0041530232687270185,
+            0.004884036483743248,
+            0.0036787554759887264,
+            0.0008284826211402141,
+            0.0015723823493352107,
+            0.005870127169599337,
+            -0.000794687219751733,
+            -0.002412550889285825,
+            0.004534747446449661,
+            -0.00045840185575185544,
+            -0.0053126958248994605,
+            0.0057560622062857725
+          ],
+          "Pearson_r_class_noise": 0.9999999382786227
+        },
+        "unit_reselected_Poisson_mean": {
+          "MSE": 1.6302388411513696e-09,
+          "MAE_pp": 0.003420919828521403,
+          "RMSE_pp": 0.004037621628076819,
+          "max_error_pp": 0.007677381457393828,
+          "means": [
+            0.6263731712577272,
+            0.577223514463198,
+            0.5096468649669216,
+            0.4791622730489212,
+            0.4176328863301387,
+            0.7340017680129122,
+            0.7246270718779464,
+            0.6044871110820524,
+            0.49099865359095524,
+            0.37687973667260505,
+            0.7301454566265435,
+            0.6778130028828135,
+            0.6624889114940787,
+            0.5929787817409816,
+            0.4972756794332023
+          ],
+          "signed_errors_pp": [
+            -0.001571763116170466,
+            0.003297204317020963,
+            -0.00753572553006121,
+            -0.00043936177455128345,
+            0.0035120967010193738,
+            0.0018481104834155992,
+            0.0009547538586174298,
+            0.0030286569517645745,
+            0.0038987387895428327,
+            -0.003264163059385483,
+            -0.003535004939525521,
+            0.0035225105035729953,
+            -0.0011088505921241776,
+            -0.007677381457393828,
+            0.006119475353655313
+          ],
+          "Pearson_r_class_noise": 0.9999999335958761
+        }
+      },
+      "weighted_causal_reference_metrics": {
+        "MSE": 2.034419213397487e-25,
+        "MAE_pp": 3.8083980413716745e-11,
+        "RMSE_pp": 4.510453650573839e-11,
+        "max_error_pp": 8.717471189356729e-11,
+        "means": [
+          0.6263888888892681,
+          0.5771905424196552,
+          0.5097222222226683,
+          0.4791666666666614,
+          0.41759776536343274,
+          0.7339832869089498,
+          0.7246175243392171,
+          0.6044568245122915,
+          0.4909596662034202,
+          0.37691237830308827,
+          0.7301808066753765,
+          0.6777777777784852,
+          0.6625000000007565,
+          0.5930555555552776,
+          0.4972144846798376
+        ],
+        "signed_errors_pp": [
+          3.792521852119535e-11,
+          -3.7259084706420253e-11,
+          4.460876112943879e-11,
+          -5.273559366969494e-13,
+          3.0425661989852415e-11,
+          8.717471189356729e-11,
+          -1.4310774787418268e-11,
+          -2.432498646953718e-11,
+          3.603783937933258e-11,
+          -1.1063372440389685e-11,
+          -5.622169396701793e-11,
+          7.074341112911497e-11,
+          7.565059689795817e-11,
+          -2.779998453661392e-11,
+          1.7186252421197423e-11
+        ]
+      },
+      "unit_drop_no_reselection_metrics": {
+        "MSE": 0.01848055114461813,
+        "MAE_pp": 10.015966082881974,
+        "RMSE_pp": 13.594319087257784,
+        "max_error_pp": 26.900846457101252,
+        "means": [
+          0.6267004428727128,
+          0.5962776935571102,
+          0.5977030812547901,
+          0.6471394815976468,
+          0.686606229934141,
+          0.7649668554362582,
+          0.7499989133946912,
+          0.7912679134450094,
+          0.7488430393981192,
+          0.5784882499241474,
+          0.7235370560452641,
+          0.6755637618263197,
+          0.6894850739038529,
+          0.7042322457698879,
+          0.6055937314241832
+        ],
+        "signed_errors_pp": [
+          0.031155398382387567,
+          1.908715113708248,
+          8.79808590325679,
+          16.79728149309801,
+          26.900846457101252,
+          3.0983568528180183,
+          2.538138905533094,
+          18.681108893247455,
+          25.788337319505946,
+          20.15758716209485,
+          -0.6643750630674683,
+          -0.22140159514580926,
+          2.6985073903852963,
+          11.11766902143323,
+          10.837924674451743
+        ]
+      },
+      "search_summary": [
+        {
+          "name": "prefix_contrast_top_4",
+          "MSE": 3.2967204503825494e-07,
+          "MAE_pp": 0.03127321660036153,
+          "RMSE_pp": 0.05741707455437406,
+          "counts": [
+            32,
+            38,
+            43
+          ],
+          "audit": {
+            "converged": true,
+            "all_add_remove_checked": true,
+            "single_audit": [
+              {
+                "option": 0,
+                "all_eligible_additions": 46219,
+                "best_add_loss": 3.29740457376299e-07,
+                "best_remove_loss": 4.242428819467167e-07
+              },
+              {
+                "option": 1,
+                "all_eligible_additions": 72459,
+                "best_add_loss": 3.30045135187209e-07,
+                "best_remove_loss": 3.299072900238851e-07
+              },
+              {
+                "option": 2,
+                "all_eligible_additions": 38607,
+                "best_add_loss": 3.2990986171142937e-07,
+                "best_remove_loss": 3.2980085845748926e-07
+              }
+            ],
+            "swap_audit": {
+              "exact_pairs_evaluated": 108362,
+              "addition_shortlist_sizes": [
+                320,
+                320,
+                319
+              ],
+              "every_selected_removal_scanned": true,
+              "full_layer_swaps_exhaustive": false
+            },
+            "tolerance": 1e-13,
+            "global_optimum_claim": false
+          }
+        },
+        {
+          "name": "prefix_contrast_top_16",
+          "MSE": 7.878522090676029e-08,
+          "MAE_pp": 0.01723470931946099,
+          "RMSE_pp": 0.02806870515480903,
+          "counts": [
+            41,
+            50,
+            64
+          ],
+          "audit": {
+            "converged": true,
+            "all_add_remove_checked": true,
+            "single_audit": [
+              {
+                "option": 0,
+                "all_eligible_additions": 46219,
+                "best_add_loss": 7.881854133903262e-08,
+                "best_remove_loss": 7.879551310978264e-08
+              },
+              {
+                "option": 1,
+                "all_eligible_additions": 72459,
+                "best_add_loss": 7.8786217332155e-08,
+                "best_remove_loss": 7.888379444990282e-08
+              },
+              {
+                "option": 2,
+                "all_eligible_additions": 38607,
+                "best_add_loss": 7.878733800649998e-08,
+                "best_remove_loss": 7.878713399882546e-08
+              }
+            ],
+            "swap_audit": {
+              "exact_pairs_evaluated": 148637,
+              "addition_shortlist_sizes": [
+                319,
+                320,
+                320
+              ],
+              "every_selected_removal_scanned": true,
+              "full_layer_swaps_exhaustive": false
+            },
+            "tolerance": 1e-13,
+            "global_optimum_claim": false
+          }
+        },
+        {
+          "name": "prefix_contrast_top_64",
+          "MSE": 1.6520585113864814e-09,
+          "MAE_pp": 0.0034376717957984577,
+          "RMSE_pp": 0.004064552264870611,
+          "counts": [
+            89,
+            112,
+            159
+          ],
+          "audit": {
+            "converged": false,
+            "practical_target_reached": true,
+            "max_error_target_pp": 0.01,
+            "global_optimum_claim": false
+          }
+        },
+        {
+          "name": "previous_neurons_all_unit",
+          "MSE": 1.0156539617412473e-08,
+          "MAE_pp": 0.0051298326842145565,
+          "RMSE_pp": 0.010077965874824379,
+          "counts": [
+            153,
+            178,
+            196
+          ],
+          "audit": {
+            "converged": true,
+            "all_add_remove_checked": true,
+            "single_audit": [
+              {
+                "option": 0,
+                "all_eligible_additions": 46219,
+                "best_add_loss": 1.0156470356814266e-08,
+                "best_remove_loss": 1.0156757150534131e-08
+              },
+              {
+                "option": 1,
+                "all_eligible_additions": 72459,
+                "best_add_loss": 1.015692945912685e-08,
+                "best_remove_loss": 1.0160169212550853e-08
+              },
+              {
+                "option": 2,
+                "all_eligible_additions": 38607,
+                "best_add_loss": 1.0156453994725793e-08,
+                "best_remove_loss": 1.0156744338606456e-08
+              }
+            ],
+            "swap_audit": {
+              "exact_pairs_evaluated": 505915,
+              "addition_shortlist_sizes": [
+                320,
+                320,
+                320
+              ],
+              "every_selected_removal_scanned": true,
+              "full_layer_swaps_exhaustive": false
+            },
+            "tolerance": 1e-13,
+            "global_optimum_claim": false
+          }
+        },
+        {
+          "name": "previous_subset16_by_prefix_contrast",
+          "MSE": 1.0139664470307768e-06,
+          "MAE_pp": 0.03579331255558501,
+          "RMSE_pp": 0.10069590096080261,
+          "counts": [
+            39,
+            57,
+            59
+          ],
+          "audit": {
+            "converged": true,
+            "all_add_remove_checked": true,
+            "single_audit": [
+              {
+                "option": 0,
+                "all_eligible_additions": 46219,
+                "best_add_loss": 1.0139985690286021e-06,
+                "best_remove_loss": 1.0143237626589637e-06
+              },
+              {
+                "option": 1,
+                "all_eligible_additions": 72459,
+                "best_add_loss": 1.0139799153495282e-06,
+                "best_remove_loss": 1.0139789366057675e-06
+              },
+              {
+                "option": 2,
+                "all_eligible_additions": 38607,
+                "best_add_loss": 1.0139724951790147e-06,
+                "best_remove_loss": 1.013977252031469e-06
+              }
+            ],
+            "swap_audit": {
+              "exact_pairs_evaluated": 148791,
+              "addition_shortlist_sizes": [
+                320,
+                320,
+                320
+              ],
+              "every_selected_removal_scanned": true,
+              "full_layer_swaps_exhaustive": false
+            },
+            "tolerance": 1e-13,
+            "global_optimum_claim": false
+          }
+        },
+        {
+          "name": "random_prefix_top4096_seed2026112181",
+          "MSE": 2.2555783889693953e-07,
+          "MAE_pp": 0.026658275567754318,
+          "RMSE_pp": 0.047492929884030054,
+          "counts": [
+            48,
+            66,
+            68
+          ],
+          "audit": {
+            "converged": true,
+            "all_add_remove_checked": true,
+            "single_audit": [
+              {
+                "option": 0,
+                "all_eligible_additions": 46219,
+                "best_add_loss": 2.25606762581805e-07,
+                "best_remove_loss": 2.2634475543688953e-07
+              },
+              {
+                "option": 1,
+                "all_eligible_additions": 72459,
+                "best_add_loss": 2.256008848676906e-07,
+                "best_remove_loss": 2.2558603978964308e-07
+              },
+              {
+                "option": 2,
+                "all_eligible_additions": 38607,
+                "best_add_loss": 2.2556467616521027e-07,
+                "best_remove_loss": 2.2559032955486442e-07
+              }
+            ],
+            "swap_audit": {
+              "exact_pairs_evaluated": 174346,
+              "addition_shortlist_sizes": [
+                319,
+                319,
+                320
+              ],
+              "every_selected_removal_scanned": true,
+              "full_layer_swaps_exhaustive": false
+            },
+            "tolerance": 1e-13,
+            "global_optimum_claim": false
+          }
+        }
+      ],
+      "all_neuron_coefficients_one": true,
+      "bias": 0,
+      "temperature": 1,
+      "no_pool_normalization": true,
+      "no_image_loss": true,
+      "continuous_neuron_weights_fitted": false,
+      "noise_label_required_at_inference": false,
+      "DT_RT_targets_used": false,
+      "new_Wang_runs": 0,
+      "remote_submissions": 0,
+      "parent_files_or_jobs_modified": false,
+      "globally_optimal_claim": false,
+      "elapsed_seconds": 884.7660000000033,
+      "optimizer": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\causal_unit_psychometric_20261121_side01\\unit_optimizer.py",
+        "sha256": "11f1aaf1452a1f5135952cbe2eb75bb543fdcdae9b0a78d4fae778094c719666",
+        "bytes": 10687
+      },
+      "output_unit_gain": 0.06689561310594624,
+      "output_gain_fitted_to_choices": false,
+      "mean_dose": 11.554730594872082,
+      "cells_within_human_95_percent_resampling_range": {
+        "weighted_causal_reference": 15,
+        "unit_drop_no_reselection": 7,
+        "unit_reselected": 15,
+        "unit_reselected_Poisson_mean": 15
+      },
+      "total_class_noise_cells": 15,
+      "reference_mean_dose": 11.554730594872082,
+      "min_image_dose": 1.0034341965891937,
+      "max_rate_hz": 384.5496322257988,
+      "source_repeats": 4096,
+      "source_population": 360,
+      "source_mean_z": 1.0374960946785612,
+      "source_variance_ratio": 0.9995558067555974,
+      "native_batches_checked": 27,
+      "observed_zero_source_draws": 0,
+      "generator": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\causal_unit_psychometric_20261121_side01\\unit_causal_generator.py",
+        "sha256": "10e388cee1995f88abb7c4fd33a5a1039d01a2117aeea782bea6261f4bc11f53",
+        "bytes": 5253
+      },
+      "new_memberships": [
+        83,
+        104,
+        158
+      ],
+      "distinct_temporal_patterns_per_pool": [
+        89,
+        107,
+        155
+      ]
+    },
+    "4class": {
+      "status": "complete",
+      "task": "4class",
+      "images": 720,
+      "classes": [
+        "car",
+        "cow",
+        "cup",
+        "pear"
+      ],
+      "selected_start": 3,
+      "selected_counts": [
+        185,
+        194,
+        245,
+        174
+      ],
+      "unique_neurons": 770,
+      "metrics": {
+        "weighted_causal_reference": {
+          "MSE": 2.145282210066704e-26,
+          "MAE_pp": 1.194933041404056e-11,
+          "RMSE_pp": 1.464678193347161e-11,
+          "max_error_pp": 3.425038030968608e-11,
+          "means": [
+            0.9861111111111917,
+            0.9638386648122711,
+            0.9484679665737504,
+            0.8867132867134608,
+            0.7380952380950396,
+            0.9080779944290618,
+            0.8713286713288417,
+            0.8291316526608854,
+            0.7370629370627267,
+            0.5730337078650733,
+            0.9359331476322466,
+            0.9150417827297499,
+            0.8870292887029578,
+            0.8379888268157751,
+            0.6713483146064773,
+            0.9069444444443635,
+            0.8873435326842443,
+            0.8621169916434216,
+            0.8170391061452014,
+            0.6211267605630377
+          ],
+          "signed_errors_pp": [
+            8.049116928532385e-12,
+            3.1863400806741993e-12,
+            -6.572520305780927e-12,
+            1.7408297026122455e-11,
+            -1.98507876802978e-11,
+            9.248157795127554e-12,
+            1.7041923427996153e-11,
+            -1.7907897387203775e-11,
+            -2.1027624086400465e-11,
+            -9.514611321037592e-12,
+            -6.539213615042172e-12,
+            -5.5067062021407764e-12,
+            2.8976820942716586e-12,
+            1.326716514427062e-11,
+            -2.6434410216324977e-11,
+            -8.093525849517391e-12,
+            -3.941291737419306e-12,
+            -3.241851231905457e-12,
+            -5.007105841059456e-12,
+            -3.425038030968608e-11
+          ],
+          "Pearson_r_class_noise": 0.9999999999999999
+        },
+        "unit_drop_no_reselection": {
+          "MSE": 0.2562611734489274,
+          "MAE_pp": 42.7607292474624,
+          "RMSE_pp": 50.62224545088132,
+          "max_error_pp": 79.10253563216365,
+          "means": [
+            0.9555984237946153,
+            0.9419631269639704,
+            0.9322496938747423,
+            0.9243693471086618,
+            0.856450845456559,
+            0.5365300569667218,
+            0.47026430953381104,
+            0.4628659504091849,
+            0.4070579599414106,
+            0.3668146318382005,
+            0.1449077913106755,
+            0.13323401976888222,
+            0.1272183450830728,
+            0.09794977065130794,
+            0.048454079096923036,
+            0.24465450800979216,
+            0.24387526755569489,
+            0.23383522496180906,
+            0.26534700510880954,
+            0.1500105552068116
+          ],
+          "signed_errors_pp": [
+            -3.0512687316495812,
+            -2.187553784826879,
+            -1.6218272699073832,
+            3.7656060395375057,
+            11.83556073613209,
+            -37.15479374622475,
+            -40.106436179486025,
+            -36.62657022518796,
+            -33.000497712152644,
+            -20.621907602696798,
+            -79.10253563216365,
+            -78.18077629609228,
+            -75.9810943619856,
+            -74.00390561643346,
+            -62.28942355098186,
+            -66.22899364346523,
+            -64.34682651285888,
+            -62.828176668164495,
+            -55.1692101036442,
+            -47.11162053565686
+          ],
+          "Pearson_r_class_noise": 0.34588768010945425
+        },
+        "unit_reselected": {
+          "MSE": 4.760204715669339e-06,
+          "MAE_pp": 0.06824218287439177,
+          "RMSE_pp": 0.2181789338059323,
+          "max_error_pp": 0.9634766892984703,
+          "means": [
+            0.9764763442181265,
+            0.9630703168885216,
+            0.9480912287207851,
+            0.8867119357051261,
+            0.7383776810220436,
+            0.9079681336188403,
+            0.8702055961826082,
+            0.8288184940814771,
+            0.7373701318194557,
+            0.5732382542036666,
+            0.9358420079443859,
+            0.9150260882528839,
+            0.8870601565246553,
+            0.8379963679992888,
+            0.6715357561460608,
+            0.9069829905956678,
+            0.8873685005889815,
+            0.8621564337776184,
+            0.8169539436090992,
+            0.6211206096597744
+          ],
+          "signed_errors_pp": [
+            -0.9634766892984703,
+            -0.0768347923717605,
+            -0.037673785303105056,
+            -0.00013510081606771251,
+            0.028244292680545957,
+            -0.010986081012898108,
+            -0.1123075146063135,
+            -0.031315857958735815,
+            0.030719475651863615,
+            0.020454633849809056,
+            -0.00911396879260673,
+            -0.0015694476921068734,
+            0.0030867821726454636,
+            0.0007541183646320171,
+            0.01874415393191553,
+            0.003854615122333982,
+            0.0024967904697859034,
+            0.003944213416440245,
+            -0.00851625361522057,
+            -0.0006150903605783853
+          ],
+          "Pearson_r_class_noise": 0.9998445455519803
+        },
+        "unit_reselected_Poisson_mean": {
+          "MSE": 4.757230261732053e-06,
+          "MAE_pp": 0.0682792178493774,
+          "RMSE_pp": 0.21811075768361476,
+          "max_error_pp": 0.9632864132771424,
+          "means": [
+            0.9764782469783397,
+            0.9630638202393792,
+            0.948094482134533,
+            0.8867092860084407,
+            0.7383747567113855,
+            0.9079691802500682,
+            0.8702212429645202,
+            0.8287967070441359,
+            0.7373705514415959,
+            0.5732073507451076,
+            0.9358519388954011,
+            0.915031380414901,
+            0.8870714353707688,
+            0.8380017994321554,
+            0.6715418318678654,
+            0.9069854054606732,
+            0.887387059518921,
+            0.8621561560255273,
+            0.8169492146410743,
+            0.6211316549143606
+          ],
+          "signed_errors_pp": [
+            -0.9632864132771424,
+            -0.0774844572860034,
+            -0.03734844392832004,
+            -0.0004000704846074399,
+            0.02795186161473895,
+            -0.010881417890107326,
+            -0.11074283641511196,
+            -0.03349456169285947,
+            0.030761437865889363,
+            0.017364287993915095,
+            -0.008120873691086494,
+            -0.0010402314904012222,
+            0.0042146667839970675,
+            0.0012972616512896273,
+            0.019351726112382117,
+            0.004096101622874659,
+            0.004352683463737517,
+            0.0039164382073297865,
+            -0.008989150417715308,
+            0.0004894350980388928
+          ],
+          "Pearson_r_class_noise": 0.9998443826339878
+        }
+      },
+      "weighted_causal_reference_metrics": {
+        "MSE": 2.145282210066704e-26,
+        "MAE_pp": 1.194933041404056e-11,
+        "RMSE_pp": 1.464678193347161e-11,
+        "max_error_pp": 3.425038030968608e-11,
+        "means": [
+          0.9861111111111917,
+          0.9638386648122711,
+          0.9484679665737504,
+          0.8867132867134608,
+          0.7380952380950396,
+          0.9080779944290618,
+          0.8713286713288417,
+          0.8291316526608854,
+          0.7370629370627267,
+          0.5730337078650733,
+          0.9359331476322466,
+          0.9150417827297499,
+          0.8870292887029578,
+          0.8379888268157751,
+          0.6713483146064773,
+          0.9069444444443635,
+          0.8873435326842443,
+          0.8621169916434216,
+          0.8170391061452014,
+          0.6211267605630377
+        ],
+        "signed_errors_pp": [
+          8.049116928532385e-12,
+          3.1863400806741993e-12,
+          -6.572520305780927e-12,
+          1.7408297026122455e-11,
+          -1.98507876802978e-11,
+          9.248157795127554e-12,
+          1.7041923427996153e-11,
+          -1.7907897387203775e-11,
+          -2.1027624086400465e-11,
+          -9.514611321037592e-12,
+          -6.539213615042172e-12,
+          -5.5067062021407764e-12,
+          2.8976820942716586e-12,
+          1.326716514427062e-11,
+          -2.6434410216324977e-11,
+          -8.093525849517391e-12,
+          -3.941291737419306e-12,
+          -3.241851231905457e-12,
+          -5.007105841059456e-12,
+          -3.425038030968608e-11
+        ]
+      },
+      "unit_drop_no_reselection_metrics": {
+        "MSE": 0.2562611734489274,
+        "MAE_pp": 42.7607292474624,
+        "RMSE_pp": 50.62224545088132,
+        "max_error_pp": 79.10253563216365,
+        "means": [
+          0.9555984237946153,
+          0.9419631269639704,
+          0.9322496938747423,
+          0.9243693471086618,
+          0.856450845456559,
+          0.5365300569667218,
+          0.47026430953381104,
+          0.4628659504091849,
+          0.4070579599414106,
+          0.3668146318382005,
+          0.1449077913106755,
+          0.13323401976888222,
+          0.1272183450830728,
+          0.09794977065130794,
+          0.048454079096923036,
+          0.24465450800979216,
+          0.24387526755569489,
+          0.23383522496180906,
+          0.26534700510880954,
+          0.1500105552068116
+        ],
+        "signed_errors_pp": [
+          -3.0512687316495812,
+          -2.187553784826879,
+          -1.6218272699073832,
+          3.7656060395375057,
+          11.83556073613209,
+          -37.15479374622475,
+          -40.106436179486025,
+          -36.62657022518796,
+          -33.000497712152644,
+          -20.621907602696798,
+          -79.10253563216365,
+          -78.18077629609228,
+          -75.9810943619856,
+          -74.00390561643346,
+          -62.28942355098186,
+          -66.22899364346523,
+          -64.34682651285888,
+          -62.828176668164495,
+          -55.1692101036442,
+          -47.11162053565686
+        ]
+      },
+      "search_summary": [
+        {
+          "name": "prefix_contrast_top_4",
+          "MSE": 6.516016743027667e-05,
+          "MAE_pp": 0.45262703571004087,
+          "RMSE_pp": 0.8072184799066277,
+          "counts": [
+            100,
+            137,
+            217,
+            256
+          ],
+          "audit": {
+            "converged": false,
+            "iteration_bound_reached": true,
+            "max_steps": 1000,
+            "global_optimum_claim": false
+          }
+        },
+        {
+          "name": "prefix_contrast_top_16",
+          "MSE": 0.0001058414556660191,
+          "MAE_pp": 0.6028806341283177,
+          "RMSE_pp": 1.0287927666251309,
+          "counts": [
+            118,
+            194,
+            281,
+            266
+          ],
+          "audit": {
+            "converged": false,
+            "iteration_bound_reached": true,
+            "max_steps": 1000,
+            "global_optimum_claim": false
+          }
+        },
+        {
+          "name": "prefix_contrast_top_64",
+          "MSE": 0.0001249329849843163,
+          "MAE_pp": 0.62280638084448,
+          "RMSE_pp": 1.1177342483091242,
+          "counts": [
+            183,
+            194,
+            339,
+            316
+          ],
+          "audit": {
+            "converged": false,
+            "iteration_bound_reached": true,
+            "max_steps": 1000,
+            "global_optimum_claim": false
+          }
+        },
+        {
+          "name": "previous_neurons_all_unit",
+          "MSE": 4.7602047156693144e-06,
+          "MAE_pp": 0.06824218287439232,
+          "RMSE_pp": 0.21817893380593176,
+          "counts": [
+            185,
+            194,
+            245,
+            174
+          ],
+          "audit": {
+            "converged": true,
+            "all_add_remove_checked": true,
+            "single_audit": [
+              {
+                "option": 0,
+                "all_eligible_additions": 52977,
+                "best_add_loss": 4.7604062478884e-06,
+                "best_remove_loss": 4.760326626276372e-06
+              },
+              {
+                "option": 1,
+                "all_eligible_additions": 22780,
+                "best_add_loss": 4.760224129478359e-06,
+                "best_remove_loss": 4.760321627138896e-06
+              },
+              {
+                "option": 2,
+                "all_eligible_additions": 59841,
+                "best_add_loss": 4.760204787137572e-06,
+                "best_remove_loss": 4.760205773946002e-06
+              },
+              {
+                "option": 3,
+                "all_eligible_additions": 53445,
+                "best_add_loss": 4.76020545098837e-06,
+                "best_remove_loss": 4.760207623141551e-06
+              }
+            ],
+            "swap_audit": {
+              "exact_pairs_evaluated": 1021379,
+              "addition_shortlist_sizes": [
+                320,
+                320,
+                320,
+                320
+              ],
+              "every_selected_removal_scanned": true,
+              "full_layer_swaps_exhaustive": false
+            },
+            "tolerance": 1e-13,
+            "global_optimum_claim": false
+          }
+        },
+        {
+          "name": "previous_subset16_by_prefix_contrast",
+          "MSE": 3.607248184461804e-05,
+          "MAE_pp": 0.3210667949308743,
+          "RMSE_pp": 0.6006037116486881,
+          "counts": [
+            128,
+            159,
+            294,
+            328
+          ],
+          "audit": {
+            "converged": false,
+            "iteration_bound_reached": true,
+            "max_steps": 1000,
+            "global_optimum_claim": false
+          }
+        },
+        {
+          "name": "random_prefix_top4096_seed2026112181",
+          "MSE": 0.00016355421809131806,
+          "MAE_pp": 0.8574372972338185,
+          "RMSE_pp": 1.278883177195314,
+          "counts": [
+            158,
+            186,
+            313,
+            379
+          ],
+          "audit": {
+            "converged": false,
+            "iteration_bound_reached": true,
+            "max_steps": 1000,
+            "global_optimum_claim": false
+          }
+        }
+      ],
+      "all_neuron_coefficients_one": true,
+      "bias": 0,
+      "temperature": 1,
+      "no_pool_normalization": true,
+      "no_image_loss": true,
+      "continuous_neuron_weights_fitted": false,
+      "noise_label_required_at_inference": false,
+      "DT_RT_targets_used": false,
+      "new_Wang_runs": 0,
+      "remote_submissions": 0,
+      "parent_files_or_jobs_modified": false,
+      "globally_optimal_claim": false,
+      "elapsed_seconds": 1.062999999965541,
+      "optimizer": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\causal_unit_psychometric_20261121_side01\\unit_optimizer_v2.py",
+        "sha256": "dece14de251e76f276cd7ad974b1dad51334a9dec91775e069171e1b5b685640",
+        "bytes": 3810
+      },
+      "search_variant": "earlier_exact_shortlisted_exchanges",
+      "registration_amendment": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\causal_unit_psychometric_20261121_side01\\registration_v2.json",
+        "sha256": "51d170d1761cd3a7e50d71046ae78afe81935940d74f4c6776eecf7eb4b6a8dd",
+        "bytes": 2391
+      },
+      "base_optimizer": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\causal_unit_psychometric_20261121_side01\\unit_optimizer.py",
+        "sha256": "11f1aaf1452a1f5135952cbe2eb75bb543fdcdae9b0a78d4fae778094c719666",
+        "bytes": 10687
+      },
+      "output_unit_gain": 0.04628891190066405,
+      "output_gain_fitted_to_choices": false,
+      "mean_dose": 15.094428429874041,
+      "cells_within_human_95_percent_resampling_range": {
+        "weighted_causal_reference": 20,
+        "unit_drop_no_reselection": 3,
+        "unit_reselected": 20,
+        "unit_reselected_Poisson_mean": 20
+      },
+      "total_class_noise_cells": 20,
+      "reference_mean_dose": 15.094428429874041,
+      "min_image_dose": 1.573823004622578,
+      "max_rate_hz": 523.8685237982014,
+      "source_repeats": 4096,
+      "source_population": 480,
+      "source_mean_z": -0.36203373628921154,
+      "source_variance_ratio": 1.0007901786917732,
+      "native_batches_checked": 36,
+      "observed_zero_source_draws": 0,
+      "generator": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\causal_unit_psychometric_20261121_side01\\unit_causal_generator.py",
+        "sha256": "10e388cee1995f88abb7c4fd33a5a1039d01a2117aeea782bea6261f4bc11f53",
+        "bytes": 5253
+      },
+      "new_memberships": [
+        122,
+        108,
+        166,
+        115
+      ],
+      "distinct_temporal_patterns_per_pool": [
+        165,
+        144,
+        219,
+        162
+      ]
+    }
+  },
+  "all_neuron_coefficients_one": true,
+  "continuous_neuron_weights_fitted": false,
+  "temperature": 1,
+  "bias": 0,
+  "image_loss_used": false,
+  "DT_RT_targets_used": false,
+  "Gaussian_sigma_hz": 0,
+  "new_Wang_runs": 0,
+  "remote_submissions": 0,
+  "parent_files_or_jobs_modified": false,
+  "global_optimum_claim": false,
+  "scope": "Fit on the same540/720 images to pooled class x noise psychometrics; no image-choice or timing fit.",
+  "units": "One frozen task-wide scalar AFTER Softmax converts counts to physical source Hz and preserves reference mean dose. This is not a fitted neuron weight or a choice-loss parameter.",
+  "clock": "30 bins observed50..550ms,causal output66.7..566.7ms; a future native consumer gate must stay open through566.7ms.",
+  "evaluation_code": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\causal_unit_psychometric_20261121_side01\\evaluate_unit.py",
+    "sha256": "0bddbd09c997751024a2ba2f0d990e7787d4b341590ed637f870292437dc711d",
+    "bytes": 10006
+  },
+  "registration": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\causal_unit_psychometric_20261121_side01\\registration.json",
+    "sha256": "0bc35c6721c1d2d4ec6f501311bf5684e2d3c3f2292ce7149cd0e9fbf525f889",
+    "bytes": 2974
+  }
+}

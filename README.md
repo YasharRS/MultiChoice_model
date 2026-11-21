@@ -392,3 +392,7 @@ Later Kaggle changes are not part of either original GitHub commit.
 ## Conv3 choice readouts and Poisson inputs — 2026-11-20
 
 The complete [chat study archive](research/reviews/conv3_choice_input_studies_20261120_01/README.md) includes nine studies, all neuron pools and weights, per-image readouts, figures, frozen Conv3 events, code, negative results and interpretation corrections. [Persian review](research/reviews/conv3_choice_input_studies_20261120_01/REVIEW_FA.txt); [current index](research/CURRENT_CONV3_INPUT_STUDIES.json). Only Poisson is selected; native Wang calibration for these readouts remains pending.
+
+## Unit-coefficient causal Conv3 readout — 2026-11-21
+
+The [unit-coefficient causal Conv3 study](research/reviews/causal_unit_psychometric_20261121_side01/README.md) archives the 21 November 2026 all-image neuron reselection with Softmax retained, every selected contribution exactly 1, zero bias and a pooled class/noise psychometric objective. It includes neuron IDs, human-free input capsules, aggregate comparisons, reviewed figures and reproducible selection inputs. Input-share MAE is 0.00344/0.06824 percentage points for 540/720 images; these are source-input diagnostics, not Wang decisions or timing fits.

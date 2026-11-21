@@ -1,0 +1,41 @@
+{
+  "schema": "causal_unit_neuron_psychometric_selection_side_v1",
+  "created_at_utc": "2026-11-21T08:28:46.185959+00:00",
+  "authority": "Side-conversation user explicitly requested rerunning selective-neuron selection for class x noise psychometrics with Softmax and causal currents, without neuron weighting.",
+  "scope": "New isolated local experiment only. No parent-thread job, pointer, source, policy, active model or existing artifact changes.",
+  "images": {
+    "3class": 540,
+    "4class": 720
+  },
+  "class_noise_cells": 35,
+  "sole_objective": "Equal-cell mean squared error of integrated causal correct-option input share, averaged over36 images per cell, versus pooled human correct/valid-trial ratio.",
+  "coefficients": "Every selected physical neuron contributes exactly1 per original first event. No fitted continuous weights, intercept, Softmax temperature or pool-size normalization.",
+  "causal_formula": "E[b,k]=sum(selected first events,unit coefficients);p[b]=softmax(cumsum(E)[b]);lambda[b,k]=frozen_task_output_gain*sum_k(E[b,k])*p[b,k]/bin_seconds[b]. Output gain is only a common physical-unit calibration after Softmax, not fitted to choices.",
+  "clock": "30 observation bins50..550ms; output66.7..566.7ms; native0.1ms clock; no future per-image total normalization.",
+  "search": "Six fixed membership-only starts; scan exact losses for every eligible single addition/removal across all90000 spatial units. Exact swaps for every selected removal and up to256 best single additions plus64 seeded random unused additions/option. Choose minimum MSE only.",
+  "eligibility": "All positive human-choice prefix-selective spatial neurons plus existing same-option seed memberships; no nominal-noise routing at inference.",
+  "continuous_neuron_weights_fitted": false,
+  "image_loss_used": false,
+  "DT_RT_targets_used": false,
+  "max_memberships": 4096,
+  "max_steps_per_start": 1000,
+  "single_move_tolerance": 1e-13,
+  "swap_shortlist_per_option": 256,
+  "practical_stop_max_cell_error_pp": 0.01,
+  "globally_optimal_claim": false,
+  "source_delivery": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\saved_results\\causal_psychometric_reselection_20261121_01\\delivery_manifest.json",
+    "sha256": "dc53a42a4789ec6bfd8bb7f2c702b219fc9e91e35a65656e1be2e39c8d241015",
+    "bytes": 13814
+  },
+  "optimizer": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\causal_unit_psychometric_20261121_side01\\unit_optimizer.py",
+    "sha256": "11f1aaf1452a1f5135952cbe2eb75bb543fdcdae9b0a78d4fae778094c719666",
+    "bytes": 10687
+  },
+  "runner": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\causal_unit_psychometric_20261121_side01\\run_unit_selection.py",
+    "sha256": "3cc7e58aea0aa314c0c5cadfbbacfaeee89e0bc48f18d781a3d71a64b0faa3c9",
+    "bytes": 12966
+  }
+}
