@@ -396,3 +396,10 @@ The complete [chat study archive](research/reviews/conv3_choice_input_studies_20
 ## Unit-coefficient causal Conv3 readout — 2026-11-21
 
 The [unit-coefficient causal Conv3 study](research/reviews/causal_unit_psychometric_20261121_side01/README.md) archives the 21 November 2026 all-image neuron reselection with Softmax retained, every selected contribution exactly 1, zero bias and a pooled class/noise psychometric objective. It includes neuron IDs, human-free input capsules, aggregate comparisons, reviewed figures and reproducible selection inputs. Input-share MAE is 0.00344/0.06824 percentage points for 540/720 images; these are source-input diagnostics, not Wang decisions or timing fits.
+
+
+## Accepted four-class Wang R10 - 2026-11-22
+
+The [four-class final R10 review](research/reviews/wang_4class_final_R10_20261122_01/README.md) records the accepted descriptive fit of the same filtered human cohort. All 720 images were run in 10 fresh actual repeats using the full 4,000-neuron Wang circuit and the unit-coefficient causal Conv3 input from `2e50fdf`. Circuit parameters, decision readout, confidence sigmoid and DT offset were locked before confirmation. Equal class/noise MAEs are 3.6075 percentage points for choices and 33.1699 ms for DT, within the registered 6.1381/104.5380 bounds; secondary confidence MAE is 4.2934 points. Independent raw-count/fixed-decode and per-repeat control audits passed. Human and actual-repeat uncertainty was reviewed separately and jointly. This accepts the four-class task only; three-class final acceptance and overall-project completion remain outstanding.
+
+[Current accepted four-class record](research/CURRENT_FOURCLASS_FINAL_FIT.json) | [Persian review](research/reviews/wang_4class_final_R10_20261122_01/README_FA.txt) | [Approved acceptance policy](research/FILTERED_NATIVE_WANG_GOAL_20261121_v3_2_ttest_diagnostic.json).

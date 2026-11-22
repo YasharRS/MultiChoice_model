@@ -1,0 +1,61 @@
+{
+  "schema": "current_fourclass_descriptive_R10_fit_v1",
+  "status": "accepted",
+  "task": "4class",
+  "date": "2026-11-22",
+  "fourclass_final_fit_accepted": true,
+  "overall_project_fit_accepted": false,
+  "claim_scope": "Descriptive fit of the same filtered human cohort on the fixed720-image corpus; three-class final acceptance remains outstanding.",
+  "policy_id": "filtered_native_Wang_fit_stop_20261121_v3_2_ttest_diagnostic",
+  "policy_path": "research/FILTERED_NATIVE_WANG_GOAL_20261121_v3_2_ttest_diagnostic.json",
+  "study_path": "research/reviews/wang_4class_final_R10_20261122_01",
+  "report_path": "research/reviews/wang_4class_final_R10_20261122_01/report.json",
+  "readme": "research/reviews/wang_4class_final_R10_20261122_01/README.md",
+  "source_neuron_selection_commit": "2e50fdf21b609fc3668b2eb6e2a3c6c4a34c5171",
+  "native_model_neurons": 4000,
+  "images": 720,
+  "actual_repeats": 10,
+  "native_trials": 7200,
+  "native_batches": 60,
+  "MAE": {
+    "choice_percentage_points": 3.6074930619876397,
+    "DT_ms": 33.16986748012352,
+    "confidence_points": 4.293427034181592
+  },
+  "acceptance_bounds": {
+    "choice_percentage_points": 6.138055280236431,
+    "DT_ms": 104.53799040460846,
+    "confidence_secondary_points": 8.713238535467113
+  },
+  "optional_one_sided95_upper": {
+    "choice_percentage_points": 5.646069609247111,
+    "DT_ms": 81.3161131927198
+  },
+  "optional_strong_support": true,
+  "confidence_secondary": true,
+  "readout": {
+    "family": "causal_same_winner",
+    "window_ms": 195.0,
+    "threshold_hz": 5.0,
+    "gap_hz": 0.25,
+    "dwell_ms": 12.0
+  },
+  "mu0": 4,
+  "fixed_DT_offset_s": 0.40484409904298024,
+  "fixed_confidence_window_ms": 50,
+  "frozen_confidence_mapping": {
+    "kind": "sigmoid",
+    "intercept": -1.794380846213048,
+    "slope": 1.000003750981468
+  },
+  "native_execution_ref": "yasharrs/unit-wang-4class-final-r10-locked/v1",
+  "raw_archive": {
+    "local_private_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\unit_wang_4class_R10_20261122_01\\yasharrs_v1\\complete_results.zip",
+    "sha256": "cc84bbff854e167ad46d4e89df33887d97e64a057af282a08455c888dc17b6ac",
+    "bytes": 162216276,
+    "included_in_git": false
+  },
+  "no_new_native_runs_for_registration": true,
+  "explicit_user_registration_authorization": true,
+  "report_sha256": "85d01449be5a0488820d37ec2fc1a9de11f34fc060cfd3501d1d9b1895a6a615"
+}

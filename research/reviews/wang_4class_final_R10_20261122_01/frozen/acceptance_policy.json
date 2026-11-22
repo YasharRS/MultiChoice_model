@@ -1,0 +1,393 @@
+{
+  "acceptance": {
+    "DT_normalized_max": 1,
+    "accuracy_normalized_max": 1,
+    "all_stimuli_required": true,
+    "both_tasks_required": true,
+    "final_actual_repeats_per_image": 10,
+    "guard_reference": "Noninferiority reviewed with paired R3/R10 uncertainty; no unexplained increase hidden by lower objective.",
+    "native_guard_metrics": [
+      "choice_jsd",
+      "max_response_bias",
+      "tie_fraction",
+      "timeout_fraction"
+    ],
+    "no_guarantee_of_zero_cost": true,
+    "plateau": "Search termination is governed by search_stopping.plateau; old two-R1 stage counters are diagnostic history, not the active global stop rule.",
+    "level": "descriptive_same_cohort",
+    "point_estimates_required": true,
+    "uncertainty": {
+      "report_required": true,
+      "upper_one_sided_95_below_margin_required": false,
+      "strong_statistical_support_optional": true,
+      "strong_support_rule": "After descriptive acceptance: every primary MAE one-sided95% upper bound is at or below its fixed task margin. Separate optional label, not the mandatory acceptance gate.",
+      "crossing_margin_rule": "Report borderline uncertainty explicitly; descriptive acceptance is not statistical equivalence.",
+      "human_and_neural_repeat_uncertainty_separate": true,
+      "bootstrap_draws_are_actual_neural_repeats": false
+    },
+    "required_endpoint_groups": [
+      "accuracy",
+      "DT"
+    ],
+    "confidence_secondary": true,
+    "all_class_noise_cells_individually_pass_required": false,
+    "all_points_inside_SEM_required": false,
+    "all_t_tests_nonsignificant_required": false,
+    "one_fixed_identity_per_task_required": true,
+    "t_test_reporting": {
+      "enabled": true,
+      "purpose": "Supplementary comparison with Roshan; report statistical differences without using them as a fit gate.",
+      "alpha_for_reporting": 0.05,
+      "p_value_is_acceptance_gate": false,
+      "low_p_alone_rejects_acceptable_MAE": false,
+      "high_p_alone_grants_acceptance": false,
+      "nonsignificance_is_equivalence": false,
+      "report_metadata": [
+        "test and analysis unit",
+        "sample sizes",
+        "test statistic",
+        "p value",
+        "effect estimate and uncertainty when available"
+      ],
+      "independent_units": "Respect the actual human/model repeated-data structure; do not count spikes, cells or bootstrap draws as independent people or native repetitions."
+    }
+  },
+  "achieved": false,
+  "authority": {
+    "kind": "explicit_user_approval",
+    "date": "2026-11-21",
+    "timezone": "Asia/Tehran",
+    "request": "خب پس شرط قبولی رو همینی که گفتی بذاریم.",
+    "approved_proposal": "MAE below unchanged fixed bounds with actual R10 and valid controls; t-test supplementary only; one-sided95% upper-MAE below bound is optional stronger support.",
+    "scope": "Statistical acceptance/reporting clarification only; no numerical margin, model, input, readout or run modification.",
+    "prior_acceptance_and_readout_authority": {
+      "kind": "explicit_user_approval",
+      "date": "2026-11-19",
+      "request": "پس آستانه رو هم جزو پارامترهای قابل فیت بذار و برای سه‌ و چهارکلاسه بهترین مقدارش رو با در نظر گرفتن انتخاب، DT و confidence پیدا کن؛ ببین شرط فیت رو پاس می‌کنیم یا نه. این کارو اول بگو میتونی لوکال انجام بدی یا gpu میخواد؟",
+      "prior_fit_acceptance_authority": {
+        "kind": "explicit_user_approval",
+        "date": "2026-11-19",
+        "request": "همین تعریف «فیت قابل‌قبول» و «توقف جستجو» رو جایگزین شرط قبلی کن و ثبتش کن تا ادامهٔ فیت بر همین اساس باشه.",
+        "approved_proposal": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\roshan_inspired_stopping_proposal_20261119_01\\PROPOSAL_FA.txt",
+          "sha256": "15b12071ee112088602cc43cced3187c6e22c843703f9d347d91b1a865876aa1",
+          "bytes": 9197
+        }
+      },
+      "scope": "Fit one global decision threshold for each task, considering choice, DT and confidence; preserve existing acceptance and stopping criteria."
+    }
+  },
+  "execution": {
+    "checkpoint_backup_required": true,
+    "gpu_required": true,
+    "initial_accounts": {
+      "3class": "hmohammadi03",
+      "4class": "barekati77"
+    },
+    "max_local_single_thread_fitters": 2,
+    "private_only": true,
+    "queued_reroute": "Only after cancellation or authoritative terminal confirmation of exact version; never duplicate active/ambiguous work.",
+    "raw_human_upload": false,
+    "real_quota_required": true,
+    "technical_retries": "Cause verified and preserving every failed attempt; no unchanged scientific failure retries.",
+    "post_simulation_readout_fit": {
+      "local_CPU_allowed": true,
+      "GPU_required": false,
+      "condition": "Complete, authenticated spike-count activity for the exact physical identity is available; no neural dynamics or sensory input changed.",
+      "actual_neural_repeats_unchanged": true
+    }
+  },
+  "objective": {
+    "DT_slope": 1.0,
+    "RT_in_cost": false,
+    "confidence_in_cost": false,
+    "formula": "max(accuracy_MAE/mAccuracy, DT_mean_MAE_s/mDT)",
+    "native_choices_only": true,
+    "one_reference_offset_locked_per_task": true,
+    "weights": "equal class x noise cells"
+  },
+  "operation": {
+    "absolute_log_gain_bound": 0.25,
+    "class_scaling_stage": "after frozen evidence including existing t11 contrast",
+    "formula": "e_new[t,k]=e_frozen[t,k]*exp(u[k]); u=(v,-sum(v))",
+    "geometric_mean_gain": 1,
+    "initial_axis_step": 0.05,
+    "per_image_sum_preserved": false,
+    "pre_contrast_Conv3_weight_refit": false,
+    "q95_global_gain_and_input_clock_fixed": true
+  },
+  "prepared_run": {
+    "bytes": 4092,
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\prepared.json",
+    "sha256": "4a8d83368a8a46216b89a6be9c2b810c047052c21123997a0ceac21787ec9ead"
+  },
+  "priorities": [
+    "Post-frozen nonnegative evidence class strength: sum-zero log gains; full actual native circuits",
+    "Lock selected strength; tune membrane constants, recurrent excitation and inhibition with measured sensitivity and bounded local steps",
+    "Expand independent useful intrinsic parameters only with demonstrated actual native response",
+    "Promising/ambiguous R3 paired confirmation; final one identity/task R10 all images; matched confidence and uncertainty reporting"
+  ],
+  "readable_goal": {
+    "path": "research/FILTERED_NATIVE_WANG_GOAL_20261121_v3_2_ttest_diagnostic_FA.txt",
+    "sha256": "fc28f777deca39888e7e97b84333574c0b81c3b2a918200b3967cacaed67963a",
+    "bytes": 4201
+  },
+  "reporting": {
+    "independent_population_validation": false,
+    "large_artifacts": "Local/private archive with hashes; compact source, aggregate reports and costs in Git.",
+    "scope": "descriptive reconstruction of the same filtered cohort",
+    "uncertainty": "human and neural repeat uncertainty separate",
+    "acceptance_label": "descriptive_acceptable_fit_same_cohort",
+    "optional_strong_support_label": "strong_statistical_support_for_registered_margins",
+    "fit_acceptance_and_search_termination_separate": true,
+    "class_noise_diagnostics_required": true,
+    "confidence_fit_claim_requires_separate_justified_bound": true
+  },
+  "schema": "filtered_native_Wang_goal_20261121_v3_2_ttest_diagnostic",
+  "status": "active",
+  "tasks": {
+    "3class": {
+      "DT_offset_s": 0.59814051609296,
+      "baseline_score": {
+        "bytes": 15150,
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\3class\\baseline_score.json",
+        "sha256": "e4930bfe80cf2872540c59011f8f80cc30bf14dad612c7d271d4838c3bdb32c6"
+      },
+      "geometry_sha256": "a44ec5559471c35110c5d8715968687f153f611e418ba1e747af6df9d2a1794a",
+      "images": 540,
+      "margin_DT_s": 0.156621185006139,
+      "margin_accuracy": 0.08143798657944765,
+      "observations": 10785,
+      "parameters": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "excitatory_tau_ms": 20.0,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "nmda_conductance_scale": 1.0,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 100.0,
+        "w_minus": 0.8941176470588235,
+        "w_plus": 1.6
+      },
+      "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+      "reference_lock": {
+        "bytes": 3552,
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\3class\\reference_lock.json",
+        "sha256": "27f252b8371ede0694b814bd3b72cba415be5aa9fbf87af71317dd70dd612ad5"
+      },
+      "target_sha256": "d38c39da7f5831be6dcf9b3e357c789c1c3a924745e07caf273f3bdfc9f8e6f3"
+    },
+    "4class": {
+      "DT_offset_s": 0.40484409904298024,
+      "baseline_score": {
+        "bytes": 20475,
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\4class\\baseline_score.json",
+        "sha256": "a66b80c3e8562d4f1f6db8bc8e3f5f5b95d1e131b0dcd47c7dc186c8869ac364"
+      },
+      "geometry_sha256": "b8e988eddd8499b63cf0e590e1e3c6041600888cffa4d97cc593ff9d6ae22244",
+      "images": 720,
+      "margin_DT_s": 0.10453799040460847,
+      "margin_accuracy": 0.06138055280236431,
+      "observations": 14324,
+      "parameters": {
+        "ampa_decay_ms": 2.0,
+        "background_scale": 1.0,
+        "effective_w_minus": 0.8941176470588235,
+        "effective_w_plus": 1.6,
+        "excitatory_tau_ms": 20.0,
+        "gaba_decay_ms": 5.0,
+        "inhibition_scale": 1.0,
+        "inhibitory_tau_ms": 10.0,
+        "nmda_conductance_scale": 0.8705756446119527,
+        "selective_recurrence_scale": 1.0,
+        "sensory_event_scale": 1.0,
+        "tau_nmda_ms": 115.0,
+        "w_minus": 0.8941176470588235,
+        "w_plus": 1.6
+      },
+      "protocol_sha256": "5acc69aa48f031a2f8601f5b62a827df1e32d609c15324c80e22a8ff8450b65f",
+      "reference_lock": {
+        "bytes": 3624,
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\4class\\reference_lock.json",
+        "sha256": "1522f1a579516c9e2cf6da0d07ab555a5fcf30b413d4c9da20dc25bc49eacaeb"
+      },
+      "target_sha256": "440ff661ece5e8f3d1bc9c1478b7b7695b90d7f11a30326c4feaf27cc79720b2"
+    }
+  },
+  "policy_id": "filtered_native_Wang_fit_stop_20261121_v3_2_ttest_diagnostic",
+  "updated_at": "2026-11-21T20:12:49.651980+00:00",
+  "supersedes": {
+    "goal": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\FILTERED_NATIVE_WANG_GOAL_20261119_v3_1_threshold.json",
+      "sha256": "1b3204e5e1e090afe2d29b4b8645ffb5b1e6813d9492c92d5e6afdda2a351973",
+      "bytes": 18901
+    },
+    "readable_goal": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi Alternative Decision-Making\\Multichoice_goal38_restart\\research\\FILTERED_NATIVE_WANG_GOAL_20261119_v3_1_threshold_FA.txt",
+      "sha256": "590c79e00aeb8a0a37a4ee8bedfdfe720cb60d538aae86f5bd115a54b3a340af",
+      "bytes": 7132
+    },
+    "historical_files_preserved": true
+  },
+  "policy_scope": "Descriptive reconstruction of the same DT3+C1 cohort; no prospective or independent-population validation claim.",
+  "search_stopping": {
+    "conditions": [
+      "both_tasks_descriptively_accepted",
+      "qualified_plateau",
+      "predeclared_budget_exhausted"
+    ],
+    "plateau": {
+      "consecutive_qualified_rounds": 3,
+      "minimum_actual_repeats": 3,
+      "requires_paired_actual_run_noise_review": true,
+      "requires_complete_targeted_rounds": true,
+      "requires_distinct_new_candidates": true,
+      "improvement_rule": "A repeatable improvement must exceed the paired actual-run noise; R1-only changes cannot certify plateau.",
+      "legacy_R1_counter_counts_as_qualified_round": false
+    },
+    "budget": {
+      "must_be_declared_before_stage": true,
+      "limits": null,
+      "unset_budget_is_exhausted": false,
+      "trigger_rule": "Only an explicit finite predeclared stage budget and its verified measured usage can trigger budget exhaustion."
+    },
+    "non_success_stop_is_acceptance": false,
+    "on_non_success_stop": "Preserve and deliver the best version, residual error, reason for stopping and negative results; do not mark accepted or globally optimal."
+  },
+  "implementation": {
+    "active_pointer": "research/CURRENT_FILTERED_NATIVE_WANG_GOAL.json",
+    "future_continuation_gate": "tools/evaluate_active_filtered_fit_policy.py",
+    "reader": "behavioral/research/active_filtered_fit_policy.py",
+    "legacy_controller_rule": "Sealed controllers and prior requests remain historical. New continuation decisions must use and pin this active policy; legacy stage-stop counters do not establish the new search-termination criterion.",
+    "launching_new_GPU_runs_is_not_part_of_this_registration": true
+  },
+  "threshold_fitting": {
+    "parameter": "decision_threshold_hz",
+    "fitted": true,
+    "one_global_value_per_task": true,
+    "task_specific": true,
+    "class_specific": false,
+    "noise_specific": false,
+    "image_specific": false,
+    "reference_value_hz": 25.0,
+    "rule": "first_strict_threshold_crossing_on_unchanged_causal_50ms_rates",
+    "physical_simulation_reuse_allowed": true,
+    "selected_value_must_be_locked_before_confirmatory_repeats": true,
+    "protocol_identity": "Use roshan_native_protocol.at_threshold for the registered readout protocol; never relabel historical 25-Hz endpoints or proofs.",
+    "reference_protocol_fields": "Existing tasks.*.protocol_sha256 pins remain historical 25-Hz reference identities. A selected alternative requires its own protocol hash and selected-model identity.",
+    "selection_registration": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\fit_repair_20261119_01\\threshold_fit_joint_01\\registration.json",
+      "sha256": "7264027f319d87d2076f4d5c4cde05eef80c70a77238a20d97de85ad835e0751",
+      "bytes": 4887
+    },
+    "selection_specification": {
+      "schema": "joint_threshold_fit_registration_v1",
+      "created_at": "2026-11-19T13:55:29.212519+00:00",
+      "user_authority": "پس آستانه رو هم جزو پارامترهای قابل فیت بذار و برای سه‌ و چهارکلاسه بهترین مقدارش رو با در نظر گرفتن انتخاب، DT و confidence پیدا کن؛ ببین شرط فیت رو پاس می‌کنیم یا نه.",
+      "amendment": "One global positive threshold per task is now fittable; no per-class/noise/image or subject thresholds.",
+      "scope": "Conditional optimization on selected full-corpus R1 native traces, descriptive same-cohort fit; no independent validation claim.",
+      "objective": "minimize max(accuracy_MAE/HH_accuracy, DT_MAE/HH_DT, frozen_sigmoid_confidence_MAE/HH_C)",
+      "tie_break": "lexicographic (J3, sum of three normalized MAEs, absolute distance from 25 Hz, threshold Hz)",
+      "candidate_space": "All positive continuous thresholds via exact attained population rate intervals: q/2 then k*q for every integer k>=1 through maximum rolling count of every data and control trace; all values above maximum are equivalent all-timeout.",
+      "discrete_rate_explanation": "q=1/(selective_pool_size*0.050s); strict crossing means endpoints constant on each left-closed right-open interval [k*q,(k+1)*q).",
+      "controls": "Use original background <=1/20 crossings and preferred_response eligibility at each threshold; undefined DT or confidence cells ineligible. Pre-stimulus crossings reported, not added as a new acceptance constraint.",
+      "confidence": "Same previously reference-calibrated sigmoid per task, no new calibration or mapping-family selection. C1 validity mask fixed. All invalid decisions retained as errors in choice; no invented confidence or DT.",
+      "fit_acceptance": "Unchanged: primary accuracy and DT HH margins, full actual R10 and native guard review. Confidence secondary; HHC is ranking normalizer, not a new acceptance gate.",
+      "uncertainty": "One observed neural repeat; cannot establish final acceptance or paired R3 noninferiority from this search.",
+      "comparison_reference": 25.0,
+      "new_native_runs": 0,
+      "GPU_calls": 0,
+      "prior_exploration": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\fit_repair_20261119_01\\threshold_diagnostic_01\\report.json",
+        "sha256": "c58349562af50a7fbbab4cf068f136acc48303546bbb80621880ec592a1cac4d",
+        "bytes": 278429
+      },
+      "prior_exploration_disclosed": "Previous 15/20/25/30/35/40 Hz diagnostic used accuracy and DT only, before this joint search; search is exploratory, not preregistered independent validation.",
+      "initial_active_policy": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\FIT_POLICY_CURRENT.json",
+        "sha256": "516f6d3a3f50fabb311360b23f8b01a1e4ddc2c63ad1e56fb7ab5775c9a829ac",
+        "bytes": 1119
+      },
+      "mappings": {
+        "3class": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\selected_best_three_endpoint_fit_20261119_01\\shared\\K3_confidence_maps.json",
+          "sha256": "d3d5eaf9a50bf4d3f9cbcff915ded71bb3b436abccccb0ec9983bda125e83443",
+          "bytes": 6489
+        },
+        "4class": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\selected_best_three_endpoint_fit_20261119_01\\shared\\W0_confidence_maps.json",
+          "sha256": "f7bc94191cfdd5ebc33b56bd580a7df2f5a3815456718fed1f93e9525388505c",
+          "bytes": 5888
+        }
+      },
+      "targets": {
+        "3class": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\3class\\target.json",
+          "sha256": "aee4efdbdb1f496f902249b5a6a94152c6c747b731899afc4bf26d162f07a1fc",
+          "bytes": 51312
+        },
+        "4class": {
+          "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\filtered_wang_fit_20261118_01\\4class\\target.json",
+          "sha256": "79e9c16e2915a66f33e2304137449a0854498c16ed8a9357bbf4b688231b9b4e",
+          "bytes": 67875
+        }
+      },
+      "producer": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\fit_repair_20261119_01\\threshold_fit_joint_01\\producer.py",
+        "sha256": "8e24813e92be6b949c9c776fc80627f39565ac20d775b30686d24c8111c0a60c",
+        "bytes": 24428
+      },
+      "scoring_helper": {
+        "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\fit_repair_20261119_01\\threshold_fit_joint_01\\joint_scoring.py",
+        "sha256": "153fd8292cc0257dbdb71f8f12df563ca4601e036a08492f31fe3c72b0e5ecc4",
+        "bytes": 11227
+      },
+      "local_limits": {
+        "new_native_runs": 0,
+        "local_workers": 1,
+        "no_GPU_submission": true
+      }
+    },
+    "joint_selection_does_not_change_primary_fit_gate": true,
+    "confidence_secondary_for_acceptance": true,
+    "R1_selection_does_not_establish_final_accepted_fit": true,
+    "required_confirmation": "Actual full-image R3/10 paired native controls and uncertainty under the locked selected readout; existing acceptance and stopping requirements remain.",
+    "legacy_finalization": "Legacy hardcoded 25-Hz admission/finalizer remains historical; a reviewed threshold-aware continuation is needed before claiming final acceptance at a new threshold."
+  },
+  "statistical_acceptance_confirmation": {
+    "approved_at_utc": "2026-11-21T20:12:49.651980+00:00",
+    "approved_at_local": "2026-11-21T23:42:49.651980+03:30",
+    "timezone": "Asia/Tehran",
+    "client_approval_date": "2026-11-21",
+    "mandatory_gate": "Both tasks: primary choice andDT MAEs within fixed HH bounds, all540/720 images, one locked identity/readout per task, actual R10, valid controls and uncertainty report.",
+    "t_test": "Report only; no p>0.05 gate and no p-value-driven fitting.",
+    "optional_strong_support": "One-sided95% upper-MAE bounds below the same fixed margins; do not automatically apply a signed-difference TOST interval to nonnegative MAE.",
+    "confidence": "Secondary in formal primary acceptance. Its use in later joint tuning and the frozen confidence mappings is unchanged.",
+    "existing_stopping_rule_unchanged": true,
+    "scientific_contracts_unchanged": true,
+    "no_native_runs": true,
+    "no_remote_changes": true,
+    "references": [
+      "https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/"
+    ]
+  },
+  "readout_scope_clarification": {
+    "historical_threshold_only_sections_retained_as_provenance": true,
+    "later_explicit_user_authority": "Task-global window,threshold,gap,dwell fitting remains authorized by the later stage contracts.",
+    "latest_stage_protocol": {
+      "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\unit_local_joint_refit_20261121_01\\protocol.json",
+      "sha256": "14a3a8697785d112cc0530ddb7a1b335fbcefda479bf6ef4c9fb7155a8ee473d",
+      "bytes": 4802
+    },
+    "confirmation": "Freeze the entire selected readout before confirmatory native repetitions.",
+    "confidence_window_ms": 50,
+    "confidence_window_is_not_decision_window": true,
+    "this_statistical_amendment_changes_readout": false
+  }
+}

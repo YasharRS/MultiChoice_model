@@ -1,0 +1,198 @@
+{
+  "status": "passed_full_R10_fixed_offline_redecode",
+  "native_runs": 0,
+  "native_trials": 7200,
+  "actual_repeats": 10,
+  "all_arrays_compared": {
+    "choice": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "int16",
+      "saved_dtype": "int16"
+    },
+    "neural_latency_ms": {
+      "shape": [
+        7200
+      ],
+      "max_absolute_difference": 0.0
+    },
+    "crossing_time_ms": {
+      "shape": [
+        7200
+      ],
+      "max_absolute_difference": 0.0
+    },
+    "timeout": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "bool",
+      "saved_dtype": "bool"
+    },
+    "tie": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "bool",
+      "saved_dtype": "bool"
+    },
+    "pre_stimulus_crossing": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "bool",
+      "saved_dtype": "bool"
+    },
+    "confidence_rate_gap_hz": {
+      "shape": [
+        7200
+      ],
+      "max_absolute_difference": 0.0
+    },
+    "dwell_window_start_ms": {
+      "shape": [
+        7200
+      ],
+      "max_absolute_difference": 0.0
+    },
+    "confidence_fixed50": {
+      "shape": [
+        7200
+      ],
+      "max_absolute_difference": 2.842170943040401e-14
+    },
+    "confidence_valid_C1": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "bool",
+      "saved_dtype": "bool"
+    },
+    "cell_accuracy_percent": {
+      "shape": [
+        20
+      ],
+      "max_absolute_difference": 0.0
+    },
+    "cell_DT_s": {
+      "shape": [
+        20
+      ],
+      "max_absolute_difference": 0.0
+    },
+    "cell_choice": {
+      "shape": [
+        20,
+        5
+      ],
+      "max_absolute_difference": 0.0
+    },
+    "cell_confidence": {
+      "shape": [
+        20
+      ],
+      "max_absolute_difference": 1.4210854715202004e-14
+    },
+    "cell_confidence_defined_count": {
+      "shape": [
+        20
+      ],
+      "exact_value_match": true,
+      "local_dtype": "int32",
+      "saved_dtype": "int64"
+    },
+    "image_indices_0": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "int32",
+      "saved_dtype": "int64"
+    },
+    "repeat_ids": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "int32",
+      "saved_dtype": "int64"
+    },
+    "actual_seeds": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "int64",
+      "saved_dtype": "int64"
+    },
+    "labels": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "int32",
+      "saved_dtype": "int32"
+    },
+    "noise": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "int32",
+      "saved_dtype": "int32"
+    },
+    "source_id": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "<U19",
+      "saved_dtype": "<U19"
+    },
+    "classes": {
+      "shape": [
+        4
+      ],
+      "exact_value_match": true,
+      "local_dtype": "<U4",
+      "saved_dtype": "<U4"
+    },
+    "C1_mask": {
+      "shape": [
+        7200
+      ],
+      "exact_value_match": true,
+      "local_dtype": "bool",
+      "saved_dtype": "bool"
+    },
+    "per_repeat_cell_endpoints": {
+      "shape": [
+        10,
+        3,
+        20
+      ],
+      "max_absolute_difference": 1.4210854715202004e-14
+    },
+    "neural_repeat_SEM": {
+      "shape": [
+        3,
+        20
+      ],
+      "max_absolute_difference": 9.43689570931383e-16
+    }
+  },
+  "semantic_summary_matches": true,
+  "confidence_mapping_refitted": false,
+  "DT_offset_refitted": false,
+  "readout_refitted": false,
+  "elapsed_s": 0.8439999999827705,
+  "source_protocol_sha256": "886acffc2bf5ca112e0323544105e211e66b0ef702da0c1ca27d84cdcc31d0b6",
+  "local_fixed_decode_cache_used_on_final_comparison": true,
+  "timing_note": "Fixed decodes for all ten actual repeats were computed by the preceding local invocation; this elapsed time measures authenticated cached replay and final comparison after platform-native integer width handling was corrected."
+}

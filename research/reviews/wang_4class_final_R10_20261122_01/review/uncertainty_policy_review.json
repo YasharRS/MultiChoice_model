@@ -1,0 +1,1394 @@
+{
+  "schema": "independent_fourclass_R10_uncertainty_policy_review_v1",
+  "status": "complete",
+  "created_at_utc": "2026-11-22T03:32:08.845658+00:00",
+  "task": "4class",
+  "policy_id": "filtered_native_Wang_fit_stop_20261121_v3_2_ttest_diagnostic",
+  "policy_sha256": "79e3b7c73a6ac1b2bc2e6cd76dffa107dc7f5081effa44927a8328d17562fab9",
+  "source_pins": {
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\unit_wang_4class_R10_20261122_01\\yasharrs_v1\\extracted\\summary.json": "dd9becac221e66d874aaed2f1598e93c4849eb718f13a4597ac9c933cf300051",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\unit_wang_4class_R10_20261122_01\\yasharrs_v1\\extracted\\r10_4class\\pooled\\evaluation_arrays.npz": "04e263f96bd97790c0e6026e9ab1287bbf6d65fc79dac01e58ced2bcbf35ef1a",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\unit_wang_4class_R10_20261122_01\\yasharrs_v1\\extracted\\payload\\reference\\aggregate_reference.npz": "67cfe2b73d0a1574b89a5e9d1c1a97c7d5ef3669c464d936b8ca9c06c9a3c842",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\unit_causal_wang_fit_20261121_01\\4class_human_targets.npz": "1937ce35288499fe98b0be37c571fe883ce9da838fa34bc3888ad0b5e9019cc7",
+    "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\unit_wang_4class_R10_20261122_01\\qa_final\\review_uncertainty_policy.py": "bcc6164f845c2435f9ca613717714d3880818d24a4ce92280a86a89f4a118140"
+  },
+  "authenticated_human_reference_reconstruction": true,
+  "human_participants": 20,
+  "human_retained_rows": 14324,
+  "human_aggregate_independent_CSV_authentication": {
+    "csv_path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\behavioral_DT3_C1_20261118_01\\data\\behavioral_4class_DT3_C1.csv",
+    "csv_sha256": "fc04402311b6998e835ea032c7b06f78773c20e69cc02afe53b0df99ecd879eb",
+    "rows": 14324,
+    "exact_subject_count_correct_DT_sum_reconstruction": true
+  },
+  "includes_human_sampling": true,
+  "includes_actual_neural_repeats": true,
+  "actual_neural_repeats": 10,
+  "repeat_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "images_per_repeat": 720,
+  "confidence_level": 0.95,
+  "one_sided_confidence_level": 0.95,
+  "method": "Percentile cluster bootstrap: resample20 whole human participants and10 whole actual neural repeats independently; preserve all20 class-noise cells per cluster and fixed720-image corpus. Recompute pooled correct/count and decision-time-sum/valid-decision-count cell means then equal-cell MAE. No resampling individual spikes, treating cells as subjects, or fake paired R3/R10.",
+  "sampling_separate": true,
+  "draws": 50000,
+  "human_seed": 2026112207,
+  "neural_seed": 2026112208,
+  "human_uncertainty_scope": "Participant resampling within the same filtered cohort and fixed stimulus corpus; descriptive bootstrap, not independent-population validation.",
+  "model_uncertainty_scope": "Actual stochastic native-repeat variation on the fixed stimulus corpus; not new images or extra simulated repeats.",
+  "intervals": {
+    "neural_repeat_only_fixed_human": {
+      "choice_MAE_pp": {
+        "point": 3.6074930619876397,
+        "bootstrap_mean": 3.64713820693245,
+        "percentile_95_interval": [
+          3.4269375064320826,
+          3.9130486175431924
+        ],
+        "one_sided95_upper": 3.861863691358269,
+        "point_within_reported_interval": true,
+        "registered_margin": 6.138055280236431,
+        "upper_at_or_below_margin": true
+      },
+      "DT_MAE_ms": {
+        "point": 33.169867480123514,
+        "bootstrap_mean": 33.38676479997544,
+        "percentile_95_interval": [
+          32.06260540470278,
+          34.86826649252505
+        ],
+        "one_sided95_upper": 34.61809687984645,
+        "point_within_reported_interval": true,
+        "registered_margin": 104.53799040460846,
+        "upper_at_or_below_margin": true
+      }
+    },
+    "human_participant_only_fixed_model": {
+      "choice_MAE_pp": {
+        "point": 3.6074930619876397,
+        "bootstrap_mean": 4.293534912770042,
+        "percentile_95_interval": [
+          3.1489705573189952,
+          5.965230164519319
+        ],
+        "one_sided95_upper": 5.610522429545793,
+        "point_within_reported_interval": true,
+        "registered_margin": 6.138055280236431,
+        "upper_at_or_below_margin": true
+      },
+      "DT_MAE_ms": {
+        "point": 33.169867480123514,
+        "bootstrap_mean": 47.50947819924227,
+        "percentile_95_interval": [
+          30.41789842642442,
+          91.32856076791037
+        ],
+        "one_sided95_upper": 81.21478496954353,
+        "point_within_reported_interval": true,
+        "registered_margin": 104.53799040460846,
+        "upper_at_or_below_margin": true
+      }
+    },
+    "combined_independent_human_and_neural": {
+      "choice_MAE_pp": {
+        "point": 3.6074930619876397,
+        "bootstrap_mean": 4.321391830770397,
+        "percentile_95_interval": [
+          3.16411862075383,
+          6.008089555999184
+        ],
+        "one_sided95_upper": 5.646069609247111,
+        "point_within_reported_interval": true,
+        "registered_margin": 6.138055280236431,
+        "upper_at_or_below_margin": true
+      },
+      "DT_MAE_ms": {
+        "point": 33.169867480123514,
+        "bootstrap_mean": 47.58800559805418,
+        "percentile_95_interval": [
+          30.43976144175516,
+          91.33701780943916
+        ],
+        "one_sided95_upper": 81.3161131927198,
+        "point_within_reported_interval": true,
+        "registered_margin": 104.53799040460846,
+        "upper_at_or_below_margin": true
+      }
+    }
+  },
+  "policy_primary_metrics": [
+    "choice_MAE",
+    "DT_MAE"
+  ],
+  "confidence_secondary": true,
+  "mandatory_uncertainty_report_available": true,
+  "mean_primary_bounds_passed": true,
+  "fourclass_optional_upper_bound_support": true,
+  "whole_project_acceptance_requires_both_tasks": true,
+  "whole_project_acceptance_established_by_this_review": false,
+  "per_cell_diagnostics": [
+    {
+      "endpoint": "choice",
+      "cells_above_task_mean_margin": 4,
+      "worst_class": "pear",
+      "worst_noise": 86,
+      "worst_absolute_error": 9.481688392302928,
+      "task_mean_margin": 6.138055280236431,
+      "individual_cell_gate_required": false
+    },
+    {
+      "endpoint": "DT",
+      "cells_above_task_mean_margin": 0,
+      "worst_class": "cup",
+      "worst_noise": 92,
+      "worst_absolute_error": 99.35294006855189,
+      "task_mean_margin": 104.53799040460846,
+      "individual_cell_gate_required": false
+    },
+    {
+      "endpoint": "confidence",
+      "cells_above_task_mean_margin": 2,
+      "worst_class": "cup",
+      "worst_noise": 92,
+      "worst_absolute_error": 12.86309342292374,
+      "task_mean_margin": 8.713238535467113,
+      "individual_cell_gate_required": false
+    }
+  ],
+  "t_tests": {
+    "purpose": "Supplementary signed-difference description only; never an acceptance gate or fitting target.",
+    "family": "40 tests:20 class-noise cells times2 primary endpoints",
+    "multiplicity": "Holm family-wise p adjustment over40tests",
+    "estimand_limit": "Tests compare equally weighted participant/repeat means, while registered primary errors use pooled counts. Unequal human retained counts and model decision counts make these slightly different estimands; both pooled points and equal-unit means are reported per cell. Confidence intervals labelled95% are unadjusted; separate Bonferroni40 intervals are conservative simultaneous intervals.",
+    "structure_limit": "Human participants and model repeats are independent groups, not paired units. Cells are repeated endpoints within those units and are not counted as independent people. Welch assumes approximate normality of these cluster means; the model sample size is10.",
+    "nonsignificance_is_equivalence": false,
+    "p_value_is_acceptance_gate": false,
+    "cells_with_raw_p_below05": 8,
+    "cells_with_Holm_p_below05": 1,
+    "results": [
+      {
+        "endpoint": "choice",
+        "class_name": "car",
+        "noise_percent": 68,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 98.61111111111111,
+        "equal_neural_repeat_mean": 97.49999999999997,
+        "signed_effect_model_minus_human": -1.1111111111111427,
+        "SE": 1.035434573662326,
+        "t": -1.07308673997735,
+        "df": 21.78461808424302,
+        "p_raw": 0.29497590300509224,
+        "effect_CI95_unadjusted": [
+          -3.259702595227748,
+          1.0374803730054625
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -4.947698337092882,
+          2.7254761148705966
+        ],
+        "registered_pooled_human_point": 98.61111111111111,
+        "registered_pooled_model_point": 97.5,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "car",
+        "noise_percent": 74,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 96.38492063492063,
+        "equal_neural_repeat_mean": 97.49999999999997,
+        "signed_effect_model_minus_human": 1.115079365079339,
+        "SE": 1.3517222476171502,
+        "t": 0.8249323165650552,
+        "df": 20.62776943954912,
+        "p_raw": 0.4188479362664029,
+        "effect_CI95_unadjusted": [
+          -1.6990728338742755,
+          3.9292315640329534
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -3.934558451284201,
+          6.164717181442879
+        ],
+        "registered_pooled_human_point": 96.38386648122392,
+        "registered_pooled_model_point": 97.5,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "car",
+        "noise_percent": 80,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 94.80392156862743,
+        "equal_neural_repeat_mean": 96.66666666666666,
+        "signed_effect_model_minus_human": 1.8627450980392268,
+        "SE": 1.206671108243104,
+        "t": 1.5437057250433028,
+        "df": 22.640786393569826,
+        "p_raw": 0.13652293220431402,
+        "effect_CI95_unadjusted": [
+          -0.6356375380788801,
+          4.361127734157334
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -2.5838603438030168,
+          6.30935053988147
+        ],
+        "registered_pooled_human_point": 94.84679665738162,
+        "registered_pooled_model_point": 96.66666666666667,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "car",
+        "noise_percent": 86,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 88.61391223155928,
+        "equal_neural_repeat_mean": 90.83333333333333,
+        "signed_effect_model_minus_human": 2.2194211017740457,
+        "SE": 2.507924412872379,
+        "t": 0.88496331483615,
+        "df": 20.099449384166807,
+        "p_raw": 0.3866410348157977,
+        "effect_CI95_unadjusted": [
+          -3.0103586655960024,
+          7.449200869144094
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -7.187595593928313,
+          11.626437797476404
+        ],
+        "registered_pooled_human_point": 88.67132867132868,
+        "registered_pooled_model_point": 90.83333333333333,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "car",
+        "noise_percent": 92,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 73.68487394957984,
+        "equal_neural_repeat_mean": 74.72222222222221,
+        "signed_effect_model_minus_human": 1.037348272642376,
+        "SE": 4.114766882899918,
+        "t": 0.25210377699727565,
+        "df": 23.08109343936455,
+        "p_raw": 0.8031922094009943,
+        "effect_CI95_unadjusted": [
+          -7.473041026635968,
+          9.54773757192072
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -14.085431183887817,
+          16.16012772917257
+        ],
+        "registered_pooled_human_point": 73.80952380952381,
+        "registered_pooled_model_point": 74.72222222222223,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "cow",
+        "noise_percent": 68,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 90.83333333333333,
+        "equal_neural_repeat_mean": 97.2222222222222,
+        "signed_effect_model_minus_human": 6.3888888888888715,
+        "SE": 2.778508675771686,
+        "t": 2.2993949756570258,
+        "df": 19.0,
+        "p_raw": 0.03299346245666553,
+        "effect_CI95_unadjusted": [
+          0.5734033951165562,
+          12.204374382661186
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -4.129620371294685,
+          16.907398149072428
+        ],
+        "registered_pooled_human_point": 90.80779944289694,
+        "registered_pooled_model_point": 97.22222222222221,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "cow",
+        "noise_percent": 74,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 87.10410830999065,
+        "equal_neural_repeat_mean": 87.77777777777777,
+        "signed_effect_model_minus_human": 0.6736694677871213,
+        "SE": 3.7087437106693497,
+        "t": 0.18164357538351936,
+        "df": 21.0220321420113,
+        "p_raw": 0.8576024880412657,
+        "effect_CI95_unadjusted": [
+          -7.0385931351854065,
+          8.38593207075965
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -13.141093582311028,
+          14.48843251788527
+        ],
+        "registered_pooled_human_point": 87.13286713286713,
+        "registered_pooled_model_point": 87.77777777777777,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "cow",
+        "noise_percent": 80,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 82.98051948051946,
+        "equal_neural_repeat_mean": 91.1111111111111,
+        "signed_effect_model_minus_human": 8.130591630591638,
+        "SE": 4.571025627265703,
+        "t": 1.7787237030773764,
+        "df": 20.517351425667492,
+        "p_raw": 0.09010720800153614,
+        "effect_CI95_unadjusted": [
+          -1.3890110186410691,
+          17.650194279824348
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -8.959615854730412,
+          25.22079911591369
+        ],
+        "registered_pooled_human_point": 82.91316526610645,
+        "registered_pooled_model_point": 91.11111111111111,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "cow",
+        "noise_percent": 86,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 73.73809523809524,
+        "equal_neural_repeat_mean": 72.77777777777777,
+        "signed_effect_model_minus_human": -0.9603174603174693,
+        "SE": 4.779191795314896,
+        "t": -0.2009372089353855,
+        "df": 21.263354199490163,
+        "p_raw": 0.8426573109383245,
+        "effect_CI95_unadjusted": [
+          -10.891700895250786,
+          8.971065974615847
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -18.73191062740376,
+          16.81127570676882
+        ],
+        "registered_pooled_human_point": 73.7062937062937,
+        "registered_pooled_model_point": 72.77777777777777,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "cow",
+        "noise_percent": 92,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 57.35502079619728,
+        "equal_neural_repeat_mean": 53.61111111111112,
+        "signed_effect_model_minus_human": -3.743909685086159,
+        "SE": 4.809832187581513,
+        "t": -0.7783867584304801,
+        "df": 19.580968669927955,
+        "p_raw": 0.4456458459043809,
+        "effect_CI95_unadjusted": [
+          -13.790825991836094,
+          6.303006621663776
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -21.861354265835597,
+          14.37353489566328
+        ],
+        "registered_pooled_human_point": 57.30337078651685,
+        "registered_pooled_model_point": 53.61111111111111,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "cup",
+        "noise_percent": 68,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 93.54761904761904,
+        "equal_neural_repeat_mean": 91.1111111111111,
+        "signed_effect_model_minus_human": -2.4365079365079367,
+        "SE": 2.315043470426961,
+        "t": -1.052467466651317,
+        "df": 19.982158963701345,
+        "p_raw": 0.30514662146322924,
+        "effect_CI95_unadjusted": [
+          -7.26588041771356,
+          2.3928645446976864
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -11.128148176820307,
+          6.255132303804434
+        ],
+        "registered_pooled_human_point": 93.59331476323119,
+        "registered_pooled_model_point": 91.11111111111111,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "cup",
+        "noise_percent": 74,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 91.43253968253967,
+        "equal_neural_repeat_mean": 90.27777777777777,
+        "signed_effect_model_minus_human": -1.154761904761898,
+        "SE": 3.1800066418857313,
+        "t": -0.3631319160003794,
+        "df": 19.812153202398587,
+        "p_raw": 0.7203519363591391,
+        "effect_CI95_unadjusted": [
+          -7.792173772831756,
+          5.48264996330796
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -13.11023582744111,
+          10.800712017917315
+        ],
+        "registered_pooled_human_point": 91.5041782729805,
+        "registered_pooled_model_point": 90.27777777777779,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "cup",
+        "noise_percent": 80,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 88.71031746031744,
+        "equal_neural_repeat_mean": 90.0,
+        "signed_effect_model_minus_human": 1.289682539682559,
+        "SE": 3.3519072247440937,
+        "t": 0.38476081025214587,
+        "df": 19.701046985327423,
+        "p_raw": 0.7045367543114864,
+        "effect_CI95_unadjusted": [
+          -5.709081382056242,
+          8.28844646142136
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -11.323545626394793,
+          13.902910705759911
+        ],
+        "registered_pooled_human_point": 88.70292887029288,
+        "registered_pooled_model_point": 90.0,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "cup",
+        "noise_percent": 86,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 83.71825396825396,
+        "equal_neural_repeat_mean": 78.88888888888889,
+        "signed_effect_model_minus_human": -4.8293650793650755,
+        "SE": 4.07173416432539,
+        "t": -1.186070820064259,
+        "df": 19.87231779210362,
+        "p_raw": 0.24958231604489206,
+        "effect_CI95_unadjusted": [
+          -13.326353518268718,
+          3.6676233595385668
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -20.129877298900066,
+          10.471147140169915
+        ],
+        "registered_pooled_human_point": 83.79888268156425,
+        "registered_pooled_model_point": 78.88888888888889,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "cup",
+        "noise_percent": 92,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 67.12091503267972,
+        "equal_neural_repeat_mean": 59.72222222222223,
+        "signed_effect_model_minus_human": -7.39869281045749,
+        "SE": 4.370417080600902,
+        "t": -1.6929031426538863,
+        "df": 19.77370021524988,
+        "p_raw": 0.10617103655464957,
+        "effect_CI95_unadjusted": [
+          -16.521916283117058,
+          1.7245306622020777
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -23.834763516269824,
+          9.037377895354844
+        ],
+        "registered_pooled_human_point": 67.13483146067416,
+        "registered_pooled_model_point": 59.72222222222222,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "pear",
+        "noise_percent": 68,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 90.69444444444443,
+        "equal_neural_repeat_mean": 95.83333333333333,
+        "signed_effect_model_minus_human": 5.1388888888889,
+        "SE": 1.3993675536516417,
+        "t": 3.672293869812115,
+        "df": 27.67369758828288,
+        "p_raw": 0.0010174495324425908,
+        "effect_CI95_unadjusted": [
+          2.2708909356428855,
+          8.006886842134914
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          0.11010537578453139,
+          10.167672401993268
+        ],
+        "registered_pooled_human_point": 90.69444444444444,
+        "registered_pooled_model_point": 95.83333333333334,
+        "p_Holm_40": 0.040697981297703634,
+        "Holm_significant_at_05": true
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "pear",
+        "noise_percent": 74,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 88.72619047619047,
+        "equal_neural_repeat_mean": 91.66666666666666,
+        "signed_effect_model_minus_human": 2.94047619047619,
+        "SE": 1.0240616574123975,
+        "t": 2.871385886965239,
+        "df": 19.0,
+        "p_raw": 0.009773598850280585,
+        "effect_CI95_unadjusted": [
+          0.7970905083148012,
+          5.083861872637579
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -0.9362804741397972,
+          6.817232855092177
+        ],
+        "registered_pooled_human_point": 88.73435326842836,
+        "registered_pooled_model_point": 91.66666666666666,
+        "p_Holm_40": 0.38117035516094283,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "pear",
+        "noise_percent": 80,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 86.2063492063492,
+        "equal_neural_repeat_mean": 80.83333333333334,
+        "signed_effect_model_minus_human": -5.373015873015859,
+        "SE": 2.3969456509145384,
+        "t": -2.241609387749706,
+        "df": 24.073274229027525,
+        "p_raw": 0.03446898778142334,
+        "effect_CI95_unadjusted": [
+          -10.319271831530397,
+          -0.42675991450132056
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -14.13308269186634,
+          3.3870509458346216
+        ],
+        "registered_pooled_human_point": 86.2116991643454,
+        "registered_pooled_model_point": 80.83333333333333,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "pear",
+        "noise_percent": 86,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 81.66666666666666,
+        "equal_neural_repeat_mean": 72.22222222222221,
+        "signed_effect_model_minus_human": -9.444444444444443,
+        "SE": 3.3485285726644474,
+        "t": -2.82047599101997,
+        "df": 20.769707335655404,
+        "p_raw": 0.010318171161737666,
+        "effect_CI95_unadjusted": [
+          -16.41279526432435,
+          -2.476093624564535
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -21.94037983668446,
+          3.0514909477955747
+        ],
+        "registered_pooled_human_point": 81.70391061452514,
+        "registered_pooled_model_point": 72.22222222222221,
+        "p_Holm_40": 0.3920905041460313,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "choice",
+        "class_name": "pear",
+        "noise_percent": 92,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "percentage_points",
+        "equal_participant_mean": 62.12662337662338,
+        "equal_neural_repeat_mean": 57.22222222222223,
+        "signed_effect_model_minus_human": -4.90440115440115,
+        "SE": 4.750332624611684,
+        "t": -1.0324332087802082,
+        "df": 20.522089282815212,
+        "p_raw": 0.31388362011424187,
+        "effect_CI95_unadjusted": [
+          -14.79728543433658,
+          4.98848312553428
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -22.664367140573155,
+          12.855564831770856
+        ],
+        "registered_pooled_human_point": 62.112676056338024,
+        "registered_pooled_model_point": 57.22222222222222,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "car",
+        "noise_percent": 68,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 441.6220804508186,
+        "equal_neural_repeat_mean": 507.0957657096469,
+        "signed_effect_model_minus_human": 65.47368525882831,
+        "SE": 25.318201479041832,
+        "t": 2.5860322390208803,
+        "df": 19.00136648277759,
+        "p_raw": 0.018116127854230814,
+        "effect_CI95_unadjusted": [
+          12.482338479343191,
+          118.46503203831344
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -30.37143493798547,
+          161.3188054556421
+        ],
+        "registered_pooled_human_point": 441.6220804508187,
+        "registered_pooled_model_point": 507.09576570964686,
+        "p_Holm_40": 0.6702967306065402,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "car",
+        "noise_percent": 74,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 448.0026384716637,
+        "equal_neural_repeat_mean": 515.4710434874246,
+        "signed_effect_model_minus_human": 67.46840501576088,
+        "SE": 28.15199238498395,
+        "t": 2.3965765581745466,
+        "df": 19.003730953225297,
+        "p_raw": 0.026994360329618612,
+        "effect_CI95_unadjusted": [
+          8.546390730114517,
+          126.39041930140723
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -39.102131930022935,
+          174.0389419615447
+        ],
+        "registered_pooled_human_point": 447.8724826698161,
+        "registered_pooled_model_point": 515.4710434874247,
+        "p_Holm_40": 0.97179697186627,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "car",
+        "noise_percent": 80,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 466.39374301499964,
+        "equal_neural_repeat_mean": 526.0565990429802,
+        "signed_effect_model_minus_human": 59.66285602798058,
+        "SE": 27.992869504876946,
+        "t": 2.131359059762918,
+        "df": 19.00360501392417,
+        "p_raw": 0.046333860104281775,
+        "effect_CI95_unadjusted": [
+          1.0738590583354082,
+          118.25185299762575
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -46.30543337765363,
+          165.6311454336148
+        ],
+        "registered_pooled_human_point": 465.81208732619535,
+        "registered_pooled_model_point": 526.0565990429803,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "car",
+        "noise_percent": 86,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 519.4619073621119,
+        "equal_neural_repeat_mean": 551.8258053921866,
+        "signed_effect_model_minus_human": 32.363898030074665,
+        "SE": 42.38597630437083,
+        "t": 0.7635520247940428,
+        "df": 19.011571147383876,
+        "p_raw": 0.4545061618335682,
+        "effect_CI95_unadjusted": [
+          -56.347315542663694,
+          121.07511160281302
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -128.07878961093115,
+          192.80658567108048
+        ],
+        "registered_pooled_human_point": 518.3055169906565,
+        "registered_pooled_model_point": 551.8362996000832,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "car",
+        "noise_percent": 92,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 610.42468119957,
+        "equal_neural_repeat_mean": 659.0160729087728,
+        "signed_effect_model_minus_human": 48.59139170920275,
+        "SE": 47.276581489040026,
+        "t": 1.0278110256442194,
+        "df": 19.242368140728175,
+        "p_raw": 0.31678619849789585,
+        "effect_CI95_unadjusted": [
+          -50.2753421907786,
+          147.4581256091841
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -130.00147080584648,
+          227.184254224252
+        ],
+        "registered_pooled_human_point": 610.517440943037,
+        "registered_pooled_model_point": 659.3780672969485,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "cow",
+        "noise_percent": 68,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 482.6264869556959,
+        "equal_neural_repeat_mean": 514.8721545985358,
+        "signed_effect_model_minus_human": 32.24566764283986,
+        "SE": 30.722561872444437,
+        "t": 1.0495761315973302,
+        "df": 19.001980428686885,
+        "p_raw": 0.3070794481759471,
+        "effect_CI95_unadjusted": [
+          -32.05693977512399,
+          96.54827506080372
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -84.05767839938817,
+          148.5490136850679
+        ],
+        "registered_pooled_human_point": 482.6672648814082,
+        "registered_pooled_model_point": 514.8721545985358,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "cow",
+        "noise_percent": 74,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 551.8640257901258,
+        "equal_neural_repeat_mean": 533.1338212652024,
+        "signed_effect_model_minus_human": -18.73020452492335,
+        "SE": 55.21683797797803,
+        "t": -0.3392118276021793,
+        "df": 19.002648380234962,
+        "p_raw": 0.7381701493136772,
+        "effect_CI95_unadjusted": [
+          -134.29928447083313,
+          96.83887542098644
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -227.75785242226587,
+          190.29744337241917
+        ],
+        "registered_pooled_human_point": 550.4509090780782,
+        "registered_pooled_model_point": 533.1338212652025,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "cow",
+        "noise_percent": 80,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 559.5981249121608,
+        "equal_neural_repeat_mean": 558.6141097806087,
+        "signed_effect_model_minus_human": -0.9840151315520416,
+        "SE": 50.43573343612036,
+        "t": -0.01951027703004163,
+        "df": 19.038042665929083,
+        "p_raw": 0.9846370672183428,
+        "effect_CI95_unadjusted": [
+          -106.53294314629821,
+          104.56491288319413
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -191.85241615475655,
+          189.88438589165247
+        ],
+        "registered_pooled_human_point": 560.416990880166,
+        "registered_pooled_model_point": 558.6765920401791,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "cow",
+        "noise_percent": 86,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 591.2348583254413,
+        "equal_neural_repeat_mean": 597.2962091142815,
+        "signed_effect_model_minus_human": 6.061350788840173,
+        "SE": 46.64236559812075,
+        "t": 0.12995376008725398,
+        "df": 19.308430450608853,
+        "p_raw": 0.8979473107735109,
+        "effect_CI95_unadjusted": [
+          -91.456803162692,
+          103.57950474037234
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -170.0352146814708,
+          182.15791625915114
+        ],
+        "registered_pooled_human_point": 590.0713697036393,
+        "registered_pooled_model_point": 597.7282453844439,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "cow",
+        "noise_percent": 92,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 667.5169182893171,
+        "equal_neural_repeat_mean": 655.60510874994,
+        "signed_effect_model_minus_human": -11.911809539377145,
+        "SE": 60.938562932456094,
+        "t": -0.1954724392267031,
+        "df": 20.86213525020579,
+        "p_raw": 0.8469144198862926,
+        "effect_CI95_unadjusted": [
+          -138.69150148317635,
+          114.86788240442205
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -239.16618221072463,
+          215.34256313197034
+        ],
+        "registered_pooled_human_point": 667.0774282352821,
+        "registered_pooled_model_point": 657.4747763338169,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "cup",
+        "noise_percent": 68,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 482.03497520347736,
+        "equal_neural_repeat_mean": 483.53909904298024,
+        "signed_effect_model_minus_human": 1.5041238395028813,
+        "SE": 38.99963957458718,
+        "t": 0.03856763436560049,
+        "df": 19.001192201869294,
+        "p_raw": 0.9696374438258972,
+        "effect_CI95_unadjusted": [
+          -80.1227132620471,
+          83.13096094105286
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -146.13396740423804,
+          149.1422150832438
+        ],
+        "registered_pooled_human_point": 481.33788313531414,
+        "registered_pooled_model_point": 483.5390990429803,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "cup",
+        "noise_percent": 74,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 506.2030598708291,
+        "equal_neural_repeat_mean": 492.8821545985358,
+        "signed_effect_model_minus_human": -13.320905272293317,
+        "SE": 39.433166832327956,
+        "t": -0.33780967501125525,
+        "df": 19.058345303801488,
+        "p_raw": 0.7391991198759622,
+        "effect_CI95_unadjusted": [
+          -95.83837379740878,
+          69.19656325282214
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -162.52450139703527,
+          135.88269085244863
+        ],
+        "registered_pooled_human_point": 505.6999658742978,
+        "registered_pooled_model_point": 492.88215459853575,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "cup",
+        "noise_percent": 80,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 536.4262160666187,
+        "equal_neural_repeat_mean": 512.7082657096469,
+        "signed_effect_model_minus_human": -23.71795035697187,
+        "SE": 39.56923240311385,
+        "t": -0.5994038528557712,
+        "df": 19.01031941128939,
+        "p_raw": 0.5559807239167748,
+        "effect_CI95_unadjusted": [
+          -106.5342628805334,
+          59.098362166589666
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -173.5001470431523,
+          126.06424632920857
+        ],
+        "registered_pooled_human_point": 536.4451360728318,
+        "registered_pooled_model_point": 512.7082657096469,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "cup",
+        "noise_percent": 86,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 554.1747327955695,
+        "equal_neural_repeat_mean": 533.6303530112342,
+        "signed_effect_model_minus_human": -20.54437978433532,
+        "SE": 37.03960533891201,
+        "t": -0.5546597917649082,
+        "df": 19.099522393693967,
+        "p_raw": 0.585564752638772,
+        "effect_CI95_unadjusted": [
+          -98.04183261139326,
+          56.95307304272262
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -160.64053116828856,
+          119.55177159961792
+        ],
+        "registered_pooled_human_point": 553.6406892231491,
+        "registered_pooled_model_point": 533.6643269632082,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "cup",
+        "noise_percent": 92,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 661.6523301806822,
+        "equal_neural_repeat_mean": 559.3888361814675,
+        "signed_effect_model_minus_human": -102.26349399921469,
+        "SE": 66.08370788749076,
+        "t": -1.5474842025105637,
+        "df": 19.443570230589945,
+        "p_raw": 0.13786924688941882,
+        "effect_CI95_unadjusted": [
+          -240.36502727140117,
+          35.8380392729718
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -351.47237594966066,
+          146.94538795123128
+        ],
+        "registered_pooled_human_point": 659.0029214644734,
+        "registered_pooled_model_point": 559.6499813959215,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "pear",
+        "noise_percent": 68,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 469.75058504405723,
+        "equal_neural_repeat_mean": 519.386876820758,
+        "signed_effect_model_minus_human": 49.636291776700716,
+        "SE": 33.72947484004053,
+        "t": 1.4715998992601294,
+        "df": 19.00754021980716,
+        "p_raw": 0.15749263204380495,
+        "effect_CI95_unadjusted": [
+          -20.958414969634816,
+          120.23099852303625
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -78.04371046370555,
+          177.316294017107
+        ],
+        "registered_pooled_human_point": 469.7505850440571,
+        "registered_pooled_model_point": 519.3868768207581,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "pear",
+        "noise_percent": 74,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 487.90655575659883,
+        "equal_neural_repeat_mean": 519.1124323763136,
+        "signed_effect_model_minus_human": 31.20587661971473,
+        "SE": 36.51105264251748,
+        "t": 0.8546967113014754,
+        "df": 19.001548283051832,
+        "p_raw": 0.40336697167425534,
+        "effect_CI95_unadjusted": [
+          -45.21221337261301,
+          107.62396661204247
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -107.01091458435141,
+          169.42266782378087
+        ],
+        "registered_pooled_human_point": 487.3725169626968,
+        "registered_pooled_model_point": 519.1124323763137,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "pear",
+        "noise_percent": 80,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 513.3434715484647,
+        "equal_neural_repeat_mean": 529.0177101540913,
+        "signed_effect_model_minus_human": 15.67423860562667,
+        "SE": 44.71793790224503,
+        "t": 0.3505134480908109,
+        "df": 19.002303523513426,
+        "p_raw": 0.7298090301359048,
+        "effect_CI95_unadjusted": [
+          -77.92071316491172,
+          109.26919037616506
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -153.60952344318653,
+          184.95800065443987
+        ],
+        "registered_pooled_human_point": 512.615502352621,
+        "registered_pooled_model_point": 529.0177101540913,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "pear",
+        "noise_percent": 86,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 517.4193394021096,
+        "equal_neural_repeat_mean": 556.8390990429803,
+        "signed_effect_model_minus_human": 39.419759640870666,
+        "SE": 40.9840871626737,
+        "t": 0.9618308560687489,
+        "df": 19.00489960363749,
+        "p_raw": 0.3482135595914291,
+        "effect_CI95_unadjusted": [
+          -46.359423865268894,
+          125.19894314701023
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -115.72559228720968,
+          194.565111568951
+        ],
+        "registered_pooled_human_point": 517.0707951699713,
+        "registered_pooled_model_point": 556.8390990429801,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      },
+      {
+        "endpoint": "DT",
+        "class_name": "pear",
+        "noise_percent": 92,
+        "analysis_unit": "Human participant cell mean versus independent native-repeat cell mean",
+        "test": "Two-sided independent-groups Welch t test",
+        "human_n": 20,
+        "model_n": 10,
+        "units": "ms",
+        "equal_participant_mean": 614.9599410677108,
+        "equal_neural_repeat_mean": 636.9879165032978,
+        "signed_effect_model_minus_human": 22.027975435586995,
+        "SE": 56.832570912014795,
+        "t": 0.38759421018784374,
+        "df": 19.02299648252935,
+        "p_raw": 0.7026190471309985,
+        "effect_CI95_unadjusted": [
+          -96.9142306287765,
+          140.97018149995048
+        ],
+        "effect_CI_Bonferroni40_family95": [
+          -193.07724996324217,
+          237.13320083441616
+        ],
+        "registered_pooled_human_point": 613.475965779989,
+        "registered_pooled_model_point": 637.0113259337365,
+        "p_Holm_40": 1.0,
+        "Holm_significant_at_05": false
+      }
+    ]
+  },
+  "timeout_R3_to_R10_noise_review": {
+    "R3_source": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\output\\unit_local_joint_refit_20261121_01\\4class\\joint\\evaluation_arrays.npz",
+    "R3_source_sha256": "4ac74a21b0d2f6e675f902ada8cdb08eeae5236aa3681155cb084e5258942e14",
+    "same_locked_readout": true,
+    "seeds_disjoint": true,
+    "paired_R3_R10": false,
+    "method": "Independent bootstrap of3 whole actual R3 repeats and10 whole actual R10 repeats; no manufactured pairing.",
+    "R3_repeat_timeout_percent": [
+      3.3333333333333335,
+      3.6111111111111107,
+      3.194444444444444
+    ],
+    "R10_repeat_timeout_percent": [
+      3.4722222222222223,
+      3.3333333333333335,
+      3.6111111111111107,
+      3.3333333333333335,
+      4.722222222222222,
+      3.0555555555555554,
+      3.6111111111111107,
+      3.75,
+      3.194444444444444,
+      3.4722222222222223
+    ],
+    "R3_timeout_mean_percent": 3.3796296296296298,
+    "R10_timeout_mean_percent": 3.555555555555555,
+    "observed_increase_percentage_points": 0.1759259259259252,
+    "independent_bootstrap_delta_percentile95_pp": [
+      -0.1388888888888884,
+      0.5277777777777777
+    ],
+    "R3_repeat_SD_pp": 0.21215628217388136,
+    "R3_repeat_SEM_pp": 0.1224884866233606,
+    "R10_repeat_SD_pp": 0.45924432472730536,
+    "R10_repeat_SEM_pp": 0.14522580686442704,
+    "independent_delta_SE_pp": 0.1899841160063258,
+    "R10_worst_repeat_response_fraction": 0.9527777777777777,
+    "each_R10_response_at_least95pct": true,
+    "delta_interval_contains_zero": true,
+    "interpretation": "The observed small increase is compatible with actual-repeat variability under this independent bootstrap when its interval includes zero. This is not proof of equivalence or formal noninferiority, and no new tolerance was introduced. The R3 sample size is only3.",
+    "new_noninferiority_threshold_created": false,
+    "draws": 50000,
+    "R3_bootstrap_seed": 2026112209
+  },
+  "strict_legacy_loader_used": false,
+  "legacy_loader_note": "The legacy loader authenticates a historical finalist/R3-prefix bank schema. This newly locked freshR10 has different verified capsule provenance; this review does not forge a legacy prefix or native-bank receipt. Parent independent native audit must authenticate that capsule separately.",
+  "parent_native_provenance_and_guard_review_still_required": true,
+  "resampling_arrays": {
+    "path": "C:\\Users\\YRS\\Documents\\ChatGPT\\Multi alternative decision making project\\work\\unit_wang_4class_R10_20261122_01\\qa_final\\uncertainty_bootstrap_arrays.npz",
+    "sha256": "b4701469ec780b3826b99dd4c9579cc9db6050000e567d595ebda57054a84db4"
+  },
+  "new_native_runs": 0,
+  "remote_changes": 0
+}
