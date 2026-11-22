@@ -1817,3 +1817,9 @@ tools/evaluate_active_filtered_fit_policy.py -text -filter -whitespace
 research/CURRENT_FOURCLASS_FINAL_FIT.json -text -filter -whitespace
 research/FOURCLASS_FINAL_R10_ACCEPTANCE_20261122.json -text -filter -whitespace
 research/reviews/wang_4class_final_R10_20261122_01/** -text -filter -whitespace
+
+# Preserve exact final joint acceptance and controller evidence.
+research/CURRENT_FINAL_FITS.json -text -filter -whitespace
+research/CURRENT_THREECLASS_FINAL_FIT.json -text -filter -whitespace
+research/reviews/wang_threeclass_final_R10_20261122_01/** -text -filter -whitespace
+tools/verify_final_R10_registration.py -text -filter -whitespace
