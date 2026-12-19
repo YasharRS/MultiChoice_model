@@ -1,5 +1,7 @@
 # R10 analysis update
 
+[Compare the three-choice and four-choice selection losses](conv3_selection_losses.md)
+
 [How the three-choice Conv3 groups grew and shrank from 24 initial members](conv3_group_sizes.md) · [All 132 accepted changes](conv3_group_sizes.csv)
 
 The [manuscript](https://github.com/YasharRS/multi-alternative-model-manuscript/blob/main/manuscript.pdf) reports the ten repeats in the [original registration](https://github.com/YasharRS/MultiChoice_model/tree/c207243796121c2ee760324b3dde952b1f9d9fbc). Frozen review files retain their original hashes.

@@ -1,5 +1,7 @@
 # How the three-choice Conv3 groups changed during selection
 
+[Compare the three-choice and four-choice selection losses](conv3_selection_losses.md)
+
 **Each category started with 24 memberships and could shrink to one.** The first accepted change removed a cow membership, leaving 23 cow, 24 dog and 24 horse memberships. The cow group later reached 20. The [recorded trajectory](conv3_group_sizes.csv) includes initialization and every accepted change.
 
 | Conv3 group | Initial | After step 1 | Smallest observed | Largest observed | Final |
