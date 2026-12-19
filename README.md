@@ -1,5 +1,8 @@
 # Multichoice model
 
+[Updated R10 code, tests, ROC verification and aggregate results](research/r10_review/README.md) · [Article and supplement](https://github.com/YasharRS/multi-alternative-model-manuscript)
+
+
 This repository contains the independent vision runner and the historical
 combined notebook. Both original projects are preserved in Git history.
 
