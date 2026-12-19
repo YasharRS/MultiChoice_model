@@ -27,12 +27,6 @@ The search evaluated additions and removals using the selection loss. It matched
 
 These counts concern visual inputs. The recurrent circuit retained 360 selective excitatory neurons per option. The fitted groups are a local search result and may depend on initialization.
 
-## خلاصهٔ فارسی
-
-در مدل سه‌گزینه‌ای، ۲۴ تعداد اولیهٔ اعضای هر گروه بینایی بود. الگوریتم می‌توانست اندازهٔ هر گروه را تا یک نورون کاهش دهد. دلیل نظری خاصی برای انتخاب دقیق عدد ۲۴ ثبت نشده است. در اولین گام، گروه گاو به ۲۳ عضو رسید. کمترین اندازهٔ مشاهده‌شده برای گاو، سگ و اسب به‌ترتیب ۲۰، ۲۳ و ۲۴ بود.
-
-پس از ۹۷ افزودن، ۲۷ حذف و ۸ تعویض، تعداد اعضای گروه‌ها به ۳۹، ۴۴ و ۵۹ رسید. یک نورون در دو گروه مشترک بود و در نتیجه ۱۴۲ عضویت به ۱۴۱ نورون متمایز مربوط بود. این اعداد برای گروه‌های ورودی Conv3 هستند. جمعیت انتخابی مدار وانگ برای هر گزینه ۳۶۰ نورون تحریکی داشت.
-
 ## Evidence
 
 The [CSV](conv3_group_sizes.csv) contains aggregate counts only. Step 0 is the initialized state. Steps 1–132 are accepted changes from the recorded search. No new simulation or fitting was performed.

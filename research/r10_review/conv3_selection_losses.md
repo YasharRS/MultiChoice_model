@@ -62,16 +62,6 @@ Zero input gives zero shares and no leader. A unique lead requires a gap greater
 
 The selected groups gave $L_3=1.295291$, including 0.034630 from the horse term. That contribution alone cannot tell us what would happen if we removed the term and repeated selection. See the [three-choice search trajectory](conv3_group_sizes.md).
 
-## خلاصهٔ فارسی
-
-هر دو مدل با جست‌وجوی محلی حریصانه، نورون‌ها را اضافه، حذف یا تعویض کردند. تفاوت اصلی در امتیازی بود که به هر ترکیب می‌دادند.
-
-**چهارکلاسه** میانگین مربعات اختلاف سهم شواهد گزینهٔ صحیح و دقت انسان را در ۲۰ ترکیب دسته و نویز کمینه کرد. همهٔ تصاویر باید ورودی می‌گرفتند. از شش نقطهٔ شروع، بهترین نتیجه از گروه‌های قبلی با وزن‌های یکسان به دست آمد.
-
-**سه‌کلاسه** علاوه بر شباهت کلی به انسان، شواهد زودهنگام را هم سنجید. اگر دو ترکیب در پایان ارائه امتیاز یکسانی بگیرند، ترکیبی که زودتر شواهد صحیح فراهم کند می‌تواند در سه‌کلاسه امتیاز بهتری بگیرد. پیش‌افتادن اشتباه اسب، نبود فعالیت و در نویزهای بالا، برتری زیاد گزینهٔ غلط و تمرکز بیش‌ازحد شواهد هم جریمه داشتند.
-
-خطای سهم ورودی و خطای دقت تصمیم نهایی دو سنجهٔ متفاوت‌اند. تفاوت نتایج این دو تسک به‌تنهایی نشان نمی‌دهد کدام تابع هزینه بهتر است.
-
 ## Implementation records
 
 The following paths identify the local research records used to verify this note. The published summary contains aggregate results only.
