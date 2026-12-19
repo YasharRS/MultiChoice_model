@@ -1,5 +1,7 @@
 # R10 analysis update
 
+[How the three-choice Conv3 groups grew and shrank from 24 initial members](conv3_group_sizes.md) · [All 132 accepted changes](conv3_group_sizes.csv)
+
 The [manuscript](https://github.com/YasharRS/multi-alternative-model-manuscript/blob/main/manuscript.pdf) reports the ten repeats in the [original registration](https://github.com/YasharRS/MultiChoice_model/tree/c207243796121c2ee760324b3dde952b1f9d9fbc). Frozen review files retain their original hashes.
 
 The updated code is under work/ at the repository root. The three-choice analysis handles JSON serialization. The four-choice checks separate required mean accuracy and departure bounds from optional uncertainty comparisons and test the data and control paths separately. The original three-choice exception remains 395 of 418 in repeat 10. Its upper accuracy error bound was 8.539 pp against 8.144 pp. All ten repeats were retained for both tasks.
