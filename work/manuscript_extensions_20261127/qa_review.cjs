@@ -1,0 +1,25 @@
+const {chromium}=require('playwright');
+const fs=require('fs'),path=require('path');
+const root=path.resolve(process.env.MADM_OUT || path.join(process.env.MADM_ROOT || path.resolve(__dirname,'../..'),'output/extensions_replay'));
+fs.mkdirSync(path.join(root,'qa'),{recursive:true});
+(async()=>{
+ const browser=await chromium.launch({headless:true,channel:'msedge'});
+ const page=await browser.newPage({viewport:{width:1200,height:1000},deviceScaleFactor:1});
+ const errors=[];page.on('pageerror',x=>errors.push(String(x)));
+ await page.goto(require('url').pathToFileURL(path.join(root,'REVIEW-FA.html')).href);
+ await page.evaluate(()=>document.querySelectorAll('img').forEach(x=>x.loading='eager'));
+ await page.waitForFunction(()=>[...document.images].every(x=>x.complete&&x.naturalWidth>0));
+ await page.screenshot({path:root+'/qa/review_desktop.png'});
+ const desktop=await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth,images:document.images.length,cards:document.querySelectorAll('article').length}));
+ await page.locator('[data-filter="main"]').click();
+ const mainVisible=await page.locator('article:visible').count();
+ await page.locator('[data-filter="appendix"]').click();
+ const appendixVisible=await page.locator('article:visible').count();
+ await page.locator('[data-filter="all"]').click();
+ await page.setViewportSize({width:390,height:844});
+ await page.screenshot({path:root+'/qa/review_mobile.png'});
+ const mobile=await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth}));
+ const record={errors,desktop,mobile,mainVisible,appendixVisible,passed:errors.length===0&&desktop.width===desktop.viewport&&mobile.width===mobile.viewport&&mainVisible===4&&appendixVisible===6&&desktop.images===11};
+ fs.writeFileSync(root+'/qa/html_checks.json',JSON.stringify(record,null,2));
+ console.log(JSON.stringify(record));await browser.close();if(!record.passed)process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1;});
