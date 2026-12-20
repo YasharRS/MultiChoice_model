@@ -5,6 +5,11 @@ const ownerStatus = document.querySelector("#owner-status");
 const message = document.querySelector("#receipt-message");
 const packageList = document.querySelector("#smoke-packages");
 const receiptList = document.querySelector("#operator-receipts");
+const probeForm = document.querySelector("#probe-form");
+const probeInput = document.querySelector("#probe-json");
+const probeMessage = document.querySelector("#probe-message");
+const overlapLabel = document.querySelector("#gpu-overlap");
+const oauthPanel = document.querySelector("#oauth-panel");
 const oauthConfig = document.querySelector("#oauth-config");
 const oauthAccounts = document.querySelector("#oauth-accounts");
 const oauthSmoke = document.querySelector("#oauth-smoke");
@@ -13,7 +18,10 @@ const oauthMessage = document.querySelector("#oauth-message");
 const oauthRound = document.querySelector("#oauth-round");
 const refPattern = /^[a-z0-9_][a-z0-9_-]{0,63}\/[a-z0-9][a-z0-9_-]{0,95}$/;
 let packages = [];
+let archivedCuda = [];
 let runs = [];
+let probes = [];
+let gpuOverlap = null;
 let busy = false;
 let oauthSnapshot = null;
 let oauthBusy = false;
@@ -96,6 +104,15 @@ function manualCudaProof(pack, row) {
     return result;
 }
 
+const probeErrors = {
+    authentication: "احراز هویت (401 یا عدم تطابق حساب)",
+    forbidden: "دسترسی رد شد (403)",
+    not_found: "نوت‌بوک پیدا نشد (404)",
+    rate_limited: "محدودیت درخواست (429)",
+    local: "خطای محلی پروفایل یا CLI",
+    cli: "خطای CLI",
+};
+
 function renderPackages() {
     packageList.replaceChildren(...packages.map(pack => {
         const card = node("div", null, "package");
@@ -118,6 +135,18 @@ function renderPackages() {
         });
         actions.append(download, fill);
         card.append(top, actions);
+        const report = probes.find(probe => probe.account === pack.owner);
+        if (report) {
+            const status = report.latest_status || probeErrors[report.status_error];
+            const quota = report.quota_error ? probeErrors[report.quota_error]
+                : `${report.remaining_gpu_hours.toLocaleString("fa-IR")} ساعت`;
+            const summary = node("p", "گزارش صاحب حساب · " + localTime(report.checked_at), "note");
+            const statusLine = node("p", "وضعیت آخرین نسخه · " + status, "note");
+            statusLine.append(document.createTextNode(" · "), node("bdi", report.ref));
+            card.append(summary, statusLine, node("p", "سهمیهٔ GPU · " + quota, "note"));
+        } else {
+            card.append(node("p", "در انتظار استعلام از پروفایل صاحب حساب", "note"));
+        }
         const proof = manualCudaProof(pack, current);
         if (proof) card.append(proof);
         return card;
@@ -129,6 +158,10 @@ function localTime(stamp) {
 }
 
 function renderRuns() {
+    overlapLabel.textContent = gpuOverlap
+        ? `هم‌پوشانی آزمون GPU · ${gpuOverlap.accounts.length.toLocaleString("fa-IR")} حساب · ${gpuOverlap.seconds.toLocaleString("fa-IR", {maximumFractionDigits: 1})} ثانیه`
+        : "هم‌پوشانی آزمون GPU هنوز تأیید نشده است.";
+    if (gpuOverlap) overlapLabel.append(document.createTextNode(" · "), node("bdi", gpuOverlap.accounts.join(", ")));
     if (!runs.length) {
         receiptList.replaceChildren(node("p", "هنوز رسیدی ثبت نشده است.", "muted"));
         return;
@@ -150,6 +183,15 @@ function renderRuns() {
         if (row.owner_reported_at) {
             details.append(node("p", "گزارش صاحب حساب · " + row.owner_status + " · " + localTime(row.owner_reported_at), "receipt-meta"));
         }
+        if (row.cuda_proof) {
+            const evidence = node("p", "خروجی nvidia-smi و محاسبهٔ GPU همین نسخه تأیید شد · ", "receipt-meta");
+            evidence.append(node("bdi", row.cuda_proof.devices.join(", ")));
+            details.append(evidence);
+        } else {
+            const historical = archivedCuda.find(pack => pack.ref === row.ref);
+            const evidence = historical && manualCudaProof(historical, row);
+            if (evidence) details.append(evidence);
+        }
         if (row.last_check === "unavailable") {
             details.append(node("p", "Kaggle وضعیت این نسخه را برنگرداند. شمارهٔ نسخه و دسترسی مشاهده را بررسی کن.", "receipt-meta"));
         }
@@ -166,6 +208,30 @@ function renderRuns() {
     }));
 }
 
+function applyReceipts(snapshot) {
+    runs = snapshot.runs;
+    gpuOverlap = snapshot.gpu_overlap || null;
+}
+
+probeForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    probeMessage.dataset.error = "false";
+    try {
+        const report = JSON.parse(probeInput.value);
+        probes = (await request("/api/operator-probes", report)).reports;
+        probeInput.value = "";
+        probeMessage.textContent = "نتیجهٔ استعلام ثبت شد.";
+        renderPackages();
+    } catch (error) {
+        probeMessage.dataset.error = "true";
+        probeMessage.textContent = error instanceof SyntaxError ? "خروجی JSON معتبر را وارد کن." : error.message;
+    } finally {
+        setBusy(false);
+    }
+});
+
 function setBusy(value) {
     busy = value;
     for (const button of document.querySelectorAll("main section:not(#oauth-panel) button")) button.disabled = value;
@@ -178,12 +244,12 @@ async function update(suffix, target) {
     const {ref, version} = target;
     try {
         if (!suffix) {
-            runs = (await request("/api/operator-runs", target)).runs;
+            applyReceipts(await request("/api/operator-runs", target));
             ownerStatus.value = "";
             renderRuns();
             setBusy(true);
         }
-        runs = (await request("/api/operator-runs" + (suffix || "/check"), {ref, version})).runs;
+        applyReceipts(await request("/api/operator-runs" + (suffix || "/check"), {ref, version}));
         const row = runs.find(run => run.ref === ref && run.version === version);
         if (suffix === "/forget") {
             say("رسید از پرتال برداشته شد.");
@@ -219,6 +285,7 @@ function oauthSay(text, error = false) {
 
 function renderOAuth() {
     const configured = oauthSnapshot?.configured === true;
+    oauthPanel.hidden = !configured;
     const accounts = oauthSnapshot?.accounts || [];
     const round = oauthSnapshot?.latest_round;
     const connected = accounts.filter(account => account.connected === true).length;
@@ -352,18 +419,21 @@ function showOAuthCallback() {
 async function start() {
     setBusy(true);
     showOAuthCallback();
-    const [smoke, receipts, oauth] = await Promise.allSettled([
-        request("/operator-smoke.json"), request("/api/operator-runs"), request("/api/oauth"),
+    const [smoke, receipts, oauth, profileReports] = await Promise.allSettled([
+        request("/operator-smoke.json"), request("/api/operator-runs"), request("/api/oauth"), request("/api/operator-probes"),
     ]);
+    if (profileReports.status === "fulfilled") probes = profileReports.value.reports;
     if (receipts.status === "fulfilled") {
-        runs = receipts.value.runs;
+        applyReceipts(receipts.value);
         renderRuns();
     } else {
         receiptList.replaceChildren(node("p", "خواندن رسیدها ممکن نشد.", "muted"));
     }
     if (smoke.status === "fulfilled") {
         packages = smoke.value.packages;
+        archivedCuda = smoke.value.archived_cuda_proofs || [];
         renderPackages();
+        if (receipts.status === "fulfilled") renderRuns();
     } else {
         packageList.replaceChildren(node("p", "بسته‌های آزمون در دسترس نیستند.", "muted"));
     }

@@ -313,7 +313,7 @@ def test_failed_refresh_keeps_previous_status_and_sanitizes_error():
 
 def handler_response(tmp_path, path, *, method="GET", origin=None,
                      site=None, host="127.0.0.1:8766", state=None, receipts=None, payload=None,
-                     oauth=None, smoke=None, cookie=None):
+                     oauth=None, smoke=None, cookie=None, probes=None):
     """Exercise routing and origin checks using buffers, with no socket."""
     handler = portal.PortalHandler.__new__(portal.PortalHandler)
     handler.path = path
@@ -333,7 +333,7 @@ def handler_response(tmp_path, path, *, method="GET", origin=None,
     handler.server = SimpleNamespace(
         server_port=8766, static_root=tmp_path.resolve(),
         portal_state=state or portal.PortalState(lambda: {}), operator_receipts=receipts,
-        portal_oauth=oauth, oauth_smoke=smoke)
+        portal_oauth=oauth, oauth_smoke=smoke, operator_probes=probes)
     handler.wfile = BytesIO()
     response = {"headers": {}}
     handler.send_response = lambda code: response.update(code=code)
@@ -435,6 +435,24 @@ def test_operator_assets_expose_only_download_packages(tmp_path):
         assert handler_response(tmp_path, "/" + name)["body"] == b"artifact"
     (tmp_path / "viewer-jobs.json").write_text("{}", encoding="utf-8")
     assert handler_response(tmp_path, "/viewer-jobs.json")["code"] == 404
+
+
+def test_owner_probe_api_keeps_sanitized_reports_and_does_not_verify_a_run(tmp_path):
+    store = portal.OperatorProbes(tmp_path / "probes.json", portal.ACCOUNTS)
+    path = "/api/operator-probes"
+    report = dict(schema="kagitch_owner_probe_v1", account="yshahir", ref="yshahir/example",
+                  checked_at="2026-11-11T09:00:00+00:00", latest_status=None, status_error="forbidden",
+                  remaining_gpu_hours=10.5, quota_error=None)
+    local = dict(method="POST", origin="http://127.0.0.1:8766", probes=store)
+    assert handler_response(tmp_path, path, payload=report, **dict(local, origin="https://example.invalid"))["code"] == 403
+    assert handler_response(tmp_path, path, payload=dict(report, password=SECRET), **local)["code"] == 400
+    assert handler_response(tmp_path, path, payload=dict(report, ref="yasharrs/example"), **local)["code"] == 400
+    assert not store.path.exists()
+    assert handler_response(tmp_path, path, payload=report, **local)["code"] == 200
+    stale = dict(report, checked_at="2026-11-11T08:59:00+00:00", latest_status="COMPLETE", status_error=None)
+    assert handler_response(tmp_path, path, payload=stale, **local)["code"] == 200
+    snapshot = json.loads(handler_response(tmp_path, path, probes=store)["body"])
+    assert snapshot["reports"] == [report] and "runs" not in snapshot
 
 
 def test_oauth_connect_binds_callback_to_browser_and_does_not_echo_code(tmp_path):
@@ -633,6 +651,64 @@ def test_goal38_oracle_live_reuses_one_snapshot_and_one_cli_read(tmp_path, monke
     oracle = result["tree_progress"][f"K{task[0]}_oracle"]
     assert oracle["status"] == "running"
     assert "بازپخش مرجع" in oracle["note"] and f"2 از {total}" in oracle["note"]
+
+
+def test_goal38_pool_cuda_shows_exact_run_and_requires_independent_review(tmp_path, monkeypatch):
+    from tools import kaggle_portal_cli as cli
+    from tools.protected_kinetic_api import bind
+
+    root, execution, _ = goal38_queue_case(tmp_path)
+    state, manifest, _, _, job = oracle_portal_case(root, execution)
+    preparation = Path(execution.pop("K3_input_oracle_package")["preparation"]["path"])
+    package = portal.dashboard.read_json(preparation)
+    portal.write_json(preparation, dict(package, schema=portal.POOL_CANARY_PREPARATION, native_paths_planned=0))
+    registration = bind(preparation)
+    execution["K3_pool_common_sensory_canary"] = dict(cuda_preparation=registration)
+    portal.write_json(root / "research/GOAL38_EXECUTION_20261111.json", execution)
+
+    deployment = portal.dashboard.read_json(state)
+    deployment["jobs_manifest"] = str(manifest)
+    portal.write_json(state, deployment)
+    controller = state.with_name("cuda_canary_controller.json")
+    record = dict(schema=portal.POOL_CANARY_CONTROLLER, preparation=registration, submission_started=True,
+                  status="monitoring_exact_v1")
+    portal.write_json(controller, record)
+    snapshot_calls = []
+
+    def snapshot(*args, jobs_path, state_path):
+        snapshot_calls.append((Path(jobs_path), Path(state_path)))
+        row = dict(account="yasharrs", job=job["job"], job_spec=job, version=1,
+                   status=deployment["jobs"][job["job"]]["status"],
+                   progress=dict(phase="fixture", batches_done=2, batches_total=3))
+        return {"rows": [dict(row, version=2), row]}
+
+    monkeypatch.setattr(portal.watch_research, "snapshot", snapshot)
+    monkeypatch.setattr(portal.watch_research, "dashboard_context", lambda value, root: value)
+    monkeypatch.setattr(cli, "read_status", lambda job: {})
+    monkeypatch.setattr(cli, "read_quota", lambda *args: dict(status="available", checked_at=NOW.isoformat()))
+    reader = portal.SnapshotReader(root, "test-round", tmp_path / "status.json")
+
+    running = reader()
+    assert snapshot_calls == [(manifest, state)]
+    assert only_job(running)["version"] == 1 and only_job(running)["batches"]["unit"] == "technical_phases"
+    assert running["tree_progress"]["K3_pool_common"]["status"] == "running"
+
+    deployment["jobs"][job["job"]]["status"] = "COMPLETE"
+    portal.write_json(state, deployment)
+    assert reader()["tree_progress"]["K3_pool_common"]["status"] == "running"
+    review = state.with_name("independent_CUDA_review_01.json")
+    terminal = state.with_name("terminal_deployment_01.json")
+    portal.write_json(terminal, deployment)
+    portal.write_json(review, dict(schema="goal38_K3_pool_common_cuda_independent_review_v1",
+                                  status="CUDA_canary_verified", preparation=registration, exact_terminal=bind(terminal),
+                                  new_native_image_paths=0, human_fit_accepted=False))
+    portal.write_json(controller, dict(record, status="CUDA_canary_verified", terminal=bind(terminal),
+                                       independent_review=bind(review)))
+    verified = reader()
+    assert verified["tree_progress"]["K3_pool_common"]["status"] == "control"
+    assert only_job(verified)["batches"]["done"] == 3
+    review.write_text("{}", encoding="utf-8")
+    assert reader()["tree_progress"]["K3_pool_common"]["status"] == "running"
 
 
 @pytest.mark.parametrize("task,count", (("3class", 60), ("4class", 80)))

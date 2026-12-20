@@ -46,6 +46,9 @@
         fixed_parent_native_anchor: "بازپخش نسخهٔ محفوظ",
         parallel_gpu_validation_and_compile: "آماده‌سازی و کامپایل GPU",
         paired_native_anchors_and_controls: "بازپخش مرجع و اجرای کنترل‌ها",
+        protected_kinetics: "تطبیق پویایی سیناپسی CPU و CUDA",
+        anchor: "بازپخش اجرای مرجع سه‌کلاسه",
+        fixture: "آزمون ورودی مشترک روی دو تکرار مدار",
         CPU_screen_complete: "پایان غربال CPU",
         running: "در حال برازش",
         "Finished; published results available": "اجرا پایان یافته و خروجی‌ها منتشر شده‌اند",
@@ -162,7 +165,7 @@
         const grid = make("div", "live-grid", undefined, parent);
         const columns = make("div", "live-columns", undefined, grid);
         columns.setAttribute("aria-hidden", "true");
-        for (const title of ["نوت‌بوک", "وضعیت", "دسته‌ها", "GPU"]) make("span", "", title, columns);
+        for (const title of ["نوت‌بوک", "وضعیت", "پیشرفت", "GPU"]) make("span", "", title, columns);
         rows.forEach(({job, account}) => renderJob(job, grid, account));
     }
 
@@ -224,7 +227,8 @@
         if (hasProgress) {
             const count = make("span", "", number.format(batches.done) + " / " + number.format(batches.total), progress);
             count.dir = "ltr";
-            const caption = "آخرین لاگ · " + number.format(batches.done) + " از " + number.format(batches.total) + " دسته";
+            const unit = batches.unit === "technical_phases" ? " مرحلهٔ فنی" : " دسته";
+            const caption = number.format(batches.done) + " از " + number.format(batches.total) + unit;
             count.title = caption;
             count.setAttribute("aria-label", caption);
             if (job.status === "RUNNING" && batches.done === 0 && phase === "parallel_gpu_validation_and_compile") {

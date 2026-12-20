@@ -18,7 +18,7 @@ import threading
 import time
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from tools.kaggle_operator_handoff import OperatorReceipts, ReceiptCheckBusy, ReceiptNotFound
+from tools.kaggle_operator_handoff import OperatorProbes, OperatorReceipts, ReceiptCheckBusy, ReceiptNotFound, cuda_artifact
 from tools.kaggle_portal_oauth import CALLBACK, STATE_LIFETIME, OAuthError, PortalOAuth
 from tools.kaggle_parallel_vision import safe_message, state_lock, write_json
 from tools import research_dashboard as dashboard
@@ -35,13 +35,15 @@ ASSETS = frozenset({
     "goal38_k3_class_noise.svg", "goal38_k4_class_noise.svg",
 })
 PROFILES = {account: "personal" if account == "yasharrshahir" else account for account in ACCOUNTS}
-TREE_KEYS = ("K4", "K4_controls", "K3", "K3_oracle", "K3_direction_radial", "K4_oracle")
+TREE_KEYS = ("K4", "K4_controls", "K3", "K3_oracle", "K3_direction_radial", "K4_oracle", "K3_pool_common")
 TREE_STATUSES = {"best", "promising", "failed", "control", "pending", "running", "untested"}
 TREE_FIGURES = {"K3": "./goal38_k3_class_noise.svg", "K4": "./goal38_k4_class_noise.svg"}
 ORACLE_PREPARATION = "goal38_K3_image_oracle_notebook_preparation_v1"
 ORACLE_CONTROLLER = "goal38_K3_image_oracle_controller_v1"
 ORACLE_PREPARATIONS = {"3class": ORACLE_PREPARATION, "4class": "goal38_K4_image_oracle_notebook_preparation_v1"}
 ORACLE_CONTROLLERS = {"3class": ORACLE_CONTROLLER, "4class": "goal38_K4_image_oracle_controller_v1"}
+POOL_CANARY_PREPARATION = "goal38_K3_pool_common_cuda_preparation_v1"
+POOL_CANARY_CONTROLLER = "goal38_K3_pool_common_cuda_controller_v1"
 CONSTRAINED_PHASES = {
     "checking_exact_state": "چهارکلاسه · بررسی وضعیت اجرای جفت‌شده",
     "private_source_upload": "چهارکلاسه · بارگذاری بستهٔ خصوصی آزمون اتصال",
@@ -140,6 +142,8 @@ def public_snapshot(value, quotas, cli_statuses, now=None):
         progress = dashboard.progress(row) if version else None
         batches = ({key: progress.get(key) for key in ("done", "total", "percent", "source")}
                    if progress else None)
+        if batches is not None and row.get("progress_unit") == "technical_phases":
+            batches["unit"] = "technical_phases"
         artifacts = row.get("artifact_details") or {}
         cli = cli_statuses.get(ref) if ref and version else None
         logs = row.get("all_lines") or row.get("lines") or []
@@ -260,6 +264,22 @@ def _goal38_oracle_review(root, oracle, package, task):
             and review.get("raw_human_data_included") is False and package.get("native_paths_planned") == 80)
 
 
+def _verified_gpu_submission(official, manifest_binding, job, ref, fingerprint):
+    proofs = official.get("jobs", [])
+    if (official.get("schema") != "official_private_GPU_exact_submission_review_v1"
+            or official.get("status") != "verified"
+            or official.get("jobs_manifest_sha256") != manifest_binding.get("sha256")
+            or not isinstance(proofs, list) or len(proofs) != 1 or not isinstance(proofs[0], dict)):
+        return False
+    proof, = proofs
+    return (proof.get("ref") == ref and type(proof.get("version")) is int and proof["version"] == 1
+            and proof.get("source_fingerprint") == fingerprint and proof.get("is_private") is True
+            and proof.get("enable_gpu") is True and proof.get("requested_machine") == "NvidiaTeslaT4"
+            and proof.get("requested_docker_image") == job.get("required_docker_image")
+            and proof.get("docker_image_pinning_type") == "original"
+            and proof.get("required_nvcc_version") == job.get("required_nvcc_version") == "12.8.93")
+
+
 def _goal38_oracle_submission(root, execution, task="3class"):
     """Admit only the locally reviewed, officially verified v1 to the existing refresh."""
     oracle = execution.get(f"K{task[0]}_input_oracle_package", {})
@@ -294,7 +314,6 @@ def _goal38_oracle_submission(root, execution, task="3class"):
     controller = dashboard.read_json(state_path.with_name("image_oracle_controller.json"))
     official_path = state_path.with_name("server_submission_validation_01.json")
     official = dashboard.read_json(official_path)
-    official_jobs = official.get("jobs", [])
     fingerprint = package.get("notebook_source_fingerprint")
     if (not ref or ref != package.get("expected_kernel_ref") or job.get("account") != account
             or job.get("profile") != account or job.get("tasks") != [task]
@@ -307,17 +326,7 @@ def _goal38_oracle_submission(root, execution, task="3class"):
             or controller.get("score_registration") != oracle.get("descriptive_score_registration")
             or controller.get("submission_intent") is not True or controller.get("ref") != ref
             or type(controller.get("version")) is not int or controller["version"] != 1
-            or official.get("schema") != "official_private_GPU_exact_submission_review_v1"
-            or official.get("status") != "verified" or official.get("jobs_manifest_sha256") != manifest_binding.get("sha256")
-            or not isinstance(official_jobs, list) or len(official_jobs) != 1):
-        return None
-    proof, = official_jobs
-    if (not isinstance(proof, dict) or proof.get("ref") != ref or type(proof.get("version")) is not int or proof["version"] != 1
-            or proof.get("source_fingerprint") != fingerprint or proof.get("is_private") is not True
-            or proof.get("enable_gpu") is not True or proof.get("requested_machine") != "NvidiaTeslaT4"
-            or proof.get("requested_docker_image") != job.get("required_docker_image")
-            or proof.get("docker_image_pinning_type") != "original"
-            or proof.get("required_nvcc_version") != job.get("required_nvcc_version") or job.get("required_nvcc_version") != "12.8.93"):
+            or not _verified_gpu_submission(official, manifest_binding, job, ref, fingerprint)):
         return None
     recorded_proof = controller.get("official_server_audit")
     if recorded_proof and (dashboard.managed(recorded_proof.get("path"), root) != official_path
@@ -325,6 +334,65 @@ def _goal38_oracle_submission(root, execution, task="3class"):
         return None
     return dict(preparation=registration, ref=ref, task=task, remote_status=saved.get("status"),
                 controller_status=controller.get("status"))
+
+
+def _goal38_pool_canary_submission(root, execution):
+    registration = execution.get("K3_pool_common_sensory_canary", {}).get("cuda_preparation")
+    package = _bound_work_document(root, registration)
+    if (package.get("schema") != POOL_CANARY_PREPARATION or package.get("task") != "3class"
+            or not execution.get("goal") or package.get("goal") != execution["goal"]
+            or package.get("expected_version") != 1 or package.get("native_paths_planned") != 0):
+        return None
+    manifest_binding = package.get("jobs_manifest", {})
+    manifest = _bound_work_document(root, manifest_binding, jobs_manifest=True)
+    jobs = manifest.get("jobs", [])
+    package_path = dashboard.managed(registration.get("path"), root)
+    state_path = dashboard.managed(package.get("state", {}).get("path"), root)
+    if (manifest.get("schema") != "parallel_vision_jobs_v1" or not isinstance(jobs, list)
+            or len(jobs) != 1 or not isinstance(jobs[0], dict)
+            or package_path is None or state_path != package_path.with_name("deployment.json")):
+        return None
+    job, = jobs
+    ref = _ref(job.get("kernel_slug"), "yasharrs")
+    fingerprint = package.get("notebook_source_fingerprint")
+    state = dashboard.read_json(state_path)
+    saved = state.get("jobs", {}).get(job.get("job"), {})
+    controller = dashboard.read_json(state_path.with_name("cuda_canary_controller.json"))
+    official = dashboard.read_json(state_path.with_name("server_submission_validation_01.json"))
+    if (not ref or ref != package.get("expected_kernel_ref") or not fingerprint
+            or job.get("account") != "yasharrs" or job.get("profile") != "yasharrs"
+            or job.get("tasks") != ["3class"] or job.get("expected_version_number") != 1
+            or not job.get("run_id") or job["run_id"] != manifest.get("run_id")
+            or job["run_id"] != state.get("run_id") or state.get("jobs_manifest") != manifest_binding.get("path")
+            or saved.get("ref") != ref or type(saved.get("version_number")) is not int or saved["version_number"] != 1
+            or saved.get("source_fingerprint") != fingerprint
+            or controller.get("schema") != POOL_CANARY_CONTROLLER or controller.get("preparation") != registration
+            or controller.get("submission_started") is not True
+            or not _verified_gpu_submission(official, manifest_binding, job, ref, fingerprint)):
+        return None
+    review = _bound_work_document(root, controller.get("independent_review"))
+    verified = (saved.get("status") == "COMPLETE" and controller.get("status") == "CUDA_canary_verified"
+                and review.get("schema") == "goal38_K3_pool_common_cuda_independent_review_v1"
+                and review.get("status") == "CUDA_canary_verified" and review.get("preparation") == registration
+                and review.get("exact_terminal") == controller.get("terminal")
+                and review.get("new_native_image_paths") == 0 and review.get("human_fit_accepted") is False)
+    return dict(preparation=registration, ref=ref, remote_status=saved.get("status"),
+                controller_status=controller.get("status"), cuda_verified=verified)
+
+
+def _goal38_pool_canary_progress(canary):
+    status = canary["remote_status"]
+    if canary["cuda_verified"]:
+        return dict(status="control", note="بازپخش مرجع و انتقال ورودی در مدار سه‌کلاسه روی CUDA مستقل تأیید شد.")
+    if status in ("ERROR", "FAILED", "CANCELLED", "CANCEL_ACKNOWLEDGED"):
+        return dict(status="failed", note="آزمون CUDA نسخهٔ ۱ با خطای اجرا یا لغو پایان یافت.")
+    if canary["controller_status"] == "needs_reconciliation":
+        return dict(status="pending", note="وضعیت اجرا یا ذخیرهٔ خروجی به بررسی نیاز دارد.")
+    if status == "COMPLETE":
+        return dict(status="running", note="اجرای CUDA پایان یافت؛ ذخیره و بازبینی مستقل خروجی در جریان است.")
+    if status in ("RUNNING", "COMPILING"):
+        return dict(status="running", note="بازپخش مرجع و آزمون ورودی سه‌کلاسه در نسخهٔ ۱ در حال اجراست.")
+    return dict(status="pending", note="نسخهٔ ۱ روی Kaggle ثبت شد و در انتظار اجراست.")
 
 
 def _goal38_run_progress(root, preparation, rows, *, oracle_task=None, submission_verified=False):
@@ -475,7 +543,7 @@ def _goal38_oracle_scored(root, oracle, task, count):
     return dict(status="control", note=note)
 
 
-def _goal38_tree_progress(root, execution, rows):
+def _goal38_tree_progress(root, execution, rows, *, pool_canary=None):
     progress = {}
     reviews = execution.get("full_corpus_reviews", {})
     packages = execution.get("native_preparations", {})
@@ -554,6 +622,8 @@ def _goal38_tree_progress(root, execution, rows):
             progress["K3_direction_radial"] = dict(status="failed", note=(
                 f"در ۴۲۰ محرک بخش آموزش، خطای برنده‌های ورودی در ۳۰۰ میلی‌ثانیهٔ اول {before:.4f} → {after:.4f}. "
                 "کنترل به اجرای ونگ نرسید."))
+    if pool_canary:
+        progress["K3_pool_common"] = _goal38_pool_canary_progress(pool_canary)
     return progress
 
 
@@ -577,14 +647,16 @@ class SnapshotReader:
         active_goal38 = (pointer.get("revision") == 38
                          and goal38.get("schema") == "goal38_full_corpus_prototype_execution_v1"
                          and pointer.get("goal") == goal38.get("goal"))
-        oracle = None
+        probe = pool_canary = None
         if active_goal38:
-            candidates = [_goal38_oracle_submission(self.root, goal38, task) for task in ("4class", "3class")]
+            pool_canary = _goal38_pool_canary_submission(self.root, goal38)
+            candidates = [pool_canary, *(_goal38_oracle_submission(self.root, goal38, task)
+                                         for task in ("4class", "3class"))]
             observed = [row for row in candidates if row]
             live = {"RUNNING", "COMPILING", "QUEUED", "SUBMITTED", "PENDING"}
-            oracle = next((row for row in observed if row["remote_status"] in live), None) or next(iter(observed), None)
-        if oracle:
-            active_prototype, prototype_task = oracle["preparation"], None
+            probe = next((row for row in observed if row["remote_status"] in live), None) or next(iter(observed), None)
+        if probe:
+            active_prototype, prototype_task = probe["preparation"], None
         else:
             active_prototype, prototype_task = (_goal38_active_preparation(self.root, goal38) if active_goal38
                                                 else (None, None))
@@ -617,7 +689,7 @@ class SnapshotReader:
             if not path.is_relative_to(self.root.parent / "work") or dashboard.read_json(path).get("schema") not in (
                     "goal37_temporal_offline_preparation_v1", "goal37_recurrence_offline_preparation_v1",
                     "goal37_sensory_composition_offline_preparation_v1", "goal37_k4_constrained_native_preparation_v1",
-                    "goal38_descriptive_native_preparation_v1", *ORACLE_PREPARATIONS.values()):
+                    "goal38_descriptive_native_preparation_v1", POOL_CANARY_PREPARATION, *ORACLE_PREPARATIONS.values()):
                 raise ValueError("Registered portal preparation differs")
             from tools.protected_kinetic_api import sha
             prep = dashboard.read_json(path)
@@ -680,19 +752,31 @@ class SnapshotReader:
                     measured_at=execution.get("updated_at"))]
         if active_goal38:
             value["active_goal_stage"] = goal38.get("portal_stage")
-            value["tree_progress"] = _goal38_tree_progress(self.root, goal38, value.get("rows", []))
+            value["tree_progress"] = _goal38_tree_progress(
+                self.root, goal38, value.get("rows", []), pool_canary=pool_canary)
             value["portal_local"] = [
                 row for row in goal38.get("portal_local_rows", [])
                 if not (row.get("task") == prototype_task and row.get("status") == "PREPARED_NOT_SUBMITTED")
             ]
-            if oracle:
+            if probe:
                 value["rows"] = [row for row in value.get("rows", [])
                                  if type(row.get("version")) is int and row["version"] == 1
-                                 and row.get("job_spec", {}).get("kernel_slug") == oracle["ref"]]
-                task_label = "سه‌کلاسه" if oracle["task"] == "3class" else "چهارکلاسه"
-                value["active_goal_stage"] = f"Goal ۳۸ · آزمون تشخیصی ورودی {task_label}"
-                if oracle["controller_status"] == "native_artifacts_preserved":
-                    value["active_goal_stage"] += " · خروجی ذخیره شد"
+                                 and row.get("job_spec", {}).get("kernel_slug") == probe["ref"]]
+                if probe is pool_canary:
+                    value["active_goal_stage"] = "Goal ۳۸ · آزمون CUDA مدار سه‌کلاسه"
+                    progress = value["tree_progress"]["K3_pool_common"]
+                    if pool_canary["cuda_verified"]:
+                        value["active_goal_stage"] += " · بررسی مستقل پاس شد"
+                    for row in value["rows"]:
+                        row["stage_line"] = progress["note"]
+                        row["progress_unit"] = "technical_phases"
+                        if pool_canary["cuda_verified"]:
+                            row["progress"] = dict(batches_done=3, batches_total=3)
+                else:
+                    task_label = "سه‌کلاسه" if probe["task"] == "3class" else "چهارکلاسه"
+                    value["active_goal_stage"] = f"Goal ۳۸ · آزمون تشخیصی ورودی {task_label}"
+                    if probe["controller_status"] == "native_artifacts_preserved":
+                        value["active_goal_stage"] += " · خروجی ذخیره شد"
             elif prototype_state:
                 controller = dashboard.read_json(prototype_state.with_name("descriptive_native_controller.json"))
                 if (controller.get("schema") == "goal38_descriptive_native_controller_v1"
@@ -737,6 +821,12 @@ class SnapshotReader:
                 else:
                     self.quotas[account] = dict(self.quotas.get(account, {}), status="unavailable", error=current.get("error"))
         write_json(self.cache.parent / "portal_cli_quotas.json", self.quotas)
+        demo = dashboard.read_json(self.cache.with_name("dual_t4_demo.json"))
+        demo_ref = _ref(demo.get("job_spec", {}).get("kernel_slug"), "yasharrs")
+        if (demo.get("account") == "yasharrs" and demo_ref
+                and demo_ref.startswith("yasharrs/dual-t4-demo-")
+                and type(demo.get("version")) is int and demo["version"] == 1):
+            value.setdefault("rows", []).append(demo)
         return public_snapshot(value, self.quotas, cli_statuses)
 
 
@@ -941,9 +1031,10 @@ class PortalHandler(BaseHTTPRequestHandler):
                 return self._json(dict(error="خواندن اتصال OAuth یا وضعیت آزمون ممکن نشد."), 500)
         if route == "/api/status" and self.server.portal_state is not None:
             return self._json(self.server.portal_state.snapshot())
-        if route == "/api/operator-runs":
+        if route in ("/api/operator-runs", "/api/operator-probes"):
             try:
-                return self._json(self.server.operator_receipts.snapshot())
+                store = self.server.operator_probes if route.endswith("probes") else self.server.operator_receipts
+                return self._json(store.snapshot())
             except (OSError, ValueError, KeyError, TypeError):
                 return self._json(dict(error="پرتال نتوانست پروندهٔ رسیدها را بخواند."), 500)
         name = route.lstrip("/")
@@ -966,6 +1057,8 @@ class PortalHandler(BaseHTTPRequestHandler):
             return self._oauth_post(route)
         if route == "/api/refresh" and self.server.portal_state is not None:
             return self._json(dict(accepted=self.server.portal_state.request_refresh()), 202)
+        if route == "/api/operator-probes":
+            return self._operator_action(self.server.operator_probes.register)
         for suffix, action in (("", "register"), ("/check", "refresh"), ("/forget", "forget")):
             if route == "/api/operator-runs" + suffix:
                 return self._operator_action(getattr(self.server.operator_receipts, action))
@@ -994,7 +1087,9 @@ def main(argv=None):
         server = ThreadingHTTPServer(("127.0.0.1", args.port), PortalHandler)
         server.static_root = root
         server.portal_state = state
-        server.operator_receipts = OperatorReceipts(args.cache.parent / "operator_runs.json", ACCOUNTS)
+        server.operator_probes = OperatorProbes(args.cache.parent / "operator_probes.json", ACCOUNTS)
+        server.operator_receipts = OperatorReceipts(args.cache.parent / "operator_runs.json", ACCOUNTS,
+            cuda=lambda ref, version: cuda_artifact(ref, version, root / "operator-smoke.json"))
         if args.oauth_client_id:
             from tools.kaggle_oauth_smoke import OAuthSmoke
 

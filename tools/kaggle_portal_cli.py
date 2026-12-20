@@ -61,7 +61,27 @@ def _now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def isolated_environment(account, profile):
+def _check_cached_owner_token(token, account):
+    from kagglesdk import KaggleClient
+    from kagglesdk.security.types.oauth_service import IntrospectTokenRequest
+
+    with KaggleClient(api_token=token) as client:
+        session = client.http_client()._session
+        original_send = session.send
+
+        def send(*args, **kwargs):
+            kwargs.setdefault("timeout", (5, 10))
+            return original_send(*args, **kwargs)
+
+        session.send = send
+        request = IntrospectTokenRequest()
+        request.token = token
+        identity = client.security.oauth_client.introspect_token(request)
+        if not identity.active or not identity.username or identity.username.lower() != account.lower():
+            raise RuntimeError("Token identity does not match assigned account")
+
+
+def isolated_environment(account, profile, *, allow_default_legacy=True):
     """Return a private child environment. Never log or serialize this mapping."""
     if not isinstance(account, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", account):
         raise ValueError("Invalid account name")
@@ -81,12 +101,21 @@ def isolated_environment(account, profile):
         token = get_token(profile)
         if not token:
             raise RuntimeError("Assigned account keychain credential is unavailable")
+    legacy_path = directory / "kaggle.json"
+    cached_oauth = directory / "credentials.json"
+    uses_cached_owner_token = False
+    if not allow_default_legacy and not token and not legacy_path.exists() and cached_oauth.is_file():
+        cached = json.loads(cached_oauth.read_text(encoding="utf-8"))
+        token = cached.get("access_token")
+        if not isinstance(token, str) or not token.strip():
+            raise RuntimeError("Cached owner token is unavailable or expired")
+        token = token.strip()
+        uses_cached_owner_token = True
     credentials = {}
     if token:
         credentials["KAGGLE_API_TOKEN"] = token
     else:
-        legacy_path = directory / "kaggle.json"
-        if not legacy_path.exists() and profile == "personal":
+        if allow_default_legacy and not legacy_path.exists() and profile == "personal":
             legacy_path = Path.home() / ".kaggle" / "kaggle.json"
         legacy = json.loads(legacy_path.read_text(encoding="utf-8"))
         if str(legacy.get("username", "")).lower() != account.lower() or not legacy.get("key"):
@@ -99,8 +128,11 @@ def isolated_environment(account, profile):
     with lock:
         checked = _identity_times.get(cache_key)
         if checked is None or not 0 <= time.monotonic() - checked < _IDENTITY_TTL:
-            with account_client(dict(account=account, profile=profile), timeout=(5, 10)):
-                pass
+            if uses_cached_owner_token:
+                _check_cached_owner_token(token, account)
+            else:
+                with account_client(dict(account=account, profile=profile), timeout=(5, 10)):
+                    pass
             _identity_times[cache_key] = time.monotonic()
     environment = {key: value for key, value in os.environ.items() if not key.upper().startswith("KAGGLE_")}
     environment.update(credentials, KAGGLE_CONFIG_DIR=str(directory), PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
@@ -116,7 +148,7 @@ def _redact(value, environment):
     return safe_message(message, max_length=1500)
 
 
-def _invoke(command, account, profile, ref=None):
+def _invoke(command, account, profile, ref=None, *, allow_default_legacy=True):
     if command == "status":
         if not isinstance(ref, str) or not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", ref):
             raise ValueError("A bare owner/notebook reference is required")
@@ -127,7 +159,7 @@ def _invoke(command, account, profile, ref=None):
         arguments = ["quota", "--format", "json"]
     else:
         raise ValueError("Only portal status and quota reads are allowed")
-    environment = isolated_environment(account, profile)
+    environment = isolated_environment(account, profile, allow_default_legacy=allow_default_legacy)
     try:
         completed = subprocess.run(
             [sys.executable, "-B", "-c", _CLI_BOOTSTRAP, *arguments],
@@ -144,12 +176,33 @@ def _invoke(command, account, profile, ref=None):
     return _redact(completed.stdout, environment) if command == "status" else completed.stdout
 
 
-def read_status(job):
+def query_error(exc):
+    """Return only a fixed category suitable for sharing with the portal."""
+    code = getattr(getattr(exc, "response", None), "status_code", None)
+    detail = str(exc).lower()
+    if code == 401 or re.search(r"\b401\b|\bunauthenticated\b|token identity does not match|"
+                                r"credential (identity|username) does not match|owner token is unavailable or expired", detail):
+        return "authentication"
+    if code == 403 or re.search(r"\b403\b|permission .+ was denied|permission denied|\bforbidden\b", detail):
+        return "forbidden"
+    if code == 404 or re.search(r"\b404\b|not found", detail):
+        return "not_found"
+    if code == 429 or re.search(r"\b429\b|too many requests", detail):
+        return "rate_limited"
+    if isinstance(exc, (ValueError, KeyError, OSError, ImportError)) or any(
+        phrase in detail for phrase in ("credential is unavailable", "no module named", "timeout", "timed out")
+    ):
+        return "local"
+    return "cli"
+
+
+def read_status(job, *, allow_default_legacy=True):
     """Read a submitted ref's latest CLI status, never claim exact-version status."""
     result = dict(account=job.get("account"), profile=job.get("profile"), ref=job.get("kernel_slug"),
                   source="official_kaggle_cli", scope="latest_version_only", version=None)
     try:
-        output = _invoke("status", result["account"], result["profile"], result["ref"])
+        output = _invoke("status", result["account"], result["profile"], result["ref"],
+                         allow_default_legacy=allow_default_legacy)
         match = re.search(r'has status "(?:[A-Za-z_]+\.)?([A-Za-z_]+)"', output)
         if match is None:
             raise ValueError("Official CLI status format is unavailable")
@@ -158,16 +211,16 @@ def read_status(job):
             raise ValueError("Official CLI returned an unrecognized notebook status")
         result.update(status="available", latest_status=status, message=output.strip())
     except Exception as exc:
-        result.update(status="unavailable", latest_status=None, error=safe_message(exc))
+        result.update(status="unavailable", latest_status=None, error=safe_message(exc), error_kind=query_error(exc))
     return dict(result, checked_at=_now())
 
 
-def read_quota(account, profile):
+def read_quota(account, profile, *, allow_default_legacy=True):
     """Read account-wide GPU allowance. CLI hours are rounded to 0.01 h."""
     result = dict(account=account, profile=profile, source="official_kaggle_cli_account_quota",
                   precision_hours=0.01)
     try:
-        output = _invoke("quota", account, profile).strip()
+        output = _invoke("quota", account, profile, allow_default_legacy=allow_default_legacy).strip()
         warnings = []
         while output.startswith("Warning:"):
             warning, separator, output = output.partition("\n")
@@ -194,5 +247,5 @@ def read_quota(account, profile):
                       cli_warnings=warnings)
     except Exception as exc:
         result.update(status="unavailable", total_hours=None, used_hours=None, remaining_hours=None,
-                      error=safe_message(exc))
+                      error=safe_message(exc), error_kind=query_error(exc))
     return dict(result, checked_at=_now())
