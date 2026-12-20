@@ -19,13 +19,16 @@ import csv
 import json
 import shutil
 import sys
+import os
 import zipfile
 
-HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
+SOURCE_ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(os.environ.get("MADM_ROOT", SOURCE_ROOT)).resolve()
+HERE = ROOT / "work" / Path(__file__).resolve().parent.name
 OUT=ROOT/'output/unit_wang_4class_R10_20261122_01'
 DATA=OUT/'yasharrs_v1/extracted';QA=HERE/'qa_final'
-REPO=ROOT.parent/'Multi Alternative Decision-Making/Multichoice_goal38_restart'
-sys.path.insert(0,str(REPO))
+REPO = Path(os.environ.get("MADM_POLICY_ROOT", ROOT.parent / "Multi Alternative Decision-Making/Multichoice_goal38_restart")).resolve()
+sys.path.insert(0, str(SOURCE_ROOT))
 from behavioral.research.active_filtered_fit_policy import load_current_policy,assess_verified_task
 
 

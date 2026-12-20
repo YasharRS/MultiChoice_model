@@ -85,6 +85,11 @@ def _locked_files(folder, pins, required):
             raise ValueError('Locked file hash mismatch: ' + name)
 
 
+def validate_circuit(p, spec):
+    if p['native_parameters'] != spec['baseline_parameters'] or p['mu0'] != spec['baseline_mu0']:
+        raise ValueError('Circuit parameters or mu0 differ from the frozen selected four-class model')
+
+
 def validate_protocol(source, reference, protocol_path, code_dir=None):
     """Validate every frozen scientific dependency before constructing Brian."""
     source = Path(source); reference = Path(reference)
@@ -108,8 +113,7 @@ def validate_protocol(source, reference, protocol_path, code_dir=None):
     _locked_files(Path(code_dir or Path(__file__).parent), lock['code_sha256'], CODE_FILES)
     spec = read(reference / 'evaluation_parameters.json')['4class']
     mapping = read(reference / 'frozen_confidence_maps.json')['4class']
-    if p['native_parameters'] != spec['baseline_parameters'] or p['mu0'] != spec['baseline_mu0']:
-        raise ValueError('Circuit parameters or mu0 differ from the frozen selected four-class model')
+    validate_circuit(p, spec)
     if mapping != p['confidence_mapping'] or any(mapping.get(k) != v for k, v in SIGMOID.items()):
         raise ValueError('The fixed confidence sigmoid changed')
     if spec['fixed_DT_offset_s'] != DT_OFFSET:

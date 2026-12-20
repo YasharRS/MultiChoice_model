@@ -2,6 +2,13 @@
 from pathlib import Path
 import json
 import numpy as np
+import sys
+
+# Use the matching portable helpers when the frozen payload is unavailable.
+_public = Path(__file__).resolve().parents[3] / "publication" / "r10"
+for _path in (_public / "3class", _public / "runtime"):
+    if _path.is_dir():
+        sys.path.append(str(_path))
 from validation_analysis import read, reference, ordered_counts, evaluate, HORIZON_TICKS, CONFIG_KEYS
 from native_session import file_sha, write_json
 from evaluation_helpers import safe

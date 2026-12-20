@@ -22,8 +22,9 @@ def test_collector_repairs_change_only_an_import_alias():
     assert verify_source()['all_identity_hash_size_scope_checks_preserved']
 
 
-def test_failed_cli_is_preserved_and_active_reviewer_body_is_identical():
+def test_original_and_repaired_cli_both_parse_with_identical_review_functions():
     old=(ROOT/'tools/review_native_source0_choices.py').read_text()
     fixed=(ROOT/'tools/review_native_source0_choices_repair01.py').read_text()
     assert functions(old[:old.index("if __name__=='__main__':")])==functions(fixed)
+    ast.parse(old)
     ast.parse(fixed)

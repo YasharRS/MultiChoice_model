@@ -16,6 +16,7 @@ from pathlib import Path, PurePosixPath
 import re
 import sys
 import tempfile
+import time
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -194,8 +195,44 @@ def safe_output_path(root, name):
 
 def registered_profiles():
     base = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming")) if sys.platform == "win32" else Path.home() / ".config"
-    config = json.loads((base / "kagitch" / "accounts.json").read_text(encoding="utf-8"))
-    return {item["name"]: item for item in config["accounts"].values()}
+    path = base / "kagitch" / "accounts.json"
+    # Kagitch versions that rewrite metadata in place can expose a brief empty
+    # or partial file. Retry the read, never substitute an unverified account list.
+    for attempt in range(5):
+        try:
+            content = path.read_text(encoding="utf-8-sig")
+            if not content.strip():
+                raise ValueError("is empty")
+            try:
+                config = json.loads(content)
+            except json.JSONDecodeError:
+                raise ValueError("contains invalid JSON") from None
+            if not isinstance(config, dict) or not isinstance(config.get("accounts"), dict):
+                raise ValueError("must contain an accounts object")
+            profiles, names = {}, set()
+            for item in config["accounts"].values():
+                if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not item["name"].strip():
+                    raise ValueError("contains an account without a nonempty name")
+                name = item["name"]
+                if name.lower() in names:
+                    raise ValueError("contains duplicate account names")
+                names.add(name.lower())
+                profiles[name] = item
+            return profiles
+        except FileNotFoundError:
+            reason = "was not found"
+        except OSError as exc:
+            reason = f"could not be read ({type(exc).__name__})"
+        except UnicodeError:
+            reason = "is not valid UTF-8"
+        except ValueError as exc:
+            reason = str(exc)
+        if attempt < 4:
+            time.sleep(.05)
+    raise ValueError(
+        f"Kagitch account registry {reason}: {path}. "
+        "Restore accounts.json from a valid backup or re-register the accounts with Kagitch."
+    ) from None
 
 
 @contextmanager

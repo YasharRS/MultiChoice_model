@@ -25,6 +25,7 @@ from tools.kaggle_parallel_vision import registered_profiles, safe_message
 ROOT = Path(__file__).resolve().parents[1]
 RECENT_PER_ACCOUNT = 3
 POLL_STEP = 0.5
+PROFILE_REFRESH = 5.0
 INITIAL_WAIT = 60.0
 STATUS_COLORS = {
     "RUNNING": "bold bright_green",
@@ -95,9 +96,21 @@ def page_slice(items, page, size):
     return items[page * size:(page + 1) * size], page, count
 
 
+def load_assignments():
+    profiles = registered_profiles()
+    assignments = account_profiles(profiles)
+    for profile in profiles:
+        if profile not in assignments.values():
+            assignments[profile] = profile
+    return assignments
+
+
 class Dashboard:
-    def __init__(self, assignments, root=ROOT):
-        self.assignments = assignments
+    def __init__(self, assignments=None, root=ROOT):
+        self.follow_profiles = assignments is None
+        self.assignments = load_assignments() if self.follow_profiles else dict(assignments)
+        self.profile_error = ""
+        self.profiles_due = time.monotonic() + PROFILE_REFRESH
         self.root = root
         self.source = OfficialSources()
         self.manifest_jobs = {}
@@ -109,6 +122,29 @@ class Dashboard:
 
     def update(self):
         tick = time.monotonic()
+        if self.follow_profiles and tick >= self.profiles_due:
+            self.profiles_due = tick + PROFILE_REFRESH
+            try:
+                assignments = load_assignments()
+                if assignments != self.assignments:
+                    self.assignments = assignments
+                    self.manifests_due = 0.0
+                    for jobs in (self.manifest_jobs, self.tracked):
+                        for ref, job in list(jobs.items()):
+                            if assignments.get(job["account"]) != job["profile"]:
+                                del jobs[ref]
+                    self.recently_finished = {
+                        ref: expires for ref, expires in self.recently_finished.items()
+                        if ref.split("/", 1)[0] in assignments
+                    }
+                    for kind, values in self.last_good.items():
+                        for key in list(values):
+                            owner = key.split("/", 1)[0] if kind == "status" else key
+                            if owner not in assignments:
+                                del values[key]
+                self.profile_error = ""
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                self.profile_error = safe_message(type(exc).__name__)
         if tick >= self.manifests_due:
             self.manifests_due = tick + 60
             try:
@@ -127,6 +163,11 @@ class Dashboard:
         jobs = {**self.manifest_jobs, **self.tracked}
         snapshot = self.source.snapshot(self.assignments, jobs.values())
         for kind, last_good in self.last_good.items():
+            # A removed account may still have a completed read in the source cache.
+            snapshot[kind] = {
+                key: value for key, value in snapshot[kind].items()
+                if (key.split("/", 1)[0] if kind == "status" else key) in self.assignments
+            }
             last_good.update(
                 (key, value) for key, value in snapshot[kind].items()
                 if value.get("status") == "available"
@@ -225,6 +266,8 @@ class Dashboard:
         )
 
         notices = []
+        if self.profile_error:
+            notices.append(alert_text(f"Account list: {self.profile_error} · Keeping the last readable list; retrying automatically", width))
         if problems:
             first = problems[0]
             other = f" (+{len(problems) - 1} more)" if len(problems) > 1 else ""
@@ -268,7 +311,7 @@ class Dashboard:
             body = run_table("Live activity" if view == 0 else "Recent runs", visible,
                              empty if view == 0 else "No notebook status to display")
         shortcuts = f"Page {current + 1}/{pages}  ·  Tab next / P previous  ·  Q quit" if pages > 1 else "Q or Ctrl+C quit"
-        source = f"Kaggle CLI · Status 30s · {RECENT_PER_ACCOUNT} recent per account + project runs"
+        source = f"Auto update · {len(self.assignments)} accounts · Accounts 5s / Status 30s / GPU quota 120s"
         return Group(header, navigation, *notices, body,
                      Text(source, style="dim", no_wrap=True, overflow="ellipsis"),
                      Text(shortcuts, style="dim", no_wrap=True, overflow="ellipsis"))
@@ -367,6 +410,7 @@ def plain_view(dashboard, console, once):
                 tuple(sorted((row.ref, row.status, row.detail, row.last_run) for row in rows)),
                 dashboard.account_rows(state),
                 dashboard.manifest_error,
+                dashboard.profile_error,
             )
             if content != previous:
                 console.print(dashboard.render(state, width=console.width))
@@ -382,18 +426,14 @@ def main(argv=None):
     args = parser.parse_args(argv)
     console = dashboard_console(args.plain)
     try:
-        profiles = registered_profiles()
-        assignments = account_profiles(profiles)
-        for profile in profiles:
-            if profile not in assignments.values():
-                assignments[profile] = profile
-        if not assignments:
+        dashboard = Dashboard()
+        if not dashboard.assignments:
+            dashboard.source.close()
             raise ValueError("No Kagitch compute profiles are registered")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         console.print(Text("Kagitch profile read error: " + safe_message(exc), style="red"))
         return 1
 
-    dashboard = Dashboard(assignments)
     try:
         if args.once or args.plain:
             plain_view(dashboard, console, args.once)

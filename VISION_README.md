@@ -1,3 +1,5 @@
+> Historical runner. For the learned thresholds and GPU outputs used in the manuscript, start with [the R10 workflow](publication/r10/README.md).
+
 # Frozen vision for three and four alternatives
 
 This package refactors the supplied executed v31 notebook. It does not train an

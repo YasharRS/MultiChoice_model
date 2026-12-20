@@ -1,0 +1,36 @@
+{
+  "job": "snn-3c-k8teach",
+  "tasks": [
+    "3class"
+  ],
+  "profiles": [
+    "gray_background"
+  ],
+  "role": "rstdp",
+  "family": "rstdp",
+  "expected_checkpoint_sha256": {
+    "3class": "464435a46972290e7a4692b1c23d99f43355c738846de4192ea80ddcdd5eb19e"
+  },
+  "gpu_required": true,
+  "wall_seconds": 3600,
+  "save_reserve_seconds": 300,
+  "operation": "train",
+  "snn_training": true,
+  "seed": 0,
+  "preprocessing": "gray_background",
+  "max_epochs": 12,
+  "learning_rate": 0.0004,
+  "plasticity_variant": "multiwinner_class_modulated",
+  "threshold_sum_fraction": 0.5,
+  "kwta": 8,
+  "inhibition_radius": 1,
+  "use_stabilizer": false,
+  "teaching_signal_scope": "per_winner_class_specific",
+  "parent_training_source_sha256": "3479016ce501bb66b22175eabfa57865da5c4051087bee78bea69e990cd41eb5",
+  "model_entrypoint": "vision.multiwinner_training.run",
+  "training_initial_model_settings": {
+    "conv1_t": 5.0,
+    "conv2_t": 5.0,
+    "conv3_t": 10.0
+  }
+}

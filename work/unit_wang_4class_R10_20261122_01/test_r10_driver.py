@@ -5,26 +5,35 @@ import copy
 import json
 from pathlib import Path
 import sys
+import os
 
 import numpy as np
 import pytest
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-sys.path.insert(0, str(HERE / 'payload' / 'code'))
-sys.path.insert(0, str(ROOT / 'work/unit_local_joint_refit_20261121_01/code'))
+REPOSITORY = HERE.parents[1]
+ROOT = Path(os.environ.get("MADM_ROOT", REPOSITORY)).resolve()
+PUBLIC = REPOSITORY / "publication" / "r10"
+PAYLOAD = ROOT / "work" / HERE.name / "payload"
+private = pytest.mark.skipif(
+    "MADM_ROOT" not in os.environ,
+    reason="Requires MADM_ROOT with the original run payload and replay fixtures",
+)
+sys.path.insert(0, str(PUBLIC / "runtime"))
+sys.path.insert(0, str(REPOSITORY / "work/unit_local_joint_refit_20261121_01/code"))
 sys.path.insert(0, str(HERE))
 import r10_driver as driver
 import campaign_analysis as analysis
 
 
 def protocol():
-    return driver.read(HERE / 'payload' / 'protocol.json')
+    return driver.read(PUBLIC / '4class' / 'protocol.json')
 
 
+@private
 def test_actual_packaged_protocol_locks_exact_reader_and_model():
-    p = driver.validate_protocol(HERE / 'payload/native_source', HERE / 'payload/reference',
-                                 HERE / 'payload/protocol.json', HERE / 'payload/code')
+    p = driver.validate_protocol(PAYLOAD / 'native_source', PAYLOAD / 'reference',
+                                 PAYLOAD / 'protocol.json', PAYLOAD / 'code')
     assert p['readout'] == driver.READOUT
     assert p['mu0'] == 4 and p['native_parameters']['w_plus'] == 1.63869958082214
     assert p['repeat_ids'] == list(range(10)) and p['seed_base'] == 40000000
@@ -36,14 +45,19 @@ def test_preflight_rejects_reader_R3_subset_or_old_seed(tmp_path, field, value):
     p = protocol(); p[field] = value
     path = tmp_path / 'mutated.json'; driver.write(path, p)
     with pytest.raises(ValueError, match='prelocked'):
-        driver.validate_protocol(HERE / 'payload/native_source', HERE / 'payload/reference', path, HERE / 'payload/code')
+        driver.validate_protocol(PAYLOAD / 'native_source', PAYLOAD / 'reference', path, PAYLOAD / 'code')
 
 
 def test_preflight_rejects_changed_native_parameters(tmp_path):
     p = protocol(); p['native_parameters']['w_plus'] += .01
     path = tmp_path / 'mutated.json'; driver.write(path, p)
+    spec = driver.read(PUBLIC / 'reference' / 'evaluation_parameters.json')['4class']
+    driver.validate_circuit(protocol(), spec)
     with pytest.raises(ValueError, match='Circuit parameters'):
-        driver.validate_protocol(HERE / 'payload/native_source', HERE / 'payload/reference', path, HERE / 'payload/code')
+        driver.validate_circuit(driver.read(path), spec)
+    if 'MADM_ROOT' in os.environ:
+        with pytest.raises(ValueError, match='Circuit parameters'):
+            driver.validate_protocol(PAYLOAD / 'native_source', PAYLOAD / 'reference', path, PAYLOAD / 'code')
 
 
 @pytest.fixture
@@ -131,6 +145,7 @@ def test_fresh_seed_namespace_has_sixty_distinct_actual_seeds():
     assert not set(seeds) & old_seeds
 
 
+@private
 def test_streaming_replays_existing_actual_R3_without_changing_pooled_metrics(tmp_path, monkeypatch):
     """Existing measured R3 is a replay fixture, never a new R10 confirmation."""
     rawroot = ROOT / 'output/unit_wang_bo3_r3_20261121_01/yasharrs_api_v1/extracted/r3_4class/native'
@@ -139,7 +154,7 @@ def test_streaming_replays_existing_actual_R3_without_changing_pooled_metrics(tm
     dataset = paths[0].parent
     monkeypatch.setattr(driver, 'REPEATS', [0, 1, 2])
     p = protocol()
-    result = driver.evaluate_streaming(dataset, HERE / 'payload/reference', tmp_path / 'engineering_R3_replay', p)
+    result = driver.evaluate_streaming(dataset, PAYLOAD / 'reference', tmp_path / 'engineering_R3_replay', p)
     baseline = driver.read(ROOT / 'output/unit_local_joint_refit_20261121_01/4class/joint/summary.json')
     for key in ('accuracy_MAE_pp', 'DT_MAE_ms', 'confidence_MAE_points', 'J_joint', 'worst_normalized_cell',
                 'response_fraction', 'confidence_C1_coverage'):

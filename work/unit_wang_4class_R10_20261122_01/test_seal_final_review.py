@@ -13,6 +13,8 @@ spec.loader.exec_module(seal)
 
 @pytest.fixture(scope="module")
 def actual():
+    if "MADM_ROOT" not in seal.os.environ:
+        pytest.skip("Requires MADM_ROOT with the original independent audit")
     return seal.prepare_review()
 
 
@@ -97,7 +99,7 @@ def test_required_coverage(case):
         seal.assess_review(**case)
 
 
-def test_non_strong_report_is_consistent():
+def test_non_strong_report_is_consistent(actual):
     read = seal.read
     def simulated(path):
         doc = read(path)
@@ -114,7 +116,7 @@ def test_non_strong_report_is_consistent():
     assert "احراز نشد" in seal.persian_summary(result)
 
 
-def test_no_invented_visual_inspection():
+def test_no_invented_visual_inspection(actual):
     read = seal.read
     def incomplete(path):
         doc = read(path)

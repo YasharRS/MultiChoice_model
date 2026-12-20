@@ -29,6 +29,8 @@ These counts concern visual inputs. The recurrent circuit retained 360 selective
 
 ## Evidence
 
+Run the [portable selection check](../../publication/r10/selection/verify.py) to reproduce the accepted trajectory from the GPU release.
+
 The [CSV](conv3_group_sizes.csv) contains aggregate counts only. Step 0 is the initialized state. Steps 1–132 are accepted changes from the recorded search. No new simulation or fitting was performed.
 
 Local research records under `work/threeclass_temporal_unit_reselection_20261122_01/`, with SHA-256 digests

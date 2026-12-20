@@ -1,7 +1,32 @@
-# Multichoice model
+# Multi-choice decision making and confidence
 
-[Updated R10 code, tests, ROC verification and aggregate results](research/r10_review/README.md) · [Article and supplement](https://github.com/YasharRS/multi-alternative-model-manuscript)
+[Paper model](publication/r10/README.md) · [Behavioral task](https://github.com/YasharRS/MultiChoice_task) · [Selection losses](research/r10_review/conv3_selection_losses.md) · [GPU downloads](https://github.com/YasharRS/MultiChoice_model/releases/tag/r10-gpu-20261220)
 
+## Reproduce the ten-repeat analysis
+
+Start at the repository root with Python 3.12 and the [replay dependencies](publication/r10/requirements-replay.txt). The first command checks source and aggregate file hashes. The second downloads and verifies the original GPU evidence. The last two check sensory inputs, read out all ten repeats and verify the selected visual groups. Choose new folders outside the repository for assets and results.
+
+```sh
+python publication/r10/replay.py
+python research/r10_review/fetch_release.py ../r10-assets
+python publication/r10/replay.py --assets ../r10-assets --out ../r10-results
+python publication/r10/selection/verify.py --assets ../r10-assets
+```
+
+| Task | Images | Paths | Conv3 memberships | Distinct units | Decision neurons | Selective group |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Three choices | 540 | 5,400 | 142 | 141 | 3,000 | 360 |
+| Four choices | 720 | 7,200 | 798 | 770 | 4,000 | 480 |
+
+The archived GPU events define the reference. The paper model uses thresholds of 5 for Conv1 and Conv2 and saved channel thresholds for Conv3. The earlier `python -m vision` workflow uses scalar thresholds, and the generic `decision/` defaults describe a 2,000-neuron circuit. Use [the R10 entry points](publication/r10/README.md) for the paper.
+
+These are fitted-data comparisons. Repeating simulations measures stability on those images and cohorts. Three-choice repeat 10 retained 395 of 418 defined cases against a minimum of 398 under a documented exception. [Review the results](research/r10_review/README.md), [inspect the frozen registration](https://github.com/YasharRS/MultiChoice_model/tree/c207243796121c2ee760324b3dde952b1f9d9fbc) or [open the manuscript with authorized access](https://github.com/YasharRS/multi-alternative-model-manuscript).
+
+See [verification, data access and trained parameter recovery](research/r10_review/REPRODUCIBILITY.md). The task includes separate reference and improved implementations. The exact historical acquisition commit is unknown.
+
+## Archived research tools
+
+See also the [historical pilot sources](research/historical_k3/README.md). The following material records earlier development work, including pilots, notebook runners and optional monitoring tools. Dated research goals and their status fields apply to their original stages. The versioned R10 evidence above governs the manuscript.
 
 This repository contains the independent vision runner and the historical
 combined notebook. Both original projects are preserved in Git history.
@@ -35,7 +60,7 @@ The modular implementation now also includes:
   leakage prevention, and execution safeguards.
 
 This is an in-progress research snapshot. Completed GPU executions and passing
-software checks do not establish a satisfactory fit to human behavior. The latest
+software checks do not establish a satisfactory fit to human behavior. The historical
 pilot screened frozen models; the iterative fitting and training comparison is
 being developed separately. Existing reference weights and notebook versions are
 preserved rather than overwritten.

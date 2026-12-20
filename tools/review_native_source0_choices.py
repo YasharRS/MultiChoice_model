@@ -76,4 +76,4 @@ def review(report,output):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--report',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();r=review(a.report,a.output);print(json.dumps(dict(status=r['status'],eligible=r['candidates_passing_choiceguards']))))
+    a=p.parse_args();r=review(a.report,a.output);print(json.dumps(dict(status=r['status'],eligible=r['candidates_passing_choiceguards'])))

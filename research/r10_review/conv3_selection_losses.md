@@ -64,7 +64,7 @@ The selected groups gave $L_3=1.295291$, including 0.034630 from the horse term.
 
 ## Implementation records
 
-The following paths identify the local research records used to verify this note. The published summary contains aggregate results only.
+The following paths identify the local research records used to verify this note. The [portable selection check](../../publication/r10/selection/verify.py) verifies the archived memberships and scores using the released event arrays.
 
 - Three choices — `work/threeclass_temporal_unit_reselection_20261122_01/`, files `temporal_optimizer.py`, `run_early_accessibility.py` and `searches/early_access_sparse_band4/search.json`.
 - Four choices — `work/causal_unit_psychometric_20261121_side01/`, files `unit_optimizer.py`, `unit_optimizer_v2.py` and `registration_v2.json`. The six starts are recorded in `output/causal_unit_psychometric_20261121_side01/report.json`.
