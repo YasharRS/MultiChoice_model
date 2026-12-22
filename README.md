@@ -1,6 +1,6 @@
 # Multi-choice decision making and confidence
 
-[Paper model](publication/r10/README.md) · [Behavioral task](https://github.com/YasharRS/MultiChoice_task) · [Selection losses](research/r10_review/conv3_selection_losses.md) · [GPU downloads](https://github.com/YasharRS/MultiChoice_model/releases/tag/r10-gpu-20261220)
+[Paper model](publication/r10/README.md) · [Selection losses](research/r10_review/conv3_selection_losses.md) · [GPU downloads](https://github.com/YasharRS/MultiChoice_model/releases/tag/r10-gpu-20261220)
 
 ## Reproduce the ten-repeat analysis
 
@@ -22,7 +22,7 @@ The archived GPU events define the reference. The paper model uses thresholds of
 
 These are fitted-data comparisons. Repeating simulations measures stability on those images and cohorts. Three-choice repeat 10 retained 395 of 418 defined cases against a minimum of 398 under a documented exception. [Review the results](research/r10_review/README.md), [inspect the frozen registration](https://github.com/YasharRS/MultiChoice_model/tree/c207243796121c2ee760324b3dde952b1f9d9fbc) or [open the manuscript with authorized access](https://github.com/YasharRS/multi-alternative-model-manuscript).
 
-See [verification, data access and trained parameter recovery](research/r10_review/REPRODUCIBILITY.md). The task includes separate reference and improved implementations. The exact historical acquisition commit is unknown.
+See [verification, data access and trained parameter recovery](research/r10_review/REPRODUCIBILITY.md). The exact version of the behavioral task used during data collection is unknown.
 
 ## Archived research tools
 
