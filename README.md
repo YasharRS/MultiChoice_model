@@ -24,6 +24,10 @@ These are fitted-data comparisons. Repeating simulations measures stability on t
 
 See [verification, data access and trained parameter recovery](research/r10_review/REPRODUCIBILITY.md). The exact version of the behavioral task used during data collection is unknown.
 
+## Compare Wang with a simple accumulator
+
+The [Appendix H guide](publication/wang_simple/README.md) covers the three- and four-choice comparison, Table S5 and Figure S21. Use the same GPU downloads as above. The comparison reads the frozen Wang results and generates independent sensory spikes for the accumulator. The public commands work with aggregate human targets. The guide identifies which statistics require authorized participant records.
+
 ## Archived research tools
 
 See also the [historical pilot sources](research/historical_k3/README.md). The following material records earlier development work, including pilots, notebook runners and optional monitoring tools. Dated research goals and their status fields apply to their original stages. The versioned R10 evidence above governs the manuscript.
