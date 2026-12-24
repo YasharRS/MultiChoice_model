@@ -78,6 +78,6 @@ Open a record below to see its findings, figures, tables and code. For offline s
 
 ## Evidence coverage
 
-438 verified snapshots, including 106 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
+439 verified snapshots, including 106 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
 
 The records describe fitted-data evidence. Repeated simulations measure stability on the fitted images and cohorts. See [A02](08_sources/A02_manuscript/analysis.md) for limits on interpretation.

@@ -17,6 +17,10 @@ The eight paired human contrasts share a Holm correction. At 92% versus 68% repl
 - [Changes between the endpoints](files/endpoints.csv) show that three-choice slowing fell short by 125.64 ms (pointwise 95% interval 44.78 to 217.02) and the confidence decline fell short by 18.31 points (10.05 to 26.23). Four other intervals included zero. Report all six changes.
 - [Response distributions](../A40_fit/files/coverage_summary.csv) include all named alternatives and an unresolved outcome. Average total variation was 10.44 and 9.83 percentage points. Its pointwise bounds resample people and repeats with fixed images. This distance is necessarily at least the absolute accuracy gap. Its magnitude alone is not a significance test.
 
+### Secondary confidence comparisons
+
+[Direct confidence tests](confidence.md) use a new, separate family of 35 two-sided Welch tests comparing participant and simulation repeat means. The [condition table for confidence](files/confidence_tests.csv) includes coverage, effect estimates, pointwise intervals, Bonferroni simultaneous intervals and Holm-adjusted p values. One comparison remained below .05. The accuracy and departure tests and all 40 group tests are unchanged.
+
 ## Wang and the simple accumulator
 
 [Participant tests](../../04_statistics/A44_strengths/methods.md) hold stimuli and predictions fixed. The paired Brier tests and model-by-replacement interactions share a four-test Holm correction. Both interactions passed (adjusted p < .001). A separate Holm family covers ten follow-ups. Interpreting a level required both the interaction and the corresponding follow-up to pass. Lower loss favored Wang at all five three-choice levels and at 86% and 92% in four choices.

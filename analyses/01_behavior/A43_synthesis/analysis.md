@@ -14,12 +14,17 @@ Behavioral changes agreed in direction at all 24 task-level steps and 79 of 84 c
 
 Early target advantage weakened in both circuits. Agreement was weaker on individual images than across conditions. Model response times were much less variable and the separation of confidence on correct and wrong decisions was smaller.
 
+An additional exploratory confidence comparison identified one difference after Holm correction across all 35 cells. At 92% replacement for dog images in three choices, Wang exceeded human confidence by 20.16 points (adjusted p = .0192). These tests use equally weighted participant and repeat means.
+
 ## Limits
 
 The seven records share the same fitted tasks. The original three-choice run missed its confidence coverage requirement. The four-choice run met its protocol. The new direction comparison is descriptive. Pointwise resampling, offline rule changes and evidence at the observed decision cannot establish independent prediction, equivalence or causation in people.
 
 ## Evidence
 
+- [Direct confidence comparisons and limits](<confidence.md>)
+- [All 35 confidence differences and intervals](<files/confidence_tests.csv>)
+- [Welch tests and Holm correction](<confidence.py>)
 - [Statistical evidence for the R10 behavioral fits](<statistical_evidence.md>)
 - [All 35 conditions, crossed intervals and local Welch tests](<files/fit_conditions.csv>)
 - [Group tests with effect sizes and adjustments](<files/fit_tests.csv>)
