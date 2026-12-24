@@ -63,3 +63,5 @@ All 1,023 nonempty repeat subsets per task stayed within both primary numerical 
 **For the paper**, lead with the human degradation effect, show where early target evidence weakens, then use the departure floor and distribution widths to explain what a close mean fit can hide. Keep the error histories and prediction probes exploratory. The data support a description of these fitted circuits. Human neural causation, the necessity of recurrence and generalization to new stimuli remain open.
 
 [Read the proposed text](paper.md) · [Check each claim against its source](claims.md) · [Return to the catalog](../../README.md)
+
+[Next analysis · Where did Wang improve on a simple accumulator?](../../04_statistics/A44_strengths/README.md)
