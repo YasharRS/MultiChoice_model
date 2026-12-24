@@ -110,3 +110,5 @@ See also the [A41 analysis of predictive contributions](../../05_neural/A41_orig
 Report the repeat ranges alongside sensitivity to stimulus composition. The clearest timing mismatch is the three-choice deficit in slowing. Distinguish changes in response time on shared paths from changes in response coverage. Treat the error histories as descriptions of evidence available under the original timing convention.
 
 The archived paths allow reader changes and visual calculations on fixed observations. They cannot determine how the circuit would respond to changes in recurrent weights, conductances, membrane time constants or sensory noise. Testing those parameters would require new matched simulations. No new neural simulation, training, parameter selection or fitting was performed.
+
+[Next analysis · What do the seven stages support?](../../01_behavior/A43_synthesis/README.md)
