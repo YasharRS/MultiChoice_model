@@ -80,3 +80,5 @@ Plots A–D show means in ten groups. E–F show the unbinned within-condition c
 The strongest evidence for a timing account comes from comparing the same input at different boundaries. The transformation preserved the leader of cumulative counts in active bins, yet the early integrated leader and the eventual choice often differed. The error analysis suggests that the sensory input tracked the model's own image-specific choices more closely than those of people. Human choices also influenced [visual pool selection](../../06_audits/A26_selection/vision.md), and three-choice image assignment remains partly uncertain. These comparisons do not establish a human neural mechanism or show that recurrence independently improves the fit.
 
 [Methods, file definitions and reproduction](methods.md) · [All CSV tables, vector figures and source code](analysis.md)
+
+[Next analysis · How Wang populations compete and reach a decision](../A39_wang/README.md)

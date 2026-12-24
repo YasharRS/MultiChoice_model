@@ -14,6 +14,7 @@ In both tasks, early movement toward the correct response weakened as more foreg
 
 ## Evidence
 
+- [A39 — From individual pool rates to decision formation](<../A39_wang/README.md>)
 - [Decision dynamics R10](<files/Decision_dynamics_R10.pdf>)
 - [Decision space](<files/decision_space.csv>)
 - [Streamline field](<files/streamline_field.csv>)
