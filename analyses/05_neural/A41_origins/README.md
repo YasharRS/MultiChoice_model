@@ -112,3 +112,5 @@ Scores on errors contributed +4.03 and +2.88 points to confidence gaps of +4.00 
 The evidence supports two descriptive findings. The selected visual signal and the accumulated drive often support the same wrong option at decision, particularly in three choices. In four choices, the timing of input relative to the decision makes the latest count a poor substitute for the evidence already delivered. Agreement on mean accuracy can coexist with overly concentrated choices on individual images.
 
 Task differences include stimuli, selected pools and reader parameters. These data cannot separate their causal contributions. A controlled test would vary the timing of delivery while holding total evidence fixed, or change the reader on the same recorded trajectories. This analysis uses the original decisions throughout. [Methods and limitations](methods.md) give timing conventions, sample restrictions and verification steps.
+
+[Next analysis · How stable are the R10 results?](../../04_statistics/A42_stability/README.md)

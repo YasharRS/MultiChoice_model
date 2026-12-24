@@ -4,11 +4,11 @@
 
 How well does the model reproduce human choices, departure times and confidence as images degrade? Each record links the question and interpretation to its evidence.
 
-**45 records** · 33 reported · 0 awaiting interpretation · 0 active · 3 proposed · 9 reference or historical
+**46 records** · 34 reported · 0 awaiting interpretation · 0 active · 3 proposed · 9 reference or historical
 
 Open a record below to see its findings, figures, tables and code. For offline search and filtering, open `index.html` in a browser after downloading the repository.
 
-## Reported (33)
+## Reported (34)
 
 | ID | Record | Topic | Context |
 |---|---|---|---|
@@ -29,6 +29,7 @@ Open a record below to see its findings, figures, tables and code. For offline s
 | A16 | [Sensitivity to confidence eligibility and display timing](03_confidence/A16_sensitivity/analysis.md) | Confidence | Appendices G.1 and G.5 |
 | A13 | [Paired human tests and mixed models](04_statistics/A13_tests/analysis.md) | Statistics | Appendix G.4 |
 | A22 | [Repeated-measures analysis of variance](04_statistics/A22_anova/analysis.md) | Statistics | Supplementary statistics |
+| A42 | [Stability of the R10 fit across samples, visual inputs and decision rules](04_statistics/A42_stability/analysis.md) | Statistics | R10 sensitivity across 35 conditions and 105 behavioral comparisons |
 | A14 | [Conv3 learning and population selection](05_neural/A14_conv3/analysis.md) | Vision and circuit | Appendix B |
 | A15 | [Rival input, population competition and readout](05_neural/A15_rivals/analysis.md) | Vision and circuit | Appendix G.3 |
 | A17 | [Wang versus a simple accumulator](05_neural/A17_accumulator/analysis.md) | Vision and circuit | Appendix H and Table S5 |
@@ -75,6 +76,6 @@ Open a record below to see its findings, figures, tables and code. For offline s
 
 ## Evidence coverage
 
-345 verified snapshots, including 82 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
+388 verified snapshots, including 93 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
 
 The records describe fitted-data evidence. Repeated simulations measure stability on the fitted images and cohorts. See [A02](08_sources/A02_manuscript/analysis.md) for limits on interpretation.
