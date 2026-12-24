@@ -4,23 +4,11 @@
 
 How well does the model reproduce human choices, departure times and confidence as images degrade? Each record links the question and interpretation to its evidence.
 
-**40 records** · 26 reported · 1 awaiting interpretation · 1 active · 3 proposed · 9 reference or historical
+**41 records** · 29 reported · 0 awaiting interpretation · 0 active · 3 proposed · 9 reference or historical
 
 Open a record below to see its findings, figures, tables and code. For offline search and filtering, open `index.html` in a browser after downloading the repository.
 
-## Follow-up (1)
-
-| ID | Record | Topic | Context |
-|---|---|---|---|
-| N01 | [The cow accuracy gap at 80% replacement in Figure 4](01_behavior/N01_figure4_cow/analysis.md) | Behavior and choice | Follow-up to Figure 3 |
-
-## Review needed (1)
-
-| ID | Record | Topic | Context |
-|---|---|---|---|
-| A35 | [Conv3 activation and response onset](05_neural/A35_activation/analysis.md) | Vision and circuit | Supplementary vision |
-
-## Reported (26)
+## Reported (29)
 
 | ID | Record | Topic | Context |
 |---|---|---|---|
@@ -30,6 +18,7 @@ Open a record below to see its findings, figures, tables and code. For offline s
 | A07 | [Choice distributions and category errors](01_behavior/A07_choices/analysis.md) | Behavior and choice | Appendix E.1 |
 | A12 | [Image agreement with each participant](01_behavior/A12_lopo/analysis.md) | Behavior and choice | Figure S16 |
 | A36 | [Human behavior across 35 conditions](01_behavior/A36_human/analysis.md) | Behavior and choice | Human reference for R10, steps 1.1–1.5 |
+| N01 | [The cow accuracy gap at 80% replacement in Figure 4](01_behavior/N01_figure4_cow/analysis.md) | Behavior and choice | Figure 4 and early sensory evidence |
 | A08 | [Cursor departure times and conditional accuracy](02_timing/A08_departure/analysis.md) | Decision timing | Appendices G.2 and H |
 | A21 | [Decision timing, errors and unresolved paths](02_timing/A21_survival/analysis.md) | Decision timing | Supplementary inference |
 | A23 | [Readout rules and variable delays in three-choice decisions](02_timing/A23_readers/analysis.md) | Decision timing | Exploratory comparison |
@@ -45,6 +34,8 @@ Open a record below to see its findings, figures, tables and code. For offline s
 | A18 | [Decision trajectories and neural activity fields](05_neural/A18_dynamics/analysis.md) | Vision and circuit | Supplementary dynamics |
 | A19 | [Trajectory geometry, choice and confidence](05_neural/A19_geometry/analysis.md) | Vision and circuit | Supplementary dynamics |
 | A20 | [Temporal clusters and vector fields](05_neural/A20_temporal/analysis.md) | Vision and circuit | Supplementary inference |
+| A35 | [Conv3 activation and response onset](05_neural/A35_activation/analysis.md) | Vision and circuit | Supplementary vision |
+| A37 | [Visual processing from learned weights to early decisions](05_neural/A37_vision/analysis.md) | Vision and circuit | R10 visual network, steps 3.1–3.5, A35 and N01 |
 | A24 | [Human response validity and presentation order](06_audits/A24_order/analysis.md) | Independent audits | Behavioral audit |
 | A25 | [Image-level choice distributions and Brier scores](06_audits/A25_brier/analysis.md) | Independent audits | Behavioral audit |
 | A26 | [Human behavior in visual population selection](06_audits/A26_selection/analysis.md) | Independent audits | Vision audit |
@@ -80,6 +71,6 @@ Open a record below to see its findings, figures, tables and code. For offline s
 
 ## Evidence coverage
 
-151 verified snapshots, including 44 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
+185 verified snapshots, including 50 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
 
 The records describe fitted-data evidence. Repeated simulations measure stability on the fitted images and cohorts. See [A02](08_sources/A02_manuscript/analysis.md) for limits on interpretation.

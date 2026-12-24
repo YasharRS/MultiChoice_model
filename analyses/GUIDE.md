@@ -8,7 +8,7 @@ The catalog groups the human and model analyses by question. The same file may s
 
 - **Reported** means an interpretation is documented in the record or an accompanying report.
 - **Review needed** identifies existing numerical output that needs a focused interpretation.
-- **Follow-up** and **In progress** identify open questions and active work. N01 asks which errors account for the observed cow accuracy gap at 80% replacement.
+- **Follow-up** and **In progress** identify open questions and active work. Once an interpretation is available, move the record to **Reported**, as in [N01](01_behavior/N01_figure4_cow/analysis.md).
 - **Proposed** denotes optional new research. These records carry no claim of a completed experiment.
 - **Reference** and **History** separate verification material and development trials from the fitted results.
 

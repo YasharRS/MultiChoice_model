@@ -25,7 +25,7 @@ Of 25,200 trials, 25,109 passed the DT3 departure screen. Of those, 19,467 passe
 
 ## 1.2 · Choices and errors
 
-On the 720 three-choice cow trials at 80% replacement, participants chose cow 367 times (50.97%), dog 162 times (22.50%) and horse 191 times (26.53%). Horse accounted for 54.11% of the 353 errors. This supplies the human side of [N01](../N01_figure4_cow/analysis.md). A comparison with Wang remains open.
+On the 720 three-choice cow trials at 80% replacement, participants chose cow 367 times (50.97%), dog 162 times (22.50%) and horse 191 times (26.53%). Horse accounted for 54.11% of the 353 errors. This supplies the human side of [N01](../N01_figure4_cow/analysis.md). See [A37](../../05_neural/A37_vision/bridge.md) for the comparison with Wang.
 
 An error can be more frequent in one direction than the other. With four choices at 92%, participants called a cow a cup on 18.54% of cow trials and a cup a cow on 10.67% of cup trials. The difference of 7.87 pp [0.72, 14.76] is an illustrative contrast drawn from 45 pairs. Those intervals have no correction for multiple comparisons. The response bias curves show the percentage of trials with a given response minus the percentage with that category presented. They alone cannot establish a decision preference. [Response counts](files/choices.csv) · [Paired directions](files/asymmetry.csv) · [Response frequencies](files/response_bias.csv)
 
