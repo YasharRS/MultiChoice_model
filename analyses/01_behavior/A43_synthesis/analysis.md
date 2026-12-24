@@ -20,6 +20,10 @@ The seven records share the same fitted tasks. The original three-choice run mis
 
 ## Evidence
 
+- [Statistical evidence for the R10 behavioral fits](<statistical_evidence.md>)
+- [All 35 conditions, crossed intervals and local Welch tests](<files/fit_conditions.csv>)
+- [Group tests with effect sizes and adjustments](<files/fit_tests.csv>)
+- [Rebuild and verify the statistical tables](<behavioral_fit.py>)
 - [Five-page illustrated synthesis](<files/synthesis.pdf>)
 - [Overview and figures](<README.md>)
 - [Proposed Results and Discussion](<paper.md>)
