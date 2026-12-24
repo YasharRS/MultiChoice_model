@@ -4,7 +4,7 @@
 
 How well does the model reproduce human choices, departure times and confidence as images degrade? Each record links the question and interpretation to its evidence.
 
-**39 records** · 24 reported · 2 awaiting interpretation · 1 active · 3 proposed · 9 reference or historical
+**40 records** · 26 reported · 1 awaiting interpretation · 1 active · 3 proposed · 9 reference or historical
 
 Open a record below to see its findings, figures, tables and code. For offline search and filtering, open `index.html` in a browser after downloading the repository.
 
@@ -14,14 +14,13 @@ Open a record below to see its findings, figures, tables and code. For offline s
 |---|---|---|---|
 | N01 | [The cow accuracy gap at 80% replacement in Figure 4](01_behavior/N01_figure4_cow/analysis.md) | Behavior and choice | Follow-up to Figure 3 |
 
-## Review needed (2)
+## Review needed (1)
 
 | ID | Record | Topic | Context |
 |---|---|---|---|
-| A22 | [Repeated-measures analysis of variance](04_statistics/A22_anova/analysis.md) | Statistics | Supplementary statistics |
 | A35 | [Conv3 activation and response onset](05_neural/A35_activation/analysis.md) | Vision and circuit | Supplementary vision |
 
-## Reported (24)
+## Reported (26)
 
 | ID | Record | Topic | Context |
 |---|---|---|---|
@@ -30,6 +29,7 @@ Open a record below to see its findings, figures, tables and code. For offline s
 | A06 | [R10 fit, errors and response coverage](01_behavior/A06_r10/analysis.md) | Behavior and choice | Table 2 and Appendix D |
 | A07 | [Choice distributions and category errors](01_behavior/A07_choices/analysis.md) | Behavior and choice | Appendix E.1 |
 | A12 | [Image agreement with each participant](01_behavior/A12_lopo/analysis.md) | Behavior and choice | Figure S16 |
+| A36 | [Human behavior across 35 conditions](01_behavior/A36_human/analysis.md) | Behavior and choice | Human reference for R10, steps 1.1–1.5 |
 | A08 | [Cursor departure times and conditional accuracy](02_timing/A08_departure/analysis.md) | Decision timing | Appendices G.2 and H |
 | A21 | [Decision timing, errors and unresolved paths](02_timing/A21_survival/analysis.md) | Decision timing | Supplementary inference |
 | A23 | [Readout rules and variable delays in three-choice decisions](02_timing/A23_readers/analysis.md) | Decision timing | Exploratory comparison |
@@ -38,6 +38,7 @@ Open a record below to see its findings, figures, tables and code. For offline s
 | A11 | [Confidence groups and human benchmarks](03_confidence/A11_groups/analysis.md) | Confidence | Appendix E.3 |
 | A16 | [Sensitivity to confidence eligibility and display timing](03_confidence/A16_sensitivity/analysis.md) | Confidence | Appendices G.1 and G.5 |
 | A13 | [Paired human tests and mixed models](04_statistics/A13_tests/analysis.md) | Statistics | Appendix G.4 |
+| A22 | [Repeated-measures analysis of variance](04_statistics/A22_anova/analysis.md) | Statistics | Supplementary statistics |
 | A14 | [Conv3 learning and population selection](05_neural/A14_conv3/analysis.md) | Vision and circuit | Appendix B |
 | A15 | [Rival input, population competition and readout](05_neural/A15_rivals/analysis.md) | Vision and circuit | Appendix G.3 |
 | A17 | [Wang versus a simple accumulator](05_neural/A17_accumulator/analysis.md) | Vision and circuit | Appendix H and Table S5 |
@@ -79,6 +80,6 @@ Open a record below to see its findings, figures, tables and code. For offline s
 
 ## Evidence coverage
 
-119 verified snapshots, including 39 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
+151 verified snapshots, including 44 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
 
 The records describe fitted-data evidence. Repeated simulations measure stability on the fitted images and cohorts. See [A02](08_sources/A02_manuscript/analysis.md) for limits on interpretation.
