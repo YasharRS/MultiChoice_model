@@ -132,3 +132,5 @@ We compared R10 and the other 19 observers with each individual. Only the human 
 Report the condition means alongside the change in departure time, response coverage, error confidence and within-condition image agreement. Together they show which features of human behavior the fitted networks captured and where systematic differences remained. The tasks differ in images, category sets, network parameters and readout. These results describe fitted performance and cannot isolate the effect of choice count, demonstrate performance on new objects or people, or establish the necessity of recurrence.
 
 [Human reference](../A36_human/README.md) · [Visual model](../../05_neural/A37_vision/README.md) · [Visual input](../../05_neural/A38_transfer/README.md) · [Wang dynamics](../../05_neural/A39_wang/README.md) · [All analyses](../../README.md)
+
+[Integrated analysis · Tracing errors from Conv3 through Wang to behavior](../../05_neural/A41_origins/README.md)

@@ -109,3 +109,5 @@ The most direct evidence concerns the **sequence of events**. Early competition 
 Selective population counts alone cannot identify inhibitory firing, synaptic currents or the causal role of NMDA. The two tasks also differ in stimuli, fitted parameters and readout rules. These results describe the fitted networks and cannot establish a human neural mechanism, isolate the effect of choice count, or determine whether recurrence is necessary. See the [accumulator comparison](../A17_accumulator/analysis.md) and [proposed recurrence test](../../07_proposals/P03_recurrence/analysis.md).
 
 [Next analysis · How closely did Wang reproduce human behavior?](../../01_behavior/A40_fit/README.md)
+
+[Integrated analysis · Tracing errors from Conv3 through Wang to behavior](../A41_origins/README.md)
