@@ -1,0 +1,100 @@
+{
+  "status": "complete",
+  "candidate": "early_access_sparse_band4",
+  "counts": [
+    39,
+    44,
+    59
+  ],
+  "random_draws": 512,
+  "seed": 2026112201,
+  "control": "Uniform random subsets of ORIGINAL per-option pools with the EXACT same counts as optimized sparse candidate.",
+  "source": "Expected causal Softmax dose-share argmax; no Poisson sampling here and no new native responses.",
+  "caveats": [
+    "Counts matched, total events/dose may differ because selected units differ in activity.",
+    "All540 images were previously used to fit optimized candidate; this is a descriptive ablation, not a holdout significance test.",
+    "Random memberships are not neural repeats."
+  ],
+  "metrics": {
+    "whole_source_share_MAE_pp": {
+      "baseline": 0.0034376717957991985,
+      "optimized": 2.4928321656486547,
+      "random_mean": 10.74529395696229,
+      "random_sd": 4.1945660746921565,
+      "random_2p5": 4.3865374549260245,
+      "random_97p5": 20.157644377563468,
+      "random_min": 2.9928892167030057,
+      "random_max": 23.033681671332694
+    },
+    "mean_unit_events": {
+      "baseline": 172.7277777777778,
+      "optimized": 72.53333333333333,
+      "random_mean": 69.03319950810186,
+      "random_sd": 2.506344292188866,
+      "random_2p5": 64.00291666666666,
+      "random_97p5": 73.73013888888889,
+      "random_min": 60.83148148148148,
+      "random_max": 75.67592592592592
+    },
+    "accuracy_100ms": {
+      "baseline": 0.42592592592592593,
+      "optimized": 0.5407407407407409,
+      "random_mean": 0.4126591435185185,
+      "random_sd": 0.025875168885721517,
+      "random_2p5": 0.36254629629629626,
+      "random_97p5": 0.46296296296296297,
+      "random_min": 0.3462962962962963,
+      "random_max": 0.4944444444444444
+    },
+    "horse_fraction_100ms": {
+      "baseline": 0.6055555555555555,
+      "optimized": 0.3388888888888889,
+      "random_mean": 0.5128255208333333,
+      "random_sd": 0.10126068595083973,
+      "random_2p5": 0.29074074074074074,
+      "random_97p5": 0.6744907407407407,
+      "random_min": 0.1648148148148148,
+      "random_max": 0.7296296296296296
+    },
+    "accuracy_116.7ms": {
+      "baseline": 0.4592592592592592,
+      "optimized": 0.6092592592592593,
+      "random_mean": 0.4612991898148148,
+      "random_sd": 0.036214012610550454,
+      "random_2p5": 0.3851851851851852,
+      "random_97p5": 0.524074074074074,
+      "random_min": 0.3555555555555555,
+      "random_max": 0.5537037037037037
+    },
+    "horse_fraction_116.7ms": {
+      "baseline": 0.65,
+      "optimized": 0.3425925925925926,
+      "random_mean": 0.5397388599537036,
+      "random_sd": 0.1298356478702797,
+      "random_2p5": 0.2718055555555555,
+      "random_97p5": 0.7627777777777774,
+      "random_min": 0.13703703703703704,
+      "random_max": 0.8425925925925926
+    },
+    "accuracy_130ms": {
+      "baseline": 0.5092592592592593,
+      "optimized": 0.6222222222222222,
+      "random_mean": 0.49527633101851853,
+      "random_sd": 0.03675571564186445,
+      "random_2p5": 0.4102777777777778,
+      "random_97p5": 0.5508333333333333,
+      "random_min": 0.37037037037037035,
+      "random_max": 0.5888888888888889
+    },
+    "horse_fraction_130ms": {
+      "baseline": 0.6037037037037037,
+      "optimized": 0.3611111111111111,
+      "random_mean": 0.4922996238425926,
+      "random_sd": 0.1352807942032226,
+      "random_2p5": 0.2351851851851852,
+      "random_97p5": 0.7438425925925923,
+      "random_min": 0.11851851851851852,
+      "random_max": 0.8574074074074074
+    }
+  }
+}

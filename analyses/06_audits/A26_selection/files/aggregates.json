@@ -1,0 +1,285 @@
+{
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "1.26.4",
+    "torch": "2.6.0+cpu"
+  },
+  "tasks": {
+    "3class": {
+      "classes": [
+        "cow",
+        "dog",
+        "horse"
+      ],
+      "sizes": [
+        39,
+        44,
+        59
+      ],
+      "distinct": 141,
+      "first_bins": 48600000,
+      "pooled_rows_verified": 540,
+      "training": {
+        "checkpoint_sha256": "616ebd934558704b008775f0004190416cc52743733284bab47b030aded5a966",
+        "initial_sha256": "464435a46972290e7a4692b1c23d99f43355c738846de4192ea80ddcdd5eb19e",
+        "changed_tensor_keys": [
+          "conv3.weight",
+          "stdp3.conv_layer.weight"
+        ],
+        "changed_conv3_weights": 2519978,
+        "changed_channels": 252,
+        "Cw_initial": 0.0009846148633846025,
+        "Cw_final": 0.0003293716222924018,
+        "epoch": 2,
+        "validation_nonzero_pct": 48.08888888888889,
+        "threshold_min": 0.9999998211860657,
+        "threshold_max": 10.0,
+        "threshold_capped": 30,
+        "threshold_verified": 400,
+        "training": 897,
+        "validation": 225,
+        "probe": 150,
+        "behavior_views": 108,
+        "overlap_views": 0,
+        "behavior_objects": 29,
+        "overlap_train_objects": 29,
+        "training_objects": 30,
+        "validation_objects": 30,
+        "train_validation_objects": 30,
+        "behavior_validation_objects": 29
+      },
+      "screen": {
+        "max_abs_contrast_diff": 1.5543122344752192e-15,
+        "n_contrasts": 270000,
+        "human_rows_verified": 10785,
+        "cell_constant_diagnostic": [
+          {
+            "positive_to_nonpositive": 1,
+            "excluded_if_historical_seed_retained": 1
+          },
+          {
+            "positive_to_nonpositive": 0,
+            "excluded_if_historical_seed_retained": 0
+          },
+          {
+            "positive_to_nonpositive": 4,
+            "excluded_if_historical_seed_retained": 4
+          }
+        ],
+        "eligible_count": [
+          46219,
+          72459,
+          38607
+        ],
+        "human_input_sha256": "d2fd875b09f26c452c8fdc31cd3a91588bf2bdbfc3d8b147cd7ac08c2bc4ba91",
+        "selected_with_positive_human_contrast": [
+          39,
+          44,
+          59
+        ]
+      },
+      "selection": {
+        "MAE_pp": 2.4928321656486547,
+        "MSE": 0.0010250263152017344,
+        "coverage": 1.0,
+        "objective": 1.2952908771166267,
+        "horse": 0.034629629629629635,
+        "accepted_moves": 132,
+        "inherited_only": [
+          14,
+          18,
+          17
+        ],
+        "gain_from_reference": 0.06689561310594624,
+        "current_mean_event_mass": 72.53333333333333,
+        "old_mean_event_mass": 172.7277777777778,
+        "reversed_bin_MAE_pp": 18.101613527500096
+      },
+      "rates": {
+        "unique_values": 48600,
+        "all_data_values": 486000,
+        "total_batches": 50,
+        "distinct_verified_30000_tick_schedules": 5,
+        "max_abs_error_hz": 8.271806125530277e-25,
+        "max_hz": 1406.2447065028875,
+        "max_event_probability_per_tick": 0.14062447065028874,
+        "bin_edges_ticks": [
+          667,
+          834,
+          1000,
+          1167,
+          1334,
+          1500,
+          1667,
+          1834,
+          2000,
+          2167,
+          2334,
+          2500,
+          2667,
+          2834,
+          3000,
+          3167,
+          3334,
+          3500,
+          3667,
+          3834,
+          4000,
+          4167,
+          4334,
+          4500,
+          4667,
+          4834,
+          5000,
+          5167,
+          5334,
+          5500,
+          5667
+        ],
+        "gain": 0.06689561310594624,
+        "mu0": 7.269928053606943,
+        "paths": 5400
+      }
+    },
+    "4class": {
+      "classes": [
+        "car",
+        "cow",
+        "cup",
+        "pear"
+      ],
+      "sizes": [
+        185,
+        194,
+        245,
+        174
+      ],
+      "distinct": 770,
+      "first_bins": 64800000,
+      "pooled_rows_verified": 720,
+      "training": {
+        "checkpoint_sha256": "295e4889600b15f6f86ed8dee88c305fce7e50600f6c3e4242073087acf0d54b",
+        "initial_sha256": "62d5b9ba66ed2aeee618247a32ed1d31f5d2fa3d7eb3e0b3a2e897d987178be7",
+        "changed_tensor_keys": [
+          "conv3.weight",
+          "stdp3.conv_layer.weight"
+        ],
+        "changed_conv3_weights": 3499981,
+        "changed_channels": 350,
+        "Cw_initial": 0.0022148689248868082,
+        "Cw_final": 0.0007016700102647897,
+        "epoch": 3,
+        "validation_nonzero_pct": 53.66666666666665,
+        "threshold_min": 1.499999761581421,
+        "threshold_max": 2.0,
+        "threshold_capped": 382,
+        "threshold_verified": 400,
+        "training": 1196,
+        "validation": 300,
+        "probe": 200,
+        "behavior_views": 144,
+        "overlap_views": 0,
+        "behavior_objects": 39,
+        "overlap_train_objects": 39,
+        "training_objects": 40,
+        "validation_objects": 40,
+        "train_validation_objects": 40,
+        "behavior_validation_objects": 39
+      },
+      "screen": {
+        "max_abs_contrast_diff": 4.6629367034256575e-15,
+        "n_contrasts": 360000,
+        "human_rows_verified": 14324,
+        "cell_constant_diagnostic": [
+          {
+            "positive_to_nonpositive": 7,
+            "excluded_if_historical_seed_retained": 4
+          },
+          {
+            "positive_to_nonpositive": 8,
+            "excluded_if_historical_seed_retained": 6
+          },
+          {
+            "positive_to_nonpositive": 5,
+            "excluded_if_historical_seed_retained": 4
+          },
+          {
+            "positive_to_nonpositive": 15,
+            "excluded_if_historical_seed_retained": 12
+          }
+        ],
+        "eligible_count": [
+          52977,
+          22780,
+          59841,
+          53445
+        ],
+        "human_input_sha256": "d3f9af72622bf83d790399b34ce91de0a578c983418ca72bb67b5190ba437a0b",
+        "selected_with_positive_human_contrast": [
+          182,
+          186,
+          245,
+          172
+        ]
+      },
+      "selection": {
+        "MAE_pp": 0.06824218287439454,
+        "MSE": 4.760204715669337e-06,
+        "coverage": 1.0,
+        "objective": 4.760204715669337e-06,
+        "best_recorded_start": 3,
+        "n_starts": 6,
+        "retained_from_start": 290,
+        "gain_from_reference": 0.04628891190066405,
+        "current_mean_event_mass": 326.09166666666664,
+        "old_mean_event_mass": 326.09166666666664,
+        "reversed_bin_MAE_pp": 34.60016350508986
+      },
+      "rates": {
+        "unique_values": 86400,
+        "all_data_values": 864000,
+        "total_batches": 60,
+        "distinct_verified_30000_tick_schedules": 6,
+        "max_abs_error_hz": 1.6543612251060553e-24,
+        "max_hz": 2095.4740951928056,
+        "max_event_probability_per_tick": 0.20954740951928055,
+        "bin_edges_ticks": [
+          667,
+          834,
+          1000,
+          1167,
+          1334,
+          1500,
+          1667,
+          1834,
+          2000,
+          2167,
+          2334,
+          2500,
+          2667,
+          2834,
+          3000,
+          3167,
+          3334,
+          3500,
+          3667,
+          3834,
+          4000,
+          4167,
+          4334,
+          4500,
+          4667,
+          4834,
+          5000,
+          5167,
+          5334,
+          5500,
+          5667
+        ],
+        "gain": 0.04628891190066405,
+        "mu0": 4.0,
+        "paths": 7200
+      }
+    }
+  }
+}

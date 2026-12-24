@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analysis catalog | Multi-choice decision making</title>
+<script>
+// Resolve repository links when opened from the original Windows workspace shortcut.
+if(location.protocol==='file:' && decodeURIComponent(location.pathname).endsWith('/Multi alternative decision making project/analyses/index.html')){
+ const base=document.createElement('base');
+ base.href='../repos/MultiChoice_model/analyses/';
+ document.head.append(base);
+}
+</script>
+<style>
+:root{--ink:#172e42;--dim:#52677a;--teal:#06695f;--line:#d5e0e7;--white:#fff;--wash:#f3f7f9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--wash);font:15px/1.64 Arial,Helvetica,sans-serif}
+main{width:min(1120px,94%);margin:26px auto 46px}
+header,nav,.tools,.line,.links,.jump,.entry{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line,.jump{justify-content:space-between}
+header{padding-bottom:19px}
+h1{font-size:29px;line-height:1.7;letter-spacing:-.4px;margin:2px 0 4px}
+p{margin:0}
+small,.muted,footer{font-size:13px;color:var(--dim)}
+.kicker{color:var(--teal);font-size:13px;font-weight:bold}
+a{color:#12598a;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #5199ca;outline-offset:2px}
+button,input,select,.pill{font:inherit;font-size:14px;color:var(--ink);background:white;border:1px solid var(--line);border-radius:9px;padding:7px 13px;min-height:42px}
+button,select,summary{cursor:pointer}
+button:hover,.pill:hover,.chip:hover{border-color:#82a9b8;background:#f9fcfd}
+.pill{color:#225475}
+.jump{padding:15px 21px;border-radius:14px;background:#12354a;color:white;border-left:5px solid #18a697;margin-bottom:18px;gap:6px 14px}
+.jump strong{font-size:17px}
+.jump small{color:#b5ecdf;margin-right:14px}
+.jump a{color:white;border:1px solid #7395a2;border-radius:8px;padding:4px 13px;font-size:14px}
+#tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-bottom:16px}
+#tabs button{display:flex;justify-content:space-between;align-items:center;text-align:left;line-height:1.6;gap:4px;padding:11px 13px;font-size:14px}
+#tabs button b{font-size:21px;font-family:Arial,sans-serif}
+#tabs [aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.tools input{flex:1;min-width:150px}
+.tools select{min-width:200px}
+.line{margin:11px 2px;color:var(--dim);font-size:13px;min-height:28px}
+.line button{border:0;background:none;color:#12598a;min-height:26px;padding:0}
+details{border:1px solid var(--line);background:white;border-radius:11px;margin-bottom:8px;scroll-margin-top:12px}
+details[open]{border-color:#78abae;box-shadow:0 2px 8px #23435008}
+summary::-webkit-details-marker{display:none}
+summary{display:grid;grid-template-columns:52px minmax(0,1fr) 165px 120px 20px;align-items:center;gap:12px;padding:13px 16px;list-style:none;border-radius:11px}
+summary:hover{background:#fafcfd}
+summary::after{content:'+';font:22px Arial;color:#36718b;text-align:center}
+details[open] summary::after{content:'−'}
+.code{overflow-wrap:anywhere;min-width:0;font:bold 13px/1.6 Consolas,monospace;color:#52677a}
+strong{font-size:15px}
+.cat{font-size:13px;color:var(--dim)}
+.tag{border-radius:6px;font-size:13px;text-align:center;background:#edf2f6;color:#455b6c;padding:2px 7px}
+.done{color:#076659;background:#e2f5ef}
+.review{background:#fff2d8;color:#815004}
+.next{background:#e4effe;color:#20528b}
+.idea{background:#f1edfb;color:#654792}
+.content{margin:0 18px 15px;padding:12px 0 0;border-top:1px solid #e1e9ef;overflow-wrap:anywhere}
+.content p{margin:5px 0 8px;max-width:94ch;white-space:pre-line}
+.content b{color:var(--teal);font-size:14px}
+.meta{font-size:13px;color:var(--dim);margin:0 0 9px}
+.links{gap:7px;margin:14px 0}
+.entry{border:1px solid var(--line);border-radius:7px;gap:0;font-size:13px;overflow:hidden}
+.entry a{padding:5px 9px;overflow-wrap:anywhere}.entry{max-width:100%}
+.ext{font:11px Arial;color:#536677;margin-left:6px}
+.entry .src{background:#f4f8fa;border-left:1px solid var(--line);color:#50687e;font-size:12px;padding:5px 8px}
+.end{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:13px;align-items:center}
+.end bdi{font-size:12px;color:var(--dim)}
+.warn{background:#ffebe7;color:#8b271b;padding:8px 12px;border-radius:7px}
+#empty{padding:30px 12px;text-align:center}
+footer{border-top:1px solid var(--line);padding-top:14px;margin-top:19px}
+[hidden]{display:none!important}
+@media(max-width:960px){
+#tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+summary{grid-template-columns:42px minmax(0,1fr) 115px 20px;gap:8px}
+.cat{display:none}
+}
+@media(max-width:580px){
+main{margin:12px auto 25px}
+h1{font-size:24px}
+header{padding-bottom:12px}
+.pill{font-size:13px;min-height:35px;padding:4px 9px}
+.jump{padding:12px 15px}
+.jump small{display:block}
+.jump strong{font-size:15px}
+.jump a{font-size:13px}
+#tabs{gap:6px}
+#tabs button{padding:7px 2px;font-size:12px;flex-direction:column-reverse;justify-content:center;gap:0}
+#tabs button b{font-size:18px}
+.tools{gap:7px}
+.tools input{width:100%;flex:auto}
+.tools select{min-width:0;flex:1}
+summary{grid-template-columns:auto minmax(0,1fr) auto 17px;gap:4px 8px;padding:11px 12px}
+summary strong{grid-row:2;grid-column:1/5;font-size:14px}
+.cat{display:block;font-size:11px}
+.tag{font-size:12px}
+.content{font-size:14px;margin:0 12px 12px}
+}
+@media print{.jump,nav,.tools,.line,#tabs,.end{display:none}details{break-inside:avoid}}
+</style>
+<main>
+<header>
+<div>
+<div class="kicker">Multi-choice decision making &nbsp; / &nbsp; R10</div>
+<h1>Analysis catalog</h1>
+<p id="totals" class="muted"></p>
+</div>
+<nav><a class="pill" href="README.md">Catalog in Markdown</a>
+<a class="pill" href="GUIDE.md">Update guide</a></nav>
+</header>
+<section class="jump" id="jump" hidden><div><small>Next review</small><strong id="nextTitle"></strong></div><a id="openNext" href="#">Open record →</a></section>
+<div id="alert" class="warn" hidden></div>
+<div id="tabs" aria-label="Filter by status"></div>
+<div class="tools">
+<input type="search" autocomplete="off" id="q" aria-label="Search" placeholder="Search titles, findings and files…">
+<select id="group" aria-label="Topic"><option value="">All topics</option></select>
+<button id="clear">Clear filters</button>
+</div>
+<div class="line"><span id="count" aria-live="polite"></span><button id="expand">Expand all</button></div>
+<div id="items"></div>
+<p id="empty" hidden>No matching records. Clear the filters or try a shorter search.</p>
+<footer>Each record covers one topic. A reported result has a written interpretation. Records marked for review already have numerical outputs. Follow-ups track open questions, while proposals are optional studies. See the update guide for evidence and access details.</footer>
+</main>
+<script>
+'use strict';
+const data=/*RECORDS*/;
+const $=id=>document.getElementById(id);
+const num=n=>n.toLocaleString('en-US');
+const norm=s=>s.toLowerCase().replace(/[\s_-]/g,'');
+function add(tag,par,txt,cls){
+ const el=document.createElement(tag); if(txt)el.textContent=txt;
+ if(cls)el.className=cls; par.append(el); return el;
+}
+function link(par,txt,url,cls){
+ const el=add('a',par,txt,cls); el.href=url; el.title=decodeURIComponent(url);
+ el.target='_blank'; el.rel='noopener'; return el;
+}
+const kinds=[
+ ['All','',[]],['Reported','done',['Reported']],['Review needed','review',['Review needed']],
+ ['Follow-up','next',['Follow-up','In progress']],['Proposals','idea',['Proposed']],['Sources','ref',['Reference','History']]
+];
+const cards=[],tabs=[];
+let selected=0;
+for(const r of data){
+ const k=kinds.findIndex(x=>x[2].includes(r.state));
+ const d=add('details',$('items')); d.id=r.id;
+ const s=add('summary',d);
+ add('bdi',s,r.id,'code'); add('strong',s,r.title); add('span',s,r.group,'cat');
+ add('span',s,r.warnings.length?'Check files':r.state,'tag '+(r.warnings.length?'warn':kinds[k][1]));
+ const body=add('div',d,'','content');
+ add('div',body,r.group+'  •  '+r.place,'meta');
+ for(const w of r.warnings)add('p',body,w,'warn');
+ for(const [name,txt] of r.sections){
+   if(name!=='Analysis')add('b',body,name);
+   add('p',body,txt);
+ }
+ const links=add('div',body,'','links');
+ for(const [name,path,ext] of r.links){
+   const box=add('div',links,'','entry');
+   const l=link(box,name,path,'chip'); add('bdi',l,ext,'ext');
+ }
+ const end=add('div',body,'','end');
+ link(end,'Record in Markdown',r.path);
+ link(end,'Open folder',r.path.slice(0,r.path.lastIndexOf('/')+1));
+ add('bdi',end,r.path,'code').dir='ltr';
+ cards.push({r,k,d,text:norm([r.id,r.title,r.group,r.place,r.state,...r.sections.flat(),...r.links.flat()].join(' '))});
+}
+const warned=cards.filter(c=>c.r.warnings.length);
+if(warned.length){$('alert').hidden=false;$('alert').textContent='Check evidence for '+warned.map(c=>c.r.id).join(', ')}
+const nout=cards.filter(c=>[1,2].includes(c.k)&&!c.r.warnings.length).length;
+$('totals').textContent=num(nout)+' records with results  ·  Behavioral fits, neural dynamics and independent audits';
+for(const g of [...new Set(data.map(r=>r.group))].sort((a,b)=>a.localeCompare(b,'en')))add('option',$('group'),g).value=g;
+kinds.forEach(([label],i)=>{
+ const t=add('button',$('tabs'),label);
+ add('b',t,num(cards.filter(c=>!i||c.k===i).length));
+ t.onclick=()=>{selected=i;filter()}; tabs.push(t);
+});
+function visible(){return cards.filter(c=>!c.d.hidden)}
+function updateExpand(){
+ const all=visible(); $('expand').hidden=!all.length;
+ $('expand').textContent=all.every(c=>c.d.open)?'Collapse all':'Expand all';
+}
+function filter(){
+ const words=$('q').value.trim().split(/\s+/).map(norm);
+ const g=$('group').value;
+ tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===selected)));
+ cards.forEach(c=>c.d.hidden=!!((selected&&selected!==c.k)||(g&&g!==c.r.group)||!words.every(w=>c.text.includes(w))));
+ const n=visible().length;$('empty').hidden=!!n;
+ $('count').textContent=num(n)+' of '+num(cards.length)+'  ·  '+kinds[selected][0];
+ updateExpand();
+}
+function clearAll(){
+ selected=0;$('group').value='';$('q').value='';cards.forEach(c=>c.d.open=false);filter();
+}
+function focusCard(){
+ const card=cards.find(c=>'#'+c.r.id===location.hash);
+ if(!card)return;
+ clearAll();card.d.open=true;
+ card.d.scrollIntoView({block:'start'});card.d.firstChild.focus({preventScroll:true});
+}
+const next=cards.find(c=>c.k===3)||cards.find(c=>c.k===2);
+if(next){
+ $('jump').hidden=false;$('nextTitle').textContent=next.r.title;
+ $('openNext').href=location.href.split('#')[0]+'#'+next.r.id;
+ $('openNext').onclick=()=>{if(location.hash==='#'+next.r.id)focusCard()};
+}
+$('q').oninput=filter;$('group').onchange=filter;
+$('clear').onclick=()=>{clearAll();if(location.hash)location.hash='';$('q').focus()};
+$('expand').onclick=()=>{const all=visible(),open=all.some(c=>!c.d.open);all.forEach(c=>c.d.open=open);updateExpand()};
+$('items').addEventListener('toggle',updateExpand,true);
+window.addEventListener('hashchange',focusCard);
+filter();focusCard();
+</script>
+</html>

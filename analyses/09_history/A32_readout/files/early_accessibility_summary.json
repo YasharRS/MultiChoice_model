@@ -1,0 +1,174 @@
+{
+  "status": "complete",
+  "candidates": [
+    {
+      "id": "early_access_band2",
+      "role": "candidate",
+      "config": {
+        "name": "early_access_band2",
+        "whole_share_band_pp": 2.0,
+        "sharpness_weight": 0.3,
+        "time_weights": [
+          0.4,
+          0.4,
+          0.2
+        ]
+      },
+      "loss": 0.8260093236613129,
+      "counts": [
+        89,
+        100,
+        156
+      ],
+      "total_memberships": 345,
+      "whole_source_share_MAE_pp": 0.6205799923418875,
+      "whole_source_share_max_error_pp": 1.6197143171934603,
+      "whole_source_share_cell_means": [
+        0.6260861927864243,
+        0.5732864842643601,
+        0.5144218042266103,
+        0.48320820281313615,
+        0.42898191458122087,
+        0.7253255470739148,
+        0.7203670698339184,
+        0.606225385550087,
+        0.5071568093749944,
+        0.3857699235282729,
+        0.720728939310135,
+        0.6817315136979408,
+        0.6652764126637433,
+        0.6038871796369831,
+        0.4992243780985633
+      ],
+      "full_source_coverage": 1.0,
+      "temporal": {
+        "100.0": {
+          "correct_fraction": 0.5,
+          "correct_source_share": 0.4630001197907899,
+          "wrong_horse_fraction": 0.29814814814814816,
+          "wrong_normalized_gap": 0.321253742189426,
+          "source_concentration": 0.48064363636500423,
+          "active_fraction": 0.975925925925926
+        },
+        "116.7": {
+          "correct_fraction": 0.5351851851851852,
+          "correct_source_share": 0.48915555327480803,
+          "wrong_horse_fraction": 0.3240740740740741,
+          "wrong_normalized_gap": 0.3078839191049303,
+          "source_concentration": 0.4925959360677569,
+          "active_fraction": 0.9796296296296296
+        },
+        "130.0": {
+          "correct_fraction": 0.5592592592592591,
+          "correct_source_share": 0.5226009597846758,
+          "wrong_horse_fraction": 0.2925925925925926,
+          "wrong_normalized_gap": 0.25938180871956706,
+          "source_concentration": 0.47733636325985973,
+          "active_fraction": 0.9796296296296296
+        }
+      },
+      "all_neuron_coefficients_one": true,
+      "softmax_temperature": 1.0,
+      "bias": 0.0,
+      "Gaussian_sigma_hz": 0.0,
+      "physical_output_gain": 0.06689561310594624,
+      "native_mu0": 7.269928053606943,
+      "source_only": true,
+      "native_validation_pending": true,
+      "hashes": {
+        "selected_pools.npz": "25024b64a9873973ddf17564c28942624d1b9fe5bd09b2f95685c59b821c4768",
+        "input_capsule.npz": "ed9651e7c6fab4ce8bebf4bcc6d535730529561bed797001de5110b0a92c50c7"
+      },
+      "source_snapshot_times_ms": [
+        100.0,
+        116.7,
+        130.0
+      ]
+    },
+    {
+      "id": "early_access_sparse_band4",
+      "role": "candidate",
+      "config": {
+        "name": "early_access_sparse_band4",
+        "whole_share_band_pp": 4.0,
+        "sharpness_weight": 1.5,
+        "time_weights": [
+          0.4,
+          0.4,
+          0.2
+        ],
+        "start": "sparse24"
+      },
+      "loss": 1.2952908771166267,
+      "counts": [
+        39,
+        44,
+        59
+      ],
+      "total_memberships": 142,
+      "whole_source_share_MAE_pp": 2.4928321656486547,
+      "whole_source_share_max_error_pp": 6.595318836864611,
+      "whole_source_share_cell_means": [
+        0.588663684315187,
+        0.564124551080534,
+        0.5235230749778873,
+        0.4967985193166034,
+        0.47703320723305087,
+        0.681597996267476,
+        0.6958718884899495,
+        0.6230542675975113,
+        0.5569128545717059,
+        0.4112955143540739,
+        0.7274244245077675,
+        0.6639750970109924,
+        0.6606846294266134,
+        0.6010071288666763,
+        0.5030892655242698
+      ],
+      "full_source_coverage": 1.0,
+      "temporal": {
+        "100.0": {
+          "correct_fraction": 0.5407407407407409,
+          "correct_source_share": 0.5211700114199875,
+          "wrong_horse_fraction": 0.14074074074074075,
+          "wrong_normalized_gap": 0.23403420937424754,
+          "source_concentration": 0.44766249157813487,
+          "active_fraction": 0.9648148148148148
+        },
+        "116.7": {
+          "correct_fraction": 0.6092592592592593,
+          "correct_source_share": 0.5665485344282696,
+          "wrong_horse_fraction": 0.12962962962962962,
+          "wrong_normalized_gap": 0.21547180055924772,
+          "source_concentration": 0.4718795328620567,
+          "active_fraction": 0.9740740740740741
+        },
+        "130.0": {
+          "correct_fraction": 0.6222222222222222,
+          "correct_source_share": 0.5708944770952996,
+          "wrong_horse_fraction": 0.15185185185185185,
+          "wrong_normalized_gap": 0.1984701594599748,
+          "source_concentration": 0.46242471775659516,
+          "active_fraction": 0.9740740740740741
+        }
+      },
+      "all_neuron_coefficients_one": true,
+      "softmax_temperature": 1.0,
+      "bias": 0.0,
+      "Gaussian_sigma_hz": 0.0,
+      "physical_output_gain": 0.06689561310594624,
+      "native_mu0": 7.269928053606943,
+      "source_only": true,
+      "native_validation_pending": true,
+      "hashes": {
+        "selected_pools.npz": "d80ffc7601f30684f1a9ae50b501ed30de19616d888e3198f69339dd4633bbdd",
+        "input_capsule.npz": "04a0dc35d2551bf3057b664a9aec2b1b8050adc8caa9083360834a351c1c9593"
+      },
+      "source_snapshot_times_ms": [
+        100.0,
+        116.7,
+        130.0
+      ]
+    }
+  ]
+}

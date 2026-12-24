@@ -1,0 +1,30 @@
+Extended analyses of the fixed R10 model
+
+The analyses used the original ten simulation repeats per image. No new neural simulation or parameter fit was performed. The behavioral cohort also contributed to model development and fitting.
+
+Confidence discrimination (A09)
+Overall type 2 area under the ROC curve (AUROC2) was 0.674 in humans and 0.638 in Wang with three choices. With four choices, the values were 0.832 and 0.678. Within category and degradation level, the corresponding pairs were 0.629 and 0.621, then 0.796 and 0.668. AUROC2 measures how well confidence separates correct responses from errors. Probability calibration and metacognitive efficiency conditional on accuracy require separate measures.
+
+Timing (A08)
+The mean 90th-to-10th percentile span of correct-response departure times was 643 ms in humans and 14 ms in Wang with three choices. With four choices it was 404 ms in humans and 144 ms in Wang. Agreement in mean time therefore coexisted with a much narrower distribution in the model.
+
+Confidence on individual images (A12)
+Before condition centering, the mean model-to-participant correlation was 0.115 across 405 common images with three choices and 0.134 across 516 images with four. The corresponding correlations between a participant and the mean of the other 19 participants were 0.406 and 0.372.
+
+Sensory input and errors (A15)
+After removing condition means, the correlation between a competitor's relative sensory evidence and the frequency of choosing it was 0.515 with three choices (95% interval 0.475 to 0.573) and 0.318 with four (0.271 to 0.395). This association is descriptive.
+
+Decision rule sensitivity (A15, A27)
+With four choices, raising the threshold multiplier from 0.5 to 2 increased accuracy from 78.4% to 84.5% and departure time from 521 to 582 ms. The fraction of paths with a unique decision fell from 100% to 93.5%. The same threshold change had no effect with three choices.
+
+Statistical checks (A13, A22, A24)
+All eight paired human contrasts remained significant after Holm correction. Report their effect sizes alongside adjusted probabilities. The analysis also included mixed models and repeated-measures ANOVA with Greenhouse-Geisser correction. Use the ANOVA as a sensitivity check. Heavy tails in departure times and skew in four-choice confidence warrant an exploratory interpretation of Gaussian mixed-model inference. A nonsignificant difference leaves equivalence unresolved.
+
+The timing screen retained 159 of 10,785 three-choice observations and 206 of 14,324 four-choice observations with departure times below 100 ms. This analysis kept these observations. Investigate their origin before making confirmatory claims about the timing results.
+
+Uncertainty and figures
+Standard errors of means use 20 participants or 10 simulation repeats. One three-choice conditional-accuracy cell had defined values for nine repeats. AUROC2 and correlations have separately defined 95% intervals. The statistical effect plots distinguish credible intervals from confidence intervals.
+
+The original set comprised 11 multi-panel displays. Two useful starting points are decision space alongside neural competition, and confidence distributions alongside AUROC2. The speed-accuracy view is an alternative presentation of the readout sensitivity analysis.
+
+The four-choice display projects a three-dimensional state onto two dimensions. Projected paths may cross while the full states remain distinct. These analyses do not infer an energy landscape or attractor basins. Final clicks alone cannot reconstruct human changes of mind. Confidence scores are separate from probabilities of being correct.

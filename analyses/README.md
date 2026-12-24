@@ -1,0 +1,84 @@
+# Analysis catalog
+
+[Reading and updating the catalog](GUIDE.md) · [Model replay](../publication/r10/README.md) · [Reproducibility and data access](../research/r10_review/REPRODUCIBILITY.md)
+
+How well does the model reproduce human choices, departure times and confidence as images degrade? Each record links the question and interpretation to its evidence.
+
+**39 records** · 24 reported · 2 awaiting interpretation · 1 active · 3 proposed · 9 reference or historical
+
+Open a record below to see its findings, figures, tables and code. For offline search and filtering, open `index.html` in a browser after downloading the repository.
+
+## Follow-up (1)
+
+| ID | Record | Topic | Context |
+|---|---|---|---|
+| N01 | [The cow accuracy gap at 80% replacement in Figure 4](01_behavior/N01_figure4_cow/analysis.md) | Behavior and choice | Follow-up to Figure 3 |
+
+## Review needed (2)
+
+| ID | Record | Topic | Context |
+|---|---|---|---|
+| A22 | [Repeated-measures analysis of variance](04_statistics/A22_anova/analysis.md) | Statistics | Supplementary statistics |
+| A35 | [Conv3 activation and response onset](05_neural/A35_activation/analysis.md) | Vision and circuit | Supplementary vision |
+
+## Reported (24)
+
+| ID | Record | Topic | Context |
+|---|---|---|---|
+| A01 | [How degradation changes accuracy, departure time and confidence](01_behavior/A01_figure3/analysis.md) | Behavior and choice | Figure 3 and Table 2 |
+| A05 | [Human data and response screening](01_behavior/A05_screening/analysis.md) | Behavior and choice | Table 1 and Appendix A |
+| A06 | [R10 fit, errors and response coverage](01_behavior/A06_r10/analysis.md) | Behavior and choice | Table 2 and Appendix D |
+| A07 | [Choice distributions and category errors](01_behavior/A07_choices/analysis.md) | Behavior and choice | Appendix E.1 |
+| A12 | [Image agreement with each participant](01_behavior/A12_lopo/analysis.md) | Behavior and choice | Figure S16 |
+| A08 | [Cursor departure times and conditional accuracy](02_timing/A08_departure/analysis.md) | Decision timing | Appendices G.2 and H |
+| A21 | [Decision timing, errors and unresolved paths](02_timing/A21_survival/analysis.md) | Decision timing | Supplementary inference |
+| A23 | [Readout rules and variable delays in three-choice decisions](02_timing/A23_readers/analysis.md) | Decision timing | Exploratory comparison |
+| A09 | [Confidence discrimination and type 2 ROC](03_confidence/A09_auroc/analysis.md) | Confidence | Appendix G.1 |
+| A10 | [Confidence and time on matched images](03_confidence/A10_images/analysis.md) | Confidence | Figure 7 and Figure S7 |
+| A11 | [Confidence groups and human benchmarks](03_confidence/A11_groups/analysis.md) | Confidence | Appendix E.3 |
+| A16 | [Sensitivity to confidence eligibility and display timing](03_confidence/A16_sensitivity/analysis.md) | Confidence | Appendices G.1 and G.5 |
+| A13 | [Paired human tests and mixed models](04_statistics/A13_tests/analysis.md) | Statistics | Appendix G.4 |
+| A14 | [Conv3 learning and population selection](05_neural/A14_conv3/analysis.md) | Vision and circuit | Appendix B |
+| A15 | [Rival input, population competition and readout](05_neural/A15_rivals/analysis.md) | Vision and circuit | Appendix G.3 |
+| A17 | [Wang versus a simple accumulator](05_neural/A17_accumulator/analysis.md) | Vision and circuit | Appendix H and Table S5 |
+| A18 | [Decision trajectories and neural activity fields](05_neural/A18_dynamics/analysis.md) | Vision and circuit | Supplementary dynamics |
+| A19 | [Trajectory geometry, choice and confidence](05_neural/A19_geometry/analysis.md) | Vision and circuit | Supplementary dynamics |
+| A20 | [Temporal clusters and vector fields](05_neural/A20_temporal/analysis.md) | Vision and circuit | Supplementary inference |
+| A24 | [Human response validity and presentation order](06_audits/A24_order/analysis.md) | Independent audits | Behavioral audit |
+| A25 | [Image-level choice distributions and Brier scores](06_audits/A25_brier/analysis.md) | Independent audits | Behavioral audit |
+| A26 | [Human behavior in visual population selection](06_audits/A26_selection/analysis.md) | Independent audits | Vision audit |
+| A27 | [Circuit controls, timing bounds and confidence](06_audits/A27_circuit/analysis.md) | Independent audits | Circuit audit |
+| A28 | [Uncertainty, object composition and calibration](06_audits/A28_uncertainty/analysis.md) | Independent audits | Statistical audit |
+
+## Proposed (3)
+
+| ID | Record | Topic | Context |
+|---|---|---|---|
+| P01 | [Generalization to new participants and objects](07_proposals/P01_generalization/analysis.md) | Research proposals | Optional research question |
+| P02 | [Independent contribution of the final R-STDP stage](07_proposals/P02_learning/analysis.md) | Research proposals | Optional research question |
+| P03 | [Independent contribution of recurrence](07_proposals/P03_recurrence/analysis.md) | Research proposals | Optional research question |
+
+## Reference (6)
+
+| ID | Record | Topic | Context |
+|---|---|---|---|
+| A02 | [Reference edition and interpretation guides](08_sources/A02_manuscript/analysis.md) | References | Reference edition |
+| A03 | [Eleven supplementary analyses](08_sources/A03_extended/analysis.md) | References | Exploratory review |
+| A04 | [Independent review of behavior, vision, circuit and statistics](08_sources/A04_audit/analysis.md) | References | Audit overview |
+| A29 | [Reproduction and version checks](08_sources/A29_verification/analysis.md) | References | Verification |
+| A33 | [Experiment register and historical branches](08_sources/A33_archive/analysis.md) | References | Project history |
+| A34 | [Frozen outputs and release provenance](08_sources/A34_release/analysis.md) | References | Reference assets |
+
+## History (3)
+
+| ID | Record | Topic | Context |
+|---|---|---|---|
+| A30 | [Human preprocessing and early fits](09_history/A30_fits/analysis.md) | Development history | Development history |
+| A31 | [Early Conv3 and sensory-input experiments](09_history/A31_vision/analysis.md) | Development history | Development history |
+| A32 | [Parameter searches and temporal reselection](09_history/A32_readout/analysis.md) | Development history | Development history |
+
+## Evidence coverage
+
+119 verified snapshots, including 39 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
+
+The records describe fitted-data evidence. Repeated simulations measure stability on the fitted images and cohorts. See [A02](08_sources/A02_manuscript/analysis.md) for limits on interpretation.

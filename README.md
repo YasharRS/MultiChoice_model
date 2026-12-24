@@ -1,5 +1,7 @@
 # Multi-choice decision making and confidence
 
+[Analysis catalog](analyses/README.md) · [Figure 4 follow-up](analyses/01_behavior/N01_figure4_cow/analysis.md) · [Evidence and update guide](analyses/GUIDE.md)
+
 [Paper model](publication/r10/README.md) · [Selection losses](research/r10_review/conv3_selection_losses.md) · [GPU downloads](https://github.com/YasharRS/MultiChoice_model/releases/tag/r10-gpu-20261220)
 
 ## Reproduce the ten-repeat analysis
