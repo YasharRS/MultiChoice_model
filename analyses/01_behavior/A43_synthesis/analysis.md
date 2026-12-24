@@ -2,7 +2,7 @@
 
 - ID | A43
 - Status | Reported
-- Context | Paper synthesis of A36–A42 across all 35 conditions
+- Context | R10 analysis complete across 35 conditions. Manuscript revision follows.
 
 ## Analysis
 
@@ -20,8 +20,13 @@ An additional exploratory confidence comparison identified one difference after 
 
 The seven records share the same fitted tasks. The original three-choice run missed its confidence coverage requirement. The four-choice run met its protocol. The new direction comparison is descriptive. Pointwise resampling, offline rule changes and evidence at the observed decision cannot establish independent prediction, equivalence or causation in people.
 
+## Manuscript handoff
+
+The planned analysis of the fitted sample is complete. The next draft will lead with the extension from binary to three- and four-choice tasks and the quantitative fit to behavior. Preserve the original task assessments and separate fitted-sample results from optional tests of generalization, learning and recurrence.
+
 ## Evidence
 
+- [Analysis summary and evidence for the next draft](<manuscript_summary.md>)
 - [Choice prediction, stability and continued competition](<competition.md>)
 - [Rebuild both statistical figures](<competition_figures.py>)
 - [Direct confidence comparisons and limits](<confidence.md>)

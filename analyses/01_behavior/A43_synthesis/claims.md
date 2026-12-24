@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Proposed text](paper.md) · [Definitions](methods.md) · [Evidence register](analysis.md)
 
-**Lead with the three-choice timing result.** It combines an observed human effect, a model discrepancy under joint resampling and a directly verifiable constraint of the fitted circuit. The near equality of overall means makes the limitation concrete. Use confidence as a secondary test and retain the less conclusive four-choice comparisons. The seven analyses share data and do not constitute seven independent replications.
+**Lead the paper with the multialternative behavioral fit.** The [analysis summary](manuscript_summary.md) sets out the current order. Use three-choice timing to illustrate the principal limitation. It combines an observed human effect, a model discrepancy under joint resampling and a directly verifiable constraint of the fitted circuit. The near equality of overall means makes the limitation concrete. Use confidence as a secondary test and retain the less conclusive four-choice comparisons. The seven analyses share data and do not constitute seven independent replications.
 
 ## Claims for the main text
 

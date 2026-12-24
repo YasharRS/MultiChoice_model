@@ -19,7 +19,7 @@ Open a record below to see its findings, figures, tables and code. For offline s
 | A12 | [Image agreement with each participant](01_behavior/A12_lopo/analysis.md) | Behavior and choice | Figure S16 |
 | A36 | [Human behavior across 35 conditions](01_behavior/A36_human/analysis.md) | Behavior and choice | Human reference for R10, steps 1.1–1.5 |
 | A40 | [Human and Wang fit across conditions, images and observers](01_behavior/A40_fit/analysis.md) | Behavior and choice | R10 fit across 35 conditions and matched observations |
-| A43 | [From visual evidence to behavior in the two fitted R10 tasks](01_behavior/A43_synthesis/analysis.md) | Behavior and choice | Paper synthesis of A36–A42 across all 35 conditions |
+| A43 | [From visual evidence to behavior in the two fitted R10 tasks](01_behavior/A43_synthesis/analysis.md) | Behavior and choice | R10 analysis complete across 35 conditions. Manuscript revision follows. |
 | N01 | [The cow accuracy gap at 80% replacement in Figure 4](01_behavior/N01_figure4_cow/analysis.md) | Behavior and choice | Figure 4 and early sensory evidence |
 | A08 | [Cursor departure times and conditional accuracy](02_timing/A08_departure/analysis.md) | Decision timing | Appendices G.2 and H |
 | A21 | [Decision timing, errors and unresolved paths](02_timing/A21_survival/analysis.md) | Decision timing | Supplementary inference |
