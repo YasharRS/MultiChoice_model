@@ -93,3 +93,5 @@ The analyses check the frozen screens, 35 human conditions, ten choice matrices,
 | Participants and blocks · 173.8 × 139 mm | [PDF](files/blocks.pdf) | [SVG](files/blocks.svg) |
 
 Intervals use whole-participant resampling with fixed seeds. Timing and choice summaries use 10,000 draws, confidence discrimination and outcome contrasts use 4,000, and the session contrasts use 20,000. The intervals are conditional on observed images and schedules. They do not quantify uncertainty for new stimuli.
+
+[Human and Wang comparisons across the same 35 conditions](../A40_fit/README.md)

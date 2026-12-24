@@ -4,11 +4,11 @@
 
 How well does the model reproduce human choices, departure times and confidence as images degrade? Each record links the question and interpretation to its evidence.
 
-**43 records** · 31 reported · 0 awaiting interpretation · 0 active · 3 proposed · 9 reference or historical
+**44 records** · 32 reported · 0 awaiting interpretation · 0 active · 3 proposed · 9 reference or historical
 
 Open a record below to see its findings, figures, tables and code. For offline search and filtering, open `index.html` in a browser after downloading the repository.
 
-## Reported (31)
+## Reported (32)
 
 | ID | Record | Topic | Context |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Open a record below to see its findings, figures, tables and code. For offline s
 | A07 | [Choice distributions and category errors](01_behavior/A07_choices/analysis.md) | Behavior and choice | Appendix E.1 |
 | A12 | [Image agreement with each participant](01_behavior/A12_lopo/analysis.md) | Behavior and choice | Figure S16 |
 | A36 | [Human behavior across 35 conditions](01_behavior/A36_human/analysis.md) | Behavior and choice | Human reference for R10, steps 1.1–1.5 |
+| A40 | [Human and Wang fit across conditions, images and observers](01_behavior/A40_fit/analysis.md) | Behavior and choice | R10 fit across 35 conditions and matched observations |
 | N01 | [The cow accuracy gap at 80% replacement in Figure 4](01_behavior/N01_figure4_cow/analysis.md) | Behavior and choice | Figure 4 and early sensory evidence |
 | A08 | [Cursor departure times and conditional accuracy](02_timing/A08_departure/analysis.md) | Decision timing | Appendices G.2 and H |
 | A21 | [Decision timing, errors and unresolved paths](02_timing/A21_survival/analysis.md) | Decision timing | Supplementary inference |
@@ -73,6 +74,6 @@ Open a record below to see its findings, figures, tables and code. For offline s
 
 ## Evidence coverage
 
-256 verified snapshots, including 64 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
+300 verified snapshots, including 73 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
 
 The records describe fitted-data evidence. Repeated simulations measure stability on the fitted images and cohorts. See [A02](08_sources/A02_manuscript/analysis.md) for limits on interpretation.

@@ -107,3 +107,5 @@ Both archives continue until 2,999.9 ms. The three-choice decision deadline was 
 The most direct evidence concerns the **sequence of events**. Early competition depended on the image and the repeat, the fixed readout constrained when a response became possible, and selective activity continued after that response. To interpret a change in leader, we need to know whether it preceded the response and whether new evidence arrived in the meantime.
 
 Selective population counts alone cannot identify inhibitory firing, synaptic currents or the causal role of NMDA. The two tasks also differ in stimuli, fitted parameters and readout rules. These results describe the fitted networks and cannot establish a human neural mechanism, isolate the effect of choice count, or determine whether recurrence is necessary. See the [accumulator comparison](../A17_accumulator/analysis.md) and [proposed recurrence test](../../07_proposals/P03_recurrence/analysis.md).
+
+[Next analysis · How closely did Wang reproduce human behavior?](../../01_behavior/A40_fit/README.md)

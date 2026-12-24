@@ -14,6 +14,7 @@ Point estimates of mean absolute error for accuracy and time met the margins. In
 
 ## Evidence
 
+- [A40 — Fit across conditions, images and observers](<../A40_fit/README.md>)
 - [Fit estimates for both tasks](<files/success-results-20261122.json>)
 - [By repeat](<files/by_repeat.csv>)
 - [By condition](<files/by_condition.csv>)
