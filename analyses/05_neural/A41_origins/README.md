@@ -6,6 +6,10 @@
 
 This analysis joins [human behavior](../../01_behavior/A36_human/README.md), [visual responses](../A37_vision/README.md), [evidence transfer](../A38_transfer/README.md), [Wang dynamics](../A39_wang/README.md) and [behavioral fit](../../01_behavior/A40_fit/README.md). It uses 25,109 eligible human trials and the frozen R10 archive. Each of 1,260 images has one visual representation and ten circuit paths. No training, simulation, fit or decision rule was changed.
 
+### Related analysis
+
+[Predicting behavior from early visual and Wang activity](contributions/) compares held-out objects across the same 35 conditions. It measures the additional predictive value of each stage for accuracy, movement onset and confidence.
+
 ## 1 · What supported the chosen rival?
 
 | At the recorded decision | Three choices | Four choices |
