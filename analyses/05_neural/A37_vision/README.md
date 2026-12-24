@@ -1,6 +1,6 @@
 # Visual processing in R10
 
-[Clean and noisy feature maps](feature_maps/) | [Five-page report](files/vision.pdf) · [35 conditions](files/vision_cells.csv) · [All evidence and code](analysis.md) · [Analysis catalog](../../README.md)
+[Conv1 through behavior](layers/) | [Clean and noisy feature maps](feature_maps/) | [Five-page report](files/vision.pdf) · [35 conditions](files/vision_cells.csv) · [All evidence and code](analysis.md) · [Analysis catalog](../../README.md)
 
 **Degradation changed both whether Conv3 sites responded and when they responded.** All 29 objects in the three-choice task and all 39 in the four-choice task had fewer active sites by bin 5 at 92% than at 68% replacement. Among the same sites responding to the same views at both levels, first events also came later on average for every object.
 
