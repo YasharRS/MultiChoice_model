@@ -14,12 +14,20 @@ In the three-choice task the first permitted rate test always passed. The size o
 
 In 421 of 885 eligible four-choice errors, the target replaced the chosen pool as leader 100 ms later. Additional visual input favored the target on all 421 paths.
 
+From 50 to 100 ms after commitment the share of eligible errors led by the target rose by 3.91 percentage points [1.39, 6.53] with three choices and by 10.28 [3.37, 17.19] with four. The adjusted intervals use 50,000 crossed object and repeat draws per task. No behavioral reports changed.
+
 ## Limits
 
 Choice alignment conditions on the response. Early agreement includes errors. Activity after a choice does not revise that response. The compared input groups share few images and overlap in time with the measured activity. Selective counts cannot establish a causal role for recurrence, inhibition or a particular synaptic current.
 
 ## Evidence
 
+- [Paired post-choice estimates and interpretation](<postchoice_stats.md>)
+- [Target changes and uncertainty](<files/postchoice_stats.csv>)
+- [Paired changes and crossed bootstrap](<postchoice_stats.py>)
+- [Post-choice comparisons PDF](<files/postchoice_followup.pdf>)
+- [Editable post-choice comparisons](<files/postchoice_followup.svg>)
+- [Comparison figure source](<../../01_behavior/A43_synthesis/competition_figures.py>)
 - [Seven-page report](<files/wang.pdf>)
 - [Results and interpretation](<README.md>)
 - [Methods and reproduction](<methods.md>)

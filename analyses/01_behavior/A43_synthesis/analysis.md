@@ -22,6 +22,8 @@ The seven records share the same fitted tasks. The original three-choice run mis
 
 ## Evidence
 
+- [Choice prediction, stability and continued competition](<competition.md>)
+- [Rebuild both statistical figures](<competition_figures.py>)
 - [Direct confidence comparisons and limits](<confidence.md>)
 - [All 35 confidence differences and intervals](<files/confidence_tests.csv>)
 - [Welch tests and Holm correction](<confidence.py>)

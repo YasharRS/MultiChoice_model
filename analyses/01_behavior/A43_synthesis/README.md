@@ -1,6 +1,6 @@
 # What do the seven R10 analyses support?
 
-[Confidence tests across 35 conditions](confidence.md) · [Statistical evidence and tables for the behavioral fits](statistical_evidence.md) · [Five-page illustrated synthesis](files/synthesis.pdf) · [Proposed Results and Discussion](paper.md) · [Claims and limits](claims.md) · [All 35 conditions](files/conditions.csv) · [Methods](methods.md) · [Evidence register](analysis.md)
+[Choice prediction, stability and continued competition](competition.md) · [Confidence tests across 35 conditions](confidence.md) · [Statistical evidence and tables for the behavioral fits](statistical_evidence.md) · [Five-page illustrated synthesis](files/synthesis.pdf) · [Proposed Results and Discussion](paper.md) · [Claims and limits](claims.md) · [All 35 conditions](files/conditions.csv) · [Methods](methods.md) · [Evidence register](analysis.md)
 
 **The fitted model captured how behavior changed with visual degradation more consistently than how much it changed.** The clearest case was three-choice timing. The human and model mean times to start moving were only 0.34 ms apart, yet the model reproduced just 46.25 ms of the observed 171.89 ms increase. The decision rule placed a lower bound on departure time and concentrated most decisions at that bound.
 

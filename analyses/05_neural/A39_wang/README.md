@@ -1,6 +1,6 @@
 # How competition in Wang became a decision
 
-[Seven-page illustrated report](files/wang.pdf) · [All 35 conditions](files/wang_cells.csv) · [Methods and reproduction](methods.md) · [All evidence and code](analysis.md) · [Analysis catalog](../../README.md)
+[Paired changes at 50 and 100 ms](postchoice_stats.md) · [Seven-page illustrated report](files/wang.pdf) · [All 35 conditions](files/wang_cells.csv) · [Methods and reproduction](methods.md) · [All evidence and code](analysis.md) · [Analysis catalog](../../README.md)
 
 **The two fitted circuits reached their decisions under different constraints.** In the three-choice network, the leading population already passed the rate threshold on every path at gate opening. Its lead over the runner-up determined the wait. In the four-choice network, the main delay was reaching the rate threshold. In both tasks the population leading at a common early time often differed from the eventual choice.
 

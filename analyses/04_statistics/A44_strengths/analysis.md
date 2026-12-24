@@ -18,6 +18,9 @@ Three-choice loss remained worse than uniform and both models had narrow timing 
 
 ## Evidence
 
+- [Brier scores with adjusted follow-ups PDF](<files/brier_by_level.pdf>)
+- [Editable Brier scores and paired comparisons](<files/brier_by_level.svg>)
+- [Comparison figure source](<../../01_behavior/A43_synthesis/competition_figures.py>)
 - [Six-page illustrated report](<files/strengths.pdf>)
 - [Overview with statistical results](<README.md>)
 - [Manuscript text](<paper.md>)

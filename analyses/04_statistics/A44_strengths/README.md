@@ -1,6 +1,6 @@
 # Where did Wang improve on a simple accumulator?
 
-[Six-page illustrated report](files/strengths.pdf) · [Proposed manuscript text](paper.md) · [Full numerical results](files/primary.csv) · [All 35 conditions](files/cells.csv) · [Methods and code](methods.md) · [Evidence register](analysis.md)
+[Brier scores and adjusted tests](files/brier_by_level.pdf) · [Six-page illustrated report](files/strengths.pdf) · [Proposed manuscript text](paper.md) · [Full numerical results](files/primary.csv) · [All 35 conditions](files/cells.csv) · [Methods and code](methods.md) · [Evidence register](analysis.md)
 
 **Two of six adjusted comparisons favored the fitted Wang network.** In the three-choice task it incurred less loss when predicting human choices. In the four-choice task it came closer to the human spread of correct departure times. The comparisons used the same sensory rates from Conv3, 25,109 eligible human trials and ten evaluation repeats for each model on 1,260 images. We used the original R10 parameters and [A17 accumulator](../../05_neural/A17_accumulator/wang_comparison.md).
 
