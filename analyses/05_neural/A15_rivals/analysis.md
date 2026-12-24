@@ -15,6 +15,7 @@ Stronger relative input to a rival was associated with more choices of that riva
 ## Evidence
 
 - [Neural results](<files/neural_results.json>)
+- [A38 — Replication and early input versus human and Wang choices](<../A38_transfer/rivals.md>)
 - [Sensitivity](<files/sensitivity.csv>)
 - [Figure S3 — Native readout examples](<files/native_readout_examples.pdf>)
 - [Figure S17 — Similarity input errors](<files/similarity_input_errors.pdf>)

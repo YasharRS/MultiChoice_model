@@ -4,11 +4,11 @@
 
 How well does the model reproduce human choices, departure times and confidence as images degrade? Each record links the question and interpretation to its evidence.
 
-**41 records** · 29 reported · 0 awaiting interpretation · 0 active · 3 proposed · 9 reference or historical
+**42 records** · 30 reported · 0 awaiting interpretation · 0 active · 3 proposed · 9 reference or historical
 
 Open a record below to see its findings, figures, tables and code. For offline search and filtering, open `index.html` in a browser after downloading the repository.
 
-## Reported (29)
+## Reported (30)
 
 | ID | Record | Topic | Context |
 |---|---|---|---|
@@ -36,6 +36,7 @@ Open a record below to see its findings, figures, tables and code. For offline s
 | A20 | [Temporal clusters and vector fields](05_neural/A20_temporal/analysis.md) | Vision and circuit | Supplementary inference |
 | A35 | [Conv3 activation and response onset](05_neural/A35_activation/analysis.md) | Vision and circuit | Supplementary vision |
 | A37 | [Visual processing from learned weights to early decisions](05_neural/A37_vision/analysis.md) | Vision and circuit | R10 visual network, steps 3.1–3.5, A35 and N01 |
+| A38 | [How Conv3 evidence reached the Wang circuit](05_neural/A38_transfer/analysis.md) | Vision and circuit | R10 sensory transfer, steps 4.1–4.5 |
 | A24 | [Human response validity and presentation order](06_audits/A24_order/analysis.md) | Independent audits | Behavioral audit |
 | A25 | [Image-level choice distributions and Brier scores](06_audits/A25_brier/analysis.md) | Independent audits | Behavioral audit |
 | A26 | [Human behavior in visual population selection](06_audits/A26_selection/analysis.md) | Independent audits | Vision audit |
@@ -71,6 +72,6 @@ Open a record below to see its findings, figures, tables and code. For offline s
 
 ## Evidence coverage
 
-185 verified snapshots, including 50 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
+216 verified snapshots, including 56 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
 
 The records describe fitted-data evidence. Repeated simulations measure stability on the fitted images and cohorts. See [A02](08_sources/A02_manuscript/analysis.md) for limits on interpretation.

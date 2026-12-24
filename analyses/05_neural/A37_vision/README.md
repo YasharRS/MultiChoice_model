@@ -67,7 +67,7 @@ We also matched images across tasks by their registered file digests. All 180 ma
 
 By 101.7 ms only two full input bins and a fraction of the third had reached the circuit. We integrated the actual delivered rates over that window. Across objects, changes in the target advantage of the input correlated with changes in the early circuit advantage at 0.953 and 0.969. The two measures are coupled by the network design. They describe the same fitted system and cannot isolate a causal mechanism.
 
-The three-choice cow condition at 80% is instructive. The final sensory share for cow was 52.35%, close to the 50.97% correct human response rate. Yet the circuit chose cow on 69.72% of paths. In 290 of 360 paths a choice occurred as soon as the reader allowed it. [Timing analysis and error decomposition](bridge.md) explains what evidence had arrived by that point.
+The three-choice cow condition at 80% is instructive. The final sensory share for cow was 52.35%, close to the 50.97% correct human response rate. Yet the circuit chose cow on 69.72% of paths. In 290 of 360 paths a choice occurred as soon as the reader allowed it. [Timing analysis and error decomposition](bridge.md) explains what evidence had arrived by that point. [A38](../A38_transfer/README.md) extends this comparison to the input available at each recorded decision.
 
 ![Common early window and three-choice cow example](files/evidence.svg)
 
