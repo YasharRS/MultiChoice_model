@@ -20,8 +20,17 @@ From 50 to 100 ms after commitment the share of eligible errors led by the targe
 
 Choice alignment conditions on the response. Early agreement includes errors. Activity after a choice does not revise that response. The compared input groups share few images and overlap in time with the measured activity. Selective counts cannot establish a causal role for recurrence, inhibition or a particular synaptic current.
 
+## Examples up to commitment
+
+The four panels show the first eligible image by source ID in repeat zero for each task and outcome (correct at 68% or incorrect at 92%, with defined confidence). They illustrate the decision and confidence windows. The sample selection does not estimate outcome frequencies. Run `python -B commitment.py --archives ARCHIVES --out rebuilt` from this directory with the released spike archives, NumPy, pandas, Matplotlib and Arial. ARCHIVES contains 3class/raw and 4class/raw. See A46 for a sensitivity analysis of the readout windows.
+
 ## Evidence
 
+- [Activity up to commitment, 173.8 by 126 mm](<files/commitment.pdf>)
+- [Editable commitment plot](<files/commitment.svg>)
+- [Model examples and readouts](<files/commitment_examples.csv>)
+- [Example selection and plotting](<commitment.py>)
+- [Decision-window sensitivity](<../../02_timing/A46_windows/analysis.md>)
 - [Paired post-choice estimates and interpretation](<postchoice_stats.md>)
 - [Target changes and uncertainty](<files/postchoice_stats.csv>)
 - [Paired changes and crossed bootstrap](<postchoice_stats.py>)

@@ -4,11 +4,11 @@
 
 How well does the model reproduce human choices, departure times and confidence as images degrade? Each record links the question and interpretation to its evidence.
 
-**48 records** · 36 reported · 0 awaiting interpretation · 0 active · 3 proposed · 9 reference or historical
+**51 records** · 39 reported · 0 awaiting interpretation · 0 active · 3 proposed · 9 reference or historical
 
 Open a record below to see its findings, figures, tables and code. For offline search and filtering, open `index.html` in a browser after downloading the repository.
 
-## Reported (36)
+## Reported (39)
 
 | ID | Record | Topic | Context |
 |---|---|---|---|
@@ -20,10 +20,12 @@ Open a record below to see its findings, figures, tables and code. For offline s
 | A36 | [Human behavior across 35 conditions](01_behavior/A36_human/analysis.md) | Behavior and choice | Human reference for R10, steps 1.1–1.5 |
 | A40 | [Human and Wang fit across conditions, images and observers](01_behavior/A40_fit/analysis.md) | Behavior and choice | R10 fit across 35 conditions and matched observations |
 | A43 | [From visual evidence to behavior in the two fitted R10 tasks](01_behavior/A43_synthesis/analysis.md) | Behavior and choice | R10 analysis complete across 35 conditions. Manuscript revision follows. |
+| A45 | [When both people and Wang err, do they choose the same rival?](01_behavior/A45_rivals/analysis.md) | Behavior and choice | Named errors across 35 target and degradation conditions |
 | N01 | [The cow accuracy gap at 80% replacement in Figure 4](01_behavior/N01_figure4_cow/analysis.md) | Behavior and choice | Figure 4 and early sensory evidence |
 | A08 | [Cursor departure times and conditional accuracy](02_timing/A08_departure/analysis.md) | Decision timing | Appendices G.2 and H |
 | A21 | [Decision timing, errors and unresolved paths](02_timing/A21_survival/analysis.md) | Decision timing | Supplementary inference |
 | A23 | [Readout rules and variable delays in three-choice decisions](02_timing/A23_readers/analysis.md) | Decision timing | Exploratory comparison |
+| A46 | [How does the decision window affect choice and response coverage?](02_timing/A46_windows/analysis.md) | Decision timing | Exploratory sensitivity check on the fixed R10 readouts |
 | A09 | [Confidence discrimination and type 2 ROC](03_confidence/A09_auroc/analysis.md) | Confidence | Appendix G.1 |
 | A10 | [Confidence and time on matched images](03_confidence/A10_images/analysis.md) | Confidence | Figure 7 and Figure S7 |
 | A11 | [Confidence groups and human benchmarks](03_confidence/A11_groups/analysis.md) | Confidence | Appendix E.3 |
@@ -43,6 +45,7 @@ Open a record below to see its findings, figures, tables and code. For offline s
 | A38 | [How Conv3 evidence reached the Wang circuit](05_neural/A38_transfer/analysis.md) | Vision and circuit | R10 sensory transfer, steps 4.1–4.5 |
 | A39 | [Wang population dynamics, competition and decision formation](05_neural/A39_wang/analysis.md) | Vision and circuit | R10 selective activity and decision rules |
 | A41 | [Tracing wrong choices and behavioral gaps from Conv3 through Wang](05_neural/A41_origins/analysis.md) | Vision and circuit | Integrated R10 error analysis across 35 conditions |
+| A47 | [How the distribution of visual weights changed in the final learning phase](05_neural/A47_layers/analysis.md) | Vision and circuit | R10 visual checkpoints and complementary layer analyses |
 | A24 | [Human response validity and presentation order](06_audits/A24_order/analysis.md) | Independent audits | Behavioral audit |
 | A25 | [Image-level choice distributions and Brier scores](06_audits/A25_brier/analysis.md) | Independent audits | Behavioral audit |
 | A26 | [Human behavior in visual population selection](06_audits/A26_selection/analysis.md) | Independent audits | Vision audit |
@@ -78,6 +81,6 @@ Open a record below to see its findings, figures, tables and code. For offline s
 
 ## Evidence coverage
 
-444 verified snapshots, including 108 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
+466 verified snapshots, including 110 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
 
 The records describe fitted-data evidence. Repeated simulations measure stability on the fitted images and cohorts. See [A02](08_sources/A02_manuscript/analysis.md) for limits on interpretation.
