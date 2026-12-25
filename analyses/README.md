@@ -4,11 +4,11 @@
 
 How well does the model reproduce human choices, departure times and confidence as images degrade? Each record links the question and interpretation to its evidence.
 
-**51 records** · 39 reported · 0 awaiting interpretation · 0 active · 3 proposed · 9 reference or historical
+**53 records** · 41 reported · 0 awaiting interpretation · 0 active · 3 proposed · 9 reference or historical
 
 Open a record below to see its findings, figures, tables and code. For offline search and filtering, open `index.html` in a browser after downloading the repository.
 
-## Reported (39)
+## Reported (41)
 
 | ID | Record | Topic | Context |
 |---|---|---|---|
@@ -21,6 +21,8 @@ Open a record below to see its findings, figures, tables and code. For offline s
 | A40 | [Human and Wang fit across conditions, images and observers](01_behavior/A40_fit/analysis.md) | Behavior and choice | R10 fit across 35 conditions and matched observations |
 | A43 | [From visual evidence to behavior in the two fitted R10 tasks](01_behavior/A43_synthesis/analysis.md) | Behavior and choice | R10 analysis complete across 35 conditions. Manuscript revision follows. |
 | A45 | [When both people and Wang err, do they choose the same rival?](01_behavior/A45_rivals/analysis.md) | Behavior and choice | Named errors across 35 target and degradation conditions |
+| A48 | [Do two groups of observers name the same wrong alternative more often than observers and Wang?](01_behavior/A48_human_rivals/analysis.md) | Behavior and choice | Split-half benchmark for A45 on common error images |
+| A49 | [Same cow images, different alternatives](01_behavior/A49_matched_cow/analysis.md) | Behavior and choice | Matched-stimulus comparison across the two fitted R10 tasks |
 | N01 | [The cow accuracy gap at 80% replacement in Figure 4](01_behavior/N01_figure4_cow/analysis.md) | Behavior and choice | Figure 4 and early sensory evidence |
 | A08 | [Cursor departure times and conditional accuracy](02_timing/A08_departure/analysis.md) | Decision timing | Appendices G.2 and H |
 | A21 | [Decision timing, errors and unresolved paths](02_timing/A21_survival/analysis.md) | Decision timing | Supplementary inference |
@@ -81,6 +83,6 @@ Open a record below to see its findings, figures, tables and code. For offline s
 
 ## Evidence coverage
 
-466 verified snapshots, including 110 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
+470 verified snapshots, including 110 PDFs. The four figures containing stimulus photographs (1, 2, S1 and S12) require separate authorization. The full manuscript is kept separately.
 
 The records describe fitted-data evidence. Repeated simulations measure stability on the fitted images and cohorts. See [A02](08_sources/A02_manuscript/analysis.md) for limits on interpretation.
