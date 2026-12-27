@@ -1,0 +1,11 @@
+# Preserve bytes covered by current.json, including the replay scripts.
+*.json -text
+*.py -text
+*.csv -text
+*.npz binary
+*.svg -text
+*.pdf binary
+# Retain the exact line endings of the archived scoring exports.
+*.csv whitespace=cr-at-eol
+*.json whitespace=cr-at-eol
+*.svg whitespace=cr-at-eol

@@ -1,0 +1,60 @@
+{
+  "schema": "two-stage-current-r10-v1",
+  "accepted_as_replacement": true,
+  "fit_id": "two_stage_current_independent_R10_20261227",
+  "scope": "Fresh simulation randomness on the same fitted human targets and images",
+  "selection": "two_stage_current",
+  "settings": "settings.json",
+  "loader": "loader.py",
+  "replay": "replay.py",
+  "tasks": {
+    "3class": {
+      "expected": "3class/expected.npz",
+      "protocol": "3class/protocol.json",
+      "verification": "3class/verification.json",
+      "guards": "3class/guards.csv",
+      "controls": "3class/controls.csv",
+      "cells": "3class/cells.csv"
+    },
+    "4class": {
+      "expected": "4class/expected.npz",
+      "protocol": "4class/protocol.json",
+      "verification": "4class/verification.json",
+      "guards": "4class/guards.csv",
+      "controls": "4class/controls.csv",
+      "cells": "4class/cells.csv"
+    }
+  },
+  "sha256": {
+    "3class/cells.csv": "168673f2399e12260cadb17844f43d5dd526a564e9ea4eff5db811dd9d952d73",
+    "3class/controls.csv": "e6853d46e668468117a36cea2c4e3216026b45b131b711cc3c3e94dfc9d6b5be",
+    "3class/expected.npz": "df8f55a779930b4ee9bfb6d15990d37f0f3a5e6819195d9b1580df5f7865c203",
+    "3class/guards.csv": "880a0d4dd7bb2a1bfc716c05e46635ea97a566aa41ab415defd117adb02c832a",
+    "3class/protocol.json": "4194a878ddbf583b037a58917d29447a01714a91f41df51356c759a427e07007",
+    "3class/verification.json": "bac6513dc9ea1221ac884c6027930f99b979d02e6281a3521c5009c8df2e6359",
+    "4class/cells.csv": "5adab18d75ab5b3cdf84f24645ba35821efcf336585c5e61fbb38053556b6e42",
+    "4class/controls.csv": "2fde4787fc3bbc91178bb36b13c2dc4dc6c1ba1d96d7641a68999f50819c3807",
+    "4class/expected.npz": "c7dc8ef87d4127c5fb9b0b7574ee7288a37b98d31f81259177aee5243042a6f1",
+    "4class/guards.csv": "489b7a2ef6082d63b3b8a2391165808aa93de5442b13546e048950f1dc7ea23f",
+    "4class/protocol.json": "3612516ab1873265586901983e6f01041f69bca1da113036c28c7c89d7df6d0a",
+    "4class/verification.json": "409dd44e85b748cb05ddf5855a726792072f55166e2ac1957fe6145ffa06d480",
+    "figures/curves.csv": "9dbd8fc32bf1521c0ebb641a83c47b9dfe95ab06a1b684831454393f9a4bae5f",
+    "figures/fit_3class.svg": "ef7bdb696b515c1fd1474e14d2600202f8ca1880c4128beca1f4a448960dd2f2",
+    "figures/fit_4class.svg": "f9cdc6a46646ca880ef3eb3ea704463fe79bd54aacf9ee2d480ed6c176ab2bfe",
+    "figures/independent_R10.pdf": "a83182975acfd7bc60a50cb357fa67fd3459ed22a0313b19b7e32540d155f696",
+    "figures/layout.json": "0d795cf8f9d147abe92269a3f96d0796f96cc0e817c352f8121872e2e6add1f9",
+    "figures/plot.py": "aaff2b6ebe5ad4adad09a9aa8d70e4d4f5da4e3816858ce0583b7dc8f9665b58",
+    "loader.py": "91844c50ac86948ac920cb60e05c3ffa13457a4e35aed9abfc33f53d582855d3",
+    "reader.py": "9f2e23e68ed29b94846cfc281cabb7345898f49e194ad2837538c62cbb1b3718",
+    "replay.py": "744c4bc798d9c2bf365e5c7cf953da1695cedb28ec58303f2761d20a546852bb",
+    "results/cells.csv": "e2ed152b598530e3802b526dc9ef260510806f641c75f316259d6e33843ce4fa",
+    "results/repeats.csv": "4ef4f78d20a5c0acabf21f0a503234fe0f4889a675c6d48bf8e0f9eb399dc6df",
+    "results/responses.csv": "b4e23dbae91e54dcb01d503471d8b438e2ed25c7b94597b6aa39cbbea8cf0414",
+    "results/summary.csv": "9bf17374446514dd7a20b4e562e238cadd12aed77c4622dc26b3222e1abae599",
+    "results/supplement/conditional_bootstrap.csv": "cba6e803101d7bc1ca333ed196b7210a96e6c7b66febf768588c1639787fc50b",
+    "results/supplement/welch_holm.csv": "da6023ae0160c73392b6433c68e74fcbd40baafb20adb1f8782dbcfc2e03283c",
+    "selected.json": "6a1fe012f77adc60976e4bc34cd17bc0218b994d33b5aad97d61325d00d5fa7e",
+    "settings.json": "deb4452271ea654c119207dc77a1f6066fef0bbbde22561d669a5d21d7ee48eb",
+    "test_current.py": "d32d78a9f80b5f81c6c4a067dfa84c46bb26623aee4b61a3eaa840e023652eb3"
+  }
+}

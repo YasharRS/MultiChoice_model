@@ -1,0 +1,79 @@
+{
+  "schema": "two-stage-current-r10-v1",
+  "task": "4class",
+  "scope": "Fresh simulation randomness on the same fitted human targets and images",
+  "selection": "two_stage_current",
+  "reader": {
+    "window_ms": 98.5,
+    "threshold_hz": 4.8,
+    "gap_hz": 0.525,
+    "gate_ms": 50.0,
+    "dwell_ms": 33.0,
+    "deadline_ms": 2999.9
+  },
+  "decision_deadline_ms": 2999.9,
+  "original_stimulus_on_ms": 50.0,
+  "dt_ms": 0.1,
+  "confidence_mapping": {
+    "kind": "sigmoid",
+    "intercept": 0.15674565098924634,
+    "slope": 0.32225439727203653
+  },
+  "confidence_window_ms": 50.0,
+  "confidence_C1_images_per_repeat": 558,
+  "fixed_DT_offset_s": 0.40484409904298024,
+  "mu0": 4.0,
+  "native_decision_pool_size": 480,
+  "native_parameters": {
+    "w_plus": 1.63869958082214,
+    "inhibition_scale": 1.0407619664762169,
+    "tau_nmda_ms": 115.0,
+    "background_scale": 1.0,
+    "selective_recurrence_scale": 1.0,
+    "excitatory_tau_ms": 19.38892062753439,
+    "nmda_conductance_scale": 0.8705756446119527,
+    "inhibitory_tau_ms": 10.496287725865841,
+    "ampa_decay_ms": 2.0,
+    "gaba_decay_ms": 5.0,
+    "sensory_event_scale": 1.0,
+    "w_minus": 0.8872883092666811,
+    "effective_w_plus": 1.63869958082214,
+    "effective_w_minus": 0.8872883092666811
+  },
+  "data_images": 720,
+  "repeats_per_image": 10,
+  "native_data_trials": 7200,
+  "repeat_selection": false,
+  "classes": [
+    "car",
+    "cow",
+    "cup",
+    "pear"
+  ],
+  "noise_levels": [
+    68,
+    74,
+    80,
+    86,
+    92
+  ],
+  "margins": {
+    "accuracy_pp": 6.138055280236431,
+    "DT_ms": 104.53799040460846,
+    "C_points": 8.713238535467113
+  },
+  "historical_protocol": "../../r10/4class/protocol.json",
+  "historical_expected": "../../r10/4class/expected.npz",
+  "reference": "../../r10/reference/aggregate_reference.npz",
+  "reference_sha256": "67cfe2b73d0a1574b89a5e9d1c1a97c7d5ef3669c464d936b8ca9c06c9a3c842",
+  "settings": "../settings.json",
+  "readout": {
+    "window_ms": 98.5,
+    "threshold_hz": 4.8,
+    "gap_hz": 0.525,
+    "gate_ms": 50.0,
+    "dwell_ms": 33.0,
+    "deadline_ms": 2999.9,
+    "family": "causal_same_winner"
+  }
+}

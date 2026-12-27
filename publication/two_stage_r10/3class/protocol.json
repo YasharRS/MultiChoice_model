@@ -1,0 +1,86 @@
+{
+  "schema": "two-stage-current-r10-v1",
+  "task": "3class",
+  "scope": "Fresh simulation randomness on the same fitted human targets and images",
+  "selection": "two_stage_current",
+  "reader": {
+    "window_ms": 59.5,
+    "threshold_hz": 0.1,
+    "gap_hz": 1.075,
+    "gate_ms": 114.7,
+    "dwell_ms": 2.5,
+    "deadline_ms": 566.7
+  },
+  "decision_deadline_ms": 566.7,
+  "original_stimulus_on_ms": 50.0,
+  "dt_ms": 0.1,
+  "confidence_mapping": {
+    "kind": "sigmoid",
+    "intercept": -2.949522832668799,
+    "slope": 2.382510521273236
+  },
+  "confidence_window_ms": 50.0,
+  "confidence_C1_images_per_repeat": 418,
+  "fixed_DT_offset_s": 0.59814051609296,
+  "mu0": 7.269928053606943,
+  "native_decision_pool_size": 360,
+  "native_parameters": {
+    "w_plus": 1.6831503904672749,
+    "inhibition_scale": 1.0500563904190514,
+    "tau_nmda_ms": 78.60431597030262,
+    "background_scale": 1.0,
+    "selective_recurrence_scale": 1.0,
+    "excitatory_tau_ms": 21.17465806745147,
+    "nmda_conductance_scale": 1.0,
+    "inhibitory_tau_ms": 10.0,
+    "ampa_decay_ms": 2.0,
+    "gaba_decay_ms": 5.0,
+    "sensory_event_scale": 1.0,
+    "w_minus": 0.8794440487410692,
+    "effective_w_plus": 1.6831503904672749,
+    "effective_w_minus": 0.8794440487410692
+  },
+  "data_images": 540,
+  "repeats_per_image": 10,
+  "native_data_trials": 5400,
+  "repeat_selection": false,
+  "classes": [
+    "cow",
+    "dog",
+    "horse"
+  ],
+  "noise_levels": [
+    68,
+    74,
+    80,
+    86,
+    92
+  ],
+  "margins": {
+    "accuracy_pp": 8.143798657944764,
+    "DT_ms": 156.621185006139,
+    "C_points": 9.073140005901498
+  },
+  "historical_protocol": "../../r10/3class/protocol.json",
+  "historical_expected": "../../r10/3class/expected.npz",
+  "reference": "../../r10/reference/aggregate_reference.npz",
+  "reference_sha256": "67cfe2b73d0a1574b89a5e9d1c1a97c7d5ef3669c464d936b8ca9c06c9a3c842",
+  "settings": "../settings.json",
+  "DT_offset_s": 0.59814051609296,
+  "parameters": {
+    "w_plus": 1.6831503904672749,
+    "inhibition_scale": 1.0500563904190514,
+    "tau_nmda_ms": 78.60431597030262,
+    "background_scale": 1.0,
+    "selective_recurrence_scale": 1.0,
+    "excitatory_tau_ms": 21.17465806745147,
+    "nmda_conductance_scale": 1.0,
+    "inhibitory_tau_ms": 10.0,
+    "ampa_decay_ms": 2.0,
+    "gaba_decay_ms": 5.0,
+    "sensory_event_scale": 1.0,
+    "w_minus": 0.8794440487410692,
+    "effective_w_plus": 1.6831503904672749,
+    "effective_w_minus": 0.8794440487410692
+  }
+}

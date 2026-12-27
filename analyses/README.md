@@ -1,5 +1,7 @@
 # Analysis catalog
 
+> **Archived R10 evidence.** The [current two-stage results and replay](../publication/two_stage_r10/README.md) use independent simulation seeds. The files below remain tied to the original release.
+
 [Reading and updating the catalog](GUIDE.md) · [Model replay](../publication/r10/README.md) · [Reproducibility and data access](../research/r10_review/REPRODUCIBILITY.md)
 
 How well does the model reproduce human choices, departure times and confidence as images degrade? Each record links the question and interpretation to its evidence.

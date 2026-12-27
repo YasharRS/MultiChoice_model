@@ -1,5 +1,7 @@
 # R10 analysis update
 
+> **Archived R10 evidence.** The [current two-stage results and replay](../../publication/two_stage_r10/README.md) use independent simulation seeds. The files below remain tied to the original release.
+
 [Compare the three-choice and four-choice selection losses](conv3_selection_losses.md)
 
 [How the three-choice Conv3 groups grew and shrank from 24 initial members](conv3_group_sizes.md) · [All 132 accepted changes](conv3_group_sizes.csv)

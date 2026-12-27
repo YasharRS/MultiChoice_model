@@ -1,0 +1,38 @@
+{
+  "schema": "two-stage-current-r10-v1",
+  "fit_id": "two_stage_current_independent_R10_20261227",
+  "scope": "Fresh simulation randomness on the same fitted human targets and images",
+  "accepted_as_replacement": true,
+  "previous_commit": "d23848fb369475b79299ba4afa51b50ee9d4880d",
+  "previous_tag": "r10-before-two-stage-20261227",
+  "release": "https://github.com/YasharRS/MultiChoice_model/releases/tag/r10-two-stage-20261227",
+  "locked_at": "2026-12-26T23:43:56.569225+00:00",
+  "scored_at": "2026-12-27T03:35:24.482157+00:00",
+  "registration_sha256": "f7a8633f93086ccbdb33f3544fabcd5f9a1fc3a1a0bedf6b14f4a1bd1e2f6480",
+  "score_sha256": "afa01e138005dce7b6d653dbaea9cd13ac162f4c6f16266a6abb6351943eac6f",
+  "technical_and_primary_pass": true,
+  "stage1": "Minimize half the sum of cell accuracy and DT MAEs divided by their respective human margins. Fix gate and deadline.",
+  "stage2": "With decisions fixed, minimize equal-cell confidence MAE on C1 using 100*sigmoid(intercept+slope*log1p(positive signed gap in Hz)).",
+  "training": "Ten archived repeats per task",
+  "validation": "Ten new repeats per task. No refit.",
+  "primary": "Equal-cell pooled MAE for accuracy and DT must each meet the respective margin and every repeat must satisfy technical checks. Confidence MAE is secondary. Response diagnostics are reported for separate review.",
+  "statistics": "Human SEM over 20 participants and model SEM over all ten repeats. Two-sided Welch tests use unit means with Holm by task across all accuracy and DT cells. Percentile bootstrap independently resamples complete units with parameters, images and masks fixed.",
+  "runtime_seeds_sha256": "ae64a1f2ac0bb465c0e98ea09a3a35d6b1fd9e961dee428fcb5cc9a4e765a46d",
+  "training_seeds_reused": false,
+  "assets": {
+    "3class": {
+      "file": "native_3class.zip",
+      "sha256": "d7e40ca965e74b7155aa81673e5c4b74cb38fc2fe8903895114da8046a13bc48",
+      "bytes": 72171906,
+      "manifest_sha256": "e4724ade3e335dd52549cc82a0cd34ff4e069e86655a89c6ae56f5a22feafb1f",
+      "seed_base": 1750000000
+    },
+    "4class": {
+      "file": "native_4class.zip",
+      "sha256": "0fe9c9fcc150245d0e1a1ec42dcc7c7622cdbf4c306f5e703eb184d763cd7992",
+      "bytes": 162967781,
+      "manifest_sha256": "cf56dc76fae5af2ff6f2506599fb0e1f7de91de94ee7f32615214ca6c0fdf2b8",
+      "seed_base": 1850000000
+    }
+  }
+}

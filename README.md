@@ -1,10 +1,29 @@
 # Multi-choice decision making and confidence
 
+## Final model and independent R10 results
+
+[Two-stage model and replay](publication/two_stage_r10/README.md) · [Results by condition](publication/two_stage_r10/results/cells.csv) · [Figures](publication/two_stage_r10/figures/independent_R10.pdf) · [GPU downloads](https://github.com/YasharRS/MultiChoice_model/releases/tag/r10-two-stage-20261227) · [Active manifest](publication/current.json)
+
+Both tasks use a two-stage fit. The first stage fits accuracy and decision time. The second fits sigmoid confidence with decisions fixed. All parameters were locked before running ten new simulation repeats per task. Human targets and images remain the same.
+
+| Task | Accuracy MAE (pp) | DT MAE (ms) | Confidence MAE | Technical checks |
+| --- | ---: | ---: | ---: | ---: |
+| Three choices | 4.603 | 48.955 | 5.214 | 10/10 |
+| Four choices | 2.786 | 34.726 | 4.298 | 10/10 |
+
+Run `python publication/two_stage_r10/replay.py` from this directory with NumPy to verify the current package. [Load the model outputs](publication/two_stage_r10/README.md#use-the-results) or inspect [per-repeat diagnostics](publication/two_stage_r10/results/repeats.csv).
+
+## Previous model and archived analyses
+
+[Snapshot before the change](https://github.com/YasharRS/MultiChoice_model/tree/r10-before-two-stage-20261227) · [Previous GPU files](https://github.com/YasharRS/MultiChoice_model/releases/tag/r10-gpu-20261220)
+
+The following reproduction commands and analyses refer to the previous release. They retain the original simulation seeds, readers and reference outputs.
+
 [Analysis catalog](analyses/README.md) · [Figure 4 follow-up](analyses/01_behavior/N01_figure4_cow/analysis.md) · [Evidence and update guide](analyses/GUIDE.md)
 
-[Paper model](publication/r10/README.md) · [Selection losses](research/r10_review/conv3_selection_losses.md) · [GPU downloads](https://github.com/YasharRS/MultiChoice_model/releases/tag/r10-gpu-20261220)
+[Previous model](publication/r10/README.md) · [Selection losses](research/r10_review/conv3_selection_losses.md) · [GPU downloads](https://github.com/YasharRS/MultiChoice_model/releases/tag/r10-gpu-20261220)
 
-## Reproduce the ten-repeat analysis
+### Reproduce the previous ten-repeat analysis
 
 Start at the repository root with Python 3.12 and the [replay dependencies](publication/r10/requirements-replay.txt). The first command checks source and aggregate file hashes. The second downloads and verifies the original GPU evidence. The last two check sensory inputs, read out all ten repeats and verify the selected visual groups. Choose new folders outside the repository for assets and results.
 
@@ -20,7 +39,7 @@ python publication/r10/selection/verify.py --assets ../r10-assets
 | Three choices | 540 | 5,400 | 142 | 141 | 3,000 | 360 |
 | Four choices | 720 | 7,200 | 798 | 770 | 4,000 | 480 |
 
-The archived GPU events define the reference. The paper model uses thresholds of 5 for Conv1 and Conv2 and saved channel thresholds for Conv3. The earlier `python -m vision` workflow uses scalar thresholds, and the generic `decision/` defaults describe a 2,000-neuron circuit. Use [the R10 entry points](publication/r10/README.md) for the paper.
+The archived GPU events define the reference. The vision model uses thresholds of 5 for Conv1 and Conv2 and saved channel thresholds for Conv3. The earlier `python -m vision` workflow uses scalar thresholds, and the generic `decision/` defaults describe a 2,000-neuron circuit. Use [the R10 entry points](publication/r10/README.md) for the previous release.
 
 These are fitted-data comparisons. Repeating simulations measures stability on those images and cohorts. Three-choice repeat 10 retained 395 of 418 defined cases against a minimum of 398 under a documented exception. [Review the results](research/r10_review/README.md), [inspect the frozen registration](https://github.com/YasharRS/MultiChoice_model/tree/c207243796121c2ee760324b3dde952b1f9d9fbc) or [open the manuscript with authorized access](https://github.com/YasharRS/multi-alternative-model-manuscript).
 
@@ -36,7 +55,7 @@ The [paper checks](research/paper_checks/README.md) reproduce the confidence-mas
 
 ## Archived research tools
 
-See also the [historical pilot sources](research/historical_k3/README.md). The following material records earlier development work, including pilots, notebook runners and optional monitoring tools. Dated research goals and their status fields apply to their original stages. The versioned R10 evidence above governs the manuscript.
+See also the [historical pilot sources](research/historical_k3/README.md). The following material records earlier development work, including pilots, notebook runners and optional monitoring tools. Dated research goals and their status fields apply to their original stages. The active version is identified at the top of this page.
 
 This repository contains the independent vision runner and the historical
 combined notebook. Both original projects are preserved in Git history.

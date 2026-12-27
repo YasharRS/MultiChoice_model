@@ -1,4 +1,6 @@
-# Replay the ten GPU repeats used in the paper
+# Archived R10 replay and original reference arrays
+
+> **Archived R10 evidence.** The [current two-stage results and replay](../two_stage_r10/README.md) use independent simulation seeds. The files below remain tied to the original release.
 
 Run from the repository root in a fresh Python 3.12 environment. Keep assertions enabled. These commands check the shipped sources, model outputs and aggregate references without loading participant records.
 
