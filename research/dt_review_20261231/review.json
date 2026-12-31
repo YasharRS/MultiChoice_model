@@ -1,0 +1,185 @@
+{
+  "schema": "dt_review_v1",
+  "date": "2026-12-31",
+  "scope": "Exploratory research review and decision log",
+  "decision": "Retain the locked two-stage model for both tasks, including existing gain, readout, confidence and fixed offsets.",
+  "accepted_as_replacement": false,
+  "manuscript_changed": false,
+  "conv3_changed": false,
+  "baseline": {
+    "revision": "621b810f51a2cf827ba1dcc3bc36e66396d80d1d",
+    "fit_id": "two_stage_current_independent_R10_20261227",
+    "index": "publication/two_stage_r10/current.json",
+    "index_sha256": "6f5538b54e1119884e32cc7f244b7a83fecfc8f56ab1bf1f4cb29219b24e65a3",
+    "readers": {
+      "3class": {
+        "window_ms": 59.5,
+        "threshold_hz": 0.1,
+        "gap_hz": 1.075,
+        "gate_ms": 114.7,
+        "dwell_ms": 2.5,
+        "deadline_ms": 566.7,
+        "intercept": -2.949522832668799,
+        "slope": 2.382510521273236
+      },
+      "4class": {
+        "window_ms": 98.5,
+        "threshold_hz": 4.8,
+        "gap_hz": 0.525,
+        "gate_ms": 50.0,
+        "dwell_ms": 33.0,
+        "deadline_ms": 2999.9,
+        "intercept": 0.15674565098924634,
+        "slope": 0.32225439727203653
+      }
+    },
+    "gain": {
+      "3class": 7.269928053606943,
+      "4class": 4.0
+    },
+    "offset_ms": {
+      "3class": 598.1405160929601,
+      "4class": 404.84409904298025
+    }
+  },
+  "conditions": [
+    "No increase in accuracy, confidence, expected DT or mean sampled DT MAE against M0",
+    "Strict improvement in quantile MAE, overall width discrepancy and degradation contrast discrepancy in each task",
+    "Each of ten repeats passes all technical checks and each task meets original accuracy and DT margins"
+  ],
+  "array_preservation": "Required and achieved for archived timing-only replay. Checked separately for new simulations.",
+  "archived_readout_search": {
+    "draws": 128,
+    "three_choice_checks": 9,
+    "four_choice_checks": 10,
+    "three_choice_failed_repeat_one_based": 10,
+    "three_choice_post_hoc_check": "Passed ten known controls with the earlier rule. Excluded from the main analysis."
+  },
+  "shared_timing": {
+    "both_tasks_passed_archived_criteria": true,
+    "evaluation_draws": 512,
+    "G": "Positive part of the chosen population's signed lead over the previous 50 ms in Hz",
+    "u": "exp(-G/scale_hz)",
+    "mean_delay_ms": "offset_ms * (1 + gain * (u - center)) + shift_ms",
+    "sample_delay_ms": "mean_delay_ms * exp(log_sd * Z - log_sd^2 / 2), with Z standard normal",
+    "parameters": {
+      "scale_hz": 4.403673230389122,
+      "gain": 0.7863131724166337,
+      "shift_ms": -19.434921344349426,
+      "log_sd": 0.44074514104961804
+    },
+    "centers": {
+      "3class": 0.3766006891049369,
+      "4class": 0.08305168505022628
+    }
+  },
+  "cpu_search": {
+    "banks": {
+      "101": "initial screen",
+      "102": "refinement and calibration",
+      "103": "candidate evaluation",
+      "104": "fixed pair replication"
+    },
+    "screen_pairs": 779,
+    "refinement_pairs": 456,
+    "delay_draws": 512,
+    "evaluation_repeats_per_task": 10,
+    "bank_103_settings": {
+      "3class": {
+        "mu0": 15,
+        "threshold_hz": 5.0,
+        "stage2": [
+          -4.20569297283156,
+          1.6702175911656996
+        ],
+        "development_center": 0.08323849335274866
+      },
+      "4class": {
+        "mu0": 4.5,
+        "threshold_hz": 5.0,
+        "stage2": [
+          0.16673566244799715,
+          0.30498956706828634
+        ],
+        "development_center": 0.07079472398482531
+      }
+    },
+    "stage2_order": [
+      "sigmoid_intercept",
+      "sigmoid_slope"
+    ],
+    "bank_103_both_passed_frozen": false,
+    "bank_103_both_passed_recalibrated": false,
+    "bank_104_settings": {
+      "3class": {
+        "mu0": 15,
+        "threshold_hz": 5.0,
+        "sigmoid": [
+          -4.20569297283156,
+          1.6702175911656996
+        ],
+        "center": 0.08323849335274866
+      },
+      "4class": {
+        "mu0": 4.0,
+        "threshold_hz": 4.8,
+        "sigmoid": [
+          0.15674565098924634,
+          0.32225439727203653
+        ],
+        "center": 0.08305168505022628
+      }
+    },
+    "bank_104": {
+      "bank": "fresh_104",
+      "pass1": false,
+      "pass2": true,
+      "pass3": true,
+      "pass_all": false,
+      "arrays_preserved": false,
+      "guards": 20,
+      "objective": 0.4137473302675365
+    },
+    "bank_104_thresholds_checked": 62
+  },
+  "source_receipts_sha256": {
+    "DT_quantile_readout/verification.json": "eaaa732356fce43aed9d139e2ceab4f30c45902534130cd96b3789671daaaab8",
+    "DT_joint_optimization/verification.json": "8c5cedb06fb78d055685f379cea78513a069492ce3b0d8fe1dcbb757a725f930",
+    "DT_joint_optimization/histograms/summary.csv": "593624a6e100c8090e5ce939a9954e4b50df5ff702b16a79692f9854cbec4bde",
+    "Wang_gain_threshold/verification.json": "09fbc5b77d8f75e5f5b9b789133bf3233cd5e530158a64a0c868693c22a0e268",
+    "Wang_fixed_pair/verification.json": "f12601b30af33321204505549ce7ce7dbc90419bd11a77d2b8052ffb77da5d5a",
+    "Wang_fixed_pair/timing/record.json": "2b7e97dac395be6b966c84dcdb58ed9b6490f5e131c742b9ec5f6c451b201cd7"
+  },
+  "derived_tables": {
+    "evidence/floor.csv": "Locked neural decisions and screened human times. Counts and widths only.",
+    "evidence/fixed_offset.csv": "Rescore M0 and CPU banks 103 and 104 using original constant offsets. Last three-choice row changes only the confidence sigmoid on bank 104."
+  },
+  "digest_convention": "SHA-256 of PDF bytes and LF-normalized text, excluding review.json itself.",
+  "files": {
+    "evidence/fixed_offset.csv": "fd2c3a5c84469801178f6535556c71ee9580a43b08704ecf136c4b0e92d0cae3",
+    "evidence/fixed_pair.csv": "f41ea27f8786b47036b307421095cffef0210b6e7db3c306c97c4182606e1726",
+    "evidence/floor.csv": "6bafb8f7aa7a22993c90cfd97d5efb9434fee234aae3e76b91702a6f482da569",
+    "evidence/gain_search.csv": "93eef4dccd72b6af042d1ee41680a507cd28000a393f21de436b6f6a2c4f0a02",
+    "evidence/histogram_summary.csv": "5a1b457707a0e5d237d7b3800ffb05abdc6c51e73456deb26041616ab3e99319",
+    "evidence/joint.csv": "026b1a1da9c5672e643e2357b3235f873e1a481ce618ed82fd7bf718fb54d55f",
+    "evidence/nondecision.csv": "95ccb51cb79acf1272d3c9b5e087434be261e4f0d8e985ed083ca8cd3f6a3657",
+    "evidence/quantiles.csv": "754f89b6bdaa14dae5a0ddd5cde14584964703bd58be03a742cca984a01506f7",
+    "evidence/reader_screen.csv": "a98353debdab4ae149a12b640ba6a1157fbe1393b91f71926a2e60f7e0c6e534",
+    "evidence/readout.csv": "9aa366928a2b3b8ce510aa5ffc24879696618210e5551d0098b9eb629c290aa3",
+    "evidence/threshold.csv": "42be306fc7b1c2ad021e0e4aefcf104fa3cd693fb7fa4f6cce1044941a0a061f",
+    "figures/by_outcome.pdf": "4d89b8761cab2633451f225b1d4ef2f091b3b7e803facdf9c65eeea4ede0344b",
+    "figures/by_outcome.svg": "16a452fa3ef01930f9e0c58606579a3cba38db765753365f96237f48310ee3ed",
+    "figures/departure.pdf": "8e8971c5b45971b29f55b939d95872dc50d03dbc3cfeb559c42c841a03952529",
+    "figures/departure.svg": "85ee59e6bad9f113e9cdcb08e19d807c4fbfaad0b538de009285a4ce8ce401f5",
+    "figures/DT_histogram.pdf": "8514029e988d4242368b5cd0c1516348a87f3f9cbe5f64872ae29a4b0d8165bb",
+    "figures/DT_histogram.svg": "2ec301f6badbcf2f565ddd220a71799e2c55f225f4c126e06ea0499e020c20cb",
+    "figures/gain_threshold.pdf": "c15d86f034b89c25d2d32480bea4f531719c41a202e56c6b8519c63f13e6c767",
+    "figures/gain_threshold.svg": "2c8c710f03270cf9a305472d7e0c5617ece474c80e8cb092d9678f94aa8e64ac",
+    "figures/joint.pdf": "63078eb10f72a269e6ff9ae187430e9ac1d402b40976166ab05c91ed93ab676f",
+    "figures/joint.svg": "8546aa4d05e026603d69601856a367fb850bbc4a6f38931a5c4ad61e6b96322d",
+    "figures/timing.pdf": "69784eb62ad2088ff406fb54a94702d0a2a362f2ce35c2e0b38a2b29194a445f",
+    "figures/timing.svg": "df7c48e4ef23016fd599eca903a20aec84f07e7f028759190b4e918de9efdc46",
+    "README.md": "0d4aba1266f4185684bde020906e5f05c37852f2bc1f85616b85f2efbb52e7ab"
+  },
+  "svg_note": "Trailing whitespace from SVG path formatting was removed. Path tokens and text are unchanged."
+}
