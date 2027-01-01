@@ -1,0 +1,6 @@
+# Keep the original bytes used for the checksums in review.json on every platform.
+evidence/* -text whitespace=cr-at-eol
+figures/*.pdf -text
+*.md text eol=lf
+*.py text eol=lf
+review.json -text whitespace=cr-at-eol

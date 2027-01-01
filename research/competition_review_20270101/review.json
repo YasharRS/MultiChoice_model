@@ -1,0 +1,411 @@
+{
+  "date": "2027-01-01",
+  "status": "exploratory research log",
+  "baseline": {
+    "fit_id": "two_stage_current_independent_R10_20261227",
+    "index": "two_stage_r10/current.json",
+    "index_sha256": "6f5538b54e1119884e32cc7f244b7a83fecfc8f56ab1bf1f4cb29219b24e65a3"
+  },
+  "model_changed": false,
+  "manuscript_changed": false,
+  "new_workflow": false,
+  "independent_validation_sample": false,
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "What else varies when image degradation is fixed?",
+      "answer": "Among 31 cow images with 20 responses each at 86% degradation in 4AFC, accuracy ranged from 8/20 to 18/20 (40–90%). This is an observed range across images. Sampling variation also contributes. The data leave open how much is due to viewpoint, class similarity, retained diagnostic features or the relative evidence for different classes. We did not isolate those factors.",
+      "evidence": [
+        "evidence/accuracy_ranges.csv"
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "At the same degradation and accuracy, do errors concentrated on one alternative differ from errors split equally across three?",
+      "answer": "In 4AFC we compared image means for all decisions when all errors went to one wrong class versus equal counts on all three wrong classes. These are observed response patterns across people. They do not measure the strength of individual neural competitors.",
+      "evidence": [
+        "evidence/one_vs_three.csv",
+        "evidence/matched_strata.csv",
+        "evidence/support.json",
+        "matched_errors.py"
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "What does a response count of two mean?",
+      "answer": "Two distinct alternatives received votes in a task offering three or four. At 92% in 3AFC, all 108 images received all three responses. Leaving out one observer yielded just four focal reports with two peer options, including only two C1 ratings.",
+      "evidence": [
+        "evidence/all_votes.csv",
+        "evidence/means.csv"
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "Within each noise level, does a wider spread of choices track performance?",
+      "answer": "Across ten task-by-level estimates, the human slope was negative for accuracy in nine, positive for DT in ten and negative for confidence in nine. The two reversals occurred in the sparse 3AFC comparison at 92%.",
+      "evidence": [
+        "evidence/slopes.csv",
+        "evidence/direction.csv"
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "Does the leading wrong option predict behavior at fixed noise?",
+      "answer": "A larger share of all peer votes for the leading wrong option tracked lower accuracy, higher DT and lower confidence in all ten human comparisons. Of 30 pointwise intervals, 29 excluded zero. The 3AFC DT interval at 92% included zero. In 4AFC each additional ten percentage points of share corresponded to −5.52 confidence points in humans and −1.00 in the model.",
+      "evidence": [
+        "evidence/pooled.csv",
+        "figures/Competition-within-noise.pdf"
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "Does either association persist at equal observed peer accuracy?",
+      "answer": "After matching on target class, degradation, number of peers and correct votes, all twelve pooled human intervals across the two predictors, two tasks and three outcomes included zero. There was less variation left to compare.",
+      "evidence": [
+        "evidence/peer_adjusted.csv"
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "When both sources choose the same wrong class on the same image, do their confidence ratings agree?",
+      "answer": "Model minus human was −0.77 points on 160 images in 3AFC and +28.05 on 50 in 4AFC. In 4AFC, 738 of 1,180 screened human error scores fell below the model minimum of 54.24.",
+      "evidence": [
+        "evidence/paired_summary.csv",
+        "evidence/limits.csv"
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "Are rare errors slower or less confident than common ones?",
+      "answer": "Relative to the modal human error, rare human errors had −6.55 and −11.66 confidence points in 3AFC and 4AFC. The 3AFC model difference changed sign when model repeats defined rarity. Very few model images supported both error types.",
+      "evidence": [
+        "evidence/rare_contrasts.csv",
+        "figures/Competition-review.pdf"
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "What changes from 68% to 92% degradation for the same views?",
+      "answer": "Accuracy fell by 26.63 and 28.39 percentage points in humans and 24.07 and 32.29 in the model. DT rose by 172.50 and 168.78 ms in humans versus 63.41 and 132.65 in the model. Confidence fell by 30.42 and 18.99 points in humans versus 27.08 and 7.86 in the model. View counts vary by measure.",
+      "evidence": [
+        "evidence/paired_summary.csv"
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Does the most frequent wrong choice change with degradation?",
+      "answer": "The modal human error changed for 39/83 and 30/50 qualifying views. Split-panel disagreement across levels exceeded same-level disagreement by only 2.77 and 0.25 percentage points. Both intervals included zero. The 4AFC model endpoint estimate used eight views.",
+      "evidence": [
+        "evidence/noise_identity.csv",
+        "evidence/noise_reliability.csv"
+      ]
+    },
+    {
+      "id": "Q11",
+      "question": "Can an alternative outside the early top two win?",
+      "answer": "At 35 ms after circuit input began, the eventual correct choice was strictly outside the top two on 415/3,314 and 1,880/6,006 correct model decisions.",
+      "evidence": [
+        "figures/Early-competition.pdf",
+        "evidence/timecourse.csv"
+      ]
+    },
+    {
+      "id": "Q12",
+      "question": "What narrows the final firing rate difference as degradation increases?",
+      "answer": "On matched correct C1 views the chosen rate fell by 9.86 and 38.23 Hz. The strongest unchosen rate changed by −0.62 and +2.66 Hz. The resulting gap narrowed by 9.24 and 40.89 Hz.",
+      "evidence": [
+        "evidence/paired_summary.csv"
+      ]
+    },
+    {
+      "id": "Q13",
+      "question": "Can the strongest competitor change while the chosen class stays ahead?",
+      "answer": "During the last 20 ms, 304/2,072 and 556/5,030 eligible decisions included a sustained switch, counting returns. Keeping the initial competitor for the confidence calculation raised mean scores by 2.70 and 0.19 points on eligible correct C1 trials with different endpoint competitors.",
+      "evidence": [
+        "figures/Competitor-switches.pdf",
+        "evidence/whole_interval.csv",
+        "evidence/confidence_check.csv"
+      ]
+    },
+    {
+      "id": "Q14",
+      "question": "Do switches track the three outcomes?",
+      "answer": "Pooled switch-related accuracy differences of −5.99 and −13.36 percentage points shrank to −0.89 and −1.30 on the same image. Matched DT differences were −5.08 and +8.53 ms and confidence differences were +0.30 and −0.06. The six adjusted human image associations included zero.",
+      "evidence": [
+        "evidence/paired_summary.csv",
+        "evidence/image_switch_slope.csv"
+      ]
+    },
+    {
+      "id": "Q15",
+      "question": "Does error-trial switching decline at higher degradation?",
+      "answer": "The 92% minus 68% estimates were −10.39 and −18.42 percentage points. Both intervals included zero when resampling objects and repeats.",
+      "evidence": [
+        "evidence/rates.csv",
+        "evidence/changes.csv",
+        "figures/Switch-probability.pdf"
+      ]
+    },
+    {
+      "id": "Q16",
+      "question": "Do lower-ranked competitors generally weaken?",
+      "answer": "That explanation was unsupported. On eligible errors the second competitor changed by +0.09 Hz in 3AFC and +0.54 Hz in 4AFC. The third changed by +0.30 Hz in 4AFC.",
+      "evidence": [
+        "evidence/contrasts.csv",
+        "figures/Competitor-activity.pdf"
+      ]
+    },
+    {
+      "id": "Q17",
+      "question": "On errors, can the true class become the strongest competitor late?",
+      "answer": "Among 4AFC errors where the true class started below first among competitors, entry dropped from 20/23 to 28/124. Only four images contributed at 68%. In 3AFC it fell from 17/53 to 8/102 and depended on selection criteria. This was an exploratory follow-up.",
+      "evidence": [
+        "evidence/conditional.csv",
+        "evidence/error_switches.csv",
+        "evidence/entry_contrasts.csv"
+      ]
+    }
+  ],
+  "human_4afc_matching": {
+    "equal_thirds": [
+      {
+        "rule": "equal_thirds",
+        "measure": "DT_ms",
+        "images": "21",
+        "objects": "16",
+        "images_one": "11",
+        "images_three": "10",
+        "strata": "4",
+        "three_minus_one": "-43.01161157",
+        "lo95": "-92.93225934",
+        "hi95": "14.73102835",
+        "valid_draws": "9986"
+      },
+      {
+        "rule": "equal_thirds",
+        "measure": "confidence",
+        "images": "18",
+        "objects": "13",
+        "images_one": "10",
+        "images_three": "8",
+        "strata": "4",
+        "three_minus_one": "-1.91897611",
+        "lo95": "-7.94870798",
+        "hi95": "4.63690056",
+        "valid_draws": "9967"
+      }
+    ],
+    "matched_correct": 17,
+    "matched_total": 20,
+    "levels": [
+      68,
+      80,
+      86,
+      92
+    ],
+    "illustrative_70pct_comparison_available": false,
+    "interpretation": "Inconclusive for both outcomes. A comparison of group choices cannot identify simultaneous neural competitors."
+  },
+  "open_questions": [
+    "Contribution of viewpoint, feature loss and class similarity at equal degradation",
+    "Replication with more matched images and category balance",
+    "Within-trial competitor changes in individual humans"
+  ],
+  "files": {
+    "evidence/accuracy_ranges.csv": {
+      "sha256": "92ffb973eaf9390ec3d171fc48a4035ae135f5d71a20434f3be5b5493f078a58",
+      "bytes": 428,
+      "records": 20
+    },
+    "evidence/all_votes.csv": {
+      "sha256": "24fed8a892a4ba165a1ff4cd3278376dc1d3e997998f0cd758849af1a54669bb",
+      "bytes": 562,
+      "records": 35,
+      "workspace_source": "output/pdf/competition-within-noise-v1/all_votes.csv"
+    },
+    "evidence/changes.csv": {
+      "sha256": "d10c60580f5f19ab81fc87697c86c2ddde47a04dc8f9dd88584931fdcf582ea3",
+      "bytes": 2567,
+      "records": 24,
+      "workspace_source": "output/pdf/switch-degradation-v1/changes.csv"
+    },
+    "evidence/conditional.csv": {
+      "sha256": "e821374dd3f1cb4c7d27fa0698460c08e3c7f10333948c2d39cdac9f1f72ff19",
+      "bytes": 785,
+      "records": 10,
+      "workspace_source": "output/pdf/ranked-competitors-v1/conditional.csv"
+    },
+    "evidence/confidence_check.csv": {
+      "sha256": "a9ec4571b1f59a1c22d10bcd0c925c2676c5ea7a904a32069dac05e05476421d",
+      "bytes": 720,
+      "records": 12,
+      "workspace_source": "output/pdf/rival-switches-v1/confidence_check.csv"
+    },
+    "evidence/contrasts.csv": {
+      "sha256": "9ac4a27240f99791b1e4354bab22dae50370c138dcef6cbb25c216960813fe12",
+      "bytes": 26304,
+      "records": 228,
+      "workspace_source": "output/pdf/ranked-competitors-v1/contrasts.csv"
+    },
+    "evidence/direction.csv": {
+      "sha256": "b2317ba6be0e438428e43efcbc069a9dd0e282a4ecd0079f336ca7e657240874",
+      "bytes": 4642,
+      "records": 96,
+      "workspace_source": "output/pdf/competition-within-noise-v1/direction.csv"
+    },
+    "evidence/entry_contrasts.csv": {
+      "sha256": "d52a80aba156b754bdc3db09524626666c0aa9f743227c6b6b7b388e572f7dc7",
+      "bytes": 607,
+      "records": 6,
+      "workspace_source": "output/pdf/ranked-competitors-v1/entry_contrasts.csv"
+    },
+    "evidence/error_switches.csv": {
+      "sha256": "4124a7b5c71e27eae57ec6b297706828e081bee315ddf711a9e4a7aa8dbf97f8",
+      "bytes": 976,
+      "records": 10,
+      "workspace_source": "output/pdf/ranked-competitors-v1/error_switches.csv"
+    },
+    "evidence/image_switch_slope.csv": {
+      "sha256": "486b0e2931922608743e3fba38189f008464268f62d7ac2464ad96326e2fe700",
+      "bytes": 918,
+      "records": 8,
+      "workspace_source": "output/pdf/competition-review-v2/image_switch_slope.csv"
+    },
+    "evidence/limits.csv": {
+      "sha256": "e6050e03580654458977c9dff7d5da6d75df5ca43aa5e2d4a22e8a78c2a1381d",
+      "bytes": 1355,
+      "records": 8,
+      "workspace_source": "work/rewrite-20270101/V3-analysis-review/limits.csv"
+    },
+    "evidence/matched_strata.csv": {
+      "sha256": "7c4ac12bad9333a7358588460a0d91f2d751cfc1be4c52ef123e8cf4fade9ce1",
+      "bytes": 2696,
+      "records": 37
+    },
+    "evidence/means.csv": {
+      "sha256": "887e8f84dc939f3ad8716606f1ed14153cdfbda96be48fc84dd0b12a2206204f",
+      "bytes": 65997,
+      "records": 600,
+      "workspace_source": "output/pdf/competition-within-noise-v1/means.csv"
+    },
+    "evidence/noise_identity.csv": {
+      "sha256": "a68a739764d0cd1117fb67d75f249afbfe9dbfdb473da3353ec6a7b9f70373f4",
+      "bytes": 6676,
+      "records": 80,
+      "workspace_source": "output/pdf/competition-review-v2/noise_identity.csv"
+    },
+    "evidence/noise_reliability.csv": {
+      "sha256": "a5acbcfac3a29c489f233b1c746b919143c3eafbe35753f7a7366aa1009465ab",
+      "bytes": 12339,
+      "records": 120,
+      "workspace_source": "output/pdf/competition-review-v2/noise_reliability.csv"
+    },
+    "evidence/one_vs_three.csv": {
+      "sha256": "b1fa46755d85ae3804e454dda88ef92bdca010ce641104bbaf416dc0a123133f",
+      "bytes": 550,
+      "records": 6
+    },
+    "evidence/paired_summary.csv": {
+      "sha256": "74fff791bc35619fb0ea884ac45c756dd91cbdb8783363555e8818a2a8497e2b",
+      "bytes": 11868,
+      "records": 132,
+      "workspace_source": "output/pdf/competition-review-v2/paired_summary.csv"
+    },
+    "evidence/peer_adjusted.csv": {
+      "sha256": "6a2fc7b7c939630d5d44407ef362d102b7ca64e80ae604c278dfd11a1cc014e8",
+      "bytes": 13150,
+      "records": 108,
+      "workspace_source": "output/pdf/competition-review-v2/peer_adjusted.csv"
+    },
+    "evidence/peer_changes.csv": {
+      "sha256": "862191df68578910507db9fd3006b853c7491828ac367bcdc4fb2b5c27215c7d",
+      "bytes": 7378,
+      "records": 72,
+      "workspace_source": "output/pdf/competition-review-v2/peer_changes.csv"
+    },
+    "evidence/pooled.csv": {
+      "sha256": "bb1ba539bf23d9486812f1d8ef3ce217b24a98f4983ed860961453402eb21158",
+      "bytes": 15861,
+      "records": 144,
+      "workspace_source": "output/pdf/competition-within-noise-v1/pooled.csv"
+    },
+    "evidence/rare_contrasts.csv": {
+      "sha256": "87579c78a5f0b9654777364362d1f9098f422017549598a187fc9cd54ba7f116",
+      "bytes": 6941,
+      "records": 66,
+      "workspace_source": "output/pdf/competition-review-v2/rare_contrasts.csv"
+    },
+    "evidence/rates.csv": {
+      "sha256": "01eb1c3dfe2f28ea3602fd11ba1980da4d59bc95e54a52579591366843d51c02",
+      "bytes": 2726,
+      "records": 30,
+      "workspace_source": "output/pdf/switch-degradation-v1/rates.csv"
+    },
+    "evidence/slopes.csv": {
+      "sha256": "6f5f4d13912f6b8358291297009bb6fe70ce5d9c05f22430f559ddf97154a42b",
+      "bytes": 155176,
+      "records": 1080,
+      "workspace_source": "output/pdf/competition-within-noise-v1/slopes.csv"
+    },
+    "evidence/support.json": {
+      "sha256": "3c6a3f7ace35d939df86bed13de18bf77dafb793b7814d638936bd0e4494e9f7",
+      "bytes": 477
+    },
+    "evidence/timecourse.csv": {
+      "sha256": "12745ae6b494184091acff2e6073fd7bc5fa6ef4fe351f1d1aec0a891d32a87a",
+      "bytes": 27581,
+      "records": 306,
+      "workspace_source": "output/pdf/competition-v1/timecourse.csv"
+    },
+    "evidence/whole_interval.csv": {
+      "sha256": "707a1484f9e3b235bbfb13a00bf32ab76efef6cd3f13ef52280a8981d1914c46",
+      "bytes": 3005,
+      "records": 30,
+      "workspace_source": "output/pdf/rival-switches-v1/whole_interval.csv"
+    },
+    "figures/Competition-review.pdf": {
+      "sha256": "3bde0778aa52c34f38f936162bf8d0a85c925ebbac473102527ac1811d152e45",
+      "bytes": 445401,
+      "pages": 6,
+      "workspace_source": "output/pdf/competition-review-v2/Competition-review.pdf"
+    },
+    "figures/Competition-within-noise.pdf": {
+      "sha256": "cc4064a3592e31f4d6fe20f118fadfcfb2457a935676cff7c2d10bece0411579",
+      "bytes": 304952,
+      "pages": 4,
+      "workspace_source": "output/pdf/competition-within-noise-v1/Competition-within-noise.pdf"
+    },
+    "figures/Competitor-activity.pdf": {
+      "sha256": "94bc1242c7d31fad74dddbe077bfd133b98547e1f638ee79cdff8a8a4d241d93",
+      "bytes": 225385,
+      "pages": 4,
+      "workspace_source": "output/pdf/ranked-competitors-v1/Competitor-activity.pdf"
+    },
+    "figures/Competitor-switches.pdf": {
+      "sha256": "d242033c69177b8cfeec159ff4e23cb1420d37af2a49e6152aa97ebe4fb4b6a3",
+      "bytes": 65704,
+      "pages": 1,
+      "workspace_source": "output/pdf/rival-switches-v1/Competitor-switches.pdf"
+    },
+    "figures/Early-competition.pdf": {
+      "sha256": "6d30906dfe774132ce6ffea4460c40bdaa096e6b28d2d7a3037416907b1dd3f3",
+      "bytes": 445347,
+      "pages": 4,
+      "workspace_source": "output/pdf/competition-v1/Competition-review.pdf"
+    },
+    "figures/Switch-probability.pdf": {
+      "sha256": "29941366fb3f35976df3b470913b0b6b31219ca3c226006914d5778648b20ba1",
+      "bytes": 131016,
+      "pages": 2,
+      "workspace_source": "output/pdf/switch-degradation-v1/Switch-probability.pdf"
+    },
+    "matched_errors.py": {
+      "sha256": "50b726e9a69d349b4d3e25d14f71abc56e94dd8f70c6961e50964a3176d027b6",
+      "bytes": 6313
+    },
+    "README.md": {
+      "sha256": "4e132712e7465dea968167ffd8dbd23dc17921b413352cf28605ee9c8058df5f",
+      "bytes": 11593
+    }
+  }
+}
